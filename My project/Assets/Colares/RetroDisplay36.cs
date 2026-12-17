@@ -4,12 +4,12 @@ using UnityEngine.Rendering.Universal;
 namespace Colares {
 public sealed class RetroDisplay36 : MonoBehaviour {
  public Shader retroShader;
- public int verticalResolution=240;
+ public int verticalResolution=480;
  public bool retro=true;
  public bool dithering=true;
- public int colorLevels=31;
+ public int colorLevels=64;
  public bool analog=true;
- [Range(0,1)] public float analogStrength=.65f;
+ [Range(0,1)] public float analogStrength=.15f;
  Phenomena12 phenomena;
  float signal;
  Camera current,presenter, normalCamera; bool savedPost, savedHDR;
@@ -19,9 +19,8 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  RenderTexture target;
  Material material;
  int width,height;
- void Start(){retro=PlayerPrefs.GetInt("Colares.Retro36",1)!=0;analog=PlayerPrefs.GetInt("Colares.Analog38",1)!=0;dithering=PlayerPrefs.GetInt("Colares.Dither",1)!=0;verticalResolution=PlayerPrefs.GetInt("Colares.RetroHeight",240);colorLevels=PlayerPrefs.GetInt("Colares.ColorLevels",31);analogStrength=PlayerPrefs.GetFloat("Colares.AnalogStrength",.65f);phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
- void Update(){var k=Keyboard.current;if(k!=null&&k.f8Key.wasPressedThisFrame){retro=!retro;PlayerPrefs.SetInt("Colares.Retro36",retro?1:0);PlayerPrefs.Save();}
- if(k!=null&&k.f9Key.wasPressedThisFrame){analog=!analog;PlayerPrefs.SetInt("Colares.Analog38",analog?1:0);PlayerPrefs.Save();}
+ void Start(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
+ void Update(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;
  float desired=analog&&phenomena?Mathf.Clamp01(phenomena.SignalStrength):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
  if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
