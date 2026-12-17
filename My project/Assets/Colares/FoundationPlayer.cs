@@ -60,6 +60,7 @@ namespace Colares {
    if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
+   if(Time.timeScale<=0||!view||!view.enabled)return;
    GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC42.0");
    GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
    if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
