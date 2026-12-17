@@ -31,30 +31,41 @@ public sealed class VillageResident10 : MonoBehaviour {
  }
 }
 public sealed class VillageDialogue10 : MonoBehaviour {
- VillageResident10 active,nearest;
- float until;
- AudioSource voice;
- void StopVoice(){if(voice)voice.Stop();voice=null;}
- void OnDisable(){StopVoice();active=null;}
- void Speak(VillageResident10 n){StopVoice();if(!n)return;var clip=n.testimonyVoice;if(!clip){string key=n.residentName.Normalize(System.Text.NormalizationForm.FormD);var sb=new System.Text.StringBuilder();foreach(char ch in key)if(System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch)!=System.Globalization.UnicodeCategory.NonSpacingMark)sb.Append(ch);clip=Resources.Load<AudioClip>("Colares/Voices/"+sb.ToString().ToLowerInvariant().Replace(" ","_"));}if(!clip)return;voice=n.GetComponent<AudioSource>();if(!voice)voice=n.gameObject.AddComponent<AudioSource>();voice.playOnAwake=false;voice.loop=false;voice.spatialBlend=1;voice.minDistance=2;voice.maxDistance=12;voice.clip=clip;voice.Play();until=Time.unscaledTime+Mathf.Max(12,clip.length+1);}
+ public static VillageResident10 Speaking {get;private set;}
+ VillageResident10 nearest;
+ string[] lines;
+ int page;
+ float reveal;
+ bool choosing;
+ int choice;
+ void Close(){Speaking=null;lines=null;choosing=false;}
+ void OnDisable(){Close();}
+ void Open(VillageResident10 n){Speaking=n;page=0;reveal=0;choosing=false;choice=0;lines=new[]{"Boa noite. O que deseja saber?",n.testimony??"", "É tudo o que consigo lembrar."};}
  void Update(){
-  if(Time.timeScale<=0){if(voice&&voice.isPlaying)voice.Pause();return;}if(voice)voice.UnPause();var cam=Camera.main;nearest=null;if(cam==null){StopVoice();active=null;return;}
-  float best=3;
-  foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){
-   float d=Vector3.Distance(cam.transform.position,n.transform.position+Vector3.up*1.4f);
-   if(d<best&&Vector3.Dot(cam.transform.forward,(n.transform.position+Vector3.up*1.4f-cam.transform.position).normalized)>.55f){best=d;nearest=n;}
-  }
-  var k=Keyboard.current;
-  if(k!=null&&k.fKey.wasPressedThisFrame){active=nearest;until=Time.unscaledTime+12;Speak(active);}
-  if(Time.unscaledTime>until||active!=null&&Vector3.Distance(cam.transform.position,active.transform.position)>4){active=null;StopVoice();}
+ if(Time.timeScale<=0)return;
+ var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){Close();return;}
+ var k=Keyboard.current;
+ if(Speaking){
+ if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
+ if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=1-choice;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==1){Close();return;}choosing=false;page=1;reveal=0;}}return;}
+ reveal+=Time.deltaTime*38;
+ if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0){choosing=true;}else if(++page>=lines.Length)Close();else reveal=0;}return;
+ }
+ nearest=null;float best=3;
+ foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){Vector3 delta=n.transform.position+Vector3.up*1.4f-cam.transform.position;float d=delta.magnitude;if(d<best&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f){best=d;nearest=n;}}
+ if(nearest&&k!=null&&k.fKey.wasPressedThisFrame)Open(nearest);
  }
  void OnGUI(){
  if(Time.timeScale<=0)return;
-  if(active!=null){
-   float w=Mathf.Min(Screen.width-40,700);
-   GUILayout.BeginArea(new Rect((Screen.width-w)/2,Screen.height-145,w,125),GUI.skin.box);
-   GUILayout.Label(active.residentName);GUILayout.Label(active.testimony);GUILayout.EndArea();
-  }else if(nearest!=null)GUI.Label(new Rect(Screen.width/2-120,Screen.height*.65f,260,30),"F - Conversar com "+nearest.residentName);
+ if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"F - Conversar com "+nearest.residentName);return;}
+ float w=Mathf.Min(Screen.width-24,780),h=Mathf.Min(180,Screen.height*.4f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
+ var old=GUI.color;GUI.color=new Color(.045f,.05f,.04f,.96f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
+ var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
+ var name=new GUIStyle(style){fontStyle=FontStyle.Bold};name.normal.textColor=new Color(.85f,.72f,.43f);
+ GUI.Label(new Rect(rect.x+16,rect.y+8,w-32,32),Speaking.residentName.ToUpperInvariant(),name);
+ string body=choosing?(choice==0?"> ":"  ")+"O que você viu?\n"+(choice==1?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
+ GUI.Label(new Rect(rect.x+16,rect.y+42,w-32,h-70),body,style);
+ GUI.Label(new Rect(rect.x+16,rect.y+h-26,w-32,24),choosing?"Setas - Escolher | E - Confirmar":"E - Continuar | ESC - Sair");
  }
 }
 }
