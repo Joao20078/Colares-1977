@@ -53,7 +53,7 @@ namespace Colares {
   }
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
-   if(Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
+   if(Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
    if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
 
    bool externalMenu=menu!=null;
