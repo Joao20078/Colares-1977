@@ -18,11 +18,11 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool voicePaused,initialized;
  public bool Playing=>playing;
  float duration=14;
- readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL"};
- readonly int[] thresholds={0,2,4,6,8,10,12,14};
- readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigação continua no distrito norte.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório."};
+ readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
+ readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
+ readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigação continua no distrito norte.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório.","O relatório foi concluído. A origem dos fenômenos permanece em aberto."};
  void Start(){
- if(!gameplay)gameplay=Camera.main;
+ if(!gameplay){var player=FindFirstObjectByType<FoundationPlayer>();if(player)gameplay=player.GetComponentInChildren<Camera>();}
  if(!gameplay){enabled=false;return;}
  var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.targetTexture=null;cinematic.enabled=false;
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
@@ -31,7 +31,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
- if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!Inventory1202.IsOpen&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
@@ -40,7 +40,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(sequence==2){from=center+new Vector3(12,7,-14);to=center+new Vector3(19,4,-5);}
  if(sequence>=4){center=sequence==4?new Vector3(0,0,115):sequence==5?new Vector3(0,0,183):sequence==6?new Vector3(100,0,0):new Vector3(-12,0,115);from=center+new Vector3(-8,5,-12);to=center+new Vector3(-4,3,-6);}
  if(sequence==0){center=new Vector3(0,0,-55);from=new Vector3(-12,7,-78);to=new Vector3(-4,2.8f,-62);}
- if(sequence==7){center=new Vector3(-45,0,-32);from=new Vector3(-25,5,-38);to=new Vector3(-38,8,-42);}
+ if(sequence>=7){center=new Vector3(-45,0,-32);from=new Vector3(-25,5,-38);to=new Vector3(-38,8,-42);}
+ if(sequence==0&&elapsed>duration*.5f){center=new Vector3(-48,0,-32);from=new Vector3(-36,4,-40);to=new Vector3(-45,3,-36);t=Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-duration*.5f)/(duration*.5f)));}else if(sequence==0)t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/(duration*.5f)));if(sequence==8){from=new Vector3(-38,4,-42);to=new Vector3(-24,10,-49);}
  Vector3 mid=(from+to)*.5f+new Vector3(1.8f,.7f,-1.2f);
  Vector3 desired=Vector3.Lerp(Vector3.Lerp(from,mid,t),Vector3.Lerp(mid,to,t),t);
  Vector3 look=center+new Vector3(sequence==1||sequence==3?-45:0,2.4f+Mathf.Sin(t*Mathf.PI)*.6f,5);
@@ -51,7 +52,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  sequence=index;elapsed=0;shotInitialized=false;playing=true;duration=14;
- duration=index==0?24:index==7?26:16;
+ duration=index==0?30:index==8?24:index==7?18:14;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
@@ -74,10 +75,10 @@ public sealed class Cinematic15 : MonoBehaviour {
  GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
- GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
+ GUI.Label(new Rect(20,0,Screen.width-40,h),sequence==8?"EPÍLOGO":"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
  string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
  GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
- float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
+ if(sequence==0&&elapsed>3&&elapsed<9){var logo=new GUIStyle(chapterStyle){fontSize=Mathf.Clamp(Screen.height/12,28,72)};GUI.Label(new Rect(0,Screen.height*.35f,Screen.width,Screen.height*.2f),"COLARES — 1977",logo);}if(sequence==8&&elapsed>10){GUI.color=new Color(0,0,0,.92f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(20,Screen.height*.24f,Screen.width-40,70),"COLARES — 1977",chapterStyle);GUI.Label(new Rect(20,Screen.height*.40f,Screen.width-40,Screen.height*.35f),"Fim da investigação\n\nUma narrativa ficcional inspirada nos relatos de Colares, Pará.\nPersonagens e documentos do jogo são ficcionais.\n\nObrigado por jogar.",style);}float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(sequence==0){float cut=1-Mathf.Clamp01(Mathf.Abs(elapsed-duration*.5f)/.65f);fade=Mathf.Max(fade,cut);}if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
 }
 }
