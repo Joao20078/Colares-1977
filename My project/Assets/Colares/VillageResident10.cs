@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class VillageResident10 : MonoBehaviour {
  public string residentName;
+ public AudioClip testimonyVoice;
  [TextArea] public string testimony;
  public Vector3 destination;
  public Transform leftLeg,rightLeg,leftArm,rightArm;
@@ -32,18 +33,23 @@ public sealed class VillageResident10 : MonoBehaviour {
 public sealed class VillageDialogue10 : MonoBehaviour {
  VillageResident10 active,nearest;
  float until;
+ AudioSource voice;
+ void StopVoice(){if(voice)voice.Stop();voice=null;}
+ void OnDisable(){StopVoice();active=null;}
+ void Speak(VillageResident10 n){StopVoice();if(!n)return;var clip=n.testimonyVoice;if(!clip){string key=n.residentName.Normalize(System.Text.NormalizationForm.FormD);var sb=new System.Text.StringBuilder();foreach(char ch in key)if(System.Globalization.CharUnicodeInfo.GetUnicodeCategory(ch)!=System.Globalization.UnicodeCategory.NonSpacingMark)sb.Append(ch);clip=Resources.Load<AudioClip>("Colares/Voices/"+sb.ToString().ToLowerInvariant().Replace(" ","_"));}if(!clip)return;voice=n.GetComponent<AudioSource>();if(!voice)voice=n.gameObject.AddComponent<AudioSource>();voice.playOnAwake=false;voice.loop=false;voice.spatialBlend=1;voice.minDistance=2;voice.maxDistance=12;voice.clip=clip;voice.Play();until=Time.unscaledTime+Mathf.Max(12,clip.length+1);}
  void Update(){
-  var cam=Camera.main;nearest=null;if(cam==null)return;
+  if(Time.timeScale<=0){if(voice&&voice.isPlaying)voice.Pause();return;}if(voice)voice.UnPause();var cam=Camera.main;nearest=null;if(cam==null){StopVoice();active=null;return;}
   float best=3;
   foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){
    float d=Vector3.Distance(cam.transform.position,n.transform.position+Vector3.up*1.4f);
    if(d<best&&Vector3.Dot(cam.transform.forward,(n.transform.position+Vector3.up*1.4f-cam.transform.position).normalized)>.55f){best=d;nearest=n;}
   }
   var k=Keyboard.current;
-  if(k!=null&&k.fKey.wasPressedThisFrame){active=nearest;until=Time.unscaledTime+12;}
-  if(Time.unscaledTime>until||active!=null&&Vector3.Distance(cam.transform.position,active.transform.position)>4)active=null;
+  if(k!=null&&k.fKey.wasPressedThisFrame){active=nearest;until=Time.unscaledTime+12;Speak(active);}
+  if(Time.unscaledTime>until||active!=null&&Vector3.Distance(cam.transform.position,active.transform.position)>4){active=null;StopVoice();}
  }
  void OnGUI(){
+ if(Time.timeScale<=0)return;
   if(active!=null){
    float w=Mathf.Min(Screen.width-40,700);
    GUILayout.BeginArea(new Rect((Screen.width-w)/2,Screen.height-145,w,125),GUI.skin.box);
