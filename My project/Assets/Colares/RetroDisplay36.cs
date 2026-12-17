@@ -19,17 +19,17 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  void Start(){retro=PlayerPrefs.GetInt("Colares.Retro36",1)!=0;analog=PlayerPrefs.GetInt("Colares.Analog38",1)!=0;dithering=PlayerPrefs.GetInt("Colares.Dither",1)!=0;verticalResolution=PlayerPrefs.GetInt("Colares.RetroHeight",240);colorLevels=PlayerPrefs.GetInt("Colares.ColorLevels",31);analogStrength=PlayerPrefs.GetFloat("Colares.AnalogStrength",.65f);phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){var k=Keyboard.current;if(k!=null&&k.f8Key.wasPressedThisFrame){retro=!retro;PlayerPrefs.SetInt("Colares.Retro36",retro?1:0);PlayerPrefs.Save();}
  if(k!=null&&k.f9Key.wasPressedThisFrame){analog=!analog;PlayerPrefs.SetInt("Colares.Analog38",analog?1:0);PlayerPrefs.Save();}
- float desired=analog&&phenomena&&phenomena.apparition&&phenomena.apparition.gameObject.activeInHierarchy?1:0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*.5f);
- if(!retro){ReleaseCamera();return;}
+ float desired=analog&&phenomena?Mathf.Clamp01(phenomena.SignalStrength):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
+ if(!retro||!material){ReleaseCamera();return;}
  EnsurePresenter();
  var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){if(current&&current.isActiveAndEnabled)cam=current;else {ReleaseCamera();foreach(var c in Camera.allCameras)if(c!=presenter&&c.isActiveAndEnabled&&c.cameraType==CameraType.Game&&c.targetTexture==null){cam=c;break;}}}
  if(!cam||!cam.isActiveAndEnabled){ReleaseCamera();return;}
  int h=Mathf.Clamp(verticalResolution,120,720),w=Mathf.Max(1,Mathf.RoundToInt(h*Screen.width/(float)Mathf.Max(1,Screen.height)));
- if(current!=cam||w!=width||h!=height){ReleaseCamera();if(cam.targetTexture)return;target=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32);target.filterMode=FilterMode.Point;target.Create();current=cam;current.targetTexture=target;width=w;height=h;}
+ if(current!=cam||!target||!target.IsCreated()||w!=width||h!=height){ReleaseCamera();if(cam.targetTexture)return;target=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32);target.filterMode=FilterMode.Point;if(!target.Create()){Destroy(target);target=null;return;}current=cam;current.targetTexture=target;width=w;height=h;}
  if(presenter)presenter.enabled=target!=null;
  }
  void ReleaseCamera(){if(presenter)presenter.enabled=false;if(current&&current.targetTexture==target)current.targetTexture=null;current=null;if(target){target.Release();Destroy(target);target=null;}}
- void OnGUI(){if(!retro||!target||Event.current.type!=EventType.Repaint)return;int depth=GUI.depth;GUI.depth=10000;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.unscaledTime);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);GUI.depth=depth;}
+ void OnGUI(){if(!retro||!target||Event.current.type!=EventType.Repaint)return;int depth=GUI.depth;GUI.depth=10000;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);GUI.depth=depth;}
  void OnDisable(){ReleaseCamera();}
  void OnDestroy(){if(presenter)Destroy(presenter.gameObject);if(material)Destroy(material);}
 }
