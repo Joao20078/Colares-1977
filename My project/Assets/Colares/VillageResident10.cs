@@ -14,7 +14,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  void Start(){origin=transform.position;}
  void Update(){
   var cam=Camera.main;
-  bool near=cam!=null&&Vector3.Distance(cam.transform.position,transform.position)<3;
+  bool near=VillageDialogue10.Speaking==this||cam!=null&&Vector3.Distance(cam.transform.position,transform.position)<3;
   if(near||wait>0){wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
   Vector3 target=returning?origin:destination;
   Vector3 delta=target-transform.position;delta.y=0;
@@ -40,7 +40,23 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  int choice;
  void Close(){Speaking=null;lines=null;choosing=false;}
  void OnDisable(){Close();}
- void Open(VillageResident10 n){Speaking=n;page=0;reveal=0;choosing=false;choice=0;lines=new[]{"Boa noite. O que deseja saber?",n.testimony??"", "É tudo o que consigo lembrar."};}
+ string question="O que você viu?";
+ void Open(VillageResident10 n){
+ Speaking=n;page=0;reveal=0;choosing=false;choice=0;
+ var inv=FindFirstObjectByType<Investigation11>();int progress=inv?inv.collected:0;
+ string intro="Boa noite. O que deseja saber?",detail="É tudo o que consigo lembrar.",later="Continue anotando os relatos.";
+ question="O que você viu?";
+ switch(n.residentName){
+ case "Seu Bento":intro="Veio de Belém, rapaz? O rio anda estranho.";question="Como era a luz?";detail="Não ouvi motor nenhum. A luz parecia parar sobre a água.";later="Celina também anda preocupada. Procure por ela.";break;
+ case "Dona Celina":intro="Entre as casas, todos comentam a mesma coisa.";question="O que mudou nas noites?";detail="As pessoas fecham as janelas mais cedo. Ninguém sabe o que pensar.";later="Não confunda o que ouviu com o que conseguiu observar.";break;
+ case "Raimundo":intro="Estou tentando entender o defeito do meu rádio.";question="Quando perdeu o sinal?";detail="A estática começou de repente. Depois a transmissão voltou.";later="Compare os horários dos relatos com os seus registros.";break;
+ case "Luzia":intro="Você está fazendo perguntas sobre a capela?";question="O que aconteceu na capela?";detail="Não sei se foi a luz ou apenas a tempestade. Não quero inventar uma resposta.";later="Talvez os documentos antigos ajudem.";break;
+ case "Antonio":case "Antônio":intro="Não costumo sair pela floresta depois de escurecer.";question="O que havia entre as árvores?";detail="Foi um brilho distante. Não consegui distinguir sua forma.";later="O que vi não prova que era a mesma luz do rio.";break;
+ case "Francisca":intro="Um jornalista precisa ouvir antes de concluir.";question="Em quais relatos posso confiar?";detail="Bento fala do rio, Antônio da floresta. Não trate os dois relatos como se fossem iguais.";later="Escreva também aquilo que ainda não sabe.";break;
+ }
+ lines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};
+ }
+
  void Update(){
  if(Time.timeScale<=0)return;
  var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){Close();return;}
@@ -63,7 +79,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
  var name=new GUIStyle(style){fontStyle=FontStyle.Bold};name.normal.textColor=new Color(.85f,.72f,.43f);
  GUI.Label(new Rect(rect.x+16,rect.y+8,w-32,32),Speaking.residentName.ToUpperInvariant(),name);
- string body=choosing?(choice==0?"> ":"  ")+"O que você viu?\n"+(choice==1?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
+ string body=choosing?(choice==0?"> ":"  ")+question+"\n"+(choice==1?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
  GUI.Label(new Rect(rect.x+16,rect.y+42,w-32,h-70),body,style);
  GUI.Label(new Rect(rect.x+16,rect.y+h-26,w-32,24),choosing?"Setas - Escolher | E - Confirmar":"E - Continuar | ESC - Sair");
  }
