@@ -19,8 +19,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  public bool Playing=>playing;
  float duration=14;
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL"};
- readonly int[] thresholds={0,2,5,8,10,12,14,16};
- readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigação continua no distrito norte.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","O relatório está concluído. O mistério permanece."};
+ readonly int[] thresholds={0,2,4,6,8,10,12,14};
+ readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigação continua no distrito norte.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório."};
  void Start(){
  if(!gameplay)gameplay=Camera.main;
  if(!gameplay){enabled=false;return;}
@@ -31,7 +31,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
- if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!Inventory1202.IsOpen&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
@@ -75,7 +75,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
  GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: O relatório está pronto. As perguntas continuam.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
+ string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
  GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
  float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
