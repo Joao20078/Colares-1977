@@ -6,29 +6,32 @@ public sealed class Cinematic15 : MonoBehaviour {
  public Camera gameplay;
  public Vector3 villageCenter;
  Camera cinematic;
+ StoryExpansion19 expansion;
+ AudioListener cinematicListener;
  AudioListener listener;
  Behaviour[] suspended;
  bool[] states;
  bool playing,originalCamera,originalListener;
  int next,sequence;
  float elapsed;
- readonly int[] thresholds={0,2,5,8};
- readonly string[] captions={"COLARES, PARA | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A noite termina. As perguntas permanecem."};
+ readonly int[] thresholds={0,2,5,8,10,12,14,16};
+ readonly string[] captions={"COLARES, PARA | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigacao continua no distrito norte.","Os arquivos revelam relatos contraditorios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","O relatorio esta concluido. O misterio permanece."};
  void Start(){
  if(!gameplay)gameplay=Camera.main;
  if(!gameplay){enabled=false;return;}
  var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.enabled=false;
- listener=gameplay.GetComponent<AudioListener>();
+ listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
  }
  void Update(){
- if(!cinematic)return;
- if(!playing){if(next<thresholds.Length&&(next==0||investigation&&investigation.collected>=thresholds[next]))Begin(next++);return;}
- elapsed+=Time.unscaledDeltaTime;
+ if(!cinematic||Time.timeScale<=0)return;
+ if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/12));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
  Vector3 from=center+new Vector3(-16,8,-18),to=center+new Vector3(-9,4,-8);
  if(sequence==1||sequence==3){from=center+new Vector3(-25,6,-12);to=center+new Vector3(-38,4,0);}
  if(sequence==2){from=center+new Vector3(12,7,-14);to=center+new Vector3(19,4,-5);}
+ if(sequence>=4){center=sequence==4?new Vector3(0,0,115):sequence==5?new Vector3(0,0,183):sequence==6?new Vector3(100,0,0):new Vector3(-12,0,115);from=center+new Vector3(-8,5,-12);to=center+new Vector3(-4,3,-6);}
  cinematic.transform.position=Vector3.Lerp(from,to,t);
  cinematic.transform.LookAt(center+new Vector3(sequence==1||sequence==3?-45:0,3,5));
  var k=Keyboard.current;if(elapsed>=12||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
@@ -43,16 +46,16 @@ public sealed class Cinematic15 : MonoBehaviour {
  suspended=list.ToArray();states=new bool[suspended.Length];
  for(int i=0;i<suspended.Length;i++){states[i]=suspended[i].enabled;suspended[i].enabled=false;}
  cinematic.transform.SetPositionAndRotation(gameplay.transform.position,gameplay.transform.rotation);
- gameplay.enabled=false;cinematic.enabled=true;
+ gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
  }
  void Finish(){
  if(!playing)return;playing=false;
- if(cinematic)cinematic.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
+ if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }
  void OnDisable(){Finish();}
  void OnGUI(){
- if(!playing)return;
+ if(!playing||Time.timeScale<=0)return;
  float h=Screen.height*.12f;var old=GUI.color;GUI.color=Color.black;
  GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
