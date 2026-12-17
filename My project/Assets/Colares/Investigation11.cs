@@ -14,7 +14,7 @@ public sealed class Investigation11 : MonoBehaviour {
  readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
  void Start(){collected=0;}
  void Update(){
- if(Time.timeScale<=0||VillageDialogue10.Speaking)return;
+ if(Inventory1202.IsOpen||Time.timeScale<=0||VillageDialogue10.Speaking)return;
  var cam=Camera.main;selected=-1;
  if(cam!=null&&evidence!=null&&collected<evidence.Length&&evidence[collected]!=null){
  var delta=evidence[collected].position-cam.transform.position;
