@@ -13,9 +13,9 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  float dt=Time.deltaTime;if(dt<=0)return;elapsed+=dt;
  if(elapsed>=nextWeather){weatherTarget=Random.value<.35f?Random.Range(0f,.2f):Random.Range(.35f,1f);nextWeather=elapsed+Random.Range(45f,Mathf.Max(46,cycleSeconds*.5f));}
  intensity=Mathf.MoveTowards(intensity,weatherTarget,dt*.025f);windStrength=Mathf.Lerp(.15f,1f,intensity)*(.8f+.2f*Mathf.PerlinNoise(elapsed*.3f,0));
- cam=Camera.main;
+ cam=InteractionFocus120.View();if(!cam)cam=Camera.main;
  if(cam&&elapsed>=nextRoof){nextRoof=elapsed+.2f;indoors=Sheltered(cam.transform.position+Vector3.up*.15f);}
- if(rain){if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;var em=rain.emission;em.rateOverTime=indoors?0:intensity*850;var velocity=rain.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(windStrength*2.2f);velocity.z=new ParticleSystem.MinMaxCurve(windStrength*.7f);if(indoors&&rain.particleCount>0)rain.Clear();}
+ if(rain){var main=rain.main;main.maxParticles=3500;if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;var em=rain.emission;em.rateOverTime=indoors?0:intensity*1100;var velocity=rain.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(windStrength*3.1f);velocity.z=new ParticleSystem.MinMaxCurve(windStrength*.7f);if(indoors&&rain.particleCount>0)rain.Clear();}
  if(moon)moon.intensity=Mathf.Lerp(originalMoon,originalMoon*.45f,intensity);
  RenderSettings.fogStartDistance=Mathf.Lerp(originalFogStart,Mathf.Max(2,originalFogStart*.55f),intensity);RenderSettings.fogEndDistance=Mathf.Lerp(originalFogEnd,Mathf.Max(18,originalFogEnd*.65f),intensity);
  if(lightning){if(intensity>.78f&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*1.8f:0;}
