@@ -23,10 +23,10 @@ public static class RetroArchitecture35 {
  if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
  if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC35");
  string path=AssetDatabase.GenerateUniqueAssetPath(Folder+"/Colares_RC35.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);
- var cache=new Dictionary<string,Material>();var visited=new HashSet<Renderer>();int buildings=0;
+ var cache=new Dictionary<(Material,string),Material>();var visited=new HashSet<Renderer>();int buildings=0;
  foreach(var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)){
  if(t.gameObject.scene!=scene||!(t.name.StartsWith("Casa ")||t.name.StartsWith("Residencia norte")||t.name=="Posto de investigacao"||t.name=="Comercio local"||t.name=="Capela secundaria"))continue;buildings++;
- foreach(var rr in t.GetComponentsInChildren<MeshRenderer>(true)){if(!visited.Add(rr)||rr.GetComponentInParent<Colares.VillageResident10>())continue;var mats=rr.sharedMaterials;string kind=Kind(rr.name);for(int i=0;i<mats.Length;i++){var m=mats[i];if(!m||!m.shader||m.renderQueue>=3000)continue;string key=m.GetInstanceID()+kind;if(!cache.TryGetValue(key,out var retro)){retro=Surface(m,kind);cache.Add(key,retro);}mats[i]=retro;}rr.sharedMaterials=mats;}
+ foreach(var rr in t.GetComponentsInChildren<MeshRenderer>(true)){if(!visited.Add(rr)||rr.GetComponentInParent<Colares.VillageResident10>())continue;var mats=rr.sharedMaterials;string kind=Kind(rr.name);for(int i=0;i<mats.Length;i++){var m=mats[i];if(!m||!m.shader||m.renderQueue>=3000)continue;var key=(m,kind);if(!cache.TryGetValue(key,out var retro)){retro=Surface(m,kind);cache.Add(key,retro);}mats[i]=retro;}rr.sharedMaterials=mats;}
  }
  EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC35 buildings: "+buildings+" | renderers: "+visited.Count+" | materials: "+cache.Count+" | "+path);
  }
