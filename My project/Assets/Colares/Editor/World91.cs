@@ -1,0 +1,26 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+namespace Colares.EditorTools {
+public static class World91 {
+ const string Folder="Assets/Colares/Generated/RC91";
+ static Material Mat(string n,Color c){var p=Folder+"/"+n+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(p);if(m)return m;var s=Shader.Find("Universal Render Pipeline/Lit");if(!s)s=Shader.Find("Standard");m=new Material(s){color=c};AssetDatabase.CreateAsset(m,p);return m;}
+ static Transform Group(Transform p,string n){var t=new GameObject(n).transform;t.SetParent(p,false);return t;}
+ static void Box(Transform p,string n,Vector3 pos,Vector3 size,Material m,bool solid=false){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.SetParent(p,false);o.transform.localPosition=pos;o.transform.localScale=size;o.GetComponent<Renderer>().sharedMaterial=m;if(!solid)Object.DestroyImmediate(o.GetComponent<Collider>());}
+ static Mesh SaveMesh(string n,List<Vector3> v,List<int> t){string p=AssetDatabase.GenerateUniqueAssetPath(Folder+"/"+n+".asset");var m=new Mesh();m.SetVertices(v);m.SetTriangles(t,0);m.RecalculateNormals();m.RecalculateBounds();AssetDatabase.CreateAsset(m,p);return m;}
+ static void MeshPart(Transform p,string n,Mesh m,Material mat){var o=Group(p,n);o.gameObject.AddComponent<MeshFilter>().sharedMesh=m;o.gameObject.AddComponent<MeshRenderer>().sharedMaterial=mat;}
+ [MenuItem("Colares/RC91.0 - Repair Houses and Waterfront")]
+ public static void Run(){var scene=SceneManager.GetActiveScene();if(!GameObject.Find("Village homes")||string.IsNullOrEmpty(scene.path))return;if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC91");var path=AssetDatabase.GenerateUniqueAssetPath(Folder+"/Colares_RC91.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);
+ var wood=Mat("Warm weathered wood",new Color(.43f,.31f,.21f));var trim=Mat("Door trim",new Color(.26f,.18f,.11f));var brass=Mat("Brass",new Color(.55f,.39f,.18f));var grass=Mat("Village grass",new Color(.23f,.38f,.13f));var boat=Mat("Canoe timber",new Color(.48f,.32f,.18f));
+ var homes=GameObject.Find("Village homes").transform;var rng=new System.Random(1977);
+ foreach(Transform h in homes){if(!h.name.StartsWith("Casa ")||h.Find("RC91 House repairs"))continue;var g=Group(h,"RC91 House repairs");
+ for(int side=-1;side<=1;side+=2){for(int i=0;i<17;i++){float x=(i-8)*.4f;float top=4.81f-Mathf.Abs(x)*.466f;float height=top-3.3f;if(height>.03f)Box(g,"Gable board",new Vector3(x,3.3f+height*.5f,side*2.95f),new Vector3(.405f,height,.15f),wood,true);}}
+ Box(g,"Door jamb L",new Vector3(-.86f,1.89f,-3.02f),new Vector3(.12f,2.25f,.2f),trim,true);Box(g,"Door jamb R",new Vector3(.86f,1.89f,-3.02f),new Vector3(.12f,2.25f,.2f),trim,true);
+ var hinge=Group(g,"Door hinge");hinge.localPosition=new Vector3(-.79f,.77f,-3.03f);hinge.gameObject.AddComponent<Colares.HouseDoor91>();Box(hinge,"Door",new Vector3(.79f,1.08f,0),new Vector3(1.58f,2.16f,.12f),wood,true);for(int i=0;i<5;i++)Box(hinge,"Door board seam",new Vector3(.16f+i*.31f,1.08f,-.07f),new Vector3(.018f,2.12f,.018f),trim);Box(hinge,"Handle",new Vector3(1.43f,1.04f,-.12f),new Vector3(.11f,.07f,.12f),brass,true);
+ var v=new List<Vector3>();var t=new List<int>();for(int i=0;i<380;i++){float x=(float)rng.NextDouble()*15-7.5f,z=(float)rng.NextDouble()*15-7.5f;if(Mathf.Abs(x)<3.9f&&z>-6.5f&&z<3.8f||Mathf.Abs(x)<1.6f&&z<0)continue;var w=h.TransformPoint(new Vector3(x,0,z));if(!Physics.Raycast(w+Vector3.up*2,Vector3.down,out RaycastHit hit,4f)||hit.normal.y<.8f)continue;string n=hit.collider.name.ToLowerInvariant();if(!(n.Contains("terrain")||n.Contains("land")||n.Contains("ground"))||n.Contains("road"))continue;var p=g.InverseTransformPoint(hit.point);for(int j=0;j<5;j++){float a=j*1.256f;var d=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));float height=.16f+(float)rng.NextDouble()*.32f;int k=v.Count;v.Add(p-d*.035f);v.Add(p+d*.035f);v.Add(p+Vector3.up*height+d*.13f);v.Add(v[k]);v.Add(v[k+1]);v.Add(v[k+2]);t.AddRange(new[]{k,k+1,k+2,k+5,k+4,k+3});}}if(v.Count>0)MeshPart(g,"Grass clusters",SaveMesh("Grass",v,t),grass);}
+ var waterfront=GameObject.Find("RC07 Waterfront");if(waterfront)foreach(Transform b in waterfront.transform){if(!b.name.StartsWith("Fishing canoe")||b.Find("RC91 Boat details"))continue;var g=Group(b,"RC91 Boat details");var hull=b.Find("Curved wooden hull");if(hull){var rr=hull.GetComponent<Renderer>();if(rr)rr.sharedMaterial=boat;}for(int side=-1;side<=1;side+=2)for(int i=0;i<24;i++){float f=(i+.5f)/24f;float z=(f-.5f)*5.4f;float x=side*.68f*Mathf.Pow(Mathf.Max(.025f,Mathf.Sin(f*Mathf.PI)),.65f);float y=Mathf.Pow(Mathf.Abs(f-.5f)*2,3)*.24f;Box(g,"Gunwale segment",new Vector3(x,y+.04f,z),new Vector3(.095f,.11f,.28f),trim);}for(int i=-5;i<=5;i++){float z=i*.35f;float width=1.0f*Mathf.Sqrt(Mathf.Max(.1f,1-z*z/7.29f));Box(g,"Floor plank",new Vector3(0,-.25f,z),new Vector3(width,.045f,.32f),wood);} }
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC91 saved "+path);}
+}
+}
