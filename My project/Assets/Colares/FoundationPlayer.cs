@@ -37,7 +37,7 @@ namespace Colares {
   }
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
-   if(VillageDialogue10.Speaking){velocity=Vector3.zero;return;}
+   var inv=FindFirstObjectByType<Investigation11>();if(VillageDialogue10.Speaking||(inv&&inv.JournalOpen)){velocity=Vector3.zero;return;}
    if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
    if(heldVisual)heldVisual.gameObject.SetActive(torch&&torch.enabled);
    bool externalMenu=FindFirstObjectByType<Menu16>()!=null;
@@ -64,8 +64,9 @@ namespace Colares {
   }
   void OnGUI(){
    if(Time.timeScale<=0||!view||!view.enabled)return;
-   GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC45.1 | L: Lanterna");
-   GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
+   if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
+   GUI.Label(new Rect(20,Screen.height-34,600,28),"L: Lanterna | P: Fotografar | O: Álbum");
+   if(!FindFirstObjectByType<Investigation11>())GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
    if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
    if(paused){GUI.Box(new Rect(Screen.width/2-120,Screen.height/2-55,240,110),"Pausado");if(GUI.Button(new Rect(Screen.width/2-90,Screen.height/2,180,35),"Continuar")){paused=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}}
