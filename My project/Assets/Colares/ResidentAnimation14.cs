@@ -23,7 +23,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  Vector3 displacement=transform.position-previous;previous=transform.position;displacement.y=0;
  float speed=displacement.magnitude/dt;if(speed>8)speed=0;
  float poseDt=dt;poseClock+=dt;
- if(!voice)voice=GetComponent<AudioSource>();talkBlend=Mathf.MoveTowards(talkBlend,voice&&voice.isPlaying?1:0,poseDt*3);
+ if(!voice)voice=GetComponent<AudioSource>();talkBlend=Mathf.MoveTowards(talkBlend,VillageDialogue10.Speaking==resident?1:0,poseDt*3);
  filteredSpeed=Mathf.Lerp(filteredSpeed,speed,1-Mathf.Exp(-poseDt*9));
  blend=Mathf.MoveTowards(blend,Mathf.Clamp01(filteredSpeed/.75f),poseDt*3.5f);
  phase=Mathf.Repeat(phase+poseDt*filteredSpeed*8,Mathf.PI*2);
