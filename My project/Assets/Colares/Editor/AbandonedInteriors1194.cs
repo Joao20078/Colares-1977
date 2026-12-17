@@ -18,3 +18,5 @@ public static class AbandonedInteriors1194 {
  for(int i=0;i<5;i++){var sheet=Part(g,"Discarded paper",new Vector3(-2.2f+i*.16f,.252f,-2.6f+(i%2)*.22f),new Vector3(.17f,.009f,.23f),paper);sheet.localRotation=Quaternion.Euler(0,i*37,0);}count++;}
  EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC119.4 decorated "+count+" sites: "+path);}
 }
+
+}
