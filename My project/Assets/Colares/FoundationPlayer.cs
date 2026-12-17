@@ -52,7 +52,7 @@ namespace Colares {
   }
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
-   if(VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
+   if(Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
    if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
 
    bool externalMenu=menu!=null;
@@ -90,7 +90,7 @@ namespace Colares {
    if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
-   if(Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
+   if(Inventory1202.IsOpen||Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
    if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}GUI.Label(new Rect(20,Screen.height-34,600,28),"L: Lanterna | P: Fotografar | O: Álbum");
    if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
