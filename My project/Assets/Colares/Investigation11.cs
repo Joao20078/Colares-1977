@@ -22,14 +22,14 @@ public sealed class Investigation11 : MonoBehaviour {
  }
  var k=Keyboard.current;if(k==null)return;
  if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;Cursor.lockState=journal?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=journal;}
- if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;selected=-1;noticeUntil=Time.unscaledTime+4;}
+ if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;PlayerPrefs.SetInt("Colares.Progress",collected);PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
  if(Time.timeScale<=0)return;
  if(evidence==null||titles==null||descriptions==null)return;
  int total=Mathf.Min(evidence.Length,Mathf.Min(titles.Length,descriptions.Length));
  int chapter=Mathf.Min(collected/2,chapters.Length-1);
- if(!journal&&!VillageDialogue10.Speaking){
+ if(!journal&&!VillageDialogue10.Speaking&&collected<total){
  GUILayout.BeginArea(new Rect(12,12,Mathf.Min(500,Screen.width-24),85));
  GUILayout.Label(chapters[chapter]);GUILayout.Label(collected<total?"Investigue: "+titles[collected]:"Investigacao inicial concluida.");GUILayout.Label("Evidencias: "+collected+"/"+total+" | TAB: caderno");GUILayout.EndArea();}
  if(selected>=0&&!journal)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"G - Recolher evidencia");
