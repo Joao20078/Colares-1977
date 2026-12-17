@@ -1,0 +1,23 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+namespace Colares.EditorTools {
+public static class Abandoned1191 {
+ const string Folder="Assets/Colares/Generated/RC1191";
+ static Material Mat(string n,Color c,string tex){var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.color=c;if(tex!=null)m.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Colares/Art/Textures/"+tex+".png");AssetDatabase.CreateAsset(m,AssetDatabase.GenerateUniqueAssetPath(Folder+"/"+n+".mat"));return m;}
+ static Transform Box(Transform p,string n,Vector3 pos,Vector3 size,Material mat){var g=GameObject.CreatePrimitive(PrimitiveType.Cube);g.name=n;g.transform.SetParent(p,false);g.transform.localPosition=pos;g.transform.localScale=size;g.GetComponent<Renderer>().sharedMaterial=mat;Object.DestroyImmediate(g.GetComponent<Collider>());return g.transform;}
+ [MenuItem("Colares/RC119.1 - Abandoned Architecture Remastered")]
+ public static void Run(){var scene=SceneManager.GetActiveScene();var site=GameObject.Find("RC119 Abandoned locations");if(!site||site.transform.childCount==0||string.IsNullOrEmpty(scene.path)||!Shader.Find("Universal Render Pipeline/Lit")){Debug.LogError("Generate RC119 locations first.");return;}if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC1191");var path=AssetDatabase.GenerateUniqueAssetPath(Folder+"/Colares_RC1191.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);site=GameObject.Find("RC119 Abandoned locations");var wood=Mat("Weathered timber",new Color(.49f,.4f,.29f),"Wood_Aged");var dark=Mat("Dark rotten timber",new Color(.29f,.24f,.18f),"Wood_Aged");var rust=Mat("Rust trim",new Color(.48f,.34f,.25f),"Roof_RustedMetal");var moss=Mat("Moss",new Color(.22f,.32f,.13f),null);var rng=new System.Random(1191);int count=0;
+ foreach(Transform h in site.transform){var old=h.Find("RC1191 Decay");if(old)Object.DestroyImmediate(old.gameObject);var root=new GameObject("RC1191 Decay").transform;root.SetParent(h,false);
+ foreach(float side in new[]{-1f,1f}){for(int i=0;i<7;i++){float x=side*(1.02f+i*.28f);var board=Box(root,"Weathered facade board",new Vector3(x,1.58f,-3.59f),new Vector3(.25f,2.9f,.035f),i%3==0?dark:wood);board.localRotation=Quaternion.Euler(0,0,(float)(rng.NextDouble()-.5)*.6f);}Box(root,"Door jamb",new Vector3(side*.94f,1.35f,-3.63f),new Vector3(.13f,2.25f,.13f),dark);for(int i=0;i<22;i++){float z=-3.4f+i*.32f;Box(root,"Side plank seam",new Vector3(side*3.09f,1.6f,z),new Vector3(.025f,2.9f,.035f),dark);}for(int i=0;i<8;i++){float z=-3.5f+i;Box(root,"Roof edge weathering",new Vector3(side*3.23f,3.07f,z),new Vector3(.12f,.1f,.85f),rust);}}
+ Box(root,"Door header",new Vector3(0,2.48f,-3.63f),new Vector3(2.05f,.16f,.15f),dark);
+ // Close the triangular gable openings without changing original collision.
+ var vertices=new[]{new Vector3(-3.2f,3.05f,0),new Vector3(3.2f,3.05f,0),new Vector3(0,4.15f,0),new Vector3(-3.2f,3.05f,0),new Vector3(3.2f,3.05f,0),new Vector3(0,4.15f,0)};var mesh=new Mesh();mesh.vertices=vertices;mesh.uv=new[]{Vector2.zero,Vector2.right,new Vector2(.5f,1),Vector2.zero,Vector2.right,new Vector2(.5f,1)};mesh.triangles=new[]{0,1,2,3,5,4};mesh.RecalculateNormals();AssetDatabase.CreateAsset(mesh,AssetDatabase.GenerateUniqueAssetPath(Folder+"/Gable.asset"));foreach(float z in new[]{-3.51f,3.51f}){var g=new GameObject("Weathered gable");g.transform.SetParent(root,false);g.transform.localPosition=new Vector3(0,0,z);g.AddComponent<MeshFilter>().sharedMesh=mesh;g.AddComponent<MeshRenderer>().sharedMaterial=wood;}
+ for(int i=0;i<18;i++){float s=i%2==0?-1:1;float z=-3.2f+(float)rng.NextDouble()*6.4f;float y=.2f+(float)rng.NextDouble()*.8f;Box(root,"Moss patch",new Vector3(s*3.105f,y,z),new Vector3(.035f,.15f+(float)rng.NextDouble()*.35f,.18f),moss);}
+ if(h.name=="Forgotten chapel"){Box(root,"Chapel cross upright",new Vector3(0,4.38f,-3.55f),new Vector3(.13f,.75f,.13f),dark);Box(root,"Chapel cross arm",new Vector3(0,4.48f,-3.55f),new Vector3(.48f,.12f,.13f),dark);}else if(h.name=="Observation outpost"){Box(root,"Old sign board",new Vector3(0,2.72f,-3.65f),new Vector3(1.45f,.28f,.08f),wood);}else{var b=Box(root,"Loose board beside entrance",new Vector3(1.48f,.75f,-3.82f),new Vector3(.22f,1.5f,.08f),dark);b.localRotation=Quaternion.Euler(12,0,-9);}
+ count++;}
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC119.1 detailed "+count+" locations: "+path);}
+}
+}
