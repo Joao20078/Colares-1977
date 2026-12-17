@@ -18,11 +18,23 @@ namespace Colares {
   public float walkSpeed=3,runSpeed=5,acceleration=12;
   [Range(0,1)] public float cameraMotion=.35f;
   Vector3 velocity,viewRest;float gait;
-  Transform heldVisual;Light torch;
+  Transform heldVisual,cameraVisual;Light torch;
+ float equip,photoEquip;Vector2 sway;
+ readonly System.Collections.Generic.List<Material> equipmentMaterials=new System.Collections.Generic.List<Material>();
  Investigation11 investigation; StoryExpansion19 expansion; Menu16 menu; PhotoArchive45 photoArchive; Phenomena12 phenomena;
-  void BuildView(){if(!view)return;viewRest=view.transform.localPosition;heldVisual=new GameObject("RC42 Flashlight model").transform;heldVisual.SetParent(view.transform,false);heldVisual.localPosition=new Vector3(.23f,-.23f,.48f);var shader=Shader.Find("Universal Render Pipeline/Lit");if(!shader)shader=Shader.Find("Standard");if(!shader)return;var body=new Material(shader){color=new Color(.12f,.13f,.12f)};var skin=new Material(shader){color=new Color(.52f,.36f,.24f)};Part("Sleeve",new Vector3(.05f,-.12f,-.12f),new Vector3(.13f,.15f,.34f),body);Part("Hand",new Vector3(0,-.025f,0),new Vector3(.10f,.09f,.15f),skin);Part("Torch body",new Vector3(0,.035f,.05f),new Vector3(.075f,.075f,.22f),body);Part("Torch head",new Vector3(0,.035f,.17f),new Vector3(.11f,.11f,.065f),body);}
-  void Part(string n,Vector3 p,Vector3 s,Material m){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.SetParent(heldVisual,false);o.transform.localPosition=p;o.transform.localScale=s;var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
-  void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);}
+  Material EquipmentMaterial(Shader shader,Color color){var m=new Material(shader){color=color};equipmentMaterials.Add(m);return m;}
+  void BuildView(){if(!view)return;viewRest=view.transform.localPosition;var shader=Shader.Find("Universal Render Pipeline/Lit");if(!shader)shader=Shader.Find("Standard");if(!shader)return;
+  var body=EquipmentMaterial(shader,new Color(.12f,.13f,.12f));var skin=EquipmentMaterial(shader,new Color(.52f,.36f,.24f));var metal=EquipmentMaterial(shader,new Color(.36f,.37f,.34f));var glass=EquipmentMaterial(shader,new Color(.12f,.22f,.25f));var sleeve=EquipmentMaterial(shader,new Color(.31f,.27f,.19f));
+  heldVisual=new GameObject("RC53 Flashlight").transform;heldVisual.SetParent(view.transform,false);heldVisual.localPosition=new Vector3(.23f,-.65f,.48f);
+  Part(heldVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(.05f,-.12f,-.12f),new Vector3(.12f,.17f,.12f),sleeve,90);Part(heldVisual,"Hand",PrimitiveType.Cube,new Vector3(0,-.025f,0),new Vector3(.10f,.09f,.15f),skin);
+  Part(heldVisual,"Torch barrel",PrimitiveType.Cylinder,new Vector3(0,.035f,.05f),new Vector3(.075f,.11f,.075f),body,90);Part(heldVisual,"Torch bezel",PrimitiveType.Cylinder,new Vector3(0,.035f,.17f),new Vector3(.115f,.035f,.115f),metal,90);Part(heldVisual,"Lens",PrimitiveType.Cylinder,new Vector3(0,.035f,.208f),new Vector3(.09f,.006f,.09f),glass,90);
+  cameraVisual=new GameObject("RC53 Film camera").transform;cameraVisual.SetParent(view.transform,false);cameraVisual.localPosition=new Vector3(0,-.65f,.45f);
+  Part(cameraVisual,"Camera body",PrimitiveType.Cube,Vector3.zero,new Vector3(.24f,.15f,.09f),body);Part(cameraVisual,"Top plate",PrimitiveType.Cube,new Vector3(0,.075f,0),new Vector3(.24f,.035f,.09f),metal);Part(cameraVisual,"Lens barrel",PrimitiveType.Cylinder,new Vector3(0,0,.08f),new Vector3(.11f,.045f,.11f),body,90);Part(cameraVisual,"Lens glass",PrimitiveType.Cylinder,new Vector3(0,0,.13f),new Vector3(.085f,.005f,.085f),glass,90);Part(cameraVisual,"Shutter",PrimitiveType.Cylinder,new Vector3(.08f,.10f,0),new Vector3(.03f,.008f,.03f),metal);
+  for(int s=-1;s<=1;s+=2){Part(cameraVisual,"Hand",PrimitiveType.Cube,new Vector3(s*.13f,-.045f,-.015f),new Vector3(.065f,.095f,.11f),skin);Part(cameraVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(s*.14f,-.12f,-.12f),new Vector3(.10f,.14f,.10f),sleeve,90);}
+  cameraVisual.gameObject.SetActive(false);}
+  void Part(Transform root,string n,PrimitiveType type,Vector3 p,Vector3 s,Material m,float angle=0){var o=GameObject.CreatePrimitive(type);o.name=n;o.transform.SetParent(root,false);o.transform.localPosition=p;o.transform.localScale=s;o.transform.localRotation=Quaternion.Euler(angle,0,0);var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
+  void OnDestroy(){foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);}
+  void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);}
   void Start(){
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
@@ -41,7 +53,7 @@ namespace Colares {
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
    if(VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)){velocity=Vector3.zero;return;}
    if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
-   if(heldVisual)heldVisual.gameObject.SetActive(torch&&torch.enabled);
+
    bool externalMenu=menu!=null;
    if(!externalMenu&&k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
    if(paused)return;
@@ -56,7 +68,12 @@ namespace Colares {
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
    gait+=Time.deltaTime*velocity.magnitude*3;
    if(view)view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+new Vector3(Mathf.Sin(gait)*.018f,Mathf.Sin(gait*2)*.025f,0)*motion*cameraMotion,Time.deltaTime*12);
-   if(heldVisual)heldVisual.localPosition=new Vector3(.23f+Mathf.Sin(gait)*.012f*motion,-.23f+Mathf.Cos(gait*2)*.014f*motion,.48f);
+   bool takingPhoto=photoArchive&&photoArchive.Aiming;
+   equip=Mathf.MoveTowards(equip,torch&&torch.enabled&&!takingPhoto?1:0,Time.deltaTime*4);
+   photoEquip=Mathf.MoveTowards(photoEquip,takingPhoto?1:0,Time.deltaTime*4);
+   sway=Vector2.Lerp(sway,Vector2.ClampMagnitude(d*.012f,.035f),Time.deltaTime*9);
+   if(heldVisual){heldVisual.gameObject.SetActive(equip>.01f);heldVisual.localPosition=new Vector3(.23f+Mathf.Sin(gait)*.012f*motion-sway.x,Mathf.Lerp(-.65f,-.23f,equip)+Mathf.Cos(gait*2)*.014f*motion-sway.y,.48f);heldVisual.localRotation=Quaternion.Euler(sway.y*100,sway.x*100,0);}
+   if(cameraVisual){cameraVisual.gameObject.SetActive(photoEquip>.01f);cameraVisual.localPosition=new Vector3(-sway.x,Mathf.Lerp(-.65f,-.22f,photoEquip)-sway.y,.45f);}
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
    controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);
