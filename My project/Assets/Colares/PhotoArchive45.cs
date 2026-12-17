@@ -10,11 +10,13 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  bool aiming,album,busy;int selected;
  readonly List<string> files=new List<string>();
  Texture2D preview;
+ public bool AlbumOpen=>album;
+ Investigation11 investigation;
  string Folder=>Path.Combine(Application.persistentDataPath,"Photographs");
- void Start(){Refresh();}
+ void Start(){investigation=FindFirstObjectByType<Investigation11>();}
  void Refresh(){files.Clear();if(Directory.Exists(Folder)){files.AddRange(Directory.GetFiles(Folder,"*.png"));files.Sort();files.Reverse();}selected=0;LoadPreview();}
  void LoadPreview(){if(preview)Destroy(preview);preview=null;if(files.Count==0)return;try{preview=new Texture2D(2,2);if(!preview.LoadImage(File.ReadAllBytes(files[selected]))) {Destroy(preview);preview=null;}}catch(System.Exception e){Debug.LogWarning(e.Message);}}
- void Update(){if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking){aiming=false;album=false;return;}var k=Keyboard.current;if(k==null)return;var inv=FindFirstObjectByType<Investigation11>();if(inv&&inv.JournalOpen){aiming=false;album=false;return;}
+ void Update(){if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking){aiming=false;album=false;return;}var k=Keyboard.current;if(k==null)return;if(investigation&&investigation.JournalOpen){aiming=false;album=false;return;}
  if(k.oKey.wasPressedThisFrame){album=!album;aiming=false;if(album)Refresh();}
  if(album){if(files.Count>0&&(k.leftArrowKey.wasPressedThisFrame||k.rightArrowKey.wasPressedThisFrame)){selected=(selected+(k.rightArrowKey.wasPressedThisFrame?1:files.Count-1))%files.Count;LoadPreview();}return;}
  if(k.pKey.wasPressedThisFrame)aiming=!aiming;
@@ -25,7 +27,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  if(album){GUI.Box(new Rect(15,15,Screen.width-30,Screen.height-30),"ARQUIVO FOTOGRÁFICO | O - Fechar");if(preview){GUI.DrawTexture(new Rect(40,60,Screen.width-80,Screen.height-145),preview,ScaleMode.ScaleToFit);GUI.Label(new Rect(40,Screen.height-65,Screen.width-80,30),(selected+1)+" / "+files.Count+" | Setas: navegar");}else GUI.Label(new Rect(40,65,400,30),"Nenhuma fotografia arquivada.");}
  else if(aiming){float w=Screen.width*.65f,h=Screen.height*.65f,x=(Screen.width-w)/2,y=(Screen.height-h)/2;GUI.Box(new Rect(x,y,w,h),"");GUI.Label(new Rect(x+12,y+12,w-24,30),"VISOR | Clique esquerdo: fotografar | P: guardar");GUI.Label(new Rect(Screen.width/2-8,Screen.height/2-12,30,30),"+");}
  if(Time.time<notice)GUI.Label(new Rect(20,Screen.height-80,Screen.width-40,30),message);GUI.depth=depth;}
- void OnDisable(){aiming=false;album=false;busy=false;}
+ void OnDisable(){StopAllCoroutines();aiming=false;album=false;busy=false;if(preview)Destroy(preview);preview=null;}
  void OnDestroy(){if(preview)Destroy(preview);}
 }
 }
