@@ -1,0 +1,23 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+namespace Colares.EditorTools {
+public static class Expansion57 {
+ const string Folder="Assets/Colares/Generated/RC57";
+ static Material Mat(string n,Color c){var path=Folder+"/"+n+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(m)return m;var s=Shader.Find("Universal Render Pipeline/Lit");if(!s)s=Shader.Find("Standard");m=new Material(s){color=c};m.SetFloat("_Smoothness",.04f);AssetDatabase.CreateAsset(m,path);return m;}
+ static Transform Group(Transform p,string n,Vector3 pos){var o=new GameObject(n).transform;o.SetParent(p,false);o.localPosition=pos;return o;}
+ static GameObject Box(Transform p,string n,Vector3 pos,Vector3 size,Material m,bool visible=true){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.SetParent(p,false);o.transform.localPosition=pos;o.transform.localScale=size;o.GetComponent<Renderer>().sharedMaterial=m;o.GetComponent<Renderer>().enabled=visible;return o;}
+ static void Cabin(Transform root,string name,Vector3 pos,float w,float d,Material wood,Material roof){var t=Group(root,name,pos);Box(t,"Floor",new Vector3(0,.1f,0),new Vector3(w,.2f,d),wood);Box(t,"Back wall",new Vector3(0,1.5f,d/2),new Vector3(w,3,.15f),wood);foreach(int s in new[]{-1,1}){Box(t,"Side wall",new Vector3(s*w/2,1.5f,0),new Vector3(.15f,3,d),wood);Box(t,"Front wall",new Vector3(s*(w+1.6f)/4,1.5f,-d/2),new Vector3((w-1.6f)/2,3,.15f),wood);var r=Box(t,"Roof",new Vector3(s*w/4,3.35f,0),new Vector3(w*.56f,.15f,d+.8f),roof);r.transform.localRotation=Quaternion.Euler(0,0,-s*18);}Box(t,"Lintel",new Vector3(0,2.75f,-d/2),new Vector3(1.6f,.5f,.15f),wood);Box(t,"Step",new Vector3(0,.05f,-d/2-.3f),new Vector3(1.7f,.1f,.6f),wood);Box(t,"Work bench",new Vector3(1,.65f,1),new Vector3(1.4f,1.3f,.65f),wood);}
+ [MenuItem("Colares/RC57.0 - Expand Northern Trails")]
+ public static void Upgrade(){if(EditorApplication.isPlayingOrWillChangePlaymode)return;var scene=SceneManager.GetActiveScene();if(string.IsNullOrEmpty(scene.path)||!GameObject.Find("RC18 World Expansion")){Debug.LogError("RC18 expansion required.");return;}if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC57");var path=AssetDatabase.GenerateUniqueAssetPath(Folder+"/Colares_RC57.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);var old=GameObject.Find("RC57 Northern trails");if(old)Object.DestroyImmediate(old);var root=Group(null,"RC57 Northern trails",Vector3.zero);var soil=Mat("Forest soil",new Color(.19f,.16f,.11f));var trail=Mat("Dirt trail",new Color(.32f,.25f,.16f));var wood=Mat("Old wood",new Color(.31f,.22f,.13f));var roof=Mat("Roof",new Color(.25f,.22f,.19f));var leaves=Mat("Forest green",new Color(.09f,.22f,.12f));
+ var north=GameObject.Find("RC18 World Expansion").transform.Find("North boundary");if(north)north.gameObject.SetActive(false);
+ Box(root,"Northern extension terrain",new Vector3(0,-.55f,240),new Vector3(110,1,80),soil);
+ Box(root,"Main trail",new Vector3(0,.015f,240),new Vector3(3,.08f,80),trail);
+ Box(root,"Warehouse trail",new Vector3(-13,.015f,238),new Vector3(26,.08f,3),trail);
+ Cabin(root,"Armazem abandonado",new Vector3(-26,0,244),10,9,wood,roof);Cabin(root,"Residencia isolada A",new Vector3(22,0,220),6,6,wood,roof);Cabin(root,"Residencia isolada B",new Vector3(24,0,265),6,6,wood,roof);
+ var rng=new System.Random(197757);int count=0;for(int i=0;i<160;i++){float x=-51+(float)rng.NextDouble()*102,z=204+(float)rng.NextDouble()*72;if(Mathf.Abs(x)<4||Mathf.Abs(z-238)<3||Mathf.Abs(x+26)<8&&Mathf.Abs(z-244)<8||Mathf.Abs(x-22)<7&&Mathf.Abs(z-220)<7||Mathf.Abs(x-24)<7&&Mathf.Abs(z-265)<7)continue;float h=4+(float)rng.NextDouble()*4;var tree=Group(root,"Forest tree",new Vector3(x,0,z));Box(tree,"Trunk",new Vector3(0,h/2,0),new Vector3(.3f,h,.3f),wood);var crown=GameObject.CreatePrimitive(PrimitiveType.Sphere);crown.name="Canopy";crown.transform.SetParent(tree,false);crown.transform.localPosition=new Vector3(0,h,0);crown.transform.localScale=new Vector3(3.6f,2.5f,3.6f);crown.GetComponent<Renderer>().sharedMaterial=leaves;Object.DestroyImmediate(crown.GetComponent<Collider>());count++;}
+ Box(root,"Northern boundary",new Vector3(0,2,280),new Vector3(110,5,.5f),soil,false);foreach(int s in new[]{-1,1})Box(root,"Side boundary",new Vector3(s*55,2,240),new Vector3(.5f,5,80),soil,false);
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC57: 8800 square metres added; trees: "+count+" | "+path);}
+}
+}
