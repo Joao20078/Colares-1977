@@ -10,18 +10,26 @@ public sealed class VillageResident10 : MonoBehaviour {
  public float speed=.8f;
  Vector3 origin;
  bool returning;
- float phase,wait;
- void Start(){origin=transform.position;}
+ float phase,wait,groundOffset;
+ AtmosphericWeather26 weather;
+ float routineSpeed=1;
+ void Start(){origin=transform.position;weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);routineSpeed=Random.Range(.75f,1.15f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
  void Update(){
+  if(Time.timeScale<=0)return;
   var cam=Camera.main;
   bool near=VillageDialogue10.Speaking==this||cam!=null&&Vector3.Distance(cam.transform.position,transform.position)<3;
-  if(near||wait>0){wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
-  Vector3 target=returning?origin:destination;
+  if(near||wait>0||speed<=.05f){if(near&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
+  bool rain=weather&&weather.intensity>.7f;
+  Vector3 target=returning||rain?origin:destination;
   Vector3 delta=target-transform.position;delta.y=0;
-  if(delta.magnitude<.15f){returning=!returning;wait=4;Pose(0);return;}
+  if(delta.magnitude<.15f){returning=!returning;wait=rain?Random.Range(6f,12f):Random.Range(3f,9f);Pose(0);return;}
   transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(delta),Time.deltaTime*5);
-  transform.position+=delta.normalized*Mathf.Min(delta.magnitude,speed*Time.deltaTime);
-  phase+=Time.deltaTime*6;Pose(Mathf.Sin(phase)*22);
+  float pace=speed*routineSpeed*(rain?1.2f:1f);
+  Vector3 step=delta.normalized*Mathf.Min(delta.magnitude,pace*Time.deltaTime);
+  if(Physics.SphereCast(transform.position+Vector3.up*.65f,.18f,delta.normalized,out RaycastHit obstacle,step.magnitude+.25f,~0,QueryTriggerInteraction.Ignore)&&!obstacle.transform.IsChildOf(transform)){returning=!returning;wait=Random.Range(2f,5f);Pose(0);return;}
+  Vector3 next=transform.position+step;
+  if(Physics.Raycast(next+Vector3.up*.65f,Vector3.down,out RaycastHit ground,1.4f,~0,QueryTriggerInteraction.Ignore)&&ground.normal.y>.65f){next.y=ground.point.y+groundOffset;transform.position=next;}else{wait=2;returning=!returning;Pose(0);return;}
+  phase+=Time.deltaTime*6*pace;Pose(Mathf.Sin(phase)*22);
  }
  void Pose(float a){
   if(leftLeg)leftLeg.localRotation=Quaternion.Euler(a,0,0);
