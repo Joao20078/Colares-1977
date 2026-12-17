@@ -16,7 +16,7 @@ public sealed class StoryExpansion19 : MonoBehaviour {
  readonly string[] reflections={"Compare este registro com os depoimentos da vila.","Um documento isolado não confirma a origem das luzes.","Procure distinguir observações de interpretações.","A ausência de uma explicação não confirma nenhuma hipótese.","Compare os relatos da floresta com os do rio.","Registre as diferenças de lugar e horário.","Revise as contradições antes de concluir.","Separe os fatos observados das perguntas ainda abertas."};
  void Start(){if(clues==null)return;progress=0;for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive(i>=progress);}
  void Update(){
- focus=-1;if(!original||original.collected<8||Time.timeScale==0||clues==null||VillageDialogue10.Speaking)return;
+ focus=-1;if(Inventory1202.IsOpen)return;if(!original||original.collected<8||Time.timeScale==0||clues==null||VillageDialogue10.Speaking)return;
  if(progress>=clues.Length&&clues.Length>0&&!endingShown){endingShown=true;endingUntil=Time.time+12;}
  var k=Keyboard.current;if(k==null)return;
  if(k.nKey.wasPressedThisFrame&&!original.JournalOpen&&!OptionalArchive68.IsOpen){journal=!journal;selected=-1;}
