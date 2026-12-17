@@ -6,6 +6,9 @@ public sealed class Investigation11 : MonoBehaviour {
  public string[] titles, descriptions;
  public int collected;
  bool journal;
+ Vector2 scroll;
+ int inspected=-1;
+ public bool JournalOpen=>journal;
  int selected=-1;
  float noticeUntil;
  readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
@@ -18,7 +21,7 @@ public sealed class Investigation11 : MonoBehaviour {
  if(delta.magnitude<3.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f)selected=collected;
  }
  var k=Keyboard.current;if(k==null)return;
- if(k.tabKey.wasPressedThisFrame)journal=!journal;
+ if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;}
  if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
@@ -34,9 +37,11 @@ public sealed class Investigation11 : MonoBehaviour {
  float w=Mathf.Min(720,Screen.width-40),h=Mathf.Min(500,Screen.height-40);
  GUILayout.BeginArea(new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h),GUI.skin.box);
  GUILayout.Label("CADERNO DE MIGUEL ALMEIDA | COLARES, 1977");
- for(int i=0;i<Mathf.Min(collected,total);i++){GUILayout.Label(titles[i]);GUILayout.Label(descriptions[i]);GUILayout.Space(8);}
+ scroll=GUILayout.BeginScrollView(scroll);
+ for(int i=0;i<Mathf.Min(collected,total);i++){if(GUILayout.Button((i+1).ToString("00")+" | "+titles[i],GUILayout.Height(34)))inspected=inspected==i?-1:i;if(inspected==i){GUILayout.Label(descriptions[i],new GUIStyle(GUI.skin.label){wordWrap=true});GUILayout.Space(12);}}
+ GUILayout.EndScrollView();
  if(collected==0)GUILayout.Label("Nenhuma evidencia recolhida.");
- GUILayout.Label("TAB - Fechar");GUILayout.EndArea();
+ GUILayout.Label("Selecione um documento para examinar | TAB - Fechar");GUILayout.EndArea();
  }
  }
 }
