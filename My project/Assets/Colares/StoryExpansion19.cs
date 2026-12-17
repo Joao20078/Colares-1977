@@ -26,7 +26,7 @@ public sealed class StoryExpansion19 : MonoBehaviour {
  var d=clues[progress].position-cam.transform.position;
  if(d.magnitude<3&&Vector3.Dot(cam.transform.forward,d.normalized)>.6f)focus=progress;
  }
- if(!journal&&focus>=0&&k.gKey.wasPressedThisFrame){clues[focus].gameObject.SetActive(false);progress++;focus=-1;notice=Time.unscaledTime+4;PlayerPrefs.SetInt("Colares.Progress",original.collected);PlayerPrefs.SetInt("Colares.Expansion19",progress);PlayerPrefs.Save();}
+ if(!journal&&focus>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(clues[focus].position);clues[focus].gameObject.SetActive(false);progress++;focus=-1;notice=Time.unscaledTime+4;PlayerPrefs.SetInt("Colares.Progress",original.collected);PlayerPrefs.SetInt("Colares.Expansion19",progress);PlayerPrefs.Save();}
  }
  void OnGUI(){
  if(!original||original.collected<8||Time.timeScale==0||clues==null||titles==null||notes==null||original.JournalOpen)return;
