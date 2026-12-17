@@ -13,7 +13,7 @@ public sealed class Menu16 : MonoBehaviour {
  CursorLockMode oldLock;
  bool oldVisible;
  bool paused;
- float sensitivity=.12f,motion=.35f;bool retro=true,analog=true,dither=true;int retroHeight=240,levels=31;float analogStrength=.65f;
+ float sensitivity=.12f,motion=.35f;
  Texture2D normal,hover,active;
  Vector2 scroll;
  Camera backdrop; RenderTexture backdropTexture; float menuClock;
@@ -21,7 +21,7 @@ public sealed class Menu16 : MonoBehaviour {
  void OnDestroy(){ReleaseBackdrop();foreach(var t in new[]{normal,hover,active})if(t)Destroy(t);}
  void Awake(){
  normal=Pixel(new Color(.09f,.12f,.11f));hover=Pixel(new Color(.23f,.25f,.19f));active=Pixel(new Color(.35f,.30f,.19f));
- sensitivity=PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);motion=PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);retro=PlayerPrefs.GetInt("Colares.Retro36",1)!=0;analog=PlayerPrefs.GetInt("Colares.Analog38",1)!=0;
+ sensitivity=PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);motion=PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);
  volume=PlayerPrefs.GetFloat("Colares.Volume",.8f);scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  fullscreen=PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)!=0;
  AudioListener.volume=volume;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
@@ -36,8 +36,7 @@ public sealed class Menu16 : MonoBehaviour {
  void Save(){var extra=FindFirstObjectByType<StoryExpansion19>();if(extra)PlayerPrefs.SetInt("Colares.Expansion19",extra.progress);if(investigation)PlayerPrefs.SetInt("Colares.Progress",investigation.collected);PlayerPrefs.Save();}
  void NewGame(){Objectives1201.ResetLog();PlayerPrefs.DeleteKey("Colares.Locations1213");PlayerPrefs.DeleteKey("Colares.Abandoned1192");PlayerPrefs.DeleteKey("Colares.Forest1174");foreach(string n in new[]{"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Antônio","Francisca"})PlayerPrefs.DeleteKey("Colares.Dialogue1212."+n);PlayerPrefs.DeleteKey("Colares.StoryEvents1211");PlayerPrefs.DeleteKey("Colares.Archive68");var archive=FindFirstObjectByType<OptionalArchive68>();if(archive)archive.ResetArchive();PlayerPrefs.SetInt("Colares.Progress",0);PlayerPrefs.SetInt("Colares.Expansion19",0);PlayerPrefs.Save();Load();}
  void Load(){if(investigation&&investigation.evidence!=null){int count=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Progress",0),0,investigation.evidence.Length);investigation.collected=count;for(int i=0;i<investigation.evidence.Length;i++)if(investigation.evidence[i])investigation.evidence[i].gameObject.SetActive(i>=count);}var extra=FindFirstObjectByType<StoryExpansion19>();if(extra&&extra.clues!=null){extra.progress=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Expansion19",0),0,extra.clues.Length);for(int i=0;i<extra.clues.Length;i++)if(extra.clues[i])extra.clues[i].gameObject.SetActive(i>=extra.progress);}Resume();}
- void Apply(){PlayerPrefs.SetInt("Colares.Retro36",retro?1:0);PlayerPrefs.SetInt("Colares.Analog38",analog?1:0);PlayerPrefs.SetInt("Colares.Dither",dither?1:0);PlayerPrefs.SetInt("Colares.RetroHeight",retroHeight);PlayerPrefs.SetInt("Colares.ColorLevels",levels);PlayerPrefs.SetFloat("Colares.AnalogStrength",analogStrength);var display=FindFirstObjectByType<RetroDisplay36>();if(display){display.retro=retro;display.analog=analog;display.dithering=dither;display.verticalResolution=retroHeight;display.colorLevels=levels;display.analogStrength=analogStrength;}PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AudioListener.volume=volume;Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Volume",volume);PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
- void Preset(int mode){retro=mode!=0;analog=mode==2;dither=mode!=0;retroHeight=mode==2?360:240;levels=31;analogStrength=.65f;Apply();}
+ void Apply(){PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AudioListener.volume=volume;Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Volume",volume);PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
  void OnDisable(){ReleaseBackdrop();Resume();}
  void OnGUI(){
  if(page==0)return;
@@ -57,7 +56,7 @@ public sealed class Menu16 : MonoBehaviour {
  if(GUILayout.Button(page==1?"01   Nova investigação":"01   Retomar investigação",button,GUILayout.Height(44))){if(page==1)NewGame();else Resume();}
  if(PlayerPrefs.HasKey("Colares.Progress")&&GUILayout.Button("02   Carregar progresso",button,GUILayout.Height(44)))Load();
  if(page==2&&GUILayout.Button("Salvar progresso",button,GUILayout.Height(44)))Save();
- if(GUILayout.Button("03   Configurações",button,GUILayout.Height(44))){returnPage=page;page=3;scroll=Vector2.zero;var display=FindFirstObjectByType<RetroDisplay36>();if(display){retro=display.retro;analog=display.analog;dither=display.dithering;retroHeight=display.verticalResolution;levels=display.colorLevels;analogStrength=display.analogStrength;}}
+ if(GUILayout.Button("03   Configurações",button,GUILayout.Height(44))){returnPage=page;page=3;scroll=Vector2.zero;}
  if(GUILayout.Button("04   Créditos",button,GUILayout.Height(44))){returnPage=page;page=4;scroll=Vector2.zero;}
  if(GUILayout.Button("05   Sair",button,GUILayout.Height(44))){if(page==2)Save();Application.Quit();}
  }else if(page==3){
@@ -68,22 +67,10 @@ public sealed class Menu16 : MonoBehaviour {
  fullscreen=GUILayout.Toggle(fullscreen,"Tela cheia");
  GUILayout.Label("Qualidade: "+QualitySettings.names[QualitySettings.GetQualityLevel()],label);
  if(GUILayout.Button("Alternar qualidade",button,GUILayout.Height(36)))QualitySettings.SetQualityLevel((QualitySettings.GetQualityLevel()+1)%QualitySettings.names.Length,true);
- GUILayout.Space(12);GUILayout.Label("FILTROS RETRÔ",label);
- GUILayout.BeginHorizontal();
- if(GUILayout.Button("Normal",button,GUILayout.Height(34)))Preset(0);
- if(GUILayout.Button("PSX",button,GUILayout.Height(34)))Preset(1);
- if(GUILayout.Button("VHS",button,GUILayout.Height(34)))Preset(2);
- GUILayout.EndHorizontal();
- retro=GUILayout.Toggle(retro,"Modo PSX");
- analog=GUILayout.Toggle(analog,"Filtro VHS / analógico");
- dither=GUILayout.Toggle(dither,"Dithering");
- GUILayout.Label("Resolução interna: "+retroHeight+"p",label);retroHeight=Mathf.RoundToInt(GUILayout.HorizontalSlider(retroHeight,120,720)/120)*120;
- GUILayout.Label("Níveis de cor: "+levels,label);levels=Mathf.RoundToInt(GUILayout.HorizontalSlider(levels,4,255));
- GUILayout.Label("Intensidade VHS: "+Mathf.RoundToInt(analogStrength*100)+"%",label);analogStrength=GUILayout.HorizontalSlider(analogStrength,0,1);
- GUILayout.Label("Filtros ativos apenas com PSX ligado. F8 / F9: atalhos.",label);
+
  if(GUILayout.Button("Aplicar e voltar",button,GUILayout.Height(44))){Apply();page=returnPage;scroll=Vector2.zero;}
  }else if(page==4){GUILayout.Label("Ficção investigativa inspirada no contexto histórico da Operação Prato.",label);if(GUILayout.Button("Voltar",button,GUILayout.Height(44)))page=returnPage;}
- GUILayout.EndScrollView();GUILayout.Label("COLARES / RC55.0   •   ARQUIVO FICCIONAL",label);GUILayout.EndArea();GUI.depth=depth;
+ GUILayout.EndScrollView();GUILayout.Label("COLARES / RC124.0.1   •   ARQUIVO FICCIONAL",label);GUILayout.EndArea();GUI.depth=depth;
  }
 }
 }
