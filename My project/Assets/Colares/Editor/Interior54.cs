@@ -1,0 +1,22 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+namespace Colares.EditorTools {
+public static class Interior54 {
+ const string Folder="Assets/Colares/Generated/RC54";
+ static Material Mat(string name,Color tint,int pattern){string path=Folder+"/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(m)return m;var shader=Shader.Find("Universal Render Pipeline/Lit");if(!shader)shader=Shader.Find("Standard");m=new Material(shader);var tex=new Texture2D(128,128,TextureFormat.RGB24,true);tex.filterMode=FilterMode.Point;for(int y=0;y<128;y++)for(int x=0;x<128;x++){float grain=.78f+.22f*Mathf.PerlinNoise(x*.3f,y*.3f);if(pattern==1)grain*=.8f+.2f*Mathf.Sin(x*.45f+Mathf.PerlinNoise(x*.05f,y*.05f)*5);if(pattern==2&&(x%16<2||y%16<2))grain*=.68f;tex.SetPixel(x,y,tint*grain);}tex.Apply();AssetDatabase.CreateAsset(tex,Folder+"/"+name+".asset");m.mainTexture=tex;m.SetFloat("_Smoothness",.05f);AssetDatabase.CreateAsset(m,path);return m;}
+ static void Detail(Transform parent,string name,Vector3 pos,Vector3 size,Material mat,PrimitiveType type=PrimitiveType.Cube){var o=GameObject.CreatePrimitive(type);o.name=name;o.transform.SetParent(parent,false);o.transform.localPosition=pos;o.transform.localScale=size;o.GetComponent<Renderer>().sharedMaterial=mat;Object.DestroyImmediate(o.GetComponent<Collider>());}
+ [MenuItem("Colares/RC54.0 - Remaster Interiors")]
+ public static void Upgrade(){if(EditorApplication.isPlayingOrWillChangePlaymode)return;var scene=SceneManager.GetActiveScene();if(string.IsNullOrEmpty(scene.path)||!GameObject.Find("Village homes")){Debug.LogError("Open the latest village scene.");return;}if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;if(!AssetDatabase.IsValidFolder(Folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC54");string path=AssetDatabase.GenerateUniqueAssetPath(Folder+"/Colares_RC54.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);
+ var wood=Mat("Old cedar",new Color(.48f,.32f,.19f),1);var dark=Mat("Dark timber",new Color(.25f,.17f,.11f),1);var cream=Mat("Linen",new Color(.77f,.72f,.59f),0);var brass=Mat("Aged brass",new Color(.52f,.39f,.20f),0);var fabrics=new[]{Mat("Green weave",new Color(.37f,.45f,.31f),2),Mat("Rust weave",new Color(.55f,.32f,.23f),2),Mat("Blue weave",new Color(.29f,.39f,.48f),2)};
+ int count=0;foreach(var t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)){if(t.name!="RC06 Interior")continue;var old=t.Find("RC54 Details");if(old)Object.DestroyImmediate(old.gameObject);var group=new GameObject("RC54 Details").transform;group.SetParent(t,false);var fabric=fabrics[count%3];
+ foreach(var rr in t.GetComponentsInChildren<MeshRenderer>(true)){string n=rr.name.ToLowerInvariant();if(n=="blanket"||n=="woven floor mat")rr.sharedMaterial=fabric;else if(n=="mattress"||n=="pillow")rr.sharedMaterial=cream;else if(n=="top"||n=="headboard"||n=="shelf"||n=="seat"||n=="backrest")rr.sharedMaterial=wood;else if(n=="leg"||n=="frame"||n=="side")rr.sharedMaterial=dark;}
+ var bed=t.Find("Single bed");if(bed){for(int i=0;i<4;i++)Detail(group,"Blanket fold",bed.localPosition+new Vector3(0,.565f,-.8f+i*.27f),new Vector3(.96f,.025f,.045f),fabric);}
+ var table=t.Find("Dining table");if(table){Detail(group,"Table runner",table.localPosition+new Vector3(0,.813f,0),new Vector3(.35f,.012f,.83f),fabric);Detail(group,"Enamel bowl",table.localPosition+new Vector3(-.25f,.86f,.2f),new Vector3(.17f,.04f,.17f),cream,PrimitiveType.Cylinder);}
+ var radio=t.Find("Period radio");if(radio){for(int i=0;i<6;i++)Detail(group,"Radio grille slat",radio.localPosition+new Vector3(-.09f,-.065f+i*.025f,-.108f),new Vector3(.17f,.008f,.008f),dark);Detail(group,"Radio trim",radio.localPosition+new Vector3(0,.115f,-.095f),new Vector3(.42f,.012f,.012f),brass);}
+ for(int side=-1;side<=1;side+=2){float x=side*2.1f;Detail(group,"Curtain rod",new Vector3(x,2.18f,-2.85f),new Vector3(1.48f,.035f,.035f),dark);for(int i=0;i<5;i++)foreach(int s in new[]{-1,1})Detail(group,"Curtain pleat",new Vector3(x+s*(.48f+i*.045f),1.52f,-2.82f+(i%2)*.025f),new Vector3(.065f,1.22f,.06f),fabric);}
+ count++;}
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC54 interiors upgraded: "+count+" | "+path);}
+}
+}
