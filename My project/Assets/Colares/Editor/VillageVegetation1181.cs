@@ -1,0 +1,22 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using UnityEngine.Rendering;
+namespace Colares.EditorTools {
+public static class VillageVegetation1181 {
+ [MenuItem("Colares/RC118.1 - Village Vegetation Overhaul")]
+ public static void Run(){
+ var scene=SceneManager.GetActiveScene();var forest=GameObject.Find("RC117 Deep Amazon");if(!forest||string.IsNullOrEmpty(scene.path)){Debug.LogError("Install RC117.1 first.");return;}
+ var crowns=new List<Transform>();Transform trunk=null,fern=null;foreach(Transform t in forest.transform){if(t.name=="Deep forest canopy"&&t.GetComponent<MeshFilter>()&&t.GetComponent<MeshFilter>().sharedMesh)crowns.Add(t);if(t.name=="Deep forest trunk")trunk=t;}var details=forest.transform.Find("RC1171 Details");if(details)foreach(Transform t in details)if(t.name=="Fern cluster"){fern=t;break;}if(crowns.Count==0||!trunk||!fern){Debug.LogError("RC117.1 vegetation missing.");return;}
+ if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;const string folder="Assets/Colares/Generated/RC1181";if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC1181");var path=AssetDatabase.GenerateUniqueAssetPath(folder+"/Colares_RC1181.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);
+ forest=GameObject.Find("RC117 Deep Amazon");crowns.Clear();trunk=null;fern=null;foreach(Transform t in forest.transform){if(t.name=="Deep forest canopy"&&t.GetComponent<MeshFilter>())crowns.Add(t);if(t.name=="Deep forest trunk")trunk=t;}details=forest.transform.Find("RC1171 Details");foreach(Transform t in details)if(t.name=="Fern cluster"){fern=t;break;}
+ var old=GameObject.Find("RC1181 Village vegetation");if(old)Object.DestroyImmediate(old);var root=new GameObject("RC1181 Village vegetation").transform;var rng=new System.Random(1181);var occupied=new List<Bounds>();foreach(var c in Object.FindObjectsByType<Collider>(FindObjectsSortMode.None)){if(c.transform.IsChildOf(forest.transform)||c.isTrigger)continue;string n=c.name.ToLowerInvariant();if(n.Contains("terrain")||n.Contains("ground")||n=="land"||n.Contains("road")||n.Contains("path")||n.Contains("boundary"))continue;occupied.Add(c.bounds);}
+ Physics.SyncTransforms();int trees=0,plants=0;var positions=new List<Vector3>();for(int i=0;i<1100;i++){float x=-49+(float)rng.NextDouble()*98,z=-84+(float)rng.NextDouble()*276;if(Mathf.Abs(x)<6||Mathf.Abs(z+32)<5&&x<0||x< -42&&z> -35&&z< -7)continue;bool tree=i<550;float clearance=tree?3.5f:1.2f;var p=new Vector3(x,0,z);bool blocked=false;foreach(var b in occupied){if(x>b.min.x-clearance&&x<b.max.x+clearance&&z>b.min.z-clearance&&z<b.max.z+clearance){blocked=true;break;}}if(blocked)continue;if(!Physics.Raycast(new Vector3(x,20,z),Vector3.down,out RaycastHit hit,30))continue;string ground=hit.collider.name.ToLowerInvariant();if(!ground.Contains("terrain")&&!ground.Contains("ground")&&ground!="land")continue;if(hit.normal.y<.8f)continue;p=hit.point;foreach(var q in positions)if((q-p).sqrMagnitude<(tree?16:1.5f)){blocked=true;break;}if(blocked)continue;positions.Add(p);
+ if(tree){float h=4.5f+(float)rng.NextDouble()*3.5f;var t=Object.Instantiate(trunk.gameObject,root);t.name="Village tropical trunk";t.transform.position=p+Vector3.up*h*.5f;t.transform.rotation=Quaternion.identity;t.transform.localScale=new Vector3(.32f,h*.5f,.32f);var c=Object.Instantiate(crowns[rng.Next(crowns.Count)].gameObject,root);c.name="Village tropical crown";c.transform.position=p+Vector3.up*(h-.35f);c.transform.rotation=Quaternion.Euler(0,rng.Next(360),0);float s=2.2f+(float)rng.NextDouble()*1.2f;c.transform.localScale=new Vector3(s,s*.7f,s);foreach(var col in c.GetComponentsInChildren<Collider>())Object.DestroyImmediate(col);trees++;if(trees>=95)i=549;}
+ else{var f=Object.Instantiate(fern.gameObject,root);f.name="Village fern";f.transform.position=p;f.transform.rotation=Quaternion.Euler(0,rng.Next(360),0);f.transform.localScale=Vector3.one*(.65f+(float)rng.NextDouble()*.8f);plants++;if(plants>=180)break;}}
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC118.1: "+trees+" trees, "+plants+" ferns. "+path);
+ }
+}
+}
