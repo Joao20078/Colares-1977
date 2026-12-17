@@ -25,6 +25,7 @@ namespace Colares {
   void Start(){
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
+   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.enabled=true;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
@@ -37,7 +38,8 @@ namespace Colares {
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
    if(VillageDialogue10.Speaking){velocity=Vector3.zero;return;}
-   if(heldVisual){if(!torch){var interaction=FindFirstObjectByType<Interaction17>();if(interaction)torch=interaction.flashlight;}heldVisual.gameObject.SetActive(torch&&torch.enabled);}
+   if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
+   if(heldVisual)heldVisual.gameObject.SetActive(torch&&torch.enabled);
    bool externalMenu=FindFirstObjectByType<Menu16>()!=null;
    if(!externalMenu&&k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
    if(paused)return;
@@ -62,7 +64,7 @@ namespace Colares {
   }
   void OnGUI(){
    if(Time.timeScale<=0||!view||!view.enabled)return;
-   GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC42.0");
+   GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC45.1 | L: Lanterna");
    GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
    if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
