@@ -21,7 +21,7 @@ public sealed class StoryExpansion19 : MonoBehaviour {
  var k=Keyboard.current;if(k==null)return;
  if(k.nKey.wasPressedThisFrame&&!original.JournalOpen&&!OptionalArchive68.IsOpen){journal=!journal;selected=-1;}
  if(original.JournalOpen||OptionalArchive68.IsOpen)return;
- var cam=Camera.main;
+ var cam=InteractionFocus120.View();
  if(cam&&progress<clues.Length&&clues[progress]){
  var d=clues[progress].position-cam.transform.position;
  if(d.magnitude<3&&Vector3.Dot(cam.transform.forward,d.normalized)>.6f)focus=progress;
@@ -29,7 +29,7 @@ public sealed class StoryExpansion19 : MonoBehaviour {
  if(!journal&&focus>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(clues[focus].position);clues[focus].gameObject.SetActive(false);progress++;focus=-1;notice=Time.unscaledTime+4;PlayerPrefs.SetInt("Colares.Progress",original.collected);PlayerPrefs.SetInt("Colares.Expansion19",progress);PlayerPrefs.Save();}
  }
  void OnGUI(){
- if(!original||original.collected<8||Time.timeScale==0||clues==null||titles==null||notes==null||original.JournalOpen)return;
+ if(Inventory1202.IsOpen||!original||original.collected<8||Time.timeScale==0||clues==null||titles==null||notes==null||original.JournalOpen)return;
  string chapter=progress<2?"05 - Arquivos esquecidos":progress<4?"06 - O silêncio da capela":progress<6?"07 - Além da vila":"08 - O relato final";
  GUILayout.BeginArea(new Rect(12,12,Mathf.Min(520,Screen.width-24),100),GUI.skin.box);
  GUILayout.Label(chapter);GUILayout.Label(progress<titles.Length?"Objetivo: "+titles[progress]:"Campanha concluída. O mistério permanece.");GUILayout.Label("Novas evidências: "+progress+"/"+clues.Length+" | N: arquivo");GUILayout.EndArea();
