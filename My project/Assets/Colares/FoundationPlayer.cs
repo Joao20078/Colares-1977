@@ -19,14 +19,14 @@ namespace Colares {
   [Range(0,1)] public float cameraMotion=.35f;
   Vector3 velocity,viewRest;float gait;
   Transform heldVisual;Light torch;
- Investigation11 investigation; Menu16 menu; PhotoArchive45 photoArchive; Phenomena12 phenomena;
+ Investigation11 investigation; StoryExpansion19 expansion; Menu16 menu; PhotoArchive45 photoArchive; Phenomena12 phenomena;
   void BuildView(){if(!view)return;viewRest=view.transform.localPosition;heldVisual=new GameObject("RC42 Flashlight model").transform;heldVisual.SetParent(view.transform,false);heldVisual.localPosition=new Vector3(.23f,-.23f,.48f);var shader=Shader.Find("Universal Render Pipeline/Lit");if(!shader)shader=Shader.Find("Standard");if(!shader)return;var body=new Material(shader){color=new Color(.12f,.13f,.12f)};var skin=new Material(shader){color=new Color(.52f,.36f,.24f)};Part("Sleeve",new Vector3(.05f,-.12f,-.12f),new Vector3(.13f,.15f,.34f),body);Part("Hand",new Vector3(0,-.025f,0),new Vector3(.10f,.09f,.15f),skin);Part("Torch body",new Vector3(0,.035f,.05f),new Vector3(.075f,.075f,.22f),body);Part("Torch head",new Vector3(0,.035f,.17f),new Vector3(.11f,.11f,.065f),body);}
   void Part(string n,Vector3 p,Vector3 s,Material m){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.SetParent(heldVisual,false);o.transform.localPosition=p;o.transform.localScale=s;var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
   void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);}
   void Start(){
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
-   investigation=FindFirstObjectByType<Investigation11>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
+   investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
    if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.enabled=true;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;photoArchive=photos;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
@@ -39,7 +39,7 @@ namespace Colares {
   }
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
-   if(VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)){velocity=Vector3.zero;return;}
+   if(VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)){velocity=Vector3.zero;return;}
    if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
    if(heldVisual)heldVisual.gameObject.SetActive(torch&&torch.enabled);
    bool externalMenu=menu!=null;
@@ -65,7 +65,7 @@ namespace Colares {
    if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
-   if(Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen))return;
+   if(Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen))return;
    if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    GUI.Label(new Rect(20,Screen.height-34,600,28),"L: Lanterna | P: Fotografar | O: Álbum");
    if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
