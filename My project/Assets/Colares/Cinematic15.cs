@@ -31,7 +31,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
- if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
@@ -45,13 +45,13 @@ public sealed class Cinematic15 : MonoBehaviour {
  Vector3 desired=Vector3.Lerp(Vector3.Lerp(from,mid,t),Vector3.Lerp(mid,to,t),t);
  Vector3 look=center+new Vector3(sequence==1||sequence==3?-45:0,2.4f+Mathf.Sin(t*Mathf.PI)*.6f,5);
  if(!shotInitialized){smoothLook=look;shotInitialized=true;}else smoothLook=Vector3.Lerp(smoothLook,look,1-Mathf.Exp(-Time.deltaTime*4));
- cinematic.transform.position=desired;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
+ var sight=desired-smoothLook;float distance=sight.magnitude;if(distance>.1f&&Physics.SphereCast(smoothLook,.18f,sight/distance,out RaycastHit obstruction,distance,~0,QueryTriggerInteraction.Ignore))desired=smoothLook+sight.normalized*Mathf.Max(.2f,obstruction.distance-.25f);cinematic.transform.position=desired;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
  if((smoothLook-desired).sqrMagnitude>.01f)cinematic.transform.rotation=Quaternion.LookRotation(smoothLook-desired,Vector3.up);
  var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
  }
  void Begin(int index){
  sequence=index;elapsed=0;shotInitialized=false;playing=true;duration=14;
- duration=index==0?20:index==7?22:15;
+ duration=index==0?24:index==7?26:16;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
@@ -75,8 +75,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
  GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- string line=captions[sequence];if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: O relatório está pronto. As perguntas continuam.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
- GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
+ string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: O relatório está pronto. As perguntas continuam.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
+ GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
  float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
 }
