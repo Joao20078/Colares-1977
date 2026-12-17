@@ -11,6 +11,7 @@ public sealed class Investigation11 : MonoBehaviour {
  readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
  void Start(){collected=0;}
  void Update(){
+ if(Time.timeScale<=0||VillageDialogue10.Speaking)return;
  var cam=Camera.main;selected=-1;
  if(cam!=null&&evidence!=null&&collected<evidence.Length&&evidence[collected]!=null){
  var delta=evidence[collected].position-cam.transform.position;
@@ -21,6 +22,7 @@ public sealed class Investigation11 : MonoBehaviour {
  if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
+ if(Time.timeScale<=0)return;
  if(evidence==null||titles==null||descriptions==null)return;
  int total=Mathf.Min(evidence.Length,Mathf.Min(titles.Length,descriptions.Length));
  int chapter=Mathf.Min(collected/2,chapters.Length-1);
