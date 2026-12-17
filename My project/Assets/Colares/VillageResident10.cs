@@ -13,20 +13,28 @@ public sealed class VillageResident10 : MonoBehaviour {
  float phase,wait,groundOffset;
  AtmosphericWeather26 weather;
  float routineSpeed=1;
- void Start(){origin=transform.position;weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);routineSpeed=Random.Range(.75f,1.15f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
+ Phenomena12 phenomena; float avoidanceTime; Vector3 avoidance; bool wasSignal;
+ bool Clear(Vector3 dir,float distance){foreach(var hit in Physics.SphereCastAll(transform.position+Vector3.up*.65f,.18f,dir,distance,~0,QueryTriggerInteraction.Ignore))if(hit.transform!=transform&&!hit.transform.IsChildOf(transform))return false;return true;}
+ bool Grounded(Vector3 pos,out RaycastHit ground){return Physics.Raycast(pos+Vector3.up*.65f,Vector3.down,out ground,1.4f,~0,QueryTriggerInteraction.Ignore)&&ground.normal.y>.65f;}
+ void Start(){origin=transform.position;phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);routineSpeed=Random.Range(.75f,1.15f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
  void Update(){
   if(Time.timeScale<=0)return;
   var cam=Camera.main;
   bool near=VillageDialogue10.Speaking==this||cam!=null&&Vector3.Distance(cam.transform.position,transform.position)<3;
+  bool signal=phenomena&&phenomena.SignalActive;
+  if(signal&&!wasSignal){wait=Mathf.Max(wait,Random.Range(2f,5f));avoidanceTime=0;}wasSignal=signal;
+  if(signal&&!near){if(phenomena.apparition){var look=phenomena.apparition.position-transform.position;look.y=0;if(look.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(look),Time.deltaTime*2);}Pose(0);return;}
   if(near||wait>0||speed<=.05f){if(near&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
   bool rain=weather&&weather.intensity>.7f;
   Vector3 target=returning||rain?origin:destination;
   Vector3 delta=target-transform.position;delta.y=0;
   if(delta.magnitude<.15f){returning=!returning;wait=rain?Random.Range(6f,12f):Random.Range(3f,9f);Pose(0);return;}
-  transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(delta),Time.deltaTime*5);
   float pace=speed*routineSpeed*(rain?1.2f:1f);
-  Vector3 step=delta.normalized*Mathf.Min(delta.magnitude,pace*Time.deltaTime);
-  if(Physics.SphereCast(transform.position+Vector3.up*.65f,.18f,delta.normalized,out RaycastHit obstacle,step.magnitude+.25f,~0,QueryTriggerInteraction.Ignore)&&!obstacle.transform.IsChildOf(transform)){returning=!returning;wait=Random.Range(2f,5f);Pose(0);return;}
+  Vector3 dir=delta.normalized;avoidanceTime=Mathf.Max(0,avoidanceTime-Time.deltaTime);
+  if(avoidanceTime>0&&Clear(avoidance,.65f))dir=avoidance;
+  else if(!Clear(dir,.65f)){bool found=false;foreach(float angle in new[]{35f,-35f,70f,-70f,100f,-100f}){var alternative=Quaternion.Euler(0,angle,0)*dir;if(Clear(alternative,.8f)&&Grounded(transform.position+alternative*.5f,out _)){avoidance=dir=alternative;avoidanceTime=1.2f;found=true;break;}}if(!found){returning=!returning;wait=Random.Range(2f,5f);Pose(0);return;}}
+  transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(dir),Time.deltaTime*5);
+  Vector3 step=dir*Mathf.Min(delta.magnitude,pace*Time.deltaTime);
   Vector3 next=transform.position+step;
   if(Physics.Raycast(next+Vector3.up*.65f,Vector3.down,out RaycastHit ground,1.4f,~0,QueryTriggerInteraction.Ignore)&&ground.normal.y>.65f){next.y=ground.point.y+groundOffset;transform.position=next;}else{wait=2;returning=!returning;Pose(0);return;}
   phase+=Time.deltaTime*6*pace;Pose(Mathf.Sin(phase)*22);
