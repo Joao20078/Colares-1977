@@ -22,7 +22,7 @@ public sealed class Interaction17 : MonoBehaviour {
  void Update(){
  if(!view||Time.timeScale==0||!view.enabled)return;
  var k=Keyboard.current;if(k==null)return;
- if(k.lKey.wasPressedThisFrame&&flashlight)flashlight.enabled=!flashlight.enabled;
+ // Flashlight input is owned by FoundationPlayer.
  focus=null;
  if(Physics.Raycast(view.transform.position,view.transform.forward,out RaycastHit hit,3,~0,QueryTriggerInteraction.Ignore))focus=hit.collider.GetComponentInParent<InteractiveProp17>();
  if(k.hKey.wasPressedThisFrame){
