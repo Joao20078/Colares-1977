@@ -4,6 +4,11 @@ namespace Colares {
 public sealed class AmazonAudio09 : MonoBehaviour {
  public AudioClip forest,river,rain,step,thunder,signal;
  public float master=.65f;
+ public AudioClip woodStep,soilStep,interiorStep;
+ AtmosphericWeather26 climate;
+ AudioLowPassFilter forestFilter,rainFilter,riverFilter;
+ float shelter,roofCheck,previousFlash,thunderDelay=-1;
+ Vector3 thunderPosition;
  AudioSource ambience,water,weather,feet,eventSource;
  Transform player;
  CharacterController controller;
@@ -22,18 +27,25 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   weather=Source("Rain ambience",rain,true,0,Vector3.zero);
   feet=Source("Footsteps",step,false,0,Vector3.zero);
   eventSource=Source("Distant events",null,false,1,Vector3.zero);eventSource.maxDistance=100;
+ climate=FindFirstObjectByType<AtmosphericWeather26>();forestFilter=ambience.gameObject.AddComponent<AudioLowPassFilter>();rainFilter=weather.gameObject.AddComponent<AudioLowPassFilter>();riverFilter=water.gameObject.AddComponent<AudioLowPassFilter>();
  }
  void Update(){
   var k=Keyboard.current;if(k!=null){if(k.minusKey.wasPressedThisFrame)master=Mathf.Max(0,master-.1f);if(k.equalsKey.wasPressedThisFrame)master=Mathf.Min(1,master+.1f);}
-  ambience.volume=master*.45f;water.volume=master*.55f;
-  float wet=Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);weather.volume=master*wet*.5f;
+  if(Time.timeScale<=0){ambience.volume=water.volume=weather.volume=0;return;}
+  roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
+  shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
+  ambience.volume=master*Mathf.Lerp(.45f,.16f,shelter);water.volume=master*Mathf.Lerp(.55f,.18f,shelter);
+  float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);weather.volume=master*wet*Mathf.Lerp(.5f,.23f,shelter);
+  forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
   Vector3 delta=player.position-previous;previous=player.position;delta.y=0;
   if(controller!=null&&controller.isGrounded&&delta.magnitude<2){
-   stride+=delta.magnitude;if(stride>.85f){stride=0;feet.pitch=.85f+(float)rng.NextDouble()*.3f;if(step!=null)feet.PlayOneShot(step,master*.45f);}
+   stride+=delta.magnitude;if(stride>.85f){stride=0;feet.pitch=.85f+(float)rng.NextDouble()*.3f;AudioClip clip=step; if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,3,out RaycastHit hit,~0,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if((n.Contains("plank")||n.Contains("wood"))&&woodStep)clip=woodStep;else if(shelter>.5f&&interiorStep)clip=interiorStep;else if(soilStep)clip=soilStep;}if(clip)feet.PlayOneShot(clip,master*.45f);}
   }
-  nextEvent-=Time.deltaTime;
-  if(nextEvent<=0){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);var clip=wet>.6f?thunder:signal;if(clip!=null)eventSource.PlayOneShot(clip,master*.65f);}
+  if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
+ if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
+ nextEvent-=Time.deltaTime;
+  if(nextEvent<=0){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);var clip=wet>.6f?(climate?null:thunder):signal;if(clip!=null)eventSource.PlayOneShot(clip,master*.65f);}
  }
 }
 }
