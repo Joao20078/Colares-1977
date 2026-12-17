@@ -1,0 +1,25 @@
+Shader "Colares/River25" {
+Properties { _Deep("Deep water",Color)=(.035,.09,.10,1) _Shallow("Surface",Color)=(.16,.25,.24,1) _Moon("Moon reflection",Color)=(.48,.60,.72,1) }
+SubShader { Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry"}
+Pass { HLSLPROGRAM
+#pragma vertex vert
+#pragma fragment frag
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+CBUFFER_START(UnityPerMaterial)
+float4 _Deep,_Shallow,_Moon;
+CBUFFER_END
+struct A {float4 positionOS:POSITION;};
+struct V {float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;};
+V vert(A a){V o; o.world=TransformObjectToWorld(a.positionOS.xyz);o.world.y+=.035*sin(o.world.x*1.3+_Time.y*1.1)+.025*sin(o.world.z*2.1-_Time.y*.8);o.positionCS=TransformWorldToHClip(o.world);return o;}
+half4 frag(V i):SV_Target {
+float2 p=i.world.xz;float t=_Time.y;
+float a=p.x*1.3+t*1.1,b=p.y*2.1-t*.8,c=dot(p,float2(4.2,2.8))+t*1.7;
+float3 n=normalize(float3(-.046*cos(a)-.045*cos(c),1,-.053*cos(b)-.03*cos(c)));
+float3 view=normalize(_WorldSpaceCameraPos-i.world);
+float fres=pow(1-saturate(dot(n,view)),4);
+float sparkle=pow(saturate(dot(reflect(-view,n),normalize(float3(-.35,.65,.4)))),45);
+float ripple=.5+.5*sin(a+sin(b)*.8);
+float3 col=lerp(_Deep.rgb,_Shallow.rgb,.18+ripple*.18+fres*.5)+_Moon.rgb*sparkle*.45;
+return half4(col,1);
+}
+ENDHLSL } } }
