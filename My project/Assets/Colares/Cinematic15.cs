@@ -15,7 +15,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  int next,sequence;
  float elapsed;
  AudioSource narration;
- bool voicePaused;
+ bool voicePaused,initialized;
+ public bool Playing=>playing;
  float duration=14;
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILENCIO DA CAPELA","ALEM DA VILA","O RELATO FINAL"};
  readonly int[] thresholds={0,2,5,8,10,12,14,16};
@@ -23,14 +24,14 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Start(){
  if(!gameplay)gameplay=Camera.main;
  if(!gameplay){enabled=false;return;}
- var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.enabled=false;
+ var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.targetTexture=null;cinematic.enabled=false;
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
  narration=o.AddComponent<AudioSource>();narration.playOnAwake=false;narration.spatialBlend=0;
  }
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
- if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!VillageDialogue10.Speaking&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
@@ -38,6 +39,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(sequence==1||sequence==3){from=center+new Vector3(-25,6,-12);to=center+new Vector3(-38,4,0);}
  if(sequence==2){from=center+new Vector3(12,7,-14);to=center+new Vector3(19,4,-5);}
  if(sequence>=4){center=sequence==4?new Vector3(0,0,115):sequence==5?new Vector3(0,0,183):sequence==6?new Vector3(100,0,0):new Vector3(-12,0,115);from=center+new Vector3(-8,5,-12);to=center+new Vector3(-4,3,-6);}
+ if(sequence==0){center=new Vector3(0,0,-55);from=new Vector3(-12,7,-78);to=new Vector3(-4,2.8f,-62);}
+ if(sequence==7){center=new Vector3(-45,0,-32);from=new Vector3(-25,5,-38);to=new Vector3(-38,8,-42);}
  cinematic.transform.position=Vector3.Lerp(from,to,t)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.25f;
  cinematic.fieldOfView=Mathf.Lerp(58,46,t);
  cinematic.transform.LookAt(center+new Vector3(sequence==1||sequence==3?-45:0,3,5));
@@ -45,12 +48,12 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  sequence=index;elapsed=0;playing=true;duration=14;
- if(narration){narration.clip=Resources.Load<AudioClip>("Colares/Cinematics/chapter_"+(index+1).ToString("00"));if(narration.clip){duration=Mathf.Max(duration,narration.clip.length+2);narration.Play();}}
+ duration=index==0?20:index==7?22:15;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
  var list=new System.Collections.Generic.List<Behaviour>();
- foreach(var m in root.GetComponentsInChildren<MonoBehaviour>())if(m!=this&&m.GetType().Name.Contains("FoundationPlayer"))list.Add(m);
+ foreach(var m in root.GetComponentsInChildren<MonoBehaviour>())if(m!=this&&(m is FoundationPlayer||m is PhotoArchive45))list.Add(m);
  suspended=list.ToArray();states=new bool[suspended.Length];
  for(int i=0;i<suspended.Length;i++){states[i]=suspended[i].enabled;suspended[i].enabled=false;}
  cinematic.transform.SetPositionAndRotation(gameplay.transform.position,gameplay.transform.rotation);
@@ -68,9 +71,9 @@ public sealed class Cinematic15 : MonoBehaviour {
  GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
- GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPITULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),captions[sequence],style);
- GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPACO - Pular");
+ GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
+ string line=captions[sequence];if(sequence==0&&elapsed>9)line="Miguel: Preciso ouvir os moradores antes de tirar conclusões.";if(sequence==7&&elapsed>10)line="Miguel: O relatório está pronto. As perguntas continuam.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
+ GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
  float fade=Mathf.Clamp01(Mathf.Max(1-elapsed,elapsed-(duration-1)));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
 }
