@@ -40,7 +40,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(player==null)return;
   Vector3 delta=player.position-previous;previous=player.position;delta.y=0;
   if(controller!=null&&controller.isGrounded&&delta.magnitude<2){
-   stride+=delta.magnitude;if(stride>.85f){stride=0;feet.pitch=.85f+(float)rng.NextDouble()*.3f;AudioClip clip=step; if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,3,out RaycastHit hit,~0,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if((n.Contains("plank")||n.Contains("wood"))&&woodStep)clip=woodStep;else if(shelter>.5f&&interiorStep)clip=interiorStep;else if(soilStep)clip=soilStep;}if(clip)feet.PlayOneShot(clip,master*.45f);}
+   stride+=delta.magnitude;if(stride>.85f){stride=0;feet.pitch=.85f+(float)rng.NextDouble()*.3f;AudioClip clip=step; if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,out RaycastHit hit,3f,~0,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if((n.Contains("plank")||n.Contains("wood"))&&woodStep)clip=woodStep;else if(shelter>.5f&&interiorStep)clip=interiorStep;else if(soilStep)clip=soilStep;}if(clip)feet.PlayOneShot(clip,master*.45f);}
   }
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
