@@ -16,7 +16,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  RenderTexture target;
  Material material;
  int width,height;
- void Start(){retro=PlayerPrefs.GetInt("Colares.Retro36",1)!=0;analog=PlayerPrefs.GetInt("Colares.Analog38",1)!=0;phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
+ void Start(){retro=PlayerPrefs.GetInt("Colares.Retro36",1)!=0;analog=PlayerPrefs.GetInt("Colares.Analog38",1)!=0;dithering=PlayerPrefs.GetInt("Colares.Dither",1)!=0;verticalResolution=PlayerPrefs.GetInt("Colares.RetroHeight",240);colorLevels=PlayerPrefs.GetInt("Colares.ColorLevels",31);analogStrength=PlayerPrefs.GetFloat("Colares.AnalogStrength",.65f);phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){var k=Keyboard.current;if(k!=null&&k.f8Key.wasPressedThisFrame){retro=!retro;PlayerPrefs.SetInt("Colares.Retro36",retro?1:0);PlayerPrefs.Save();}
  if(k!=null&&k.f9Key.wasPressedThisFrame){analog=!analog;PlayerPrefs.SetInt("Colares.Analog38",analog?1:0);PlayerPrefs.Save();}
  float desired=analog&&phenomena&&phenomena.apparition&&phenomena.apparition.gameObject.activeInHierarchy?1:0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*.5f);
