@@ -38,11 +38,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
  if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=(choice+(k.upArrowKey.wasPressedThisFrame?2:1))%3;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==2){Close();return;}choosing=false;if(choice==1){secondTopic=true;lines=new[]{followupAnswer};page=0;}else{page=1;}reveal=0;}}return;}
  reveal+=Time.deltaTime*38;
- if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(++page>=lines.Length){if(!secondTopic){page=0;choosing=true;choice=1;}else Close();}else reveal=0;}return;
+ if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else Close();}else reveal=0;}return;
  }
  nearest=InteractionFocus120.Target() as VillageResident10;
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
+ bool AdvancePage(){if(!secondTopic&&page==1&&Speaking)Objectives1201.Record(Speaking.residentName);return ++page>=lines.Length;}
  void OnGUI(){
  if(Time.timeScale<=0)return;
  if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"E / F - Conversar com "+nearest.residentName);return;}
