@@ -32,7 +32,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
 
  void Update(){
  if(Time.timeScale<=0)return;
- var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){Close();return;}
+ var cam=InteractionFocus120.View();if(!cam||!cam.isActiveAndEnabled){Close();return;}
  var k=Keyboard.current;
  if(Speaking){
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
@@ -40,13 +40,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  reveal+=Time.deltaTime*38;
  if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(++page>=lines.Length){if(!secondTopic){page=0;choosing=true;choice=1;}else Close();}else reveal=0;}return;
  }
- nearest=null;float best=3;
- foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){Vector3 delta=n.transform.position+Vector3.up*1.4f-cam.transform.position;float d=delta.magnitude;if(d<best&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f){best=d;nearest=n;}}
- if(nearest&&k!=null&&k.fKey.wasPressedThisFrame)Open(nearest);
+ nearest=InteractionFocus120.Target() as VillageResident10;
+ if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
  void OnGUI(){
  if(Time.timeScale<=0)return;
- if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"F - Conversar com "+nearest.residentName);return;}
+ if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"E / F - Conversar com "+nearest.residentName);return;}
  float w=Mathf.Min(Screen.width-24,780),h=Mathf.Min(230,Screen.height*.45f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
  var old=GUI.color;GUI.color=new Color(.045f,.05f,.04f,.96f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
