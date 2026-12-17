@@ -28,7 +28,8 @@ public sealed class Menu16 : MonoBehaviour {
  void OnDisable(){Resume();}
  void OnGUI(){
  if(page==0)return;
- var previous=GUI.color;GUI.color=new Color(.025f,.04f,.045f,.98f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=previous;
+ GUI.depth=-10000;
+ var previous=GUI.color;GUI.color=new Color(.025f,.04f,.045f,1f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=previous;
  float w=Mathf.Min(440*scale,Screen.width-40),h=Mathf.Min(550*scale,Screen.height-30);
  var title=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp((int)(36*scale),22,52),fontStyle=FontStyle.Bold};title.normal.textColor=new Color(.84f,.77f,.59f);
  var button=new GUIStyle(GUI.skin.button){fontSize=Mathf.Clamp((int)(17*scale),12,24),alignment=TextAnchor.MiddleLeft,padding=new RectOffset(15,10,5,5)};
@@ -48,7 +49,7 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Label("Qualidade grafica");
  foreach(var name in QualitySettings.names){int index=System.Array.IndexOf(QualitySettings.names,name);if(GUILayout.Button(name,button))QualitySettings.SetQualityLevel(index,true);}
  if(GUILayout.Button("Aplicar e voltar",button)){Apply();page=returnPage;}
- }else if(page==4){GUILayout.Label("COLARES 1977");GUILayout.Label("Ficcao investigativa inspirada no contexto historico da Operacao Prato.");if(GUILayout.Button("Voltar",button))page=2;}
+ }else if(page==4){GUILayout.Label("COLARES 1977");GUILayout.Label("Ficcao investigativa inspirada no contexto historico da Operacao Prato.");if(GUILayout.Button("Voltar",button))page=returnPage;}
  GUILayout.EndArea();
  }
 }
