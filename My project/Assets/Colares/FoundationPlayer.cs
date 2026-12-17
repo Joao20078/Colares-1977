@@ -17,7 +17,7 @@ namespace Colares {
   [Range(.03f,.4f)] public float sensitivity=.12f;
   public float walkSpeed=3,runSpeed=5,acceleration=12;
   [Range(0,1)] public float cameraMotion=.35f;
-  Vector3 velocity,viewRest;float gait;
+  Vector3 velocity,viewRest;float gait; float stamina=1,recoveryDelay; bool exhausted; public float Stamina=>stamina;
   Transform heldVisual,cameraVisual;Light torch;
  float equip,photoEquip;Vector2 sway;
  float sprintBlend,landingDip,shutterKick; bool previousGrounded=true,previousCapture; Vector3 torchRest;
@@ -64,14 +64,14 @@ namespace Colares {
    pitch=Mathf.Clamp(pitch-d.y,-85,85);
    if(view!=null)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
    Vector2 input=new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
-   Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*(k.leftShiftKey.isPressed?runSpeed:walkSpeed);
+   bool aiming=photoArchive&&photoArchive.Aiming;bool wantsRun=k.leftShiftKey.isPressed&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
    velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
    gait+=Time.deltaTime*velocity.magnitude*3;
    float dt=Time.deltaTime;bool grounded=controller.isGrounded;
    if(grounded&&!previousGrounded)landingDip=Mathf.Clamp(-vertical*.009f,0,.075f);
    previousGrounded=grounded;landingDip=Mathf.MoveTowards(landingDip,0,dt*.24f);
-   sprintBlend=Mathf.MoveTowards(sprintBlend,k.leftShiftKey.isPressed&&input.sqrMagnitude>.01f?1:0,dt*4);
+   sprintBlend=Mathf.MoveTowards(sprintBlend,running?1:0,dt*4);
    bool capture=photoArchive&&photoArchive.Capturing;if(capture&&!previousCapture)shutterKick=.035f;previousCapture=capture;shutterKick=Mathf.MoveTowards(shutterKick,0,dt*.18f);
    if(view)view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+new Vector3(Mathf.Sin(gait)*.018f,Mathf.Sin(gait*2)*.025f,0)*motion*cameraMotion-Vector3.up*landingDip*cameraMotion,Time.deltaTime*12);
    bool takingPhoto=photoArchive&&photoArchive.Aiming;
@@ -92,7 +92,7 @@ namespace Colares {
   void OnGUI(){
    if(Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
    if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
-   GUI.Label(new Rect(20,Screen.height-34,600,28),"L: Lanterna | P: Fotografar | O: Álbum");
+   if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}GUI.Label(new Rect(20,Screen.height-34,600,28),"L: Lanterna | P: Fotografar | O: Álbum");
    if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
    if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
