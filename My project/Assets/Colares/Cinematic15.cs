@@ -14,6 +14,10 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool playing,originalCamera,originalListener;
  int next,sequence;
  float elapsed;
+ AudioSource narration;
+ bool voicePaused;
+ float duration=14;
+ readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILENCIO DA CAPELA","ALEM DA VILA","O RELATO FINAL"};
  readonly int[] thresholds={0,2,5,8,10,12,14,16};
  readonly string[] captions={"COLARES, PARA | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigacao continua no distrito norte.","Os arquivos revelam relatos contraditorios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","O relatorio esta concluido. O misterio permanece."};
  void Start(){
@@ -21,23 +25,27 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!gameplay){enabled=false;return;}
  var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.enabled=false;
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
+ narration=o.AddComponent<AudioSource>();narration.playOnAwake=false;narration.spatialBlend=0;
  }
  void Update(){
- if(!cinematic||Time.timeScale<=0)return;
+ if(!cinematic)return;
+ if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
  if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  elapsed+=Time.deltaTime;
- float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/12));
+ float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
  Vector3 from=center+new Vector3(-16,8,-18),to=center+new Vector3(-9,4,-8);
  if(sequence==1||sequence==3){from=center+new Vector3(-25,6,-12);to=center+new Vector3(-38,4,0);}
  if(sequence==2){from=center+new Vector3(12,7,-14);to=center+new Vector3(19,4,-5);}
  if(sequence>=4){center=sequence==4?new Vector3(0,0,115):sequence==5?new Vector3(0,0,183):sequence==6?new Vector3(100,0,0):new Vector3(-12,0,115);from=center+new Vector3(-8,5,-12);to=center+new Vector3(-4,3,-6);}
- cinematic.transform.position=Vector3.Lerp(from,to,t);
+ cinematic.transform.position=Vector3.Lerp(from,to,t)+Vector3.up*Mathf.Sin(t*Mathf.PI)*.25f;
+ cinematic.fieldOfView=Mathf.Lerp(58,46,t);
  cinematic.transform.LookAt(center+new Vector3(sequence==1||sequence==3?-45:0,3,5));
- var k=Keyboard.current;if(elapsed>=12||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
+ var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
  }
  void Begin(int index){
- sequence=index;elapsed=0;playing=true;
+ sequence=index;elapsed=0;playing=true;duration=14;
+ if(narration){narration.clip=Resources.Load<AudioClip>("Colares/Cinematics/chapter_"+(index+1).ToString("00"));if(narration.clip){duration=Mathf.Max(duration,narration.clip.length+2);narration.Play();}}
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
@@ -49,7 +57,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
  }
  void Finish(){
- if(!playing)return;playing=false;
+ if(!playing)return;playing=false;if(narration)narration.Stop();voicePaused=false;
  if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }
@@ -59,9 +67,11 @@ public sealed class Cinematic15 : MonoBehaviour {
  float h=Screen.height*.12f;var old=GUI.color;GUI.color=Color.black;
  GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
+ var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
+ GUI.Label(new Rect(20,0,Screen.width-40,h),"CAPITULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
  GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),captions[sequence],style);
  GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPACO - Pular");
- float fade=Mathf.Clamp01(Mathf.Max(1-elapsed,elapsed-11));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
+ float fade=Mathf.Clamp01(Mathf.Max(1-elapsed,elapsed-(duration-1)));if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
 }
 }
