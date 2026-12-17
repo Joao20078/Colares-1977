@@ -1,0 +1,41 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace Colares {
+public sealed class Investigation11 : MonoBehaviour {
+ public Transform[] evidence;
+ public string[] titles, descriptions;
+ public int collected;
+ bool journal;
+ int selected=-1;
+ float noticeUntil;
+ readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
+ void Start(){collected=0;}
+ void Update(){
+ var cam=Camera.main;selected=-1;
+ if(cam!=null&&evidence!=null&&collected<evidence.Length&&evidence[collected]!=null){
+ var delta=evidence[collected].position-cam.transform.position;
+ if(delta.magnitude<3.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f)selected=collected;
+ }
+ var k=Keyboard.current;if(k==null)return;
+ if(k.tabKey.wasPressedThisFrame)journal=!journal;
+ if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;selected=-1;noticeUntil=Time.unscaledTime+4;}
+ }
+ void OnGUI(){
+ if(evidence==null||titles==null||descriptions==null)return;
+ int total=Mathf.Min(evidence.Length,Mathf.Min(titles.Length,descriptions.Length));
+ int chapter=Mathf.Min(collected/2,chapters.Length-1);
+ GUILayout.BeginArea(new Rect(12,85,Mathf.Min(500,Screen.width-24),85),GUI.skin.box);
+ GUILayout.Label(chapters[chapter]);GUILayout.Label(collected<total?"Investigue: "+titles[collected]:"Investigacao inicial concluida.");GUILayout.Label("Evidencias: "+collected+"/"+total+" | TAB: caderno");GUILayout.EndArea();
+ if(selected>=0&&!journal)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"G - Recolher evidencia");
+ if(Time.unscaledTime<noticeUntil)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.25f,300,30),"Nova evidencia registrada.");
+ if(journal){
+ float w=Mathf.Min(720,Screen.width-40),h=Mathf.Min(500,Screen.height-40);
+ GUILayout.BeginArea(new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h),GUI.skin.box);
+ GUILayout.Label("CADERNO DE MIGUEL ALMEIDA | COLARES, 1977");
+ for(int i=0;i<Mathf.Min(collected,total);i++){GUILayout.Label(titles[i]);GUILayout.Label(descriptions[i]);GUILayout.Space(8);}
+ if(collected==0)GUILayout.Label("Nenhuma evidencia recolhida.");
+ GUILayout.Label("TAB - Fechar");GUILayout.EndArea();
+ }
+ }
+}
+}
