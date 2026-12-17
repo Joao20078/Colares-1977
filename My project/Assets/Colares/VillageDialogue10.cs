@@ -4,7 +4,7 @@ namespace Colares {
 public sealed class VillageDialogue10 : MonoBehaviour {
  public static VillageResident10 Speaking {get;private set;}
  VillageResident10 nearest;
- string[] lines;
+ string[] lines, mainLines;
  int page;
  float reveal;
  bool choosing;
@@ -12,11 +12,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void Close(){Speaking=null;lines=null;choosing=false;}
  void OnDisable(){Close();}
  string question="O que você viu?",followup,followupAnswer;
- bool secondTopic;
+ bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
  Speaking=n;page=0;reveal=0;choosing=false;choice=0;secondTopic=false;
  followup="O que ainda não sabemos?";followupAnswer="Não tenho certeza. Registre apenas o que foi observado.";
- var inv=FindFirstObjectByType<Investigation11>();int progress=inv?inv.collected:0;
+ var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=PlayerPrefs.GetInt(key,0)>0;visitedTopics=0;
  string intro="Boa noite. O que deseja saber?",detail="É tudo o que consigo lembrar.",later="Continue anotando os relatos.";
  question="O que você viu?";
  switch(n.residentName){
@@ -27,7 +27,17 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  case "Antonio":case "Antônio":intro="Não costumo sair pela floresta depois de escurecer.";question="O que havia entre as árvores?";followup="Era a mesma luz que Bento viu?";followupAnswer="Não posso afirmar. Eu estava longe do cais e as árvores escondiam parte do brilho.";detail="Foi um brilho distante. Não consegui distinguir sua forma.";later="O que vi não prova que era a mesma luz do rio.";break;
  case "Francisca":intro="Um jornalista precisa ouvir antes de concluir.";question="Em quais relatos posso confiar?";followup="Como devo organizar o relatório?";followupAnswer="Separe testemunhos diretos, rumores e suas próprias observações. Deixe as dúvidas registradas.";detail="Bento fala do rio, Antônio da floresta. Não trate os dois relatos como se fossem iguais.";later="Escreva também aquilo que ainda não sabe.";break;
  }
- lines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};
+ contextAnswer=later;
+ switch(n.residentName){
+ case "Seu Bento":contextAnswer=progress>=8?"Os papéis do distrito norte podem ter horários diferentes dos meus. Eu não tinha relógio comigo naquela noite.":"Eu estava recolhendo a rede. Não consegui medir quanto tempo durou o brilho.";break;
+ case "Dona Celina":contextAnswer=progress>=8?"Alguns vizinhos mudaram a história depois de conversar entre si. Pergunte o que cada um viu antes disso.":"Minha janela dá para a rua, não para o rio. Não posso confirmar o relato de Bento.";break;
+ case "Raimundo":contextAnswer=progress>=8?"Se os registros mencionam interferência, compare com os dias de chuva. Meu aparelho não era novo.":"A transmissão voltou sem que eu mexesse no seletor.";break;
+ case "Luzia":contextAnswer=progress>=8?"Os documentos da capela não explicam tudo. Talvez ajudem a estabelecer a data.":"Eu me lembro da chuva no telhado. O restante é difícil precisar.";break;
+ case "Antonio":case "Antônio":contextAnswer=progress>=8?"Na trilha mais distante, a copa das árvores esconde quase todo o céu. Não pude acompanhar a direção do brilho.":"Eu estava voltando para casa. Não fui atrás do clarão.";break;
+ case "Francisca":contextAnswer=progress>=8?"Seu relatório pode reconhecer que há relatos incompatíveis. Não precisa escolher uma explicação sem provas.":"Anote também as condições de visibilidade de cada testemunha.";break;
+ }
+ if(returningVisit)intro="Você voltou, Miguel. O que mais precisa esclarecer?";
+ mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;
  }
 
  void Update(){
@@ -36,14 +46,14 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  var k=Keyboard.current;
  if(Speaking){
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
- if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=(choice+(k.upArrowKey.wasPressedThisFrame?2:1))%3;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==2){Close();return;}choosing=false;if(choice==1){secondTopic=true;lines=new[]{followupAnswer};page=0;}else{page=1;}reveal=0;}}return;}
+ if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=(choice+(k.upArrowKey.wasPressedThisFrame?3:1))%4;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==3){Close();return;}choosing=false;visitedTopics|=1<<choice;if(choice==1||choice==2){secondTopic=true;lines=new[]{choice==1?followupAnswer:contextAnswer};page=0;}else{secondTopic=false;lines=mainLines;page=1;}reveal=0;}}return;}
  reveal+=Time.deltaTime*38;
- if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else Close();}else reveal=0;}return;
+ if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {choosing=true;choice=3;}}else reveal=0;}return;
  }
  nearest=InteractionFocus120.Target() as VillageResident10;
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
- bool AdvancePage(){if(!secondTopic&&page==1&&Speaking)Objectives1201.Record(Speaking.residentName);return ++page>=lines.Length;}
+ bool AdvancePage(){if(!secondTopic&&page==1&&Speaking){Objectives1201.Record(Speaking.residentName);PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();}return ++page>=lines.Length;}
  void OnGUI(){
  if(Time.timeScale<=0)return;
  if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"E / F - Conversar com "+nearest.residentName);return;}
@@ -52,7 +62,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
  var name=new GUIStyle(style){fontStyle=FontStyle.Bold};name.normal.textColor=new Color(.85f,.72f,.43f);
  GUI.Label(new Rect(rect.x+16,rect.y+8,w-32,32),Speaking.residentName.ToUpperInvariant(),name);
- string body=choosing?(choice==0?"> ":"  ")+question+"\n"+(choice==1?"> ":"  ")+followup+"\n"+(choice==2?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
+ string body=choosing?(choice==0?"> ":"  ")+question+"\n"+(choice==1?"> ":"  ")+followup+"\n"+(choice==2?"> ":"  ")+"Pode esclarecer mais um detalhe?"+ "\n"+(choice==3?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
  GUI.Label(new Rect(rect.x+16,rect.y+42,w-32,h-70),body,style);
  GUI.Label(new Rect(rect.x+16,rect.y+h-26,w-32,24),choosing?"Setas - Escolher | E - Confirmar":"E - Continuar | ESC - Sair");
  }
