@@ -30,6 +30,7 @@ public sealed class Menu16 : MonoBehaviour {
  void Update(){var k=Keyboard.current;if(k!=null&&k.escapeKey.wasPressedThisFrame){if(page==0){if(VillageDialogue10.Speaking)return;page=2;Pause();}else if(page==2)Resume();else if(page==3||page==4)page=returnPage;}}
  void LateUpdate(){if(paused){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
  void Save(){var extra=FindFirstObjectByType<StoryExpansion19>();if(extra)PlayerPrefs.SetInt("Colares.Expansion19",extra.progress);if(investigation)PlayerPrefs.SetInt("Colares.Progress",investigation.collected);PlayerPrefs.Save();}
+ void NewGame(){PlayerPrefs.SetInt("Colares.Progress",0);PlayerPrefs.SetInt("Colares.Expansion19",0);PlayerPrefs.Save();Resume();}
  void Load(){if(investigation&&investigation.evidence!=null){int count=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Progress",0),0,investigation.evidence.Length);investigation.collected=count;for(int i=0;i<investigation.evidence.Length;i++)if(investigation.evidence[i])investigation.evidence[i].gameObject.SetActive(i>=count);}var extra=FindFirstObjectByType<StoryExpansion19>();if(extra&&extra.clues!=null){extra.progress=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Expansion19",0),0,extra.clues.Length);for(int i=0;i<extra.clues.Length;i++)if(extra.clues[i])extra.clues[i].gameObject.SetActive(i>=extra.progress);}Resume();}
  void Apply(){PlayerPrefs.SetInt("Colares.Retro36",retro?1:0);PlayerPrefs.SetInt("Colares.Analog38",analog?1:0);PlayerPrefs.SetInt("Colares.Dither",dither?1:0);PlayerPrefs.SetInt("Colares.RetroHeight",retroHeight);PlayerPrefs.SetInt("Colares.ColorLevels",levels);PlayerPrefs.SetFloat("Colares.AnalogStrength",analogStrength);var display=FindFirstObjectByType<RetroDisplay36>();if(display){display.retro=retro;display.analog=analog;display.dithering=dither;display.verticalResolution=retroHeight;display.colorLevels=levels;display.analogStrength=analogStrength;}PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AudioListener.volume=volume;Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Volume",volume);PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
  void Preset(int mode){retro=mode!=0;analog=mode==2;dither=mode!=0;retroHeight=mode==2?360:240;levels=31;analogStrength=.65f;Apply();}
@@ -48,7 +49,7 @@ public sealed class Menu16 : MonoBehaviour {
  scroll=GUILayout.BeginScrollView(scroll);
  if(page==1||page==2){
  GUILayout.Label(page==1?"DOSSIÊ 01 / MENU PRINCIPAL":"INVESTIGAÇÃO INTERROMPIDA",label);
- if(GUILayout.Button(page==1?"01   Iniciar investigação":"01   Retomar investigação",button,GUILayout.Height(44)))Resume();
+ if(GUILayout.Button(page==1?"01   Nova investigação":"01   Retomar investigação",button,GUILayout.Height(44))){if(page==1)NewGame();else Resume();}
  if(PlayerPrefs.HasKey("Colares.Progress")&&GUILayout.Button("02   Carregar progresso",button,GUILayout.Height(44)))Load();
  if(page==2&&GUILayout.Button("Salvar progresso",button,GUILayout.Height(44)))Save();
  if(GUILayout.Button("03   Configurações",button,GUILayout.Height(44))){returnPage=page;page=3;scroll=Vector2.zero;var display=FindFirstObjectByType<RetroDisplay36>();if(display){retro=display.retro;analog=display.analog;dither=display.dithering;retroHeight=display.verticalResolution;levels=display.colorLevels;analogStrength=display.analogStrength;}}
@@ -77,7 +78,7 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Label("Filtros ativos apenas com PSX ligado. F8 / F9: atalhos.",label);
  if(GUILayout.Button("Aplicar e voltar",button,GUILayout.Height(44))){Apply();page=returnPage;scroll=Vector2.zero;}
  }else if(page==4){GUILayout.Label("Ficção investigativa inspirada no contexto histórico da Operação Prato.",label);if(GUILayout.Button("Voltar",button,GUILayout.Height(44)))page=returnPage;}
- GUILayout.EndScrollView();GUILayout.Label("COLARES / RC47.0   •   ARQUIVO FICCIONAL",label);GUILayout.EndArea();GUI.depth=depth;
+ GUILayout.EndScrollView();GUILayout.Label("COLARES / RC49.0   •   ARQUIVO FICCIONAL",label);GUILayout.EndArea();GUI.depth=depth;
  }
 }
 }
