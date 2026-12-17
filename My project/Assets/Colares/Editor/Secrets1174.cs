@@ -1,0 +1,10 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+namespace Colares.EditorTools {
+public static class Secrets1174 {
+ [MenuItem("Colares/RC117.4 - Secrets of the Amazon")]
+ public static void Run(){var scene=SceneManager.GetActiveScene();if(!GameObject.Find("RC117 Deep Amazon")||string.IsNullOrEmpty(scene.path)){Debug.LogError("Install RC117 first.");return;}if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;const string folder="Assets/Colares/Generated/RC1174";if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC1174");var path=AssetDatabase.GenerateUniqueAssetPath(folder+"/Colares_RC1174.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);var old=GameObject.Find("RC1174 Forest secrets");if(old)Object.DestroyImmediate(old);var root=new GameObject("RC1174 Forest secrets");var system=root.AddComponent<Colares.ForestSecrets1174>();system.clues=new Transform[3];var mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));mat.color=new Color(.82f,.73f,.51f);AssetDatabase.CreateAsset(mat,AssetDatabase.GenerateUniqueAssetPath(folder+"/Paper.mat"));var positions=new[]{new Vector3(239.8f,.94f,36.2f),new Vector3(194.5f,.22f,7.1f),new Vector3(235.8f,.72f,34.2f)};for(int i=0;i<3;i++){var g=GameObject.CreatePrimitive(PrimitiveType.Cube);g.name="Forest document "+i;g.transform.SetParent(root.transform,false);g.transform.position=positions[i];g.transform.localScale=new Vector3(.24f,.025f,.32f);g.GetComponent<Renderer>().sharedMaterial=mat;Object.DestroyImmediate(g.GetComponent<Collider>());system.clues[i]=g.transform;}var glow=new GameObject("Unexplained forest glow");glow.transform.SetParent(root.transform,false);glow.transform.position=new Vector3(247,3,44);var light=glow.AddComponent<Light>();light.type=LightType.Point;light.color=new Color(.3f,.9f,.48f);light.range=14;light.enabled=false;system.distantLight=light;EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC117.4 installed: "+path);}
+}
+}
