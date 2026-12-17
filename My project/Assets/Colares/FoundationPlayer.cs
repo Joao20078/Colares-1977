@@ -25,6 +25,7 @@ namespace Colares {
   void Start(){
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
+   if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
    Destroy(signal.GetComponent<Collider>());signal.transform.localScale=Vector3.one*.7f;
