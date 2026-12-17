@@ -14,8 +14,17 @@ namespace Colares {
  [RequireComponent(typeof(CharacterController))]
  public sealed class FoundationPlayer : MonoBehaviour {
   CharacterController controller; Camera view; float pitch, vertical; bool paused, diary, found; float elapsed; GameObject signal;
+  [Range(.03f,.4f)] public float sensitivity=.12f;
+  public float walkSpeed=3,runSpeed=5,acceleration=12;
+  [Range(0,1)] public float cameraMotion=.35f;
+  Vector3 velocity,viewRest;float gait;
+  Transform heldVisual;Light torch;
+  void BuildView(){if(!view)return;viewRest=view.transform.localPosition;heldVisual=new GameObject("RC42 Flashlight model").transform;heldVisual.SetParent(view.transform,false);heldVisual.localPosition=new Vector3(.23f,-.23f,.48f);var shader=Shader.Find("Universal Render Pipeline/Lit");if(!shader)shader=Shader.Find("Standard");if(!shader)return;var body=new Material(shader){color=new Color(.12f,.13f,.12f)};var skin=new Material(shader){color=new Color(.52f,.36f,.24f)};Part("Sleeve",new Vector3(.05f,-.12f,-.12f),new Vector3(.13f,.15f,.34f),body);Part("Hand",new Vector3(0,-.025f,0),new Vector3(.10f,.09f,.15f),skin);Part("Torch body",new Vector3(0,.035f,.05f),new Vector3(.075f,.075f,.22f),body);Part("Torch head",new Vector3(0,.035f,.17f),new Vector3(.11f,.11f,.065f),body);}
+  void Part(string n,Vector3 p,Vector3 s,Material m){var o=GameObject.CreatePrimitive(PrimitiveType.Cube);o.name=n;o.transform.SetParent(heldVisual,false);o.transform.localPosition=p;o.transform.localScale=s;var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
+  void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);}
   void Start(){
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
+   BuildView();
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
    Destroy(signal.GetComponent<Collider>());signal.transform.localScale=Vector3.one*.7f;
@@ -25,25 +34,33 @@ namespace Colares {
    signal.SetActive(false);
   }
   void Update(){
-   var k=Keyboard.current; var mouse=Mouse.current; if(k==null)return;
-   if(k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
+   var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
+   if(VillageDialogue10.Speaking){velocity=Vector3.zero;return;}
+   if(heldVisual){if(!torch){var interaction=FindFirstObjectByType<Interaction17>();if(interaction)torch=interaction.flashlight;}heldVisual.gameObject.SetActive(torch&&torch.enabled);}
+   bool externalMenu=FindFirstObjectByType<Menu16>()!=null;
+   if(!externalMenu&&k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
    if(paused)return;
    if(k.jKey.wasPressedThisFrame)diary=!diary;
-   Vector2 d=(mouse!=null?mouse.delta.ReadValue():Vector2.zero)*0.12f;
+   Vector2 d=(mouse!=null?mouse.delta.ReadValue():Vector2.zero)*sensitivity;
    transform.Rotate(0,d.x,0);
    pitch=Mathf.Clamp(pitch-d.y,-85,85);
    if(view!=null)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
    Vector2 input=new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
-   Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*(k.leftShiftKey.isPressed?5:3);
+   Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*(k.leftShiftKey.isPressed?runSpeed:walkSpeed);
+   velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
+   float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
+   gait+=Time.deltaTime*velocity.magnitude*3;
+   if(view)view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+new Vector3(Mathf.Sin(gait)*.018f,Mathf.Sin(gait*2)*.025f,0)*motion*cameraMotion,Time.deltaTime*12);
+   if(heldVisual)heldVisual.localPosition=new Vector3(.23f+Mathf.Sin(gait)*.012f*motion,-.23f+Mathf.Cos(gait*2)*.014f*motion,.48f);
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
-   controller.Move((move+Vector3.up*vertical)*Time.deltaTime);
+   controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);
    elapsed+=Time.deltaTime;
    if(elapsed>20){signal.SetActive(true);signal.transform.position=new Vector3(-43+Mathf.Sin(elapsed*.25f)*8,12+Mathf.Sin(elapsed*.6f)*2,18);}
    if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
-   GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC02.1");
+   GUI.Label(new Rect(20,20,600,28),"COLARES | 1977   •   RC42.0");
    GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
    if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
