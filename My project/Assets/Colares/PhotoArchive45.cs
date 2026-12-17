@@ -18,7 +18,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  void Start(){investigation=FindFirstObjectByType<Investigation11>();}
  void Refresh(){files.Clear();if(Directory.Exists(Folder)){files.AddRange(Directory.GetFiles(Folder,"*.png"));files.Sort();files.Reverse();}selected=0;LoadPreview();}
  void LoadPreview(){if(preview)Destroy(preview);preview=null;if(files.Count==0)return;try{preview=new Texture2D(2,2);if(!preview.LoadImage(File.ReadAllBytes(files[selected]))) {Destroy(preview);preview=null;}}catch(System.Exception e){Debug.LogWarning(e.Message);}}
- void Update(){if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking){aiming=false;album=false;return;}var k=Keyboard.current;if(k==null)return;if(investigation&&investigation.JournalOpen){aiming=false;album=false;return;}
+ void Update(){if(Inventory1202.IsOpen)return;if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking){aiming=false;album=false;return;}var k=Keyboard.current;if(k==null)return;if(investigation&&investigation.JournalOpen){aiming=false;album=false;return;}
  if(k.oKey.wasPressedThisFrame){album=!album;aiming=false;if(album)Refresh();}
  if(album){if(files.Count>0&&(k.leftArrowKey.wasPressedThisFrame||k.rightArrowKey.wasPressedThisFrame)){selected=(selected+(k.rightArrowKey.wasPressedThisFrame?1:files.Count-1))%files.Count;LoadPreview();}return;}
  if(k.pKey.wasPressedThisFrame)aiming=!aiming;
