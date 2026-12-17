@@ -29,7 +29,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  int progress=investigation.collected+(expansion?expansion.progress:0);
  if(progress<thresholds[stage])return;
  if(delay<0)delay=Random.Range(8f,18f);
- if(VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=Camera.main;if(!cam)return;
+ if(StoryEvents1211.Active||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!cam)return;
  delay-=Time.deltaTime;if(delay>0)return;
  Capture();seed=Random.Range(0f,100f);running=true;elapsed=0;origin=origins[stage];apparition.position=origin;apparition.gameObject.SetActive(true);if(tone&&tone.clip)tone.Play();thoughtUntil=Time.time+5;
  }
