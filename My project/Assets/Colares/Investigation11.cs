@@ -21,7 +21,7 @@ public sealed class Investigation11 : MonoBehaviour {
  if(delta.magnitude<3.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f)selected=collected;
  }
  var k=Keyboard.current;if(k==null)return;
- if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;}
+ if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;Cursor.lockState=journal?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=journal;}
  if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){evidence[selected].gameObject.SetActive(false);collected++;selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
@@ -29,8 +29,9 @@ public sealed class Investigation11 : MonoBehaviour {
  if(evidence==null||titles==null||descriptions==null)return;
  int total=Mathf.Min(evidence.Length,Mathf.Min(titles.Length,descriptions.Length));
  int chapter=Mathf.Min(collected/2,chapters.Length-1);
- GUILayout.BeginArea(new Rect(12,85,Mathf.Min(500,Screen.width-24),85),GUI.skin.box);
- GUILayout.Label(chapters[chapter]);GUILayout.Label(collected<total?"Investigue: "+titles[collected]:"Investigacao inicial concluida.");GUILayout.Label("Evidencias: "+collected+"/"+total+" | TAB: caderno");GUILayout.EndArea();
+ if(!journal&&!VillageDialogue10.Speaking){
+ GUILayout.BeginArea(new Rect(12,12,Mathf.Min(500,Screen.width-24),85));
+ GUILayout.Label(chapters[chapter]);GUILayout.Label(collected<total?"Investigue: "+titles[collected]:"Investigacao inicial concluida.");GUILayout.Label("Evidencias: "+collected+"/"+total+" | TAB: caderno");GUILayout.EndArea();}
  if(selected>=0&&!journal)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"G - Recolher evidencia");
  if(Time.unscaledTime<noticeUntil)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.25f,300,30),"Nova evidencia registrada.");
  if(journal){
