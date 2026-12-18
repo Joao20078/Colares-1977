@@ -45,9 +45,12 @@ public sealed class Menu16 : MonoBehaviour {
  void OnGUI(){
  if(page==0)return;
  int depth=GUI.depth;GUI.depth=-10000;var matrix=GUI.matrix;var previous=GUI.color;
+ GUI.matrix=Matrix4x4.identity;GUI.color=Color.white;
+ if(backdropTexture)GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),backdropTexture,ScaleMode.ScaleAndCrop);else Line(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.02f,.02f,.68f));
+ if(pending!=0||confirmation!=0)Line(new Rect(0,0,Screen.width,Screen.height),new Color(.015f,.025f,.025f,pending!=0?1f:.7f));
  float factor=Mathf.Min(Screen.width/1280f,Screen.height/720f);GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*factor)/2,(Screen.height-720*factor)/2,0),Quaternion.identity,Vector3.one*factor);
  var ink=new Color(.88f,.85f,.73f);var muted=new Color(.64f,.66f,.57f);
- GUI.color=Color.white;if(backdropTexture)GUI.DrawTexture(new Rect(0,0,1280,720),backdropTexture,ScaleMode.ScaleAndCrop);else Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,.68f));
+ GUI.color=Color.white;
  GUI.DrawTexture(new Rect(0,0,1040,720),gradient);Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,.15f));
  foreach(float x in new[]{30f,1250f})foreach(float y in new[]{30f,690f}){Line(new Rect(x==30?x:x-28,y,28,1),muted);Line(new Rect(x,y==30?y:y-28,1,28),muted);}
  var label=new GUIStyle(GUI.skin.label){font=body,fontSize=15,wordWrap=true};label.normal.textColor=muted;
@@ -79,7 +82,7 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Space(20);if(GUILayout.Button("[ APLICAR E VOLTAR ]",button,GUILayout.Height(44))){Apply();page=returnPage;scroll=Vector2.zero;}
  }else if(page==4){GUILayout.Label("Ficção investigativa inspirada no contexto histórico da Operação Prato.",label);if(GUILayout.Button("VOLTAR",button))page=returnPage;}
  GUILayout.EndScrollView();GUILayout.EndArea();GUI.enabled=true;
- Line(new Rect(70,655,390,1),muted);GUI.Label(new Rect(70,665,950,30),"COLARES / RC125.3.3  •  DOCUMENTAÇÃO FICCIONAL  /  PARÁ, BRASIL",label);
+ Line(new Rect(70,655,390,1),muted);GUI.Label(new Rect(70,665,950,30),"COLARES / RC126.1.1  •  DOCUMENTAÇÃO FICCIONAL  /  PARÁ, BRASIL",label);
  if(page==2){var extra=FindFirstObjectByType<StoryExpansion19>();int total=(investigation?investigation.collected:0)+(extra?extra.progress:0);Line(new Rect(900,245,290,145),new Color(.025f,.04f,.035f,.85f));GUI.Label(new Rect(915,260,260,30),"ARQUIVO DE CAMPO / 1977",label);GUI.Label(new Rect(915,300,260,30),"EVIDÊNCIAS: "+total+" / 16",label);Line(new Rect(915,345,250,3),new Color(.25f,.29f,.24f));Line(new Rect(915,345,250*Mathf.Clamp01(total/16f),3),ink);}if(Event.current.type==EventType.Repaint){float scan=Mathf.Repeat(Time.unscaledTime*35,720);Line(new Rect(30,scan,1220,1),new Color(.8f,.85f,.7f,.045f));if(transition>0)Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,transition*.65f));}if(page==1||page==2)GUI.Label(new Rect(850,665,370,25),"↑ ↓ NAVEGAR  /  ENTER CONFIRMAR",label);if(saveUntil>Time.unscaledTime)GUI.Label(new Rect(900,610,350,30),"REGISTRO SALVO",label);
  if(confirmation!=0){Line(new Rect(0,0,1280,720),new Color(0,0,0,.7f));Line(new Rect(340,240,600,230),new Color(.06f,.09f,.07f,1));GUI.Label(new Rect(370,265,540,65),confirmation==1?"INICIAR NOVA INVESTIGAÇÃO?\nO progresso anterior será substituído.":"ENCERRAR INVESTIGAÇÃO?",label);if(GUI.Button(new Rect(370,370,250,50),"CONFIRMAR",button)){int action=confirmation;confirmation=0;if(action==1)Begin(1);else{if(page==2)Save();Application.Quit();}}if(GUI.Button(new Rect(640,370,250,50),"CANCELAR",button))confirmation=0;}
  if(pending!=0){Line(new Rect(0,0,1280,720),new Color(.015f,.025f,.025f,1));GUI.Label(new Rect(70,300,1100,60),"PREPARANDO ARQUIVO DE CAMPO...",year);Line(new Rect(70,380,500,3),muted);Line(new Rect(70,380,500*Mathf.Clamp01(1-(startAt-Time.unscaledTime)/.65f),3),ink);}
