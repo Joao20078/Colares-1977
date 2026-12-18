@@ -7,6 +7,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  float phase,blend,filteredSpeed,poseClock,talkBlend;
  float gesturePhase,turnBlend,alertBlend,idlePhase,individual; Phenomena12 phenomena; Quaternion previousFacing;
  public float animationRate=15f;
+ float stride=1, cadence=1, gestureGain=1, posture, dominant=1, turnSigned;
  Quaternion headRest,torsoRest;
  Quaternion ll,rl,la,ra,lk,rk,le,re;
  static Quaternion Rest(Transform t){return t?t.localRotation:Quaternion.identity;}
@@ -16,28 +17,29 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  if(resident){ll=Rest(resident.leftLeg);rl=Rest(resident.rightLeg);la=Rest(resident.leftArm);ra=Rest(resident.rightArm);}
  lk=Rest(leftKnee);rk=Rest(rightKnee);le=Rest(leftElbow);re=Rest(rightElbow);
  phase=Mathf.Repeat(transform.position.z*.37f,Mathf.PI*2);individual=Mathf.Repeat(transform.position.z*.137f+transform.position.x*.31f,1f);phenomena=FindFirstObjectByType<Phenomena12>();
+ string key=resident?(resident.residentName??"").ToLowerInvariant():"";if(key.Contains("bento")){stride=.77f;cadence=.85f;posture=5;gestureGain=.7f;}else if(key.Contains("celina")){stride=.83f;cadence=.92f;posture=3;dominant=-1;}else if(key.Contains("raimundo")){stride=1.08f;gestureGain=1.2f;}else if(key.Contains("luzia")){cadence=1.12f;stride=.9f;dominant=-1;}else if(key.Contains("francisca")){stride=.8f;posture=4;gestureGain=.8f;}
  }
  static void Pose(Transform t,Quaternion rest,float x,float y=0,float z=0){if(t)t.localRotation=rest*Quaternion.Euler(x,y,z);}
  void LateUpdate(){
- float dt=Time.deltaTime;if(dt<=0){previous=transform.position;return;}
+ float dt=Time.deltaTime;if(dt<=0){previous=transform.position;previousFacing=transform.rotation;return;}
  Vector3 displacement=transform.position-previous;previous=transform.position;displacement.y=0;
  float speed=displacement.magnitude/dt;if(speed>8)speed=0;
  float poseDt=dt;poseClock+=dt;
- float turn=Quaternion.Angle(previousFacing,transform.rotation)/dt;previousFacing=transform.rotation;turnBlend=Mathf.Lerp(turnBlend,Mathf.Clamp01(turn/120),1-Mathf.Exp(-dt*7));bool social=resident&&resident.RoutineState.StartsWith("Conversando com ");bool talking=resident&&(VillageDialogue10.Speaking==resident||social);gesturePhase+=dt*(1.2f+talkBlend+individual*.35f);talkBlend=Mathf.MoveTowards(talkBlend,talking?1:0,poseDt*3);alertBlend=Mathf.MoveTowards(alertBlend,(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active?1:0,dt*2);idlePhase+=dt*(.65f+individual*.4f);
+ float turn=Quaternion.Angle(previousFacing,transform.rotation)/dt;float signed=Vector3.SignedAngle(previousFacing*Vector3.forward,transform.forward,Vector3.up)/dt;turnSigned=Mathf.Lerp(turnSigned,Mathf.Clamp(signed/120,-1,1),1-Mathf.Exp(-dt*7));previousFacing=transform.rotation;turnBlend=Mathf.Lerp(turnBlend,Mathf.Clamp01(turn/120),1-Mathf.Exp(-dt*7));bool social=resident&&(resident.RoutineState??"").StartsWith("Conversando com ");bool talking=resident&&(VillageDialogue10.Speaking==resident||social);gesturePhase+=dt*(1.2f+talkBlend+individual*.35f);talkBlend=Mathf.MoveTowards(talkBlend,talking?1:0,poseDt*3);alertBlend=Mathf.MoveTowards(alertBlend,(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active?1:0,dt*2);idlePhase+=dt*(.65f+individual*.4f);
  filteredSpeed=Mathf.Lerp(filteredSpeed,speed,1-Mathf.Exp(-poseDt*9));
  blend=Mathf.MoveTowards(blend,Mathf.Clamp01(filteredSpeed/.75f),poseDt*3.5f);
- phase=Mathf.Repeat(phase+poseDt*filteredSpeed*8,Mathf.PI*2);
- float tick=Mathf.Max(1,animationRate);float sample=Mathf.Floor(poseClock*tick)/tick;float wave=Mathf.Sin(phase-(poseClock-sample)*filteredSpeed*8),opposite=-wave;
- float idle=(1-blend)*(1-talkBlend);float weight=Mathf.Sin(idlePhase)*idle;float gesture=Mathf.Sin(gesturePhase)*Mathf.Sin(gesturePhase*.41f);float lift=alertBlend*(1-blend)*(1-talkBlend);
+ phase=Mathf.Repeat(phase+poseDt*filteredSpeed*8*cadence,Mathf.PI*2);
+ float tick=Mathf.Max(1,animationRate);float sample=Mathf.Floor(poseClock*tick)/tick;float wave=Mathf.Sin(phase-(poseClock-sample)*filteredSpeed*8*cadence),opposite=-wave;
+ float idle=(1-blend)*(1-talkBlend);float weight=Mathf.Sin(idlePhase)*idle;float gesture=Mathf.Sin(gesturePhase)*Mathf.Sin(gesturePhase*.41f)*gestureGain;float lift=alertBlend*(1-blend)*(1-talkBlend);
  if(resident){
- Pose(resident.leftLeg,ll,wave*30*blend+weight*2);Pose(resident.rightLeg,rl,opposite*30*blend-weight*2);
- Pose(resident.leftArm,la,opposite*19*blend-(12+12*gesture)*talkBlend-8*lift,0,2+5*talkBlend+3*weight);Pose(resident.rightArm,ra,wave*19*blend-(7+9*Mathf.Sin(gesturePhase*.73f))*talkBlend-5*lift,0,-2-3*weight);
+ Pose(resident.leftLeg,ll,wave*30*stride*blend+weight*2);Pose(resident.rightLeg,rl,opposite*30*stride*blend-weight*2);
+ Pose(resident.leftArm,la,opposite*19*blend-(12+12*gesture)*talkBlend*(dominant>0?1:.55f)-8*lift,0,2+5*talkBlend+3*weight);Pose(resident.rightArm,ra,wave*19*blend-(7+9*Mathf.Sin(gesturePhase*.73f)*gestureGain)*talkBlend*(dominant<0?1.5f:1)-5*lift,0,-2-3*weight);
  }
- Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*blend);
+ Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*stride*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*blend);
  Pose(leftElbow,le,-8-wave*11*blend-20*talkBlend*(.5f+.5f*Mathf.Sin(Time.time*3)));Pose(rightElbow,re,-8+wave*11*blend-15*talkBlend*(.5f+.5f*Mathf.Sin(gesturePhase*.8f))-12*lift);
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
- if(torso){Pose(torso,torsoRest,breath*1.1f+blend*2+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*2*blend,wave*1.4f*blend+turnBlend*2+weight*1.8f);torso.localPosition=torsoPosition+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.019f*blend);}
- if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
+ if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*2*blend,wave*1.4f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.012f*stride*blend);}
+ if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
  if(cam){Vector3 delta=cam.transform.position-head.position;if(delta.sqrMagnitude<(talkBlend>.1f?25:16)){Vector3 d=transform.InverseTransformDirection(delta);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;if(Mathf.Abs(yaw)<100){float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-18,18),Mathf.Clamp(yaw,-55,55),0);}}}
  if(phenomena&&phenomena.SignalActive&&phenomena.apparition&&!talking){var d=transform.InverseTransformDirection(phenomena.apparition.position-head.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-25,20),Mathf.Clamp(yaw,-55,55),0);}
  head.localRotation=Quaternion.Slerp(head.localRotation,target,1-Mathf.Exp(-poseDt*5));}
