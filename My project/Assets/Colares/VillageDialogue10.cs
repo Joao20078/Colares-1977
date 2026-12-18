@@ -60,9 +60,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void DrawDialogue(){
  if(Time.timeScale<=0)return;
  if(!Speaking){if(nearest)GUI.Box(new Rect(Screen.width/2-180,Screen.height*.65f,360,36),"E / F - Conversar com "+nearest.residentName);return;}
- float w=Mathf.Min(Screen.width-24,780),h=Mathf.Min(230,Screen.height*.45f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
- var old=GUI.color;GUI.color=new Color(.045f,.05f,.04f,.96f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
- var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
+ float w=Mathf.Min(Screen.width-24,850),h=Mathf.Min(choosing?300:220,Screen.height*.48f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
+ var old=GUI.color;GUI.color=new Color(.025f,.035f,.03f,.98f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
+ var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/38,15,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
  var name=new GUIStyle(style){fontStyle=FontStyle.Bold};name.normal.textColor=new Color(.85f,.72f,.43f);
  GUI.Label(new Rect(rect.x+16,rect.y+8,w-32,32),Speaking.residentName.ToUpperInvariant(),name);
  string body=choosing?(choice==0?"> ":"  ")+question+"\n"+(choice==1?"> ":"  ")+followup+"\n"+(choice==2?"> ":"  ")+"Pode esclarecer mais um detalhe?"+ "\n"+(choice==3?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
