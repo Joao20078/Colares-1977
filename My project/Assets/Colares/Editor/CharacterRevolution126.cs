@@ -49,7 +49,7 @@ public static class CharacterRevolution126 {
  }
  count++;
  }
- EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC126 retro residents: "+identity+" | "+path);
+ EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("RC126 retro residents: "+count+" | "+path);
  }
 }
 }
