@@ -25,7 +25,7 @@ public sealed class Investigation11 : MonoBehaviour {
  }
  var k=Keyboard.current;if(k==null)return;
  if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;Cursor.lockState=journal?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=journal;}
- if(!journal&&!InteractionFocus120.Blocked()&&selected>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(evidence[selected].position);evidence[selected].gameObject.SetActive(false);collected++;LastCollectionFrame=Time.frameCount;PlayerPrefs.SetInt("Colares.Progress",collected);PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
+ if(!journal&&!InteractionFocus120.Blocked()&&selected>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(evidence[selected].position);evidence[selected].gameObject.SetActive(false);collected++;LastCollectionFrame=Time.frameCount;PlayerPrefs.SetInt("Colares.Progress",collected);var player=FindFirstObjectByType<FoundationPlayer>();if(player)player.SaveCheckpoint();PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
  if(Inventory1202.IsOpen||Time.timeScale<=0)return;
