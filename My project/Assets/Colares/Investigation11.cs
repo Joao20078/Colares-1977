@@ -12,9 +12,12 @@ public sealed class Investigation11 : MonoBehaviour {
  int selected=-1;
  float noticeUntil;
  readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
- void Start(){collected=0;}
+ public static int LastCollectionFrame {get;private set;}=-1;
+ public void Restore(int count){collected=Mathf.Clamp(count,0,evidence==null?0:evidence.Length);journal=false;selected=-1;inspected=-1;noticeUntil=0;if(evidence!=null)for(int i=0;i<evidence.Length;i++)if(evidence[i])evidence[i].gameObject.SetActive(i>=collected);}
+ void Start(){Restore(0);}
  void Update(){
- if(Inventory1202.IsOpen||Time.timeScale<=0||VillageDialogue10.Speaking)return;
+ selected=-1;if(Inventory1202.IsOpen||Locations1213.IsOpen||Notebook107.IsOpen||OptionalArchive68.IsOpen||Time.timeScale<=0||VillageDialogue10.Speaking)return;
+ var extra=FindFirstObjectByType<StoryExpansion19>();if(extra&&extra.JournalOpen)return;var cinema=FindFirstObjectByType<Cinematic15>();if(cinema&&cinema.Playing)return;
  var cam=InteractionFocus120.View();selected=-1;
  if(cam!=null&&evidence!=null&&collected<evidence.Length&&evidence[collected]!=null){
  var delta=evidence[collected].position-cam.transform.position;
@@ -22,7 +25,7 @@ public sealed class Investigation11 : MonoBehaviour {
  }
  var k=Keyboard.current;if(k==null)return;
  if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;Cursor.lockState=journal?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=journal;}
- if(!journal&&selected>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(evidence[selected].position);evidence[selected].gameObject.SetActive(false);collected++;PlayerPrefs.SetInt("Colares.Progress",collected);PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
+ if(!journal&&!InteractionFocus120.Blocked()&&selected>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(evidence[selected].position);evidence[selected].gameObject.SetActive(false);collected++;LastCollectionFrame=Time.frameCount;PlayerPrefs.SetInt("Colares.Progress",collected);PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
  }
  void OnGUI(){
  if(Inventory1202.IsOpen||Time.timeScale<=0)return;
