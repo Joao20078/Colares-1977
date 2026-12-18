@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class VillageDialogue10 : MonoBehaviour {
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+ static void Ensure(){if(FindFirstObjectByType<VillageResident10>()&&!FindFirstObjectByType<VillageDialogue10>())new GameObject("RC125 Dialogue manager").AddComponent<VillageDialogue10>();}
  public static VillageResident10 Speaking {get;private set;}
  VillageResident10 nearest;
  string[] lines, mainLines;
@@ -50,13 +52,14 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  reveal+=Time.deltaTime*38;
  if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {choosing=true;choice=3;}}else reveal=0;}return;
  }
- nearest=InteractionFocus120.Target() as VillageResident10;
+ nearest=null;if(!InteractionFocus120.Blocked()){nearest=InteractionFocus120.Target() as VillageResident10;if(!nearest){float best=.65f;foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){var delta=n.transform.position+Vector3.up*1.45f-cam.transform.position;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(cam.transform.forward,delta/d);if(dot<best)continue;bool blocked=false;foreach(var hit in Physics.RaycastAll(cam.transform.position,delta/d,d,~0,QueryTriggerInteraction.Ignore)){if(hit.transform.IsChildOf(n.transform)||hit.transform==n.transform||hit.transform.IsChildOf(cam.transform.root))continue;blocked=true;break;}if(!blocked){best=dot;nearest=n;}}}}
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
  bool AdvancePage(){if(!secondTopic&&page==1&&Speaking){Objectives1201.Record(Speaking.residentName);PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();}return ++page>=lines.Length;}
- void OnGUI(){
+ void OnGUI(){int oldDepth=GUI.depth;GUI.depth=-500;try{DrawDialogue();}finally{GUI.depth=oldDepth;}}
+ void DrawDialogue(){
  if(Time.timeScale<=0)return;
- if(!Speaking){if(nearest)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"E / F - Conversar com "+nearest.residentName);return;}
+ if(!Speaking){if(nearest)GUI.Box(new Rect(Screen.width/2-180,Screen.height*.65f,360,36),"E / F - Conversar com "+nearest.residentName);return;}
  float w=Mathf.Min(Screen.width-24,780),h=Mathf.Min(230,Screen.height*.45f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
  var old=GUI.color;GUI.color=new Color(.045f,.05f,.04f,.96f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/40,14,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
