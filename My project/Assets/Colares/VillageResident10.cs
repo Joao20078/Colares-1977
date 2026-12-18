@@ -9,7 +9,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  public Transform leftLeg,rightLeg,leftArm,rightArm;
  public float speed=.8f;
  Vector3 origin, routineTarget; bool hasRoutineTarget; int visits; float idleLook; static readonly float[] DetourAngles={35f,-35f,70f,-70f,100f,-100f}; public string RoutineState {get;private set;}="Descansando";
- bool returning;
+ bool returning; string activity="Descansando"; float activityClock; bool animated;
  float phase,wait,groundOffset;
  AtmosphericWeather26 weather;
  float routineSpeed=1, stride, strideVelocity, paceNow, paceVelocity, stuckTime, socialCooldown, socialTime; Vector3 lastPosition; VillageResident10 partner; VillageResident10[] neighbors; int personality;
@@ -17,7 +17,8 @@ public sealed class VillageResident10 : MonoBehaviour {
  bool Clear(Vector3 dir,float distance){foreach(var hit in Physics.SphereCastAll(transform.position+Vector3.up*.65f,.18f,dir,distance,~0,QueryTriggerInteraction.Ignore))if(hit.transform!=transform&&!hit.transform.IsChildOf(transform))return false;return true;}
  bool Grounded(Vector3 pos,out RaycastHit ground){return Physics.Raycast(pos+Vector3.up*.65f,Vector3.down,out ground,1.4f,~0,QueryTriggerInteraction.Ignore)&&ground.normal.y>.65f;}
  void ChooseRoutine(){hasRoutineTarget=false;var axis=destination-origin;axis.y=0;if(axis.sqrMagnitude<1)return;for(int i=0;i<6;i++){var candidate=origin+axis*Random.Range(.35f,1.05f)+Vector3.Cross(Vector3.up,axis.normalized)*Random.Range(-1.1f,1.1f);if(Grounded(candidate,out var hit)){routineTarget=hit.point+Vector3.up*groundOffset;hasRoutineTarget=true;return;}}}
- void Start(){origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;default:personality=5;break;}socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);routineSpeed=new[]{.78f,.85f,.96f,.80f,1.10f,.92f}[personality]*Random.Range(.94f,1.06f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
+ void Start(){animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;default:personality=5;break;}socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);routineSpeed=new[]{.78f,.85f,.96f,.80f,1.10f,.92f}[personality]*Random.Range(.94f,1.06f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
+ void SelectActivity(){activity=returning?"Descansando":new[]{"Observando o rio","Cuidando da varanda","Verificando o rádio","Observando a rua","Conferindo o caminho","Descansando"}[personality];activityClock=0;}
  void Update(){
   if(Time.timeScale<=0)return;
   var cam=InteractionFocus120.View();
@@ -30,10 +31,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(!near&&!signal&&!rain){if(partner&&socialTime>0&&Vector3.Distance(transform.position,partner.transform.position)<3){socialTime-=Time.deltaTime;RoutineState="Conversando com "+partner.residentName;var face=partner.transform.position-transform.position;face.y=0;if(face.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(face),Time.deltaTime*3);Pose(0);return;}partner=null;if(socialCooldown<=0){socialCooldown=Random.Range(25f,50f);foreach(var other in neighbors){if(!other||other==this||other.partner||VillageDialogue10.Speaking==other)continue;var d=other.transform.position-transform.position;d.y=0;if(d.magnitude<1.2f||d.magnitude>2.6f||!Clear(d.normalized,Mathf.Max(.1f,d.magnitude-.5f)))continue;partner=other;other.partner=this;socialTime=other.socialTime=Random.Range(4f,8f);other.socialCooldown=40;break;}}}
   if(signal&&!wasSignal){wait=Mathf.Max(wait,Random.Range(2f,5f));avoidanceTime=0;}wasSignal=signal;
   if(signal&&!near){RoutineState="Observando a luz";if(phenomena.apparition){var look=phenomena.apparition.position-transform.position;look.y=0;if(look.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(look),Time.deltaTime*2);}Pose(0);return;}
-  if(near||wait>0||speed<=.05f){RoutineState=near?"Conversando":"Descansando";if(!near&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*5,0);}if(near&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
+  if(near||wait>0||speed<=.05f){RoutineState=near?"Conversando":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if(near&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
   RoutineState=rain?"Retornando ao ponto inicial":returning?"Voltando":"Caminhando";if(!returning&&!rain&&!hasRoutineTarget)ChooseRoutine();Vector3 target=returning||rain?origin:hasRoutineTarget?routineTarget:destination;
   Vector3 delta=target-transform.position;delta.y=0;
-  if(delta.magnitude<.15f){if(rain){returning=false;hasRoutineTarget=false;}else{visits++;returning=!returning;hasRoutineTarget=false;}wait=rain?Random.Range(8f,18f):visits%3==0?Random.Range(12f,25f):Random.Range(3f,9f)+personality*.6f;Pose(0);return;}
+  if(delta.magnitude<.15f){if(rain){returning=false;hasRoutineTarget=false;}else{visits++;returning=!returning;hasRoutineTarget=false;}SelectActivity();wait=rain?Random.Range(8f,18f):visits%3==0?Random.Range(18f,35f):Random.Range(6f,14f)+personality*.6f;Pose(0);return;}
   float paceTarget=speed*routineSpeed*(rain?1.2f:1f);paceNow=Mathf.SmoothDamp(paceNow,paceTarget,ref paceVelocity,.35f);float pace=paceNow;
   Vector3 dir=delta.normalized;avoidanceTime=Mathf.Max(0,avoidanceTime-Time.deltaTime);
   if(avoidanceTime>0&&Clear(avoidance,.65f))dir=avoidance;
@@ -46,6 +47,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  }
  void Pose(float a){
   if(Mathf.Abs(a)<.001f){paceNow=Mathf.MoveTowards(paceNow,0,Time.deltaTime*3);}
+  if(animated)return;
   stride=Mathf.SmoothDamp(stride,a,ref strideVelocity,.09f);a=stride;
   if(leftLeg)leftLeg.localRotation=Quaternion.Euler(a,0,0);
   if(rightLeg)rightLeg.localRotation=Quaternion.Euler(-a,0,0);
