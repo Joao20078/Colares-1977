@@ -14,7 +14,7 @@ public sealed class Menu16 : MonoBehaviour {
  bool oldVisible;
  bool paused;
  float sensitivity=.12f,motion=.35f;
- Texture2D normal,hover,active,gradient; Font heading,body; int tab;
+ Texture2D normal,hover,active,gradient; Font heading,body; int tab; int selection,previousPage=-1; bool keyboardSubmit;
  Vector2 scroll;
  Camera backdrop; RenderTexture backdropTexture; float menuClock;
  Texture2D Pixel(Color color){var t=new Texture2D(1,1);t.SetPixel(0,0,color);t.Apply();return t;}
@@ -31,7 +31,7 @@ public sealed class Menu16 : MonoBehaviour {
  menuClock+=Time.unscaledDeltaTime;float t=menuClock*.12f;backdrop.transform.position=new Vector3(8+Mathf.Sin(t)*3,3.5f,-22+Mathf.Cos(t)*2);backdrop.transform.LookAt(new Vector3(-8,2,12));}
  void Pause(){if(paused)return;paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
  void Resume(){if(!paused)return;var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}paused=false;page=0;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
- void Update(){var k=Keyboard.current;if(k!=null&&k.escapeKey.wasPressedThisFrame){if(page==0){if(Inventory1202.IsOpen||Locations1213.IsOpen|| (investigation&&investigation.JournalOpen)||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;page=2;Pause();}else if(page==2)Resume();else if(page==3||page==4)page=returnPage;}}
+ void Update(){var k=Keyboard.current;if(previousPage!=page){selection=0;previousPage=page;}if(k!=null&&(page==1||page==2)){int count=page==1?5:6;if(k.upArrowKey.wasPressedThisFrame)selection=(selection+count-1)%count;if(k.downArrowKey.wasPressedThisFrame)selection=(selection+1)%count;if(k.enterKey.wasPressedThisFrame)keyboardSubmit=true;}else keyboardSubmit=false;if(k!=null&&k.escapeKey.wasPressedThisFrame){if(page==0){if(Inventory1202.IsOpen||Locations1213.IsOpen|| (investigation&&investigation.JournalOpen)||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;page=2;Pause();}else if(page==2)Resume();else if(page==3||page==4)page=returnPage;}}
  void LateUpdate(){UpdateBackdrop();if(paused){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
  void Save(){var player=FindFirstObjectByType<FoundationPlayer>();if(player)player.SaveCheckpoint();var extra=FindFirstObjectByType<StoryExpansion19>();if(extra)PlayerPrefs.SetInt("Colares.Expansion19",extra.progress);if(investigation)PlayerPrefs.SetInt("Colares.Progress",investigation.collected);PlayerPrefs.Save();}
  void NewGame(){PlayerPrefs.DeleteKey("Colares.CheckpointScene");Objectives1201.ResetLog();PlayerPrefs.DeleteKey("Colares.Locations1213");PlayerPrefs.DeleteKey("Colares.Abandoned1192");PlayerPrefs.DeleteKey("Colares.Forest1174");foreach(string n in new[]{"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Antônio","Francisca"})PlayerPrefs.DeleteKey("Colares.Dialogue1212."+n);PlayerPrefs.DeleteKey("Colares.StoryEvents1211");PlayerPrefs.DeleteKey("Colares.Archive68");var archive=FindFirstObjectByType<OptionalArchive68>();if(archive)archive.ResetArchive();PlayerPrefs.SetInt("Colares.Progress",0);PlayerPrefs.SetInt("Colares.Expansion19",0);PlayerPrefs.Save();Load();}
@@ -39,6 +39,7 @@ public sealed class Menu16 : MonoBehaviour {
  void Apply(){PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AudioListener.volume=volume;Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Volume",volume);PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
  void OnDisable(){ReleaseBackdrop();Resume();}
  void Line(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
+ bool MenuButton(string caption,GUIStyle style,int index){var rect=GUILayoutUtility.GetRect(new GUIContent(caption),style,GUILayout.Height(44),GUILayout.ExpandWidth(true));bool selected=selection==index;var ink=new Color(.88f,.85f,.73f);if(Event.current.type==EventType.MouseMove&&rect.Contains(Event.current.mousePosition))selection=index;if(selected&&Event.current.type==EventType.Repaint){Line(rect,new Color(.35f,.36f,.25f,.38f));Line(new Rect(rect.x,rect.y,2,rect.height),ink);Line(new Rect(rect.xMax-2,rect.y,2,rect.height),ink);Line(new Rect(rect.x,rect.y,12,1),ink);Line(new Rect(rect.xMax-12,rect.yMax-1,12,1),ink);}bool clicked=GUI.Button(rect,caption,style);if(selected&&keyboardSubmit&&GUI.enabled&&Event.current.type==EventType.Repaint){keyboardSubmit=false;clicked=true;}return clicked;}
  void OnGUI(){
  if(page==0)return;
  int depth=GUI.depth;GUI.depth=-10000;var matrix=GUI.matrix;var previous=GUI.color;
@@ -55,17 +56,17 @@ public sealed class Menu16 : MonoBehaviour {
  GUI.Label(new Rect(70,55,600,24),"OPERAÇÃO PRATO  /  ARQUIVO FICCIONAL",label);
  GUI.Label(new Rect(70,80,650,110),"COLARES",title);GUI.Label(new Rect(75,page==1?174:132,400,50),"  1977",year);
  GUI.Label(new Rect(1000,55,240,60),page==2?"PAUSE  II":"PLAY  >   OUT / 1977",label);
- float y0=page==1?270:235;
+ if(page==1){var stamp=new GUIStyle(label){fontSize=16,fontStyle=FontStyle.Bold};stamp.normal.textColor=new Color(.65f,.27f,.23f);GUI.Label(new Rect(420,60,250,25),"[ CONFIDENCIAL ]",stamp);}float y0=page==1?270:235;
  if(page!=1){var sub=new GUIStyle(year){fontSize=28};GUI.Label(new Rect(70,180,900,48),page==2?"INVESTIGAÇÃO SUSPENSA":page==3?"CONFIGURAÇÕES DO SISTEMA":"CRÉDITOS",sub);}
  GUILayout.BeginArea(new Rect(70,y0,page==3?740:610,390));scroll=GUILayout.BeginScrollView(scroll);
  if(page==1||page==2){
- if(GUILayout.Button(page==1?"[01]  NOVA INVESTIGAÇÃO":"[01]  RETOMAR INVESTIGAÇÃO",button,GUILayout.Height(44))){if(page==1)NewGame();else Resume();}
- GUI.enabled=PlayerPrefs.HasKey("Colares.Progress");if(GUILayout.Button(page==1?"[02]  CONTINUAR":"[02]  CARREGAR CHECKPOINT",button,GUILayout.Height(44)))Load();GUI.enabled=true;
- if(page==2&&GUILayout.Button("[03]  SALVAR PROGRESSO",button,GUILayout.Height(44)))Save();
- if(GUILayout.Button(page==1?"[03]  CONFIGURAÇÕES":"[04]  CONFIGURAÇÕES",button,GUILayout.Height(44))){returnPage=page;page=3;scroll=Vector2.zero;}
- if(page==1&&GUILayout.Button("[04]  CRÉDITOS",button,GUILayout.Height(44))){returnPage=page;page=4;}
- if(page==2&&GUILayout.Button("[05]  MENU PRINCIPAL",button,GUILayout.Height(44))){Save();page=1;}
- if(GUILayout.Button(page==1?"[05]  SAIR":"[06]  SAIR DO JOGO",button,GUILayout.Height(44))){if(page==2)Save();Application.Quit();}
+ if(MenuButton(page==1?"[01]  NOVA INVESTIGAÇÃO":"[01]  RETOMAR INVESTIGAÇÃO",button,0)){if(page==1)NewGame();else Resume();}
+ GUI.enabled=PlayerPrefs.HasKey("Colares.Progress");if(MenuButton(page==1?"[02]  CONTINUAR":"[02]  CARREGAR CHECKPOINT",button,1))Load();GUI.enabled=true;
+ if(page==2&&MenuButton("[03]  SALVAR PROGRESSO",button,2))Save();
+ if(MenuButton(page==1?"[03]  CONFIGURAÇÕES":"[04]  CONFIGURAÇÕES",button,page==1?2:3)){returnPage=page;page=3;scroll=Vector2.zero;}
+ if(page==1&&MenuButton("[04]  CRÉDITOS",button,3)){returnPage=page;page=4;}
+ if(page==2&&MenuButton("[05]  MENU PRINCIPAL",button,4)){Save();page=1;}
+ if(MenuButton(page==1?"[05]  SAIR":"[06]  SAIR DO JOGO",button,page==1?4:5)){if(page==2)Save();Application.Quit();}
  }else if(page==3){
  GUILayout.BeginHorizontal();foreach(var name in new[]{"VÍDEO","ÁUDIO","CONTROLES","JOGO"}){int index=name=="VÍDEO"?0:name=="ÁUDIO"?1:name=="CONTROLES"?2:3;if(GUILayout.Button((tab==index?"> ":"")+name,button,GUILayout.Height(40)))tab=index;}GUILayout.EndHorizontal();
  GUILayout.Space(12);
@@ -76,8 +77,8 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Space(20);if(GUILayout.Button("[ APLICAR E VOLTAR ]",button,GUILayout.Height(44))){Apply();page=returnPage;scroll=Vector2.zero;}
  }else if(page==4){GUILayout.Label("Ficção investigativa inspirada no contexto histórico da Operação Prato.",label);if(GUILayout.Button("VOLTAR",button))page=returnPage;}
  GUILayout.EndScrollView();GUILayout.EndArea();
- Line(new Rect(70,655,390,1),muted);GUI.Label(new Rect(70,665,950,30),"COLARES / RC125.3  •  DOCUMENTAÇÃO FICCIONAL  /  PARÁ, BRASIL",label);
- GUI.color=previous;GUI.matrix=matrix;GUI.depth=depth;
+ Line(new Rect(70,655,390,1),muted);GUI.Label(new Rect(70,665,950,30),"COLARES / RC125.3.1  •  DOCUMENTAÇÃO FICCIONAL  /  PARÁ, BRASIL",label);
+ if(page==1||page==2)GUI.Label(new Rect(850,665,370,25),"↑ ↓ NAVEGAR  /  ENTER CONFIRMAR",label);GUI.color=previous;GUI.matrix=matrix;GUI.depth=depth;
  }
 }
 }
