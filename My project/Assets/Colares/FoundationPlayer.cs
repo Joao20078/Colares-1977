@@ -13,6 +13,7 @@ namespace Colares {
 
  [RequireComponent(typeof(CharacterController))]
  public sealed class FoundationPlayer : MonoBehaviour {
+  Vector3 islandSafePosition; bool islandSafeValid; float islandSafeAt; float islandRecoveryUntil;
   CharacterController controller; Camera view; float pitch, vertical; bool paused, diary, found; float elapsed; GameObject signal;
   [Range(.03f,.4f)] public float sensitivity=.12f;
   public float walkSpeed=3,runSpeed=5,acceleration=12;
@@ -91,11 +92,14 @@ namespace Colares {
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
    controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);
+   if(controller.isGrounded&&Time.time>=islandSafeAt){islandSafeAt=Time.time+.25f;var foot=controller.bounds.center-Vector3.up*(controller.bounds.extents.y-.15f);if(Physics.Raycast(foot,Vector3.down,out var safeHit,.65f,~0,QueryTriggerInteraction.Ignore)&&safeHit.normal.y>.65f){islandSafePosition=transform.position;islandSafeValid=true;}}
+   if(islandSafeValid&&!controller.isGrounded&&transform.position.y<islandSafePosition.y-4f){controller.enabled=false;transform.position=islandSafePosition+Vector3.up*.12f;controller.enabled=true;vertical=0;velocity=Vector3.zero;islandRecoveryUntil=Time.unscaledTime+3f;}
    elapsed+=Time.deltaTime;
    if(!phenomena&&elapsed>20){signal.SetActive(true);signal.transform.position=new Vector3(-43+Mathf.Sin(elapsed*.25f)*8,12+Mathf.Sin(elapsed*.6f)*2,18);}
    if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
+   if(Time.unscaledTime<islandRecoveryUntil&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("!","Retornando ao terreno seguro");
    if(FieldArchive134.IsOpen||Inventory1202.IsOpen||Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
    if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}
