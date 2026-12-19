@@ -13,7 +13,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool[] states;
  bool playing,originalCamera,originalListener;
  int next,sequence;
- float elapsed; Vector3 smoothLook; bool shotInitialized;
+ float elapsed; Vector3 smoothLook; Vector3 smoothPosition; bool shotInitialized;
  AudioSource narration;
  bool voicePaused,initialized;
  public bool Playing=>playing;
@@ -32,7 +32,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
  if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
- if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=7f||keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
+ if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=12f||prologueTime>.5f&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
+ var skip=Keyboard.current;if(skip!=null&&skip.escapeKey.wasPressedThisFrame){Finish();return;}
  elapsed+=Time.deltaTime;
  if(sequence==0){ArrivalShot();var input=Keyboard.current;if(elapsed>=duration||input!=null&&input.spaceKey.wasPressedThisFrame)Finish();return;}
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
@@ -47,9 +48,9 @@ public sealed class Cinematic15 : MonoBehaviour {
  Vector3 mid=(from+to)*.5f+new Vector3(1.8f,.7f,-1.2f);
  Vector3 desired=Vector3.Lerp(Vector3.Lerp(from,mid,t),Vector3.Lerp(mid,to,t),t);
  Vector3 look=center+new Vector3(sequence==1||sequence==3?-45:0,2.4f+Mathf.Sin(t*Mathf.PI)*.6f,5);
- if(!shotInitialized){smoothLook=look;shotInitialized=true;}else smoothLook=Vector3.Lerp(smoothLook,look,1-Mathf.Exp(-Time.deltaTime*4));
- var sight=desired-smoothLook;float distance=sight.magnitude;if(distance>.1f&&Physics.SphereCast(smoothLook,.18f,sight/distance,out RaycastHit obstruction,distance,~0,QueryTriggerInteraction.Ignore))desired=smoothLook+sight.normalized*Mathf.Max(.2f,obstruction.distance-.25f);cinematic.transform.position=desired;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
- if((smoothLook-desired).sqrMagnitude>.01f)cinematic.transform.rotation=Quaternion.LookRotation(smoothLook-desired,Vector3.up);
+ if(!shotInitialized){smoothLook=look;smoothPosition=desired;shotInitialized=true;}else smoothLook=Vector3.Lerp(smoothLook,look,1-Mathf.Exp(-Time.deltaTime*4));
+ var sight=desired-smoothLook;float distance=sight.magnitude;if(distance>.1f&&Physics.SphereCast(smoothLook,.18f,sight/distance,out RaycastHit obstruction,distance,~0,QueryTriggerInteraction.Ignore))desired=smoothLook+sight.normalized*Mathf.Max(.2f,obstruction.distance-.25f);smoothPosition=Vector3.Lerp(smoothPosition,desired,1-Mathf.Exp(-Time.deltaTime*6));if(Physics.Linecast(smoothLook,smoothPosition,out RaycastHit safeHit,~0,QueryTriggerInteraction.Ignore))smoothPosition=safeHit.point+(smoothLook-safeHit.point).normalized*.25f;cinematic.transform.position=smoothPosition;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
+ if((smoothLook-smoothPosition).sqrMagnitude>.01f)cinematic.transform.rotation=Quaternion.LookRotation(smoothLook-smoothPosition,Vector3.up);
  var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
  }
  void ArrivalShot(){
@@ -75,7 +76,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  sequence=index;elapsed=0;prologue=index==0;prologueTime=0;shotInitialized=false;playing=true;duration=14;
- duration=index==0?10:index==8?24:index==7?18:14;
+ duration=index==0?14:index==8?24:index==7?18:14;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
@@ -100,8 +101,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
  GUI.Label(new Rect(20,0,Screen.width-40,h),sequence==8?"EPÍLOGO":"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0){line=elapsed<2?"A viagem pelo rio parecia interminável.":elapsed<4?"Finalmente, avistei as primeiras casas de Colares.":elapsed<6?"A chuva não dava sinais de parar.":elapsed<8?"Precisava encontrar alguém disposto a conversar.":"Primeiro, vou procurar os moradores perto do cais.";}if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
- GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
+ string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0){line=elapsed<duration*.2f?"A viagem pelo rio parecia interminável.":elapsed<duration*.4f?"Finalmente, avistei as primeiras casas de Colares.":elapsed<duration*.6f?"A chuva não dava sinais de parar.":elapsed<duration*.8f?"Precisava encontrar alguém disposto a conversar.":"Primeiro, vou procurar os moradores perto do cais.";}if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
+ GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO / ESC - Pular");
  if(sequence==0&&elapsed>2&&elapsed<5){var logo=RetroPrompt143.Style(Mathf.Clamp(Screen.height/12,28,72),new Color(.94f,.88f,.73f));logo.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.35f,Screen.width,Screen.height*.2f),"COLARES — 1977",logo);}if(sequence==8&&elapsed>10){GUI.color=new Color(0,0,0,.92f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(20,Screen.height*.24f,Screen.width-40,70),"COLARES — 1977",chapterStyle);GUI.Label(new Rect(20,Screen.height*.40f,Screen.width-40,Screen.height*.35f),"Fim da investigação\n\nUma narrativa ficcional inspirada nos relatos de Colares, Pará.\nPersonagens e documentos do jogo são ficcionais.\n\nObrigado por jogar.",style);}float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(sequence==0){float cut=1-Mathf.Clamp01(Mathf.Abs(elapsed-duration*.5f)/.65f);fade=Mathf.Max(fade,cut);}if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
  void DrawPrologue(){
