@@ -17,7 +17,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  AudioSource narration;
  bool voicePaused,initialized;
  public bool Playing=>playing;
- float duration=14;
+ float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Meu nome é Miguel Almeida. Sou jornalista.","Em outubro de 1977, começaram a chegar a Belém relatos de luzes estranhas no céu de Colares.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Decidi viajar até a ilha para conversar com os moradores e registrar seus depoimentos.","Naquela época, eu acreditava que encontraria uma explicação para tudo."};
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
  readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","As pistas conduzem Miguel para a floresta.","A investigação continua no distrito norte.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório.","O relatório foi concluído. A origem dos fenômenos permanece em aberto."};
@@ -32,6 +32,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
  if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(prologueTime>=opening.Length*2.5f+1&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
  elapsed+=Time.deltaTime;
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
@@ -51,7 +52,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
  }
  void Begin(int index){
- sequence=index;elapsed=0;shotInitialized=false;playing=true;duration=14;
+ sequence=index;elapsed=0;prologue=index==0;prologueTime=0;shotInitialized=false;playing=true;duration=14;
  duration=index==0?38:index==8?24:index==7?18:14;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
@@ -64,13 +65,14 @@ public sealed class Cinematic15 : MonoBehaviour {
  gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
  }
  void Finish(){
- if(!playing)return;playing=false;if(narration)narration.Stop();voicePaused=false;
+ if(!playing)return;playing=false;prologue=false;if(narration)narration.Stop();voicePaused=false;
  if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }
  void OnDisable(){Finish();}
  void OnGUI(){
  if(!playing||Time.timeScale<=0)return;
+ if(prologue){DrawPrologue();return;}
  float h=Screen.height*.12f*Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/.6f));var old=GUI.color;GUI.color=Color.black;
  GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
@@ -80,5 +82,13 @@ public sealed class Cinematic15 : MonoBehaviour {
  GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
  if(sequence==0&&elapsed>8&&elapsed<14){var logo=RetroPrompt143.Style(Mathf.Clamp(Screen.height/12,28,72),new Color(.94f,.88f,.73f));logo.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.35f,Screen.width,Screen.height*.2f),"COLARES — 1977",logo);}if(sequence==8&&elapsed>10){GUI.color=new Color(0,0,0,.92f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(20,Screen.height*.24f,Screen.width-40,70),"COLARES — 1977",chapterStyle);GUI.Label(new Rect(20,Screen.height*.40f,Screen.width-40,Screen.height*.35f),"Fim da investigação\n\nUma narrativa ficcional inspirada nos relatos de Colares, Pará.\nPersonagens e documentos do jogo são ficcionais.\n\nObrigado por jogar.",style);}float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(sequence==0){float cut=1-Mathf.Clamp01(Mathf.Abs(elapsed-duration*.5f)/.65f);fade=Mathf.Max(fade,cut);}if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
+ void DrawPrologue(){
+ int depth=GUI.depth;GUI.depth=-9000;var old=GUI.color;GUI.color=new Color(.025f,.025f,.021f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;
+ int size=Mathf.Clamp(Screen.height/30,14,30);var style=RetroPrompt143.Style(size,new Color(.88f,.82f,.67f));style.alignment=TextAnchor.MiddleCenter;
+ float w=Screen.width*.86f,x=(Screen.width-w)/2,y=Screen.height*.08f,step=Screen.height*.145f;
+ for(int i=0;i<opening.Length;i++){float alpha=Mathf.Clamp01((prologueTime-i*2.5f)/.8f);if(alpha<=0)continue;GUI.color=new Color(1,1,1,alpha);GUI.Label(new Rect(x,y+i*step,w,step),opening[i],style);}
+ GUI.color=old;if(prologueTime>=opening.Length*2.5f+1){var hint=RetroPrompt143.Style(Mathf.Max(14,size-5),Color.white);hint.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.89f,Screen.width,Screen.height*.07f),"[Pressione qualquer tecla]",hint);}GUI.depth=depth;
+ }
+
 }
 }
