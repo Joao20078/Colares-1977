@@ -22,7 +22,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  void Start(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;
  float desired=analog&&phenomena?Mathf.Clamp01(phenomena.SignalStrength):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
- if(VillageDialogue10.Speaking){ReleaseCamera();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
+ if(VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
  EnsurePresenter();
  var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){if(current&&current.isActiveAndEnabled)cam=current;else {ReleaseCamera();foreach(var c in Camera.allCameras)if(c!=presenter&&c.isActiveAndEnabled&&c.cameraType==CameraType.Game&&c.targetTexture==null){cam=c;break;}}}
