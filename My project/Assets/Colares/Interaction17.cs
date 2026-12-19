@@ -22,9 +22,9 @@ public sealed class Interaction17 : MonoBehaviour {
  }
  }
  void FixedUpdate(){if(held&&view){Vector3 target=view.transform.position+view.transform.forward*1.5f;held.linearVelocity=Vector3.ClampMagnitude((target-held.position)*9,6);held.angularVelocity*=.8f;}}
- void Release(){if(held){held.useGravity=oldGravity;held.linearDamping=oldDrag;held=null;}}
+ void Release(){if(held){held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
  void OnDisable(){Release();}
  void OnDestroy(){if(click)Destroy(click);}
- void OnGUI(){if(Blocked())return;if(held||focus){var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=16};GUI.Box(new Rect(Screen.width/2-140,Screen.height*.72f,280,34),GUIContent.none);GUI.Label(new Rect(Screen.width/2-140,Screen.height*.72f,280,34),held?"[E / H] Soltar objeto":"[E / H] "+focus.label,style);}}
+ void OnGUI(){if(Blocked())return;if(held||focus){var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=16};GUI.Box(new Rect(Screen.width/2-140,Screen.height*.72f,280,34),GUIContent.none);GUI.Label(new Rect(Screen.width/2-140,Screen.height*.72f,280,34),held?"[E / H] Soltar objeto":"[E / H] "+focus.ActionLabel,style);}}
 }
 }
