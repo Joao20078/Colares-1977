@@ -20,7 +20,7 @@ namespace Colares {
   Vector3 velocity,viewRest;float gait; float stamina=1,recoveryDelay; bool exhausted; public float Stamina=>stamina;
   Transform heldVisual,cameraVisual;Light torch;
  float equip,photoEquip;Vector2 sway; float reach,reachVelocity; Transform reachVisual; float equipVelocity,photoVelocity;
- float sprintBlend,landingDip,shutterKick; float torchTarget=7; bool previousGrounded=true,previousCapture; Vector3 torchRest;
+ float sprintBlend,landingDip,shutterKick; float strideBlend,breathPhase,torchProbeTime; readonly RaycastHit[] torchHits=new RaycastHit[24]; float torchTarget=7; bool previousGrounded=true,previousCapture; Vector3 torchRest;
  readonly System.Collections.Generic.List<Material> equipmentMaterials=new System.Collections.Generic.List<Material>();
  Investigation11 investigation; StoryExpansion19 expansion; Menu16 menu; PhotoArchive45 photoArchive; Phenomena12 phenomena;
   Material EquipmentMaterial(Shader shader,Color color){var m=new Material(shader){color=color};equipmentMaterials.Add(m);return m;}
@@ -70,22 +70,22 @@ namespace Colares {
    bool aiming=photoArchive&&photoArchive.Aiming;bool wantsRun=k.leftShiftKey.isPressed&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
    velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
-   gait+=Time.deltaTime*velocity.magnitude*3;
+   strideBlend=Mathf.MoveTowards(strideBlend,motion,Time.deltaTime*5);gait=Mathf.Repeat(gait+Time.deltaTime*velocity.magnitude*3,Mathf.PI*2);breathPhase=Mathf.Repeat(breathPhase+Time.deltaTime*Mathf.Lerp(1.5f,2.8f,sprintBlend),Mathf.PI*2);
    float dt=Time.deltaTime;bool grounded=controller.isGrounded;
    if(grounded&&!previousGrounded)landingDip=Mathf.Clamp(-vertical*.009f,0,.075f);
    previousGrounded=grounded;landingDip=Mathf.MoveTowards(landingDip,0,dt*.24f);
    sprintBlend=Mathf.MoveTowards(sprintBlend,running?1:0,dt*4);
    bool capture=photoArchive&&photoArchive.Capturing;if(capture&&!previousCapture)shutterKick=.035f;previousCapture=capture;shutterKick=Mathf.MoveTowards(shutterKick,0,dt*.18f);
-   if(view)view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+new Vector3(Mathf.Sin(gait)*.018f,Mathf.Sin(gait*2)*.025f,0)*motion*cameraMotion-Vector3.up*landingDip*cameraMotion,Time.deltaTime*12);
+   if(view){var offset=new Vector3(Mathf.Sin(gait)*.018f*strideBlend,Mathf.Sin(gait*2)*.025f*strideBlend+Mathf.Sin(breathPhase)*.004f,0);view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+(offset-Vector3.up*landingDip)*cameraMotion,1-Mathf.Exp(-dt*12));}
    bool takingPhoto=photoArchive&&photoArchive.Aiming;
    equip=Mathf.SmoothDamp(equip,torch&&torch.enabled&&!takingPhoto?1:0,ref equipVelocity,.15f);
    photoEquip=Mathf.SmoothDamp(photoEquip,takingPhoto?1:0,ref photoVelocity,.18f);
    if(!takingPhoto&&InteractionFeedback1203.LastActionFrame>=Time.frameCount-1&&InteractionFeedback1203.LastActionFrame>=0)reach=1;reach=Mathf.MoveTowards(reach,0,dt*2.1f);float gesture=Mathf.Sin(reach*Mathf.PI);if(reachVisual){reachVisual.gameObject.SetActive(gesture>.02f&&!takingPhoto);reachVisual.localPosition=new Vector3(.20f-gesture*.10f,-.48f+gesture*.26f,.40f+gesture*.19f);reachVisual.localRotation=Quaternion.Euler(-gesture*18,0,-gesture*12);}
-   sway=Vector2.Lerp(sway,Vector2.ClampMagnitude(d*.012f,.035f),Time.deltaTime*9);
-   float raise=Mathf.SmoothStep(0,1,equip),photoRaise=Mathf.SmoothStep(0,1,photoEquip);float bob=Mathf.Cos(gait*2)*.014f*motion*(1+sprintBlend*.6f);float breath=Mathf.Sin(elapsed*1.7f)*.003f;
+   sway=Vector2.Lerp(sway,Vector2.ClampMagnitude(d*.012f,.035f),1-Mathf.Exp(-dt*9));
+   float raise=Mathf.SmoothStep(0,1,equip),photoRaise=Mathf.SmoothStep(0,1,photoEquip);float bob=Mathf.Cos(gait*2)*.014f*strideBlend*(1+sprintBlend*.6f)*cameraMotion;float breath=Mathf.Sin(breathPhase)*.006f*cameraMotion;
    if(heldVisual){heldVisual.gameObject.SetActive(equip>.01f);heldVisual.localPosition=new Vector3(.23f+Mathf.Sin(gait)*.012f*motion-sway.x,Mathf.Lerp(-.65f,-.23f,raise)+bob+breath-sway.y-landingDip-sprintBlend*.055f-gesture*.12f,.48f);heldVisual.localRotation=Quaternion.Euler(sway.y*100+sprintBlend*9+(1-raise)*18,sway.x*100,Mathf.Sin(gait)*2*motion);}
    if(cameraVisual){cameraVisual.gameObject.SetActive(photoEquip>.01f);cameraVisual.localPosition=new Vector3(-sway.x*.4f,Mathf.Lerp(-.65f,-.22f,photoRaise)-sway.y*.4f+bob*.25f-landingDip*.4f,.45f-shutterKick);cameraVisual.localRotation=Quaternion.Euler(-shutterKick*100,sway.x*25,(1-photoRaise)*5);}
-   if(torch&&view){torchTarget=7;foreach(var hit in Physics.RaycastAll(view.transform.position,view.transform.forward,4,~0,QueryTriggerInteraction.Ignore)){if(hit.transform.IsChildOf(transform))continue;torchTarget=Mathf.Min(torchTarget,Mathf.Lerp(1.8f,7,Mathf.InverseLerp(.7f,4,hit.distance)));}torch.intensity=Mathf.MoveTowards(torch.intensity,torchTarget,dt*10);}
+   if(torch&&view&&torch.enabled){if(Time.time>=torchProbeTime){torchProbeTime=Time.time+.05f;torchTarget=7;int hits=Physics.RaycastNonAlloc(view.transform.position,view.transform.forward,torchHits,4,~0,QueryTriggerInteraction.Ignore);for(int i=0;i<hits;i++){var hit=torchHits[i];if(hit.transform.IsChildOf(transform))continue;torchTarget=Mathf.Min(torchTarget,Mathf.Lerp(1.8f,7,Mathf.InverseLerp(.7f,4,hit.distance)));}}torch.intensity=Mathf.MoveTowards(torch.intensity,torchTarget,dt*10);}
    if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest;torch.transform.localRotation=Quaternion.identity;}
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
