@@ -11,7 +11,7 @@ public static class Optimize146 {
  if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
  const string folder="Assets/Colares/Generated/RC146";if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/Colares/Generated","RC146");
  var path=AssetDatabase.GenerateUniqueAssetPath(folder+"/Colares_RC146.unity");if(!EditorSceneManager.SaveScene(scene,path,true))return;scene=EditorSceneManager.OpenScene(path);
- var names=new HashSet<string>{"RC1458 Forest Infill","RC1436 Horizon","RC1453 Undergrowth","RC145 Joinery","RC1451 Porch","RC1455 Interior","RC1454 Waterfront details"};
+ var names=new HashSet<string>{"RC1458 Forest Infill","RC1458 Horizon","RC1472 Architecture","RC1436 Horizon","RC1453 Undergrowth","RC145 Joinery","RC1451 Porch","RC1455 Interior","RC1454 Waterfront details"};
  int count=0,materials=0;var mats=new HashSet<Material>();
  foreach(var tr in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)){
  if(tr.gameObject.scene!=scene||!names.Contains(tr.name))continue;
