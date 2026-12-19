@@ -30,7 +30,7 @@ public static class Clearance147 {
  string n=tree.name.ToLowerInvariant();
  if(!(n.StartsWith("tree ")||n.StartsWith("horizon tree ")||n.StartsWith("infill tree ")||n.StartsWith("forest cluster ")))continue;
  if(tree.GetComponentInChildren<Animator>()||tree.GetComponentInChildren<Rigidbody>())continue;
- var p=tree.position;
+ if(!tree.gameObject.activeSelf)continue;var p=tree.position;
  foreach(var b in buildings){if(p.x>=b.min.x&&p.x<=b.max.x&&p.z>=b.min.z&&p.z<=b.max.z){tree.gameObject.SetActive(false);removed++;break;}}
  }}
  EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
