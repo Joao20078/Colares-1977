@@ -53,6 +53,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {page=0;choosing=true;choice=3;}}else reveal=0;}return;
  }
  nearest=null;if(!InteractionFocus120.Blocked()){nearest=InteractionFocus120.Target() as VillageResident10;if(!nearest){float best=.35f;foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){var delta=n.transform.position+Vector3.up*1.45f-cam.transform.position;float d=delta.magnitude;if(d>4f||d<.01f)continue;float dot=Vector3.Dot(cam.transform.forward,delta/d);if(dot<best)continue;bool blocked=false;foreach(var hit in Physics.RaycastAll(cam.transform.position,delta/d,d,~0,QueryTriggerInteraction.Ignore)){if(hit.distance>=d-.25f||hit.transform.IsChildOf(n.transform)||hit.transform==n.transform||hit.transform.IsChildOf(cam.transform.root))continue;blocked=true;break;}if(!blocked){best=dot;nearest=n;}}}}
+ if(!nearest&&!InteractionFocus120.Blocked()){float closest=2.3f;foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){var delta=n.transform.position+Vector3.up*1.35f-cam.transform.position;float d=delta.magnitude;if(d>=closest||d<.01f||Vector3.Dot(cam.transform.forward,delta/d)<.15f)continue;bool blocked=false;foreach(var hit in Physics.RaycastAll(cam.transform.position,delta/d,d,~0,QueryTriggerInteraction.Ignore)){if(hit.transform.IsChildOf(cam.transform.root)||hit.transform.IsChildOf(n.transform)||hit.distance>=d-.25f)continue;blocked=true;break;}if(!blocked){closest=d;nearest=n;}}}
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
  bool AdvancePage(){if(!secondTopic&&page==1&&Speaking){Objectives1201.Record(Speaking.residentName);PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();}return ++page>=lines.Length;}
@@ -60,6 +61,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void InkRect(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
  void DrawDialogue(){
  if(Time.timeScale<=0)return;
+ if(Speaking&&(lines==null||lines.Length==0)){Close();return;}if(Speaking)page=Mathf.Clamp(page,0,lines.Length-1);
  if(!Speaking){if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw("E","Conversar com "+nearest.residentName);return;}
  int size=Mathf.Clamp(Screen.height/25,18,36);float x=Screen.width*.14f,w=Screen.width*.72f;
  var style=RetroPrompt143.Style(size,new Color(.98f,.96f,.89f));var opt=RetroPrompt143.Style(Mathf.Max(15,size-6),new Color(.92f,.85f,.65f));
