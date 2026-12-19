@@ -53,20 +53,21 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
  if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=(choice+(k.upArrowKey.wasPressedThisFrame?3:1))%4;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==3){Close();return;}choosing=false;visitedTopics|=1<<choice;if(choice==1||choice==2){secondTopic=true;lines=new[]{choice==1?followupAnswer:contextAnswer};page=0;}else{secondTopic=false;lines=mainLines;page=1;}reveal=0;}}return;}
  reveal+=Time.deltaTime*38;
- if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(reveal<lines[page].Length)reveal=lines[page].Length;else if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {page=0;choosing=true;choice=3;}}else reveal=0;}return;
+ if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {page=0;choosing=true;choice=3;}}else reveal=0;}return;
  }
  nearest=null;if(!InteractionFocus120.Blocked()){nearest=InteractionFocus120.Target() as VillageResident10;if(!nearest){float best=.35f;foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){var delta=n.transform.position+Vector3.up*1.45f-cam.transform.position;float d=delta.magnitude;if(d>4f||d<.01f)continue;float dot=Vector3.Dot(cam.transform.forward,delta/d);if(dot<best)continue;bool blocked=false;foreach(var hit in Physics.RaycastAll(cam.transform.position,delta/d,d,~0,QueryTriggerInteraction.Ignore)){if(hit.distance>=d-.25f||hit.transform.IsChildOf(n.transform)||hit.transform==n.transform||hit.transform.IsChildOf(cam.transform.root))continue;blocked=true;break;}if(!blocked){best=dot;nearest=n;}}}}
  if(!nearest&&!InteractionFocus120.Blocked()){float closest=2.3f;foreach(var n in FindObjectsByType<VillageResident10>(FindObjectsSortMode.None)){var delta=n.transform.position+Vector3.up*1.35f-cam.transform.position;float d=delta.magnitude;if(d>=closest||d<.01f||Vector3.Dot(cam.transform.forward,delta/d)<.15f)continue;bool blocked=false;foreach(var hit in Physics.RaycastAll(cam.transform.position,delta/d,d,~0,QueryTriggerInteraction.Ignore)){if(hit.transform.IsChildOf(cam.transform.root)||hit.transform.IsChildOf(n.transform)||hit.distance>=d-.25f)continue;blocked=true;break;}if(!blocked){closest=d;nearest=n;}}}
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
  bool AdvancePage(){if(!secondTopic&&page==1&&Speaking){Objectives1201.Record(Speaking.residentName);PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();}return ++page>=lines.Length;}
- Canvas overlay; Text speech,answers,hint; Image backdrop; Font uiFont;
+ public static bool VisibleConversation=>Speaking!=null; Canvas overlay; Text speech,answers,hint; Image backdrop; Font uiFont;
  Text MakeText(string name,Vector2 min,Vector2 max,int size,Color color){
  var g=new GameObject(name,typeof(RectTransform),typeof(Text));g.transform.SetParent(overlay.transform,false);
  var rt=(RectTransform)g.transform;rt.anchorMin=min;rt.anchorMax=max;rt.offsetMin=Vector2.zero;rt.offsetMax=Vector2.zero;
  var t=g.GetComponent<Text>();t.font=uiFont;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.UpperLeft;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Overflow;t.raycastTarget=false;
  var outline=g.AddComponent<Outline>();outline.effectColor=new Color(0,0,0,.95f);outline.effectDistance=new Vector2(2,-2);return t;
  }
+ void OnGUI(){if(!Speaking||Time.timeScale<=0||lines==null||lines.Length==0)return;GUI.depth=-32000;var old=GUI.color;GUI.color=Color.black;GUI.DrawTexture(new Rect(Screen.width*.1f,Screen.height*.59f,Screen.width*.8f,Screen.height*.35f),Texture2D.whiteTexture);GUI.color=old;var st=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/28,18,32),wordWrap=true};st.normal.textColor=Color.white;string body=lines[Mathf.Clamp(page,0,lines.Length-1)]??"";if(choosing){string[] opts={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++)body+="\n"+(j==choice?"> ":"  ")+opts[j];}GUI.Label(new Rect(Screen.width*.12f,Screen.height*.60f,Screen.width*.76f,Screen.height*.29f),body,st);GUI.Label(new Rect(Screen.width*.12f,Screen.height*.90f,Screen.width*.76f,Screen.height*.05f),"E: continuar | Esc: sair",st);}
  void EnsureOverlay(){
  if(overlay)return;
  var g=new GameObject("RC1437 Dialogue Overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));g.transform.SetParent(transform,false);
@@ -79,11 +80,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  }
  void LateUpdate(){
  try{
- EnsureOverlay();bool show=Time.timeScale>0&&(Speaking||nearest&&!InteractionFocus120.Blocked());overlay.gameObject.SetActive(show);if(!show)return;
+ EnsureOverlay();bool show=Time.timeScale>0&&!Speaking&&nearest&&!InteractionFocus120.Blocked();overlay.gameObject.SetActive(show);if(!show)return;
  speech.text="";answers.text="";hint.text="";
  if(!Speaking){hint.text="[ E ]  Conversar com "+nearest.residentName;return;}
  if(lines==null||lines.Length==0){Close();return;}page=Mathf.Clamp(page,0,lines.Length-1);
- string line=lines[page]??"";speech.text=choosing?line:line.Substring(0,Mathf.Clamp((int)reveal,0,line.Length));
+ string line=lines[page]??"";speech.text=line;
  if(choosing){string[] options={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++)answers.text+=(j==choice?"■ ":"   ")+options[j]+"\n";hint.text="[ ↑ ↓ ] Escolher    [ E ] Confirmar    [ Esc ] Sair";}
  else hint.text="[ E ] Continuar    [ Esc ] Sair";
  }catch(System.Exception ex){Debug.LogException(ex);Close();if(overlay)overlay.gameObject.SetActive(false);}
