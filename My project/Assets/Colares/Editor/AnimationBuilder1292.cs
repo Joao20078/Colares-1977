@@ -15,7 +15,7 @@ public sealed class AnimationBuilder1292 : EditorWindow {
  }
  AnimationClip Clip(string label,AnimationClip value){return (AnimationClip)EditorGUILayout.ObjectField(label,value,typeof(AnimationClip),false);}
  void Build(){
- foreach(var c in new[]{idle,walk,talk,alert})if(c&&!c.humanMotion){EditorUtility.DisplayDialog("Colares","Clip is not humanoid: "+c.name,"OK");return;}
+ foreach(var clip in new[]{idle,walk,talk,alert})if(clip&&!clip.humanMotion){EditorUtility.DisplayDialog("Colares","Clip is not humanoid: "+clip.name,"OK");return;}
  const string root="Assets/Colares/Generated";if(!AssetDatabase.IsValidFolder(root))AssetDatabase.CreateFolder("Assets/Colares","Generated");if(!AssetDatabase.IsValidFolder(root+"/RC1292"))AssetDatabase.CreateFolder(root,"RC1292");
  string safe=System.Text.RegularExpressions.Regex.Replace(character??"Resident",@"[^a-zA-Z0-9_-]","_");if(string.IsNullOrEmpty(safe))safe="Resident";
  string path=AssetDatabase.GenerateUniqueAssetPath(root+"/RC1292/"+safe+".controller");
