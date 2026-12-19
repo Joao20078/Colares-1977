@@ -60,15 +60,16 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void InkRect(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
  void DrawDialogue(){
  if(Time.timeScale<=0)return;
- if(!Speaking){if(nearest){var r=new Rect(Screen.width/2-180,Screen.height*.65f,360,36);InkRect(r,new Color(.03f,.05f,.04f,.92f));InkRect(new Rect(r.x,r.y,2,r.height),new Color(.83f,.78f,.61f));var prompt=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=16};prompt.normal.textColor=new Color(.94f,.91f,.81f);GUI.Label(r,"[ E / F ]  "+nearest.residentName,prompt);}return;}
- float w=Mathf.Min(Screen.width-24,850),h=Mathf.Min(choosing?300:220,Screen.height*.48f);var rect=new Rect((Screen.width-w)/2,Screen.height-h-18,w,h);
- var old=GUI.color;GUI.color=new Color(.025f,.035f,.03f,.98f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.65f,.57f,.38f);GUI.DrawTexture(new Rect(rect.x,rect.y,w,2),Texture2D.whiteTexture);GUI.color=old;
- var style=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/38,15,24),wordWrap=true};style.normal.textColor=new Color(.94f,.91f,.81f);
- var name=new GUIStyle(style){fontStyle=FontStyle.Bold};name.normal.textColor=new Color(.85f,.72f,.43f);
- GUI.Label(new Rect(rect.x+16,rect.y+8,w-32,32),Speaking.residentName.ToUpperInvariant(),name);
- string body=choosing?(choice==0?"> ":"  ")+question+"\n"+(choice==1?"> ":"  ")+followup+"\n"+(choice==2?"> ":"  ")+"Pode esclarecer mais um detalhe?"+ "\n"+(choice==3?"> ":"  ")+"Até logo.":lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
- if(choosing){string[] options={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};float step=(h-78)/4;for(int i=0;i<4;i++){var row=new Rect(rect.x+16,rect.y+42+i*step,w-32,step);if(i==choice){InkRect(row,new Color(.35f,.36f,.25f,.48f));InkRect(new Rect(row.x,row.y,2,row.height),new Color(.85f,.72f,.43f));}GUI.Label(row,(i==choice?"  >  ":"     ")+options[i],style);}}else GUI.Label(new Rect(rect.x+16,rect.y+42,w-32,h-70),body,style);
- GUI.Label(new Rect(rect.x+16,rect.y+h-26,w-32,24),choosing?"Setas - Escolher | E - Confirmar":"E - Continuar | ESC - Sair",style);
+ if(!Speaking){if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw("E","Conversar com "+nearest.residentName);return;}
+ int size=Mathf.Clamp(Screen.height/25,18,36);float x=Screen.width*.14f,w=Screen.width*.72f;
+ var style=RetroPrompt143.Style(size,new Color(.98f,.96f,.89f));var opt=RetroPrompt143.Style(Mathf.Max(15,size-6),new Color(.92f,.85f,.65f));
+ string body=choosing?lines[Mathf.Clamp(page,0,lines.Length-1)]:lines[page].Substring(0,Mathf.Min(lines[page].Length,(int)reveal));
+ float lineHeight=size*1.32f;var rows=new System.Collections.Generic.List<string>();string row="";
+ foreach(string word in body.Split(' ')){string next=row.Length==0?word:row+" "+word;if(row.Length>0&&style.CalcSize(new GUIContent(next)).x>w){rows.Add(row);row=word;}else row=next;}if(row.Length>0)rows.Add(row);
+ float optionHeight=(size+6)*4;float y=Mathf.Max(Screen.height*.18f,Screen.height*.88f-rows.Count*lineHeight-(choosing?optionHeight:0));
+ foreach(string line in rows){float width=Mathf.Min(w,style.CalcSize(new GUIContent(line)).x+10);InkRect(new Rect(x,y,width,lineHeight),new Color(.025f,.025f,.025f,.82f));GUI.Label(new Rect(x+3,y,w,lineHeight),line,style);y+=lineHeight;}
+ if(choosing){string[] options={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};y+=8;for(int i=0;i<4;i++){if(i==choice)InkRect(new Rect(x,y+size*.35f,8,8),Color.white);GUI.Label(new Rect(x+20,y,w-20,size+6),options[i],opt);y+=size+6;}}
+ else RetroPrompt143.Draw("E","Continuar");
  }
 }
 }
