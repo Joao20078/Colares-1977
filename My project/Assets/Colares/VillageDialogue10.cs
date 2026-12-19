@@ -67,7 +67,16 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  var t=g.GetComponent<Text>();t.font=uiFont;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.UpperLeft;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Overflow;t.raycastTarget=false;
  var outline=g.AddComponent<Outline>();outline.effectColor=new Color(0,0,0,.95f);outline.effectDistance=new Vector2(2,-2);return t;
  }
- void OnGUI(){if(!Speaking||Time.timeScale<=0||lines==null||lines.Length==0)return;GUI.depth=-32000;var old=GUI.color;GUI.color=Color.black;GUI.DrawTexture(new Rect(Screen.width*.1f,Screen.height*.59f,Screen.width*.8f,Screen.height*.35f),Texture2D.whiteTexture);GUI.color=old;var st=new GUIStyle(GUI.skin.label){fontSize=Mathf.Clamp(Screen.height/28,18,32),wordWrap=true};st.normal.textColor=Color.white;string body=lines[Mathf.Clamp(page,0,lines.Length-1)]??"";if(choosing){string[] opts={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++)body+="\n"+(j==choice?"> ":"  ")+opts[j];}GUI.Label(new Rect(Screen.width*.12f,Screen.height*.60f,Screen.width*.76f,Screen.height*.29f),body,st);GUI.Label(new Rect(Screen.width*.12f,Screen.height*.90f,Screen.width*.76f,Screen.height*.05f),"E: continuar | Esc: sair",st);}
+ void OnGUI(){
+ if(!Speaking||Time.timeScale<=0||lines==null||lines.Length==0)return;
+ int depth=GUI.depth;GUI.depth=-32000;var old=GUI.color;
+ int size=Mathf.Clamp(Screen.height/32,16,28);var st=RetroPrompt143.Style(size,new Color(.96f,.92f,.81f));st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
+ float x=Screen.width*.12f,w=Screen.width*.76f,y=Screen.height*.59f;
+ string body=lines[Mathf.Clamp(page,0,lines.Length-1)]??"";float h=Mathf.Max(size+12,st.CalcHeight(new GUIContent(body),w-20)+12);
+ GUI.color=new Color(0,0,0,.86f);GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(x+10,y,w-20,h),body,st);y+=h+6;
+ if(choosing){string[] opts={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++){float rh=size+8;GUI.color=new Color(0,0,0,.78f);GUI.DrawTexture(new Rect(x,y,w,rh),Texture2D.whiteTexture);GUI.color=old;st.normal.textColor=j==choice?new Color(1,.85f,.35f):new Color(.96f,.92f,.81f);GUI.Label(new Rect(x+10,y,w-20,rh),(j==choice?"■ ":"  ")+opts[j],st);y+=rh+2;}}
+ RetroPrompt143.Draw("E",choosing?"Confirmar | Esc: sair":"Continuar | Esc: sair");GUI.color=old;GUI.depth=depth;
+ }
  void EnsureOverlay(){
  if(overlay)return;
  var g=new GameObject("RC1437 Dialogue Overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));g.transform.SetParent(transform,false);
