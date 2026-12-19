@@ -34,6 +34,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!playing){int progress=investigation?investigation.collected:0;if(progress>=8&&expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(prologueTime>=opening.Length*2.5f+1&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
  elapsed+=Time.deltaTime;
+ if(sequence==0){ArrivalShot();var input=Keyboard.current;if(elapsed>=duration||input!=null&&input.spaceKey.wasPressedThisFrame)Finish();return;}
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
  Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
  Vector3 from=center+new Vector3(-16,8,-18),to=center+new Vector3(-9,4,-8);
@@ -50,6 +51,27 @@ public sealed class Cinematic15 : MonoBehaviour {
  var sight=desired-smoothLook;float distance=sight.magnitude;if(distance>.1f&&Physics.SphereCast(smoothLook,.18f,sight/distance,out RaycastHit obstruction,distance,~0,QueryTriggerInteraction.Ignore))desired=smoothLook+sight.normalized*Mathf.Max(.2f,obstruction.distance-.25f);cinematic.transform.position=desired;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
  if((smoothLook-desired).sqrMagnitude>.01f)cinematic.transform.rotation=Quaternion.LookRotation(smoothLook-desired,Vector3.up);
  var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
+ }
+ void ArrivalShot(){
+ float half=duration*.5f;
+ if(elapsed<half){
+ float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/half));
+ Vector3 pos=Vector3.Lerp(new Vector3(-86,2.1f,-42),new Vector3(-70,2.1f,-36),t);
+ pos.y+=Mathf.Sin(elapsed*1.8f)*.065f;
+ cinematic.transform.position=pos;
+ cinematic.transform.rotation=Quaternion.LookRotation(new Vector3(-53,2.4f,-30)-pos)*Quaternion.Euler(Mathf.Sin(elapsed*1.3f)*.5f,0,Mathf.Sin(elapsed*1.1f)*.8f);
+ }else{
+ float t=Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-half)/half));
+ Vector3 end=gameplay.transform.position;
+ Vector3 start=new Vector3(-48,2.2f,-25);
+ Vector3 pos=Vector3.Lerp(start,end,t);
+ if(Physics.Linecast(start,pos,out RaycastHit hit,~0,QueryTriggerInteraction.Ignore))pos=hit.point-(pos-start).normalized*.3f;
+ cinematic.transform.position=pos;
+ Vector3 dir=end-start;dir.y=0;
+ Quaternion facing=dir.sqrMagnitude>.01f?Quaternion.LookRotation(dir):gameplay.transform.rotation;
+ cinematic.transform.rotation=Quaternion.Slerp(facing,gameplay.transform.rotation,t);
+ }
+ cinematic.fieldOfView=gameplay.fieldOfView;
  }
  void Begin(int index){
  sequence=index;elapsed=0;prologue=index==0;prologueTime=0;shotInitialized=false;playing=true;duration=14;
@@ -78,7 +100,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
  var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
  GUI.Label(new Rect(20,0,Screen.width-40,h),sequence==8?"EPÍLOGO":"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0){line=elapsed<8?"Pará, 1977. Relatos de luzes incomuns chegam a Belém.":elapsed<16?"Meu nome é Miguel Almeida. Sou jornalista.":elapsed<25?"Vim a Colares para ouvir quem viveu essas noites.":elapsed<32?"Não sei o que encontrarei aqui. Preciso separar os relatos dos rumores.":"Primeiro, vou procurar os moradores perto do cais.";}if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
+ string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=second[sequence];}if(sequence==0){line=elapsed<8?"A viagem pelo rio parecia interminável.":elapsed<16?"Finalmente, avistei as primeiras casas de Colares.":elapsed<25?"A chuva não dava sinais de parar.":elapsed<32?"Precisava encontrar alguém disposto a conversar.":"Primeiro, vou procurar os moradores perto do cais.";}if(sequence==7&&elapsed>10)line="Miguel: Ainda preciso revisar as últimas descobertas.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
  GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO - Pular");
  if(sequence==0&&elapsed>8&&elapsed<14){var logo=RetroPrompt143.Style(Mathf.Clamp(Screen.height/12,28,72),new Color(.94f,.88f,.73f));logo.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.35f,Screen.width,Screen.height*.2f),"COLARES — 1977",logo);}if(sequence==8&&elapsed>10){GUI.color=new Color(0,0,0,.92f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(20,Screen.height*.24f,Screen.width-40,70),"COLARES — 1977",chapterStyle);GUI.Label(new Rect(20,Screen.height*.40f,Screen.width-40,Screen.height*.35f),"Fim da investigação\n\nUma narrativa ficcional inspirada nos relatos de Colares, Pará.\nPersonagens e documentos do jogo são ficcionais.\n\nObrigado por jogar.",style);}float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(sequence==0){float cut=1-Mathf.Clamp01(Mathf.Abs(elapsed-duration*.5f)/.65f);fade=Mathf.Max(fade,cut);}if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
  }
