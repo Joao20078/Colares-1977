@@ -1,5 +1,12 @@
 # Próxima atualização
 
+## Após a RC153.0
+
+1. Percorrer todas as casas à noite com chuva. Conferir a passagem entre cama, rede e cômoda, as posturas nos móveis e o alcance dos controles R, T e Y.
+2. Ouvir o relato de Celina, observar a janela da frente na campanha e consultar o caderno após recarregar a partida. Repetir com a redução de clarões e com movimento de câmera em zero.
+3. Verificar as canoas em movimento junto aos trapiches, a continuidade das margens e a iluminação das trilhas. Medir tempo de CPU, GPU e memória a 1080p no equipamento de referência.
+4. Comparar as guias com gravações licenciadas de campo e com os dez masters quando disponíveis.
+
 ## Após a RC152.0
 
 Comparar os níveis musicais com a chuva, o rádio e a voz ambiente sem palavras em sessões longas. Revisar a duração dos intervalos de silêncio e as transições perto do clímax. Ao receber cada master, seguir o [catálogo de integração](My%20project/QA/RC152-music.md), verificar a emenda e executar novamente o teste de áudio no Editor.

@@ -86,7 +86,7 @@ namespace Colares
             bool main = menu && menu.InTitle;
             bool paused = !main && Time.timeScale <= 0;
             bool speaking = VillageDialogue10.Speaking;
-            bool light = signal && signal.SignalActive;
+            bool light = signal && signal.SignalActive || CinematicAtmosphere133.Visible;
             bool incident = StoryEvents1211.Active;
             int scene = film ? film.ActiveSequence : -1;
             int total = journal ? journal.Total : 0;
@@ -117,7 +117,7 @@ namespace Colares
                 }
             }
             bool study = Notebook107.IsOpen || OptionalArchive68.IsOpen || FieldArchive134.IsOpen || reading > 0;
-            bool uneasy = CinematicAtmosphere133.Visible || (total >= 9 && exploreTime % 43 > 31);
+            bool uneasy = total >= 9 && exploreTime % 43 > 31;
             var target = paused ? Current : Choose(main, scene, total, weather ? weather.Daylight : 0,
                 light, incident, study, uneasy, rest > 0);
             if (target == Track.Ending && ended) target = Track.Silence;

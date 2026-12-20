@@ -1,4 +1,9 @@
 # Problemas conhecidos
+
+## RC153.0 — Atmosphere & UFO Horror Overhaul
+
+O teste de visada das pistas não percorre os caminhos entre elas. Falta revisão manual de todas as casas, da visibilidade das luzes entre árvores, das animações durante rotinas longas e da água dentro dos cascos em movimento. A validação do mixer é digital. Permanecem pendentes a escuta em hardware físico, a produção musical externa, a revisão de anatomia e o perfil de desempenho a 1080p.
+
 ## RC152.0 — Original Soundtrack & Dynamic Music
 
 As dez faixas são guias instrumentais originais de 24 a 40 segundos. A composição final, a gravação, a revisão de emendas dos loops e a masterização ficam para produção externa. A validação digital no Editor não inclui escuta nos alto-falantes do usuário nem a duração completa de uma campanha.

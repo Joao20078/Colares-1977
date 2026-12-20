@@ -13,7 +13,8 @@ public sealed class CanoeMotion25:MonoBehaviour {
    float lift=Mathf.Sin(t*Mathf.PI*2/5);
    float env=Mathf.Pow(Mathf.Max(0,lift),9);
    float grain=Mathf.PerlinNoise(phase+14,t*55)-.5f;
-   samples[i]=env*(.16f*Mathf.Sin(t*565+Mathf.Sin(t*7)*3)+.11f*grain);
+   float lap=Mathf.Max(0,-lift)*(.5f+.5f*Mathf.Sin(t*6.28f))*(Mathf.PerlinNoise(9+phase,t*761)-.5f);
+   samples[i]=env*(.16f*Mathf.Sin(t*565+Mathf.Sin(t*7)*3)+.11f*grain)+.24f*lap;
   }
   rubbing=AudioClip.Create("Amarra de canoa",samples.Length,1,rate,false);
   rubbing.SetData(samples,0);

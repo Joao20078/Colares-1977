@@ -1,5 +1,14 @@
 # Changelog
 
+## RC153.0 — Atmosphere & UFO Horror Overhaul
+
+- Um clarão atravessa o campo de visão da janela. O rio reflete o sinal em fragmentos sobre as ondulações, e as luzes na mata passam mais perto do chão. A origem permanece em aberto.
+- Os rádios de mesa recebem os três boletins locais. R liga e desliga, T muda de estação e Y liga ou desliga a TV. A interferência distorce imagem e som. As opções de redução de clarões continuam disponíveis.
+- Ajustes no som da chuva sob o telhado, dos insetos, da correnteza, do vento, dos passos, das portas, das canoas e do motor distante. A trilha reage às aparições secundárias e abre espaço para o silêncio.
+- Malhas novas para rostos, cabelos, roupas, estofamento e tubos de imagem. Os moradores levantam o braço para apontar ou proteger o rosto.
+- Correção de assentos e cômodas voltados à parede, fogões sobrepostos, redes sobre camas e mala sob a TV. Os geradores usam uma rotina comum para posicionar esses móveis.
+- Miguel compara relatos de Bento e Celina com suas observações. O caderno separa o episódio ficcional da progressão obrigatória.
+
 ## RC152.0 — Original Soundtrack & Dynamic Music
 
 - Dez composições instrumentais sintetizadas originais servem de guia para a futura produção externa. O tema único da RC151 foi substituído e os bancos de ambiente e efeitos foram mantidos.

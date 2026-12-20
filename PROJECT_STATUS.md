@@ -1,5 +1,11 @@
 # Estado
 
+## RC153.0 — Atmosphere & UFO Horror Overhaul
+
+A vila continua em `Assets/Scenes/Colares_RC149.unity`. As 13 residências receberam ajustes de mobiliário e rádios ligados ao mixer. As sete salas com TV têm poltronas voltadas para a tela. As 26 janelas permitem observar a rua. Os seis moradores mantêm os componentes de diálogo e rotina com perfis, roupas e gestos revisados.
+
+O relato de Celina sugere observar a mata pela janela frontal. O registro é opcional e fica nas anotações ficcionais do caderno. O efeito compartilha a interferência do rádio, da TV e da lanterna com o silêncio da fauna. As dez faixas da RC152 continuam como guias. Consulte o [registro de validação](My%20project/QA/RC153.md).
+
 ## RC152.0 — Original Soundtrack & Dynamic Music
 
 A cena e as referências da RC151.0 permanecem em uso. O gerenciador de ambiente instala `DynamicMusic` uma vez ao iniciar. As dez guias estéreo em Ogg Vorbis ficam em `Assets/Colares/Audio/Music/Resources/ColaresOST/Provisorias`, com importação comprimida em memória. A pasta paralela `Finais` recebe a produção externa por número. [Catálogo e prévia](My%20project/QA/RC152-music.md).

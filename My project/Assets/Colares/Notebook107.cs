@@ -34,6 +34,9 @@ public sealed class Notebook107:MonoBehaviour {
    if(seen==0)GUILayout.Label("Ainda não presenciei os fenômenos descritos pelos moradores.",ink);
    for(int i=0;i<Phenomena12.Notes.Length;i++)
     if((seen&(1<<i))!=0)GUILayout.Label(Phenomena12.Notes[i],ink);
+   if((seen&32)!=0)GUILayout.Label("Um clarão cruzou a janela. Do lado de dentro, não distingui a distância. Comparar com o que Celina ouviu.",ink);
+   else if((PlayerPrefs.GetInt("Colares.Interviews1201",0)&2)!=0)
+    GUILayout.Label("Celina pediu que eu ouvisse a mata de dentro da casa. Observar a janela da frente.",ink);
    GUILayout.Space(14);
    if(investigation)for(int id=0;id<investigation.Length;id++){
     if(investigation.Has(id))continue;

@@ -96,16 +96,20 @@ public sealed class AmbientSound130 : MonoBehaviour {
     case Cue.Frog:v=Pulse(1.4f,3)*(.7f*Ring(188)+.3f*Ring(373))*(.7f+.3f*Ring(29));break;
     case Cue.Bird:v=Pulse(2.7f,3)*Mathf.Sin(w*1660+68*Ring(3)+4*Ring(11));break;
     case Cue.Bark:v=Pulse(1.85f,6)*(a*2+Mathf.Sin(w*245+18*Ring(4))*.58f+Ring(492)*.23f);break;
-    case Cue.Engine:v=(Ring(61)+.6f*Ring(124)+b*3)*(.55f+.22f*Ring(13));break;
+    case Cue.Engine:{
+     float rev=w*61+4*Ring(.53f);
+     v=(Mathf.Sin(rev)+.46f*Mathf.Sin(2*rev)+b*3)*(.52f+.22f*Ring(13))+a*Pulse(1.3f,2);
+     break;
+    }
     case Cue.Pot:v=(Ring(713)+.4f*Ring(1209)+n*.16f)*Mathf.Exp(-12*(t%.43f));break;
     case Cue.Chatter:v=0;for(int j=0;j<3;j++)v+=Pulse(2.25f+j*.39f,2)*(.4f*Mathf.Sin(w*(125+j*33)+3*Ring(4+j))+.29f*Ring(520+9*j)+a);break;
     case Cue.Splash:v=(a*2+b*3+n*.13f)*(.5f+.4f*Ring(1.4f));break;
     case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
     case Cue.Grass:v=(n-a+1.6f*b)*(.35f+Pulse(6,2));break;
-    case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t);break;
+    case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t)+.26f*Ring(191)*Mathf.Exp(-33*Mathf.Abs(t-.076f));break;
 
     case Cue.Pause:v=Mathf.Sin(w*(360-430*t))*Mathf.Exp(-10*t);break;
-    case Cue.Signal:v=(Mathf.Sin(w*106+5*Ring(.7f))+.27f*Ring(317))*(.4f+.24f*Ring(7));break;
+    case Cue.Signal:v=(Mathf.Sin(w*106+5*Ring(.7f))+.38f*Ring(108)+.23f*Mathf.Sin(w*(317-27*u)))*(.38f+.16f*Ring(7))+a*Pulse(3,6);break;
    }
    float env=cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
    data[i]=Mathf.Clamp(v*.34f*env,-.82f,.82f);
@@ -179,9 +183,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  AudioClip Make(int kind){
  const int rate=22050,seconds=12;int count=rate*seconds;var data=new float[count];var random=new System.Random(130+kind);float slow=0,fast=0;
  for(int i=0;i<count;i++){float t=i/(float)rate;float n=(float)(random.NextDouble()*2-1);slow+=.018f*(n-slow);fast+=.13f*(n-fast);float wave=.65f+.25f*Mathf.Sin(2*Mathf.PI*t/3)+.1f*Mathf.Sin(2*Mathf.PI*t/2);
- if(kind==0)data[i]=(fast*.65f+slow*.35f)*wave*.65f;
+ if(kind==0)data[i]=(fast*.65f+slow*.35f)*wave*.65f+(n-fast)*.034f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*3.14f+slow)),4);
  else if(kind==1){float pulse=Mathf.Pow(Mathf.Max(0,Mathf.Sin(2*Mathf.PI*t*3)),6);float chirp=Mathf.Sin(2*Mathf.PI*(2900*t+12*Mathf.Sin(2*Mathf.PI*t*3)));data[i]=chirp*pulse*(.035f+.035f*Mathf.Sin(2*Mathf.PI*t/4))+fast*.035f;}
- else if(kind==2)data[i]=slow*wave*.85f;else if(kind==3)data[i]=(n-fast)*.11f+fast*.17f;else if(kind==5){float gate=Mathf.Pow(Mathf.Max(0,Mathf.Sin(2*Mathf.PI*t/4)),12);float call=Mathf.Sin(2*Mathf.PI*850*t+7*Mathf.Sin(2*Mathf.PI*2*t));data[i]=call*gate*.065f;}else data[i]=(Mathf.Sin(2*Mathf.PI*55*t)*.55f+Mathf.Sin(2*Mathf.PI*82.5f*t)*.22f)*(.6f+.4f*Mathf.Sin(2*Mathf.PI*t/6))*.12f;
+ else if(kind==2)data[i]=(slow*.84f+fast*.055f)*wave*(.85f+.15f*Mathf.Sin(2*Mathf.PI*t/6));else if(kind==3)data[i]=(n-fast)*.11f+fast*.17f;else if(kind==5){float gate=Mathf.Pow(Mathf.Max(0,Mathf.Sin(2*Mathf.PI*t/4)),12);float call=Mathf.Sin(2*Mathf.PI*850*t+7*Mathf.Sin(2*Mathf.PI*2*t));data[i]=call*gate*.065f;}else data[i]=(Mathf.Sin(2*Mathf.PI*55*t)*.55f+Mathf.Sin(2*Mathf.PI*82.5f*t)*.22f)*(.6f+.4f*Mathf.Sin(2*Mathf.PI*t/6))*.12f;
  float edge=Mathf.Min(1,Mathf.Min(i,count-1-i)/441f);data[i]*=edge;}
  var clip=AudioClip.Create("RC130_"+kind,count,1,rate,false);clip.SetData(data,0);return clip;
  }
@@ -192,10 +196,10 @@ public sealed class AmbientSound130 : MonoBehaviour {
   var cam=Camera.main;if(cam)listener=cam.transform;else return;
  }
  if(Time.unscaledTime>=nextCheck){nextCheck=Time.unscaledTime+.5f;indoor=Physics.Raycast(listener.position,Vector3.up,4f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);}
- bool signal=(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
+ bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
- river.volume=Mathf.Lerp(river.volume,.25f*inside*quiet,k);forest.volume=Mathf.Lerp(forest.volume,.19f*inside*quiet,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
- float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?900:18000,k);
+ river.volume=Mathf.Lerp(river.volume,.25f*inside*quiet,k);forest.volume=Mathf.Lerp(forest.volume,.19f*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
+ float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?900:18000,k);
  }
  void OnDestroy(){if(current==this)current=null;foreach(var c in library)if(c)Destroy(c);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }

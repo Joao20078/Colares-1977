@@ -315,6 +315,170 @@ namespace Colares.EditorTools
    if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
    Reconstruction150.Audit();
   }
+  // Cross sections with softly squared corners for carved wood and sewn cloth.
+  static Mesh Tailor(string name,params Vector4[] rings)
+  {
+   var m=Loft(name,16,rings);
+   var v=m.vertices;
+   for(int i=0;i<v.Length;i++){
+    Vector4 r=rings[i/17];
+    float angle=i%17*Mathf.PI/8;
+    float Round(float f)=>Mathf.Sign(f)*Mathf.Pow(Mathf.Abs(f),.38f);
+    v[i].x=r.y*Round(Mathf.Sin(angle));
+    v[i].z=r.w+r.z*Round(Mathf.Cos(angle));
+   }
+   m.vertices=v;m.RecalculateNormals();m.RecalculateBounds();EditorUtility.SetDirty(m);
+   return m;
+  }
+  static void Wardrobe(VillageResident10 actor,Mesh collar,Mesh cuff,Mesh pocket,Mesh curl,Mesh pleats)
+  {
+   int id=Objectives1201.ResidentIndex(actor.residentName);
+   var spine=actor.transform.Find("Spine");
+   var joint=spine.Find("Head joint");
+   var hair=joint.Find("Hair");
+   var face=joint.Find("Face");
+   var clothing=spine.Find("RC23 Clothing");
+   bool apron=id==1||id==5;
+   if(joint.Find("Têmpora"))return;
+   var original=face.GetComponent<MeshFilter>().sharedMesh;
+   var profile=Object.Instantiate(original);
+   profile.name="Perfil"+id;
+   var vertices=profile.vertices;
+   for(int i=0;i<vertices.Length;i++){
+    var v=vertices[i];
+    float chin=Mathf.InverseLerp(-.16f,-.46f,v.y);
+    float brow=Mathf.Clamp01(1-Mathf.Abs(v.y-.14f)*9);
+    v.y+=chin*(apron?.075f:.032f);
+    v.x*=1+chin*(id==2?.36f:.22f);
+    v.z+=chin*.047f+brow*Mathf.Max(0,v.z)*(id%2==0?.051f:.025f);
+    vertices[i]=v;
+   }
+   profile.vertices=vertices;profile.RecalculateBounds();profile.RecalculateNormals();
+   Replace(face,Asset(profile,profile.name));
+   var cloth=Mat(spine.Find("Shirt"));
+   foreach(int sign in new[]{-1,1}){
+    var lapel=clothing.Find(sign<0?"Collar L":"Collar R");
+    Replace(lapel,collar);
+    lapel.localPosition=new Vector3(sign*.059f,.452f,.111f);
+    lapel.localRotation=Quaternion.Euler(-17,sign*14,-sign*19);
+    lapel.localScale=new Vector3(.094f,.117f,.023f);
+    var lockPart=Piece(joint,"Têmpora",curl,Mat(hair),new Vector3(sign*.099f,.042f,.041f),
+     new Vector3(.037f,apron?.115f:id==3?.17f:.081f,.054f));
+    lockPart.localRotation=Quaternion.Euler(14,sign*13,sign*12);
+    if(apron)Piece(joint,"Brinco",curl,Material("Barro"),new Vector3(sign*.116f,-.04f,.021f),new Vector3(.015f,.03f,.018f));
+   }
+   if(apron||id==3){
+    int count=id==3?5:1;
+    for(int i=0;i<count;i++)
+     Piece(joint,"Cabelo preso",curl,Mat(hair),new Vector3(.014f*Mathf.Sin(i*2),.011f-i*.047f,-.121f),
+      count==1?new Vector3(.138f,.147f,.113f):new Vector3(.081f-i*.008f,.085f,.073f));
+   }
+   if(id==2||id==5||id==3){
+    for(int i=-2;i<=2;i++){
+     var wave=Piece(joint,"Franja",curl,Mat(hair),new Vector3(i*.034f,.088f+.006f*i,.094f-i*i*.006f),new Vector3(.052f,.062f,.044f));
+     wave.localRotation=Quaternion.Euler(-15,17*i,id==5?32:-34);
+    }
+   }
+   var pouch=clothing.Find("Pocket");
+   if(pouch){Replace(pouch,pocket,cloth);pouch.localRotation=Quaternion.Euler(0,16,0);}
+   var bib=spine.Find("Traje/Peitilho");
+   if(bib){Replace(bib,pleats);Replace(spine.Find("Traje/Avental"),pleats);}
+   foreach(Transform shoulder in spine){
+    if(shoulder.name!="Shoulder")continue;
+    shoulder.localPosition=new Vector3(Mathf.Sign(shoulder.localPosition.x)*.216f,.436f,0);
+    Piece(shoulder,"Bainha",cuff,Mat(clothing.Find("Collar L")),new Vector3(0,-.246f,0),new Vector3(.148f,.033f,.162f));
+    var hand=shoulder.Find("Elbow/Hand");
+    if(hand)Replace(hand,pocket);
+   }
+  }
+  static void RoomView(Transform room,string label){
+   var cam=new GameObject("Enquadramento").AddComponent<Camera>();
+   var lamp=new GameObject("Luz de prova").AddComponent<Light>();
+   var rt=RenderTexture.GetTemporary(1000,550,24);
+   var frame=new Texture2D(1000,550,TextureFormat.RGB24,false);
+   var old=RenderTexture.active;
+   try{
+    lamp.type=LightType.Point;lamp.range=6;lamp.intensity=3;
+    lamp.transform.position=room.TransformPoint(0,1.94f,-.87f);
+    cam.nearClipPlane=.04f;cam.fieldOfView=60;cam.targetTexture=rt;
+    cam.transform.position=room.TransformPoint(-.42f,1.78f,2.36f);
+    cam.transform.LookAt(room.TransformPoint(0,.87f,-1.03f));
+    cam.Render();cam.Render();RenderTexture.active=rt;
+    frame.ReadPixels(new Rect(0,0,1000,550),0,0);frame.Apply();
+    File.WriteAllBytes("QA/RC153-sala-"+label+".png",frame.EncodeToPNG());
+   }finally{
+    cam.targetTexture=null;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);
+    Object.DestroyImmediate(cam.gameObject);Object.DestroyImmediate(lamp.gameObject);Object.DestroyImmediate(frame);
+   }
+  }
+  public static void Atmosphere(){
+   var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
+   var cast=Object.FindObjectsByType<VillageResident10>();
+   var room=GameObject.Find("Casa 0/RC06 Interior").transform;
+   if(!room.Find("RC83 Period interiors/Upholstered bench/Encosto")){
+    Portrait(cast,"153-antes");RoomView(room,"antes");
+   }
+   var cushion=Tailor("Almofada",new(-.5f,.46f,.44f,0),new(-.32f,.5f,.5f,0),new(.25f,.5f,.5f,0),new(.47f,.45f,.43f,0),new(.52f,.24f,.24f,0));
+   var rim=Tailor("Vivo",new(-.5f,.49f,.49f,0),new(0,.5f,.5f,0),new(.5f,.49f,.49f,0));
+   var screen=Tailor("Cinescopio",new(-.5f,.4f,.39f,0),new(-.15f,.5f,.5f,0),new(.1f,.49f,.49f,0),new(.42f,.42f,.4f,0),new(.54f,.24f,.22f,0));
+   var collar=Tailor("Gola",new(-.5f,.035f,.24f,0),new(.15f,.5f,.5f,0),new(.5f,.39f,.38f,-.27f));
+   var cuff=Loft("Punho",10,new(-.5f,.48f,.48f,0),new(0,.51f,.51f,0),new(.5f,.5f,.5f,0));
+   var pocket=Tailor("Bolso",new(-.49f,.22f,.34f,0),new(-.28f,.49f,.49f,0),new(.33f,.47f,.46f,0),new(.36f,.51f,.56f,0),new(.5f,.5f,.52f,0));
+   var curl=Loft("Mecha",9,new(-.5f,.11f,.17f,.18f),new(-.21f,.46f,.43f,.06f),new(.12f,.51f,.52f,0),new(.4f,.34f,.31f,-.09f),new(.5f,.1f,.11f,-.11f));
+   var pleats=Tailor("Avental",new(-.49f,.54f,.51f,.2f),new(-.44f,.545f,.53f,.2f),new(.25f,.46f,.47f,0),new(.5f,.39f,.48f,0));
+   foreach(var actor in cast)Wardrobe(actor,collar,cuff,pocket,curl,pleats);
+   var glass=new Material(Shader.Find("Universal Render Pipeline/Lit")){name="Vidro",color=new Color(.26f,.48f,.48f,.145f),renderQueue=3000};
+   glass.SetFloat("_Surface",1);glass.SetFloat("_ZWrite",0);glass.SetFloat("_Cull",0);
+   glass.SetFloat("_SrcBlend",5);glass.SetFloat("_DstBlend",10);glass.SetFloat("_Smoothness",.47f);
+   glass.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");glass.SetOverrideTag("RenderType","Transparent");
+   glass=Asset(glass,"Vidro");
+   var news=Enumerable.Range(1,3).Select(i=>Resources.Load<AudioClip>("Colares/Radio/boletim_0"+i)).ToArray();
+   var hiss=Resources.Load<AudioClip>("Colares/Radio/estatica");
+   if(!hiss||news.Any(c=>!c))throw new InvalidDataException("Áudio de rádio");
+   if(!Object.FindAnyObjectByType<RadioInteraction29>())new GameObject("Radio interaction").AddComponent<RadioInteraction29>();
+   int houses=0,tvs=0,panes=0;
+   foreach(Transform house in GameObject.Find("Village homes").transform){
+    var interior=house.Find("RC06 Interior");if(!interior)continue;
+    houses++;
+    Interior98.Align(interior);
+    foreach(Transform pane in house)if(pane.name=="Window glass"){
+     panes++;
+     var renderer=pane.GetComponent<Renderer>();renderer.sharedMaterial=glass;
+     renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+    var receiver=interior.Find("Period radio");
+    var radio=receiver.GetComponent<RadioBroadcast29>();if(!radio)radio=receiver.gameObject.AddComponent<RadioBroadcast29>();
+    radio.broadcasts=news;radio.staticNoise=hiss;
+    var seat=interior.Find("RC83 Period interiors/Upholstered bench");
+    var pad=seat.Find("Cushion");var fabric=Mat(pad);var wood=Mat(seat.Find("Back"));
+    Replace(pad,cushion);pad.localScale=new Vector3(1.09f,.115f,.404f);
+    if(!seat.Find("Encosto")){
+     Piece(seat,"Encosto",cushion,fabric,new Vector3(0,.782f,.107f),new Vector3(1.065f,.109f,.4f)).localRotation=Quaternion.Euler(-81,0,0);
+     Piece(seat,"Debrum",rim,Material("Algodão"),new Vector3(0,.539f,0),new Vector3(1.101f,.012f,.415f));
+     foreach(int side in new[]{-1,1}){
+      Piece(seat,"Apoio",rim,wood,new Vector3(.55f*side,.701f,-.012f),new Vector3(.085f,.055f,.456f));
+      Piece(seat,"Montante",cuff,wood,new Vector3(.55f*side,.577f,-.153f),new Vector3(.053f,.216f,.054f));
+     }
+    }
+    var tv=interior.Find("RC98 Period details/Vintage CRT television");
+    if(!tv)continue;
+    tvs++;
+    Vector3 dir=(seat.position-tv.position).normalized;
+    if(Vector3.Dot(-tv.forward,dir)<.999f||Vector3.Dot(seat.forward,dir)<.999f)throw new InvalidDataException(house.name);
+    var tube=tv.Find("Rounded screen");
+    Replace(tube,screen);tube.localScale=new Vector3(.433f,.094f,.345f);tube.localRotation=Quaternion.Euler(-90,0,0);
+    if(!tv.Find("Moldura")){
+     Piece(tv,"Moldura",rim,wood,new Vector3(-.07f,1.03f,-.219f),new Vector3(.49f,.045f,.401f)).localRotation=tube.localRotation;
+     for(int i=0;i<5;i++)Piece(tv,"Grelha",rim,wood,new Vector3(.235f,.833f+i*.018f,-.218f),new Vector3(.099f,.009f,.014f));
+    }
+   }
+   Debug.Log($"RC153 casas={houses} janelas={panes} rádios={Object.FindObjectsByType<RadioBroadcast29>().Length} televisões={tvs} elenco={cast.Length}");
+   if(houses!=13||tvs!=7||panes!=26||cast.Length!=6)throw new InvalidDataException("Contagem da vila");
+   Portrait(cast,"153-depois");RoomView(room,"depois");
+   AssetDatabase.SaveAssets();
+   if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+   Reconstruction150.Audit();
+  }
   public static void Stations()
   {
    var scene=EditorSceneManager.OpenScene(Immersion149.Destination);

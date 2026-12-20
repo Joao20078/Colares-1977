@@ -53,6 +53,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(progress<2&&n.residentName=="Dona Celina")intro="Tire a poeira da viagem, seu Miguel. O café acabou de coar.";
  if(progress>3&&Objectives1201.ResidentIndex(n.residentName)==4)intro="Depois que escurece, até quem conhece o caminho erra a volta.";
  if(returningVisit)intro="Você voltou, Miguel. O que mais precisa esclarecer?";
+ if(n.residentName=="Dona Celina"){
+  bool window=(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0;
+  detail=window?"Passou pela sua janela também? Pois eu só ouvi o chiado do rádio. Quando olhei, já tinha passado.":"Fique junto da janela da frente um instante. Antes da luz, até a cigarra se cala.";
+ }else if(n.residentName=="Seu Bento"&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
+  detail="O senhor viu o risco na água? Eu vi também. Mas daqui da beira, até lamparina de canoa engana.";
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 

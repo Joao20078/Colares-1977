@@ -13,6 +13,9 @@ namespace Colares.EditorTools
         const string Key="Colares.AudioQA";
         public static void Run()
         {
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Colares/Resources/ColaresHalo.shader");
+            if(!shader||!shader.isSupported||ShaderUtil.ShaderHasError(shader))
+                throw new InvalidDataException(!shader?"Shader ausente":string.Join(" | ",ShaderUtil.GetShaderMessages(shader).Select(m=>m.message)));
             Reconstruction150.Audit();
             var residents=Object.FindObjectsByType<VillageResident10>();
             File.WriteAllLines("QA/RC151-rig.tmp",residents.SelectMany(r=>r.GetComponentsInChildren<Transform>(true)
@@ -35,7 +38,63 @@ namespace Colares.EditorTools
             EditorApplication.update+=Tick;
         }
 
-        static void Views()
+        static RadioBroadcast29 receiver;
+        static Television106 television;
+        static void Appliances()
+        {
+            var sets=Object.FindObjectsByType<RadioBroadcast29>();
+            television=Object.FindAnyObjectByType<Television106>();
+            if(sets.Length!=13||!television||television.Count!=7||sets.Any(r=>!r.staticNoise||r.broadcasts.Length!=3||r.broadcasts.Any(c=>!c||c.samples==0)))
+                throw new InvalidDataException("Instalação dos aparelhos");
+            receiver=sets[0];receiver.Toggle();receiver.Next();television.Switch(0);
+        }
+        static void CheckInterference(Phenomena12 signal)
+        {
+            var channels=receiver.GetComponents<AudioSource>();
+            var crt=Object.FindObjectsByType<AudioSource>().FirstOrDefault(s=>s.clip&&s.clip.name=="CRT static"&&s.isPlaying);
+            var dial=channels.First(s=>s.clip==receiver.broadcasts[1]);
+            var hiss=channels.First(s=>s.clip==receiver.staticNoise);
+            if(!crt||crt.pitch>=.99f||!dial.isPlaying||!hiss.isPlaying||hiss.volume<=.13f||dial.volume>=.64f||
+                channels.Any(s=>s.spatialBlend!=1||!s.loop||!s.outputAudioMixerGroup))
+                throw new InvalidDataException("Interferência em Play Mode");
+            Debug.Log($"RC153 rádio {dial.clip.name} volume={dial.volume:F2} estática={hiss.volume:F2} CRT={crt.pitch:F2} fauna={Phenomena12.Wildlife:F2}");
+            television.Switch(0);receiver.Toggle();
+            if(crt.isPlaying||channels.Any(s=>s.isPlaying))throw new InvalidDataException("Desligamento dos aparelhos");
+            Views(signal);
+        }
+        static void CheckWindow()
+        {
+            var atmosphere=Object.FindAnyObjectByType<CinematicAtmosphere133>();
+            const System.Reflection.BindingFlags hidden=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var type=typeof(CinematicAtmosphere133);
+            var detect=type.GetMethod("WindowView",hidden);
+            var animate=type.GetMethod("Animate",hidden);
+            var camera=new GameObject("Teste de janela").AddComponent<Camera>();
+            var house=GameObject.Find("Casa 0").transform;
+            var old=RenderTexture.active;
+            var rt=RenderTexture.GetTemporary(960,540,24);
+            var frame=new Texture2D(960,540,TextureFormat.RGB24,false);
+            try{
+                camera.transform.position=house.TransformPoint(-1.67f,2.37f,-1.44f);
+                camera.transform.rotation=house.rotation;
+                if((bool)detect.Invoke(atmosphere,new object[]{camera}))throw new InvalidDataException("Janela atrás da câmera");
+                camera.transform.LookAt(house.TransformPoint(-1.88f,2.31f,-2.95f));
+                if(!(bool)detect.Invoke(atmosphere,new object[]{camera}))throw new InvalidDataException("Visada da janela");
+                type.GetField("window",hidden).SetValue(atmosphere,true);
+                animate.Invoke(atmosphere,new object[]{4f});
+                if(Phenomena12.Wildlife>.001f||CinematicAtmosphere133.Strength<.99f)throw new InvalidDataException("Silêncio da mata");
+                camera.targetTexture=rt;camera.Render();camera.Render();RenderTexture.active=rt;
+                frame.ReadPixels(new Rect(0,0,960,540),0,0);frame.Apply();
+                File.WriteAllBytes("QA/RC153-janela.png",frame.EncodeToPNG());
+                animate.Invoke(atmosphere,new object[]{8f});
+                if(Phenomena12.Wildlife<.999f)throw new InvalidDataException("Retorno da mata");
+                Debug.Log("RC153 janela, rejeição de olhar oposto, silêncio e retorno da fauna aprovados");
+            }finally{
+                camera.targetTexture=null;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);
+                Object.Destroy(camera.gameObject);Object.Destroy(frame);
+            }
+        }
+        static void Views(Phenomena12 signal=null)
         {
             var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();
             var view=new GameObject("Prova de luz").AddComponent<Camera>();
@@ -53,6 +112,18 @@ namespace Colares.EditorTools
             try
             {
                 view.targetTexture=target;
+                if(signal){
+                    sky.ApplyPeriod(0);
+                    var eye=new Vector3(-63,2.2f,signal.apparition.position.z-15);
+                    var aim=signal.apparition.position*.5f+new Vector3(0,-1,0);
+                    aim.x=signal.apparition.position.x;aim.z=signal.apparition.position.z;
+                    var halo=Resources.Load<Shader>("ColaresHalo");
+                    if(!halo||!halo.isSupported||ShaderUtil.ShaderHasError(halo))
+                        throw new InvalidDataException(!halo?"Shader do clarão ausente":"Shader do clarão "+string.Join(" | ",ShaderUtil.GetShaderMessages(halo).Select(m=>m.message)));
+                    Shot("153-rio",eye,aim);
+                    if(Shader.GetGlobalFloat("_CanoeCutCount")<1)throw new InvalidDataException("Recorte das canoas");
+                    return;
+                }
                 foreach(int count in new[]{0,2,4})
                 {
                     sky.ApplyPeriod(AtmosphericWeather26.Period(count));
@@ -252,6 +323,7 @@ namespace Colares.EditorTools
                 }
                 if(phase==6){
                     AmbientSound130.SetMix();
+                    Appliances();
                     // Force one short encounter without completing it or writing to the campaign.
                     var mode=typeof(Menu16).GetProperty("FreeExploration");
                     mode.SetValue(null,true);
@@ -266,10 +338,12 @@ namespace Colares.EditorTools
                     if(!lights.SignalActive||!lights.apparition.gameObject.activeSelf||lights.SignalStrength<.05f||
                         !lights.tone||!lights.tone.isPlaying||cine.Playing||!Menu16.FreeExploration)
                         throw new InvalidDataException("Fenômeno na exploração");
+                    CheckInterference(lights);
                     lights.enabled=false;
                     if(lights.apparition.gameObject.activeSelf||lights.SignalStrength>0||lights.tone.isPlaying)
                         throw new InvalidDataException("Fim da luz");
                     Debug.Log("RC151 exploração livre, aparição, interferência, som e restauração aprovados");
+                    CheckWindow();
                     StartMusicChecks(director);return;
                 }
                 phase++;

@@ -24,7 +24,30 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   s.volume=loop?0:1;
   if(loop&&clip!=null)s.Play();return s;
  }
- AudioClip Generate(string name,bool roof){int rate=22050,length=rate*8;var samples=new float[length];var random=new System.Random(1977);float smooth=0;for(int i=0;i<length;i++){float t=i/(float)rate;float n=(float)random.NextDouble()*2-1;smooth=Mathf.Lerp(smooth,n,.15f);float envelope=Mathf.Clamp01(Mathf.Min(i,length-1-i)/2205f);float chirp=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*9)),12)*Mathf.Sin(t*18000+Mathf.Sin(t*17)*2);samples[i]=envelope*(roof?(smooth*.22f+(random.NextDouble()<.008?n*.35f:0)):chirp*.09f);}var clip=AudioClip.Create(name,length,1,rate,false);clip.SetData(samples,0);return clip;}
+ AudioClip Generate(string name,bool roof){
+  const int rate=22050,length=rate*8;
+  var samples=new float[length];var random=new System.Random(1977);
+  float smooth=0,drop=0,pitch=0,age=0;
+  for(int i=0;i<length;i++){
+   float t=i/(float)rate;
+   float n=(float)random.NextDouble()*2-1;
+   smooth=Mathf.Lerp(smooth,n,.15f);
+   float envelope=Mathf.Clamp01(Mathf.Min(i,length-1-i)/1102f);
+   if(roof){
+    if(random.NextDouble()<.0017){
+     drop=.12f+(float)random.NextDouble()*.11f;
+     pitch=1150+2600*(float)random.NextDouble();age=0;
+    }
+    samples[i]=envelope*(smooth*.24f+drop*(Mathf.Sin(age*pitch)+.28f*n));
+    drop*=.987f;age+=1f/rate;
+   }else{
+    float near=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*9+.9f*Mathf.Sin(3*t))),10);
+    float far=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*14+1)),5)*Mathf.Max(0,Mathf.Sin(2.4f*t));
+    samples[i]=envelope*(near*.072f*Mathf.Sin(t*18000+Mathf.Sin(t*17)*2)+far*.045f*Mathf.Sin(t*13720+Mathf.Sin(t*28)));
+   }
+  }
+  var clip=AudioClip.Create(name,length,1,rate,false);clip.SetData(samples,0);return clip;
+ }
  AudioClip Footstep(string name,int type){int rate=22050,n=rate/3;var data=new float[n];var random=new System.Random(1977+type);float low=0;for(int i=0;i<n;i++){float t=i/(float)rate;float noise=(float)random.NextDouble()*2-1;low=Mathf.Lerp(low,noise,type==2?.08f:.25f);float env=Mathf.Exp(-t*(type==2?13:24))*Mathf.Min(1,t*250);data[i]=env*(low*.35f+(type==0?.14f*Mathf.Sin(t*2*Mathf.PI*95):noise*.07f));}var clip=AudioClip.Create(name,n,1,rate,false);clip.SetData(data,0);return clip;}
  void Start(){
   var cam=Camera.main;if(cam!=null){controller=cam.GetComponentInParent<CharacterController>();player=controller!=null?controller.transform:cam.transform;previous=player.position;}
@@ -50,9 +73,9 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(audioPaused){feet.UnPause();eventSource.UnPause();audioPaused=false;if(player)previous=player.position;}
   roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
   shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
-  tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.9f,.36f,shelter)*(1-tension*.85f);water.volume=master*Mathf.Lerp(.88f,.32f,shelter);
+  tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.9f,.36f,shelter)*(1-tension*.85f)*Phenomena12.Wildlife;water.volume=master*Mathf.Lerp(.88f,.32f,shelter);
   float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);wetBlend=Mathf.MoveTowards(wetBlend,wet,Time.deltaTime*.5f);wet=wetBlend;weather.volume=master*wet*Mathf.Lerp(.5f,.23f,shelter);
-  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.65f;
+  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.65f;
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
   Vector3 delta=player.position-previous;previous=player.position;delta.y=0;
@@ -76,13 +99,15 @@ public sealed class AmazonAudio09 : MonoBehaviour {
       clip=soilStep;
      }else clip=soilStep;
     }
+    if(clip==woodStep||clip==interiorStep)
+     AmbientSound130.Play(AmbientSound130.Cue.Step,AmbientSound130.Bus.Efeitos,player.position,.13f+pace*.08f,true);
     if(clip)feet.PlayOneShot(clip,master*Mathf.Lerp(.32f,.54f,pace));
    }
   }
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
  nextEvent-=Time.deltaTime;
-  if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);if(wet>.6f&&!climate&&thunder)eventSource.PlayOneShot(thunder,master*.65f);}
+  if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f&&Phenomena12.Wildlife>.95f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);if(wet>.6f&&!climate&&thunder)eventSource.PlayOneShot(thunder,master*.65f);}
  }
  void OnDestroy(){if(insectClip)Destroy(insectClip);if(roofClip)Destroy(roofClip);if(generatedWood)Destroy(generatedWood);if(generatedSoil)Destroy(generatedSoil);if(generatedMud)Destroy(generatedMud);}
 }

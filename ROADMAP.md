@@ -1,5 +1,7 @@
 # Roadmap
 
+A RC153.0 concentra as mudanças nas casas, na investigação e nas respostas visuais e sonoras aos fenômenos. A próxima passagem pela vila deve cobrir rotas de pesca e comércio, vegetação das margens, limites da ilha e testes de colisão em cada interior.
+
 A RC152.0 introduz a direção musical dinâmica. A finalização da trilha depende dos masters externos e de revisão de mixagem no contexto do jogo.
 
 A RC151.0 acrescenta mixagem, modelagem de moradores, rotinas, ciclo por descobertas e registro de aparições. A próxima prioridade é a validação contínua das rotinas e das transições de luz e som.

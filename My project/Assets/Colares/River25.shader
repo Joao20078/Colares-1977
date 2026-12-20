@@ -42,6 +42,17 @@ col+=surface*(.37+.28*ripple+fres*.75)*_ColaresDay;
 float3 toSignal=_ColaresGlimmer.xyz-i.world;
 float spec=saturate(dot(reflect(-view,n),normalize(toSignal+float3(0,.001,0))));
 col+=float3(.18,.56,.52)*_ColaresGlimmer.w*pow(spec,36)*(.65+.35*fine);
+// Break the projected path into short bands on the wave crests.
+if(_ColaresGlimmer.w>.001){
+ float2 ray=_ColaresGlimmer.xz-_WorldSpaceCameraPos.xz;
+ float2 offset=p-_WorldSpaceCameraPos.xz;
+ float along=dot(offset,ray)/max(.1,dot(ray,ray));
+ float width=1.25+5*saturate(along);
+ float crossTrack=length(offset-ray*along)+fine*.63+sin(b)*.35;
+ float streak=saturate(1-abs(crossTrack)/width)*smoothstep(.02,.3,along)*(1-smoothstep(.86,1.04,along));
+ float facets=smoothstep(.26,.88,sin(length(offset)*5.3+t*1.8+fine*1.5)+fine*.62);
+ col+=float3(.33,.81,.9)*streak*streak*(.13+facets)*_ColaresGlimmer.w;
+}
 col+=float3(.013,.019,.018)*fres*ripple;return half4(MixFog(col,i.fog),1);
 }
 ENDHLSL } } }

@@ -6,20 +6,81 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
  Light glow; MeshRenderer orb; Material orbMaterial; Investigation11 investigation; StoryExpansion19 expansion; Transform player; Phenomena12 phenomena; float nextEvent,started; int stage; bool active; Vector3 anchor;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Boot(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<CinematicAtmosphere133>())new GameObject("RC133 Cinematic Atmosphere").AddComponent<CinematicAtmosphere133>();}
- void Start(){var p=FindFirstObjectByType<FoundationPlayer>();if(p)player=p.transform;phenomena=FindFirstObjectByType<Phenomena12>();var g=new GameObject("Distant atmospheric glow");g.transform.SetParent(transform);glow=g.AddComponent<Light>();glow.type=LightType.Point;glow.color=new Color(.48f,.68f,.75f);glow.range=19;glow.shadows=LightShadows.None;glow.intensity=0;investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();var shader=Shader.Find("Universal Render Pipeline/Unlit");if(shader){var o=GameObject.CreatePrimitive(PrimitiveType.Sphere);o.name="Distant fictional light";o.transform.SetParent(g.transform,false);o.transform.localScale=Vector3.one*.42f;Destroy(o.GetComponent<Collider>());orb=o.GetComponent<MeshRenderer>();orbMaterial=new Material(shader);orbMaterial.SetColor("_BaseColor",new Color(.55f,.8f,.85f));orb.sharedMaterial=orbMaterial;orb.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;orb.enabled=false;}nextEvent=Time.time+55;}
+ void Start(){
+ var village=GameObject.Find("Village homes");
+ if(village)foreach(Transform house in village.transform)if(house.Find("Window glass"))homes.Add(house);
+ var p=FindFirstObjectByType<FoundationPlayer>();if(p)player=p.transform;phenomena=FindFirstObjectByType<Phenomena12>();var g=new GameObject("Distant atmospheric glow");g.transform.SetParent(transform);glow=g.AddComponent<Light>();glow.type=LightType.Point;glow.color=new Color(.48f,.68f,.75f);glow.range=19;glow.shadows=LightShadows.None;glow.intensity=0;investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();var shader=Resources.Load<Shader>("ColaresHalo");if(shader){var o=GameObject.CreatePrimitive(PrimitiveType.Quad);o.name="Distant fictional light";o.transform.SetParent(g.transform,false);o.transform.localScale=Vector3.one*.42f;o.GetComponent<Collider>().enabled=false;Destroy(o.GetComponent<Collider>());orb=o.GetComponent<MeshRenderer>();orbMaterial=new Material(shader);orbMaterial.SetColor("_BaseColor",new Color(.55f,.8f,.85f));orb.sharedMaterial=orbMaterial;orb.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;orb.enabled=false;}nextEvent=Time.time+55;}
+ public static float Strength {get;private set;}
+ public static Vector3 Position {get;private set;}
+ Vector3 across;
+ bool window;
+ float nextWindow;
+ // Project a point just off the mullion along the player's actual sightline.
+ bool WindowView(Camera cam){
+  if(!cam)return false;
+  foreach(var home in homes){
+   if(!home)continue;
+   var eye=home.InverseTransformPoint(cam.transform.position);
+   if(Mathf.Abs(eye.x)>3.32f||eye.z>2.9f||eye.z< -2.72f||eye.y<1.4f||eye.y>3.25f)continue;
+   Vector3 pane=new Vector3(eye.x<0?-1.88f:1.88f,2.31f,-2.95f);
+   Vector3 ray=pane-eye;
+   if(Vector3.Dot(home.TransformDirection(ray.normalized),cam.transform.forward)<.88f)continue;
+   var end=pane+ray*(4.2f/-ray.z);
+   if(end.y<1.2f||end.y>3.4f||Mathf.Abs(end.x)>6)continue;
+   anchor=home.TransformPoint(end);across=home.right*1.45f;
+   return true;
+  }
+  return false;
+ }
+ readonly System.Collections.Generic.List<Transform> homes=new();
+ void Finish(){
+  Strength=0;active=false;Visible=false;glow.intensity=0;if(orb)orb.enabled=false;
+  nextEvent=Time.time+Random.Range(78,125);nextWindow=Time.time+(window?125:35);
+ }
+ void Animate(float t){
+   float u=Mathf.Clamp01(t/(window?8:stage==0?10:15));
+   float envelope=Mathf.Sin(u*Mathf.PI);
+   Strength=Mathf.Max(0,envelope)*(window?1:.74f);
+   Position=anchor+across*(Mathf.SmoothStep(-1,1,u))+Vector3.up*(window?.19f:1.05f)*Mathf.Sin(u*6.28f);
+   glow.transform.position=Position;
+   glow.intensity=Strength*(AmbientSound130.ReduceFlashes?.75f:window?4:3.2f);
+   if(orb){orb.enabled=u>.01f&&u<.99f;orb.transform.localScale=Vector3.one*envelope*(window?.54f:1.18f);}
+   if(u>=1){
+    if(window&&phenomena&&!Menu16.FreeExploration)phenomena.RecordWindow();
+    Finish();
+   }
+ }
  void Update(){
- if(!player||!glow||Time.timeScale==0)return;
- bool blocked=InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||VillageDialogue10.Speaking!=null;
- if(blocked){if(active){active=false;Visible=false;glow.intensity=0;if(orb)orb.enabled=false;nextEvent=Time.time+45;}return;}
- if(active){float t=Time.time-started;float duration=stage==0?9:14;float u=Mathf.Clamp01(t/duration);glow.transform.position=anchor+new Vector3(Mathf.Sin(u*Mathf.PI)*4,Mathf.Sin(u*Mathf.PI)*2,0);glow.intensity=Mathf.Sin(u*Mathf.PI)*(stage==0?1.8f:3.2f)*(.85f+.15f*Mathf.Sin(t*2.1f));if(orb){orb.enabled=u>.08f&&u<.92f;orb.transform.localScale=Vector3.one*(.18f+.36f*Mathf.Sin(u*Mathf.PI));}if(u>=1){active=false;Visible=false;glow.intensity=0;if(orb)orb.enabled=false;nextEvent=Time.time+Random.Range(65,110);}return;}
- if(Time.time<nextEvent||Time.time<Phenomena12.RestUntil)return;
- int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
- if(progress<2||Physics.Raycast(player.position+Vector3.up*.5f,Vector3.up,4,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)){nextEvent=Time.time+20;return;}
- stage=progress>=6?1:0;anchor=player.position.x<-15?new Vector3(-72,5,player.position.z+12):new Vector3(Mathf.Min(140,player.position.x+46),8,player.position.z+28);
- if(Vector3.Distance(player.position,anchor)>100){nextEvent=Time.time+20;return;}
- started=Time.time;active=true;Visible=true;Phenomena12.Rest(34);
+  if(!player||!glow||Time.timeScale==0)return;
+  if(InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||VillageDialogue10.Speaking){
+   if(active)Finish();
+   return;
+  }
+  if(active){
+   Animate(Time.time-started);
+   return;
+  }
+  if(Time.time<Phenomena12.RestUntil||Time.time<nextWindow)return;
+  nextWindow=Time.time+.65f;
+  int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
+  int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+  bool eligible=Menu16.FreeExploration||progress>=2||interviews!=0;
+  if(!eligible)return;
+  window=(Menu16.FreeExploration||(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());
+  if(!window){
+   if(Time.time<nextEvent||Physics.Raycast(player.position+Vector3.up*.5f,Vector3.up,4,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))return;
+   stage=progress>=6?1:0;
+   bool river=player.position.x< -15;
+   anchor=river?new Vector3(-72,4,player.position.z+12):new Vector3(Mathf.Min(140,player.position.x+38),stage==0?3:5,player.position.z+21);
+   across=river?Vector3.forward*8:Vector3.right*5;
+   if(Vector3.Distance(player.position,anchor)>100){nextEvent=Time.time+20;return;}
+  }
+  glow.color=window?new Color(.41f,.76f,1):new Color(.48f,.88f,.68f);
+  AmbientSound130.Play(AmbientSound130.Cue.Signal,AmbientSound130.Bus.Fenomenos,
+    window?anchor:Vector3.Lerp(player.position,anchor,.4f),window?.32f:.48f,true);
+  started=Time.time;active=true;Visible=true;Phenomena12.Rest(38);
  }
  void OnDestroy(){if(orbMaterial)Destroy(orbMaterial);}
- void OnDisable(){if(glow)glow.intensity=0;if(orb)orb.enabled=false;active=false;Visible=false;}
+ void OnDisable(){Strength=0;if(glow)glow.intensity=0;if(orb)orb.enabled=false;active=false;Visible=false;}
 }
 }

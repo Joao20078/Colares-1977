@@ -144,7 +144,7 @@ namespace Colares {
       torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.55f, 8, distance * distance));
      }
     }
-    float signal = Phenomena12.Interference;
+    float signal = Phenomena12.Disturbance;
     float dropout = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,signal));
     float pulse = Mathf.Pow(Mathf.Max(0,Mathf.Sin(Time.time*5.4f)),6);
     float beam = torchTarget*(1-(AmbientSound130.ReduceFlashes?.12f:.58f)*pulse*dropout);
