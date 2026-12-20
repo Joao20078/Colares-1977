@@ -47,6 +47,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  }
  void OnGUI(){if(!running||Time.timeScale<=0||Time.time>thoughtUntil||VillageDialogue10.Speaking)return;var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,wordWrap=true,fontSize=Mathf.Clamp(Screen.height/42,14,24)};style.normal.textColor=new Color(.9f,.87f,.76f);GUI.Label(new Rect(20,Screen.height*.76f,Screen.width-40,60),thoughts[stage],style);}
  void Restore(){SignalStrength=0;Interference=0;if(reflection)reflection.intensity=0;if(spill)spill.intensity=0;if(signalRenderer)signalRenderer.SetPropertyBlock(null);if(apparition){apparition.localScale=baseScale;apparition.gameObject.SetActive(false);}if(glow){glow.intensity=0;glow.color=baseColor;}if(tone)tone.Stop();if(intensities!=null)for(int i=0;i<intensities.Length;i++)if(villageLights[i])villageLights[i].intensity=intensities[i];if(speeds!=null)for(int i=0;i<speeds.Length;i++)if(residents[i])residents[i].speed=speeds[i];}
+ public void ResetStory(){if(running)Restore();running=false;delay=-1;stage=0;thoughtUntil=0;}
  void OnDisable(){if(running){Restore();running=false;delay=-1;}}
 }
 }

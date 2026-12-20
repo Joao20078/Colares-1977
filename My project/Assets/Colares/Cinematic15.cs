@@ -28,10 +28,16 @@ public sealed class Cinematic15 : MonoBehaviour {
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
  narration=o.AddComponent<AudioSource>();narration.playOnAwake=false;narration.spatialBlend=0;
  }
+ public void ResetStory(){Finish();next=0;initialized=false;}
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
- if(!playing){int progress=investigation?investigation.collected:0;if(expansion)progress+=expansion.progress;if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
+ if(!playing){int progress=investigation?investigation.collected:0;if(expansion)progress+=expansion.progress;if(Menu16.FreeExploration){
+  while(next<thresholds.Length&&progress>=thresholds[next])next++;
+  initialized=true;
+  return;
+ }
+ if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
  if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=12f||prologueTime>.5f&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
  var skip=Keyboard.current;if(skip!=null&&skip.escapeKey.wasPressedThisFrame){Finish();return;}
  elapsed+=Time.deltaTime;

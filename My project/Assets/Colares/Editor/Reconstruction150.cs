@@ -182,6 +182,17 @@ namespace Colares.EditorTools
         public static void TestProgression()
         {
             var inv=Object.FindFirstObjectByType<Investigation11>();
+            var display=Object.FindFirstObjectByType<RetroDisplay36>();
+            if(!display||!display.retroShader||!display.retroShader.isSupported)
+                throw new InvalidDataException("Filtro ausente");
+            for(int mode=0;mode<3;mode++)
+            {
+                display.SetFilter(mode);
+                if(display.retro!=(mode!=2)||display.dithering!=(mode==0)||display.analog!=(mode==0))
+                    throw new InvalidDataException("Filtro "+mode);
+            }
+            display.SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));
+            Debug.Log("RC150 configurações dos 3 filtros aprovadas");
             string prefix="Colares.QA."+Guid.NewGuid().ToString("N")+".";
             try
             {
@@ -466,17 +477,296 @@ namespace Colares.EditorTools
             Audit();
         }
 
+        public static void Dress()
+        {
+            var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
+            var people=Object.FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);
+            var wood=Find("Casa 0/RC06 Interior/Dining table/Top").GetComponent<Renderer>().sharedMaterial;
+            var indigo=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Anil.mat");
+            var cotton=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Algodão.mat");
+            var clay=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Barro.mat");
+            var paths=new[]{
+                new Vector4(-43,-32,-51,-32),new Vector4(5,-49,2,-42),
+                new Vector4(4,-64,2,-60),new Vector4(-2,171,1,175),
+                new Vector4(8,1,16,0),new Vector4(-9,109,-3,108)
+            };
+            foreach(var person in people)
+            {
+                int id=Objectives1201.ResidentIndex(person.residentName);
+                var path=paths[id];
+                person.transform.position=Foot(path.x,path.y);
+                person.destination=Foot(path.z,path.w);
+                var spine=person.transform.Find("Spine");
+                if(!spine || spine.Find("Traje"))continue;
+                var attire=new GameObject("Traje").transform;
+                attire.SetParent(spine,false);
+                if(id==1||id==5)
+                {
+                    var mat=id==1?cotton:indigo;
+                    Part(attire,"Avental",new Vector3(0,-.05f,.148f),new Vector3(.36f,.45f,.023f),mat);
+                    Part(attire,"Peitilho",new Vector3(0,.24f,.154f),new Vector3(.235f,.24f,.018f),mat);
+                    foreach(int side in new[]{-1,1})
+                        Part(attire,"Alça",new Vector3(.098f*side,.41f,.14f),new Vector3(.028f,.17f,.022f),mat,PrimitiveType.Cube,-14*side);
+                    Part(attire,"Bolso",new Vector3(.065f,-.002f,.166f),new Vector3(.15f,.11f,.015f),id==1?clay:cotton);
+                }
+                else if(id==3||id==4)
+                {
+                    Part(attire,"Alça de lona",new Vector3(0,.26f,.161f),new Vector3(.049f,.63f,.022f),wood,PrimitiveType.Cube,34);
+                    Part(attire,"Bolsa",new Vector3(.165f,-.035f,.15f),new Vector3(.23f,.22f,.095f),id==4?cotton:indigo);
+                    Part(attire,"Aba",new Vector3(.165f,.015f,.204f),new Vector3(.24f,.091f,.012f),wood);
+                }
+                else
+                {
+                    var cloth=id==0?clay:indigo;
+                    Part(attire,"Lenço",new Vector3(0,.486f,.02f),new Vector3(.34f,.095f,.26f),cloth,PrimitiveType.Sphere);
+                    Part(attire,"Nó",new Vector3(.045f,.456f,.15f),new Vector3(.065f,.06f,.062f),cloth,PrimitiveType.Sphere);
+                    Part(attire,"Ponta",new Vector3(.065f,.39f,.156f),new Vector3(.053f,.14f,.02f),cloth,PrimitiveType.Cube,18);
+                }
+            }
+            var rain=Object.FindFirstObjectByType<AtmosphericWeather26>();
+            var other=Object.FindFirstObjectByType<AmazonWeather082>();
+            if(rain && other && rain.rain==other.rain)other.enabled=false;
+            int shelters=0;
+            var houses=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>())
+                .Where(t=>t.name.StartsWith("Casa ")||t.name.StartsWith("Residencia norte ")||
+                    t.name=="Capela secundaria"||t.name=="Comercio local"||t.name=="Posto de investigacao").ToArray();
+            foreach(var house in houses)
+            {
+                if(!house.Find("Ceiling for rain"))
+                {
+                    var ceiling=new GameObject("Ceiling for rain").AddComponent<BoxCollider>();
+                    ceiling.transform.SetParent(house,false);
+                    var floor=house.Find("Floor");
+                    ceiling.size=floor ? new Vector3(floor.localScale.x,.06f,floor.localScale.z) : new Vector3(6.7f,.06f,6);
+                    ceiling.transform.localPosition=Vector3.up*(floor?3.08f:3.37f);
+                }
+                shelters++;
+            }
+            foreach(Transform boat in Find("RC07 Waterfront"))
+            {
+                if(!boat.name.StartsWith("Fishing canoe "))continue;
+                foreach(string n in new[]{"Paddle","Paddle blade"})
+                {
+                    var paddle=boat.Find(n);
+                    if(paddle)paddle.gameObject.SetActive(false);
+                }
+                if(!boat.GetComponent<CanoeMotion25>())boat.gameObject.AddComponent<CanoeMotion25>();
+            }
+            var river=Find("River").GetComponent<Renderer>();
+            var horizon=Find("Continuous horizon water").GetComponent<Renderer>();
+            var water=AssetDatabase.LoadAssetAtPath<Material>("Assets/Colares/Generated/RC25/River25.mat");
+            if(!water || water.shader.name!="Colares/River25")throw new InvalidDataException("Shader do estuário");
+            river.sharedMaterial=horizon.sharedMaterial=water;
+            Physics.SyncTransforms();
+            var test=typeof(AtmosphericWeather26).GetMethod("Sheltered",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+            int dry=0;
+            foreach(var h in houses)
+                if((bool)test.Invoke(rain,new object[]{h.position+Vector3.up*2.22f}))dry++;
+            Debug.Log($"RC150 detector de chuva {dry}/{shelters}, moradores {people.Length}, rio {water.shader.name}");
+            if(dry!=shelters || dry<24)throw new InvalidDataException("Abrigos");
+            if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+            Audit();
+            Preview();
+        }
+
+        static Vector3 Foot(float x,float z)
+        {
+            var p=new Vector3(x,2,z);
+            foreach(var hit in Physics.RaycastAll(p,Vector3.down,3).OrderBy(h=>h.distance))
+            {
+                if(hit.normal.y>.75f && hit.point.y<.4f && !Physics.CheckCapsule(hit.point+Vector3.up*.4f,hit.point+Vector3.up*1.5f,.25f))
+                    return hit.point+Vector3.up*.02f;
+            }
+            throw new InvalidDataException("Rota de morador: "+p);
+        }
+
+        public static void FinishWaterfront()
+        {
+            var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
+            var lines=Find("RC1272 Waterfront details").Cast<Transform>()
+                .Where(t=>t.name=="Mooring rope").OrderByDescending(t=>t.position.x).ToArray();
+            if(lines.Length!=6)throw new InvalidDataException("Amarras");
+            for(int i=0;i<3;i++)
+            {
+                var boat=Find("RC07 Waterfront/Fishing canoe "+i);
+                // Pivot around the bow, retaining the attachment points on the pier.
+                var bollard=new Vector3(-56.65f-i*4.045f,.75f,-33.55f);
+                var bow=bollard+new Vector3(-.23f,-.65f,-1.54f-i*.29f);
+                boat.rotation=Quaternion.Euler(0,new[]{32f,16f,25f}[i],0);
+                boat.position=bow-boat.rotation*new Vector3(0,.22f,2.35f);
+                var sag=(bollard+bow)*.5f-Vector3.up*.13f;
+                for(int j=0;j<2;j++)
+                {
+                    var line=lines[2*i+j];
+                    Vector3 a=j==0?bollard:sag,b=j==0?sag:bow;
+                    line.position=(a+b)*.5f;
+                    line.up=b-a;
+                    line.localScale=new Vector3(.035f,(b-a).magnitude*.5f,.035f);
+                }
+            }
+            var shop=Find("Comercio local");
+            shop.Find("VENDA").localPosition=new Vector3(0,2.64f,-5.13f);
+            foreach(var house in new[]{shop,Find("Posto de investigacao"),Find("Capela secundaria")})
+            {
+                if(house.Find("Luz da entrada"))continue;
+                var lamp=new GameObject("Luz da entrada").AddComponent<Light>();
+                lamp.transform.SetParent(house,false);
+                lamp.transform.localPosition=new Vector3(-1.26f,2.08f,-4.86f);
+                lamp.type=LightType.Point;
+                lamp.color=new Color(1,.73f,.45f);
+                lamp.range=5.6f;
+                lamp.intensity=2.4f;
+                lamp.shadows=LightShadows.None;
+            }
+            if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+            Audit();
+            Preview();
+        }
+
+        public static void Riverbank()
+        {
+            var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
+            var group=Find("Comunidade 1977");
+            var soil=Find("RC1483 Residential paths").GetComponent<Renderer>().sharedMaterial;
+            var grass=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Folha.mat");
+            var random=new System.Random(1977);
+            float Next()=>(float)random.NextDouble();
+            // Separate stretches so the camera can discard the rest of the shore.
+            for(int section=0;section<10;section++)
+            {
+                string label="Várzea "+section;
+                var edge=group.Find(label);
+                if(!edge)
+                {
+                    edge=new GameObject(label,typeof(MeshFilter),typeof(MeshRenderer),typeof(MeshCollider)).transform;
+                    edge.SetParent(group,false);
+                }
+                var verts=new List<Vector3>();
+                var uv=new List<Vector2>();
+                var ground=new List<int>();
+                var surface=new List<Vector3>();
+                var leaves=new List<int>();
+                void Point(Vector3 p){verts.Add(p);uv.Add(new Vector2(p.x,p.z)*.36f);}
+                int last=-1;
+                for(int i=0;i<=74;i++)
+                {
+                    float z=-90+37*section+.5f*i;
+                    float nearDock=Mathf.SmoothStep(0,1,Mathf.Clamp01((Mathf.Abs(z+32)-7)/6));
+                    float width=.51f+Mathf.PerlinNoise(z*.21f,6.74f)*(.85f+nearDock*2.1f);
+                    float hump=Mathf.PerlinNoise(z*.37f,7.24f);
+                    int row=verts.Count;
+                    Point(new Vector3(-54.47f,-.083f,z));
+                    Point(new Vector3(-55.06f,-.034f+hump*.095f,z));
+                    Point(new Vector3(-55-width*.67f,-.158f+hump*.1f,z));
+                    Point(new Vector3(-55-width,-.41f,z));
+                    surface.AddRange(verts.GetRange(row,4));
+                    if(last>=0)
+                        for(int k=0;k<3;k++)
+                            ground.AddRange(new[]{last+k,last+k+1,row+k,row+k,last+k+1,row+k+1});
+                    last=row;
+                    if(i==74||Mathf.Abs(z+32)<2.4f||Next()>.62f||hump<.38f)continue;
+                    Vector3 root=Vector3.Lerp(verts[row+1],verts[row+2],Next()*.88f);
+                    for(int stem=0;stem<9;stem++)
+                    {
+                        Vector3 dir=Quaternion.Euler(0,360*Next(),0)*Vector3.right;
+                        Vector3 cross=Vector3.Cross(dir,Vector3.up)*(.018f+.042f*Next());
+                        Vector3 start=root+dir*Next()*.16f-Vector3.up*.045f;
+                        Vector3 up=Vector3.up*(.25f+Next()*.6f);
+                        Vector3 mid=start+dir*.12f+up*.65f;
+                        int a=verts.Count;
+                        Point(start-cross);Point(start+cross);Point(mid-cross);Point(mid+cross);
+                        Point(start+up+dir*(.17f+Next()*.29f));
+                        leaves.AddRange(new[]{a,a+1,a+2,a+2,a+1,a+3,a+2,a+3,a+4,
+                            a+2,a+1,a,a+3,a+1,a+2,a+4,a+3,a+2});
+                    }
+                }
+                var mesh=new Mesh{name=label,subMeshCount=2};
+                mesh.SetVertices(verts);mesh.SetUVs(0,uv);
+                mesh.SetTriangles(ground,0);mesh.SetTriangles(leaves,1);mesh.RecalculateNormals();
+                edge.GetComponent<MeshFilter>().sharedMesh=Keep(mesh,"Margem"+section+".asset");
+                edge.GetComponent<MeshRenderer>().sharedMaterials=new[]{soil,grass};
+                var shell=new Mesh{name=label+" solo"};
+                shell.SetVertices(surface);
+                var faces=new List<int>();
+                for(int row=4;row<surface.Count;row+=4)
+                    for(int a=row;a<row+3;a++)
+                        faces.AddRange(new[]{a-4,a-3,a,a,a-3,a+1});
+                shell.SetTriangles(faces,0);
+                edge.GetComponent<MeshCollider>().sharedMesh=Keep(shell,"Solo"+section+".asset");
+            }
+            AssetDatabase.SaveAssets();
+            if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+            Audit();
+            Preview();
+        }
+
+        public static void Preview()
+        {
+            EditorSceneManager.OpenScene(Immersion149.Destination);
+            var boats=Find("RC07 Waterfront").Cast<Transform>().Where(t=>t.name.StartsWith("Fishing canoe ")).ToArray();
+            var cuts=new Matrix4x4[8];
+            for(int i=0;i<boats.Length;i++)cuts[i]=boats[i].worldToLocalMatrix;
+            Shader.SetGlobalMatrixArray("_WorldToCanoe",cuts);
+            Shader.SetGlobalFloat("_CanoeCutCount",boats.Length);
+            var view=new GameObject("Câmera de inspeção").AddComponent<Camera>();
+            var rt=RenderTexture.GetTemporary(960,540,24);
+            var prior=RenderTexture.active;
+            var pic=new Texture2D(960,540,TextureFormat.RGB24,false);
+            void Shot(string name,Vector3 origin,Vector3 target)
+            {
+                view.transform.position=origin;
+                view.transform.LookAt(target);
+                view.Render();
+                RenderTexture.active=rt;
+                pic.ReadPixels(new Rect(0,0,960,540),0,0);
+                pic.Apply();
+                File.WriteAllBytes("QA/RC150-"+name+".png",pic.EncodeToPNG());
+            }
+            try
+            {
+                view.targetTexture=rt;
+                view.transform.position=new Vector3(8,1.65f,104);
+                view.Render();
+                Shot("venda",view.transform.position,new Vector3(12,1.7f,112));
+                Shot("trapiche",new Vector3(-62,8,-31),new Vector3(-62,0,-37));
+                Shot("margem",new Vector3(-59,2.2f,-32),new Vector3(-54,.4f,-22));
+                Shot("posto",new Vector3(-8,1.65f,104),new Vector3(-12,1.7f,112));
+                Shot("rua",new Vector3(0,2.1f,-69),new Vector3(-1,1.4f,-50));
+                var card=Object.FindFirstObjectByType<Investigation11>().Item(0);
+                Shot("carta",card.position+new Vector3(0,.75f,.77f),card.position);
+            }
+            finally
+            {
+                view.targetTexture=null;
+                RenderTexture.active=prior;
+                RenderTexture.ReleaseTemporary(rt);
+                Object.DestroyImmediate(pic);
+                Object.DestroyImmediate(view.gameObject);
+            }
+        }
+
         public static void Audit()
         {
             Immersion149.Verify();
             var inv=Object.FindFirstObjectByType<Investigation11>();
+            File.WriteAllLines("QA/RC150-deps.tmp",AssetDatabase.GetDependencies(Immersion149.Destination,true)
+                .Where(p=>p.StartsWith("Assets/")));
+            var all=UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects()
+                .SelectMany(g=>g.GetComponentsInChildren<Transform>(true));
+            if(all.Any(t=>t.name.StartsWith("Evidence stand ")||t.name=="Field archive stand"||t.name=="Archive stand"))
+                throw new InvalidDataException("Suporte de demonstração");
+            var archive=Object.FindFirstObjectByType<OptionalArchive68>();
+            var items=Enumerable.Range(0,16).Select(inv.Item).Concat(archive.documents).Distinct().ToArray();
+            if(items.Length!=19||items.Any(t=>!t||!t.gameObject.activeInHierarchy))
+                throw new InvalidDataException("Pistas ausentes ou repetidas");
             Physics.SyncTransforms();
-            var camera=Object.FindFirstObjectByType<FoundationPlayer>().GetComponentInChildren<Camera>(true);
+            var camera=new GameObject("Teste de alcance").AddComponent<Camera>();
+            camera.enabled=false;
             if(inv.Length!=16||inv.expansion.original!=inv||inv.locations.Length!=16)throw new InvalidDataException("Registros");
             int ok=0;
-            for(int id=0;id<inv.Length;id++)
+            for(int id=0;id<items.Length;id++)
             {
-                var point=inv.Item(id).position;
+                var point=items[id].position;
                 bool clear=false;
                 for(int i=0;i<24 && !clear;i++)
                 {
@@ -487,13 +777,16 @@ namespace Colares.EditorTools
                     if(Physics.CheckCapsule(hit.point+Vector3.up*.37f,hit.point+Vector3.up*1.5f,.3f))continue;
                     camera.transform.position=hit.point+Vector3.up*1.65f;
                     camera.transform.LookAt(point);
-                    clear=inv.Aim(camera)==id;
+                    clear=id<16 ? inv.Aim(camera)==id :
+                        Physics.Raycast(camera.transform.position,camera.transform.forward,out var doc,3,~0,QueryTriggerInteraction.Ignore)
+                        && (doc.transform==items[id]||doc.transform.IsChildOf(items[id]));
                 }
                 if(clear)ok++;
                 else Debug.LogWarning($"RC150 inacessível {id} {point}");
             }
-            Debug.Log($"RC150 visada de pé {ok}/16");
-            if(ok!=16)throw new InvalidDataException("Rever acesso");
+            Object.DestroyImmediate(camera.gameObject);
+            Debug.Log($"RC150 visada de pé {ok}/19");
+            if(ok!=19)throw new InvalidDataException("Rever acesso");
         }
     }
 }

@@ -13,6 +13,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
  bool Busy()=>Time.timeScale<=0||!InteractionFocus120.View()||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||(cinematic&&cinematic.Playing)||(phenomena&&phenomena.SignalActive);
  void Update(){if(!main||!player)return;if(Busy()){if(Active)Finish(false);return;}if(Active){elapsed+=Time.deltaTime;if(lamp)lamp.intensity=baseline*Mathf.Lerp(.35f,1,Mathf.PerlinNoise(elapsed*7,stage));if(elapsed>=6)Finish(true);return;}int progress=main.collected+(extra?extra.progress:0);int candidate=-1;for(int i=0;i<thresholds.Length;i++)if(progress>=thresholds[i]&&(mask&(1<<i))==0){candidate=i;break;}if(candidate<0)return;wait-=Time.deltaTime;if(wait>0)return;stage=candidate;elapsed=0;Active=true;if(stage==0||stage==3){float best=15;foreach(var l in FindObjectsByType<Light>(FindObjectsSortMode.None)){if(l.type!=LightType.Point||!l.enabled||l.intensity<=0||l.transform.IsChildOf(player.transform))continue;float d=Vector3.Distance(l.transform.position,player.transform.position);if(d<best){best=d;lamp=l;}}if(lamp)baseline=lamp.intensity;}if(stage==1)source.PlayOneShot(clip);
  }
+ public void ResetStory(){Finish(false);mask=0;wait=5;}
  void Finish(bool complete){if(lamp)lamp.intensity=baseline;lamp=null;if(source){source.Stop();source.volume=.12f;}if(complete&&stage>=0){mask|=1<<stage;PlayerPrefs.SetInt(Key,mask);PlayerPrefs.Save();}Active=false;stage=-1;wait=12;}
  void OnDisable(){Finish(false);}
  void OnDestroy(){if(clip)Destroy(clip);}

@@ -38,7 +38,22 @@ namespace Colares {
   void Part(Transform root,string n,PrimitiveType type,Vector3 p,Vector3 s,Material m,float angle=0){var o=GameObject.CreatePrimitive(type);o.name=n;o.transform.SetParent(root,false);o.transform.localPosition=p;o.transform.localScale=s;o.transform.localRotation=Quaternion.Euler(angle,0,0);var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
   void OnDestroy(){foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);if(reachVisual)Destroy(reachVisual.gameObject);}
   void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);if(reachVisual)reachVisual.gameObject.SetActive(false);}
+  Vector3 arrival;
+  Quaternion arrivalRotation;
+  public void ReturnToArrival(){
+   if(!controller)return;
+   bool wasEnabled=controller.enabled;
+   controller.enabled=false;
+   transform.SetPositionAndRotation(arrival,arrivalRotation);
+   velocity=Vector3.zero;
+   vertical=pitch=0;
+   if(view)view.transform.localRotation=Quaternion.identity;
+   if(torch)torch.enabled=true;
+   controller.enabled=wasEnabled;
+  }
   void Start(){
+   arrival=transform.position;
+   arrivalRotation=transform.rotation;
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
    investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();

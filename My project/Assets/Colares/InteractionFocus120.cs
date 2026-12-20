@@ -14,7 +14,9 @@ public static class InteractionFocus120 {
  }
  return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||album.Aiming));}
  public static Component Target(){if(frame==Time.frameCount)return target;frame=Time.frameCount;target=null;var c=View();if(!c||Blocked()||VillageDialogue10.Speaking)return null;if(journal && journal.Aim(c)>=0)return target=journal;
- var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(Physics.Raycast(pos,dir,out var hit,limit,~0,QueryTriggerInteraction.Ignore)){limit=hit.distance+.1f;var door=hit.collider.GetComponentInParent<HouseDoor91>();if(door)return target=door;var prop=hit.collider.GetComponentInParent<InteractiveProp17>();if(prop)return target=prop;}
+ var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(Physics.Raycast(pos,dir,out var hit,limit,~0,QueryTriggerInteraction.Ignore)){limit=hit.distance+.1f;var archive=OptionalArchive68.Current;
+ if(archive && archive.Index(hit.transform)>=0 && hit.distance<=3)return target=archive;
+ var door=hit.collider.GetComponentInParent<HouseDoor91>();if(door)return target=door;var prop=hit.collider.GetComponentInParent<InteractiveProp17>();if(prop)return target=prop;}
  float best=.82f;foreach(var n in VillageResident10.ActiveResidents){var delta=n.transform.position+Vector3.up*1.35f-pos;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(dir,delta/d);if(dot<best)continue;if(Physics.Raycast(pos,delta/d,out var obstruction,d,~0,QueryTriggerInteraction.Ignore)&&!obstruction.transform.IsChildOf(n.transform)&&obstruction.transform!=n.transform)continue;best=dot;target=n;}return target;}
 }
 }
