@@ -27,7 +27,7 @@ namespace Colares.EditorTools
                 EditorSceneManager.OpenScene(path);
         }
 
-        static void InstallMesh(Transform parent, string model, Material material,
+        static Transform InstallMesh(Transform parent, string model, Material material,
             Vector3 center, Vector3 size)
         {
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>(Art + model + ".obj");
@@ -40,6 +40,7 @@ namespace Colares.EditorTools
             part.transform.localPosition = center - Vector3.Scale(bounds.center, scale);
             part.AddComponent<MeshFilter>().sharedMesh = mesh;
             part.AddComponent<MeshRenderer>().sharedMaterial = material;
+            return part.transform;
         }
 
         public static void Prepare()
@@ -247,6 +248,251 @@ namespace Colares.EditorTools
             if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
                 throw new InvalidOperationException(report.summary.result.ToString());
             Debug.Log($"RC149 Windows x64: {report.summary.totalSize} bytes");
+        }
+
+        static void Capture(string path, string label)
+        {
+            EditorSceneManager.OpenScene(path);
+            var house = GameObject.Find("Residencia norte 3").transform;
+            var camera = new GameObject("Câmera de auditoria").AddComponent<Camera>();
+            camera.transform.position = house.TransformPoint(new Vector3(-6.3f,3.2f,-11));
+            camera.transform.LookAt(house.TransformPoint(new Vector3(0,1.9f,-1.5f)));
+            camera.fieldOfView = 53;
+            var target=RenderTexture.GetTemporary(960,540,24);
+            var prev=RenderTexture.active;
+            var pixels=new Texture2D(960,540,TextureFormat.RGB24,false);
+            try
+            {
+                camera.targetTexture=target;
+                camera.Render();
+                RenderTexture.active=target;
+                pixels.ReadPixels(new Rect(0,0,960,540),0,0);
+                pixels.Apply();
+                File.WriteAllBytes("QA/"+label+".png",pixels.EncodeToPNG());
+            }
+            finally
+            {
+                camera.targetTexture=null;
+                RenderTexture.active=prev;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(pixels);
+                Object.DestroyImmediate(camera.gameObject);
+            }
+        }
+
+        public static void Inspect()
+        {
+            Verify();
+            var paths = AssetDatabase.GetDependencies(Destination,true)
+                .Where(p=>p.StartsWith("Assets/")).ToArray();
+            File.WriteAllLines("QA/RC149-dependencies.txt",paths);
+            Capture(Source,"RC1472-varanda");
+            Capture(Destination,"RC149-varanda");
+        }
+
+        public static void Grade()
+        {
+            var scene=EditorSceneManager.OpenScene(Destination);
+            Color[] paints={
+                new Color(.82f,.73f,.56f),new Color(.49f,.66f,.55f),new Color(.69f,.76f,.72f),
+                new Color(.49f,.60f,.67f),new Color(.79f,.59f,.43f),new Color(.57f,.54f,.46f)
+            };
+            foreach(Transform house in GameObject.Find("RC18 World Expansion").transform)
+            {
+                var porch=house.Find("RC1482 Porch");
+                if(!porch) continue;
+                int style=int.Parse(house.name.Substring("Residencia norte ".Length))%6;
+                string name="Cobertura"+(style+1);
+                if(!porch.Find(name))
+                {
+                    var oldRoof=porch.Find("Porch roof");
+                    float height=new[]{.50f,.37f,.64f,.30f,.79f,.47f}[style];
+                    var canopy=InstallMesh(porch,name,oldRoof.GetComponent<Renderer>().sharedMaterial,
+                        oldRoof.localPosition+Vector3.up*(height*.5f-.07f),
+                        new Vector3(oldRoof.localScale.x+.32f,height,oldRoof.localScale.z+.08f));
+                    oldRoof.gameObject.SetActive(false);
+                    // A single shallow rain shelter, clear of the doorway below.
+                    var cover=new GameObject("Porch canopy collision").AddComponent<BoxCollider>();
+                    cover.transform.SetParent(porch,false);
+                    cover.transform.localPosition=oldRoof.localPosition;
+                    cover.size=new Vector3(oldRoof.localScale.x,.08f,oldRoof.localScale.z);
+                    canopy.gameObject.isStatic=true;
+                }
+                string path=Art+"Madeira"+(style+1)+".mat";
+                var paint=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!paint)
+                {
+                    paint=new Material(house.Find("Front").GetComponent<Renderer>().sharedMaterial);
+                    paint.color=paints[style];
+                    paint.enableInstancing=true;
+                    paint.SetFloat("_Smoothness",.13f);
+                    AssetDatabase.CreateAsset(paint,path);
+                }
+                foreach(Transform board in house)
+                    if(board.name=="Front"||board.name=="Side"||board.name=="Back")
+                        board.GetComponent<Renderer>().sharedMaterial=paint;
+            }
+            foreach(var door in Object.FindObjectsByType<HouseDoor91>(FindObjectsSortMode.None))
+            {
+                var frame=door.transform.parent;
+                var left=frame.Find("Door jamb L");
+                var right=frame.Find("Door jamb R");
+                var panel=door.transform.Find("Door");
+                if(!left || !right || !panel) continue;
+                float innerLeft=left.localPosition.x+left.localScale.x*.5f;
+                float innerRight=right.localPosition.x-right.localScale.x*.5f;
+                float pivotX=innerLeft+panel.localScale.z*.5f+.018f;
+                var pivot=door.transform.localPosition;
+                pivot.x=pivotX;
+                door.transform.localPosition=pivot;
+                var scale=door.transform.localScale;
+                scale.x=(innerRight-.016f-pivotX)/panel.localScale.x;
+                door.transform.localScale=scale;
+            }
+            var palm=AssetDatabase.LoadAssetAtPath<GameObject>(Art+"CopaDePalmeira.obj")
+                .GetComponentInChildren<MeshFilter>().sharedMesh;
+            foreach(var filter in Object.FindObjectsByType<MeshFilter>(FindObjectsSortMode.None))
+            {
+                if(filter.name!="Palm fronds" || filter.transform.parent.name!="Palm crown")continue;
+                filter.sharedMesh=palm;
+                float size=3.4f/Mathf.Max(.001f,palm.bounds.size.x);
+                filter.transform.localScale=Vector3.one*size;
+            }
+            var sky=AssetDatabase.LoadAssetAtPath<Material>(Art+"Ceu.mat");
+            if(!sky)
+            {
+                sky=new Material(Shader.Find("Colares/Noite do estuario"));
+                AssetDatabase.CreateAsset(sky,Art+"Ceu.mat");
+            }
+            RenderSettings.skybox=sky;
+            RenderSettings.fog=true;
+            RenderSettings.fogMode=FogMode.Linear;
+            RenderSettings.fogColor=new Color(.10f,.16f,.18f);
+            RenderSettings.fogStartDistance=34;
+            RenderSettings.fogEndDistance=146;
+            var player=Object.FindFirstObjectByType<FoundationPlayer>();
+            player.GetComponentInChildren<Camera>(true).clearFlags=CameraClearFlags.Skybox;
+            EditorSceneManager.MarkSceneDirty(scene);
+            if(!EditorSceneManager.SaveScene(scene))throw new IOException(Destination);
+            Inspect();
+        }
+
+        public static void Smoke()
+        {
+            Verify();
+            SessionState.SetBool("Colares.RC149.Smoke",true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        [InitializeOnLoadMethod]
+        static void ResumeSmoke()
+        {
+            if (!Application.isBatchMode || !SessionState.GetBool("Colares.RC149.Smoke",false)) return;
+            double started=EditorApplication.timeSinceStartup;
+            int stage=0;
+            EditorApplication.update += Tick;
+            void Tick()
+            {
+                try
+                {
+                    if (EditorApplication.timeSinceStartup-started>90) throw new TimeoutException("Play Mode");
+                    if (!EditorApplication.isPlaying || Time.frameCount<5) return;
+                    var menu=Object.FindFirstObjectByType<Menu16>();
+                    if(stage==0)
+                    {
+                        if(!menu || Time.timeScale!=0) throw new InvalidDataException("Menu inicial");
+                        menu.SendMessage("Resume");
+                        stage++;
+                        return;
+                    }
+                    if(stage==1 && Time.frameCount>12)
+                    {
+                        var interaction=Object.FindFirstObjectByType<Interaction17>();
+                        if(!interaction || !interaction.flashlight || !interaction.flashlight.enabled)
+                            throw new InvalidDataException("Lanterna");
+                        var dialogue=Object.FindFirstObjectByType<VillageDialogue10>();
+                        var resident=Object.FindFirstObjectByType<VillageResident10>();
+                        dialogue.SendMessage("Open",resident);
+                        if(VillageDialogue10.Speaking!=resident) throw new InvalidDataException("Diálogo");
+                        dialogue.SendMessage("Close");
+                        if(VillageDialogue10.Speaking) throw new InvalidDataException("Fechar diálogo");
+                        var probe=typeof(HouseDoor91).GetMethod("Obstructed",
+                            System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                        int tested=0;
+                        var blocked=new List<string>();
+                        foreach(var door in Object.FindObjectsByType<HouseDoor91>(FindObjectsSortMode.None))
+                        {
+                            for(int i=1;i<=30;i++)
+                            {
+                                if((bool)probe.Invoke(door,new object[]{i/30f}))
+                                {
+                                    var blocker=typeof(HouseDoor91).GetField("blocker",
+                                        System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)
+                                        .GetValue(door) as Collider;
+                                    blocked.Add($"{door.transform.position} a {i*3} graus: {blocker}");
+                                    break;
+                                }
+                            }
+                            tested++;
+                        }
+                        if(blocked.Count>0)throw new InvalidDataException("Portas: "+string.Join(" | ",blocked));
+                        var cine=Object.FindFirstObjectByType<Cinematic15>();
+                        if(!cine.Playing)cine.SendMessage("Begin",(object)0);
+                        if(!cine.Playing)throw new InvalidDataException("Introdução");
+                        cine.SendMessage("Finish");
+                        if(cine.Playing)throw new InvalidDataException("Saída da introdução");
+                        for(int chapter=0;chapter<8;chapter++)
+                        {
+                            int evidence=chapter*2;
+                            if(Narrative121.Chapter(Mathf.Min(8,evidence),Mathf.Max(0,evidence-8))!=chapter)
+                                throw new InvalidDataException("Capítulo "+chapter);
+                        }
+                        Debug.Log("RC149: entrada e saída da introdução e oito limiares de capítulo aprovados.");
+                        TestCheckpoint();
+                        Debug.Log($"RC149: {tested} arcos de porta testados em intervalos de 3 graus.");
+                        Debug.Log("RC149 Play Mode: menu, retomada, lanterna ligada e abrir/fechar diálogo aprovados.");
+                        End(0);
+                    }
+                }
+                catch(Exception e){Debug.LogException(e);End(1);}
+            }
+            void End(int code)
+            {
+                EditorApplication.update-=Tick;
+                SessionState.EraseBool("Colares.RC149.Smoke");
+                EditorApplication.Exit(code);
+            }
+        }
+
+        static void TestCheckpoint()
+        {
+            string prefix="Colares.QA."+Guid.NewGuid().ToString("N");
+            var player=Object.FindFirstObjectByType<FoundationPlayer>();
+            var motor=player.GetComponent<CharacterController>();
+            try
+            {
+                if(!Physics.Raycast(new Vector3(0,4,140),Vector3.down,out var floor,8))
+                    throw new InvalidDataException("Estrada norte sem piso");
+                motor.enabled=false;
+                player.transform.position=floor.point+Vector3.up*.05f;
+                motor.enabled=true;
+                motor.Move(Vector3.down*.18f);
+                var expected=player.transform.position;
+                player.SendMessage("WriteCheckpoint",prefix);
+                if(!PlayerPrefs.HasKey(prefix+"Scene"))throw new InvalidDataException("Gravação do checkpoint");
+                motor.Move(Vector3.forward*1.5f);
+                if(Vector3.Distance(expected,player.transform.position)<.8f)throw new InvalidDataException("Deslocamento de teste");
+                PlayerPrefs.SetString(prefix+"Scene","Colares_RC1472");
+                player.SendMessage("ReadCheckpoint",prefix);
+                if(Vector3.Distance(expected,player.transform.position)>.03f)
+                    throw new InvalidDataException("Recuperação do checkpoint RC147.2");
+                Debug.Log("RC149: checkpoint gravado e posição restaurada no distrito norte com chave isolada.");
+            }
+            finally
+            {
+                foreach(string key in new[]{"Scene","X","Y","Z","Yaw","Pitch","Torch"})PlayerPrefs.DeleteKey(prefix+key);
+                PlayerPrefs.Save();
+            }
         }
     }
 }

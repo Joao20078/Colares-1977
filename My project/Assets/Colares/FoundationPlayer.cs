@@ -42,7 +42,7 @@ namespace Colares {
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
    investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
-   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=45;torch.spotAngle=58;torch.innerSpotAngle=32;torch.intensity=8;torch.useColorTemperature=false;torch.color=new Color(1,.97f,.88f);torch.shadows=LightShadows.None;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.lightmapBakeType=LightmapBakeType.Realtime;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
+   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=45;torch.spotAngle=58;torch.innerSpotAngle=32;torch.intensity=8;torch.useColorTemperature=false;torch.color=new Color(1,.97f,.88f);torch.shadows=LightShadows.None;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;photoArchive=photos;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
@@ -52,8 +52,35 @@ namespace Colares {
    m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",AmazonPalette.SignalEmission*3);signal.GetComponent<Renderer>().material=m;}
    signal.SetActive(false);
   }
-  public void SaveCheckpoint(){if(!controller||!controller.isGrounded||!view)return;var p=transform.position;PlayerPrefs.SetString("Colares.CheckpointScene",SceneManager.GetActiveScene().name);PlayerPrefs.SetFloat("Colares.CheckpointX",p.x);PlayerPrefs.SetFloat("Colares.CheckpointY",p.y);PlayerPrefs.SetFloat("Colares.CheckpointZ",p.z);PlayerPrefs.SetFloat("Colares.CheckpointYaw",transform.eulerAngles.y);PlayerPrefs.SetFloat("Colares.CheckpointPitch",pitch);PlayerPrefs.SetInt("Colares.CheckpointTorch",torch&&torch.enabled?1:0);PlayerPrefs.Save();}
-  public void RestoreCheckpoint(){if(!controller||PlayerPrefs.GetString("Colares.CheckpointScene","")!=SceneManager.GetActiveScene().name)return;var p=new Vector3(PlayerPrefs.GetFloat("Colares.CheckpointX"),PlayerPrefs.GetFloat("Colares.CheckpointY"),PlayerPrefs.GetFloat("Colares.CheckpointZ"));if(float.IsNaN(p.sqrMagnitude)||float.IsInfinity(p.sqrMagnitude)||!Physics.Raycast(p+Vector3.up*.5f,Vector3.down,2,~0,QueryTriggerInteraction.Ignore))return;controller.enabled=false;transform.position=p;transform.rotation=Quaternion.Euler(0,PlayerPrefs.GetFloat("Colares.CheckpointYaw"),0);pitch=Mathf.Clamp(PlayerPrefs.GetFloat("Colares.CheckpointPitch"),-85,85);if(view)view.transform.localRotation=Quaternion.Euler(pitch,0,0);if(torch)torch.enabled=PlayerPrefs.GetInt("Colares.CheckpointTorch",1)!=0;velocity=Vector3.zero;vertical=0;controller.enabled=true;}
+  public void SaveCheckpoint()=>WriteCheckpoint("Colares.Checkpoint");
+  void WriteCheckpoint(string prefix){if(!controller||!controller.isGrounded||!view)return;var p=transform.position;PlayerPrefs.SetString(prefix+"Scene",SceneManager.GetActiveScene().name);PlayerPrefs.SetFloat(prefix+"X",p.x);PlayerPrefs.SetFloat(prefix+"Y",p.y);PlayerPrefs.SetFloat(prefix+"Z",p.z);PlayerPrefs.SetFloat(prefix+"Yaw",transform.eulerAngles.y);PlayerPrefs.SetFloat(prefix+"Pitch",pitch);PlayerPrefs.SetInt(prefix+"Torch",torch&&torch.enabled?1:0);PlayerPrefs.Save();}
+  public void RestoreCheckpoint()=>ReadCheckpoint("Colares.Checkpoint");
+  void ReadCheckpoint(string prefix){
+   if(!controller)return;
+   string scene=SceneManager.GetActiveScene().name;
+   string saved=PlayerPrefs.GetString(prefix+"Scene","");
+   bool previousVillage=scene=="Colares_RC149" &&
+    (saved=="Colares_RC1472"||saved=="Colares_RC148"||saved=="Colares_RC1481"||
+     saved=="Colares_RC1482"||saved=="Colares_RC1483");
+   if(scene!=saved&&!previousVillage)return;
+   var p=new Vector3(PlayerPrefs.GetFloat(prefix+"X"),PlayerPrefs.GetFloat(prefix+"Y"),PlayerPrefs.GetFloat(prefix+"Z"));
+   if(float.IsNaN(p.sqrMagnitude)||float.IsInfinity(p.sqrMagnitude))return;
+   float yaw=PlayerPrefs.GetFloat(prefix+"Yaw");
+   var rotation=Quaternion.Euler(0,yaw,0);
+   controller.enabled=false;
+   try{
+    if(!Physics.Raycast(p+Vector3.up*.45f,Vector3.down,out var ground,1.1f,~0,QueryTriggerInteraction.Ignore)||ground.normal.y<.6f)return;
+    var center=p+rotation*controller.center;
+    float radius=Mathf.Max(.05f,controller.radius-.04f);
+    float offset=Mathf.Max(0,controller.height*.5f-controller.radius-.03f);
+    if(Physics.CheckCapsule(center-Vector3.up*offset,center+Vector3.up*offset,radius,~0,QueryTriggerInteraction.Ignore))return;
+    transform.SetPositionAndRotation(p,rotation);
+    pitch=Mathf.Clamp(PlayerPrefs.GetFloat(prefix+"Pitch"),-85,85);
+    if(view)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
+    if(torch)torch.enabled=PlayerPrefs.GetInt(prefix+"Torch",1)!=0;
+    velocity=Vector3.zero;vertical=0;
+   }finally{controller.enabled=true;}
+  }
   void Update(){
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
    if(VillageDialogue10.Speaking&&torch)torch.intensity=Mathf.Min(torch.intensity,1.5f);

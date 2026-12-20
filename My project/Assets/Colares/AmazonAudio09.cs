@@ -44,8 +44,25 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
   Vector3 delta=player.position-previous;previous=player.position;delta.y=0;
+  // Keep the sound beside the listener as Miguel follows the riverbank.
+  water.transform.position=new Vector3(-55,0,Mathf.Clamp(player.position.z,-83,83));
   if(controller!=null&&controller.isGrounded&&delta.magnitude<2){
-   stride+=delta.magnitude;if(stride>.85f){stride=0;feet.pitch=.85f+(float)rng.NextDouble()*.3f;AudioClip clip=step?step:generatedSoil; if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,out RaycastHit hit,3f,~0,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if(n.Contains("plank")||n.Contains("wood")||n.Contains("pier")||n.Contains("porch"))clip=woodStep?woodStep:generatedWood;else if(shelter>.5f)clip=interiorStep?interiorStep:generatedWood;else if(wet>.55f)clip=generatedMud;else clip=soilStep?soilStep:generatedSoil;}if(clip)feet.PlayOneShot(clip,master*.45f);}
+   stride+=delta.magnitude;
+   float pace=Mathf.InverseLerp(1.5f,5,delta.magnitude/Mathf.Max(Time.deltaTime,.001f));
+   float stepLength=Mathf.Lerp(.68f,1.15f,pace);
+   if(stride>=stepLength){
+    stride%=stepLength;
+    feet.pitch=.88f+(float)rng.NextDouble()*.18f+pace*.08f;
+    AudioClip clip=step?step:generatedSoil;
+    if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,out var ground,3,~0,QueryTriggerInteraction.Ignore)){
+     string surface=ground.collider.name.ToLowerInvariant();
+     if(surface.Contains("plank")||surface.Contains("wood")||surface.Contains("pier")||surface.Contains("porch"))clip=woodStep?woodStep:generatedWood;
+     else if(shelter>.5f)clip=interiorStep?interiorStep:generatedWood;
+     else if(wet>.55f||surface.Contains("mud"))clip=generatedMud;
+     else clip=soilStep?soilStep:generatedSoil;
+    }
+    if(clip)feet.PlayOneShot(clip,master*Mathf.Lerp(.32f,.54f,pace));
+   }
   }
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}

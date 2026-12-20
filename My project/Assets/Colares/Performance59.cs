@@ -8,7 +8,28 @@ public sealed class Performance59 : MonoBehaviour {
  Vector3 eye;
  readonly Dictionary<Light,float> localIntensity=new Dictionary<Light,float>();
  int distantLights;
- void Start(){originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();}
+ void Start(){originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
+  if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-colaresBenchmark")>=0)
+   StartCoroutine(BenchmarkArrival());
+ }
+ System.Collections.IEnumerator BenchmarkArrival(){
+  yield return null;
+  var menu=FindFirstObjectByType<Menu16>();
+  if(!menu){Debug.LogError("RC149 benchmark: menu ausente");Application.Quit(1);yield break;}
+  Application.runInBackground=true;
+  menu.SendMessage("Resume");
+  yield return new WaitForSecondsRealtime(25);
+  var times=new List<float>(2400);
+  double start=Time.realtimeSinceStartupAsDouble;
+  while(Time.realtimeSinceStartupAsDouble-start<30){
+   yield return null;
+   times.Add(Time.unscaledDeltaTime*1000);
+  }
+  double elapsed=Time.realtimeSinceStartupAsDouble-start;
+  times.Sort();
+  Debug.Log($"RC149 benchmark: {Screen.width}x{Screen.height}, {times.Count} frames, {elapsed:F2} s, {times.Count/elapsed:F1} FPS, p95 {times[(times.Count-1)*95/100]:F1} ms, Unity {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} MiB, {SystemInfo.processorType}, {SystemInfo.graphicsDeviceName}");
+  Application.Quit();
+ }
  void Refresh(){dead.Clear();foreach(var pair in originals)if(!pair.Key)dead.Add(pair.Key);foreach(var l in dead)originals.Remove(l);foreach(var l in FindObjectsByType<Light>(FindObjectsSortMode.None))if(l.type!=LightType.Directional&&!originals.ContainsKey(l)&&l.shadows!=LightShadows.None)originals.Add(l,l.shadows);}
  int CompareDistance(Light a,Light b){return (a.transform.position-eye).sqrMagnitude.CompareTo((b.transform.position-eye).sqrMagnitude);}
  void Update(){float dt=Time.unscaledDeltaTime;seconds+=dt;frames++;smoothMs=Mathf.Lerp(smoothMs,dt*1000,1-Mathf.Exp(-dt*3));windowPeak=Mathf.Max(windowPeak,dt*1000);if(seconds>=1){fps=frames/seconds;ms=1000/Mathf.Max(fps,.01f);peakMs=windowPeak;windowPeak=0;seconds=0;frames=0;if(Time.timeScale>0){if(fps<48){slowWindows++;fastWindows=0;}else if(fps>58){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=4){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}var k=Keyboard.current;if(k!=null&&k.f10Key.wasPressedThisFrame)visible=!visible;
