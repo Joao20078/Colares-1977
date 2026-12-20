@@ -1,4 +1,49 @@
 # Estado
+
+## RC151.0 — Total Immersion Overhaul
+
+A branch `codex/world-narrative-reconstruction` parte da revisão `dda2915`. As ferramentas, capturas e verificações da etapa anterior usavam RC150. A próxima etapa recebeu RC151.0. O campo genérico de versão do Player permaneceu em 0.1.0 para preservar alterações locais em ProjectSettings. A cena é `My project/Assets/Scenes/Colares_RC149.unity` na Unity 6000.6.11f1 com URP 17.6.0. Abra a cena salva sem reaplicar geradores.
+
+O projeto usa um mixer em `Assets/Colares/Resources/Colares151.mixer`. O menu antigo pausava as cinco camadas de ambiência de AmazonAudio09 e reduzia as demais a 25%. Os seis WAVs originais continham sinal. A configuração global de áudio estava habilitada e havia um ouvinte na câmera. Não foi possível atribuir uma eventual ausência total de som no dispositivo a uma causa única.
+
+O menu de áudio aplica a prévia imediatamente e grava valores ao selecionar Aplicar e voltar. Os grupos controlam volume geral, música, ambiente, natureza, efeitos, fenômenos e interface. O som do menu e as transições usam tempo independente da pausa. O teto de seis vozes vale para os eventos pontuais do banco novo. A Unity continua limitada a 32 vozes reais.
+
+### Comparações
+
+- Retratos dos seis moradores [antes](My%20project/QA/RC151-antes.png) e [depois](My%20project/QA/RC151-depois.png) com a mesma câmera e luz de inspeção.
+- A mesma rua de [dia](My%20project/QA/RC151-dia.png), no [entardecer](My%20project/QA/RC151-tarde.png) e à [noite](My%20project/QA/RC151-noite.png). O teste aplica diretamente os três estados de iluminação.
+- Rotinas de [Seu Bento](My%20project/QA/RC151-pesca.png) e [Francisca](My%20project/QA/RC151-posto.png) em Play Mode.
+
+### Resultado da validação RC151.0
+
+As duas execuções finais do Editor retornaram código 0. Os logs locais são `QA/RC151-motion.log` e `QA/RC151-smoke.log`. A compilação do Editor não registrou erros C# ou de shader. Ainda há avisos de APIs obsoletas em scripts do projeto.
+
+| Estado no Play Mode | RMS digital | Pico absoluto |
+| --- | ---: | ---: |
+| Menu | 0,014708 | 0,06877 |
+| Introdução | 0,014603 | 0,06726 |
+| Exploração | 0,013899 | 0,07927 |
+| Pausa | 0,015274 | 0,07646 |
+| Retomada | 0,013058 | 0,06248 |
+| Master em −80 dB | 0,000000 | 0,00000 |
+| Aparição em exploração livre | 0,010690 | 0,04415 |
+
+O teste amostrou janelas de saída em tempo real. Houve um único ouvinte ativo em cada etapa. Foi possível alterar e consultar os sete controles do mixer. A aparição foi acionada diretamente para conferir visibilidade, sinal, reprodução sonora e restauração ao desativar o efeito. A gravação final da ocorrência e o disparo natural em campanha ainda precisam de verificação. Não houve escuta física nos alto-falantes.
+
+A auditoria da cena encontrou 28.115 transformações, um jogador, 24 portas, nenhum script ausente, nenhum material inválido e nenhum dos 13 expositores antigos. Há visada de pé para 19 registros. As 1.194 dependências em Assets e os respectivos arquivos .meta constam no Git. As sete capturas e os três WAVs novos usam LFS.
+
+A regressão verificou entrada e saída da introdução, menu, retomada, lanterna ligada, abertura e fechamento de conversa, três configurações de filtro, 24 arcos de porta, checkpoint, oito limiares de capítulo, importação de contagens antigas e 16 coletas fora de ordem com recarga e rejeição de duplicatas. Foram chamadas rotinas internas do jogo. A campanha não foi percorrida manualmente de ponta a ponta.
+
+Os commits de implementação são `0f93805` para áudio e controles, `4e9beaf` para moradores e cenário e `1b66f06` para ciclo de luz, clima, ocorrências e validação.
+
+### Como reproduzir
+
+A partir da pasta do projeto, executar separadamente no Editor em lote com `-batchmode -force-d3d11 -projectPath .` e `-executeMethod Colares.EditorTools.SoundCheck151.Run` ou `-executeMethod Colares.EditorTools.Immersion149.Smoke`. Omitir `-quit` porque ambos encerram o processo depois dos testes. O primeiro exige saída de áudio habilitada e volumes acima de zero. Gera PNGs em QA, examina o canal 0 do AudioListener a 48 kHz nesta máquina e altera o mixer apenas em memória. Não confundir uma leitura offline pausada com ausência física de áudio.
+
+Nenhum executável novo foi gerado. Consulte [limitações](KNOWN_ISSUES.md) e [próximas verificações](NEXT_UPDATE.md).
+
+## Histórico da RC150
+
 World & Narrative Reconstruction está na branch `codex/world-narrative-reconstruction`, sobre a RC149.0 (`ef848b6`). A cena jogável continua em `Assets/Scenes/Colares_RC149.unity`, com a mesma identidade para carregar checkpoints. Use Unity 6000.6.11f1 e URP 17.6.0. A cena já contém as alterações. Abrir diretamente, sem reaplicar geradores.
 
 A auditoria da cena encontrou 19 registros alcançáveis, nenhum suporte de demonstração, um jogador, 24 portas, nenhum script ausente e nenhum material inválido. As 1.149 dependências da cena em Assets e seus arquivos .meta foram conferidos no índice Git. A detecção de abrigo respondeu nos centros dos 24 edifícios verificados.

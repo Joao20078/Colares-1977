@@ -1,4 +1,11 @@
 # Problemas conhecidos
+## RC151.0 — Total Immersion Overhaul
+
+- A medição no Editor observa a saída digital. Seleção do dispositivo, mixagem do Windows, caixas de som e fones dependem da máquina. Se necessário, confira o volume geral e os grupos de áudio no menu e aplique as alterações. O teste offline que usa o relógio do jogo não é válido com o tempo pausado.
+- Murmúrios, bichos, motor, rangidos e instrumentos são sínteses originais provisórias. A produção final se beneficiaria de gravações de campo autorizadas no Pará, ruídos domésticos e de embarcações, além de revisão de mixagem e dinâmica. O diálogo permanece escrito.
+- Os personagens usam o esqueleto segmentado e a animação procedural anteriores. A transição de tecidos nas articulações, o contato das mãos com objetos, os percursos noturnos e o acabamento facial ainda precisam de revisão artística.
+- Faltam a travessia manual dos oito capítulos, verificação de todos os interiores e margens sob chuva, inspeção prolongada das canoas e perfil de desempenho desta versão. Os números de FPS de versões anteriores não se aplicam à RC151.0.
+
 ## World & Narrative Reconstruction
 
 O teste de visada procura uma posição livre de pé para cada registro. Ele não comprova o percurso inteiro até essa posição. A automação usa os métodos de interação do jogo e não simula todas as teclas. Faltam uma campanha manual, a troca de modo em diferentes capítulos e a inspeção de chuva nos limites dos telhados. As capturas das canoas e da margem são do Editor. Ondas e balanço ainda precisam de observação prolongada em jogo.

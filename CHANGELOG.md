@@ -1,5 +1,14 @@
 # Changelog
 
+## RC151.0 — Total Immersion Overhaul
+
+- O menu recebe música original, floresta e chuva. A pausa reduz a atividade da vila e conserva a ambiência. O mixer Colares151 separa volume geral, música, ambiente, natureza, efeitos, fenômenos e interface. As preferências incluem redução de picos e clarões.
+- Três gravações sintetizadas de passos cobrem terra, assoalho e interior. O banco procedural inclui folhas, água, aves, sapos, latidos, motor, utensílios, murmúrios sem palavras, papel, interruptor da lanterna e acordes de interferência. Há seis canais reutilizáveis para efeitos pontuais e reverberação em recintos.
+- Seis moradores recebem novas malhas de rosto, cabelo, nariz, camisa, mangas e antebraços. Acessórios e juntas anteriores continuam na cena. A animação inclui piscadas, passos audíveis, pesca e repouso no banco do posto.
+- A vila recebe 118 bananeiras, 20 peças de louça e barro, banco e vara de pesca. A folhagem nova acompanha o vento e usa quantização parcial dos vértices no filtro PSX.
+- O tempo de luz acompanha as pistas. O céu, a neblina, a luz direcional, as entradas e o rio passam por dia, entardecer e noite. As rotinas dos moradores diminuem à noite. A lanterna recebe foco mais gradual e luz quente.
+- As aparições registram ocorrências ficcionais ao terminar. A nova aba no caderno guarda essas notas e sugere uma próxima visita. Os moradores têm falas específicas após oito descobertas. A introdução foi encurtada e identifica Miguel como personagem de ficção.
+
 ## World & Narrative Reconstruction
 
 - Retira os 13 expositores da cena. As 16 pistas da campanha e os três documentos opcionais estão em móveis, bancadas e caixas de pesca. Cartas, mapas e fotografia receberam ilustrações em baixa resolução.
