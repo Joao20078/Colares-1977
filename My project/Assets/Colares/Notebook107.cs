@@ -38,12 +38,23 @@ public sealed class Notebook107:MonoBehaviour {
    else if((PlayerPrefs.GetInt("Colares.Interviews1201",0)&2)!=0)
     GUILayout.Label("Celina pediu que eu ouvisse a mata de dentro da casa. Observar a janela da frente.",ink);
    GUILayout.Space(14);
-   if(investigation)for(int id=0;id<investigation.Length;id++){
-    if(investigation.Has(id))continue;
-    GUILayout.Label("Próxima visita sugerida",ink);
-    GUILayout.Label(investigation.Place(id),ink);break;
+   if((seen&64)!=0)GUILayout.Label("Da canoa, ouvi a água bater na madeira enquanto a mata se calava. A luz mudou de lugar quando virei. Não sei quanto foi movimento meu.",ink);
+   else if(investigation.Has(1)||(PlayerPrefs.GetInt("Colares.Interviews1201",0)&1)!=0)
+    GUILayout.Label("Bento indicou uma canoa na ponta do trapiche. Posso sair e voltar antes de fechar a matéria. [B]",ink);
+   GUILayout.Label("Próxima visita sugerida • "+investigation.Lead(),ink);
+   GUILayout.Space(14);
+   GUILayout.Label("Cruzamentos no caderno de Miguel",ink);
+   for(int pair=0;pair<Investigation11.CrossChecks.Length;pair++){
+    int a=investigation.PairMember(pair,0),b=investigation.PairMember(pair,1);
+    if(!investigation.Has(a)&&!investigation.Has(b))continue;
+    if(investigation.Has(a)&&investigation.Has(b)){
+     GUILayout.Label(investigation.Title(a)+"  /  "+investigation.Title(b),ink);
+     GUILayout.Label(Investigation11.CrossChecks[pair],ink);
+    }else GUILayout.Label("Conferir outra fonte • "+investigation.Place(investigation.Has(a)?b:a),ink);
+    GUILayout.Space(10);
    }
   }else if(tab==2){
+   GUILayout.Label("Próxima visita • "+investigation.Lead(),ink);
    if(investigation.Total==0)GUILayout.Label("Vou deixar a mala na primeira casa à esquerda e perguntar pelo pescador.",ink);
    for(int id=0;id<investigation.Length;id++){
     if(!investigation.Has(id))continue;

@@ -58,6 +58,13 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   detail=window?"Passou pela sua janela também? Pois eu só ouvi o chiado do rádio. Quando olhei, já tinha passado.":"Fique junto da janela da frente um instante. Antes da luz, até a cigarra se cala.";
  }else if(n.residentName=="Seu Bento"&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
   detail="O senhor viu o risco na água? Eu vi também. Mas daqui da beira, até lamparina de canoa engana.";
+ int witnessed=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
+ if(n.residentName=="Seu Bento")
+  contextAnswer=(witnessed&64)!=0?"Quando a canoa vira, a lamparina da beira também parece correr. O senhor reparou se as árvores mudaram de lugar?":"Lá na ponta do trapiche tem uma canoa amarrada. Dê uma volta e olhe a vila de lá. A distância engana.";
+ if(n.residentName=="Raimundo"&&(witnessed&32)!=0)
+  contextAnswer="O chiado veio primeiro. Depois vi o vidro claro, mas pode ter sido reflexo da minha lamparina.";
+ if(n.residentName=="Luzia"&&(witnessed&10)!=0)
+  contextAnswer="A luz sumia atrás dos troncos. Na clareira eu esperava ver mais, mas ali não vi nada.";
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 
@@ -89,7 +96,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(!Speaking||Time.timeScale<=0||lines==null||lines.Length==0)return;
  int depth=GUI.depth;GUI.depth=-32000;var old=GUI.color;
  int size=Mathf.Clamp(Screen.height/40,15,23);var st=RetroPrompt143.Style(size,new Color(.96f,.92f,.81f));st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
- float w=Mathf.Min(820,Screen.width*.84f),x=(Screen.width-w)/2,y=Screen.height*.56f;
+ float w=Mathf.Min(820,Screen.width*.84f),x=(Screen.width-w)/2,y=Screen.height*(choosing?.41f:.59f);
  string body=Speaking.residentName+"  •  "+lines[Mathf.Clamp(page,0,lines.Length-1)];float h=Mathf.Max(size+12,st.CalcHeight(new GUIContent(body),w-20)+12);
  GUI.color=new Color(0,0,0,.86f);GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(x+10,y,w-20,h),body,st);y+=h+6;
  if(choosing){string[] opts={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++){float rh=Mathf.Max(size+9,st.CalcHeight(new GUIContent("■ "+opts[j]),w-20)+6);GUI.color=j==choice?new Color(.24f,.19f,.10f,.95f):new Color(.02f,.04f,.035f,.88f);GUI.DrawTexture(new Rect(x,y,w,rh),Texture2D.whiteTexture);GUI.color=old;st.normal.textColor=j==choice?new Color(1,.85f,.35f):new Color(.96f,.92f,.81f);GUI.Label(new Rect(x+10,y,w-20,rh),(j==choice?"■ ":"  ")+opts[j],st);y+=rh+2;}}

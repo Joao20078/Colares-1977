@@ -1,5 +1,13 @@
 # Changelog
 
+## RC154.0 — Living World & Campaign Overhaul
+
+- O bilhete de chegada aponta para o cais. O caderno cruza o relato do pescador com o registro do trapiche, a falha do rádio com a venda e as outras fontes em seis pares. A coleta continua livre e usa os IDs anteriores.
+- Bento, Raimundo e Luzia comentam o que Miguel presenciou. A luz se reflete no canal, a mata silencia e a canoa volta ao trapiche. O episódio é ficcional e não integra os 16 documentos obrigatórios.
+- Encontro de Celina e Raimundo, ida de Francisca à venda, pausas de pesca e rondas noturnas. Novos gestos, óculos, chapéus e tecidos.
+- Cascos com cavernas, bordas, extremidades fechadas, remos, baldes e matapis. Vegetação na margem e ornamentos em parte das varandas. Camas, cadeiras, fogões, controles de CRT e redes receberam detalhes de geometria.
+- Ajuste do feixe da lanterna junto às paredes, da neblina e da vegetação durante interferências. A direção musical acompanha a travessia. As gravações externas ainda podem substituir as guias por número.
+
 ## RC153.0 — Atmosphere & UFO Horror Overhaul
 
 - Um clarão atravessa o campo de visão da janela. O rio reflete o sinal em fragmentos sobre as ondulações, e as luzes na mata passam mais perto do chão. A origem permanece em aberto.

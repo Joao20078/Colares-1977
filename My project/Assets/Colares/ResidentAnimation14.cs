@@ -92,6 +92,16 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    Pose(resident.rightArm,ra,-64f-22f*workCycle,12,-8);
    Pose(rightElbow,re,-55f-8f*workCycle);
   }
+  if(activity=="Buscando mantimentos"){
+   Pose(resident.rightArm,ra,-42-23*workCycle,8,-11);
+   Pose(rightElbow,re,-52+24*workCycle);
+   Pose(resident.leftArm,la,-23,24,10);
+   Pose(leftElbow,le,-72);
+  }
+  if(activity=="Escutando o sinal"){
+   Pose(resident.leftArm,la,-57,8,18);
+   Pose(leftElbow,le,-104);
+  }
   if(activity=="Aguardando a chuva"){
    Pose(resident.leftArm,la,-28,15,-8);
    Pose(leftElbow,le,-58);
@@ -99,8 +109,8 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  }
  if(resident&&resident.rightArm&&rightElbow&&lift>.01f){
   // Some shield their eyes while others point beyond the trees.
-  float reach=individual>.46f?82:46;
-  float angle=individual>.46f?17:83;
+  float reach=activity=="Apontando para a mata"?95:activity=="Recolhendo a linha"?24:individual>.46f?82:46;
+  float angle=activity=="Apontando para a mata"?9:activity=="Protegendo os olhos"?94:individual>.46f?17:83;
   float ease=lift*(.93f+.07f*Mathf.Sin(idlePhase*2));
   resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(-reach,-9,-14),ease);
   rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(-angle,0,0),ease);

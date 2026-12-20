@@ -48,7 +48,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  public void ApplyPeriod(float day){
   float amber=Mathf.Max(0,1-Mathf.Abs(day-.52f)*2.1f);
   Shader.SetGlobalFloat("_ColaresDay",day);
-  Shader.SetGlobalFloat("_ColaresWind",windStrength);
+  float disturbance=Phenomena12.Disturbance*(AmbientSound130.ReduceFlashes?.28f:1);
+  Shader.SetGlobalFloat("_ColaresWind",windStrength*(1-.86f*disturbance));
   if(moon){
    moon.color=Color.Lerp(Color.Lerp(nightLight,new Color(1,.93f,.76f),day),new Color(1,.57f,.32f),amber*.82f);
    moon.intensity=Mathf.Lerp(Mathf.Max(.76f,originalMoon),2.15f,day)*(1-.32f*intensity);
@@ -57,6 +58,10 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
   RenderSettings.ambientSkyColor=Color.Lerp(new Color(.24f,.29f,.34f),new Color(.78f,.84f,.91f),day);
   RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.15f,.18f,.20f),new Color(.66f,.61f,.48f),day);
   RenderSettings.ambientGroundColor=Color.Lerp(new Color(.09f,.10f,.09f),new Color(.43f,.38f,.29f),day);
+  if(disturbance>0){
+   RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);
+   RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);
+  }
   if(entries!=null&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive))
    for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=entryPower[i]*(1-Mathf.SmoothStep(0,1,Mathf.Clamp01((day-.42f)*2)));
  }

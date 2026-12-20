@@ -390,12 +390,21 @@ namespace Colares.EditorTools
             if (!Application.isBatchMode || !SessionState.GetBool("Colares.RC149.Smoke",false)) return;
             double started=EditorApplication.timeSinceStartup;
             int stage=0;
+            float startWater=0;
+            Cinematic15 trip=null;
+            Vector3 bank=Vector3.zero;
+            VillageResident10[] cast=null;
+            Vector3[] homes=null;
+            float[] walks=null;
+            bool photographed=false,night=false;
+            var observed=new HashSet<string>();
+            AtmosphericWeather26 sky=null;
             EditorApplication.update += Tick;
             void Tick()
             {
                 try
                 {
-                    if (EditorApplication.timeSinceStartup-started>90) throw new TimeoutException("Play Mode");
+                    if (EditorApplication.timeSinceStartup-started>240) throw new TimeoutException("Play Mode");
                     if (!EditorApplication.isPlaying || Time.frameCount<5) return;
                     var menu=Object.FindFirstObjectByType<Menu16>();
                     if(stage==0)
@@ -452,7 +461,66 @@ namespace Colares.EditorTools
                         Reconstruction150.TestProgression();
                         Debug.Log($"RC149: {tested} arcos de porta testados em intervalos de 3 graus.");
                         Debug.Log("RC149 Play Mode: menu, retomada, lanterna ligada e abrir/fechar diálogo aprovados.");
-                        End(0);
+                        TestSequence(cine,dialogue);
+                        trip=cine;bank=cine.gameplay.transform.root.position;
+                        cast=Object.FindObjectsByType<VillageResident10>();
+                        homes=cast.Select(r=>r.transform.position).ToArray();walks=new float[cast.Length];
+                        cine.SendMessage("Begin",(object)9);
+                        startWater=Time.time;stage=2;
+                        return;
+                    }
+                    if(stage==2){
+                        for(int i=0;i<cast.Length;i++)walks[i]=Mathf.Max(walks[i],Vector3.Distance(cast[i].transform.position,homes[i]));
+                        if(trip.Playing){
+                            if(!photographed&&Time.time-startWater>13.7f){
+                                if(!CinematicAtmosphere133.Visible||Phenomena12.Wildlife>.01f||Shader.GetGlobalFloat("_CanoeCutCount")!=3)
+                                    throw new InvalidDataException("Interferência durante a travessia");
+                                var view=trip.Ears.GetComponent<Camera>();
+                                var old=RenderTexture.active;
+                                var rt=RenderTexture.GetTemporary(1000,580,24);
+                                var frame=new Texture2D(1000,580,TextureFormat.RGB24,false);
+                                try{
+                                    view.targetTexture=rt;view.Render();RenderTexture.active=rt;
+                                    frame.ReadPixels(new Rect(0,0,1000,580),0,0);frame.Apply();
+                                    File.WriteAllBytes("QA/RC154-travessia.png",frame.EncodeToPNG());
+                                }finally{
+                                    view.targetTexture=null;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);Object.Destroy(frame);
+                                }
+                                photographed=true;
+                            }
+                            return;
+                        }
+                        if(!photographed||CinematicAtmosphere133.Visible||!trip.gameplay.enabled||
+                           !trip.gameplay.GetComponentInParent<FoundationPlayer>().enabled||
+                           Vector3.Distance(bank,trip.gameplay.transform.root.position)>.5f||
+                           Object.FindObjectsByType<CanoeMotion25>().Any(b=>b.Underway)||
+                           Object.FindObjectsByType<AudioListener>().Count(a=>a.isActiveAndEnabled)!=1)
+                            throw new InvalidDataException("Retorno ao trapiche");
+                        Debug.Log("RC154 travessia de 28 s e retorno aprovados. Deslocamentos "+string.Join(" | ",cast.Select((r,i)=>r.residentName+" "+walks[i].ToString("F2"))));
+                        sky=Object.FindAnyObjectByType<AtmosphericWeather26>();
+                        Phenomena12.Rest(140);
+                        Time.timeScale=2.5f;startWater=Time.time;stage=3;
+                        homes=cast.Select(r=>r.transform.position).ToArray();Array.Clear(walks,0,walks.Length);
+                        return;
+                    }
+                    if(stage==3){
+                        sky.intensity=0;
+                        for(int i=0;i<cast.Length;i++){
+                            observed.Add(cast[i].RoutineState);
+                            walks[i]=Mathf.Max(walks[i],Vector3.Distance(homes[i],cast[i].transform.position));
+                        }
+                        if(Time.time-startWater<(night?48:68))return;
+                        Debug.Log("RC154 rotinas "+(night?"noite":"dia")+" "+string.Join(" | ",cast.Select((r,i)=>r.residentName+" "+walks[i].ToString("F2")))+" • "+string.Join(", ",observed));
+                        if(!night){
+                            night=true;trip.investigation.RestoreMask(15);
+                            typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(sky,0f);
+                            startWater=Time.time;observed.Clear();
+                            homes=cast.Select(r=>r.transform.position).ToArray();Array.Clear(walks,0,walks.Length);
+                        }else{
+                            Time.timeScale=1;
+                            if(!observed.Contains("Ronda noturna"))throw new InvalidDataException("Ronda noturna");
+                            End(0);
+                        }
                     }
                 }
                 catch(Exception e){Debug.LogException(e);End(1);}
@@ -463,6 +531,50 @@ namespace Colares.EditorTools
                 SessionState.EraseBool("Colares.RC149.Smoke");
                 EditorApplication.Exit(code);
             }
+        }
+
+        static void TestSequence(Cinematic15 cine,VillageDialogue10 dialogue)
+        {
+            var inv=cine.investigation;
+            var mode=typeof(Menu16).GetProperty("FreeExploration");
+            var prefix="Colares.QA."+Guid.NewGuid().ToString("N")+".";
+            mode.SetValue(null,false);cine.ResetStory();inv.RestoreMask(0);
+            try{
+                foreach(var npc in Object.FindObjectsByType<VillageResident10>()){
+                    dialogue.SendMessage("Open",npc);
+                    if(VillageDialogue10.Speaking!=npc)throw new InvalidDataException(npc.name);
+                    dialogue.SendMessage("Close");
+                }
+                for(int count=0;count<=16;count++){
+                    cine.SendMessage("AdvanceChapter");
+                    int expected=count%2==0?count/2:-1;
+                    if(cine.ActiveSequence!=expected)throw new InvalidDataException("Sequência "+count);
+                    if(cine.Playing)cine.SendMessage("Finish");
+                    if(!cine.gameplay.enabled||VillageDialogue10.Speaking)throw new InvalidDataException("Retomada "+count);
+                    int id=inv.Suggestion();
+                    if(count==16){
+                        if(id!=-1)throw new InvalidDataException("Conclusão");
+                        break;
+                    }
+                    if(id<0||inv.Has(id)||!inv.Register(id))throw new InvalidDataException("Objetivo "+count);
+                    inv.SaveDocuments(prefix);inv.RestoreMask(0);inv.LoadDocuments(prefix);
+                    if(inv.Total!=count+1)throw new InvalidDataException("Salvamento "+count);
+                }
+                for(int i=0;i<16;i++){
+                    inv.RestoreMask(1<<i);
+                    int pair=inv.Suggestion();
+                    if(pair<0||inv.Has(pair)||!inv.Register(pair)||!Investigation11.CrossChecks.Contains(inv.Reflection()))
+                        throw new InvalidDataException("Fonte complementar "+i);
+                }
+                Debug.Log("RC154 introdução, campanha ordenada 16/16, 8 capítulos, epílogo, 16 inícios alternativos e diálogos do elenco aprovados");
+            }finally{
+                foreach(string k in new[]{"Progress","Expansion19","Documents150"})PlayerPrefs.DeleteKey(prefix+k);
+                mode.SetValue(null,true);cine.ResetStory();inv.RestoreMask(0);
+            }
+            if(!cine.AtPier(new Vector3(-65,1.95f,-32))||cine.AtPier(Vector3.zero))throw new InvalidDataException("Ponto de embarque");
+            cine.SendMessage("Begin",(object)9);cine.SendMessage("Finish");
+            if(cine.Playing||!cine.gameplay.enabled||Object.FindObjectsByType<CanoeMotion25>().Any(b=>b.Underway))
+                throw new InvalidDataException("Saída antecipada");
         }
 
         static void TestCheckpoint()

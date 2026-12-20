@@ -85,7 +85,7 @@ namespace Colares.EditorTools
                 if(Phenomena12.Wildlife>.001f||CinematicAtmosphere133.Strength<.99f)throw new InvalidDataException("Silêncio da mata");
                 camera.targetTexture=rt;camera.Render();camera.Render();RenderTexture.active=rt;
                 frame.ReadPixels(new Rect(0,0,960,540),0,0);frame.Apply();
-                File.WriteAllBytes("QA/RC153-janela.png",frame.EncodeToPNG());
+                File.WriteAllBytes("QA/RC154-janela.png",frame.EncodeToPNG());
                 animate.Invoke(atmosphere,new object[]{8f});
                 if(Phenomena12.Wildlife<.999f)throw new InvalidDataException("Retorno da mata");
                 Debug.Log("RC153 janela, rejeição de olhar oposto, silêncio e retorno da fauna aprovados");
@@ -107,7 +107,7 @@ namespace Colares.EditorTools
                 view.Render();view.Render();
                 RenderTexture.active=target;
                 photo.ReadPixels(new Rect(0,0,960,540),0,0);
-                photo.Apply();File.WriteAllBytes("QA/RC151-"+file+".png",photo.EncodeToPNG());
+                photo.Apply();File.WriteAllBytes("QA/RC154-"+file+".png",photo.EncodeToPNG());
             }
             try
             {
@@ -120,7 +120,7 @@ namespace Colares.EditorTools
                     var halo=Resources.Load<Shader>("ColaresHalo");
                     if(!halo||!halo.isSupported||ShaderUtil.ShaderHasError(halo))
                         throw new InvalidDataException(!halo?"Shader do clarão ausente":"Shader do clarão "+string.Join(" | ",ShaderUtil.GetShaderMessages(halo).Select(m=>m.message)));
-                    Shot("153-rio",eye,aim);
+                    Shot("rio",eye,aim);
                     if(Shader.GetGlobalFloat("_CanoeCutCount")<1)throw new InvalidDataException("Recorte das canoas");
                     return;
                 }
@@ -199,6 +199,7 @@ namespace Colares.EditorTools
                 Pick(1)!=Track.Day || Pick(5)!=Track.Night || Pick(10,uneasy:true)!=Track.Suspense ||
                 Pick(4,study:true)!=Track.Investigation || Pick(3,incident:true)!=Track.Incident ||
                 Pick(9,light:true,study:true)!=Track.Lights || Pick(14)!=Track.Climax ||
+                Pick(0,scene:9)!=Track.Suspense||Pick(0,scene:9,light:true)!=Track.Lights||Pick(0,scene:9,quiet:true)!=Track.Silence||
                 Pick(16)!=Track.Ending || Pick(5,quiet:true)!=Track.Silence)
                 throw new InvalidDataException("Seleção de música");
             CheckStoredLevels();

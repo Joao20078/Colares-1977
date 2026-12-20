@@ -1,5 +1,9 @@
 # Estado
 
+## RC154.0 — Living World & Campaign Overhaul
+
+Continuação de `f9f131f3` na cena integrada. O caderno compara oito pares de fontes e recomenda visitas conforme os documentos já recolhidos. **N** abre os registros e **F7** mostra a próxima visita. Na ponta do trapiche, **B** inicia uma volta de canoa e **Esc** retorna à vila. A saída é opcional nos dois modos de jogo. Consulte as [comparações e os ensaios da RC154](My%20project/QA/RC154.md).
+
 ## RC153.0 — Atmosphere & UFO Horror Overhaul
 
 A vila continua em `Assets/Scenes/Colares_RC149.unity`. As 13 residências receberam ajustes de mobiliário e rádios ligados ao mixer. As sete salas com TV têm poltronas voltadas para a tela. As 26 janelas permitem observar a rua. Os seis moradores mantêm os componentes de diálogo e rotina com perfis, roupas e gestos revisados.

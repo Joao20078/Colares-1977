@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC154.0 — Living World & Campaign Overhaul
+
+A viagem é uma volta guiada a partir do trapiche. Os testes em Play Mode avançam os capítulos por código. Falta uma partida completa com entrada manual, incluindo retorno à vila, salvamento da observação opcional da canoa, chuva e inspeção de todos os pontos do casco. A posição da câmera pode ocultar parte do evento atrás das árvores. Persistem avisos de APIs antigas em scripts existentes. Os tempos de quadro no hardware de referência, os masters externos e a escuta nos alto-falantes permanecem pendentes.
+
 ## RC153.0 — Atmosphere & UFO Horror Overhaul
 
 O teste de visada das pistas não percorre os caminhos entre elas. Falta revisão manual de todas as casas, da visibilidade das luzes entre árvores, das animações durante rotinas longas e da água dentro dos cascos em movimento. A validação do mixer é digital. Permanecem pendentes a escuta em hardware físico, a produção musical externa, a revisão de anatomia e o perfil de desempenho a 1080p.

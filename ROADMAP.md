@@ -1,5 +1,7 @@
 # Roadmap
 
+A RC154.0 acrescenta uma saída guiada de canoa, relações entre fontes e rotinas distintas por período. As próximas verificações devem combinar rotas percorridas pelo jogador, chuva e retomada de partidas antigas, com medições de CPU e GPU no equipamento de referência.
+
 A RC153.0 concentra as mudanças nas casas, na investigação e nas respostas visuais e sonoras aos fenômenos. A próxima passagem pela vila deve cobrir rotas de pesca e comércio, vegetação das margens, limites da ilha e testes de colisão em cada interior.
 
 A RC152.0 introduz a direção musical dinâmica. A finalização da trilha depende dos masters externos e de revisão de mixagem no contexto do jogo.

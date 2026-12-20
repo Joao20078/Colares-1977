@@ -1,5 +1,12 @@
 # Próxima atualização
 
+## Após a RC154.0
+
+1. Percorrer os 16 documentos manualmente em duas ordens. Conferir as sugestões de F7 e os oito cruzamentos em **N → Ocorrências**, inclusive após sair do jogo e recarregar.
+2. Ir até a ponta do trapiche à noite, embarcar com B, interromper com Esc e refazer a volta completa. Conversar com Bento. Verificar os cascos por dentro, com chuva e a partir de outros pontos da margem.
+3. Acompanhar os moradores até a venda e a capela com o jogador perto e longe. Rever passagens estreitas, alcances e contato com os objetos.
+4. Testar os masters definitivos quando disponíveis. Medir desempenho e memória a 1080p com cada filtro.
+
 ## Após a RC153.0
 
 1. Percorrer todas as casas à noite com chuva. Conferir a passagem entre cama, rede e cômoda, as posturas nos móveis e o alcance dos controles R, T e Y.

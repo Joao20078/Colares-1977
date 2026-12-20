@@ -148,7 +148,12 @@ namespace Colares {
     float dropout = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,signal));
     float pulse = Mathf.Pow(Mathf.Max(0,Mathf.Sin(Time.time*5.4f)),6);
     float beam = torchTarget*(1-(AmbientSound130.ReduceFlashes?.12f:.58f)*pulse*dropout);
-    torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * 18);
+    torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * (beam<torch.intensity?26:12));
+    if(torch.type==LightType.Spot){
+     float nearWall=1-Mathf.InverseLerp(.6f,7.5f,torchTarget);
+     torch.spotAngle=Mathf.Lerp(torch.spotAngle,42+nearWall*13,1-Mathf.Exp(-8*dt));
+     torch.innerSpotAngle=torch.spotAngle*.42f;
+    }
    }
    if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest+new Vector3(.032f,-.026f,0);
     float sway=cameraMotion*Mathf.Min(1,velocity.magnitude)*1.8f;

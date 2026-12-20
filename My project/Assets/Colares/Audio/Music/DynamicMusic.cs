@@ -43,7 +43,8 @@ namespace Colares
             {
                 string id = i.ToString("00");
                 clips[i] = Resources.Load<AudioClip>("ColaresOST/Finais/" + id);
-                if (!clips[i]) clips[i] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + id);
+                if (!clips[i] || clips[i].samples == 0 || clips[i].loadState == AudioDataLoadState.Failed)
+                    clips[i] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + id);
                 if (!clips[i]) Debug.LogError("Faixa ausente " + id + " " + Titles[i]);
             }
             for (int i = 0; i < decks.Length; i++)
@@ -69,6 +70,7 @@ namespace Colares
             if (scene == 0) return Track.Arrival;
             if (scene == 8) return Track.Ending;
             if (light) return Track.Lights;
+            if (scene == 9) return quiet ? Track.Silence : Track.Suspense;
             if (incident) return Track.Incident;
             if (scene == 7) return Track.Climax;
             if (study) return Track.Investigation;
@@ -121,6 +123,15 @@ namespace Colares
             var target = paused ? Current : Choose(main, scene, total, weather ? weather.Daylight : 0,
                 light, incident, study, uneasy, rest > 0);
             if (target == Track.Ending && ended) target = Track.Silence;
+            if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
+            {
+                int slot = (int)target;
+                clips[slot] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + slot.ToString("00"));
+                for (int i=0;i<2;i++) if(assigned[i]==target) assigned[i]=Track.Silence;
+                if (!clips[slot] || clips[slot].loadState==AudioDataLoadState.Failed){
+                    Debug.LogError("Falha ao carregar música "+Titles[slot]);clips[slot]=null;
+                }
+            }
             Mix(target, speaking, paused, light || incident || (scene > 0 && scene < 7), Mathf.Min(.1f, Time.unscaledDeltaTime));
         }
 
@@ -166,7 +177,8 @@ namespace Colares
             for (int i = 0; i < 2; i++)
             {
                 var source = decks[i];
-                float seconds = target == Track.Lights || target == Track.Incident ? 1.1f : 2.6f;
+                float seconds = target == Track.Lights || target == Track.Incident ? 1.1f :
+                    target == Track.Silence ? 1.85f : target == Track.Investigation ? 2.15f : 2.6f;
                 weights[i] = Mathf.MoveTowards(weights[i], i == desired ? 1 : 0, dt / seconds);
                 if (i != desired && weights[i] == 0 && assigned[i] != Track.Silence)
                 {
@@ -174,6 +186,9 @@ namespace Colares
                     source.clip = null;
                     assigned[i] = Track.Silence;
                 }
+                if(i==desired && source.loop && !source.isPlaying && source.clip &&
+                   source.clip.loadState==AudioDataLoadState.Loaded && !AudioListener.pause)
+                    source.Play();
                 if (i == desired && target == Track.Ending && weights[i] == 1 &&
                     !source.isPlaying && !paused && source.clip.loadState == AudioDataLoadState.Loaded)
                     ended = true;

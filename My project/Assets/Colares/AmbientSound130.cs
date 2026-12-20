@@ -103,7 +103,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
     }
     case Cue.Pot:v=(Ring(713)+.4f*Ring(1209)+n*.16f)*Mathf.Exp(-12*(t%.43f));break;
     case Cue.Chatter:v=0;for(int j=0;j<3;j++)v+=Pulse(2.25f+j*.39f,2)*(.4f*Mathf.Sin(w*(125+j*33)+3*Ring(4+j))+.29f*Ring(520+9*j)+a);break;
-    case Cue.Splash:v=(a*2+b*3+n*.13f)*(.5f+.4f*Ring(1.4f));break;
+    case Cue.Splash:v=(a*2+b*3+n*.13f)*(.38f+.32f*Ring(1.4f)+.27f*Pulse(3,4))+
+     .19f*Mathf.Sin(w*(330-180*u))*Pulse(4.3f,8)*Mathf.Exp(-2*t);break;
     case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
     case Cue.Grass:v=(n-a+1.6f*b)*(.35f+Pulse(6,2));break;
     case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t)+.26f*Ring(191)*Mathf.Exp(-33*Mathf.Abs(t-.076f));break;
@@ -158,7 +159,11 @@ public sealed class AmbientSound130 : MonoBehaviour {
   float side=(serial++%2==0?1:-1);
   var pos=p+new Vector3(side*Random.Range(5,14),1,Random.Range(-10,10));
   if(indoor){Play(serial%2==0?Cue.Creak:Cue.Pot,Bus.Ambiente,p+Vector3.right*side*2,.19f,true);return;}
-  if(p.x<-34){Play(serial%3==0?Cue.Engine:Cue.Splash,Bus.Ambiente,new Vector3(-57,0,p.z+8*side),.56f,true);return;}
+  if(p.x<-34){
+   float bank=Mathf.Min(-56,p.x-3);
+   Play(serial%3==0?Cue.Engine:Cue.Splash,Bus.Ambiente,new Vector3(bank,0,p.z+8*side),.47f,true);
+   return;
+  }
   if(Mathf.Abs(p.x)<20 && serial%2==0){
    pos.x=side*10;
    Play(serial%6==0?Cue.Bark:serial%6==2?Cue.Chatter:Cue.Pot,Bus.Ambiente,pos,.26f,true);
