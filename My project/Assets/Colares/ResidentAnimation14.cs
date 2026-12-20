@@ -39,6 +39,17 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  }
  Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*stride*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*blend);
  Pose(leftElbow,le,-8-work*(18+8*Mathf.Sin(idlePhase*3))-wave*11*blend-20*talkBlend*(.5f+.5f*Mathf.Sin(Time.time*3)));Pose(rightElbow,re,-8-work*(25+10*Mathf.Sin(idlePhase*2.3f))+wave*11*blend-15*talkBlend*(.5f+.5f*Mathf.Sin(gesturePhase*.8f))-12*lift);
+ if(resident&&!talking){
+  float workCycle=Mathf.SmoothStep(0,1,.5f+.5f*Mathf.Sin(idlePhase*2.3f));
+  if(activity=="Observando o rio"||activity=="Conferindo o caminho"){
+   Pose(resident.rightArm,ra,-64f-22f*workCycle,12,-8);
+   Pose(rightElbow,re,-55f-8f*workCycle);
+  }
+  if(activity=="Aguardando a chuva"){
+   Pose(resident.leftArm,la,-28,15,-8);
+   Pose(leftElbow,le,-58);
+  }
+ }
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
  if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*2*blend,wave*1.4f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.012f*stride*blend);}
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
