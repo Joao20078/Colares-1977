@@ -1,5 +1,12 @@
 # Changelog
 
+## RC155.0 — World Reconstruction
+
+- Reconstrução de fachadas, varandas, quintais, campanário, venda, posto e mobiliário. O gerador orienta cadeiras, sofás e televisores pelos pontos de uso.
+- Nova superfície do rio, encaixe dos pisos nas três canoas e trapiche coberto. Estrada e trilhas de bordas irregulares com vegetação em grupos.
+- Novos perfis e roupas dos seis moradores, gestos e visitas noturnas às entradas das casas. O caderno relaciona observações e relatos.
+- Ajustes de iluminação, lanterna, filtros, música e ambiente. Capturas pareadas e teste de avanço das fontes sonoras em Play Mode.
+
 ## RC154.0 — Living World & Campaign Overhaul
 
 - O bilhete de chegada aponta para o cais. O caderno cruza o relato do pescador com o registro do trapiche, a falha do rádio com a venda e as outras fontes em seis pares. A coleta continua livre e usa os IDs anteriores.

@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC155.0 — World Reconstruction
+
+As imagens mostram os cascos ancorados e uma travessia. Ainda falta examinar todos os ângulos com chuva e verificar colisões manualmente nas varandas. As rotinas usam pontos de aproximação, sem navegação completa pelo interior das casas. A mata ainda contém copas repetidas da versão anterior. Faltam medições de CPU, GPU e memória em 1080p. As músicas continuam provisórias e há avisos de APIs antigas no Editor.
+
 ## RC154.0 — Living World & Campaign Overhaul
 
 A viagem é uma volta guiada a partir do trapiche. Os testes em Play Mode avançam os capítulos por código. Falta uma partida completa com entrada manual, incluindo retorno à vila, salvamento da observação opcional da canoa, chuva e inspeção de todos os pontos do casco. A posição da câmera pode ocultar parte do evento atrás das árvores. Persistem avisos de APIs antigas em scripts existentes. Os tempos de quadro no hardware de referência, os masters externos e a escuta nos alto-falantes permanecem pendentes.

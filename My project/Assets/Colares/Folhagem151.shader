@@ -6,6 +6,7 @@ Shader "Colares/Folhagem151"
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
         Pass
         {
+            Cull Off
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
@@ -31,7 +32,7 @@ Shader "Colares/Folhagem151"
                 {
                     float2 grid=float2(427,240);
                     float2 ndc=o.p.xy/o.p.w;
-                    o.p.xy=lerp(ndc,round(ndc*grid)/grid,.65)*o.p.w;
+                    o.p.xy=lerp(ndc,round(ndc*grid)/grid,.64*(1-smoothstep(14,54,o.p.w)))*o.p.w;
                 }
                 o.uv=v.uv;o.fog=ComputeFogFactor(o.p.z);
                 return o;

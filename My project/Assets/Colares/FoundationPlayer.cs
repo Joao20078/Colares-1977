@@ -151,8 +151,8 @@ namespace Colares {
     torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * (beam<torch.intensity?26:12));
     if(torch.type==LightType.Spot){
      float nearWall=1-Mathf.InverseLerp(.6f,7.5f,torchTarget);
-     torch.spotAngle=Mathf.Lerp(torch.spotAngle,42+nearWall*13,1-Mathf.Exp(-8*dt));
-     torch.innerSpotAngle=torch.spotAngle*.42f;
+     torch.spotAngle=Mathf.Lerp(torch.spotAngle,38+nearWall*22,1-Mathf.Exp(-8*dt));
+     torch.innerSpotAngle=torch.spotAngle*Mathf.Lerp(.49f,.32f,nearWall);
     }
    }
    if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest+new Vector3(.032f,-.026f,0);

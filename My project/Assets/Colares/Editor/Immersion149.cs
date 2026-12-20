@@ -482,7 +482,7 @@ namespace Colares.EditorTools
                                 try{
                                     view.targetTexture=rt;view.Render();RenderTexture.active=rt;
                                     frame.ReadPixels(new Rect(0,0,1000,580),0,0);frame.Apply();
-                                    File.WriteAllBytes("QA/RC154-travessia.png",frame.EncodeToPNG());
+                                    File.WriteAllBytes("QA/RC155-travessia.png",frame.EncodeToPNG());
                                 }finally{
                                     view.targetTexture=null;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);Object.Destroy(frame);
                                 }
@@ -518,7 +518,7 @@ namespace Colares.EditorTools
                             homes=cast.Select(r=>r.transform.position).ToArray();Array.Clear(walks,0,walks.Length);
                         }else{
                             Time.timeScale=1;
-                            if(!observed.Contains("Ronda noturna"))throw new InvalidDataException("Ronda noturna");
+                            if(!observed.Contains("Voltando para casa")||!observed.Contains("Ronda noturna"))throw new InvalidDataException("Ronda noturna");
                             End(0);
                         }
                     }

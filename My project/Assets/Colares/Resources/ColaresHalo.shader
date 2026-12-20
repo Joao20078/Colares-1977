@@ -37,6 +37,13 @@ Shader "Colares/Clarao"
     float veil=.56*exp2(-axis*46)+.14*exp2(-d*7);
     float streak=.23*exp2(-abs(p.y)*150-abs(p.x)*5);
     float3 c=hot*float3(1,.98,.87)+(veil+streak)*_BaseColor.rgb;
+    // Two faint returns diverge from the main light, with no hard flash.
+    float drift=.5+.5*sin(_Time.y*.72);
+    float2 q=p-float2(.26+.29*drift,.044+.071*drift);
+    float2 r=p+float2(.57-.18*drift,.083-.069*drift);
+    float echo=exp2(-dot(q,q)*1600)+.73*exp2(-dot(r,r)*2100);
+    float rim=length(p*float2(1,2.6))-.29-.065*drift;
+    c+=_BaseColor.rgb*(echo*.64+.084*exp2(-rim*rim*1350));
     return half4(c*_BaseColor.a*saturate((1-d)*3),1);
    }
    ENDHLSL

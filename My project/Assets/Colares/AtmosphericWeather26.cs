@@ -17,7 +17,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  cinema=FindAnyObjectByType<Cinematic15>();
  var prior=FindFirstObjectByType<AmazonWeather082>();
  if(prior&&prior.rain==rain&&prior.moon==moon)prior.enabled=false;
- oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.24f,.29f,.34f);RenderSettings.ambientEquatorColor=new Color(.15f,.18f,.20f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
+ oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.242f,.313f,.39f);RenderSettings.ambientEquatorColor=new Color(.15f,.18f,.20f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
  if(moon)nightLight=moon.color;
  var lights=new System.Collections.Generic.List<Light>();
  foreach(var lamp in FindObjectsByType<Light>()){
@@ -54,9 +54,9 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    moon.color=Color.Lerp(Color.Lerp(nightLight,new Color(1,.93f,.76f),day),new Color(1,.57f,.32f),amber*.82f);
    moon.intensity=Mathf.Lerp(Mathf.Max(.76f,originalMoon),2.15f,day)*(1-.32f*intensity);
   }
-  RenderSettings.fogColor=Color.Lerp(Color.Lerp(new Color(.095f,.145f,.165f),new Color(.53f,.66f,.7f),day),new Color(.62f,.35f,.25f),amber*.78f);
-  RenderSettings.ambientSkyColor=Color.Lerp(new Color(.24f,.29f,.34f),new Color(.78f,.84f,.91f),day);
-  RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.15f,.18f,.20f),new Color(.66f,.61f,.48f),day);
+  RenderSettings.fogColor=Color.Lerp(Color.Lerp(new Color(.081f,.129f,.161f),new Color(.594f,.685f,.682f),day),new Color(.62f,.35f,.25f),amber*.78f);
+  RenderSettings.ambientSkyColor=Color.Lerp(new Color(.242f,.313f,.39f),new Color(.78f,.84f,.91f),day);
+  RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.15f,.18f,.20f),new Color(.607f,.586f,.468f),day);
   RenderSettings.ambientGroundColor=Color.Lerp(new Color(.09f,.10f,.09f),new Color(.43f,.38f,.29f),day);
   if(disturbance>0){
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);

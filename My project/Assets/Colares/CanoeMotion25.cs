@@ -48,9 +48,12 @@ public sealed class CanoeMotion25:MonoBehaviour {
  }
  void Float(Vector3 point,Quaternion heading,float speed){
   float t=Time.time;
-  float wave=.025f*Mathf.Sin(point.x*1.3f+t*1.1f)+.018f*Mathf.Sin(point.z*2.1f-t*.8f);
+  float wave=.029f*Mathf.Sin(point.x*1.3f+t*1.1f)+.021f*Mathf.Sin(point.z*2.1f-t*.8f)
+   +.012f*Mathf.Sin(point.x*.58f-point.z*.93f+t*.74f);
+  float roll=Mathf.Cos(point.x*1.3f+t*1.1f)*1.05f;
+  float trim=Mathf.Cos(point.z*2.1f-t*.8f)*1.14f;
   transform.localPosition=point+Vector3.up*(.065f+wave);
-  transform.localRotation=heading*Quaternion.Euler(Mathf.Sin(t*.8f+phase)*(.61f+speed*.45f),0,Mathf.Sin(t*1.1f+phase)*(1.05f+speed*.65f));
+  transform.localRotation=heading*Quaternion.Euler(trim+Mathf.Sin(t*.8f+phase)*(.49f+speed*.42f),0,roll+Mathf.Sin(t*1.1f+phase)*(.76f+speed*.63f));
  }
  public void Sail(float u,Camera view,float motion){
   // Closed loop in the deep channel west of the moorings. The player capsule stays ashore.

@@ -19,6 +19,14 @@ public sealed class VillageResident10 : MonoBehaviour {
  static readonly string[] Jobs={"Pescando","Cuidando da varanda","Verificando o rádio","Observando a rua","Conferindo o caminho","Buscando mantimentos"};
  static readonly string[] Reactions={"Recolhendo a linha","Protegendo os olhos","Escutando o sinal","Procurando a origem","Apontando para a mata","Chamando os vizinhos"};
  bool wasNight,market,meeting;
+ Transform porch;
+ // Keep the doorstep clear. These three residents live along the east side of the street.
+ void LocatePorch(){
+  string lot=personality==1?"Casa 3":personality==2?"Casa 1":personality==4?"Casa 9":null;
+  if(lot==null)return;
+  var homes=GameObject.Find("Village homes");
+  if(homes)porch=homes.transform.Find(lot);
+ }
  void ChooseRoutine(bool night){
   var axis=destination-origin;axis.y=0;
   market=!night&&personality==5&&visits%4==0;
@@ -26,6 +34,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   Vector3 candidate=destination;
   if(market)candidate=new Vector3(10.6f,origin.y,108.4f);
   else if(meeting)candidate=new Vector3(2.65f,origin.y,personality==1?-55.2f:-57.15f);
+  else if(night&&porch)candidate=porch.TransformPoint(personality==2?.72f:-.72f,0,-6.28f);
   else if(night)candidate=origin+Vector3.ClampMagnitude(axis,personality==0?3.2f:2.8f);
   else if(personality!=0)candidate=origin+axis*Random.Range(.65f,1f)+Vector3.Cross(Vector3.up,axis.normalized)*Random.Range(-.68f,.68f);
   if(!Grounded(candidate,out var ground)){
@@ -36,13 +45,14 @@ public sealed class VillageResident10 : MonoBehaviour {
  internal static readonly System.Collections.Generic.List<VillageResident10> ActiveResidents = new System.Collections.Generic.List<VillageResident10>();
  void OnEnable(){ActiveResidents.Add(this);}
  void OnDisable(){ActiveResidents.Remove(this);}
- void Start(){animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;default:personality=5;break;}socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
+ void Start(){animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
  if(personality==5){activity="Sentada";wait=14;}
  if(personality==0){activity="Pescando";wait=19;}routineSpeed=new[]{.78f,.85f,.96f,.80f,1.10f,.92f}[personality]*Random.Range(.94f,1.06f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
  public bool AtSeat=>personality==5&&Vector3.ProjectOnPlane(transform.position-origin,Vector3.up).sqrMagnitude<.0324f;
  void SelectActivity(bool night){
   activityClock=0;
   if(personality==5&&AtSeat)activity="Sentada";
+  else if(night&&porch&&returning)activity=personality==2?"Escutando o sinal":"À porta de casa";
   else if(night)activity=personality==2?"Escutando o sinal":personality==0?"Observando o rio":"Conferindo o caminho";
   else if(market&&returning)activity="Buscando mantimentos";
   else if(meeting&&returning)activity="Aguardando na rua";
@@ -57,6 +67,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool rain=weather&&weather.intensity>.7f;
   if(wasNight!=night){
    wasNight=night;returning=true;hasRoutineTarget=false;wait=Mathf.Min(wait,2);
+   market=meeting=false;socialTime=0;avoidanceTime=0;
   }
   socialCooldown=Mathf.Max(0,socialCooldown-Time.deltaTime);
   if(near||noticing||signal||rain||StoryEvents1211.Active){if(partner&&partner.partner==this){partner.partner=null;partner.socialTime=0;}partner=null;socialTime=0;}
@@ -67,7 +78,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(near||noticing||wait>0||speed<=.05f){RoutineState=speaking?"Conversando":near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){
    transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(personality==0?Vector3.forward:Vector3.back),Time.deltaTime*3);
   }else if(!near&&!noticing&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if((near||noticing)&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
-  RoutineState=rain?"Retornando ao ponto inicial":returning?"Voltando":night?"Ronda noturna":market?"Indo à venda":"Caminhando";
+  RoutineState=rain?"Retornando ao ponto inicial":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
   if(!returning&&!rain&&!hasRoutineTarget)ChooseRoutine(night);
   Vector3 target=returning||rain?origin:routineTarget;
   Vector3 delta=target-transform.position;delta.y=0;
@@ -75,7 +86,7 @@ public sealed class VillageResident10 : MonoBehaviour {
    if(rain)returning=false;
    else {visits++;returning=!returning;}
    hasRoutineTarget=false;SelectActivity(night);
-   wait=rain?Random.Range(8f,18f):night?Random.Range(8f,16f):meeting&&returning?18:market&&returning?12:Random.Range(6f,14f)+personality*.6f;
+   wait=rain?Random.Range(8f,18f):night?(porch&&returning?Random.Range(17f,24f):Random.Range(8f,16f)):meeting&&returning?18:market&&returning?12:Random.Range(6f,14f)+personality*.6f;
    if(meeting&&returning)socialCooldown=0;
    Pose(0);return;
   }

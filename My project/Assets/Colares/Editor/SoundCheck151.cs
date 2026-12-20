@@ -10,6 +10,7 @@ namespace Colares.EditorTools
 {
     public static class SoundCheck151
     {
+        static string Pass => Array.IndexOf(Environment.GetCommandLineArgs(),"-rc155Before")>=0?"antes":"depois";
         const string Key="Colares.AudioQA";
         public static void Run()
         {
@@ -18,6 +19,7 @@ namespace Colares.EditorTools
                 throw new InvalidDataException(!shader?"Shader ausente":string.Join(" | ",ShaderUtil.GetShaderMessages(shader).Select(m=>m.message)));
             Reconstruction150.Audit();
             var residents=Object.FindObjectsByType<VillageResident10>();
+            Village151.Portrait(residents,"155-"+Pass);
             File.WriteAllLines("QA/RC151-rig.tmp",residents.SelectMany(r=>r.GetComponentsInChildren<Transform>(true)
                 .Select(t=>$"{r.name} {t.parent.name}/{t.name} {t.localPosition:F3} {t.localScale:F3} {(t.TryGetComponent<MeshFilter>(out var f)?f.sharedMesh.name:"-")} {(t.TryGetComponent<Renderer>(out var r1)?r1.sharedMaterial.name:"-")}")));
             SessionState.SetBool(Key,true);
@@ -30,6 +32,8 @@ namespace Colares.EditorTools
         static float[] buffer=new float[2048];
         static double sum,peak;
         static int frames;
+        static AudioSource[] ambience;
+        static int[] cursors;
         [InitializeOnLoadMethod]
         static void Boot()
         {
@@ -85,7 +89,7 @@ namespace Colares.EditorTools
                 if(Phenomena12.Wildlife>.001f||CinematicAtmosphere133.Strength<.99f)throw new InvalidDataException("Silêncio da mata");
                 camera.targetTexture=rt;camera.Render();camera.Render();RenderTexture.active=rt;
                 frame.ReadPixels(new Rect(0,0,960,540),0,0);frame.Apply();
-                File.WriteAllBytes("QA/RC154-janela.png",frame.EncodeToPNG());
+                File.WriteAllBytes("QA/RC155-janela-"+Pass+".png",frame.EncodeToPNG());
                 animate.Invoke(atmosphere,new object[]{8f});
                 if(Phenomena12.Wildlife<.999f)throw new InvalidDataException("Retorno da mata");
                 Debug.Log("RC153 janela, rejeição de olhar oposto, silêncio e retorno da fauna aprovados");
@@ -107,7 +111,7 @@ namespace Colares.EditorTools
                 view.Render();view.Render();
                 RenderTexture.active=target;
                 photo.ReadPixels(new Rect(0,0,960,540),0,0);
-                photo.Apply();File.WriteAllBytes("QA/RC154-"+file+".png",photo.EncodeToPNG());
+                photo.Apply();File.WriteAllBytes("QA/RC155-"+file+"-"+Pass+".png",photo.EncodeToPNG());
             }
             try
             {
@@ -121,15 +125,28 @@ namespace Colares.EditorTools
                     if(!halo||!halo.isSupported||ShaderUtil.ShaderHasError(halo))
                         throw new InvalidDataException(!halo?"Shader do clarão ausente":"Shader do clarão "+string.Join(" | ",ShaderUtil.GetShaderMessages(halo).Select(m=>m.message)));
                     Shot("rio",eye,aim);
+                    Shot("sinal",new Vector3(-64,1.85f,-32),new Vector3(-80,5,-13));
                     if(Shader.GetGlobalFloat("_CanoeCutCount")<1)throw new InvalidDataException("Recorte das canoas");
                     return;
                 }
                 foreach(int count in new[]{0,2,4})
                 {
                     sky.ApplyPeriod(AtmosphericWeather26.Period(count));
-                    Shot(count==0?"dia":count==2?"tarde":"noite",new Vector3(0,1.75f,-68),new Vector3(-3,2,-48));
+                    string period=count==0?"dia":count==2?"tarde":"noite";
+                    Shot(period,new Vector3(1,1.82f,-72),new Vector3(-11,2.1f,-60));
+                    Shot("rua-"+period,new Vector3(-1,1.83f,-72),new Vector3(1,1.9f,-48));
                 }
                 sky.ApplyPeriod(1);
+                var home=GameObject.Find("Casa 0/RC06 Interior").transform;
+                var canoe=GameObject.Find("RC07 Waterfront/Fishing canoe 2").transform;
+                Shot("sala",home.TransformPoint(-.45f,1.58f,2.47f),home.TransformPoint(0,.96f,-.9f));
+                Shot("cozinha",home.TransformPoint(.04f,1.54f,-2.55f),home.TransformPoint(0,.91f,1.87f));
+                Shot("canoa",canoe.TransformPoint(-3,2.1f,-1.44f),canoe.TransformPoint(0,.02f,0));
+                Shot("cais",new Vector3(-52,2.12f,-32),new Vector3(-65,1.15f,-34));
+                Shot("mata",new Vector3(31,1.72f,0),new Vector3(47,2.45f,0));
+                Shot("trilha",new Vector3(64,1.75f,0),new Vector3(83,2.32f,0));
+                Shot("venda",new Vector3(1,1.8f,104),new Vector3(12,2,115));
+                Shot("capela",new Vector3(-5,1.84f,170),new Vector3(0,2.8f,182));
                 foreach(var actor in Object.FindObjectsByType<VillageResident10>())
                 {
                     var p=actor.transform.position;
@@ -272,6 +289,12 @@ namespace Colares.EditorTools
                     phase=1;next=now+5;
                     return;
                 }
+                if(phase==3&&now>next-2&&cursors==null){
+                    ambience=Object.FindObjectsByType<AudioSource>().Where(a=>a.clip&&
+                        (a.name=="Forest"||a.name=="Wind"||a.name=="Canopy calls"||a.name=="River"||
+                         a.name=="Rain texture"||a.name=="Atmospheric tone"||a.clip.name=="Amarra de canoa")).ToArray();
+                    cursors=ambience.Select(a=>a.timeSamples).ToArray();
+                }
                 AudioListener.GetOutputData(buffer,0);
                 if(now>next-1.8)
                     foreach(float s in buffer){sum+=s*s;peak=Math.Max(peak,Math.Abs(s));frames++;}
@@ -302,6 +325,9 @@ namespace Colares.EditorTools
                 if(phase==1){menu.SendMessage("Resume");if(!cine.Playing)typeof(Cinematic15).GetMethod("Begin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(cine,new object[]{0});}
                 if(phase==2){cine.SendMessage("Finish");typeof(Cinematic15).GetField("next",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(cine,9);}
                 if(phase==3){
+                    int advancing=ambience.Where((a,i)=>a&&a.isPlaying&&a.timeSamples!=cursors[i]).Count();
+                    Debug.Log($"RC155 cursores de áudio em avanço {advancing}/{ambience.Length} "+string.Join(", ",ambience.Select(a=>a.name)));
+                    if(advancing!=9||ambience.Length!=9)errors++;
                     if(Array.IndexOf(Environment.GetCommandLineArgs(),"-colaresViews")>=0)Views();
                     positionBeforePause=test.timeSamples;menu.SendMessage("Pause");next=EditorApplication.timeSinceStartup+5;}
                 if(phase==4){

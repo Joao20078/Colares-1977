@@ -11,6 +11,12 @@ public static class Interior98 {
  static void Rope(Transform p,Vector3 a,Vector3 b,Material m){var o=Part(p,"Suspension rope",(a+b)*.5f,new Vector3(.018f,Vector3.Distance(a,b)*.5f,.018f),m,PrimitiveType.Cylinder);o.transform.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);}
  // The upholstery and CRT both face local -Z. Resolve in room space even on rotated lots.
  internal static void Align(Transform interior){
+  var chair=interior.Find("Wooden chair");
+  var table=interior.Find("Dining table");
+  if(chair&&table){
+   var back=Vector3.ProjectOnPlane(chair.position-table.position,interior.up);
+   if(back.sqrMagnitude>.01f)chair.rotation=Quaternion.LookRotation(back,interior.up);
+  }
   var seat=interior.Find("RC83 Period interiors/Upholstered bench");
   var tv=interior.Find("RC98 Period details/Vintage CRT television");
   var stove=interior.Find("RC1185 Period furnishings/Period enamel stove");
@@ -30,9 +36,9 @@ public static class Interior98 {
   }
   if(tv){
    tv.localPosition=new Vector3(-2.72f,0,-.48f);
-   Vector3 toward=(seat?seat.localPosition:new Vector3(1.66f,0,-1.54f))-tv.localPosition;
-   tv.localRotation=Quaternion.LookRotation(-toward);
-   if(seat)seat.localRotation=Quaternion.LookRotation(toward);
+   Vector3 toward=Vector3.ProjectOnPlane((seat?seat.position:interior.TransformPoint(new Vector3(1.66f,0,-1.54f)))-tv.position,interior.up);
+   tv.rotation=Quaternion.LookRotation(-toward,interior.up);
+   if(seat)seat.rotation=Quaternion.LookRotation(toward,interior.up);
    var box=tv.GetComponent<BoxCollider>();if(!box)box=tv.gameObject.AddComponent<BoxCollider>();
    box.size=new Vector3(.82f,1.26f,.48f);box.center=Vector3.up*.63f;
   }

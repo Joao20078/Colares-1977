@@ -23,7 +23,9 @@ float grain=noise(p+floor(_Clock*12))-.5;
 c+=grain*(.035*_Analog+.025*_Signal);
 c*=1-.045*_Analog*fmod(p.y,2);
 float2 edge=i.uv*2-1;c*=1-.12*_Analog*dot(edge,edge);
-c=floor(saturate(c+((d+.5)/16-.5)*_Dither/_Levels)*_Levels+.5)/_Levels;
+float luma=dot(c,float3(.299,.587,.114));
+float amount=_Dither*lerp(.45,1,smoothstep(.015,.18,luma))*(1-.38*smoothstep(.72,.97,luma));
+c=floor(saturate(c+((d+.5)/16-.5)*amount/_Levels)*_Levels+.5)/_Levels;
 return float4(c,1);
 }
 ENDCG

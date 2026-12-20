@@ -1,5 +1,7 @@
 # Roadmap
 
+A RC155.0 reconstrói a vila, as trilhas, o trapiche, o rio e os interiores. A próxima revisão deve priorizar percursos manuais, variação de copas distantes, circulação dos moradores e medições de desempenho na configuração de referência.
+
 A RC154.0 acrescenta uma saída guiada de canoa, relações entre fontes e rotinas distintas por período. As próximas verificações devem combinar rotas percorridas pelo jogador, chuva e retomada de partidas antigas, com medições de CPU e GPU no equipamento de referência.
 
 A RC153.0 concentra as mudanças nas casas, na investigação e nas respostas visuais e sonoras aos fenômenos. A próxima passagem pela vila deve cobrir rotas de pesca e comércio, vegetação das margens, limites da ilha e testes de colisão em cada interior.

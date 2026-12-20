@@ -203,8 +203,15 @@ public sealed class AmbientSound130 : MonoBehaviour {
  if(Time.unscaledTime>=nextCheck){nextCheck=Time.unscaledTime+.5f;indoor=Physics.Raycast(listener.position,Vector3.up,4f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);}
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
- river.volume=Mathf.Lerp(river.volume,.25f*inside*quiet,k);forest.volume=Mathf.Lerp(forest.volume,.19f*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
- float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?900:18000,k);
+ // Let the riverside follow the listener along the shore, not across the channel.
+ var ear=listener.position;
+ river.transform.position=new Vector3(-63,1,Mathf.Clamp(ear.z,-82,83));
+ forest.transform.position=new Vector3(59,2,Mathf.Clamp(ear.z,-23,88));
+ float water=Mathf.InverseLerp(-24,-61,ear.x);
+ float green=Mathf.InverseLerp(9,41,ear.x);
+ river.volume=Mathf.Lerp(river.volume,(.21f+.088f*water)*inside*quiet,k);
+ forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
+ float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
  void OnDestroy(){if(current==this)current=null;foreach(var c in library)if(c)Destroy(c);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }

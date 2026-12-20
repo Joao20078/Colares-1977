@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC155.0
+
+1. Seguir as pistas a pé com um salvamento da RC154 e conferir entradas, móveis, cercas e os três trajetos noturnos até as casas.
+2. Inspecionar as canoas em diferentes fases das ondas, sob chuva, e conferir no ouvido os sons de portas, passos e rádio nas transições entre ambientes.
+3. Medir custo de vegetação, iluminação e água com o Profiler em 1080p. Usar os [enquadramentos da RC155](My%20project/QA/RC155.md) como referência.
+
 ## Após a RC154.0
 
 1. Percorrer os 16 documentos manualmente em duas ordens. Conferir as sugestões de F7 e os oito cruzamentos em **N → Ocorrências**, inclusive após sair do jogo e recarregar.

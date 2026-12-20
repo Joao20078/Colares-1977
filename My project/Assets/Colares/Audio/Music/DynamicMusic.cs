@@ -199,7 +199,7 @@ namespace Colares
         void ApplyLevels()
         {
             for (int i = 0; i < 2; i++)
-                decks[i].volume = Level * duck * Mathf.Sin(weights[i] * Mathf.PI * .5f);
+                decks[i].volume = Level * duck * Mathf.Sin(Mathf.SmoothStep(0, 1, weights[i]) * Mathf.PI * .5f);
         }
 
         void OnDisable()

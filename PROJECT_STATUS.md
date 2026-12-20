@@ -1,5 +1,9 @@
 # Estado
 
+## RC155.0 — World Reconstruction
+
+Base local `ed632243`. A cena integrada continua em `Assets/Scenes/Colares_RC149.unity`. A vila recebeu novas coberturas, interiores, estrada, trilhas, vegetação e estruturas de pesca. A investigação continua distribuída. Consulte a [galeria e os testes no Editor](My%20project/QA/RC155.md).
+
 ## RC154.0 — Living World & Campaign Overhaul
 
 Continuação de `f9f131f3` na cena integrada. O caderno compara oito pares de fontes e recomenda visitas conforme os documentos já recolhidos. **N** abre os registros e **F7** mostra a próxima visita. Na ponta do trapiche, **B** inicia uma volta de canoa e **Esc** retorna à vila. A saída é opcional nos dois modos de jogo. Consulte as [comparações e os ensaios da RC154](My%20project/QA/RC154.md).

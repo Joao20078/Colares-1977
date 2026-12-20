@@ -62,6 +62,7 @@ public sealed class Notebook107:MonoBehaviour {
     if(selected!=id)continue;
     GUILayout.Label(investigation.Place(id),ink);
     if(id==5&&investigation.horizonPrint)GUILayout.Label(investigation.horizonPrint,GUILayout.Width(288),GUILayout.Height(180));
+    GUILayout.Label("Local da coleta  •  "+investigation.Place(id),ink);
     GUILayout.Label(investigation.Text(id),ink);
     GUILayout.Space(12);
    }
@@ -73,6 +74,10 @@ public sealed class Notebook107:MonoBehaviour {
     if(id<0||(interviews&(1<<id))==0)continue;
     GUILayout.Label(person.residentName,ink);
     GUILayout.Label(person.testimony,ink);
+    if(id==0&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
+     GUILayout.Label("À margem do relato • Voltar ao trapiche e conferir a direção do clarão.",ink);
+    if(id==1&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0)
+     GUILayout.Label("À margem do relato • O que ouviu Celina no instante em que a janela clareou?",ink);
     GUILayout.Space(10);
    }
   }else for(int i=0;i<8;i++){

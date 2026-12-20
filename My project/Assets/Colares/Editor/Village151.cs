@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using Object=UnityEngine.Object;
 namespace Colares.EditorTools
 {
- public static class Village151
+ public static partial class Village151
  {
   const string Folder="Assets/Colares/Art/Comunidade/";
   static T Asset<T>(T obj,string name) where T:Object
@@ -266,7 +266,7 @@ namespace Colares.EditorTools
    }
    Debug.Log("RC151 louça e moringas "+placed);
   }
-  static void Portrait(VillageResident10[] residents,string label)
+  internal static void Portrait(VillageResident10[] residents,string label)
   {
    var cam=new GameObject("Inspeção").AddComponent<Camera>();
    var lamp=new GameObject("Luz de prova").AddComponent<Light>();
@@ -291,7 +291,7 @@ namespace Colares.EditorTools
       sheet.ReadPixels(new Rect(0,0,360,382),id%3*360,(1-id/3)*382);sheet.Apply();
      }finally{p.SetPositionAndRotation(origin,q);}
     }
-    File.WriteAllBytes("QA/RC151-"+label+".png",sheet.EncodeToPNG());
+    File.WriteAllBytes((label.StartsWith("155-")?"QA/RC155-moradores-"+label.Substring(4):"QA/RC151-"+label)+".png",sheet.EncodeToPNG());
    }finally{
     RenderSettings.fog=fog;cam.targetTexture=null;RenderTexture.active=old;
     RenderTexture.ReleaseTemporary(target);Object.DestroyImmediate(sheet);

@@ -84,13 +84,25 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  Pose(resident.leftLeg,ll,wave*30*stride*blend+weight*2);Pose(resident.rightLeg,rl,opposite*30*stride*blend-weight*2);
  Pose(resident.leftArm,la,opposite*19*blend-work*18-(12+12*gesture)*talkBlend*(dominant>0?1:.55f)-8*lift,0,2+5*talkBlend+3*weight);Pose(resident.rightArm,ra,wave*19*blend-work*23-(7+9*Mathf.Sin(gesturePhase*.73f)*gestureGain)*talkBlend*(dominant<0?1.5f:1)-5*lift,0,-2-3*weight);
  }
- Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*stride*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*blend);
+ Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*stride*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*stride*blend);
  Pose(leftElbow,le,-8-work*(18+8*Mathf.Sin(idlePhase*3))-wave*11*blend-20*talkBlend*(.5f+.5f*Mathf.Sin(Time.time*3)));Pose(rightElbow,re,-8-work*(25+10*Mathf.Sin(idlePhase*2.3f))+wave*11*blend-15*talkBlend*(.5f+.5f*Mathf.Sin(gesturePhase*.8f))-12*lift);
  if(resident&&!talking){
   float workCycle=Mathf.SmoothStep(0,1,.5f+.5f*Mathf.Sin(idlePhase*2.3f));
   if(activity=="Observando o rio"||activity=="Conferindo o caminho"){
    Pose(resident.rightArm,ra,-64f-22f*workCycle,12,-8);
    Pose(rightElbow,re,-55f-8f*workCycle);
+  }
+  if(activity=="Cuidando da varanda"){
+   Pose(resident.leftArm,la,-38,14,11);
+   Pose(leftElbow,le,-62);
+   Pose(resident.rightArm,ra,-46+workCycle*24,-23+51*workCycle,-7);
+   Pose(rightElbow,re,-51+workCycle*17);
+  }
+  if(activity=="Verificando o rádio"){
+   Pose(resident.rightArm,ra,-28,12,-12);
+   Pose(rightElbow,re,-89+workCycle*15);
+   Pose(resident.leftArm,la,-33,17,7);
+   Pose(leftElbow,le,-75);
   }
   if(activity=="Buscando mantimentos"){
    Pose(resident.rightArm,ra,-42-23*workCycle,8,-11);
@@ -114,6 +126,11 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   float ease=lift*(.93f+.07f*Mathf.Sin(idlePhase*2));
   resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(-reach,-9,-14),ease);
   rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(-angle,0,0),ease);
+ }
+ if(resident&&talkBlend>.01f&&lift<.1f){
+  float emphasis=Mathf.Pow(Mathf.Max(0,Mathf.Sin(gesturePhase*.73f+individual*4-.35f)),3)*talkBlend;
+  var elbow=dominant>0?rightElbow:leftElbow;
+  if(elbow)elbow.localRotation*=Quaternion.Euler(-23*emphasis,dominant*11*emphasis,0);
  }
  if(lids!=null){
   blinkTime+=dt;
@@ -160,7 +177,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   }
  }
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
- if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*2*blend,wave*1.4f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.012f*stride*blend);}
+ if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*4.6f*stride*blend,wave*2.1f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.012f*stride*blend);}
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
  if(cam){Vector3 delta=cam.transform.position-head.position;if(delta.sqrMagnitude<(talkBlend>.1f?25:16)){Vector3 d=transform.InverseTransformDirection(delta);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;if(Mathf.Abs(yaw)<100){float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-18,18),Mathf.Clamp(yaw,-55,55),0);target=Quaternion.Slerp(headRest,target,Mathf.Lerp(.65f,1f,attention));}}}
  if((CinematicAtmosphere133.Visible||phenomena&&phenomena.SignalActive&&phenomena.apparition)&&!talking){var d=transform.InverseTransformDirection((CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position)-head.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-25,20),Mathf.Clamp(yaw,-55,55),0);}
