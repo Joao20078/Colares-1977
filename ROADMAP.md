@@ -1,5 +1,11 @@
 # Roadmap
 
+## Ilha viva
+
+A RC156.0 integra o trajeto entre a venda e a peixaria, o elenco ampliado, o diretor de ocorrências e a nova partitura de trabalho. Os próximos ciclos devem cobrir exploração livre prolongada, navegação em temporais, desempenho em movimento e escuta da mixagem. [Roteiro de validação](NEXT_UPDATE.md).
+
+## Histórico
+
 A RC155.0 reconstrói a vila, as trilhas, o trapiche, o rio e os interiores. A próxima revisão deve priorizar percursos manuais, variação de copas distantes, circulação dos moradores e medições de desempenho na configuração de referência.
 
 A RC154.0 acrescenta uma saída guiada de canoa, relações entre fontes e rotinas distintas por período. As próximas verificações devem combinar rotas percorridas pelo jogador, chuva e retomada de partidas antigas, com medições de CPU e GPU no equipamento de referência.

@@ -757,7 +757,9 @@ namespace Colares.EditorTools
                 throw new InvalidDataException("Suporte de demonstração");
             var archive=Object.FindFirstObjectByType<OptionalArchive68>();
             var items=Enumerable.Range(0,16).Select(inv.Item).Concat(archive.documents).Distinct().ToArray();
-            if(items.Length!=19||items.Any(t=>!t||!t.gameObject.activeInHierarchy))
+            int expected=GameObject.Find("Encomendas 156")?21:19;
+            if(archive.titles.Length!=archive.documents.Length||archive.notes.Length!=archive.documents.Length||
+               items.Length!=expected||items.Any(t=>!t||!t.gameObject.activeInHierarchy))
                 throw new InvalidDataException("Pistas ausentes ou repetidas");
             Physics.SyncTransforms();
             var camera=new GameObject("Teste de alcance").AddComponent<Camera>();
@@ -785,8 +787,8 @@ namespace Colares.EditorTools
                 else Debug.LogWarning($"RC150 inacessível {id} {point}");
             }
             Object.DestroyImmediate(camera.gameObject);
-            Debug.Log($"RC150 visada de pé {ok}/19");
-            if(ok!=19)throw new InvalidDataException("Rever acesso");
+            Debug.Log($"RC150 visada de pé {ok}/{expected}");
+            if(ok!=expected)throw new InvalidDataException("Rever acesso");
         }
     }
 }

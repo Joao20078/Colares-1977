@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colares 1977 • Provas de câmera</title>
+<style>
+*{box-sizing:border-box}body{background:#131b1b;margin:0;color:#eee4c4;font:16px/1.48 system-ui}
+main{max-width:1500px;padding:clamp(12px,3vw,44px);margin:auto}
+small,button,select,figcaption,output{font:600 14px/1.55 monospace;letter-spacing:.07em}
+header,nav,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #5c655a;padding-bottom:18px}h1{font:normal clamp(30px,4vw,58px)/1.1 Georgia;margin:8px 0}
+small,output,figcaption{color:#e8b473;text-transform:uppercase}
+nav{margin:18px 0}select,button{color:inherit;background:#22312f;padding:10px 14px;border:1px solid #687368;cursor:pointer}button:hover{background:#394d48}
+select{max-width:100%}figure{margin:0;position:relative;background:#080d0c;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+a{color:#d9cbb0}img{width:100%;display:block}figcaption{position:absolute;background:#0b1413cf;padding:5px 13px;left:8px;top:8px}
+figure a{display:block;position:relative}figure.slide{display:block}figure.slide a:first-child{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0);z-index:2;pointer-events:none;border-right:0}
+figure.slide a:last-child figcaption{left:auto;right:8px}input{width:100%;accent-color:#f0b176;margin:21px 0}
+p{color:#b5c3b9;max-width:900px}footer{border-top:1px solid #5c655a;margin-top:26px;padding-top:16px}
+@media(max-width:820px){figure{grid-template-columns:1fr}}
+</style>
+<main><header><div><small>Colares • Pará / 1977</small><h1>A ilha viva</h1>Capturas do Unity Editor</div><output id="count"></output></header>
+<nav><button id="prev">← Anterior</button><select aria-label="Enquadramento" id="pick"></select><button id="next">Próxima →</button><button id="toggle">Lado a lado</button></nav>
+<figure class="slide" id="photos" style="--split:50%"><a target="_blank"><img alt="Antes"><figcaption>RC155</figcaption></a><a target="_blank"><img alt="Depois"><figcaption>RC156</figcaption></a></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Divisão entre as duas capturas" id="bar">
+<p id="note"></p>
+<footer><span><a id="old" target="_blank">Original da RC155</a> · <a id="new" target="_blank">Original da RC156</a></span><span>← → &nbsp; Navegar por teclado</span></footer>
+<p>Os enquadramentos seguem o mesmo roteiro nas duas cenas. Vento, chuva, fase da luz e posição dos moradores podem variar. Os retratos são do modo de edição. O menu e o caderno usam a janela do jogo. As outras vistas são câmeras de inspeção em Play Mode.</p>
+</main>
+<script>
+const frames=[["menu","Menu principal"],["geral","Vista da vila"],["encontro","Esquina da venda"],["fachada","Casa junto à estrada"],["cozinha","Cozinha e quarto"],["margem","Acesso à peixaria"],["mata","Entrada da mata"],["moradores","Elenco em retrato"],["lanterna","Facho da lanterna"],["diario","Caderno com filtro PSX"],["diario-nativo","Caderno em modo nativo"],["dia","Comunidade durante o dia"],["noite","Comunidade à noite"],["sala","Sala da Casa 0"],["canoa","Canoas e equipamentos"],["cais","Trapiche"],["trilha","Trilha leste"],["rio","Luzes e reflexo sobre o rio"],["janela","Clarão na janela"],["sinal","Vista fixa do trapiche"],["capela","Capela"],["venda","Comércio"],["posto","Posto e Francisca"],["pesca","Bento no cais"],["tarde","Comunidade ao entardecer"],["rua-dia","Estrada de dia"],["rua-tarde","Estrada ao entardecer"],["rua-noite","Estrada à noite"]];
+const $=id=>document.getElementById(id),pick=$('pick'),bar=$('bar'),photos=$('photos');
+frames.forEach(([id,title],i)=>pick.add(new Option(title,i)));
+function show(i){
+ i=(i+frames.length)%frames.length;pick.selectedIndex=i;
+ const [key,title]=frames[i];$('count').textContent=(i+1)+' / '+frames.length;
+ [...photos.querySelectorAll('a')].forEach((a,k)=>{
+ const path='../'+(k?'After':'Before')+'/'+key+'.png';
+ a.href=path;a.querySelector('img').src=path;$(k?'new':'old').href=path;
+ });
+ $('note').textContent=key==='diario'?'A RC155 cobria o caderno com a imagem PSX. Confira também a captura em modo nativo.':
+ key==='diario-nativo'?'No ensaio da RC155 o componente de vídeo foi desligado. Na RC156 o modo nativo foi selecionado pelo próprio filtro. A diferença de brilho não mede uma melhoria na iluminação.':
+ key==='moradores'?'O enquadramento preserva os seis moradores originais. Os novos personagens estão nas capturas individuais do relatório.':
+ 'Arraste a divisão para ver as mudanças em '+title.toLowerCase()+'.';
+ location.hash=key;
+}
+$('toggle').onclick=()=>{const slide=photos.classList.toggle('slide');bar.hidden=!slide;$('toggle').textContent=slide?'Lado a lado':'Sobrepor'};
+pick.onchange=()=>show(+pick.value);$('prev').onclick=()=>show(+pick.value-1);$('next').onclick=()=>show(+pick.value+1);
+bar.oninput=()=>photos.style.setProperty('--split',bar.value+'%');
+document.onkeydown=e=>{if(e.target===bar||e.target===pick)return;if(e.key==='ArrowLeft')show(+pick.value-1);if(e.key==='ArrowRight')show(+pick.value+1)};
+show(Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1))));
+</script></html>

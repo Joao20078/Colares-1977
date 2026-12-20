@@ -98,6 +98,8 @@ public sealed class AmazonAudio09 : MonoBehaviour {
       AmbientSound130.Play(AmbientSound130.Cue.Grass,AmbientSound130.Bus.Efeitos,default,.22f);
       clip=soilStep;
      }else clip=soilStep;
+     if(ground.point.x>24&&Mathf.Abs(ground.point.z)>1.6f&&clip==soilStep)
+      AmbientSound130.Play(AmbientSound130.Cue.Leaves,AmbientSound130.Bus.Efeitos,ground.point,.13f,true,1.43f);
     }
     if(clip==woodStep||clip==interiorStep)
      AmbientSound130.Play(AmbientSound130.Cue.Step,AmbientSound130.Bus.Efeitos,player.position,.13f+pace*.08f,true);

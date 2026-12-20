@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class Objectives1201:MonoBehaviour {
  const string Key="Colares.Interviews1201";
- static readonly string[] Names={"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Francisca"};
+ static readonly string[] Names={"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Francisca","Joana Sales","Nilo Pires"};
  static Objectives1201 instance;
  Investigation11 main;int mask;float noticeUntil;string notice;bool visible;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -26,6 +26,6 @@ public sealed class Objectives1201:MonoBehaviour {
  }
 
  void InkRect(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
- void OnGUI(){if((!visible&&Time.unscaledTime>=noticeUntil)||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;float w=Mathf.Min(380,Screen.width-24);float x=Screen.width-w-12;var r=new Rect(x,16,w,112);var style=new GUIStyle(GUI.skin.label){wordWrap=true,fontSize=15};style.normal.textColor=new Color(.9f,.86f,.73f);if(visible){InkRect(r,new Color(.025f,.045f,.035f,.86f));InkRect(new Rect(x,16,w,2),new Color(.65f,.59f,.43f));GUI.Label(new Rect(x+10,20,w-20,24),main?"CADERNO   •   "+main.Total+"/"+main.Length+"   /   "+Narrative121.Chapters[Narrative121.Chapter(main.Total,0)]:"POR ONDE SEGUIR",style);GUI.Label(new Rect(x+10,46,w-20,42),Goal(),style);GUI.Label(new Rect(x+10,88,w-20,34),"Opcional: entrevistar moradores "+Count()+"/6  |  F7 ocultar",style);}if(Time.unscaledTime<noticeUntil){var n=new Rect((Screen.width-w)/2,Screen.height*.18f,w,42);InkRect(n,new Color(.025f,.045f,.035f,.94f));GUI.Label(n,notice,new GUIStyle(style){alignment=TextAnchor.MiddleCenter});}}
+ void OnGUI(){if((!visible&&Time.unscaledTime>=noticeUntil)||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;float w=Mathf.Min(380,Screen.width-24);float x=Screen.width-w-12;var r=new Rect(x,16,w,112);var style=new GUIStyle(GUI.skin.label){wordWrap=true,fontSize=15};style.normal.textColor=new Color(.9f,.86f,.73f);if(visible){InkRect(r,new Color(.025f,.045f,.035f,.86f));InkRect(new Rect(x,16,w,2),new Color(.65f,.59f,.43f));GUI.Label(new Rect(x+10,20,w-20,24),main?"CADERNO   •   "+main.Total+"/"+main.Length+"   /   "+Narrative121.Chapters[Narrative121.Chapter(main.Total,0)]:"POR ONDE SEGUIR",style);GUI.Label(new Rect(x+10,46,w-20,42),Goal(),style);GUI.Label(new Rect(x+10,88,w-20,34),"Opcional: entrevistar moradores "+Count()+"/8  |  F7 ocultar",style);}if(Time.unscaledTime<noticeUntil){var n=new Rect((Screen.width-w)/2,Screen.height*.18f,w,42);InkRect(n,new Color(.025f,.045f,.035f,.94f));GUI.Label(n,notice,new GUIStyle(style){alignment=TextAnchor.MiddleCenter});}}
 }
 }

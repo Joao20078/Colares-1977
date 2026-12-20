@@ -1,5 +1,13 @@
 # Changelog
 
+## RC156.0 — The Living Island
+
+- Adiciona a peixaria sobre esteios, a estiva, o balcão de encomendas e dois documentos que podem ser lidos em qualquer ordem.
+- Renova alpendres e interiores de 13 residências, as proas e amarras das três canoas e a vegetação da várzea. A câmera reduz detalhes pequenos à distância.
+- Joana Sales e Nilo Pires juntam-se aos seis moradores originais. O caderno reúne seus depoimentos, documentos opcionais e fenômenos observados.
+- Adiciona 24 encontros contextuais, oito camadas musicais originais de trabalho e áudio espacial com obstrução. Corrige a sobreposição do filtro PSX no caderno e ajusta a lanterna.
+- [Relatório da cena e dos ensaios no Editor](My%20project/QA/RC156.md).
+
 ## RC155.0 — World Reconstruction
 
 - Reconstrução de fachadas, varandas, quintais, campanário, venda, posto e mobiliário. O gerador orienta cadeiras, sofás e televisores pelos pontos de uso.

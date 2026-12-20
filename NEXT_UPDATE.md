@@ -1,5 +1,12 @@
 # Próxima atualização
 
+## Após a RC156.0
+
+1. Abrir a cena integrada, falar com Joana na banca e recolher primeiro a caderneta da peixaria. Repetir em ordem inversa com um salvamento anterior. Checar a leitura em N e J após sair e voltar.
+2. Acompanhar Nilo e Joana no retorno às casas 7 e 5, da chuva ao anoitecer. Registrar em que ponto o desvio local falha, caso ocorra.
+3. Percorrer o trajeto entre a vila, a estiva e o cais com o Profiler ativo e a janela em foco. Separar custo dos desenhos, das sombras e da simulação. Conferir recorte das ondas em todas as canoas.
+4. Fazer uma sessão longa com o diretor em modo normal. Conferir as anotações após o primeiro relato, interrupções por diálogos e as transições de áudio com fones. Manter as versões musicais de trabalho até a aprovação dos masters.
+
 ## Após a RC155.0
 
 1. Seguir as pistas a pé com um salvamento da RC154 e conferir entradas, móveis, cercas e os três trajetos noturnos até as casas.

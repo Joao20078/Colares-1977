@@ -281,6 +281,7 @@ namespace Colares.EditorTools
     RenderSettings.fog=false;cam.targetTexture=target;
     foreach(var actor in residents){
      int id=Objectives1201.ResidentIndex(actor.residentName);
+     if(id<0||id>=6)continue;
      var p=actor.transform;var origin=p.position;var q=p.rotation;
      try{
       p.position=Vector3.up*400;p.rotation=Quaternion.Euler(0,15,0);
@@ -291,7 +292,7 @@ namespace Colares.EditorTools
       sheet.ReadPixels(new Rect(0,0,360,382),id%3*360,(1-id/3)*382);sheet.Apply();
      }finally{p.SetPositionAndRotation(origin,q);}
     }
-    File.WriteAllBytes((label.StartsWith("155-")?"QA/RC155-moradores-"+label.Substring(4):"QA/RC151-"+label)+".png",sheet.EncodeToPNG());
+    File.WriteAllBytes((label.StartsWith("island-")?label.Substring(7)+"moradores":label.StartsWith("155-")?"QA/RC155-moradores-"+label.Substring(4):"QA/RC151-"+label)+".png",sheet.EncodeToPNG());
    }finally{
     RenderSettings.fog=fog;cam.targetTexture=null;RenderTexture.active=old;
     RenderTexture.ReleaseTemporary(target);Object.DestroyImmediate(sheet);

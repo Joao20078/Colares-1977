@@ -13,8 +13,8 @@ public sealed class Phenomena12 : MonoBehaviour {
  float elapsed,delay=-1,thoughtUntil;
  float seed; public float SignalStrength {get;private set;}
  bool running;
- public static float Disturbance=>Mathf.Max(Interference,CinematicAtmosphere133.Strength);
- public static float Wildlife=>1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.06f,.5f,Disturbance));
+ public static float Disturbance=>Mathf.Max(AnomalyDirector.Noise,Mathf.Max(Interference,CinematicAtmosphere133.Strength));
+ public static float Wildlife=>(1-AnomalyDirector.Hush)*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.06f,.5f,Disturbance)));
  public const string SeenKey="Colares.Luzes151";
  public static float RestUntil {get;private set;}
  public static void Rest(float delay){RestUntil=Mathf.Max(RestUntil,Time.time+delay);}
@@ -37,6 +37,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  Material halo;
  void OnDestroy(){if(halo)Destroy(halo);}
  void Start(){
+ if(!GetComponent<AnomalyDirector>())gameObject.AddComponent<AnomalyDirector>();
  RestUntil=0;weather=FindAnyObjectByType<AtmosphericWeather26>();seen=PlayerPrefs.GetInt(SeenKey,0);
  while(stage<thresholds.Length&&(seen&(1<<stage))!=0)stage++;
  AmbientSound130.Route(tone,AmbientSound130.Bus.Fenomenos);Interference=0;cinematic=FindFirstObjectByType<Cinematic15>();expansion=FindFirstObjectByType<StoryExpansion19>();if(apparition){baseScale=apparition.localScale;apparition.gameObject.SetActive(false);}if(glow)baseColor=glow.color;if(apparition){signalRenderer=apparition.GetComponentInChildren<Renderer>(true);signalBlock=new MaterialPropertyBlock();
@@ -93,7 +94,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  public void RecordObservation(int bit){
   seen|=bit;PlayerPrefs.SetInt(SeenKey,seen);PlayerPrefs.Save();
  }
- public void ResetStory(){if(running)Restore();running=false;delay=-1;stage=0;thoughtUntil=0;seen=0;RestUntil=0;PlayerPrefs.DeleteKey(SeenKey);}
+ public void ResetStory(){GetComponent<AnomalyDirector>()?.ResetSession(true);if(running)Restore();running=false;delay=-1;stage=0;thoughtUntil=0;seen=0;RestUntil=0;PlayerPrefs.DeleteKey(SeenKey);}
  void OnDisable(){if(running){Restore();running=false;delay=-1;}}
 }
 }

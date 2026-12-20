@@ -14,24 +14,45 @@ public sealed class Notebook107:MonoBehaviour {
  void OnDisable(){Close();}
  void OnGUI(){
   if(!open||!investigation)return;
-  float w=Mathf.Min(760,Screen.width-32),h=Mathf.Min(510,Screen.height-32);
+  float w=Mathf.Min(866,Screen.width-32),h=Mathf.Min(572,Screen.height-32);
   var rect=new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h);
   var old=GUI.color;
-  GUI.color=new Color(.035f,.055f,.045f,.98f);
+  void Sheet(Rect r,Color color){GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);}
+  Sheet(new Rect(0,0,Screen.width,Screen.height),new Color(.015f,.024f,.023f,.55f));
+  Sheet(new Rect(rect.x-10,rect.y-7,w+18,h+17),new Color(.21f,.115f,.077f));
+  Sheet(new Rect(rect.x-4,rect.y-2,w+7,h+6),new Color(.55f,.41f,.233f));
+  GUI.color=new Color(.856f,.78f,.591f,1);
   GUI.DrawTexture(rect,Texture2D.whiteTexture);
+  Sheet(new Rect(rect.x+33,rect.y,1,h),new Color(.57f,.24f,.15f,.68f));
+  for(int y=22;y<h;y+=34)Sheet(new Rect(rect.x+8,rect.y+y,12,5),new Color(.22f,.16f,.108f));
+  for(int y=119;y<h-34;y+=25)Sheet(new Rect(rect.x+35,rect.y+y,w-46,1),new Color(.29f,.3f,.225f,.15f));
   GUI.color=old;
   var ink=new GUIStyle(GUI.skin.label){fontSize=16,wordWrap=true};
-  ink.normal.textColor=new Color(.94f,.87f,.72f);
-  GUILayout.BeginArea(new Rect(rect.x+22,rect.y+16,w-44,h-32));
-  GUILayout.Label($"CADERNO DE MIGUEL    /    {investigation.Total} de {investigation.Length} registros",ink);
-  GUILayout.Label("Narrativa ficcional   •   Colares, 1977");
-  int section=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Documentos","Depoimentos","Ocorrências"});
+  ink.normal.textColor=new Color(.12f,.119f,.084f);
+  var heading=new GUIStyle(ink){fontSize=21,fontStyle=FontStyle.Bold};
+  var small=new GUIStyle(ink){fontSize=14};
+  small.normal.textColor=new Color(.39f,.15f,.074f);
+  GUILayout.BeginArea(new Rect(rect.x+46,rect.y+14,w-63,h-26));
+  GUILayout.Label($"CADERNO DE MIGUEL    /    {investigation.Total} de {investigation.Length} registros",heading);
+  GUILayout.Label("COLARES   /   OUTUBRO DE 1977     •     NARRATIVA FICCIONAL",small);
+  GUILayout.Space(5);
+  var tabs=new GUIStyle(GUI.skin.button){fontSize=w<670?12:15,fontStyle=FontStyle.Bold};
+  tabs.normal.textColor=tabs.active.textColor=Color.white;
+  tabs.onNormal.textColor=tabs.onHover.textColor=new Color(1,.84f,.43f);
+  var tint=GUI.backgroundColor;
+  GUI.backgroundColor=new Color(.48f,.38f,.27f);
+  int section=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Documentos","Depoimentos","Ocorrências"},tabs,GUILayout.Height(29));
+  GUI.backgroundColor=tint;
   if(section!=tab){tab=section;selected=-1;scroll=Vector2.zero;}
+  GUILayout.Space(9);
   scroll=GUILayout.BeginScrollView(scroll);
   if(tab==4){
    GUILayout.Label("Anotações de Miguel  •  Ficção",ink);
    int seen=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
-   if(seen==0)GUILayout.Label("Ainda não presenciei os fenômenos descritos pelos moradores.",ink);
+   int entries=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
+   for(int i=0;i<AnomalyDirector.Catalog.Length;i++)
+    if((entries&(1<<i))!=0)GUILayout.Label("— "+AnomalyDirector.Catalog[i].note,ink);
+   if(entries==0&&seen==0)GUILayout.Label("Ainda não presenciei os fenômenos descritos pelos moradores.",ink);
    for(int i=0;i<Phenomena12.Notes.Length;i++)
     if((seen&(1<<i))!=0)GUILayout.Label(Phenomena12.Notes[i],ink);
    if((seen&32)!=0)GUILayout.Label("Um clarão cruzou a janela. Do lado de dentro, não distingui a distância. Comparar com o que Celina ouviu.",ink);
@@ -60,11 +81,17 @@ public sealed class Notebook107:MonoBehaviour {
     if(!investigation.Has(id))continue;
     if(GUILayout.Button(investigation.Title(id),GUILayout.Height(34)))selected=selected==id?-1:id;
     if(selected!=id)continue;
-    GUILayout.Label(investigation.Place(id),ink);
     if(id==5&&investigation.horizonPrint)GUILayout.Label(investigation.horizonPrint,GUILayout.Width(288),GUILayout.Height(180));
     GUILayout.Label("Local da coleta  •  "+investigation.Place(id),ink);
     GUILayout.Label(investigation.Text(id),ink);
     GUILayout.Space(12);
+   }
+   var archive=OptionalArchive68.Current;
+   if(archive)for(int i=0;i<archive.documents.Length;i++){
+    if(!archive.Has(i))continue;
+    int entry=investigation.Length+i;
+    if(GUILayout.Button(archive.titles[i],GUILayout.Height(34)))selected=selected==entry?-1:entry;
+    if(selected==entry)GUILayout.Label(archive.notes[i],ink);
    }
   }else if(tab==3){
    int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
@@ -72,7 +99,8 @@ public sealed class Notebook107:MonoBehaviour {
    foreach(var person in VillageResident10.ActiveResidents){
     int id=Objectives1201.ResidentIndex(person.residentName);
     if(id<0||(interviews&(1<<id))==0)continue;
-    GUILayout.Label(person.residentName,ink);
+    GUILayout.Label(person.residentName+"   /   "+person.trade,heading);
+    GUILayout.Label(person.address,small);
     GUILayout.Label(person.testimony,ink);
     if(id==0&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
      GUILayout.Label("À margem do relato • Voltar ao trapiche e conferir a direção do clarão.",ink);
@@ -88,7 +116,7 @@ public sealed class Notebook107:MonoBehaviour {
    GUILayout.Label(Narrative121.Questions[i],ink);
   }
   GUILayout.EndScrollView();
-  GUILayout.Label("Tab / Esc   Fechar      O   Álbum fotográfico      F7   Objetivo");
+  GUILayout.Label("TAB / ESC   Fechar         O   Álbum fotográfico         F7   Objetivo",small);
   GUILayout.EndArea();
  }
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<Notebook107>())new GameObject("RC107 Field notebook").AddComponent<Notebook107>();}

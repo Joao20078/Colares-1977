@@ -57,7 +57,7 @@ namespace Colares {
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
    investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
-   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=38;torch.spotAngle=64;torch.innerSpotAngle=25;torch.intensity=8;torch.useColorTemperature=false;torch.color=new Color(1,.86f,.68f);torch.shadows=LightShadows.None;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
+   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=43;torch.spotAngle=64;torch.innerSpotAngle=25;torch.intensity=15;torch.useColorTemperature=false;torch.color=new Color(1,.86f,.68f);torch.shadows=LightShadows.Soft;torch.shadowStrength=.74f;torch.shadowNormalBias=.26f;torch.shadowBias=.035f;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;photoArchive=photos;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
@@ -135,13 +135,13 @@ namespace Colares {
    if(torch && view && torch.enabled){
     if(Time.time >= torchProbeTime){
      torchProbeTime = Time.time + .05f;
-     torchTarget = 8;
+     torchTarget = 15;
      int hits = Physics.RaycastNonAlloc(view.transform.position, view.transform.forward, torchHits, 4, ~0, QueryTriggerInteraction.Ignore);
      for(int i = 0; i < hits; i++){
       var hit = torchHits[i];
       if(hit.transform.IsChildOf(transform)) continue;
       float distance = Mathf.InverseLerp(.45f, 4, hit.distance);
-      torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.55f, 8, distance * distance));
+      torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.48f,15,distance*distance*distance));
      }
     }
     float signal = Phenomena12.Disturbance;
@@ -150,8 +150,8 @@ namespace Colares {
     float beam = torchTarget*(1-(AmbientSound130.ReduceFlashes?.12f:.58f)*pulse*dropout);
     torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * (beam<torch.intensity?26:12));
     if(torch.type==LightType.Spot){
-     float nearWall=1-Mathf.InverseLerp(.6f,7.5f,torchTarget);
-     torch.spotAngle=Mathf.Lerp(torch.spotAngle,38+nearWall*22,1-Mathf.Exp(-8*dt));
+     float nearWall=1-Mathf.InverseLerp(.5f,14f,torchTarget);
+     torch.spotAngle=Mathf.Lerp(torch.spotAngle,34+nearWall*27,1-Mathf.Exp(-8*dt));
      torch.innerSpotAngle=torch.spotAngle*Mathf.Lerp(.49f,.32f,nearWall);
     }
    }

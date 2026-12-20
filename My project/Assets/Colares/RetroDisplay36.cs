@@ -20,18 +20,18 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  Material material;
  int width,height;
  public void SetFilter(int mode){
-  Shader.SetGlobalFloat("_ColaresSnap",mode==0?1:0);
+  Shader.SetGlobalFloat("_ColaresSnap",mode==0&&PlayerPrefs.GetInt("Colares.Snap",1)>0?1:0);
   retro=mode!=2;
   analog=mode==0;
   dithering=mode==0;
   verticalResolution=480;
   colorLevels=mode==0?64:128;
-  analogStrength=.15f;
+  analogStrength=Mathf.Clamp01(PlayerPrefs.GetFloat("Colares.Grain",.15f));
  }
  void Start(){SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){
- float desired=analog&&phenomena?Mathf.Clamp01(phenomena.SignalStrength):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
- if(VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
+ float desired=analog&&phenomena?Mathf.Clamp01(Phenomena12.Disturbance):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
+ if(Notebook107.IsOpen||OptionalArchive68.IsOpen||VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
  EnsurePresenter();
  var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){if(current&&current.isActiveAndEnabled)cam=current;else {ReleaseCamera();foreach(var c in Camera.allCameras)if(c!=presenter&&c.isActiveAndEnabled&&c.cameraType==CameraType.Game&&c.targetTexture==null){cam=c;break;}}}

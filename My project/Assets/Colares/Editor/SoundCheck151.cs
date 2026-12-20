@@ -10,7 +10,82 @@ namespace Colares.EditorTools
 {
     public static class SoundCheck151
     {
-        static string Pass => Array.IndexOf(Environment.GetCommandLineArgs(),"-rc155Before")>=0?"antes":"depois";
+        static bool Before=>Array.IndexOf(Environment.GetCommandLineArgs(),"-rc155Before")>=0;
+        const string Root="QA/Screenshots/TheLivingIsland/";
+        static string Folder=>Root+(Before?"Before/":"After/");
+        static bool WithUI=>Array.IndexOf(Environment.GetCommandLineArgs(),"-islandUI")>=0;
+        static int uiFrame,uiStage,previousFrame;
+        static double sampling;
+        static readonly System.Collections.Generic.List<float> frameTimes=new();
+        static readonly bool Profiling=Array.IndexOf(Environment.GetCommandLineArgs(),"-islandProfile")>=0;
+        static double measureStart;
+        static void ProfileGameView(){
+            double now=EditorApplication.timeSinceStartup;
+            if(now-sampling<10)return;
+            if(frameTimes.Count==0)measureStart=now;
+            frameTimes.Add(Time.unscaledDeltaTime*1000);
+            if(now-measureStart<30)return;
+            var eye=InteractionFocus120.View();
+            int layer=LayerMask.NameToLayer("Detalhes da vila");
+            float cutoff=layer>=0&&eye?eye.layerCullDistances[layer]:0;
+            if(!eye||!eye.enabled||cutoff<=0||Time.timeScale<=0)throw new InvalidDataException("Câmera ou distância dos detalhes");
+            frameTimes.Sort();
+            int n=frameTimes.Count;
+            Debug.Log($"RC156 Game View estática {Screen.width}x{Screen.height}, foco={Application.isFocused}, {n} quadros em {now-measureStart:F2} s, {(n-1)/(now-measureStart):F1} FPS, p95={frameTimes[(n-1)*95/100]:F1} ms, corte={cutoff} m, {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} MiB alocados, {SystemInfo.processorType}, {SystemInfo.graphicsDeviceName}");
+            End(0);
+        }
+        static void PhotographUI(Menu16 menu,Cinematic15 cine)
+        {
+            if(!menu||!cine||Time.frameCount==previousFrame)return;
+            previousFrame=Time.frameCount;
+            Application.runInBackground=true;
+            if(uiStage==3&&Profiling){
+                ProfileGameView();return;
+            }
+            if(uiStage>=4){
+                if(cine.Playing)cine.SendMessage("Finish");
+                var page=Object.FindAnyObjectByType<Notebook107>();
+                if(page){
+                    var type=typeof(Notebook107);
+                    type.GetProperty("IsOpen").SetValue(null,true);
+                    type.GetField("open",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(page,true);
+                }
+            }
+            if(++uiFrame<25)return;
+            uiFrame=0;
+            Debug.Log($"RC156 Game View {Screen.width}×{Screen.height}, passo {uiStage}");
+            switch(uiStage++){
+                case 0:
+                    if(!Profiling)
+                        ScreenCapture.CaptureScreenshot(Folder+"menu.png");
+                    break;
+                case 1:
+                    menu.SendMessage("Resume");
+                    if(!cine.Playing)typeof(Cinematic15).GetMethod("Begin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(cine,new object[]{0});
+                    break;
+                case 2:
+                    if(cine.Playing)cine.SendMessage("Finish");
+                    typeof(Cinematic15).GetField("next",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(cine,9);
+                    sampling=EditorApplication.timeSinceStartup;
+                    break;
+                case 3:
+                    Debug.Log($"RC156 exploração Game View amostra 25 quadros {25/(EditorApplication.timeSinceStartup-sampling):F1} fps");
+                    sampling=EditorApplication.timeSinceStartup;
+                    var book=Object.FindAnyObjectByType<Notebook107>();
+                    typeof(Notebook107).GetField("open",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(book,true);
+                    break;
+                case 4:
+                    Debug.Log($"RC156 Game View amostra 25 quadros {25/(EditorApplication.timeSinceStartup-sampling):F1} fps, memória alocada Unity {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} MiB, {SystemInfo.graphicsDeviceName}");
+                    Debug.Log($"RC156 livro={Notebook107.IsOpen} tempo={Time.timeScale} cinema={cine.Playing} foco={Application.isFocused}");
+                    ScreenCapture.CaptureScreenshot(Folder+"diario.png");break;
+                case 5:
+                    var display=Object.FindAnyObjectByType<RetroDisplay36>();
+                    if(display)display.SetFilter(2);
+                    break;
+                case 6: ScreenCapture.CaptureScreenshot(Folder+"diario-nativo.png");break;
+                case 7: End(File.Exists(Folder+"menu.png")&&File.Exists(Folder+"diario.png")?0:1);break;
+            }
+        }
         const string Key="Colares.AudioQA";
         public static void Run()
         {
@@ -19,7 +94,10 @@ namespace Colares.EditorTools
                 throw new InvalidDataException(!shader?"Shader ausente":string.Join(" | ",ShaderUtil.GetShaderMessages(shader).Select(m=>m.message)));
             Reconstruction150.Audit();
             var residents=Object.FindObjectsByType<VillageResident10>();
-            Village151.Portrait(residents,"155-"+Pass);
+            Directory.CreateDirectory(Folder);
+            if(Before&&GameObject.Find("Encomendas 156"))
+                throw new InvalidDataException("A cena da ilha não pode substituir as capturas da RC155.");
+            if(!Profiling)Village151.Portrait(residents,"island-"+Folder);
             File.WriteAllLines("QA/RC151-rig.tmp",residents.SelectMany(r=>r.GetComponentsInChildren<Transform>(true)
                 .Select(t=>$"{r.name} {t.parent.name}/{t.name} {t.localPosition:F3} {t.localScale:F3} {(t.TryGetComponent<MeshFilter>(out var f)?f.sharedMesh.name:"-")} {(t.TryGetComponent<Renderer>(out var r1)?r1.sharedMaterial.name:"-")}")));
             SessionState.SetBool(Key,true);
@@ -37,7 +115,7 @@ namespace Colares.EditorTools
         [InitializeOnLoadMethod]
         static void Boot()
         {
-            if(!Application.isBatchMode||!SessionState.GetBool(Key,false))return;
+            if((!Application.isBatchMode&&!WithUI)||!SessionState.GetBool(Key,false))return;
             start=EditorApplication.timeSinceStartup;
             EditorApplication.update+=Tick;
         }
@@ -89,7 +167,7 @@ namespace Colares.EditorTools
                 if(Phenomena12.Wildlife>.001f||CinematicAtmosphere133.Strength<.99f)throw new InvalidDataException("Silêncio da mata");
                 camera.targetTexture=rt;camera.Render();camera.Render();RenderTexture.active=rt;
                 frame.ReadPixels(new Rect(0,0,960,540),0,0);frame.Apply();
-                File.WriteAllBytes("QA/RC155-janela-"+Pass+".png",frame.EncodeToPNG());
+                File.WriteAllBytes(Folder+"janela.png",frame.EncodeToPNG());
                 animate.Invoke(atmosphere,new object[]{8f});
                 if(Phenomena12.Wildlife<.999f)throw new InvalidDataException("Retorno da mata");
                 Debug.Log("RC153 janela, rejeição de olhar oposto, silêncio e retorno da fauna aprovados");
@@ -111,7 +189,7 @@ namespace Colares.EditorTools
                 view.Render();view.Render();
                 RenderTexture.active=target;
                 photo.ReadPixels(new Rect(0,0,960,540),0,0);
-                photo.Apply();File.WriteAllBytes("QA/RC155-"+file+"-"+Pass+".png",photo.EncodeToPNG());
+                photo.Apply();File.WriteAllBytes(Folder+file+".png",photo.EncodeToPNG());
             }
             try
             {
@@ -136,22 +214,51 @@ namespace Colares.EditorTools
                     Shot(period,new Vector3(1,1.82f,-72),new Vector3(-11,2.1f,-60));
                     Shot("rua-"+period,new Vector3(-1,1.83f,-72),new Vector3(1,1.9f,-48));
                 }
+                var torch=Object.FindAnyObjectByType<Interaction17>().flashlight;
+                if(torch){
+                    var oldPos=torch.transform.position;
+                    var oldRot=torch.transform.rotation;
+                    var enabled=torch.enabled;
+                    var eye=new Vector3(-3,1.71f,-65);
+                    var aim=new Vector3(-10,1.3f,-65);
+                    torch.enabled=true;
+                    torch.transform.SetPositionAndRotation(eye+Vector3.down*.15f,Quaternion.LookRotation(aim-eye));
+                    Debug.Log($"RC156 foco cd={torch.intensity:F2} alcance={torch.range} sombras={torch.shadows}");
+                    Shot("lanterna",eye,aim);
+                    torch.transform.SetPositionAndRotation(oldPos,oldRot);
+                    torch.enabled=enabled;
+                }
                 sky.ApplyPeriod(1);
+                Shot("fachada",new(-2,1.7f,-65),new(-11,2.1f,-65));
+                Shot("margem",new(-51,1.66f,-31),new(-53,1,-14));
+                Shot("encontro",new(-1.4f,1.65f,-35),new(-9,1.65f,-32));
+                Shot("geral",new(5,5,-73),new(-4,1,-47));
                 var home=GameObject.Find("Casa 0/RC06 Interior").transform;
                 var canoe=GameObject.Find("RC07 Waterfront/Fishing canoe 2").transform;
                 Shot("sala",home.TransformPoint(-.45f,1.58f,2.47f),home.TransformPoint(0,.96f,-.9f));
                 Shot("cozinha",home.TransformPoint(.04f,1.54f,-2.55f),home.TransformPoint(0,.91f,1.87f));
                 Shot("canoa",canoe.TransformPoint(-3,2.1f,-1.44f),canoe.TransformPoint(0,.02f,0));
                 Shot("cais",new Vector3(-52,2.12f,-32),new Vector3(-65,1.15f,-34));
+                foreach(var r in Object.FindObjectsByType<MeshRenderer>().Where(r=>r.enabled&&r.bounds.center.x>23&&r.bounds.center.x<70&&Mathf.Abs(r.bounds.center.z)<18&&r.bounds.center.y>3).GroupBy(r=>r.name)){
+                    var f=r.First();Debug.Log($"RC156 mata {r.Key} {r.Count()} {f.bounds.size:F1} {f.transform.parent?.name}");
+                }
                 Shot("mata",new Vector3(31,1.72f,0),new Vector3(47,2.45f,0));
                 Shot("trilha",new Vector3(64,1.75f,0),new Vector3(83,2.32f,0));
                 Shot("venda",new Vector3(1,1.8f,104),new Vector3(12,2,115));
+                if(!Before){
+                    Shot("estiva",new Vector3(-45.35f,2.11f,-26),new Vector3(-56.6f,2,-24.11f));
+                    Shot("banca",new Vector3(1,1.78f,-35),new(5.8f,1.32f,-32));
+                    Shot("papeis",new Vector3(-58.94f,2.64f,-21.54f),new(-58.33f,1.64f,-20.45f));
+                    Shot("peixaria",new Vector3(-57.38f,2.29f,-24.42f),new Vector3(-57.5f,1.99f,-20));
+                    sky.ApplyPeriod(0);Encounters(view,Shot);sky.ApplyPeriod(1);
+                }
                 Shot("capela",new Vector3(-5,1.84f,170),new Vector3(0,2.8f,182));
                 foreach(var actor in Object.FindObjectsByType<VillageResident10>())
                 {
                     var p=actor.transform.position;
                     int id=Objectives1201.ResidentIndex(actor.residentName);
                     Debug.Log($"RC151 rotina {actor.name} {actor.RoutineState} {p}");
+                    if(id>=6)Shot("morador-"+id,p+actor.transform.forward*1.92f+Vector3.up*1.49f,p+Vector3.up*1.24f);
                     if(id==0)Shot("pesca",p+new Vector3(-2,1.75f,2.7f),p+new Vector3(0,1,.45f));
                     if(id==5)Shot("posto",p+new Vector3(1.6f,1.35f,-2),p+Vector3.up*.92f);
                 }
@@ -264,24 +371,93 @@ namespace Colares.EditorTools
                 float expected=.28f*(talk?.19f:important?.45f:1);
                 if(Mathf.Abs(source.volume-expected)>.002f)throw new InvalidDataException("Atenuação "+cue);
             }
+            if(!Before&&cue!=Track.Silence&&cue!=Track.Arrival&&cue!=Track.Ending&&
+                source.clip!=(Resources.Load<AudioClip>("ColaresOST/Finais/"+((int)cue).ToString("00"))??
+                                 Resources.Load<AudioClip>("ColaresOST/Ilha/"+((int)cue).ToString("00"))))
+                throw new InvalidDataException("Trilha diferente da partitura "+cue);
             Debug.Log($"RC152 teste {step} {cue} pico={strongest:F5} volume={source.volume:F3}");
             ticks=0;settle=0;strongest=0;
             if(++step==sequence.Length){
                 Debug.Log("RC152 seleção, 10 faixas, fades, reversão, atenuação e silêncio aprovados");
-                End(errors>0?1:0);
+                if(Before)End(errors>0?1:0);else phase=9;
             }
         }
 
+        static readonly AmbientSound130.Cue[] effects={
+            AmbientSound130.Cue.Wake,AmbientSound130.Cue.Wire,AmbientSound130.Cue.Bell,
+            AmbientSound130.Cue.Wood,AmbientSound130.Cue.Leaves,AmbientSound130.Cue.Wick,
+            AmbientSound130.Cue.Static,AmbientSound130.Cue.Cricket,AmbientSound130.Cue.Grass,
+            AmbientSound130.Cue.Creak,AmbientSound130.Cue.Step,AmbientSound130.Cue.Splash
+        };
+        static int effectIndex;
+        static AudioSource effect;
+        static double effectStart;
+        static void Effects(double now){
+            var cue=effects[effectIndex];
+            if(!effect){
+                var ear=Object.FindObjectsByType<AudioListener>().Single(a=>a.isActiveAndEnabled);
+                AmbientSound130.Play(cue,AmbientSound130.Bus.Efeitos,ear.transform.position+ear.transform.forward,.6f,true);
+                var expected=cue==AmbientSound130.Cue.Wake?"Banzeiro156":cue.ToString();
+                effect=Object.FindObjectsByType<AudioSource>().FirstOrDefault(a=>a.isPlaying&&a.clip&&a.clip.name==expected);
+                if(!effect)throw new InvalidDataException("Efeito não tocou "+cue);
+                effectStart=now;strongest=0;
+            }
+            effect.GetOutputData(buffer,0);
+            foreach(float x in buffer)strongest=Mathf.Max(strongest,Mathf.Abs(x));
+            if(now-effectStart<.17)return;
+            Debug.Log($"RC156 efeito {cue} pico={strongest:F6} mixer={effect.outputAudioMixerGroup.name}");
+            if(strongest<.000001f)errors++;
+            effect.Stop();effect=null;
+            if(++effectIndex==effects.Length)End(errors>0?1:0);
+        }
+
+        static void Encounters(Camera view,Action<string,Vector3,Vector3> shot){
+            var system=Object.FindAnyObjectByType<AnomalyDirector>();
+            if(!system)throw new InvalidDataException("Diretor ausente");
+            const System.Reflection.BindingFlags hidden=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            object Invoke(string name,params object[] args)=>typeof(AnomalyDirector).GetMethod(name,hidden).Invoke(system,args);
+            int checkedEvents=0;
+            var saved=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
+            var t=view.transform;
+            var random=UnityEngine.Random.state;
+            foreach(AnomalyDirector.Area a in Enum.GetValues(typeof(AnomalyDirector.Area))){
+                int pick=(int)Invoke("Choose",a,0,0f,0f);
+                if(pick>=0&&AnomalyDirector.Catalog[pick].threshold>0)throw new InvalidDataException("Limiar incorreto");
+                int end=(int)Invoke("Choose",a,15,1f,.35f);
+                if(end<0||AnomalyDirector.Catalog[end].place!=a)throw new InvalidDataException("Local incorreto");
+            }
+            var positions=new[]{new Vector3(-1,1.8f,-72),new Vector3(-65,2,-32),new Vector3(61,1.75f,0),GameObject.Find("Casa 0/RC06 Interior").transform.TransformPoint(0,1.55f,1.84f)};
+            var axes=new[]{new Vector3(-.15f,.25f,1),new Vector3(-1,.1f,.65f),new Vector3(1,.14f,0),new Vector3(0,0,-1)};
+            for(int i=0;i<AnomalyDirector.Catalog.Length;i++){
+                var entry=AnomalyDirector.Catalog[i];
+                int place=(int)entry.place;
+                var pos=positions[place];var axis=axes[place];
+                t.SetPositionAndRotation(pos,Quaternion.LookRotation(axis));
+                Invoke("Begin",i,view);
+                if(AnomalyDirector.Current!=i)throw new InvalidDataException("Ativação "+i);
+                Invoke("Paint",.29f);Invoke("Paint",.53f);
+                if(AnomalyDirector.Hush<=0||!float.IsFinite(AnomalyDirector.Point.x))throw new InvalidDataException("Envoltória "+i);
+                if(i==1||i==11||i==15||i==19)shot("evento-"+i,pos,pos+axis);
+                Invoke("Cancel");
+                if(AnomalyDirector.Active||AnomalyDirector.Hush!=0||AnomalyDirector.Noise!=0)throw new InvalidDataException("Restauração "+i);
+                checkedEvents++;
+            }
+            if(saved!=PlayerPrefs.GetInt(AnomalyDirector.Key,0))throw new InvalidDataException("O ensaio alterou o diário");
+            UnityEngine.Random.state=random;
+            Debug.Log($"RC156 eventos={checkedEvents} em quatro áreas, início, fase intermediária e restauração");
+        }
         static void Tick()
         {
             try
             {
                 double now=EditorApplication.timeSinceStartup;
-                if(now-start>210)throw new TimeoutException();
+                if(now-start>325)throw new TimeoutException();
                 if(!EditorApplication.isPlaying||Time.frameCount<1)return;
+                if(phase==9){Effects(now);return;}
                 if(phase==8){MusicChecks(now);return;}
                 var menu=Object.FindAnyObjectByType<Menu16>();
                 var cine=Object.FindAnyObjectByType<Cinematic15>();
+                if(WithUI){PhotographUI(menu,cine);return;}
                 if(phase==0)
                 {
 
@@ -295,6 +471,7 @@ namespace Colares.EditorTools
                          a.name=="Rain texture"||a.name=="Atmospheric tone"||a.clip.name=="Amarra de canoa")).ToArray();
                     cursors=ambience.Select(a=>a.timeSamples).ToArray();
                 }
+
                 AudioListener.GetOutputData(buffer,0);
                 if(now>next-1.8)
                     foreach(float s in buffer){sum+=s*s;peak=Math.Max(peak,Math.Abs(s));frames++;}
@@ -322,13 +499,14 @@ namespace Colares.EditorTools
                 if(frames==0||peak>=1||(phase!=6&&peak<.0005)||(phase==6&&peak>.00012))errors++;
                 if(ears!=1)throw new InvalidDataException("Listener");
                 sum=peak=frames=0;next=now+5;
+
                 if(phase==1){menu.SendMessage("Resume");if(!cine.Playing)typeof(Cinematic15).GetMethod("Begin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(cine,new object[]{0});}
                 if(phase==2){cine.SendMessage("Finish");typeof(Cinematic15).GetField("next",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(cine,9);}
                 if(phase==3){
                     int advancing=ambience.Where((a,i)=>a&&a.isPlaying&&a.timeSamples!=cursors[i]).Count();
                     Debug.Log($"RC155 cursores de áudio em avanço {advancing}/{ambience.Length} "+string.Join(", ",ambience.Select(a=>a.name)));
                     if(advancing!=9||ambience.Length!=9)errors++;
-                    if(Array.IndexOf(Environment.GetCommandLineArgs(),"-colaresViews")>=0)Views();
+                    if(Array.IndexOf(Environment.GetCommandLineArgs(),"-colaresViews")>=0){Views();}
                     positionBeforePause=test.timeSamples;menu.SendMessage("Pause");next=EditorApplication.timeSinceStartup+5;}
                 if(phase==4){
                     var paused=director.GetComponentsInChildren<AudioSource>().First(s=>s.name.StartsWith("Música ")&&s.clip);

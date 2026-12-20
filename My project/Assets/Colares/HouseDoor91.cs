@@ -52,6 +52,7 @@ public sealed class HouseDoor91:MonoBehaviour {
   if(k!=null&&(k.hKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame)&&InteractionFocus120.Target()==this){
    open=!open;
    InteractionFeedback1203.Play(transform.position,0);
+   AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.26f,true,.87f);
   }
   float target=open?1f:0f;
   if(amount==target)return;
@@ -64,7 +65,10 @@ public sealed class HouseDoor91:MonoBehaviour {
    amount=step;
    transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
   }
-  if(!open&&amount==0)InteractionFeedback1203.Play(transform.position,2);
+  if(!open&&amount==0){
+   InteractionFeedback1203.Play(transform.position,2);
+   AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.42f,true);
+  }
  }
  void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw("E",open?"Fechar porta":"Abrir porta");}
 }

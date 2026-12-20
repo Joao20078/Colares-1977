@@ -8,6 +8,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
  int mask,selected=-1; bool open; Vector2 scroll; Camera view; Investigation11 main; StoryExpansion19 extra;
  public static OptionalArchive68 Current {get;private set;}
  void OnEnable(){Current=this;}
+ public bool Has(int id)=>id>=0&&id<documents.Length&&(mask&(1<<id))!=0;
  public int Index(Transform hit){
   for(int i=0;i<documents.Length;i++)
    if(documents[i] && (hit==documents[i] || hit.IsChildOf(documents[i])))return i;

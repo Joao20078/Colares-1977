@@ -68,7 +68,7 @@ public sealed class CanoeMotion25:MonoBehaviour {
   view.fieldOfView=67;
   if(u>=stroke){
    bool right=Mathf.RoundToInt(stroke*15)%2==0;
-   AmbientSound130.Play(AmbientSound130.Cue.Splash,AmbientSound130.Bus.Ambiente,point+facing*Vector3.right*(right?1:-1),.35f,true);
+   AmbientSound130.Play(right?AmbientSound130.Cue.Splash:AmbientSound130.Cue.Wake,AmbientSound130.Bus.Ambiente,point+facing*Vector3.right*(right?1:-1),.35f,true);
    stroke+=1f/15;
   }
  }

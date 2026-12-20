@@ -24,6 +24,20 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  string intro="Boa noite. O que deseja saber?",detail="É tudo o que consigo lembrar.",later="Continue anotando os relatos.";
  question="O que você viu?";
  switch(n.residentName){
+ case "Joana Sales":
+  intro="Se é pelo sal, só chega quinta. O senhor é o moço do jornal?";
+  question="A venda estava aberta?";
+  detail="Eu estava baixando a porta. Conheço o barulho da corrente do cais. Aquilo era mais fino.";
+  followup="Quem estava com a senhora?";
+  followupAnswer="Ninguém. Ouvi depois que Bento ainda estava na beira. Mas ele me falou de luz, não de barulho.";
+  later="Tem a hora da última entrega anotada a lápis no embrulho. Só não sei se meu relógio estava certo.";break;
+ case "Nilo Pires":
+  intro="Segure aqui a ponta do barbante. Quero marcar a direção sem depender da memória.";
+  question="O que está medindo?";
+  detail="Do caminho dava pra ver um ponto entre duas copas. Dei três passos e sumiu. Pode ter sido só o ângulo.";
+  followup="E a bússola?";
+  followupAnswer="O fecho da minha pasta tem ferro. Quando tirei a pasta de perto, a agulha sossegou.";
+  later="Se a gente começar pela resposta, seu Miguel, até sombra vira prova.";break;
  case "Seu Bento":intro="Veio no barco de Belém? Me ajude a dobrar essa rede enquanto a gente conversa.";question="Como era a luz?";followup="Havia outras embarcações?";followupAnswer="Vi uma canoa antes de escurecer, mas não sei se havia alguém no rio quando o brilho apareceu.";detail="Não ouvi motor nenhum. A luz parecia parar sobre a água.";later="Celina também anda preocupada. Procure por ela.";break;
  case "Dona Celina":intro="Aceita um café, seu Miguel? O pessoal já se recolheu.";question="O que mudou nas noites?";followup="Você viu a luz pessoalmente?";followupAnswer="Da minha janela vi um clarão. O restante ouvi dos vizinhos.";detail="As pessoas fecham as janelas mais cedo. Ninguém sabe o que pensar.";later="Não confunda o que ouviu com o que conseguiu observar.";break;
  case "Raimundo":intro="Chegue mais perto. Escute o que acontece quando eu giro o botão.";question="Quando perdeu o sinal?";followup="Pode ter sido a tempestade?";followupAnswer="Pode. O aparelho já falhava em noites de chuva. Não consegui verificar a causa.";detail="A estática começou de repente. Depois a transmissão voltou.";later="Compare os horários dos relatos com os seus registros.";break;
@@ -65,6 +79,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   contextAnswer="O chiado veio primeiro. Depois vi o vidro claro, mas pode ter sido reflexo da minha lamparina.";
  if(n.residentName=="Luzia"&&(witnessed&10)!=0)
   contextAnswer="A luz sumia atrás dos troncos. Na clareira eu esperava ver mais, mas ali não vi nada.";
+ if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
+  "Fique onde está. Daí o senhor vê se ele passa por trás ou pela frente dos galhos?":
+  "Espere um pouco... O senhor também viu aquilo mudar de lugar?";
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 

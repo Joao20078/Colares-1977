@@ -8,7 +8,30 @@ public sealed class Performance59 : MonoBehaviour {
  Vector3 eye;
  readonly Dictionary<Light,float> localIntensity=new Dictionary<Light,float>();
  int distantLights;
- void Start(){originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
+ // The tall canopy and all interactables stay on the original layer. Only decorative
+ // ground cover and small timber details share the distance cutoff.
+ int detailLayer=-1;
+ Camera detailView;
+ float previousCutoff,appliedCutoff;
+ void ReleaseCutoff(){
+  if(detailView&&detailLayer>=0){
+   var distances=detailView.layerCullDistances;
+   distances[detailLayer]=previousCutoff;
+   detailView.layerCullDistances=distances;
+  }
+  detailView=null;appliedCutoff=0;
+ }
+ void SetCutoff(float range){
+  if(detailLayer<0)return;
+  if(detailView!=observer){
+   ReleaseCutoff();detailView=observer;
+   previousCutoff=observer.layerCullDistances[detailLayer];
+  }
+  if(Mathf.Approximately(appliedCutoff,range))return;
+  var distances=detailView.layerCullDistances;
+  distances[detailLayer]=range;detailView.layerCullDistances=distances;appliedCutoff=range;
+ }
+ void Start(){detailLayer=LayerMask.NameToLayer("Detalhes da vila");originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-colaresBenchmark")>=0)
    StartCoroutine(BenchmarkArrival());
  }
@@ -41,12 +64,13 @@ public sealed class Performance59 : MonoBehaviour {
  distantLights=0;
  foreach(var l in FindObjectsByType<Light>(FindObjectsSortMode.None)){if(l.type!=LightType.Point||l.GetComponentInParent<FoundationPlayer>()||l.GetComponentInParent<VillageResident10>())continue;string name=l.name.ToLowerInvariant();if(!name.Contains("porch")&&!name.Contains("interior")&&!name.Contains("varanda"))continue;if(!localIntensity.ContainsKey(l))localIntensity.Add(l,l.intensity);}
  foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));l.intensity=pair.Value*fade;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);range*=1-adaptiveTier*.12f;if(lastQuality!=quality){lastQuality=quality;QualitySettings.lodBias=Mathf.Lerp(.7f,1.5f,tier);QualitySettings.shadowDistance=Mathf.Lerp(25,60,tier);QualitySettings.maximumLODLevel=0;}
+ SetCutoff(Mathf.Lerp(50f,77f,tier)-adaptiveTier*6f);
  candidates.Clear();foreach(var pair in originals){var l=pair.Key;if(!l)continue;if(l.isActiveAndEnabled&&(l.transform.position-eye).sqrMagnitude<=range*range)candidates.Add(l);}
  candidates.Sort(CompareDistance);selected.Clear();for(int i=0;i<Mathf.Min(budget,candidates.Count);i++)selected.Add(candidates[i]);activeShadows=0;
  foreach(var pair in originals){var l=pair.Key;if(!l)continue;bool allow=selected.Contains(l);var desired=allow?pair.Value:LightShadows.None;if(l.shadows!=desired)l.shadows=desired;if(allow)activeShadows++;}
  }
- void OnGUI(){if(!visible)return;int depth=GUI.depth;GUI.depth=-300;GUI.Box(new Rect(Screen.width-255,12,243,214),"RC146.2 | PERFORMANCE");GUI.Label(new Rect(Screen.width-245,36,225,24),fps.ToString("F1")+" FPS | "+ms.ToString("F1")+" ms");GUI.Label(new Rect(Screen.width-245,60,225,24),"Sombras locais: "+activeShadows+" / "+originals.Count);GUI.Label(new Rect(Screen.width-245,84,225,24),Screen.width+" x "+Screen.height+" | F10");GUI.Label(new Rect(Screen.width-245,108,225,24),"LOD: "+QualitySettings.lodBias.ToString("F2")+" | sombras: "+QualitySettings.shadowDistance.ToString("F0")+"m");GUI.Label(new Rect(Screen.width-245,132,225,24),"Pico: "+peakMs.ToString("F1")+" ms | nivel: "+adaptiveTier);GUI.Label(new Rect(Screen.width-245,156,225,24),"Memoria Unity: "+(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576L)+" MB");GUI.Label(new Rect(Screen.width-245,180,225,24),"Luzes distantes: "+distantLights);GUI.depth=depth;}
- void OnDisable(){foreach(var pair in localIntensity)if(pair.Key)pair.Key.intensity=pair.Value;localIntensity.Clear();if(lastQuality>=0){QualitySettings.lodBias=originalLod;QualitySettings.shadowDistance=originalDistance;QualitySettings.maximumLODLevel=originalLodLevel;}foreach(var pair in originals)if(pair.Key)pair.Key.shadows=pair.Value;}
+ void OnGUI(){if(!visible)return;int depth=GUI.depth;GUI.depth=-300;GUI.Box(new Rect(Screen.width-255,12,243,214),"DESEMPENHO");GUI.Label(new Rect(Screen.width-245,36,225,24),fps.ToString("F1")+" FPS | "+ms.ToString("F1")+" ms");GUI.Label(new Rect(Screen.width-245,60,225,24),"Sombras locais: "+activeShadows+" / "+originals.Count);GUI.Label(new Rect(Screen.width-245,84,225,24),Screen.width+" x "+Screen.height+" | F10");GUI.Label(new Rect(Screen.width-245,108,225,24),"LOD: "+QualitySettings.lodBias.ToString("F2")+" | sombras: "+QualitySettings.shadowDistance.ToString("F0")+"m");GUI.Label(new Rect(Screen.width-245,132,225,24),"Pico: "+peakMs.ToString("F1")+" ms | nivel: "+adaptiveTier);GUI.Label(new Rect(Screen.width-245,156,225,24),"Memoria Unity: "+(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576L)+" MB");GUI.Label(new Rect(Screen.width-245,180,225,24),"Luzes distantes: "+distantLights);GUI.depth=depth;}
+ void OnDisable(){ReleaseCutoff();foreach(var pair in localIntensity)if(pair.Key)pair.Key.intensity=pair.Value;localIntensity.Clear();if(lastQuality>=0){QualitySettings.lodBias=originalLod;QualitySettings.shadowDistance=originalDistance;QualitySettings.maximumLODLevel=originalLodLevel;}foreach(var pair in originals)if(pair.Key)pair.Key.shadows=pair.Value;}
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<Performance59>())new GameObject("RC79 Performance").AddComponent<Performance59>();}
 }

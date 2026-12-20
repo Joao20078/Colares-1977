@@ -12,9 +12,9 @@ namespace Colares
         }
 
         public static readonly string[] Titles = {
-            "Silêncio", "Colares 1977", "Às Margens do Rio", "Última Luz do Dia",
-            "A Floresta Silenciou", "Chupa-Chupa", "Sinais no Céu",
-            "Operação Prato", "Ninguém Dorme", "O Desconhecido", "O Que Vimos Naquela Noite"
+            "Silêncio", "Colares, 1977", "Às Margens do Rio", "A Vila",
+            "Além das Árvores", "Frequência Desconhecida", "Luzes no Horizonte",
+            "A Ilha em Silêncio", "O Rio à Noite", "O Mistério de Colares", "O Que Vimos Naquela Noite"
         };
 
         const float Level = .28f;
@@ -43,6 +43,7 @@ namespace Colares
             {
                 string id = i.ToString("00");
                 clips[i] = Resources.Load<AudioClip>("ColaresOST/Finais/" + id);
+                if(!clips[i]&&i!=2&&i!=10)clips[i]=Resources.Load<AudioClip>("ColaresOST/Ilha/"+id);
                 if (!clips[i] || clips[i].samples == 0 || clips[i].loadState == AudioDataLoadState.Failed)
                     clips[i] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + id);
                 if (!clips[i]) Debug.LogError("Faixa ausente " + id + " " + Titles[i]);
@@ -89,7 +90,7 @@ namespace Colares
             bool paused = !main && Time.timeScale <= 0;
             bool speaking = VillageDialogue10.Speaking;
             bool light = signal && signal.SignalActive || CinematicAtmosphere133.Visible;
-            bool incident = StoryEvents1211.Active;
+            bool incident = StoryEvents1211.Active || AnomalyDirector.Noise>.08f;
             int scene = film ? film.ActiveSequence : -1;
             int total = journal ? journal.Total : 0;
             if (main || total < 16) ended = false;
@@ -110,10 +111,10 @@ namespace Colares
                     if (reading == 0 && rest == 0)
                     {
                         exploreTime += Time.deltaTime;
-                        if (exploreTime > 64 + total % 4 * 6)
+                        if (exploreTime > 45 + total % 4 * 5)
                         {
                             exploreTime = 0;
-                            rest = 12 + total % 3 * 3;
+                            rest = 23 + total % 3 * 6;
                         }
                     }
                 }
@@ -122,6 +123,11 @@ namespace Colares
             bool uneasy = total >= 9 && exploreTime % 43 > 31;
             var target = paused ? Current : Choose(main, scene, total, weather ? weather.Daylight : 0,
                 light, incident, study, uneasy, rest > 0);
+            if(!main&&!paused&&scene<0&&!study&&!light&&!incident&&total<14){
+                if(AnomalyDirector.Hush>.56f)target=Track.Silence;
+                else if(rest<=0&&Camera.main&&Camera.main.transform.position.x>27)
+                    target=Track.Suspense;
+            }
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {

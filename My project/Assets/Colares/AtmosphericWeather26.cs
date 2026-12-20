@@ -63,7 +63,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);
   }
   if(entries!=null&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive))
-   for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=entryPower[i]*(1-Mathf.SmoothStep(0,1,Mathf.Clamp01((day-.42f)*2)));
+   for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=AnomalyDirector.Lamp(entries[i].transform.position)*entryPower[i]*(1-Mathf.SmoothStep(0,1,Mathf.Clamp01((day-.42f)*2)));
  }
  void OnDisable(){
  Shader.SetGlobalFloat("_ColaresDay",0);

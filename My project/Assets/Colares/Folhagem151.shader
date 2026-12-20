@@ -37,6 +37,7 @@ Shader "Colares/Folhagem151"
                 o.uv=v.uv;o.fog=ComputeFogFactor(o.p.z);
                 return o;
             }
+            float4 _ColaresShadow;
             half4 Frag(Output i):SV_Target
             {
                 Light sun=GetMainLight();
@@ -45,6 +46,8 @@ Shader "Colares/Folhagem151"
                 float stripes=frac((i.uv.y-.09*abs(i.uv.x-.5))*17);
                 half3 pigment=_BaseColor.rgb*(.72+.37*i.uv.y+.16*step(.75,stripes)+.65*rib);
                 half3 col=pigment*(SampleSH(float3(0,1,0))+.5*sun.color*(.18+abs(dot(normal,sun.direction))));
+                float2 shadow=(i.world.xz-_ColaresShadow.xz)*float2(.34,.119);
+                col*=1-.81*_ColaresShadow.w*(1-smoothstep(.12,1,dot(shadow,shadow)));
                 return half4(MixFog(col,i.fog),1);
             }
             ENDHLSL

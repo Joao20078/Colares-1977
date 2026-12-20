@@ -7,7 +7,8 @@ public sealed class Menu16 : MonoBehaviour {
  public Investigation11 investigation;
  public Camera gameplay;
  int page=1,returnPage=1;
- float scale=1;
+ float scale=1,grain;
+ bool snap;
  bool fullscreen;
  int filter;
  RetroDisplay36 display;
@@ -31,6 +32,7 @@ public sealed class Menu16 : MonoBehaviour {
  menuAudio=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(menuAudio,AmbientSound130.Bus.Interface);menuAudio.playOnAwake=false;menuAudio.spatialBlend=0;menuAudio.ignoreListenerPause=true;menuAudio.volume=.18f;tick=AudioClip.Create("Archive navigation",1323,1,22050,false);var samples=new float[1323];for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=Mathf.Sin(t*680*2*Mathf.PI)*Mathf.Exp(-t*95)*.35f;}tick.SetData(samples,0);
  heading=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Arial Black","Arial"},64);body=Font.CreateDynamicFontFromOSFont(new[]{"Courier New","Consolas","Arial"},24);gradient=new Texture2D(128,1);for(int i=0;i<128;i++)gradient.SetPixel(i,0,new Color(.015f,.025f,.025f,.88f*Mathf.Pow(1-i/127f,1.6f)));gradient.Apply();normal=Pixel(Color.clear);hover=Pixel(new Color(.23f,.25f,.19f));active=Pixel(new Color(.35f,.30f,.19f));
  sensitivity=PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);motion=PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);
+ snap=PlayerPrefs.GetInt("Colares.Snap",1)>0;grain=PlayerPrefs.GetFloat("Colares.Grain",.15f);
  scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
  display=FindFirstObjectByType<RetroDisplay36>();
@@ -38,8 +40,8 @@ public sealed class Menu16 : MonoBehaviour {
  AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
  }
  void ReleaseBackdrop(){if(backdrop){backdrop.enabled=false;backdrop.targetTexture=null;Destroy(backdrop.gameObject);backdrop=null;}if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);backdropTexture=null;}}
- void UpdateBackdrop(){bool main=InTitle;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.SolidColor;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(640,360,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
- menuClock+=Time.unscaledDeltaTime;float t=menuClock*.12f;backdrop.transform.position=new Vector3(2.3f+Mathf.Sin(t)*1.4f,2.36f+.13f*Mathf.Cos(t),-23+Mathf.Cos(t)*2);backdrop.transform.LookAt(new Vector3(-9,2.28f,5));}
+ void UpdateBackdrop(){bool main=InTitle;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(640,360,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
+ menuClock+=Time.unscaledDeltaTime;float t=menuClock*.12f;backdrop.transform.position=new Vector3(1.2f+Mathf.Sin(t)*.62f,1.81f+.08f*Mathf.Cos(t),-71.5f+Mathf.Cos(t)*1.6f);backdrop.transform.LookAt(new Vector3(-12,2.59f,-60+Mathf.Sin(t*.8f)));}
  void Pause(){if(paused)return;AmbientSound130.Play(AmbientSound130.Cue.Pause,AmbientSound130.Bus.Interface);paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
  void Resume(){if(!paused)return;var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}paused=false;page=0;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
  void Update(){var k=Keyboard.current;if(pending!=0){if(Time.unscaledTime>=startAt){int action=pending;pending=0;if(action==1)NewGame();else Load();}return;}if(confirmation!=0){if(k!=null&&k.escapeKey.wasPressedThisFrame)confirmation=0;keyboardSubmit=false;return;}if(previousPage!=page){selection=0;previousPage=page;}if(k!=null&&(page==1||page==2)){int count=page==1?5:6;if(k.upArrowKey.wasPressedThisFrame)selection=(selection+count-1)%count;if(k.downArrowKey.wasPressedThisFrame)selection=(selection+1)%count;if(k.enterKey.wasPressedThisFrame)keyboardSubmit=true;}else keyboardSubmit=false;if(k!=null&&k.escapeKey.wasPressedThisFrame){if(page==0){if((cinema&&cinema.Playing)||Cinematic15.ClosedFrame==Time.frameCount||OptionalArchive68.ClosedFrame==Time.frameCount||FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||VillageDialogue10.ClosedFrame==Time.frameCount|| (investigation&&investigation.JournalOpen)||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;page=2;Pause();}else if(page==2)Resume();else if(page==3||page==4)page=returnPage;}}
@@ -57,7 +59,7 @@ public sealed class Menu16 : MonoBehaviour {
   FindFirstObjectByType<StoryEvents1211>()?.ResetStory();
   FindFirstObjectByType<Phenomena12>()?.ResetStory();
   FindFirstObjectByType<FoundationPlayer>()?.ReturnToArrival();
-  PlayerPrefs.DeleteKey("Colares.Documents150");PlayerPrefs.DeleteKey("colares.fieldarchive134");PlayerPrefs.DeleteKey("Colares.CheckpointScene");Objectives1201.ResetLog();PlayerPrefs.DeleteKey("Colares.Locations1213");PlayerPrefs.DeleteKey("Colares.Abandoned1192");PlayerPrefs.DeleteKey("Colares.Forest1174");foreach(string n in new[]{"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Antônio","Francisca"})PlayerPrefs.DeleteKey("Colares.Dialogue1212."+n);PlayerPrefs.DeleteKey("Colares.StoryEvents1211");PlayerPrefs.DeleteKey("Colares.Archive68");var archive=FindFirstObjectByType<OptionalArchive68>();if(archive)archive.ResetArchive();PlayerPrefs.SetInt("Colares.Progress",0);PlayerPrefs.SetInt("Colares.Expansion19",0);PlayerPrefs.Save();Load();}
+  PlayerPrefs.DeleteKey("Colares.Documents150");PlayerPrefs.DeleteKey("colares.fieldarchive134");PlayerPrefs.DeleteKey("Colares.CheckpointScene");Objectives1201.ResetLog();PlayerPrefs.DeleteKey("Colares.Locations1213");PlayerPrefs.DeleteKey("Colares.Abandoned1192");PlayerPrefs.DeleteKey("Colares.Forest1174");foreach(string n in new[]{"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Antônio","Francisca","Joana Sales","Nilo Pires"})PlayerPrefs.DeleteKey("Colares.Dialogue1212."+n);PlayerPrefs.DeleteKey("Colares.StoryEvents1211");PlayerPrefs.DeleteKey("Colares.Archive68");var archive=FindFirstObjectByType<OptionalArchive68>();if(archive)archive.ResetArchive();PlayerPrefs.SetInt("Colares.Progress",0);PlayerPrefs.SetInt("Colares.Expansion19",0);PlayerPrefs.Save();Load();}
  void Load(){
   if(!investigation)investigation=FindFirstObjectByType<Investigation11>();
   if(investigation)investigation.LoadDocuments();
@@ -68,6 +70,7 @@ public sealed class Menu16 : MonoBehaviour {
  void Apply(){
  FreeExploration=free;
  PlayerPrefs.SetInt("Colares.FreeExploration",free?1:0);
+  PlayerPrefs.SetFloat("Colares.Grain",grain);PlayerPrefs.SetInt("Colares.Snap",snap?1:0);
   if(display)display.SetFilter(filter);
   PlayerPrefs.SetInt("Colares.Filter",filter);
   PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AmbientSound130.Store();Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
@@ -81,7 +84,7 @@ public sealed class Menu16 : MonoBehaviour {
  if(backdropTexture)GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),backdropTexture,ScaleMode.ScaleAndCrop);else Line(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.02f,.02f,.68f));
  if(pending!=0||confirmation!=0)Line(new Rect(0,0,Screen.width,Screen.height),new Color(.015f,.025f,.025f,pending!=0?1f:.7f));
  float factor=Mathf.Min(Screen.width/1280f,Screen.height/720f);GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*factor)/2,(Screen.height-720*factor)/2,0),Quaternion.identity,Vector3.one*factor);
- var ink=new Color(.88f,.85f,.73f);var muted=new Color(.64f,.66f,.57f);
+ var ink=new Color(.88f,.85f,.73f);var muted=new Color(.78f,.77f,.65f);
  GUI.color=Color.white;
  GUI.DrawTexture(new Rect(0,0,1040,720),gradient);Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,.15f));
  foreach(float x in new[]{30f,1250f})foreach(float y in new[]{30f,690f}){Line(new Rect(x==30?x:x-28,y,28,1),muted);Line(new Rect(x,y==30?y:y-28,1,28),muted);}
@@ -90,10 +93,14 @@ public sealed class Menu16 : MonoBehaviour {
  var year=new GUIStyle(label){fontSize=34,fontStyle=FontStyle.Bold};year.normal.textColor=ink;
  var button=new GUIStyle(GUI.skin.button){font=body,fontSize=22,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleLeft,padding=new RectOffset(12,8,4,4),border=new RectOffset(0,0,0,0)};
  button.normal.background=normal;button.hover.background=hover;button.active.background=active;button.normal.textColor=ink;button.hover.textColor=Color.white;button.active.textColor=Color.white;
- GUI.Label(new Rect(70,55,600,24),"OPERAÇÃO PRATO  /  ARQUIVO FICCIONAL",label);
+ GUI.Label(new Rect(70,55,600,24),"CADERNO DE CAMPO     /     MIGUEL ALMEIDA",label);
  GUI.Label(new Rect(70,80,650,110),"COLARES",title);GUI.Label(new Rect(75,page==1?174:132,400,50),"  1977",year);
  GUI.Label(new Rect(1000,55,240,60),page==2?"PAUSA":"OUTUBRO  /  1977",label);
- if(page==1){var stamp=new GUIStyle(label){fontSize=16,fontStyle=FontStyle.Bold};stamp.normal.textColor=new Color(.65f,.27f,.23f);GUI.Label(new Rect(420,60,250,25),"[ CONFIDENCIAL ]",stamp);}float y0=page==1?270:235;
+ if(page==1){var stamp=new GUIStyle(label){fontSize=16,fontStyle=FontStyle.Bold};stamp.normal.textColor=new Color(.65f,.27f,.23f);GUI.Label(new Rect(535,55,250,25),"[ FICÇÃO ]",stamp);}float y0=page==1?270:235;
+ if(page==1){
+  Line(new Rect(72,237,79,2),new Color(.86f,.55f,.28f));
+  GUI.Label(new Rect(167,225,525,28),"ILHA DE COLARES     •     PARÁ",label);
+ }
  if(page!=1){var sub=new GUIStyle(year){fontSize=28};GUI.Label(new Rect(70,180,900,48),page==2?"INVESTIGAÇÃO SUSPENSA":page==3?"CONFIGURAÇÕES DO SISTEMA":"CRÉDITOS",sub);}
  GUI.enabled=confirmation==0&&pending==0;GUILayout.BeginArea(new Rect(70,y0,page==3?740:610,390));scroll=GUILayout.BeginScrollView(scroll);
  if(page==1||page==2){
@@ -110,6 +117,11 @@ public sealed class Menu16 : MonoBehaviour {
  if(tab==0){
  GUILayout.Label("Tratamento de imagem",label);
  filter=GUILayout.Toolbar(filter,new[]{"PSX Original 1977","Pixel limpo","Nativo"},GUILayout.Height(34));
+ if(filter==0){
+  GUILayout.Label("Granulação analógica   "+Mathf.RoundToInt(grain*100)+"%",label);
+  grain=GUILayout.HorizontalSlider(grain,0,1);
+  snap=GUILayout.Toggle(snap,"Encaixe dos vértices na grade PSX");
+ }
  fullscreen=GUILayout.Toggle(fullscreen,"Tela cheia");GUILayout.Label("Qualidade: "+QualitySettings.names[QualitySettings.GetQualityLevel()],label);if(GUILayout.Button("Alternar qualidade",button))QualitySettings.SetQualityLevel((QualitySettings.GetQualityLevel()+1)%QualitySettings.names.Length,true);}
  if(tab==1)AmbientSound130.Controls(label);
  if(tab==2){GUILayout.Label("Sensibilidade: "+sensitivity.ToString("F2"),label);sensitivity=GUILayout.HorizontalSlider(sensitivity,.03f,.4f);GUILayout.Label("Movimento da câmera: "+Mathf.RoundToInt(motion*100)+"%",label);motion=GUILayout.HorizontalSlider(motion,0,1);}

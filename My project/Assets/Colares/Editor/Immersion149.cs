@@ -482,7 +482,7 @@ namespace Colares.EditorTools
                                 try{
                                     view.targetTexture=rt;view.Render();RenderTexture.active=rt;
                                     frame.ReadPixels(new Rect(0,0,1000,580),0,0);frame.Apply();
-                                    File.WriteAllBytes("QA/RC155-travessia.png",frame.EncodeToPNG());
+                                    File.WriteAllBytes("QA/Screenshots/TheLivingIsland/After/travessia.png",frame.EncodeToPNG());
                                 }finally{
                                     view.targetTexture=null;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);Object.Destroy(frame);
                                 }

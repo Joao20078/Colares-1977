@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC156.0 — The Living Island
+
+O teste da campanha automatiza a coleta e as conversas. Ainda falta percorrer a pé todas as rotas com um salvamento antigo, inclusive na chuva. Os testes dirigidos de fenômenos cobrem a seleção, a apresentação e o encerramento. O espaçamento de cada encontro em sessões longas ainda precisa de avaliação.
+
+Os oito moradores se deslocaram nos períodos de dia e noite. A navegação local pode desviar de uma varanda sem atingir o ponto exato. Conferir os desvios e as ondas em outras fases da travessia. A medição no Editor não comprova 60 FPS. O áudio tem sinal medido no Unity, ainda sem avaliação de escuta prolongada ou masterização.
+
 ## RC155.0 — World Reconstruction
 
 As imagens mostram os cascos ancorados e uma travessia. Ainda falta examinar todos os ângulos com chuva e verificar colisões manualmente nas varandas. As rotinas usam pontos de aproximação, sem navegação completa pelo interior das casas. A mata ainda contém copas repetidas da versão anterior. Faltam medições de CPU, GPU e memória em 1080p. As músicas continuam provisórias e há avisos de APIs antigas no Editor.

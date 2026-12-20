@@ -1,5 +1,11 @@
 # Estado
 
+## RC156.0 — The Living Island
+
+A cena integrada continua em `My project/Assets/Scenes/Colares_RC149.unity`. A partir da RC155 (`f4eaa1d4`), o percurso da venda à peixaria liga duas descobertas opcionais à história de Joana. Há oito moradores, cinco documentos complementares e 24 ocorrências ficcionais além da campanha. A estiva, as casas, os acessórios das canoas e a mata já estão salvos na cena.
+
+[Resultados e limites dos testes](My%20project/QA/RC156.md) · [Comparações locais](My%20project/QA/Screenshots/TheLivingIsland/Comparison/index.html)
+
 ## RC155.0 — World Reconstruction
 
 Base local `ed632243`. A cena integrada continua em `Assets/Scenes/Colares_RC149.unity`. A vila recebeu novas coberturas, interiores, estrada, trilhas, vegetação e estruturas de pesca. A investigação continua distribuída. Consulte a [galeria e os testes no Editor](My%20project/QA/RC155.md).
