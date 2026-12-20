@@ -7,7 +7,7 @@ public sealed class Menu16 : MonoBehaviour {
  public Investigation11 investigation;
  public Camera gameplay;
  int page=1,returnPage=1;
- float volume=1,scale=1;
+ float scale=1;
  bool fullscreen;
  int filter;
  RetroDisplay36 display;
@@ -25,19 +25,19 @@ public sealed class Menu16 : MonoBehaviour {
  void OnDestroy(){ReleaseBackdrop();foreach(var t in new[]{normal,hover,active,gradient})if(t)Destroy(t);if(heading)Destroy(heading);if(body)Destroy(body);if(tick)Destroy(tick);}
  void Awake(){
  free=FreeExploration=PlayerPrefs.GetInt("Colares.FreeExploration",0)!=0;
- menuAudio=gameObject.AddComponent<AudioSource>();menuAudio.playOnAwake=false;menuAudio.spatialBlend=0;menuAudio.ignoreListenerPause=true;menuAudio.volume=.18f;tick=AudioClip.Create("Archive navigation",1323,1,22050,false);var samples=new float[1323];for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=Mathf.Sin(t*680*2*Mathf.PI)*Mathf.Exp(-t*95)*.35f;}tick.SetData(samples,0);
+ menuAudio=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(menuAudio,AmbientSound130.Bus.Interface);menuAudio.playOnAwake=false;menuAudio.spatialBlend=0;menuAudio.ignoreListenerPause=true;menuAudio.volume=.18f;tick=AudioClip.Create("Archive navigation",1323,1,22050,false);var samples=new float[1323];for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=Mathf.Sin(t*680*2*Mathf.PI)*Mathf.Exp(-t*95)*.35f;}tick.SetData(samples,0);
  heading=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Arial Black","Arial"},64);body=Font.CreateDynamicFontFromOSFont(new[]{"Courier New","Consolas","Arial"},24);gradient=new Texture2D(128,1);for(int i=0;i<128;i++)gradient.SetPixel(i,0,new Color(.015f,.025f,.025f,.88f*Mathf.Pow(1-i/127f,1.6f)));gradient.Apply();normal=Pixel(Color.clear);hover=Pixel(new Color(.23f,.25f,.19f));active=Pixel(new Color(.35f,.30f,.19f));
  sensitivity=PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);motion=PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);
- volume=PlayerPrefs.GetFloat("Colares.Volume",.8f);scale=PlayerPrefs.GetFloat("Colares.Scale",1);
+ scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
  display=FindFirstObjectByType<RetroDisplay36>();
  fullscreen=PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)!=0;
- AudioListener.volume=volume;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
+ AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
  }
  void ReleaseBackdrop(){if(backdrop){backdrop.enabled=false;backdrop.targetTexture=null;Destroy(backdrop.gameObject);backdrop=null;}if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);backdropTexture=null;}}
  void UpdateBackdrop(){bool main=paused&&(page==1||((page==3||page==4)&&returnPage==1));if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.SolidColor;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(640,360,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
  menuClock+=Time.unscaledDeltaTime;float t=menuClock*.12f;backdrop.transform.position=new Vector3(8+Mathf.Sin(t)*3,3.5f,-22+Mathf.Cos(t)*2);backdrop.transform.LookAt(new Vector3(-8,2,12));}
- void Pause(){if(paused)return;paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+ void Pause(){if(paused)return;AmbientSound130.Play(AmbientSound130.Cue.Pause,AmbientSound130.Bus.Interface);paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
  void Resume(){if(!paused)return;var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}paused=false;page=0;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
  void Update(){var k=Keyboard.current;if(pending!=0){if(Time.unscaledTime>=startAt){int action=pending;pending=0;if(action==1)NewGame();else Load();}return;}if(confirmation!=0){if(k!=null&&k.escapeKey.wasPressedThisFrame)confirmation=0;keyboardSubmit=false;return;}if(previousPage!=page){selection=0;previousPage=page;}if(k!=null&&(page==1||page==2)){int count=page==1?5:6;if(k.upArrowKey.wasPressedThisFrame)selection=(selection+count-1)%count;if(k.downArrowKey.wasPressedThisFrame)selection=(selection+1)%count;if(k.enterKey.wasPressedThisFrame)keyboardSubmit=true;}else keyboardSubmit=false;if(k!=null&&k.escapeKey.wasPressedThisFrame){if(page==0){if(OptionalArchive68.ClosedFrame==Time.frameCount||FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||VillageDialogue10.ClosedFrame==Time.frameCount|| (investigation&&investigation.JournalOpen)||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;page=2;Pause();}else if(page==2)Resume();else if(page==3||page==4)page=returnPage;}}
  void LateUpdate(){if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(paused){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
@@ -67,10 +67,10 @@ public sealed class Menu16 : MonoBehaviour {
  PlayerPrefs.SetInt("Colares.FreeExploration",free?1:0);
   if(display)display.SetFilter(filter);
   PlayerPrefs.SetInt("Colares.Filter",filter);
-  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AudioListener.volume=volume;Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Volume",volume);PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
+  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AmbientSound130.Store();Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
  void OnDisable(){ReleaseBackdrop();Resume();}
  void Line(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
- bool MenuButton(string caption,GUIStyle style,int index){var rect=GUILayoutUtility.GetRect(new GUIContent(caption),style,GUILayout.Height(44),GUILayout.ExpandWidth(true));bool selected=selection==index;var ink=new Color(.88f,.85f,.73f);if(Event.current.type==EventType.MouseMove&&rect.Contains(Event.current.mousePosition))selection=index;if(selected&&Event.current.type==EventType.Repaint){Line(rect,new Color(.35f,.36f,.25f,.38f));Line(new Rect(rect.x,rect.y,2,rect.height),ink);Line(new Rect(rect.xMax-2,rect.y,2,rect.height),ink);Line(new Rect(rect.x,rect.y,12,1),ink);Line(new Rect(rect.xMax-12,rect.yMax-1,12,1),ink);}bool clicked=GUI.Button(rect,caption,style);if(selected&&keyboardSubmit&&GUI.enabled&&Event.current.type==EventType.Repaint){keyboardSubmit=false;clicked=true;}return clicked;}
+ bool MenuButton(string caption,GUIStyle style,int index){var rect=GUILayoutUtility.GetRect(new GUIContent(caption),style,GUILayout.Height(44),GUILayout.ExpandWidth(true));bool selected=selection==index;var ink=new Color(.88f,.85f,.73f);if(Event.current.type==EventType.MouseMove&&rect.Contains(Event.current.mousePosition))selection=index;if(selected&&Event.current.type==EventType.Repaint){Line(rect,new Color(.35f,.36f,.25f,.38f));Line(new Rect(rect.x,rect.y,2,rect.height),ink);Line(new Rect(rect.xMax-2,rect.y,2,rect.height),ink);Line(new Rect(rect.x,rect.y,12,1),ink);Line(new Rect(rect.xMax-12,rect.yMax-1,12,1),ink);}bool clicked=GUI.Button(rect,caption,style);if(selected&&keyboardSubmit&&GUI.enabled&&Event.current.type==EventType.Repaint){keyboardSubmit=false;clicked=true;}if(clicked)AmbientSound130.Play(AmbientSound130.Cue.Confirm,AmbientSound130.Bus.Interface);return clicked;}
  void OnGUI(){
  if(page==0)return;
  int depth=GUI.depth;GUI.depth=-10000;var matrix=GUI.matrix;var previous=GUI.color;
@@ -108,7 +108,7 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Label("Tratamento de imagem",label);
  filter=GUILayout.Toolbar(filter,new[]{"PSX Original 1977","Pixel limpo","Nativo"},GUILayout.Height(34));
  fullscreen=GUILayout.Toggle(fullscreen,"Tela cheia");GUILayout.Label("Qualidade: "+QualitySettings.names[QualitySettings.GetQualityLevel()],label);if(GUILayout.Button("Alternar qualidade",button))QualitySettings.SetQualityLevel((QualitySettings.GetQualityLevel()+1)%QualitySettings.names.Length,true);}
- if(tab==1){GUILayout.Label("Volume geral: "+Mathf.RoundToInt(volume*100)+"%",label);volume=GUILayout.HorizontalSlider(volume,0,1);}
+ if(tab==1)AmbientSound130.Controls(label);
  if(tab==2){GUILayout.Label("Sensibilidade: "+sensitivity.ToString("F2"),label);sensitivity=GUILayout.HorizontalSlider(sensitivity,.03f,.4f);GUILayout.Label("Movimento da câmera: "+Mathf.RoundToInt(motion*100)+"%",label);motion=GUILayout.HorizontalSlider(motion,0,1);}
  if(tab==3){
  free=GUILayout.Toggle(free,"Exploração livre");

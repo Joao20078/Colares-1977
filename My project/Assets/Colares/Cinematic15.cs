@@ -14,8 +14,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool playing,originalCamera,originalListener;
  int next,sequence;
  float elapsed; Vector3 smoothLook; Vector3 smoothPosition; bool shotInitialized;
- AudioSource narration;
- bool voicePaused,initialized;
+ public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
+ bool initialized;
  public bool Playing=>playing;
  float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Meu nome é Miguel Almeida. Sou jornalista.","Em outubro de 1977, começaram a chegar a Belém relatos de luzes estranhas no céu de Colares.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Decidi viajar até a ilha para conversar com os moradores e registrar seus depoimentos.","Naquela época, eu acreditava que encontraria uma explicação para tudo."};
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
@@ -26,19 +26,19 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!gameplay){enabled=false;return;}
  var o=new GameObject("Cinematic camera");o.transform.SetParent(transform,false);cinematic=o.AddComponent<Camera>();cinematic.CopyFrom(gameplay);cinematic.targetTexture=null;cinematic.enabled=false;
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
- narration=o.AddComponent<AudioSource>();narration.playOnAwake=false;narration.spatialBlend=0;
+
  }
  public void ResetStory(){Finish();next=0;initialized=false;}
  void Update(){
  if(!cinematic)return;
- if(Time.timeScale<=0){if(narration&&narration.isPlaying){narration.Pause();voicePaused=true;}return;}if(voicePaused){narration.UnPause();voicePaused=false;}
+ if(Time.timeScale<=0)return;
  if(!playing){int progress=investigation?investigation.collected:0;if(expansion)progress+=expansion.progress;if(Menu16.FreeExploration){
   while(next<thresholds.Length&&progress>=thresholds[next])next++;
   initialized=true;
   return;
  }
  if(!initialized){initialized=true;while(next+1<thresholds.Length&&progress>=thresholds[next+1])next++;}if(!InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&!OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!investigation||!investigation.JournalOpen)&&(!expansion||!expansion.JournalOpen)&&next<thresholds.Length&&progress>=thresholds[next])Begin(next++);return;}
- if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=12f||prologueTime>.5f&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
+ if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=10f||prologueTime>.5f&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
  var skip=Keyboard.current;if(skip!=null&&skip.escapeKey.wasPressedThisFrame){Finish();return;}
  elapsed+=Time.deltaTime;
  if(sequence==0){ArrivalShot();var input=Keyboard.current;if(elapsed>=duration||input!=null&&input.spaceKey.wasPressedThisFrame)Finish();return;}
@@ -82,7 +82,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  sequence=index;elapsed=0;prologue=index==0;prologueTime=0;shotInitialized=false;playing=true;duration=14;
- duration=index==0?14:index==8?24:index==7?18:14;
+ duration=index==0?12:index==8?24:index==7?18:14;
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
  var root=player?player.gameObject:gameplay.gameObject;
@@ -94,7 +94,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
  }
  void Finish(){
- if(!playing)return;playing=false;prologue=false;if(narration)narration.Stop();voicePaused=false;
+ if(!playing)return;playing=false;prologue=false;
  if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }

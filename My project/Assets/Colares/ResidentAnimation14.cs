@@ -4,6 +4,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  public Transform head,torso,leftKnee,rightKnee,leftElbow,rightElbow;
  public VillageResident10 resident;
  Vector3 previous,torsoPosition;
+ float stepDistance;
  float phase,blend,filteredSpeed,poseClock,talkBlend;
  float startStopLean,previousFilteredSpeed,settle,attention;
  float gesturePhase,turnBlend,alertBlend,idlePhase,individual; Phenomena12 phenomena; Quaternion previousFacing;
@@ -24,6 +25,13 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  void LateUpdate(){
  float dt=Time.deltaTime;if(dt<=0){previous=transform.position;previousFacing=transform.rotation;return;}
  Vector3 displacement=transform.position-previous;previous=transform.position;displacement.y=0;
+ if(displacement.sqrMagnitude<1)stepDistance+=displacement.magnitude;
+ if(stepDistance>.71f){
+  stepDistance=0;
+  var eye=InteractionFocus120.View();
+  if(eye&&(eye.transform.position-transform.position).sqrMagnitude<196)
+   AmbientSound130.Play(AmbientSound130.Cue.Step,AmbientSound130.Bus.Efeitos,transform.position,.32f,true);
+ }
  float speed=displacement.magnitude/dt;if(speed>8)speed=0;
  float poseDt=dt;poseClock+=dt;
  float turn=Quaternion.Angle(previousFacing,transform.rotation)/dt;float signed=Vector3.SignedAngle(previousFacing*Vector3.forward,transform.forward,Vector3.up)/dt;turnSigned=Mathf.Lerp(turnSigned,Mathf.Clamp(signed/120,-1,1),1-Mathf.Exp(-dt*7));previousFacing=transform.rotation;turnBlend=Mathf.Lerp(turnBlend,Mathf.Clamp01(turn/120),1-Mathf.Exp(-dt*7));bool social=resident&&(resident.RoutineState??"").StartsWith("Conversando com ");bool talking=resident&&(VillageDialogue10.Speaking==resident||social);gesturePhase+=dt*(1.2f+talkBlend+individual*.35f);talkBlend=Mathf.MoveTowards(talkBlend,talking?1:0,poseDt*3);alertBlend=Mathf.MoveTowards(alertBlend,(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active?1:0,dt*2);idlePhase+=dt*(.65f+individual*.4f);

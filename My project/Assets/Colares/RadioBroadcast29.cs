@@ -10,7 +10,7 @@ public sealed class RadioBroadcast29 : MonoBehaviour {
  void Awake(){
  voice=gameObject.AddComponent<AudioSource>();noise=gameObject.AddComponent<AudioSource>();
  foreach(var s in new[]{voice,noise}){s.playOnAwake=false;s.spatialBlend=1;s.minDistance=1;s.maxDistance=12;s.rolloffMode=AudioRolloffMode.Logarithmic;}
- voice.volume=.65f;noise.volume=.12f;noise.loop=true;noise.clip=staticNoise;
+ AmbientSound130.Route(voice,AmbientSound130.Bus.Ambiente);voice.volume=.65f;AmbientSound130.Route(noise,AmbientSound130.Bus.Fenomenos);noise.volume=.12f;noise.loop=true;noise.clip=staticNoise;
  filter=gameObject.AddComponent<AudioLowPassFilter>();filter.cutoffFrequency=3200;
  }
  public void Toggle(){powered=!powered;if(powered)Tune();else{voice.Stop();noise.Stop();}}

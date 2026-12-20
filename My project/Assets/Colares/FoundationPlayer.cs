@@ -57,7 +57,7 @@ namespace Colares {
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
    investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
-   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=45;torch.spotAngle=58;torch.innerSpotAngle=32;torch.intensity=8;torch.useColorTemperature=false;torch.color=new Color(1,.97f,.88f);torch.shadows=LightShadows.None;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
+   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=38;torch.spotAngle=64;torch.innerSpotAngle=25;torch.intensity=8;torch.useColorTemperature=false;torch.color=new Color(1,.86f,.68f);torch.shadows=LightShadows.None;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;photoArchive=photos;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
@@ -100,7 +100,10 @@ namespace Colares {
    var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
    if(VillageDialogue10.Speaking&&torch)torch.intensity=Mathf.Min(torch.intensity,1.5f);
    if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
-   if(torch&&k.lKey.wasPressedThisFrame)torch.enabled=!torch.enabled;
+   if(torch&&k.lKey.wasPressedThisFrame){
+    torch.enabled=!torch.enabled;
+    AmbientSound130.Play(AmbientSound130.Cue.Switch,AmbientSound130.Bus.Efeitos);
+   }
 
    bool externalMenu=menu!=null;
    if(!externalMenu&&k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
@@ -144,10 +147,12 @@ namespace Colares {
     float signal = Phenomena12.Interference;
     float dropout = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,signal));
     float pulse = Mathf.Pow(Mathf.Max(0,Mathf.Sin(Time.time*5.4f)),6);
-    float beam = torchTarget*(1-.68f*pulse*dropout);
+    float beam = torchTarget*(1-(AmbientSound130.ReduceFlashes?.12f:.58f)*pulse*dropout);
     torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * 18);
    }
-   if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest;torch.transform.localRotation=Quaternion.identity;}
+   if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest+new Vector3(.032f,-.026f,0);
+    float sway=cameraMotion*Mathf.Min(1,velocity.magnitude)*1.8f;
+    torch.transform.localRotation=Quaternion.Slerp(torch.transform.localRotation,Quaternion.Euler(1+sway*Mathf.Sin(Time.time*9),sway*Mathf.Sin(Time.time*4.5f),0),1-Mathf.Exp(-Time.deltaTime*12));}
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
    controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);

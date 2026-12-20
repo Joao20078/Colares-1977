@@ -18,7 +18,7 @@ public sealed class CanoeMotion25:MonoBehaviour {
   rubbing=AudioClip.Create("Amarra de canoa",samples.Length,1,rate,false);
   rubbing.SetData(samples,0);
   creak=gameObject.AddComponent<AudioSource>();
-  creak.clip=rubbing;creak.spatialBlend=1;creak.loop=true;creak.dopplerLevel=0;
+  AmbientSound130.Route(creak,AmbientSound130.Bus.Ambiente);creak.clip=rubbing;creak.spatialBlend=1;creak.loop=true;creak.dopplerLevel=0;
   creak.minDistance=2;creak.maxDistance=15;creak.rolloffMode=AudioRolloffMode.Linear;
   creak.volume=.29f;creak.pitch=1+Mathf.Sin(phase)*.11f;
   creak.time=Mathf.Repeat(phase,5);creak.Play();

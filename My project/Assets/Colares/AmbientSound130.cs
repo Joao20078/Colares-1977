@@ -1,16 +1,171 @@
 using UnityEngine;
+using UnityEngine.Audio;
 namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
+ public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Theme, Pause, Signal }
+ static AmbientSound130 current;
+ static AudioMixer mixer;
+ static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
+ static readonly string[] labels={"Geral","Música","Ambiente","Natureza","Efeitos","Fenômenos","Interface"};
+ static readonly float[] gains=new float[7];
+ static readonly float[] defaults={.85f,.6f,.85f,.9f,.8f,.75f,.8f};
+ static bool gentle;
+ public static bool ReduceFlashes {get;private set;}
+ readonly AudioSource[] voices=new AudioSource[6];
+ readonly AudioClip[] library=new AudioClip[16];
+ AudioSource music;
+ AudioReverbZone room;
+ Cinematic15 cinema;
+ float delay=2f,bed;
+ int serial;
+
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+ static void LoadMix(){
+  current=null;
+  mixer=Resources.Load<AudioMixer>("Colares151");
+  for(int i=0;i<groups.Length;i++){
+   var key=((Bus)i).ToString();
+   var matches=mixer?mixer.FindMatchingGroups(key):null;
+   groups[i]=matches!=null&&matches.Length>0?matches[0]:null;
+   if(!groups[i])Debug.LogError("Grupo de som ausente "+key);
+   gains[i]=Mathf.Clamp01(PlayerPrefs.GetFloat(i==0?"Colares.Volume":"Colares.Sound."+key,defaults[i]));
+  }
+  gentle=PlayerPrefs.GetInt("Colares.Soft",0)==1;
+  ReduceFlashes=PlayerPrefs.GetInt("Colares.NoFlash",0)==1;
+ }
+ public static void Route(AudioSource source,Bus bus){
+  if(source)source.outputAudioMixerGroup=groups[(int)bus];
+ }
+ public static bool SetMix(){
+  bool ok=mixer;
+  if(!mixer)return false;
+  for(int i=0;i<gains.Length;i++){
+   float gain=gains[i];
+   if(gentle&&(i==4||i==5))gain*=.48f;
+   ok&=mixer.SetFloat(((Bus)i).ToString(),gain>.0001f?20*Mathf.Log10(gain):-80);
+  }
+  return ok;
+ }
+ public static void Controls(GUIStyle label){
+  bool change=false;
+  for(int i=0;i<gains.Length;i++){
+   GUILayout.BeginHorizontal();
+   GUILayout.Label(labels[i]+"   "+Mathf.RoundToInt(gains[i]*100)+"%",label,GUILayout.Width(235));
+   float value=GUILayout.HorizontalSlider(gains[i],0,1,GUILayout.Width(350));
+   if(value!=gains[i]){gains[i]=value;change=true;}
+   GUILayout.EndHorizontal();
+  }
+  bool soft=GUILayout.Toggle(gentle,"Reduzir picos de efeitos e fenômenos");
+  change|=soft!=gentle;gentle=soft;
+  ReduceFlashes=GUILayout.Toggle(ReduceFlashes,"Reduzir clarões e oscilações");
+  if(GUILayout.Button("Restaurar volumes")){defaults.CopyTo(gains,0);gentle=false;change=true;}
+  if(change)SetMix();
+ }
+ public static void Store(){
+  for(int i=0;i<gains.Length;i++)
+   PlayerPrefs.SetFloat(i==0?"Colares.Volume":"Colares.Sound."+((Bus)i),gains[i]);
+  PlayerPrefs.SetInt("Colares.Soft",gentle?1:0);
+  PlayerPrefs.SetInt("Colares.NoFlash",ReduceFlashes?1:0);
+ }
+ static AudioClip Synthesize(Cue cue){
+  const int rate=22050;
+  float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,16,.32f,3.4f};
+  var data=new float[Mathf.RoundToInt(rate*lengths[(int)cue])];
+  var rng=new System.Random(1977+(int)cue);
+  float a=0,b=0;
+  for(int i=0;i<data.Length;i++){
+   float t=i/(float)rate, u=i/(float)data.Length;
+   float n=(float)rng.NextDouble()*2-1;
+   a+=.12f*(n-a);b+=.028f*(a-b);
+   float w=t*Mathf.PI*2;
+   float Pulse(float hz,float power)=>Mathf.Pow(Mathf.Max(0,Mathf.Sin(w*hz)),power);
+   float Ring(float hz)=>Mathf.Sin(w*hz);
+   float v=0;
+   switch(cue){
+    case Cue.Confirm:v=(Ring(440)+.6f*Ring(660))*Mathf.Exp(-22*t);break;
+    case Cue.Paper:v=(n-a)*(.32f+Pulse(7,3))+.7f*a;break;
+    case Cue.Switch:v=(n+Ring(1210))*Mathf.Exp(-90*t)+a*Pulse(14,8);break;
+    case Cue.Frog:v=Pulse(1.4f,3)*(.7f*Ring(188)+.3f*Ring(373))*(.7f+.3f*Ring(29));break;
+    case Cue.Bird:v=Pulse(2.7f,3)*Mathf.Sin(w*1660+68*Ring(3)+4*Ring(11));break;
+    case Cue.Bark:v=Pulse(1.85f,6)*(a*2+Mathf.Sin(w*245+18*Ring(4))*.58f+Ring(492)*.23f);break;
+    case Cue.Engine:v=(Ring(61)+.6f*Ring(124)+b*3)*(.55f+.22f*Ring(13));break;
+    case Cue.Pot:v=(Ring(713)+.4f*Ring(1209)+n*.16f)*Mathf.Exp(-12*(t%.43f));break;
+    case Cue.Chatter:v=0;for(int j=0;j<3;j++)v+=Pulse(2.25f+j*.39f,2)*(.4f*Mathf.Sin(w*(125+j*33)+3*Ring(4+j))+.29f*Ring(520+9*j)+a);break;
+    case Cue.Splash:v=(a*2+b*3+n*.13f)*(.5f+.4f*Ring(1.4f));break;
+    case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
+    case Cue.Grass:v=(n-a+1.6f*b)*(.35f+Pulse(6,2));break;
+    case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t);break;
+    case Cue.Theme:v=(Ring(73.5f)+Ring(110)*.55f+Ring(147.25f)*.4f)*.23f+Pulse(.25f,4)*.19f*Ring(220)+Pulse(.125f,6)*.18f*Ring(329.5f);break;
+    case Cue.Pause:v=Mathf.Sin(w*(360-430*t))*Mathf.Exp(-10*t);break;
+    case Cue.Signal:v=(Mathf.Sin(w*106+5*Ring(.7f))+.27f*Ring(317))*(.4f+.24f*Ring(7));break;
+   }
+   float env=cue==Cue.Theme?1:cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
+   data[i]=Mathf.Clamp(v*.34f*env,-.82f,.82f);
+  }
+  var sound=AudioClip.Create(cue.ToString(),data.Length,1,rate,false);
+  sound.SetData(data,0);return sound;
+ }
+ public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false){
+  if(!current)return;
+  foreach(var s in current.voices){
+   if(!s||s.isPlaying)continue;
+   s.clip=current.library[(int)cue];s.volume=gain;
+   s.spatialBlend=spatial?1:0;s.transform.position=position;
+   s.pitch=Random.Range(.91f,1.07f);s.ignoreListenerPause=bus==Bus.Interface;
+   Route(s,bus);s.Play();return;
+  }
+ }
+ void Prepare(){
+  current=this;
+  cinema=FindAnyObjectByType<Cinematic15>();
+  if(!SetMix())Debug.LogError("Parâmetros do mixer indisponíveis");
+  for(int i=0;i<library.Length;i++)library[i]=Synthesize((Cue)i);
+  for(int i=0;i<voices.Length;i++){
+   var g=new GameObject("Voz ambiental "+i);g.transform.SetParent(transform,false);
+   var s=voices[i]=g.AddComponent<AudioSource>();
+   s.minDistance=3;s.maxDistance=33;s.dopplerLevel=0;s.rolloffMode=AudioRolloffMode.Linear;s.playOnAwake=false;
+  }
+  music=Layer("Travessia",library[(int)Cue.Theme],Vector3.zero,false,1);
+  Route(music,Bus.Musica);music.ignoreListenerPause=true;music.priority=24;music.volume=.25f;bed=.25f;
+  var roomRoot=new GameObject("Interior");roomRoot.transform.SetParent(transform,false);
+  room=roomRoot.AddComponent<AudioReverbZone>();room.reverbPreset=AudioReverbPreset.Room;
+  room.minDistance=1;room.maxDistance=3;room.enabled=false;
+ }
+ void Soundscape(float dt,bool signal){
+  bool menu=Time.timeScale==0;
+  bool intro=cinema&&cinema.Playing;
+  bed=Mathf.MoveTowards(bed,menu?.36f:intro?.29f:signal?.09f:0,dt*.28f);
+  music.volume=bed;
+  room.enabled=indoor&&!menu;
+  if(room.enabled)room.transform.position=listener.position;
+  if(menu||signal||VillageDialogue10.Speaking)return;
+  delay-=dt;
+  if(delay>0)return;
+  delay=Random.Range(3.8f,8.6f);
+  var p=listener.position;
+  float side=(serial++%2==0?1:-1);
+  var pos=p+new Vector3(side*Random.Range(5,14),1,Random.Range(-10,10));
+  if(indoor){Play(serial%2==0?Cue.Creak:Cue.Pot,Bus.Ambiente,p+Vector3.right*side*2,.19f,true);return;}
+  if(p.x<-34){Play(serial%3==0?Cue.Engine:Cue.Splash,Bus.Ambiente,new Vector3(-57,0,p.z+8*side),.56f,true);return;}
+  if(Mathf.Abs(p.x)<20 && serial%2==0){
+   pos.x=side*10;
+   Play(serial%6==0?Cue.Bark:serial%6==2?Cue.Chatter:Cue.Pot,Bus.Ambiente,pos,.26f,true);
+  }else Play(weather&&weather.Daylight>.48f?Cue.Bird:Cue.Frog,Bus.Natureza,pos,.32f,true);
+ }
  AudioSource river,forest,wind,rainLayer,tension,canopy; float drift; AtmosphericWeather26 weather; AudioLowPassFilter[] filters; Phenomena12 phenomena; Transform listener; float nextCheck; bool indoor; AudioClip[] clips;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Boot(){if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<AmbientSound130>())new GameObject("RC130 Ambient Sound").AddComponent<AmbientSound130>();}
  void Start(){
+ Prepare();
  phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();clips=new[]{Make(0),Make(1),Make(2),Make(3),Make(4),Make(5)};
  river=Layer("River",clips[0],new Vector3(-65,1,-32),true,100);
  forest=Layer("Forest",clips[1],new Vector3(145,2,20),true,150);
  wind=Layer("Wind",clips[2],Vector3.zero,false,1);
  rainLayer=Layer("Rain texture",clips[3],Vector3.zero,false,1);tension=Layer("Atmospheric tone",clips[4],Vector3.zero,false,1);canopy=Layer("Canopy calls",clips[5],new Vector3(12,3,20),true,65);filters=GetComponentsInChildren<AudioLowPassFilter>();
+ Route(river,Bus.Natureza);Route(forest,Bus.Natureza);Route(wind,Bus.Natureza);
+ Route(rainLayer,Bus.Natureza);Route(tension,Bus.Fenomenos);Route(canopy,Bus.Natureza);
  }
  AudioSource Layer(string name,AudioClip clip,Vector3 pos,bool spatial,float range){
  var g=new GameObject(name);g.transform.SetParent(transform,false);g.transform.position=pos;var a=g.AddComponent<AudioSource>();a.clip=clip;a.loop=true;a.playOnAwake=false;a.spatialBlend=spatial?1:0;a.rolloffMode=AudioRolloffMode.Linear;a.minDistance=8;a.maxDistance=Mathf.Max(9,range);a.dopplerLevel=0;a.volume=0;g.AddComponent<AudioLowPassFilter>();a.Play();return a;
@@ -26,13 +181,16 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  void Update(){
  if(!river||!forest||!wind)return;
- if(!listener||!listener.gameObject.activeInHierarchy){var cam=Camera.main;if(cam)listener=cam.transform;else return;}
+ if(cinema&&cinema.Playing)listener=cinema.Ears;
+ else if(!listener||!listener.gameObject.activeInHierarchy||!listener.TryGetComponent<Camera>(out var eye)||!eye.enabled){
+  var cam=Camera.main;if(cam)listener=cam.transform;else return;
+ }
  if(Time.unscaledTime>=nextCheck){nextCheck=Time.unscaledTime+.5f;indoor=Physics.Raycast(listener.position,Vector3.up,4f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);}
  bool signal=(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
- float dt=Time.unscaledDeltaTime;drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .25f : 1f;quiet*=pause;
- river.volume=Mathf.Lerp(river.volume,.25f*inside*quiet,k);forest.volume=Mathf.Lerp(forest.volume,.19f*inside*quiet,k);wind.volume=Mathf.Lerp(wind.volume,.12f*inside*quiet*gust,k);
- float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.22f*inside*quiet,k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?900:18000,k);
+ float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
+ river.volume=Mathf.Lerp(river.volume,.25f*inside*quiet,k);forest.volume=Mathf.Lerp(forest.volume,.19f*inside*quiet,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
+ float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?900:18000,k);
  }
- void OnDestroy(){if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
+ void OnDestroy(){if(current==this)current=null;foreach(var c in library)if(c)Destroy(c);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }
 }
