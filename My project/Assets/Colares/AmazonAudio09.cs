@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 namespace Colares {
 public sealed class AmazonAudio09 : MonoBehaviour {
  public AudioClip forest,river,rain,step,thunder,signal;
@@ -82,7 +82,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
  nextEvent-=Time.deltaTime;
-  if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);var clip=wet>.6f?(climate?null:thunder):null;if(clip!=null&&tension<.2f)eventSource.PlayOneShot(clip,master*.65f);}
+  if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);if(wet>.6f&&!climate&&thunder)eventSource.PlayOneShot(thunder,master*.65f);}
  }
  void OnDestroy(){if(insectClip)Destroy(insectClip);if(roofClip)Destroy(roofClip);if(generatedWood)Destroy(generatedWood);if(generatedSoil)Destroy(generatedSoil);if(generatedMud)Destroy(generatedMud);}
 }

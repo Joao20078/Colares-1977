@@ -31,6 +31,16 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  case "Antonio":case "Antônio":intro="Se for seguir a trilha, passe a ponte antes de escurecer.";question="O que havia entre as árvores?";followup="Era a mesma luz que Bento viu?";followupAnswer="Não posso afirmar. Eu estava longe do cais e as árvores escondiam parte do brilho.";detail="Foi um brilho distante. Não consegui distinguir sua forma.";later="O que vi não prova que era a mesma luz do rio.";break;
  case "Francisca":intro="Vai levar isso tudo pro jornal? Tem gente aqui com medo de dar o nome.";question="Em quais relatos posso confiar?";followup="Como devo organizar o relatório?";followupAnswer="Separe testemunhos diretos, rumores e suas próprias observações. Deixe as dúvidas registradas.";detail="Bento fala do rio, Antônio da floresta. Não trate os dois relatos como se fossem iguais.";later="Escreva também aquilo que ainda não sabe.";break;
  }
+ if(progress>=8){
+  int id=Objectives1201.ResidentIndex(n.residentName);
+  string[] after={"Apaguei a lamparina pra enxergar melhor. Mesmo assim, vi o reflexo na água.",
+   "A janela estava fechada. Pode ter sido o vidro que fez a luz parecer duas.",
+   "Deixei o rádio desligado. Agora escuto até a chuva na casa do vizinho.",
+   "Levei o livro de volta à capela. Olhe a data e a letra de quem escreveu.",
+   "Lá da ponte eu só via as copas. Quem viu o rio foi o Bento.",
+   "Se for publicar, escreva que fui eu quem ouviu. Ver, eu não vi."};
+  if(id>=0&&id<after.Length)later=after[id];
+ }
  contextAnswer=later;
  switch(n.residentName){
  case "Seu Bento":contextAnswer=progress>=8?"Os papéis do distrito norte podem ter horários diferentes dos meus. Eu não tinha relógio comigo naquela noite.":"Eu estava recolhendo a rede. Não consegui medir quanto tempo durou o brilho.";break;
@@ -40,6 +50,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  case "Antonio":case "Antônio":contextAnswer=progress>=8?"Na trilha mais distante, a copa das árvores esconde quase todo o céu. Não pude acompanhar a direção do brilho.":"Eu estava voltando para casa. Não fui atrás do clarão.";break;
  case "Francisca":contextAnswer=progress>=8?"Seu relatório pode reconhecer que há relatos incompatíveis. Não precisa escolher uma explicação sem provas.":"Anote também as condições de visibilidade de cada testemunha.";break;
  }
+ if(progress<2&&n.residentName=="Dona Celina")intro="Tire a poeira da viagem, seu Miguel. O café acabou de coar.";
+ if(progress>3&&Objectives1201.ResidentIndex(n.residentName)==4)intro="Depois que escurece, até quem conhece o caminho erra a volta.";
  if(returningVisit)intro="Você voltou, Miguel. O que mais precisa esclarecer?";
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }

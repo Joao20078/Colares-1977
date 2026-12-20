@@ -5,6 +5,37 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  public VillageResident10 resident;
  Vector3 previous,torsoPosition;
  float stepDistance,castBlend,seatBlend,blinkTime;
+ Transform skirt;
+ Mesh cloth;
+ Vector3[] hanging,seated,folds;
+ float lastSeat;
+ LineRenderer fishingLine;
+ void OnDestroy(){if(cloth)Destroy(cloth);}
+ void Drape(float sit){
+  if(!skirt||Mathf.Abs(lastSeat-sit)<.001f)return;
+  if(!cloth){
+   cloth=skirt.GetComponent<MeshFilter>().mesh;
+   cloth.MarkDynamic();
+   hanging=cloth.vertices;
+   folds=new Vector3[hanging.Length];
+   seated=new Vector3[hanging.Length];
+   // Lay the upper fabric across the thighs and let the lower hem fall past the knees.
+   for(int i=0;i<hanging.Length;i++){
+    var q=hanging[i];
+    float a=Mathf.Atan2(q.x,q.z);
+    float x=Mathf.Sin(a),z=Mathf.Cos(a);
+    if(q.y>0)seated[i]=q;
+    else if(q.y>-.2f)seated[i]=new Vector3(x*.238f,.036f+.014f*z,.205f+z*.348f);
+    else{
+     float drop=Mathf.InverseLerp(-.414f,-.47f,q.y);
+     seated[i]=new Vector3(x*(.251f+drop*.022f),-.085f-drop*.19f,.218f+z*.365f);
+    }
+   }
+  }
+  lastSeat=sit;
+  for(int i=0;i<folds.Length;i++)folds[i]=Vector3.Lerp(hanging[i],seated[i],sit);
+  cloth.vertices=folds;cloth.RecalculateBounds();cloth.RecalculateNormals();
+ }
  Transform pole;Vector3 hipsLeft,hipsRight;
  Transform[] lids;
  float phase,blend,filteredSpeed,poseClock,talkBlend;
@@ -17,6 +48,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  static Quaternion Rest(Transform t){return t?t.localRotation:Quaternion.identity;}
  void Start(){
  previous=transform.position;previousFacing=transform.rotation;if(!resident)resident=GetComponent<VillageResident10>();
+ if(torso)skirt=torso.Find("Saia de algodão");
  if(head)lids=System.Array.FindAll(head.GetComponentsInChildren<Transform>(),t=>t.name=="Upper eyelid");
  if(resident&&resident.leftLeg&&resident.rightLeg){
   hipsLeft=resident.leftLeg.localPosition;hipsRight=resident.rightLeg.localPosition;
@@ -74,6 +106,12 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   }
  }
  if(pole){
+  if(!fishingLine){
+   fishingLine=pole.gameObject.AddComponent<LineRenderer>();
+   fishingLine.sharedMaterial=pole.GetComponent<MeshRenderer>().sharedMaterial;
+   fishingLine.widthMultiplier=.006f;fishingLine.positionCount=3;
+   fishingLine.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+  }
   castBlend=Mathf.MoveTowards(castBlend,activity=="Pescando"&&!talking&&alertBlend<.05f?1:0,dt*2);
   float pull=Mathf.Pow(Mathf.Max(0,Mathf.Sin(idlePhase*1.28f)),5);
   pole.gameObject.SetActive(castBlend>.04f);
@@ -82,10 +120,19 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(-46-14*pull,0,0),castBlend);
   resident.leftArm.localRotation=Quaternion.Slerp(resident.leftArm.localRotation,la*Quaternion.Euler(-46,32,10),castBlend);
   leftElbow.localRotation=Quaternion.Slerp(leftElbow.localRotation,le*Quaternion.Euler(-38,0,0),castBlend);
+  fishingLine.enabled=castBlend>.97f;
+  if(fishingLine.enabled){
+   var tip=pole.TransformPoint(new Vector3(0,-2.5f,.13f));
+   var surface=tip+transform.forward*.75f;
+   surface.y=-.23f;
+   fishingLine.SetPosition(0,tip);fishingLine.SetPosition(1,(tip+surface)*.5f-Vector3.up*.12f);
+   fishingLine.SetPosition(2,surface);
+  }
  }
  if(resident&&resident.leftLeg&&resident.rightLeg&&leftKnee&&rightKnee){
   seatBlend=Mathf.MoveTowards(seatBlend,resident.AtSeat&&activity=="Sentada"&&!talking&&alertBlend<.1f?1:0,dt*1.55f);
   float seat=Mathf.SmoothStep(0,1,seatBlend);
+  Drape(seat);
   Vector3 sit=Vector3.down*.412f*seat;
   resident.leftLeg.localPosition=hipsLeft+sit;resident.rightLeg.localPosition=hipsRight+sit;
   if(seat>0){

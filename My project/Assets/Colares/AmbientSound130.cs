@@ -108,7 +108,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   sound.SetData(data,0);return sound;
  }
  public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false){
-  if(!current)return;
+  if(!current||!current.isActiveAndEnabled)return;
   foreach(var s in current.voices){
    if(!s||s.isPlaying)continue;
    s.clip=current.library[(int)cue];s.volume=gain;

@@ -10,7 +10,8 @@ CBUFFER_START(UnityPerMaterial)
 float4 _Deep,_Shallow,_Moon;
 CBUFFER_END
 float4x4 _WorldToCanoe[8];
-float _CanoeCutCount;
+float _CanoeCutCount, _ColaresDay;
+float4 _ColaresGlimmer;
 struct A {float4 positionOS:POSITION;};
 struct V {float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;float fog:TEXCOORD1;};
 V vert(A a){V o; o.world=TransformObjectToWorld(a.positionOS.xyz);o.world.y+=.035*sin(o.world.x*1.3+_Time.y*1.1)+.025*sin(o.world.z*2.1-_Time.y*.8);o.positionCS=TransformWorldToHClip(o.world);o.fog=ComputeFogFactor(o.positionCS.z);return o;}
@@ -35,6 +36,12 @@ float fine=sin(dot(p,float2(7.1,3.4))+t*2.3)*sin(dot(p,float2(2.2,-5.7))-t*1.4);
 float3 col=lerp(_Deep.rgb,_Shallow.rgb,.18+ripple*.18+fres*.5)+_Moon.rgb*sparkle*.45;
 float shimmer=.72+.28*fine;
 col+=_Moon.rgb*pow(saturate(sparkle),.35)*.13*shimmer;
+float dusk=saturate(1-abs(_ColaresDay-.52)*2.1);
+float3 surface=lerp(float3(.17,.28,.29),float3(.35,.17,.09),dusk);
+col+=surface*(.37+.28*ripple+fres*.75)*_ColaresDay;
+float3 toSignal=_ColaresGlimmer.xyz-i.world;
+float spec=saturate(dot(reflect(-view,n),normalize(toSignal+float3(0,.001,0))));
+col+=float3(.18,.56,.52)*_ColaresGlimmer.w*pow(spec,36)*(.65+.35*fine);
 col+=float3(.013,.019,.018)*fres*ripple;return half4(MixFog(col,i.fog),1);
 }
 ENDHLSL } } }

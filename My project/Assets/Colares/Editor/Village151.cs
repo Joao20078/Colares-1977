@@ -121,7 +121,7 @@ namespace Colares.EditorTools
   public static void Refine()
   {
    var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
-   var cast=Object.FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);
+   var cast=Object.FindObjectsByType<VillageResident10>();
    foreach(var actor in cast)Features(actor);
    AssetDatabase.SaveAssets();
    if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
@@ -298,10 +298,27 @@ namespace Colares.EditorTools
     Object.DestroyImmediate(cam.gameObject);Object.DestroyImmediate(lamp.gameObject);
    }
   }
+  public static void Foliage()
+  {
+   var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
+   var shader=Shader.Find("Colares/Folhagem151");
+   if(!shader||!shader.isSupported)throw new InvalidDataException("Folhagem");
+   var material=Asset(new Material(shader){name="Bananeira",enableInstancing=true},"Bananeira");
+   var leaves=GameObject.Find("Vida ribeirinha 151").GetComponentsInChildren<MeshRenderer>()
+     .Where(r=>r.name=="Folhas").ToArray();
+   if(leaves.Length==0)throw new InvalidDataException("Bananeiras");
+   foreach(var r in leaves)r.sharedMaterial=material;
+   // The windowed sky already draws the moon at the reflection vector.
+   var old=GameObject.Find("Moon disc");
+   if(old)old.GetComponent<Renderer>().enabled=false;
+   AssetDatabase.SaveAssets();
+   if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+   Reconstruction150.Audit();
+  }
   public static void Stations()
   {
    var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
-   var cast=Object.FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);
+   var cast=Object.FindObjectsByType<VillageResident10>();
    var wood=Mat(GameObject.Find("Casa 0/RC06 Interior/Dining table/Top").transform);
    foreach(var actor in cast){
     int id=Objectives1201.ResidentIndex(actor.residentName);
@@ -340,7 +357,7 @@ namespace Colares.EditorTools
   public static void Apply()
   {
    var scene=EditorSceneManager.OpenScene(Immersion149.Destination);
-   var cast=Object.FindObjectsByType<VillageResident10>(FindObjectsSortMode.None);
+   var cast=Object.FindObjectsByType<VillageResident10>();
    if(cast.Length!=6||GameObject.Find("Vida ribeirinha 151"))throw new InvalidDataException("Verifique a versão da cena");
    Portrait(cast,"antes");
    foreach(var actor in cast){Dress(actor);Features(actor);}

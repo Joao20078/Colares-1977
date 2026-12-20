@@ -25,10 +25,22 @@ public sealed class Notebook107:MonoBehaviour {
   GUILayout.BeginArea(new Rect(rect.x+22,rect.y+16,w-44,h-32));
   GUILayout.Label($"CADERNO DE MIGUEL    /    {investigation.Total} de {investigation.Length} registros",ink);
   GUILayout.Label("Narrativa ficcional   •   Colares, 1977");
-  int section=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Documentos","Depoimentos"});
+  int section=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Documentos","Depoimentos","Ocorrências"});
   if(section!=tab){tab=section;selected=-1;scroll=Vector2.zero;}
   scroll=GUILayout.BeginScrollView(scroll);
-  if(tab==2){
+  if(tab==4){
+   GUILayout.Label("Anotações de Miguel  •  Ficção",ink);
+   int seen=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
+   if(seen==0)GUILayout.Label("Ainda não presenciei os fenômenos descritos pelos moradores.",ink);
+   for(int i=0;i<Phenomena12.Notes.Length;i++)
+    if((seen&(1<<i))!=0)GUILayout.Label(Phenomena12.Notes[i],ink);
+   GUILayout.Space(14);
+   if(investigation)for(int id=0;id<investigation.Length;id++){
+    if(investigation.Has(id))continue;
+    GUILayout.Label("Próxima visita sugerida",ink);
+    GUILayout.Label(investigation.Place(id),ink);break;
+   }
+  }else if(tab==2){
    if(investigation.Total==0)GUILayout.Label("Vou deixar a mala na primeira casa à esquerda e perguntar pelo pescador.",ink);
    for(int id=0;id<investigation.Length;id++){
     if(!investigation.Has(id))continue;

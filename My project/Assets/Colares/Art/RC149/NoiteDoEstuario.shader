@@ -33,6 +33,7 @@ Shader "Colares/Noite do estuario"
                 return lerp(lerp(Hash(i),Hash(i+float2(1,0)),uv.x),
                             lerp(Hash(i+float2(0,1)),Hash(i+1),uv.x),uv.y);
             }
+            float _ColaresDay;
             half4 Frag(Output i) : SV_Target
             {
                 float3 ray = normalize(i.direction);
@@ -46,7 +47,13 @@ Shader "Colares/Noite do estuario"
                 sky += star*altitude*(1-clouds)*.28;
                 float alignment = saturate(dot(ray,normalize(float3(-.4,.34,.6))));
                 sky += float3(.58,.68,.72)*(smoothstep(.99980,.99992,alignment)+.08*pow(alignment,85));
-                return half4(lerp(sky, float3(.018,.030,.041), clouds*.64),1);
+                float dusk=saturate(1-abs(_ColaresDay-.52)*2.1);
+                float3 horizon=lerp(float3(.41,.55,.58),float3(.85,.34,.12),dusk);
+                float3 zenith=lerp(float3(.10,.24,.39),float3(.09,.06,.15),dusk);
+                float3 daylight=lerp(horizon,zenith,sqrt(altitude));
+                daylight+=float3(1,.71,.39)*(.96*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
+                daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.18,.18),dusk),clouds*.68);
+                return half4(lerp(lerp(sky,float3(.018,.030,.041),clouds*.64),daylight,smoothstep(0,.88,_ColaresDay)),1);
             }
             ENDHLSL
         }

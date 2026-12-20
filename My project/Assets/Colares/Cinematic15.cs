@@ -17,7 +17,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
  bool initialized;
  public bool Playing=>playing;
- float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Meu nome é Miguel Almeida. Sou jornalista.","Em outubro de 1977, começaram a chegar a Belém relatos de luzes estranhas no céu de Colares.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Decidi viajar até a ilha para conversar com os moradores e registrar seus depoimentos.","Naquela época, eu acreditava que encontraria uma explicação para tudo."};
+ public static int ClosedFrame {get;private set;}=-1;
+ float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Sou Miguel Almeida, jornalista. Esta é uma história de ficção.","Em outubro de 1977, começaram a chegar a Belém relatos de luzes estranhas no céu de Colares.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Decidi viajar até a ilha para conversar com os moradores e registrar seus depoimentos.","Naquela época, eu acreditava que encontraria uma explicação para tudo."};
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
  readonly string[] captions={"COLARES, PARÁ | 1977\nMiguel Almeida chega para investigar relatos incomuns.","Os depoimentos apontam para algo sobre o rio.","Um ruído curto interrompe a transmissão.","Do trapiche, a margem oposta desaparece na névoa.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório.","O relatório foi concluído. A origem dos fenômenos permanece em aberto."};
@@ -66,11 +67,11 @@ public sealed class Cinematic15 : MonoBehaviour {
  Vector3 pos=Vector3.Lerp(new Vector3(-86,2.1f,-42),new Vector3(-70,2.1f,-36),t);
  pos.y+=Mathf.Sin(elapsed*1.8f)*.065f;
  cinematic.transform.position=pos;
- cinematic.transform.rotation=Quaternion.LookRotation(new Vector3(-53,2.4f,-30)-pos)*Quaternion.Euler(Mathf.Sin(elapsed*1.3f)*.5f,0,Mathf.Sin(elapsed*1.1f)*.8f);
+ cinematic.transform.rotation=Quaternion.LookRotation(new Vector3(-58,1.65f,-32)-pos)*Quaternion.Euler(Mathf.Sin(elapsed*1.3f)*.5f,0,Mathf.Sin(elapsed*1.1f)*.8f);
  }else{
  float t=Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-half)/half));
  Vector3 end=gameplay.transform.position;
- Vector3 start=new Vector3(-48,2.2f,-25);
+ Vector3 start=new Vector3(-46,2.1f,-32);
  Vector3 pos=Vector3.Lerp(start,end,t);
  if(Physics.Linecast(start,pos,out RaycastHit hit,~0,QueryTriggerInteraction.Ignore))pos=hit.point-(pos-start).normalized*.3f;
  cinematic.transform.position=pos;
@@ -94,7 +95,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
  }
  void Finish(){
- if(!playing)return;playing=false;prologue=false;
+ if(!playing)return;ClosedFrame=Time.frameCount;playing=false;prologue=false;
  if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }
