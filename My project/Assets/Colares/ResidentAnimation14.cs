@@ -18,7 +18,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  if(resident){ll=Rest(resident.leftLeg);rl=Rest(resident.rightLeg);la=Rest(resident.leftArm);ra=Rest(resident.rightArm);}
  lk=Rest(leftKnee);rk=Rest(rightKnee);le=Rest(leftElbow);re=Rest(rightElbow);
  phase=Mathf.Repeat(transform.position.z*.37f,Mathf.PI*2);individual=Mathf.Repeat(transform.position.z*.137f+transform.position.x*.31f,1f);phenomena=FindFirstObjectByType<Phenomena12>();
- string key=resident?(resident.residentName??"").ToLowerInvariant():"";if(key.Contains("bento")){stride=.77f;cadence=.85f;posture=5;gestureGain=.7f;}else if(key.Contains("celina")){stride=.83f;cadence=.92f;posture=3;dominant=-1;}else if(key.Contains("raimundo")){stride=1.08f;gestureGain=1.2f;}else if(key.Contains("luzia")){cadence=1.12f;stride=.9f;dominant=-1;}else if(key.Contains("francisca")){stride=.8f;posture=4;gestureGain=.8f;}
+ string key=resident?(resident.residentName??"").ToLowerInvariant():"";if(key.Contains("bento")){stride=.77f;cadence=.85f;posture=5;gestureGain=.7f;}else if(key.Contains("celina")){stride=.83f;cadence=.92f;posture=3;dominant=-1;}else if(key.Contains("raimundo")){stride=1.08f;gestureGain=1.2f;}else if(key.Contains("luzia")){cadence=1.12f;stride=.9f;dominant=-1;}else if(key.Contains("antonio")||key.Contains("antônio")){cadence=.93f;stride=1.12f;gestureGain=.82f;dominant=-1;}else if(key.Contains("francisca")){stride=.8f;posture=4;gestureGain=.8f;}
  }
  static void Pose(Transform t,Quaternion rest,float x,float y=0,float z=0){if(t)t.localRotation=rest*Quaternion.Euler(x,y,z);}
  void LateUpdate(){
@@ -44,6 +44,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
  if(cam){Vector3 delta=cam.transform.position-head.position;if(delta.sqrMagnitude<(talkBlend>.1f?25:16)){Vector3 d=transform.InverseTransformDirection(delta);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;if(Mathf.Abs(yaw)<100){float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-18,18),Mathf.Clamp(yaw,-55,55),0);target=Quaternion.Slerp(headRest,target,Mathf.Lerp(.65f,1f,attention));}}}
  if(phenomena&&phenomena.SignalActive&&phenomena.apparition&&!talking){var d=transform.InverseTransformDirection(phenomena.apparition.position-head.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-25,20),Mathf.Clamp(yaw,-55,55),0);}
+ if(talking){float nod=Mathf.Max(0,Mathf.Sin(gesturePhase*.73f+individual*4));target*=Quaternion.Euler(5f*nod*nod*nod*talkBlend,0,dominant*1.8f*talkBlend);}
  head.localRotation=Quaternion.Slerp(head.localRotation,target,1-Mathf.Exp(-poseDt*5));}
  }
 }

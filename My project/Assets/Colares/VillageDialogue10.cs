@@ -12,7 +12,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  float reveal;
  bool choosing;
  int choice;
- void Close(){Speaking=null;lines=null;choosing=false;}
+ public static int ClosedFrame {get;private set;}=-1;
+ void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=false;}
  void OnDisable(){Close();if(overlay)overlay.gameObject.SetActive(false);}
  string question="O que você viu?",followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
