@@ -17,6 +17,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
  bool initialized;
  public bool Playing=>playing;
+ public int ActiveSequence=>playing?sequence:-1;
  public static int ClosedFrame {get;private set;}=-1;
  float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Sou Miguel Almeida, jornalista. Esta é uma história de ficção.","Em outubro de 1977, começaram a chegar a Belém relatos de luzes estranhas no céu de Colares.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Decidi viajar até a ilha para conversar com os moradores e registrar seus depoimentos.","Naquela época, eu acreditava que encontraria uma explicação para tudo."};
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};

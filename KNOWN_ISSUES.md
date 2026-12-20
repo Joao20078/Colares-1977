@@ -1,4 +1,8 @@
 # Problemas conhecidos
+## RC152.0 — Original Soundtrack & Dynamic Music
+
+As dez faixas são guias instrumentais originais de 24 a 40 segundos. A composição final, a gravação, a revisão de emendas dos loops e a masterização ficam para produção externa. A validação digital no Editor não inclui escuta nos alto-falantes do usuário nem a duração completa de uma campanha.
+
 ## RC151.0 — Total Immersion Overhaul
 
 - A medição no Editor observa a saída digital. Seleção do dispositivo, mixagem do Windows, caixas de som e fones dependem da máquina. Se necessário, confira o volume geral e os grupos de áudio no menu e aplique as alterações. O teste offline que usa o relógio do jogo não é válido com o tempo pausado.

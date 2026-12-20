@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Theme, Pause, Signal }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -14,11 +14,11 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static bool gentle;
  public static bool ReduceFlashes {get;private set;}
  readonly AudioSource[] voices=new AudioSource[6];
- readonly AudioClip[] library=new AudioClip[16];
- AudioSource music;
+ readonly AudioClip[] library=new AudioClip[15];
+
  AudioReverbZone room;
  Cinematic15 cinema;
- float delay=2f,bed;
+ float delay=2f;
  int serial;
 
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -30,8 +30,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
    var matches=mixer?mixer.FindMatchingGroups(key):null;
    groups[i]=matches!=null&&matches.Length>0?matches[0]:null;
    if(!groups[i])Debug.LogError("Grupo de som ausente "+key);
-   gains[i]=Mathf.Clamp01(PlayerPrefs.GetFloat(i==0?"Colares.Volume":"Colares.Sound."+key,defaults[i]));
   }
+  ReadLevels("Colares.");
   gentle=PlayerPrefs.GetInt("Colares.Soft",0)==1;
   ReduceFlashes=PlayerPrefs.GetInt("Colares.NoFlash",0)==1;
  }
@@ -63,15 +63,21 @@ public sealed class AmbientSound130 : MonoBehaviour {
   if(GUILayout.Button("Restaurar volumes")){defaults.CopyTo(gains,0);gentle=false;change=true;}
   if(change)SetMix();
  }
+ static string LevelKey(string prefix,int i)=>prefix+(i==0?"Volume":"Sound."+(Bus)i);
+ static void ReadLevels(string prefix){
+  for(int i=0;i<gains.Length;i++)gains[i]=Mathf.Clamp01(PlayerPrefs.GetFloat(LevelKey(prefix,i),defaults[i]));
+ }
+ static void WriteLevels(string prefix){
+  for(int i=0;i<gains.Length;i++)PlayerPrefs.SetFloat(LevelKey(prefix,i),gains[i]);
+ }
  public static void Store(){
-  for(int i=0;i<gains.Length;i++)
-   PlayerPrefs.SetFloat(i==0?"Colares.Volume":"Colares.Sound."+((Bus)i),gains[i]);
+  WriteLevels("Colares.");
   PlayerPrefs.SetInt("Colares.Soft",gentle?1:0);
   PlayerPrefs.SetInt("Colares.NoFlash",ReduceFlashes?1:0);
  }
  static AudioClip Synthesize(Cue cue){
   const int rate=22050;
-  float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,16,.32f,3.4f};
+  float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f};
   var data=new float[Mathf.RoundToInt(rate*lengths[(int)cue])];
   var rng=new System.Random(1977+(int)cue);
   float a=0,b=0;
@@ -97,11 +103,11 @@ public sealed class AmbientSound130 : MonoBehaviour {
     case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
     case Cue.Grass:v=(n-a+1.6f*b)*(.35f+Pulse(6,2));break;
     case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t);break;
-    case Cue.Theme:v=(Ring(73.5f)+Ring(110)*.55f+Ring(147.25f)*.4f)*.23f+Pulse(.25f,4)*.19f*Ring(220)+Pulse(.125f,6)*.18f*Ring(329.5f);break;
+
     case Cue.Pause:v=Mathf.Sin(w*(360-430*t))*Mathf.Exp(-10*t);break;
     case Cue.Signal:v=(Mathf.Sin(w*106+5*Ring(.7f))+.27f*Ring(317))*(.4f+.24f*Ring(7));break;
    }
-   float env=cue==Cue.Theme?1:cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
+   float env=cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
    data[i]=Mathf.Clamp(v*.34f*env,-.82f,.82f);
   }
   var sound=AudioClip.Create(cue.ToString(),data.Length,1,rate,false);
@@ -127,17 +133,17 @@ public sealed class AmbientSound130 : MonoBehaviour {
    var s=voices[i]=g.AddComponent<AudioSource>();
    s.minDistance=3;s.maxDistance=33;s.dopplerLevel=0;s.rolloffMode=AudioRolloffMode.Linear;s.playOnAwake=false;
   }
-  music=Layer("Travessia",library[(int)Cue.Theme],Vector3.zero,false,1);
-  Route(music,Bus.Musica);music.ignoreListenerPause=true;music.priority=24;music.volume=.25f;bed=.25f;
+  if(!GetComponent<DynamicMusic>())gameObject.AddComponent<DynamicMusic>();
+
   var roomRoot=new GameObject("Interior");roomRoot.transform.SetParent(transform,false);
   room=roomRoot.AddComponent<AudioReverbZone>();room.reverbPreset=AudioReverbPreset.Room;
   room.minDistance=1;room.maxDistance=3;room.enabled=false;
  }
  void Soundscape(float dt,bool signal){
   bool menu=Time.timeScale==0;
-  bool intro=cinema&&cinema.Playing;
-  bed=Mathf.MoveTowards(bed,menu?.36f:intro?.29f:signal?.09f:0,dt*.28f);
-  music.volume=bed;
+
+
+
   room.enabled=indoor&&!menu;
   if(room.enabled)room.transform.position=listener.position;
   if(menu||signal||VillageDialogue10.Speaking)return;

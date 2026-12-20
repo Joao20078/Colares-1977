@@ -1,5 +1,12 @@
 # Changelog
 
+## RC152.0 — Original Soundtrack & Dynamic Music
+
+- Dez composições instrumentais sintetizadas originais servem de guia para a futura produção externa. O tema único da RC151 foi substituído e os bancos de ambiente e efeitos foram mantidos.
+- O diretor musical acompanha a tela inicial, a introdução, o horário narrativo, a investigação, o suspense, as aparições, o clímax e o epílogo. Duas fontes fazem as transições, com atenuação durante conversas e eventos e pausas musicais na exploração.
+- O controle Música usa o mixer e a preferência da RC151. A pausa mantém o ponto de reprodução. A pasta Finais tem prioridade sobre as guias com o mesmo número.
+- [Catálogo das faixas e instruções de substituição](My%20project/QA/RC152-music.md).
+
 ## RC151.0 — Total Immersion Overhaul
 
 - O menu recebe música original, floresta e chuva. A pausa reduz a atividade da vila e conserva a ambiência. O mixer Colares151 separa volume geral, música, ambiente, natureza, efeitos, fenômenos e interface. As preferências incluem redução de picos e clarões.

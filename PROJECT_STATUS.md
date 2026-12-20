@@ -1,5 +1,11 @@
 # Estado
 
+## RC152.0 — Original Soundtrack & Dynamic Music
+
+A cena e as referências da RC151.0 permanecem em uso. O gerenciador de ambiente instala `DynamicMusic` uma vez ao iniciar. As dez guias estéreo em Ogg Vorbis ficam em `Assets/Colares/Audio/Music/Resources/ColaresOST/Provisorias`, com importação comprimida em memória. A pasta paralela `Finais` recebe a produção externa por número. [Catálogo e prévia](My%20project/QA/RC152-music.md).
+
+O volume musical continua independente em Configurações de áudio. A música usa duas fontes 2D sem reverberação de interior. As fontes de ambiente e de efeitos mantêm seus grupos. A versão foi preparada só para o Editor, sem geração de executável.
+
 ## RC151.0 — Total Immersion Overhaul
 
 A branch `codex/world-narrative-reconstruction` parte da revisão `dda2915`. As ferramentas, capturas e verificações da etapa anterior usavam RC150. A próxima etapa recebeu RC151.0. O campo genérico de versão do Player permaneceu em 0.1.0 para preservar alterações locais em ProjectSettings. A cena é `My project/Assets/Scenes/Colares_RC149.unity` na Unity 6000.6.11f1 com URP 17.6.0. Abra a cena salva sem reaplicar geradores.

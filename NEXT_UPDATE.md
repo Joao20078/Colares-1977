@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Após a RC152.0
+
+Comparar os níveis musicais com a chuva, o rádio e a voz ambiente sem palavras em sessões longas. Revisar a duração dos intervalos de silêncio e as transições perto do clímax. Ao receber cada master, seguir o [catálogo de integração](My%20project/QA/RC152-music.md), verificar a emenda e executar novamente o teste de áudio no Editor.
+
 ## Após a RC151.0
 
 Conferir o volume no dispositivo Windows e comparar a transição da rua para dentro da primeira casa nas duas modalidades. Verificar se os sete níveis se mantêm após sair do Editor e entrar de novo. Seguir da primeira conversa com Bento até quatro descobertas e observar a mudança de luz sem forçar os estados. Conferir os registros de fenômenos depois de salvar e carregar. Revisar o contato das mãos e dos pés na pesca e no banco do posto, a travessia noturna sob chuva e a aproximação das canoas. Fazer medições no Profiler do Editor, sem gerar executável.

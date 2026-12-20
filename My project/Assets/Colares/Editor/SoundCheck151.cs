@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Object=UnityEngine.Object;
+using Track=Colares.DynamicMusic.Track;
 
 namespace Colares.EditorTools
 {
@@ -74,13 +75,122 @@ namespace Colares.EditorTools
                 Object.Destroy(photo);Object.Destroy(view.gameObject);
             }
         }
+        // Isolate the score after the integrated scene checks. Drive the same envelopes
+        // at fixed intervals so the tests don't depend on Editor frame rate.
+        static int step, ticks, positionBeforePause;
+        static AudioSource[] players;
+        static System.Action<Track,bool,bool,bool,float> mix;
+        static double settle;
+        static float strongest;
+        static readonly Track[] sequence = {
+            Track.Menu, Track.Arrival, Track.Day, Track.Investigation, Track.Night,
+            Track.Suspense, Track.Incident, Track.Lights, Track.Climax, Track.Ending,
+            Track.Silence, Track.Day, Track.Night, Track.Day
+        };
+
+        static void CheckStoredLevels()
+        {
+            const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+            var audio=typeof(AmbientSound130);
+            var levels=(float[])audio.GetField("gains",flags).GetValue(null);
+            var saved=(float[])levels.Clone();
+            var prefix="QA.Music."+Guid.NewGuid().ToString("N")+".";
+            int music=(int)AmbientSound130.Bus.Musica;
+            try
+            {
+                levels[music]=.31f;
+                audio.GetMethod("WriteLevels",flags).Invoke(null,new object[]{prefix});
+                PlayerPrefs.Save();
+                levels[music]=1;
+                audio.GetMethod("ReadLevels",flags).Invoke(null,new object[]{prefix});
+                if(!Mathf.Approximately(levels[music],.31f)||!Mathf.Approximately(PlayerPrefs.GetFloat(prefix+"Sound.Musica"),.31f))
+                    throw new InvalidDataException("Preferência musical");
+                for(int i=0;i<levels.Length;i++)
+                    if(i!=music&&levels[i]!=saved[i])throw new InvalidDataException("Volumes vinculados");
+                Debug.Log("RC152 volume musical persistido e recuperado com chave isolada");
+            }
+            finally
+            {
+                saved.CopyTo(levels,0);
+                for(int i=0;i<levels.Length;i++)
+                    PlayerPrefs.DeleteKey(prefix+(i==0?"Volume":"Sound."+(AmbientSound130.Bus)i));
+                PlayerPrefs.Save();
+                AmbientSound130.SetMix();
+            }
+        }
+
+        static void StartMusicChecks(DynamicMusic director)
+        {
+            Track Pick(int total=0, int scene=-1, bool menu=false, bool study=false, bool incident=false,
+                bool light=false, bool uneasy=false, bool quiet=false) =>
+                DynamicMusic.Choose(menu,scene,total,AtmosphericWeather26.Period(total),light,incident,study,uneasy,quiet);
+            if (Pick(menu:true)!=Track.Menu || Pick(scene:0)!=Track.Arrival ||
+                Pick(1)!=Track.Day || Pick(5)!=Track.Night || Pick(10,uneasy:true)!=Track.Suspense ||
+                Pick(4,study:true)!=Track.Investigation || Pick(3,incident:true)!=Track.Incident ||
+                Pick(9,light:true,study:true)!=Track.Lights || Pick(14)!=Track.Climax ||
+                Pick(16)!=Track.Ending || Pick(5,quiet:true)!=Track.Silence)
+                throw new InvalidDataException("Seleção de música");
+            CheckStoredLevels();
+            director.enabled=false;
+            players=director.GetComponentsInChildren<AudioSource>().Where(s=>s.name.StartsWith("Música ")).ToArray();
+            if(players.Length!=2)throw new InvalidDataException("Fontes de música");
+            var method=typeof(DynamicMusic).GetMethod("Mix",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+            mix=(System.Action<Track,bool,bool,bool,float>)method.CreateDelegate(typeof(System.Action<Track,bool,bool,bool,float>),director);
+            step=ticks=0;
+            settle=0;
+            phase=8;
+        }
+
+        static void MusicChecks(double now)
+        {
+            var cue=sequence[step];
+            bool talk=step==11;
+            bool important=cue==Track.Incident||cue==Track.Lights;
+            var first=players[0];
+            var second=players[1];
+            float a=first.volume,b=second.volume;
+            mix(cue,talk,false,important,.05f);
+            ticks++;
+            if(Mathf.Abs(first.volume-a)>.085f || Mathf.Abs(second.volume-b)>.085f)
+                throw new InvalidDataException("Salto de volume "+cue);
+            if(ticks==12 && step==12) {step++;ticks=0;return;}
+            if(ticks==14 && step>=1 && step<=9 && !(first.volume>0 && second.volume>0))
+                throw new InvalidDataException("Transição sem sobreposição "+cue);
+            if(ticks<56)return;
+            if(settle==0)settle=now+.55;
+            var source=first.volume>second.volume?first:second;
+            if(cue!=Track.Silence){
+                var samples=new float[1024];
+                source.GetOutputData(samples,0);
+                foreach(var sample in samples)strongest=Mathf.Max(strongest,Mathf.Abs(sample));
+            }
+            if(now<settle)return;
+            if(cue==Track.Silence){
+                if(first.isPlaying||second.isPlaying||first.volume+second.volume>0)
+                    throw new InvalidDataException("Silêncio");
+            }else{
+                if(!source.clip||!source.isPlaying||source.clip.name!=((int)cue).ToString("00")||
+                   source.loop!=(cue!=Track.Arrival&&cue!=Track.Ending)||strongest<.00001f)
+                    throw new InvalidDataException("Reprodução "+cue+" pico "+strongest);
+                float expected=.28f*(talk?.19f:important?.45f:1);
+                if(Mathf.Abs(source.volume-expected)>.002f)throw new InvalidDataException("Atenuação "+cue);
+            }
+            Debug.Log($"RC152 teste {step} {cue} pico={strongest:F5} volume={source.volume:F3}");
+            ticks=0;settle=0;strongest=0;
+            if(++step==sequence.Length){
+                Debug.Log("RC152 seleção, 10 faixas, fades, reversão, atenuação e silêncio aprovados");
+                End(errors>0?1:0);
+            }
+        }
+
         static void Tick()
         {
             try
             {
                 double now=EditorApplication.timeSinceStartup;
-                if(now-start>140)throw new TimeoutException();
+                if(now-start>210)throw new TimeoutException();
                 if(!EditorApplication.isPlaying||Time.frameCount<1)return;
+                if(phase==8){MusicChecks(now);return;}
                 var menu=Object.FindAnyObjectByType<Menu16>();
                 var cine=Object.FindAnyObjectByType<Cinematic15>();
                 if(phase==0)
@@ -99,7 +209,16 @@ namespace Colares.EditorTools
                 Debug.Log($"RC151 fase {phase} ouvintes={ears} cine={cine.Playing} amostras={frames} RMS={Math.Sqrt(sum/Math.Max(1,frames)):F6} pico={peak:F5} fontes={sources.Length} "+string.Join(" ",sources.Select(a=>a.name+"="+a.volume.ToString("F2"))));
                 if(phase==2&&!cine.Playing)throw new InvalidDataException("Introdução interrompida");
                 if(phase!=6&&!AmbientSound130.SetMix())throw new InvalidDataException("Mixer");
-                var test=sources.FirstOrDefault(a=>a.name=="Travessia");
+                var director=Object.FindAnyObjectByType<DynamicMusic>();
+                if(!director)throw new InvalidDataException("Diretor musical");
+                var test=sources.FirstOrDefault(a=>a.transform.parent==director.transform&&a.name.StartsWith("Música ")&&a.volume>.001f);
+                Debug.Log($"RC152 fase {phase} trilha={director.Current} volume={director.Duck:F2} arquivo={(test?test.clip.name:"-")}");
+                if(phase==4 ? director.Duck!=0||test : !test||test.outputAudioMixerGroup.name!="Musica")
+                    throw new InvalidDataException("Roteamento ou pausa da trilha");
+                if(phase==1&&director.Current!=DynamicMusic.Track.Menu||
+                   phase==2&&director.Current!=DynamicMusic.Track.Arrival||
+                   phase==7&&director.Current!=DynamicMusic.Track.Lights)
+                    throw new InvalidDataException("Trilha contextual");
                 if(test){
                     var block=new float[2048];
                     test.GetOutputData(block,0);
@@ -110,9 +229,18 @@ namespace Colares.EditorTools
                 sum=peak=frames=0;next=now+5;
                 if(phase==1){menu.SendMessage("Resume");if(!cine.Playing)typeof(Cinematic15).GetMethod("Begin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(cine,new object[]{0});}
                 if(phase==2){cine.SendMessage("Finish");typeof(Cinematic15).GetField("next",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).SetValue(cine,9);}
-                if(phase==3){Views();menu.SendMessage("Pause");next=EditorApplication.timeSinceStartup+5;}
-                if(phase==4){menu.SendMessage("Resume");}
+                if(phase==3){
+                    if(Array.IndexOf(Environment.GetCommandLineArgs(),"-colaresViews")>=0)Views();
+                    positionBeforePause=test.timeSamples;menu.SendMessage("Pause");next=EditorApplication.timeSinceStartup+5;}
+                if(phase==4){
+                    var paused=director.GetComponentsInChildren<AudioSource>().First(s=>s.name.StartsWith("Música ")&&s.clip);
+                    float drift=(paused.timeSamples-positionBeforePause)/(float)paused.clip.frequency;
+                    if(drift<-.05f||drift>1.5f)throw new InvalidDataException("Posição de pausa "+drift);
+                    Debug.Log($"RC152 pausa após rampa {drift:F2} s");
+                    menu.SendMessage("Resume");
+                }
                 if(phase==5){
+                    if(test.timeSamples<=positionBeforePause)throw new InvalidDataException("Posição de retomada");
                     var mixer=Resources.Load<UnityEngine.Audio.AudioMixer>("Colares151");
                     foreach(string bus in Enum.GetNames(typeof(AmbientSound130.Bus))){
                         if(!mixer.GetFloat(bus,out float db)||!mixer.SetFloat(bus,-17)||
@@ -142,7 +270,7 @@ namespace Colares.EditorTools
                     if(lights.apparition.gameObject.activeSelf||lights.SignalStrength>0||lights.tone.isPlaying)
                         throw new InvalidDataException("Fim da luz");
                     Debug.Log("RC151 exploração livre, aparição, interferência, som e restauração aprovados");
-                    End(errors>0?1:0);return;
+                    StartMusicChecks(director);return;
                 }
                 phase++;
             }
