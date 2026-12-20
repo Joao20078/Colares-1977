@@ -38,7 +38,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(Time.timeScale<=0){if(!audioPaused){foreach(var s in new[]{ambience,water,weather,insects,roofRain,feet,eventSource})s.Pause();audioPaused=true;}return;}if(audioPaused){foreach(var s in new[]{ambience,water,weather,insects,roofRain,feet,eventSource})s.UnPause();audioPaused=false;if(player)previous=player.position;}
   roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
   shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
-  tension=Mathf.MoveTowards(tension,phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.45f,.16f,shelter)*(1-tension*.85f);water.volume=master*Mathf.Lerp(.55f,.18f,shelter);
+  tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.45f,.16f,shelter)*(1-tension*.85f);water.volume=master*Mathf.Lerp(.55f,.18f,shelter);
   float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);wetBlend=Mathf.MoveTowards(wetBlend,wet,Time.deltaTime*.5f);wet=wetBlend;weather.volume=master*wet*Mathf.Lerp(.5f,.23f,shelter);
   insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*.45f;roofRain.volume=master*wet*shelter*.65f;
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
@@ -67,7 +67,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
  nextEvent-=Time.deltaTime;
-  if(nextEvent<=0){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);var clip=wet>.6f?(climate?null:thunder):signal;if(clip!=null&&tension<.2f)eventSource.PlayOneShot(clip,master*.65f);}
+  if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);var clip=wet>.6f?(climate?null:thunder):signal;if(clip!=null&&tension<.2f)eventSource.PlayOneShot(clip,master*.65f);}
  }
  void OnDestroy(){if(insectClip)Destroy(insectClip);if(roofClip)Destroy(roofClip);if(generatedWood)Destroy(generatedWood);if(generatedSoil)Destroy(generatedSoil);if(generatedMud)Destroy(generatedMud);}
 }

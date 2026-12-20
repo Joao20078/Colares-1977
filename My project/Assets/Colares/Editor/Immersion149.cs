@@ -240,7 +240,7 @@ namespace Colares.EditorTools
         public static void BuildWindows()
         {
             Verify();
-            const string output = "Builds/RC1490/Colares1977.exe";
+            const string output = "Builds/WorldNarrative/Colares1977.exe";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { Destination }, locationPathName = output,
                 target = BuildTarget.StandaloneWindows64
@@ -449,6 +449,7 @@ namespace Colares.EditorTools
                         }
                         Debug.Log("RC149: entrada e saída da introdução e oito limiares de capítulo aprovados.");
                         TestCheckpoint();
+                        Reconstruction150.TestProgression();
                         Debug.Log($"RC149: {tested} arcos de porta testados em intervalos de 3 graus.");
                         Debug.Log("RC149 Play Mode: menu, retomada, lanterna ligada e abrir/fechar diálogo aprovados.");
                         End(0);

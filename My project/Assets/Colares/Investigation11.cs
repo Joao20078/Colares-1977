@@ -1,53 +1,128 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-namespace Colares {
-public sealed class Investigation11 : MonoBehaviour {
- public Transform[] evidence;
- public string[] titles, descriptions;
- public int collected;
- bool journal;
- Vector2 scroll;
- int inspected=-1;
- public bool JournalOpen=>journal;
- int selected=-1;
- float noticeUntil;
- readonly string[] chapters={"Capitulo 1 - A chegada","Capitulo 2 - Vozes da vila","Capitulo 3 - O sinal","Capitulo 4 - A luz sobre o rio"};
- public static int LastCollectionFrame {get;private set;}=-1;
- public void Restore(int count){collected=Mathf.Clamp(count,0,evidence==null?0:evidence.Length);journal=false;selected=-1;inspected=-1;noticeUntil=0;if(evidence!=null)for(int i=0;i<evidence.Length;i++)if(evidence[i])evidence[i].gameObject.SetActive(i>=collected);}
- void Start(){Restore(0);}
- void Update(){
- selected=-1;if(Inventory1202.IsOpen||Locations1213.IsOpen||Notebook107.IsOpen||OptionalArchive68.IsOpen||Time.timeScale<=0||VillageDialogue10.Speaking)return;
- var extra=FindFirstObjectByType<StoryExpansion19>();if(extra&&extra.JournalOpen)return;var cinema=FindFirstObjectByType<Cinematic15>();if(cinema&&cinema.Playing)return;
- var cam=InteractionFocus120.View();selected=-1;
- if(cam!=null&&evidence!=null&&collected<evidence.Length&&evidence[collected]!=null){
- var delta=evidence[collected].position-cam.transform.position;
- if(delta.magnitude<3.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.55f)selected=collected;
- }
- var k=Keyboard.current;if(k==null)return;
- if(journal&&k.escapeKey.wasPressedThisFrame){journal=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;return;}if(k.tabKey.wasPressedThisFrame){journal=!journal;inspected=-1;Cursor.lockState=journal?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=journal;}
- if(!journal&&!InteractionFocus120.Blocked()&&selected>=0&&k.gKey.wasPressedThisFrame){InteractionFeedback1203.Evidence(evidence[selected].position);evidence[selected].gameObject.SetActive(false);collected++;LastCollectionFrame=Time.frameCount;PlayerPrefs.SetInt("Colares.Progress",collected);var player=FindFirstObjectByType<FoundationPlayer>();if(player)player.SaveCheckpoint();PlayerPrefs.Save();selected=-1;noticeUntil=Time.unscaledTime+4;}
- }
- void Ink(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
- void OnGUI(){
- if(Inventory1202.IsOpen||Time.timeScale<=0)return;
- if(evidence==null||titles==null||descriptions==null)return;
- int total=Mathf.Min(evidence.Length,Mathf.Min(titles.Length,descriptions.Length));
- int chapter=Mathf.Min(collected/2,chapters.Length-1);
- if(!journal&&!VillageDialogue10.Speaking&&collected<total&&!FindFirstObjectByType<Objectives1201>()){
- GUILayout.BeginArea(new Rect(12,12,Mathf.Min(500,Screen.width-24),85));
- GUILayout.Label(chapters[chapter]);GUILayout.Label(collected<total?"Investigue: "+titles[collected]:"Investigacao inicial concluida.");GUILayout.Label("Evidencias: "+collected+"/"+total+" | TAB: caderno");GUILayout.EndArea();}
- if(selected>=0&&!journal)GUI.Label(new Rect(Screen.width/2-130,Screen.height*.65f,300,30),"G - Recolher evidencia");
- if(Time.unscaledTime<noticeUntil&&!FindFirstObjectByType<Objectives1201>())GUI.Label(new Rect(Screen.width/2-130,Screen.height*.25f,300,30),"Nova evidencia registrada.");
- if(journal){
- float w=Mathf.Min(720,Screen.width-40),h=Mathf.Min(500,Screen.height-40);
- var panel=new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h);Ink(panel,new Color(.035f,.055f,.045f,.98f));Ink(new Rect(panel.x,panel.y,w,2),new Color(.75f,.68f,.49f));GUILayout.BeginArea(new Rect(panel.x+16,panel.y+12,w-32,h-24));var heading=new GUIStyle(GUI.skin.label){fontSize=20,fontStyle=FontStyle.Bold};heading.normal.textColor=new Color(.9f,.84f,.68f);
- GUILayout.Label("CADERNO DE MIGUEL ALMEIDA | COLARES, 1977",heading);GUILayout.Label("DOCUMENTOS REGISTRADOS: "+collected+" / "+total);
- scroll=GUILayout.BeginScrollView(scroll);
- for(int i=0;i<Mathf.Min(collected,total);i++){if(GUILayout.Button((i+1).ToString("00")+" | "+titles[i],GUILayout.Height(34)))inspected=inspected==i?-1:i;if(inspected==i){GUILayout.Label(descriptions[i],new GUIStyle(GUI.skin.label){wordWrap=true});GUILayout.Space(12);}}
- GUILayout.EndScrollView();
- if(collected==0)GUILayout.Label("Nenhuma evidencia recolhida.");
- GUILayout.Label("Selecione um documento para examinar | TAB - Fechar");GUILayout.EndArea();
- }
- }
-}
+
+namespace Colares
+{
+    public sealed class Investigation11 : MonoBehaviour
+    {
+        // IDs persist across scene revisions. The two serialized lists retain their original order.
+        public Transform[] evidence;
+        public string[] titles, descriptions, locations;
+        public int collected;
+        public Texture2D horizonPrint;
+        public StoryExpansion19 expansion;
+        const string SaveKey = "Documents150";
+        int found, focus = -1;
+        Cinematic15 cinema;
+        FoundationPlayer player;
+        public bool JournalOpen => Notebook107.IsOpen;
+        public static int LastCollectionFrame { get; private set; } = -1;
+        public int Total => collected + (expansion ? expansion.progress : 0);
+        public int Length => (evidence?.Length ?? 0) + (expansion ? expansion.clues.Length : 0);
+        public bool Has(int id) => id >= 0 && id < Length && (found & (1 << id)) != 0;
+        public Transform Item(int id) => id < evidence.Length ? evidence[id] : expansion.clues[id-evidence.Length];
+        public string Title(int id) => id < evidence.Length ? titles[id] : expansion.titles[id-evidence.Length];
+        public string Text(int id) => id < evidence.Length ? descriptions[id] : expansion.notes[id-evidence.Length];
+        public string Place(int id) => locations != null && id < locations.Length ? locations[id] : Title(id);
+        public int DocumentAt(int row)
+        {
+            for (int id = 0; id < Length; id++)
+                if (Has(id) && row-- == 0) return id;
+            return -1;
+        }
+
+        void Start()
+        {
+            if (!expansion) expansion = FindFirstObjectByType<StoryExpansion19>();
+            cinema = FindFirstObjectByType<Cinematic15>();
+            player = FindFirstObjectByType<FoundationPlayer>();
+            RestoreMask(0);
+        }
+
+        public void Restore(int count) => RestoreMask((1 << Mathf.Clamp(count, 0, evidence.Length)) - 1);
+
+        public void LoadDocuments(string prefix = "Colares.")
+        {
+            int village = Mathf.Clamp(PlayerPrefs.GetInt(prefix+"Progress"), 0, evidence.Length);
+            int district = Mathf.Clamp(PlayerPrefs.GetInt(prefix+"Expansion19"), 0, Length-evidence.Length);
+            int legacy = ((1 << village)-1) | (((1 << district)-1) << evidence.Length);
+            RestoreMask(PlayerPrefs.GetInt(prefix+SaveKey, legacy));
+        }
+
+        public void RestoreMask(int bits)
+        {
+            found = bits & ((1 << Length)-1);
+            collected = 0;
+            if (expansion) expansion.progress = 0;
+            for (int i = 0; i < Length; i++)
+            {
+                bool taken = Has(i);
+                if (Item(i)) Item(i).gameObject.SetActive(!taken);
+                if (!taken) continue;
+                if (i < evidence.Length) collected++;
+                else expansion.progress++;
+            }
+            focus = -1;
+        }
+
+        public void SaveDocuments(string prefix = "Colares.")
+        {
+            PlayerPrefs.SetInt(prefix+SaveKey, found);
+            PlayerPrefs.SetInt(prefix+"Progress", collected);
+            PlayerPrefs.SetInt(prefix+"Expansion19", expansion ? expansion.progress : 0);
+        }
+
+        public bool Register(int id)
+        {
+            if (id < 0 || id >= Length || Has(id) || !Item(id)) return false;
+            found |= 1 << id;
+            if (id < evidence.Length) collected++;
+            else expansion.progress++;
+            Item(id).gameObject.SetActive(false);
+            focus = -1;
+            return true;
+        }
+
+        public int Aim(Camera camera)
+        {
+            focus = -1;
+            if (!camera || JournalOpen || (cinema && cinema.Playing)) return -1;
+            var eye = camera.transform.position;
+            float best = .965f;
+            for (int i = 0; i < Length; i++)
+            {
+                if (Has(i)) continue;
+                var paper = Item(i);
+                if (!paper || !paper.gameObject.activeInHierarchy) continue;
+                var delta = paper.position - eye;
+                if (delta.sqrMagnitude > 7.84f) continue;
+                float score = Vector3.Dot(camera.transform.forward, delta.normalized);
+                if (score <= best) continue;
+                if (Physics.Raycast(eye, delta.normalized, delta.magnitude-.025f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                best = score;
+                focus = i;
+            }
+            return focus;
+        }
+
+        void Update()
+        {
+            var keys = Keyboard.current;
+            if (keys == null || !(keys.eKey.wasPressedThisFrame || keys.gKey.wasPressedThisFrame)) return;
+            if (VillageDialogue10.ClosedFrame == Time.frameCount || InteractionFocus120.Target() != this || focus < 0) return;
+            Vector3 position = Item(focus).position;
+            if (!Register(focus)) return;
+            LastCollectionFrame = Time.frameCount;
+            SaveDocuments();
+            if (player) player.SaveCheckpoint();
+            PlayerPrefs.Save();
+            InteractionFeedback1203.Evidence(position);
+        }
+
+        void OnGUI()
+        {
+            if (InteractionFocus120.Target() == this && focus >= 0)
+                RetroPrompt143.Draw("E", "Guardar " + Title(focus).ToLowerInvariant());
+        }
+    }
 }

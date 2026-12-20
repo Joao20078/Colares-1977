@@ -19,8 +19,16 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  RenderTexture target;
  Material material;
  int width,height;
- void Start(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
- void Update(){retro=true;analog=true;dithering=true;verticalResolution=480;colorLevels=64;analogStrength=.15f;
+ public void SetFilter(int mode){
+  retro=mode!=2;
+  analog=mode==0;
+  dithering=mode==0;
+  verticalResolution=480;
+  colorLevels=mode==0?64:128;
+  analogStrength=.15f;
+ }
+ void Start(){SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
+ void Update(){
  float desired=analog&&phenomena?Mathf.Clamp01(phenomena.SignalStrength):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
  if(VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();

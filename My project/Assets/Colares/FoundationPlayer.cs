@@ -126,7 +126,11 @@ namespace Colares {
       torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.55f, 8, distance * distance));
      }
     }
-    torch.intensity = Mathf.MoveTowards(torch.intensity, torchTarget, dt * 12);
+    float signal = Phenomena12.Interference;
+    float dropout = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,signal));
+    float pulse = Mathf.Pow(Mathf.Max(0,Mathf.Sin(Time.time*5.4f)),6);
+    float beam = torchTarget*(1-.68f*pulse*dropout);
+    torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * 18);
    }
    if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest;torch.transform.localRotation=Quaternion.identity;}
    if(controller.isGrounded && vertical<0)vertical=-2;
@@ -136,7 +140,7 @@ namespace Colares {
    if(islandSafeValid&&!controller.isGrounded&&transform.position.y<islandSafePosition.y-4f){controller.enabled=false;transform.position=islandSafePosition+Vector3.up*.12f;controller.enabled=true;vertical=0;velocity=Vector3.zero;islandRecoveryUntil=Time.unscaledTime+3f;}
    elapsed+=Time.deltaTime;
    if(!phenomena&&elapsed>20){signal.SetActive(true);signal.transform.position=new Vector3(-43+Mathf.Sin(elapsed*.25f)*8,12+Mathf.Sin(elapsed*.6f)*2,18);}
-   if(k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
+   if(!investigation && k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
    if(Time.unscaledTime<islandRecoveryUntil&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("!","Retornando ao terreno seguro");
@@ -144,7 +148,7 @@ namespace Colares {
    if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}
    if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
-   if(Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
+   if(!investigation && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
    if(paused){GUI.Box(new Rect(Screen.width/2-120,Screen.height/2-55,240,110),"Pausado");if(GUI.Button(new Rect(Screen.width/2-90,Screen.height/2,180,35),"Continuar")){paused=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}}
   }

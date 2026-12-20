@@ -4,15 +4,62 @@ using System.Collections.Generic;
 namespace Colares {
 public sealed class Notebook107:MonoBehaviour {
  Investigation11 investigation;StoryExpansion19 expansion;bool open;Vector2 scroll;int selected;int mask; int tab; readonly string[] categories={"Contexto","Testemunho","Interferência","Observação","Testemunho","Documento","Observação","Síntese"}; readonly string[] alternatives={"Verificar o contexto local.","Relatos de noites diferentes.","Falha elétrica ou recepção instável.","Reflexos ou iluminação distante.","Coincidência de horários.","Registros incompletos.","Fontes luminosas não identificadas.","Informação insuficiente para concluir."};
- readonly string[] headings={"A chegada","Relatos contraditórios","O silêncio do rádio","O rio","A capela","O arquivo","Além da vila","Conclusão provisória"};
- readonly string[] notes={"Cheguei para ouvir os moradores. Preciso separar observações de interpretações.","Alguns descrevem uma luz sobre o rio; outros mencionam as árvores. Podem estar falando de acontecimentos diferentes.","A interrupção do rádio merece atenção. Uma falha elétrica também é uma hipótese.","O brilho observado não basta para identificar sua origem. Registrar localização e condições do céu.","O silêncio relatado na capela pode ter explicações comuns. Comparar os horários dos depoimentos.","Os registros da investigação precisam ser confrontados com os testemunhos, sem preencher lacunas com suposições.","As observações distantes ampliam o mistério, mas não confirmam uma causa.","Meu relatório deve distinguir o que observei, o que ouvi e o que ainda não consigo explicar."};
- readonly string[] questions={"Quem estava presente?","Os relatos descrevem a mesma noite?","Outros aparelhos falharam?","O que consigo registrar em fotografia?","Os horários coincidem?","Quais informações têm confirmação independente?","Há uma explicação alternativa?","Quais dúvidas permanecem?"};
+
+
+
  public static bool IsOpen {get;private set;} public static int ClosedFrame {get;private set;}=-1; CursorLockMode previousLock; bool previousVisible; Cinematic15 cinematic;
  void Start(){cinematic=FindFirstObjectByType<Cinematic15>();investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();}
- void Update(){var k=Keyboard.current;if(k==null)return;if(Time.timeScale<=0||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(cinematic&&cinematic.Playing)||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)){Close();return;}if(k.uKey.wasPressedThisFrame){if(open)Close();else{previousLock=Cursor.lockState;previousVisible=Cursor.visible;open=true;IsOpen=true;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}if(open&&k.escapeKey.wasPressedThisFrame)Close();int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);mask=0;for(int i=0;i<8;i++)if(progress>=i*2)mask|=1<<i;}
+ void Update(){var k=Keyboard.current;if(k==null)return;if(Time.timeScale<=0||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(cinematic&&cinematic.Playing)||Inventory1202.IsOpen||Locations1213.IsOpen||FieldArchive134.IsOpen){Close();return;}if(k.uKey.wasPressedThisFrame||k.tabKey.wasPressedThisFrame||k.nKey.wasPressedThisFrame){if(open)Close();else{if(InteractionFocus120.Blocked())return;tab=k.uKey.wasPressedThisFrame?0:2;selected=-1;scroll=Vector2.zero;previousLock=Cursor.lockState;previousVisible=Cursor.visible;open=true;IsOpen=true;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}if(open&&k.escapeKey.wasPressedThisFrame)Close();int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);mask=0;for(int i=0;i<8;i++)if(progress>=i*2)mask|=1<<i;}
  void Close(){if(!open)return;open=false;IsOpen=false;ClosedFrame=Time.frameCount;if(Time.timeScale>0){Cursor.lockState=previousLock;Cursor.visible=previousVisible;}}
  void OnDisable(){Close();}
- void OnGUI(){if(!open)return;float w=Mathf.Min(780,Screen.width-40),h=Mathf.Min(510,Screen.height-40);var rect=new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h);GUI.Box(rect,"");GUILayout.BeginArea(new Rect(rect.x+18,rect.y+14,w-36,h-28));GUILayout.Label("CADERNO DE CAMPO | MIGUEL ALMEIDA");GUILayout.Label("Anotações ficcionais da campanha • U / Esc para fechar");int main=investigation?investigation.collected:0;int extra=expansion?expansion.progress:0;GUILayout.Label("Evidências principais: "+Mathf.Clamp(main+extra,0,16)+" / 16");tab=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Evidências"});scroll=GUILayout.BeginScrollView(scroll);if(tab==2){if(investigation&&investigation.titles!=null)for(int j=0;j<Mathf.Min(main,investigation.titles.Length);j++)GUILayout.Label("Registro "+(j+1)+": "+investigation.titles[j]);if(expansion&&expansion.titles!=null)for(int j=0;j<Mathf.Min(extra,expansion.titles.Length);j++)GUILayout.Label("Registro "+(j+9)+": "+expansion.titles[j]);}else for(int i=0;i<8;i++){if((mask&(1<<i))==0)continue;if(GUILayout.Button(categories[i]+" | "+headings[i]))selected=i;if(selected==i){GUILayout.Label(tab==1?alternatives[i]:notes[i],new GUIStyle(GUI.skin.label){wordWrap=true});GUILayout.Label("Questão pendente: "+questions[i],new GUIStyle(GUI.skin.label){wordWrap=true});}}GUILayout.EndScrollView();GUILayout.EndArea();}
+ void OnGUI(){
+  if(!open||!investigation)return;
+  float w=Mathf.Min(760,Screen.width-32),h=Mathf.Min(510,Screen.height-32);
+  var rect=new Rect((Screen.width-w)/2,(Screen.height-h)/2,w,h);
+  var old=GUI.color;
+  GUI.color=new Color(.035f,.055f,.045f,.98f);
+  GUI.DrawTexture(rect,Texture2D.whiteTexture);
+  GUI.color=old;
+  var ink=new GUIStyle(GUI.skin.label){fontSize=16,wordWrap=true};
+  ink.normal.textColor=new Color(.94f,.87f,.72f);
+  GUILayout.BeginArea(new Rect(rect.x+22,rect.y+16,w-44,h-32));
+  GUILayout.Label($"CADERNO DE MIGUEL    /    {investigation.Total} de {investigation.Length} registros",ink);
+  GUILayout.Label("Narrativa ficcional   •   Colares, 1977");
+  int section=GUILayout.Toolbar(tab,new[]{"Registros","Hipóteses","Documentos","Depoimentos"});
+  if(section!=tab){tab=section;selected=-1;scroll=Vector2.zero;}
+  scroll=GUILayout.BeginScrollView(scroll);
+  if(tab==2){
+   if(investigation.Total==0)GUILayout.Label("Vou deixar a mala na primeira casa à esquerda e perguntar pelo pescador.",ink);
+   for(int id=0;id<investigation.Length;id++){
+    if(!investigation.Has(id))continue;
+    if(GUILayout.Button(investigation.Title(id),GUILayout.Height(34)))selected=selected==id?-1:id;
+    if(selected!=id)continue;
+    GUILayout.Label(investigation.Place(id),ink);
+    if(id==5&&investigation.horizonPrint)GUILayout.Label(investigation.horizonPrint,GUILayout.Width(288),GUILayout.Height(180));
+    GUILayout.Label(investigation.Text(id),ink);
+    GUILayout.Space(12);
+   }
+  }else if(tab==3){
+   int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+   if(interviews==0)GUILayout.Label("Ainda preciso ouvir os moradores.",ink);
+   foreach(var person in VillageResident10.ActiveResidents){
+    int id=Objectives1201.ResidentIndex(person.residentName);
+    if(id<0||(interviews&(1<<id))==0)continue;
+    GUILayout.Label(person.residentName,ink);
+    GUILayout.Label(person.testimony,ink);
+    GUILayout.Space(10);
+   }
+  }else for(int i=0;i<8;i++){
+   if((mask&(1<<i))==0)continue;
+   if(GUILayout.Button(categories[i]+"  /  "+Narrative121.Chapters[i],GUILayout.Height(32)))selected=i;
+   if(selected!=i)continue;
+   GUILayout.Label(tab==1?alternatives[i]:Narrative121.Reflections[i],ink);
+   GUILayout.Label(Narrative121.Questions[i],ink);
+  }
+  GUILayout.EndScrollView();
+  GUILayout.Label("Tab / Esc   Fechar      O   Álbum fotográfico      F7   Objetivo");
+  GUILayout.EndArea();
+ }
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<Notebook107>())new GameObject("RC107 Field notebook").AddComponent<Notebook107>();}
 }
 }
