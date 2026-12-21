@@ -1,5 +1,9 @@
 # Roadmap
 
+## Moradores
+
+A RC158.0 atualiza a aparência e o movimento dos seis moradores originais. O próximo ensaio do elenco deve acompanhar uma rota inteira em condições de pouca luz e conferir a passagem da atividade de trabalho para o diálogo e para o alerta.
+
 ## Ultimate Amazon
 
 A RC157.0 liga os locais visitados na exploração aos planos da campanha. A foto, o rádio e a folha datilografada continuam disponíveis fora das cenas. O próximo ciclo prioriza o custo de renderização da vila e o ritmo de uma partida longa. [Ensaios em aberto](NEXT_UPDATE.md).

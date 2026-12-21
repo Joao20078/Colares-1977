@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC158.0 — Os seis moradores
+
+A passada usa a distância percorrida e a altura do pivô. Falta ajuste independente de cada pé em degraus. A linha e a vara de Bento seguem o mecanismo da RC157. Os pesos de pele e as poses foram verificados em sequências curtas. Ainda pode haver interseções em poses extremas e transições interrompidas. O movimento labial acompanha o ritmo dos gestos, sem dublagem.
+
+Os componentes visuais antigos permanecem desativados para recuperação e referências. Contar renderizadores ativos não mede o custo de CPU, GPU ou memória.
+
 ## RC157.0 — Ultimate Amazon
 
 A rua foi o trecho mais pesado do ensaio em movimento, com 45 FPS no Editor em 1080p. As janelas de amostragem duraram dez segundos por trecho. O foco da janela mudou entre rodadas. A meta de 60 FPS contínuos não foi alcançada.

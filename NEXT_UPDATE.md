@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC158.0
+
+1. Acompanhar os seis moradores no crepúsculo, com chuva e durante os alertas. Observar as mãos ao interromper o trabalho e a saia de Francisca ao se levantar.
+2. Comparar o contato dos pés em escadas e caminhos inclinados. Medir o custo da deformação no Profiler na rua mais pesada da vila.
+3. Usar os [enquadramentos de referência](My%20project/QA/RC158.md) para avaliar novos figurinos e preservar as referências da cena.
+
 ## Após a RC157.0
 
 1. No Profiler, comparar os custos da CPU e da GPU na rua entre Z = −72 e Z = −41, mantendo a Game View em foco e a mesma qualidade. Examinar os objetos visíveis antes de reduzir mais a distância de desenho.

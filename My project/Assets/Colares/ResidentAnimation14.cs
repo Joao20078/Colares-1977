@@ -11,8 +11,146 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  float lastSeat;
  LineRenderer fishingLine;
  void OnDestroy(){if(cloth)Destroy(cloth);}
+ // The six fitted bodies have an ankle axis and skin weights across each elbow and knee.
+ // Historical meshes and the other residents continue to use the original rig.
+ Transform eyelight,brows,lowerLip,ankleL,ankleR,tool;
+ float toolBlend;
+ Quaternion savedL,savedR,savedElbowL,savedElbowR;
+ float gait,stepLength,voice,focusShift,walkingHem,previousHem;
+ int localId;
+ bool fitted;
+ void Fit(){
+  if(!head||!resident||!leftKnee||!rightKnee)return;
+  localId=Objectives1201.ResidentIndex(resident.residentName);
+  if(localId<0||localId>=6)return;
+  eyelight=head.Find("Olhar158-"+localId);
+  brows=head.Find("Expressao158-"+localId);
+  lowerLip=head.Find("Labio158-"+localId);
+  ankleL=leftKnee.Find("Tornozelo");ankleR=rightKnee.Find("Tornozelo");
+  fitted=eyelight&&brows&&lowerLip&&ankleL&&ankleR&&leftElbow&&rightElbow&&resident.leftArm&&resident.rightArm;
+  if(!fitted)return;
+  tool=torso.Find("Oficio158-"+localId);
+  stepLength=localId switch{0=>.396f,1=>.367f,2=>.471f,3=>.427f,4=>.511f,_=>.395f};
+  savedL=la;savedR=ra;savedElbowL=le;savedElbowR=re;
+  blinkTime=.7f+localId*.37f;
+ }
+ void Speak(float dt){
+  float beat=gesturePhase*(localId==1?5.4f:localId==4?7.5f:6.4f);
+  float sentence=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.67f,.2f,Mathf.Sin(beat*.23f+individual)));
+  float syllable=.5f+.33f*Mathf.Sin(beat)+.17f*Mathf.Sin(beat*1.83f+.12f);
+  voice=Mathf.Lerp(voice,talkBlend*syllable*sentence,1-Mathf.Exp(-dt*17));
+  lowerLip.localPosition=new(.001f*voice,-.0062f*voice,.0006f*voice);
+  float emphasis=gestureGain*voice+.3f*alertBlend;
+  brows.localPosition=new Vector3(0,.00265f*emphasis,.00023f*emphasis);
+  brows.localRotation=Quaternion.Euler(0,0,dominant*.82f*emphasis);
+  float cycle=Mathf.Repeat(blinkTime+individual,3.07f+individual*1.94f);
+  float blink=Mathf.SmoothStep(1,.045f,Mathf.Clamp01(1-Mathf.Abs(cycle-.13f)/.102f));
+  eyelight.localScale=new Vector3(1,blink*(1+.17f*alertBlend-.09f*voice),1);
+  focusShift=Mathf.Lerp(focusShift,Mathf.Sin(idlePhase*1.39f)*.0012f*(1-talkBlend),1-Mathf.Exp(-dt*7));
+  eyelight.localPosition=new(focusShift,.016f,0);
+ }
+ // A foot travels backwards at the speed of the body during contact and swings forward
+ // during recovery. Solve the two-link chain rather than rotating thigh and shin separately.
+ void Step158(Transform hip,Transform knee,Transform ankle,Quaternion hipRest,Quaternion kneeRest,
+              Vector3 socket,float t,float side,float drop,float seat){
+  const float upper=.43f,lower=.352f;
+  float swing=Mathf.Clamp01((t-.58f)/.42f);
+  float lift=Mathf.Sin(Mathf.PI*swing);
+  float reach=.58f*stepLength;
+  float z=reach*(t<.58f?1-2*t/.58f:Mathf.SmoothStep(-1,1,swing));
+  float h=upper+lower-drop-(stepLength*.228f)*lift;
+  float distance=Mathf.Clamp(Mathf.Sqrt(z*z+h*h),.39f,upper+lower-.0001f);
+  float bend=180-Mathf.Acos(Mathf.Clamp((upper*upper+lower*lower-distance*distance)/(2*upper*lower),-1,1))*Mathf.Rad2Deg;
+  float ahead=Mathf.Atan2(z,h)*Mathf.Rad2Deg+
+     Mathf.Acos(Mathf.Clamp((upper*upper+distance*distance-lower*lower)/(2*upper*distance),-1,1))*Mathf.Rad2Deg;
+  float rock=lift*(27-34*swing);
+  float f=blend*(1-seat);
+  hip.localPosition=socket+Vector3.down*(drop*f+.412f*seat)+Vector3.right*.016f*f*Mathf.Sin(gait*2*Mathf.PI);
+  hip.localRotation=Quaternion.Slerp(hipRest,hipRest*Quaternion.Euler(-ahead,side*3,0),f);
+  knee.localRotation=Quaternion.Slerp(kneeRest,kneeRest*Quaternion.Euler(bend,0,0),f);
+  ankle.localRotation=Quaternion.Euler((ahead-bend+rock)*f,0,0);
+ }
+ void Hands(float dt,string job,float idle){
+  if(!tool)return;
+  bool held=localId switch{
+   1=>job=="Cuidando da varanda",2=>job=="Verificando o rádio",
+   3=>job=="Observando a rua",5=>job=="Sentada"&&seatBlend>.65f,_=>false
+  };
+  toolBlend=Mathf.MoveTowards(toolBlend,held&&alertBlend<.1f&&idle>.78f?1:0,dt*5f);
+  if(tool.gameObject.activeSelf!=(toolBlend>0))tool.gameObject.SetActive(toolBlend>0);
+  if(toolBlend<=0)return;
+  var grasp=Vector3.down*.29f;
+  var left=torso.InverseTransformPoint(leftElbow.TransformPoint(grasp));
+  var right=torso.InverseTransformPoint(rightElbow.TransformPoint(grasp));
+  var center=(left+right)*.5f;
+  float sway=Mathf.Sin(idlePhase*1.58f);
+  if(localId==2)center=left+new Vector3(.103f,.041f,.013f);
+  if(localId==3)center.z+=.018f;
+  tool.localPosition=center;
+  tool.localRotation=Quaternion.Euler(localId==5?20:localId==2?-5:4*sway,localId==1?12*sway:0,localId==1?9*sway:3*sway);
+  tool.localScale=Vector3.one*Mathf.SmoothStep(0,1,toolBlend);
+ }
+ void Converse(){
+  if(talkBlend<.001f)return;
+  float stress=Mathf.Pow(Mathf.Max(0,Mathf.Cos(gesturePhase*1.71f+individual)),2);
+  float beat=Mathf.Sin(gesturePhase*1.47f);
+  void Accent(Transform elbow,float fold,float sweep,float roll){
+   elbow.localRotation*=Quaternion.Slerp(Quaternion.identity,Quaternion.Euler(-fold,sweep,roll),talkBlend);
+  }
+  switch(localId){
+   case 0:Accent(leftElbow,18+41*stress,21,6);break;
+   case 1:Accent(rightElbow,36+7*beat,-28,17);Accent(leftElbow,27+18*stress,32,-5);break;
+   case 2:Accent(rightElbow,40+21*beat,-19+10*beat,7*beat);break;
+   case 3:Accent(leftElbow,43+8*beat,35,-5);Accent(rightElbow,27+14*stress,-33,0);break;
+   case 4:Accent(leftElbow,18+35*stress,6+18*beat,-8);break;
+   case 5:Accent(rightElbow,41+29*stress,-21,18);break;
+  }
+ }
+ void SettleArms(float dt,string job,float idle){
+  if(idle>.04f&&!resident.OnAlert){
+   float u=Mathf.Sin(idlePhase*(localId==1?1.57f:1.23f));
+   float v=Mathf.Cos(idlePhase*1.71f);
+   void Blend(Transform bone,Quaternion basis,float x,float y,float z,float amount){
+    bone.localRotation=Quaternion.Slerp(bone.localRotation,basis*Quaternion.Euler(x,y,z),amount);
+   }
+   // Small, asymmetrical work cycles. The far hand steadies the radio, cloth or parcel.
+   switch(localId){
+    case 1 when job=="Cuidando da varanda":
+     Blend(resident.leftArm,la,-23,21,-4,idle);
+     Blend(leftElbow,le,-69-6*v,15,0,idle);
+     Blend(resident.rightArm,ra,-32-6*u,-21+5*v,3,idle);
+     Blend(rightElbow,re,-51-9*v,-9,0,idle);break;
+    case 2 when job=="Verificando o rádio":
+     Blend(resident.leftArm,la,-34,9,-4,idle);
+     Blend(leftElbow,le,-59,10+u,0,idle);
+     Blend(resident.rightArm,ra,-37-2*v,-16,5,idle);
+     Blend(rightElbow,re,-65+4*u,-8,11*Mathf.Sin(idlePhase*6),idle);break;
+    case 3 when job=="Observando a rua":
+     Blend(resident.leftArm,la,-12,14,-2,idle);
+     Blend(leftElbow,le,-62,28,0,idle);
+     Blend(resident.rightArm,ra,-16,-18,3,idle);
+     Blend(rightElbow,re,-53+5*u,-27,0,idle);break;
+    case 4 when job=="Conferindo o caminho":
+     Blend(resident.rightArm,ra,-70-13*u,4,16,idle);
+     Blend(rightElbow,re,-77-12*v,-13,7,idle);break;
+    case 5 when job=="Sentada":
+     Blend(resident.leftArm,la,-22,19,-3,idle);
+     Blend(resident.rightArm,ra,-22,-18,3,idle);
+     Blend(rightElbow,re,-64-5*u,0,0,idle);break;
+   }
+  }
+  Converse();
+  float k=1-Mathf.Exp(-dt*(9+3*blend));
+  void Follow(Transform t,ref Quaternion last){
+   last=Quaternion.Slerp(last,t.localRotation,k);t.localRotation=last;
+  }
+  Follow(resident.leftArm,ref savedL);Follow(resident.rightArm,ref savedR);
+  Follow(leftElbow,ref savedElbowL);Follow(rightElbow,ref savedElbowR);
+  Hands(dt,job,idle);
+ }
+
  void Drape(float sit){
-  if(!skirt||Mathf.Abs(lastSeat-sit)<.001f)return;
+  if(!skirt||Mathf.Abs(lastSeat-sit)<.001f&&Mathf.Abs(walkingHem-previousHem)<.003f)return;
   if(!cloth){
    cloth=skirt.GetComponent<MeshFilter>().mesh;
    cloth.MarkDynamic();
@@ -27,13 +165,28 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
     if(q.y>0)seated[i]=q;
     else if(q.y>-.2f)seated[i]=new Vector3(x*.238f,.036f+.014f*z,.205f+z*.348f);
     else{
-     float drop=Mathf.InverseLerp(-.414f,-.47f,q.y);
+     float hem=fitted?cloth.bounds.min.y:-.47f;
+     float drop=Mathf.InverseLerp(fitted?hem+.1f:-.414f,hem,q.y);
      seated[i]=new Vector3(x*(.251f+drop*.022f),-.085f-drop*.19f,.218f+z*.365f);
     }
    }
   }
-  lastSeat=sit;
-  for(int i=0;i<folds.Length;i++)folds[i]=Vector3.Lerp(hanging[i],seated[i],sit);
+  lastSeat=sit;previousHem=walkingHem;
+  Vector3 kneeA=skirt.InverseTransformPoint(leftKnee.position);
+  Vector3 kneeB=skirt.InverseTransformPoint(rightKnee.position);
+  for(int i=0;i<folds.Length;i++){
+   var p=hanging[i];
+   if(fitted){
+    float bend=Mathf.InverseLerp(-.12f,-.47f,p.y);
+    // The pleats follow the real knee positions even on a short, bent stride.
+    float support=Mathf.Lerp(kneeA.z,kneeB.z,Mathf.InverseLerp(-.083f,.083f,p.x));
+    float side=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,.23f,Mathf.Abs(p.x)));
+    float lift=Mathf.Clamp01(Mathf.Abs(support)*6);
+    p.z+=support*bend*side*.84f;
+    p.z*=1+lift*bend*.23f;
+   }
+   folds[i]=Vector3.Lerp(p,seated[i],sit);
+  }
   cloth.vertices=folds;cloth.RecalculateBounds();cloth.RecalculateNormals();
  }
  Transform pole;Vector3 hipsLeft,hipsRight;
@@ -59,6 +212,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  lk=Rest(leftKnee);rk=Rest(rightKnee);le=Rest(leftElbow);re=Rest(rightElbow);
  phase=Mathf.Repeat(transform.position.z*.37f,Mathf.PI*2);individual=Mathf.Repeat(transform.position.z*.137f+transform.position.x*.31f,1f);
  string key=resident?(resident.residentName??"").ToLowerInvariant():"";if(key.Contains("bento")){stride=.77f;cadence=.85f;posture=5;gestureGain=.7f;}else if(key.Contains("celina")){stride=.83f;cadence=.92f;posture=3;dominant=-1;}else if(key.Contains("raimundo")){stride=1.08f;gestureGain=1.2f;}else if(key.Contains("luzia")){cadence=1.12f;stride=.9f;dominant=-1;}else if(key.Contains("antonio")||key.Contains("antônio")){cadence=.93f;stride=1.12f;gestureGain=.82f;dominant=-1;}else if(key.Contains("francisca")){stride=.8f;posture=4;gestureGain=.8f;}
+ Fit();
  }
  static void Pose(Transform t,Quaternion rest,float x,float y=0,float z=0){if(t)t.localRotation=rest*Quaternion.Euler(x,y,z);}
  void LateUpdate(){
@@ -72,6 +226,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    AmbientSound130.Play(AmbientSound130.Cue.Step,AmbientSound130.Bus.Efeitos,transform.position,.32f,true);
  }
  float speed=displacement.magnitude/dt;if(speed>8)speed=0;
+ if(fitted)gait=Mathf.Repeat(gait+speed*dt/(2*stepLength*transform.localScale.z),1);
  float poseDt=dt;poseClock+=dt;
  float turn=Quaternion.Angle(previousFacing,transform.rotation)/dt;float signed=Vector3.SignedAngle(previousFacing*Vector3.forward,transform.forward,Vector3.up)/dt;turnSigned=Mathf.Lerp(turnSigned,Mathf.Clamp(signed/120,-1,1),1-Mathf.Exp(-dt*7));previousFacing=transform.rotation;turnBlend=Mathf.Lerp(turnBlend,Mathf.Clamp01(turn/120),1-Mathf.Exp(-dt*7));bool social=resident&&(resident.RoutineState??"").StartsWith("Conversando com ");bool talking=resident&&(VillageDialogue10.Speaking==resident||social&&resident.SocialTurn||resident.Recounting);gesturePhase+=dt*(1.2f+talkBlend+individual*.35f);talkBlend=Mathf.MoveTowards(talkBlend,talking?1:0,poseDt*3);alertBlend=Mathf.MoveTowards(alertBlend,resident&&resident.OnAlert||StoryEvents1211.Active?1:0,dt*2);idlePhase+=dt*(.65f+individual*.4f);
  filteredSpeed=Mathf.Lerp(filteredSpeed,speed,1-Mathf.Exp(-poseDt*9));
@@ -79,10 +234,11 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  float accel=Mathf.Clamp((filteredSpeed-previousFilteredSpeed)/Mathf.Max(.001f,dt),-4,4);previousFilteredSpeed=filteredSpeed;startStopLean=Mathf.Lerp(startStopLean,accel*.8f,1-Mathf.Exp(-dt*5));settle=Mathf.Lerp(settle,(1-blend)*(1-talkBlend),1-Mathf.Exp(-dt*2));attention=Mathf.MoveTowards(attention,talking?1:0,dt*2.5f);
  phase=Mathf.Repeat(phase+poseDt*filteredSpeed*8*cadence,Mathf.PI*2);
  float tick=Mathf.Max(1,animationRate);float sample=Mathf.Floor(poseClock*tick)/tick;float wave=Mathf.Sin(phase-(poseClock-sample)*filteredSpeed*8*cadence),opposite=-wave;
+ if(fitted){wave=-Mathf.Cos((gait-.036f)*Mathf.PI*2);opposite=-wave;}
  string activity=resident?resident.RoutineState:"";float work=(1-blend)*(1-talkBlend)*(activity=="Verificando o rádio"||activity=="Cuidando da varanda"?1:0);float idle=(1-blend)*(1-talkBlend);float weight=Mathf.Sin(idlePhase*.65f)*settle;float gesture=Mathf.Sin(gesturePhase)*Mathf.Sin(gesturePhase*.41f)*gestureGain;float lift=alertBlend*(1-blend)*(1-talkBlend);
  if(resident){
  Pose(resident.leftLeg,ll,wave*30*stride*blend+weight*2);Pose(resident.rightLeg,rl,opposite*30*stride*blend-weight*2);
- Pose(resident.leftArm,la,opposite*19*blend-work*18-(12+12*gesture)*talkBlend*(dominant>0?1:.55f)-8*lift,0,2+5*talkBlend+3*weight);Pose(resident.rightArm,ra,wave*19*blend-work*23-(7+9*Mathf.Sin(gesturePhase*.73f)*gestureGain)*talkBlend*(dominant<0?1.5f:1)-5*lift,0,-2-3*weight);
+ Pose(resident.leftArm,la,opposite*19*blend-work*18-(12+12*gesture)*talkBlend*(dominant>0?1:.55f)-8*lift,0,fitted?-4-5*talkBlend+1.3f*weight:2+5*talkBlend+3*weight);Pose(resident.rightArm,ra,wave*19*blend-work*23-(7+9*Mathf.Sin(gesturePhase*.73f)*gestureGain)*talkBlend*(dominant<0?1.5f:1)-5*lift,0,fitted?4+3*talkBlend-1.3f*weight:-2-3*weight);
  }
  Pose(leftKnee,lk,Mathf.Pow(Mathf.Max(0,-wave),1.4f)*44*stride*blend);Pose(rightKnee,rk,Mathf.Pow(Mathf.Max(0,wave),1.4f)*44*stride*blend);
  Pose(leftElbow,le,-8-work*(18+8*Mathf.Sin(idlePhase*3))-wave*11*blend-20*talkBlend*(.5f+.5f*Mathf.Sin(Time.time*3)));Pose(rightElbow,re,-8-work*(25+10*Mathf.Sin(idlePhase*2.3f))+wave*11*blend-15*talkBlend*(.5f+.5f*Mathf.Sin(gesturePhase*.8f))-12*lift);
@@ -144,7 +300,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   var elbow=dominant>0?rightElbow:leftElbow;
   if(elbow)elbow.localRotation*=Quaternion.Euler(-23*emphasis,dominant*11*emphasis,0);
  }
- if(lids!=null){
+ if(fitted){blinkTime+=dt;Speak(dt);}else if(lids!=null){
   blinkTime+=dt;
   float blink=Mathf.Clamp01(1-Mathf.Abs(Mathf.Repeat(blinkTime,3.4f+individual*2)-.11f)/.09f);
   foreach(var lid in lids){
@@ -179,20 +335,32 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  if(resident&&resident.leftLeg&&resident.rightLeg&&leftKnee&&rightKnee){
   seatBlend=Mathf.MoveTowards(seatBlend,resident.AtSeat&&activity=="Sentada"&&!talking&&alertBlend<.1f?1:0,dt*1.55f);
   float seat=Mathf.SmoothStep(0,1,seatBlend);
-  Drape(seat);
-  Vector3 sit=Vector3.down*.412f*seat;
-  resident.leftLeg.localPosition=hipsLeft+sit;resident.rightLeg.localPosition=hipsRight+sit;
+  walkingHem=fitted?wave*blend:0;
+  if(fitted){
+   float drop=.012f+.037f*wave*wave;
+   Step158(resident.leftLeg,leftKnee,ankleL,ll,lk,hipsLeft,gait,-1,drop,seat);
+   Step158(resident.rightLeg,rightKnee,ankleR,rl,rk,hipsRight,Mathf.Repeat(gait+.5f,1),1,drop,seat);
+  }else{
+   Vector3 sit=Vector3.down*.412f*seat;
+   resident.leftLeg.localPosition=hipsLeft+sit;resident.rightLeg.localPosition=hipsRight+sit;
+  }
   if(seat>0){
    Pose(resident.leftLeg,ll,-88*seat);Pose(resident.rightLeg,rl,-86*seat);
    Pose(leftKnee,lk,92*seat);Pose(rightKnee,rk,96*seat);
    Pose(leftElbow,le,-65*seat);Pose(rightElbow,re,-64*seat);
   }
  }
+ if(fitted)SettleArms(dt,activity,idle);
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
- if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*4.6f*stride*blend,wave*2.1f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+Mathf.Abs(wave)*.012f*stride*blend);}
+ if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*4.6f*stride*blend,wave*2.1f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+(fitted?-(.012f+.037f*wave*wave)*blend:Mathf.Abs(wave)*.012f*stride*blend));}
+ if(skirt&&leftKnee&&rightKnee)Drape(Mathf.SmoothStep(0,1,seatBlend));
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
  if(cam){Vector3 delta=cam.transform.position-head.position;if(delta.sqrMagnitude<(talkBlend>.1f?25:16)){Vector3 d=transform.InverseTransformDirection(delta);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;if(Mathf.Abs(yaw)<100){float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-18,18),Mathf.Clamp(yaw,-55,55),0);target=Quaternion.Slerp(headRest,target,Mathf.Lerp(.65f,1f,attention));}}}
  if(resident&&resident.OnAlert&&!talking){var d=transform.InverseTransformDirection(resident.AlertPoint-head.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-25,20),Mathf.Clamp(yaw,-55,55),0);}
+ if(toolBlend>0&&!talking&&alertBlend<.1f){
+  float glance=localId==2?23:localId==5?19:localId==1?12:3;
+  target*=Quaternion.Euler(toolBlend*(glance+Mathf.Sin(idlePhase*2.1f)*4),0,-3*toolBlend);
+ }
  if(social&&!talking)target*=Quaternion.Euler(3+4*Mathf.Sin(gesturePhase*3.4f),2,dominant*4);
  if(resident&&!talking&&activity=="Marcando a direção")target*=Quaternion.Euler(6+10*Mathf.Sin(idlePhase*3),0,-5);
  if(talking){float nod=Mathf.Max(0,Mathf.Sin(gesturePhase*.73f+individual*4));target*=Quaternion.Euler(5f*nod*nod*nod*talkBlend,0,dominant*1.8f*talkBlend);}

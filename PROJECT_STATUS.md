@@ -1,5 +1,11 @@
 # Estado
 
+## RC158.0 — Os seis moradores
+
+A cena integrada `My project/Assets/Scenes/Colares_RC149.unity` já traz a nova versão de Bento, Celina, Raimundo, Luzia, Antônio e Francisca. A base recuperável é a RC157.0 (`3908e6c`). As rotinas de Joana e Nilo seguem com os modelos anteriores.
+
+[Validação, fontes no Blender e imagens](My%20project/QA/RC158.md) · [Moradores na vila](My%20project/QA/Screenshots/Moradores158/Comparison/vila.png) · [Animações no Editor](My%20project/QA/Screenshots/Moradores158/Comparison/movimento.mp4)
+
 ## RC157.0 — Ultimate Amazon
 
 O trabalho parte da RC156.0 (`b622adf`) na branch `codex/world-narrative-reconstruction`. Abra a cena integrada `My project/Assets/Scenes/Colares_RC149.unity`. Ela já contém as alterações. Não é preciso executar geradores.

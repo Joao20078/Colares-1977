@@ -1,5 +1,12 @@
 # Changelog
 
+## RC158.0 — Os seis moradores
+
+- Reconstrói crânios, rostos, olhos, penteados, acessórios, roupas, mãos e calçados dos seis moradores originais.
+- Une tronco e membros em uma malha deformável por pessoa. Adiciona tornozelos, varia o comprimento da passada e faz as pregas das saias acompanharem os joelhos.
+- Diferencia os gestos de fala e trabalho. Celina segura um pano, Raimundo ajusta um rádio portátil, Luzia segura um terço e Francisca lê um caderno. Bento conserva a vara e a linha. Antônio leva a mão à aba do chapéu.
+- Mantém os vínculos de residência, depoimentos, pistas, diálogos por texto e interações da RC157.
+
 ## RC157.0 — Ultimate Amazon
 
 - Reconstrói o trecho entre a capela, o posto e a venda, a ponte, as margens do igarapé e a cabana de revelação. Adiciona acabamentos nas residências, vegetação na trilha, redes, cavernas de madeira e amarras móveis nas três canoas.
