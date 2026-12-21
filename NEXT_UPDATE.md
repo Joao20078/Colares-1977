@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.3
+
+1. Fazer uma partida sem reposicionar Miguel, esperar os quatro sinais noturnos na cadência normal do diretor e rever as observações depois de carregar um checkpoint.
+2. Conferir a leitura em 1366 × 768 e 1920 × 1080 com teclado ABNT2, nos três filtros. Exercitar nomes longos de teclas e os tamanhos de 120% e 140%.
+3. Medir o custo da interface e das fotografias no hardware de referência.
+
 ## Após a RC159.2
 
 1. Acompanhar uma noite sem acelerar o relógio, da capela ao cais. Registrar onde a cadência dos sinais interrompe conversas ou deixa pouco tempo para a exploração.

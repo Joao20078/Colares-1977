@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 namespace Colares {
 public sealed class HouseDoor91:MonoBehaviour {
  bool open;
@@ -48,9 +48,9 @@ public sealed class HouseDoor91:MonoBehaviour {
 
  void Update(){
   if(Time.timeScale<=0)return;
-  var k=Keyboard.current;
-  if(k!=null&&(k.hKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame)&&InteractionFocus120.Target()==this){
-   open=!open;
+
+  if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
+   open=!open;Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
    AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.26f,true,.87f);
   }
@@ -70,6 +70,6 @@ public sealed class HouseDoor91:MonoBehaviour {
    AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.42f,true);
   }
  }
- void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw("E",open?"Fechar porta":"Abrir porta");}
+ void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw(Label(Cmd.Use),open?"Fechar porta":"Abrir porta");}
 }
 }

@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 namespace Colares {
 public sealed class OptionalArchive68:MonoBehaviour {
  public Transform[] documents; public string[] titles,notes;
@@ -18,17 +18,17 @@ public sealed class OptionalArchive68:MonoBehaviour {
  void Update(){
   if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking||
      VillageDialogue10.ClosedFrame==Time.frameCount||(main&&main.JournalOpen)||(extra&&extra.JournalOpen))return;
-  var k=Keyboard.current;
-  if(k==null||(!open&&InteractionFocus120.Blocked()))return;
+
+  if((!open&&InteractionFocus120.Blocked()))return;
   if(open){
-   if(k.escapeKey.wasPressedThisFrame||k.jKey.wasPressedThisFrame){
+   if(Tap(Cmd.Close)||Tap(Cmd.Book)){
     ClosedFrame=Time.frameCount;
     IsOpen=open=false;
    }
    return;
   }
-  if(k.jKey.wasPressedThisFrame){IsOpen=open=true;selected=-1;scroll=Vector2.zero;return;}
-  if(!(k.eKey.wasPressedThisFrame||k.kKey.wasPressedThisFrame)||InteractionFocus120.Target()!=this)return;
+
+  if(!(Tap(Cmd.Use))||InteractionFocus120.Target()!=this)return;
   if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,3,~0,QueryTriggerInteraction.Ignore))return;
   int id=Index(hit.transform);
   if(id<0)return;
@@ -37,7 +37,8 @@ public sealed class OptionalArchive68:MonoBehaviour {
   mask|=1<<id;
   PlayerPrefs.SetInt("Colares.Archive68",mask);
   PlayerPrefs.Save();
-  ShowRecord(id);
+  Arrival159.Done(Lesson.Record);
+ ShowRecord(id);
  }
  void ShowRecord(int id){
   selected=id;
@@ -49,7 +50,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
  void OnGUI(){
   if(Time.timeScale<=0||!view||!view.enabled)return;
   if(!open){
-   if(InteractionFocus120.Target()==this)RetroPrompt143.Draw("E","Examinar registro");
+   if(InteractionFocus120.Target()==this)RetroPrompt143.Draw(Label(Cmd.Use),"Examinar registro");
    return;
   }
   int depth=GUI.depth;GUI.depth=-7800;
@@ -57,7 +58,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
   var rect=new Rect((Screen.width-width)*.5f,(Screen.height-height)*.5f,width,height);
   var paper=new Color(.926f,.883f,.751f);
   var warm=new Color(1,.728f,.384f);
-  int pt=Mathf.Clamp(Screen.height/44,15,22);
+  int pt=TextPt(Mathf.Clamp(Screen.height/44,15,22));
   var title=RetroPrompt143.Style(pt+2,warm);title.wordWrap=true;
   var ink=RetroPrompt143.Style(pt,paper);ink.wordWrap=true;
   var tag=RetroPrompt143.Style(Mathf.Max(13,pt-3),warm);
@@ -83,7 +84,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
    GUILayout.Label("No rádio, uma batida a mais. No filme, um risco entre dois quadros. E eu querendo pôr os dois na mesma hora, sem ter hora nenhuma.",ink);
   }
   GUILayout.EndScrollView();
-  GUILayout.Space(12);GUILayout.Label("J ou Esc    /    Voltar à investigação",tag);
+  GUILayout.Space(12);GUILayout.Label(Label(Cmd.Book)+" ou Esc    /    Voltar à investigação",tag);
   GUILayout.EndArea();GUI.depth=depth;
  }
 }

@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## Investigação, comandos e chegada
+
+O álbum continua associado à pasta de fotografias do jogador. Uma nova partida conserva as imagens anteriores. A leitura do caderno e a progressão são independentes das fotos. O croqui indica locais de interesse sem acompanhar a posição de Miguel.
+
+A navegação de interface usa setas, Enter e Esc fixos. Olhar e disparar continuam no mouse. As 15 ações de teclado do jogo aceitam uma tecla por vez. Ainda falta conferir teclados físicos com layouts diferentes e a campanha completa com todos os atalhos personalizados.
+
 ## Nightfall
 
 Os 32 bits reservados para os registros de fenômenos estão ocupados. Para adicionar mais ocorrências, é preciso ampliar o armazenamento antes de atribuir novos índices. O registro atual mantém a ordem dos 28 índices anteriores.

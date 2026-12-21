@@ -15,8 +15,9 @@ namespace Colares.EditorTools {
   static bool baseline=>Arg("-base159");
   static string Folder=>Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
+  static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
-   Assert(Application.isBatchMode,"Validação em lote");
+   Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
    Reconstruction150.Audit();
    Directory.CreateDirectory(Folder);
    SessionState.SetBool(Key,true);
@@ -31,7 +32,7 @@ namespace Colares.EditorTools {
   static Transform homes;
   static Cinematic15 film;
   [InitializeOnLoadMethod] static void Launch(){
-   if(!Application.isBatchMode||!SessionState.GetBool(Key,false))return;
+   if((!Application.isBatchMode&&!ControlsSession)||!SessionState.GetBool(Key,false))return;
    start=EditorApplication.timeSinceStartup;
    EditorApplication.update+=Tick;
   }
@@ -391,7 +392,7 @@ namespace Colares.EditorTools {
     Debug.Log($"RC159 mira {a1.name} foco={InteractionFocus120.Target()} teclado={keyboard.enabled}");
    }
    if(frame==3&&InteractionFocus120.Target()==a1){
-    KeyPress(UnityEngine.InputSystem.Key.E);
+    KeyPress(Controls159.Binding(Cmd.Use));
    }
    if(frame==5)KeyPress();
    if(frame==6){
@@ -436,6 +437,7 @@ namespace Colares.EditorTools {
     if(EditorApplication.timeSinceStartup-start>260)throw new TimeoutException("Ensaio da vila");
     if(!EditorApplication.isPlaying||Time.frameCount<9||last==Time.frameCount)return;
     last=Time.frameCount;
+    if(Arg("-controls")||Arg("-controlsBefore")){ControlsCheck();return;}
     if(!camera){Setup();return;}
     step++;
     if(Arg("-nightfall")){NightWatch();return;}

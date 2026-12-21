@@ -41,7 +41,11 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  if(presenter)presenter.enabled=target!=null;
  }
  void ReleaseCamera(){if(presenter)presenter.enabled=false;if(current&&current.targetTexture==target)current.targetTexture=null;current=null;if(target){target.Release();Destroy(target);target=null;}}
- void OnGUI(){if(!retro||!target||Event.current.type!=EventType.Repaint)return;int depth=GUI.depth;GUI.depth=10000;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);GUI.depth=depth;}
+ // Unity sorts IMGUI behaviours by their retained depth. The PSX pass must
+ // stay behind the HUD even on events where it does not draw anything.
+ void OnGUI(){
+ GUI.depth=10000;
+ if(!retro||!target||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
  void OnDisable(){Shader.SetGlobalFloat("_ColaresSnap",0);ReleaseCamera();RestoreNormal();}
  void OnDestroy(){if(presenter)Destroy(presenter.gameObject);if(material)Destroy(material);}
 }

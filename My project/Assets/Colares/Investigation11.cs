@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 
 namespace Colares
 {
@@ -145,11 +145,12 @@ namespace Colares
 
         void Update()
         {
-            var keys = Keyboard.current;
-            if (keys == null || !(keys.eKey.wasPressedThisFrame || keys.gKey.wasPressedThisFrame)) return;
+            if (!Tap(Cmd.Use)) return;
             if (VillageDialogue10.ClosedFrame == Time.frameCount || InteractionFocus120.Target() != this || focus < 0) return;
             Vector3 position = Item(focus).position;
             if (!Register(focus)) return;
+            Arrival159.Done(Lesson.Record);
+            Objectives1201.DismissNotice();
             LastCollectionFrame = Time.frameCount;
             SaveDocuments();
             if (player) player.SaveCheckpoint();
@@ -160,7 +161,7 @@ namespace Colares
         void OnGUI()
         {
             if (InteractionFocus120.Target() == this && focus >= 0)
-                RetroPrompt143.Draw("E", "Guardar " + Title(focus).ToLowerInvariant());
+                RetroPrompt143.Draw(Label(Cmd.Use), "Guardar " + Title(focus).ToLowerInvariant());
         }
     }
 }

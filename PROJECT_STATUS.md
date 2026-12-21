@@ -1,5 +1,11 @@
 # Estado
 
+## RC159.3 — Investigação, comandos e chegada
+
+A versão de trabalho continua na cena Colares_RC149 da RC159.2. A interação contextual usa **E**, a lanterna **F**, a corrida **Shift esquerdo**, a bolsa **I**, o caderno **Tab**, o croqui **M** e a câmera **P**. Na pausa, abra **Comandos e acessibilidade**. No título, use **Configurações → Controles**. O caderno inclui fotos, relatos e observações de retorno após os quatro sinais de Nightfall.
+
+[Comandos, validação e capturas da Game View](My%20project/QA/RC1593.md)
+
 ## RC159.2 — Nightfall
 
 A noite da cena integrada agora tem luar e reflexo alinhados, neblina localizada, vaga-lumes, iluminação de varanda e quatro acontecimentos opcionais. Na campanha, a partir da quarta descoberta, observe o rio, a trilha, a rua e os interiores. A lanterna continua na tecla **L**. [Validação e capturas](My%20project/QA/RC1592.md).

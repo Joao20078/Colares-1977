@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 
 namespace Colares {
 public sealed class VillageDialogue10 : MonoBehaviour {
@@ -265,25 +265,25 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  }
 
  void Update(){
- if(Speaking&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame){Close();return;}
+ if(Speaking&&Tap(Cmd.Close)){Close();return;}
  if(Time.timeScale<=0)return;
  var cam=InteractionFocus120.View();if(!cam||!cam.isActiveAndEnabled){Close();return;}
- var k=Keyboard.current;
+
  if(Speaking){
  if(lines==null||lines.Length==0){Close();return;}page=Mathf.Clamp(page,0,lines.Length-1);
- if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
+ if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||Tap(Cmd.Close)){Close();return;}
  if(showing&&soundAt>0&&Time.time>=soundAt){
   soundAt=0;
   AmbientSound130.Play(trade[residentId].sound,AmbientSound130.Bus.Ambiente,Speaking.transform.position+Vector3.up*1.12f,.29f,true);
  }
  if(choosing){
-  if(k==null)return;
-  if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)
-   choice=(choice+(k.upArrowKey.wasPressedThisFrame?topics.Length-1:1))%topics.Length;
-  if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)SelectTopic(choice);
+
+  if(Tap(Cmd.Up)||Tap(Cmd.Down))
+   choice=(choice+(Tap(Cmd.Up)?topics.Length-1:1))%topics.Length;
+  if(Tap(Cmd.Use)||Tap(Cmd.Confirm))SelectTopic(choice);
   return;
  }
- if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame)){
+ if((Tap(Cmd.Use)||Tap(Cmd.Confirm))){
   if(page==0&&!secondTopic||AdvancePage()){page=0;Questions();}
  }
  return;
@@ -293,7 +293,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   listenAgain=Time.time+.16f;Overhear(cam);
  }
 
- if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
+ if(nearest&&(Tap(Cmd.Use)))Open(nearest);
  }
  bool AdvancePage(){
   if(!secondTopic&&page==1&&Speaking){
@@ -331,12 +331,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
     var r=new Rect((Screen.width-w)*.5f,Screen.height*.77f-captionHeight,w,captionHeight);
     RetroPrompt143.Ink(r,new(.023f,.041f,.037f,.84f));GUI.Label(r,heard,caption);
    }
-   if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw("E","Conversar com "+nearest.residentName);
+   if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw(Label(Cmd.Use),"Conversar com "+nearest.residentName);
    return;
   }
   if(lines==null||lines.Length==0)return;
   int depth=GUI.depth;GUI.depth=-32000;
-  int size=Mathf.Clamp(Screen.height/41,13,23);
+  int size=TextPt(Mathf.Clamp(Screen.height/41,13,23));
   Color paper=new(.96f,.92f,.81f),amber=new(1,.77f,.37f),faded=new(.67f,.68f,.6f);
   float width=Mathf.Min(780,Screen.width*.87f),x=(Screen.width-width)*.5f;
   var st=RetroPrompt143.Style(size,paper);st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
@@ -364,7 +364,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    GUI.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
    y+=rh+2;
   }
-  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     E   Confirmar     Esc   Sair":"E   Continuar     Esc   Sair",small);
+  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     "+Label(Cmd.Use)+"   Confirmar     Esc   Sair":Label(Cmd.Use)+"   Continuar     Esc   Sair",small);
   GUI.depth=depth;
  }
 }

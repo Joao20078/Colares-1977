@@ -1,5 +1,9 @@
 # Roadmap
 
+## Controles e investigação
+
+Observar a primeira chegada sem instrução externa. Verificar se o jogador descobre as abas Campo e Sinais, entende a diferença entre observação e depoimento e consegue revisitar um local sem auxílio de minimapa.
+
 ## Nightfall
 
 Depois da RC159.2, acompanhar o ritmo dos encontros em uma campanha contínua, medir o custo dos efeitos com o Profiler e validar a leitura do cenário nos filtros PSX. Expandir o espaço de registros antes de ampliar o catálogo de fenômenos.

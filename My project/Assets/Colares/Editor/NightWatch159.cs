@@ -136,7 +136,7 @@ namespace Colares.EditorTools {
     if(id==28)CheckAccessibility();
    }
    if(id==29){
-    if(tick==73||tick==93)KeyPress(UnityEngine.InputSystem.Key.L);
+    if(tick==73||tick==93)KeyPress(Controls159.Binding(Cmd.Torch));
     if(tick==75||tick==95)KeyPress();
     retreatMax=Mathf.Max(retreatMax,AnomalyDirector.Avoidance);
     if(tick==84)NightPhoto(4,"recuo");
@@ -167,11 +167,11 @@ namespace Colares.EditorTools {
    int index=(step-1)/frames;
    if(index<stops.Length){
     if((step-1)%frames==0)PointNight(index);
-    if(index==6&&(step-1)%frames==3)KeyPress(UnityEngine.InputSystem.Key.L);
+    if(index==6&&(step-1)%frames==3)KeyPress(Controls159.Binding(Cmd.Torch));
     if(index==6&&(step-1)%frames==5)KeyPress();
     if(step%frames==0){
      NightPhoto(index);
-     if(index==6)Assert(torch.enabled&&torch.intensity>1,"Lanterna pela tecla L");
+     if(index==6)Assert(torch.enabled&&torch.intensity>1,"Lanterna pela tecla "+Controls159.Label(Cmd.Torch));
     }
     return;
    }

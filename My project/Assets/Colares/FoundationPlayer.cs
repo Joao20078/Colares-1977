@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 
 namespace Colares {
  public static class AmazonPalette {
@@ -135,24 +135,24 @@ namespace Colares {
    }finally{controller.enabled=true;}
   }
   void Update(){
-   var k=Keyboard.current; var mouse=Mouse.current; if(k==null||Time.timeScale<=0)return;
+   if(Time.timeScale<=0)return;
    if(VillageDialogue10.Speaking&&torch)torch.intensity=Mathf.Min(torch.intensity,1.5f);
    if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
-   if(torch&&k.lKey.wasPressedThisFrame){
-    torch.enabled=!torch.enabled;
+   if(torch&&Tap(Cmd.Torch)){
+    torch.enabled=!torch.enabled;Arrival159.Done(Lesson.Light);
     AmbientSound130.Play(AmbientSound130.Cue.Switch,AmbientSound130.Bus.Efeitos);
    }
 
    bool externalMenu=menu!=null;
-   if(!externalMenu&&k.escapeKey.wasPressedThisFrame){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
+   if(!externalMenu&&Tap(Cmd.Close)){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
    if(paused)return;
-   if(k.jKey.wasPressedThisFrame)diary=!diary;
-   Vector2 d=(mouse!=null?mouse.delta.ReadValue():Vector2.zero)*sensitivity;
+   if(!investigation&&Tap(Cmd.Book))diary=!diary;
+   Vector2 d=Controls159.Look*sensitivity;
    transform.Rotate(0,d.x,0);
    pitch=Mathf.Clamp(pitch-d.y,-85,85);
    if(view!=null)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
-   Vector2 input=new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0));
-   bool aiming=photoArchive&&photoArchive.Aiming;bool wantsRun=k.leftShiftKey.isPressed&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
+   Vector2 input=new Vector2((Held(Cmd.Right)?1:0)-(Held(Cmd.Left)?1:0),(Held(Cmd.Forward)?1:0)-(Held(Cmd.Back)?1:0));
+   bool aiming=photoArchive&&photoArchive.Aiming;bool wantsRun=Held(Cmd.Run)&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
    velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
    strideBlend=Mathf.MoveTowards(strideBlend,motion,Time.deltaTime*5);gait=Mathf.Repeat(gait+Time.deltaTime*velocity.magnitude*3,Mathf.PI*2);breathPhase=Mathf.Repeat(breathPhase+Time.deltaTime*Mathf.Lerp(1.5f,2.8f,sprintBlend),Mathf.PI*2);
@@ -218,20 +218,23 @@ namespace Colares {
     torch.transform.localRotation=Quaternion.Slerp(torch.transform.localRotation,Quaternion.Euler(1+sway*Mathf.Sin(Time.time*9),sway*Mathf.Sin(Time.time*4.5f),0),1-Mathf.Exp(-Time.deltaTime*12));}
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
+   var previousPosition=transform.position;
    controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);
+   var walked=transform.position-previousPosition;walked.y=0;
+   Arrival159.Motion(input.sqrMagnitude>0?walked.magnitude:0,d.magnitude);
    if(controller.isGrounded&&Time.time>=islandSafeAt){islandSafeAt=Time.time+.25f;var foot=controller.bounds.center-Vector3.up*(controller.bounds.extents.y-.15f);if(Physics.Raycast(foot,Vector3.down,out var safeHit,.65f,~0,QueryTriggerInteraction.Ignore)&&safeHit.normal.y>.65f){islandSafePosition=transform.position;islandSafeValid=true;}}
    if(islandSafeValid&&!controller.isGrounded&&transform.position.y<islandSafePosition.y-4f){controller.enabled=false;transform.position=islandSafePosition+Vector3.up*.12f;controller.enabled=true;vertical=0;velocity=Vector3.zero;islandRecoveryUntil=Time.unscaledTime+3f;}
    elapsed+=Time.deltaTime;
    if(!phenomena&&elapsed>20){signal.SetActive(true);signal.transform.position=new Vector3(-43+Mathf.Sin(elapsed*.25f)*8,12+Mathf.Sin(elapsed*.6f)*2,18);}
-   if(!investigation && k.eKey.wasPressedThisFrame && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
+   if(!investigation && Tap(Cmd.Use) && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
    if(Time.unscaledTime<islandRecoveryUntil&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("!","Retornando ao terreno seguro");
-   if(FieldArchive134.IsOpen||Inventory1202.IsOpen||Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
-   if(!VillageDialogue10.Speaking&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
+   if(Locations1213.IsOpen||FieldArchive134.IsOpen||Inventory1202.IsOpen||Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
+   if(!VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}
-   if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. J: diário");
-   if(!investigation && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),"E: registrar relato do cais");
+   if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. "+Label(Cmd.Book)+" • diário");
+   if(!investigation && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),Label(Cmd.Use)+" • registrar relato do cais");
    if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
    if(paused){GUI.Box(new Rect(Screen.width/2-120,Screen.height/2-55,240,110),"Pausado");if(GUI.Button(new Rect(Screen.width/2-90,Screen.height/2,180,35),"Continuar")){paused=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}}
   }

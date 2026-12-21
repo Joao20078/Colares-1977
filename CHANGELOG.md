@@ -1,5 +1,12 @@
 # Changelog
 
+## RC159.3 — Investigação, comandos e chegada
+
+- Centraliza teclado e mouse no Unity Input System. Resolve a disputa por foco entre morador, objeto, porta, papel, rádio, televisão e canoa. Guarda 15 atalhos editáveis e rejeita conflitos.
+- Acrescenta dicas por ação realizada, escala de leitura e opção de desligar o balanço. Corrige a sobreposição do filtro PSX sobre a interface.
+- Reúne documentos, entrevistas, fotografias, registros da mata e observações em sete abas. Acrescenta um croqui em tela própria e quatro retornos opcionais após os sinais de Nightfall.
+- Restabelece os papéis da mata e dos locais abandonados na nova partida. Preserva fotografias e preferências de controle.
+
 ## RC159.2 — Nightfall
 
 - Revê o céu, a passagem das nuvens, o luar na superfície do rio e o feixe da lanterna. Coloca névoa baixa nas margens e clareiras, halos nas casas e vaga-lumes junto à vegetação.

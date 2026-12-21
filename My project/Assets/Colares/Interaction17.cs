@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 namespace Colares {
 
 public sealed class Interaction17 : MonoBehaviour {
@@ -9,14 +9,37 @@ public sealed class Interaction17 : MonoBehaviour {
  Rigidbody held;
  bool oldGravity; float holdDistance=1.5f; readonly RaycastHit[] holdHits=new RaycastHit[24];
  float oldDrag; Investigation11 journal; StoryExpansion19 expansion; PhotoArchive45 photo; AudioSource feedback; AudioClip click;
+ // The RC17 stations were placed before the houses were raised and rotated.
+ // Keep their hierarchy (including save keys) and align the whole unit to its room.
+ void Awake(){
+  var homes=GameObject.Find("Village homes");
+  if(!homes)return;
+  foreach(Transform cabinet in transform){
+   if(cabinet.name!="RC17 interactive cabinet"||!cabinet.Find("Cabinet base"))continue;
+   Transform room=null;float best=16;
+   foreach(Transform home in homes.transform){
+    var interior=home.Find("RC06 Interior");
+    if(!interior)continue;
+    float distance=(cabinet.position-interior.position).sqrMagnitude;
+    if(distance>=best)continue;
+    room=interior;best=distance;
+   }
+   if(!room||cabinet.position.y>=room.position.y-.25f)continue;
+   cabinet.SetPositionAndRotation(room.TransformPoint(-.53f,.015f,2.48f),room.rotation*Quaternion.Euler(0,180,0));
+   var box=cabinet.Find("Movable wooden box");
+   if(box&&box.TryGetComponent<Rigidbody>(out var body)){body.position=box.position;body.rotation=box.rotation;}
+  }
+ }
  void Start(){if(!view)view=Camera.main;journal=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();photo=FindFirstObjectByType<PhotoArchive45>();feedback=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(feedback,AmbientSound130.Bus.Efeitos);feedback.playOnAwake=false;click=AudioClip.Create("Wood click",4410,1,44100,false);var data=new float[4410];for(int i=0;i<data.Length;i++)data[i]=Mathf.Sin(i*.19f)*Mathf.Exp(-i/450f)*.18f;click.SetData(data,0);}
  bool Blocked()=>!view||Time.timeScale==0||!view.enabled||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(photo&&(photo.AlbumOpen||photo.Aiming));
+ internal bool Carrying=>held;
  void Update(){
  view=InteractionFocus120.View();if(Blocked()||InteractionFocus120.Blocked()){focus=null;Release();return;}
- var k=Keyboard.current;if(k==null)return;
+
  // Flashlight input is owned by FoundationPlayer.
  focus=InteractionFocus120.Target() as InteractiveProp17;
- if(k.hKey.wasPressedThisFrame||(k.eKey.wasPressedThisFrame&&(focus||held)&&!VillageDialogue10.Speaking)){
+ if((Tap(Cmd.Use)&&(focus||held)&&!VillageDialogue10.Speaking)){
+ Arrival159.Done(Lesson.Use);
  if(held){Release();}
  else if(focus){if(focus.kind==InteractiveProp17.Kind.Pickup){held=focus.GetComponent<Rigidbody>();if(held){holdDistance=Mathf.Clamp(Vector3.Distance(view.transform.position,held.worldCenterOfMass),.85f,1.5f);oldGravity=held.useGravity;held.useGravity=false;oldDrag=held.linearDamping;held.linearDamping=4;}}else {focus.Toggle();if(feedback&&click)feedback.PlayOneShot(click);}}
  }
@@ -31,6 +54,6 @@ public sealed class Interaction17 : MonoBehaviour {
  void Release(){if(held){held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
  void OnDisable(){Release();}
  void OnDestroy(){if(click)Destroy(click);}
- void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw("E",held?"Soltar objeto":focus.kind==InteractiveProp17.Kind.Pickup?"Pegar: "+focus.label:focus.ActionLabel);}
+ void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?"Soltar objeto":focus.kind==InteractiveProp17.Kind.Pickup?"Pegar: "+focus.label:focus.ActionLabel);}
 }
 }

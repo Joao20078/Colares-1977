@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using static Colares.Controls159;
 using Cue=Colares.AmbientSound130.Cue;
 namespace Colares {
 public sealed class Cinematic15 : MonoBehaviour {
@@ -24,6 +24,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  CinematicAtmosphere133 atmosphere;
  FoundationPlayer reporter;
  bool canBoard;
+ internal bool CanBoard=>!playing&&boat&&gameplay&&Time.time>=nextTrip&&AtPier(gameplay.transform.position)
+  &&!StoryEvents1211.Active&&!CinematicAtmosphere133.Visible&&(!signals||!signals.SignalActive);
  float nextTrip;
  public bool AtPier(Vector3 eye)=>eye.x< -62.4f&&eye.x> -70.1f&&Mathf.Abs(eye.z+32)<2.05f&&eye.y>.45f&&eye.y<3.5f;
  void Crossing(float u){
@@ -64,12 +66,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0)return;
- canBoard=false;
- if(!playing&&boat&&Time.time>=nextTrip&&AtPier(gameplay.transform.position)&&!InteractionFocus120.Blocked()
-    &&!VillageDialogue10.Speaking&&!StoryEvents1211.Active&&!CinematicAtmosphere133.Visible&&(!signals||!signals.SignalActive)){
-  canBoard=true;
-  if(Keyboard.current!=null&&Keyboard.current.bKey.wasPressedThisFrame){Begin(9);return;}
- }
+ canBoard=!playing&&InteractionFocus120.Target()==this;
+ if(canBoard&&Tap(Cmd.Use)){Arrival159.Done(Lesson.Use);Begin(9);return;}
  if(!playing){
   if(Menu16.FreeExploration||(!CinematicAtmosphere133.Visible&&(!signals||!signals.SignalActive)&&
      !InteractionFocus120.Blocked()&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&
@@ -78,14 +76,14 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  if(prologue){
   prologueTime+=Time.deltaTime;Opening();
-  var keyboard=Keyboard.current;
-  if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}
-  if(prologueTime>=IntroSeconds||prologueTime>.5f&&keyboard!=null&&keyboard.spaceKey.wasPressedThisFrame){
+
+  if(Tap(Cmd.Close)){Finish();return;}
+  if(prologueTime>=IntroSeconds||prologueTime>.5f&&Tap(Cmd.Skip)){
    prologue=false;elapsed=0;EditShot();
   }
   return;
  }
- var skip=Keyboard.current;if(skip!=null&&skip.escapeKey.wasPressedThisFrame){Finish();return;}
+ if(Tap(Cmd.Close)){Finish();return;}
  elapsed+=Time.deltaTime;
  if(sequence==9){
   if(!boat||elapsed>=duration){
@@ -94,7 +92,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   Crossing(elapsed/duration);return;
  }
- if(elapsed>=duration||skip!=null&&skip.spaceKey.wasPressedThisFrame){Finish();return;}
+ if(elapsed>=duration||Tap(Cmd.Skip)){Finish();return;}
  EditShot();
  }
  // The cut, its sound and the physical action all use the same local clock.
@@ -358,7 +356,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void OnDisable(){Finish();}
  void OnGUI(){
   if(Time.timeScale<=0)return;
-  if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("B","Sair de canoa e voltar ao trapiche");return;}
+  if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw(Label(Cmd.Use),"Sair de canoa e voltar ao trapiche");return;}
   int depth=GUI.depth;GUI.depth=-9000;
   if(sequence==9){DrawCrossing();GUI.depth=depth;return;}
   float w=Screen.width,h=Screen.height;
@@ -407,7 +405,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   GUI.color=old;
   if(prologue||elapsed<2.65f){
    detail.alignment=TextAnchor.MiddleRight;
-   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?"ESPAÇO  Avançar":"ESC  Pular",detail);
+   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+"  Avançar":"ESC  Pular",detail);
   }
   GUI.depth=depth;
  }
