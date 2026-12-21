@@ -1,5 +1,17 @@
 # Changelog
 
+## RC159.5 — Interior Overhaul
+
+- Marcenaria das casas com louça, venezianas, puxadores, talheres, caixa com cintas e chave rotativa. A folha do armário agora gira para o lado da sala.
+- Arcas com tampa móvel, lembrança da posição por casa, iluminação no balcão, gravuras do rio, cortinas e colchas. Pesca, costura, café e farinha orientam os conjuntos.
+- A integração usa o sistema de interação da RC159.3 e preserva a identificação dos objetos de campanha.
+
+## RC159.4 — Sound & Atmosphere
+
+- Quatro arranjos originais e nove sons do estuário. O horário, o abrigo e a proximidade do cais mudam a música.
+- O canal de fenômenos tem fonte móvel com obstrução. Sons de aves, vento, brejo e casco usam posições no mundo.
+- [Ensaio de áudio](My%20project/QA/RC1594.md) em Play Mode com leitura das fontes e do ouvinte.
+
 ## RC159.3 — Investigação, comandos e chegada
 
 - Centraliza teclado e mouse no Unity Input System. Resolve a disputa por foco entre morador, objeto, porta, papel, rádio, televisão e canoa. Guarda 15 atalhos editáveis e rejeita conflitos.

@@ -13,11 +13,12 @@ namespace Colares.EditorTools {
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
   static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
   static bool baseline=>Arg("-base159");
-  static string Folder=>Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
+  static string Folder=>Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
+   if(Arg("-bakeRooms"))Village151.BakeRooms159();
    Reconstruction150.Audit();
    Directory.CreateDirectory(Folder);
    SessionState.SetBool(Key,true);
@@ -440,6 +441,7 @@ namespace Colares.EditorTools {
     if(Arg("-controls")||Arg("-controlsBefore")){ControlsCheck();return;}
     if(!camera){Setup();return;}
     step++;
+    if(Arg("-rooms")){Rooms();return;}
     if(Arg("-nightfall")){NightWatch();return;}
     if(Arg("-chores")){Workday();return;}
     Album();

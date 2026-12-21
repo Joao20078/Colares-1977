@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.5
+
+1. Percorrer as casas do cais à capela em campanha nova e carregada, sem reposicionar o jogador pelo Editor. Verificar o retorno à mesma arca depois de recarregar.
+2. Escutar as respostas de aves andando e parado. Conferir passagem do dia à noite e entrada e saída dos arranjos com clima variável.
+3. Medir os custos de renderização e áudio em 1080p na RTX 3050. Preservar Finais como prioridade para as masters externas.
+
 ## Após a RC159.3
 
 1. Fazer uma partida sem reposicionar Miguel, esperar os quatro sinais noturnos na cadência normal do diretor e rever as observações depois de carregar um checkpoint.

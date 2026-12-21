@@ -1,5 +1,9 @@
 # Roadmap
 
+## Casas e paisagem sonora
+
+A próxima revisão deve comparar a mixagem no cais, na trilha e dentro das casas em fones e caixas. Observar se o jogador descobre a arca e volta às pistas da mesa sem instruções extras. Medir o custo dos detalhes durante uma caminhada completa no hardware de referência.
+
 ## Controles e investigação
 
 Observar a primeira chegada sem instrução externa. Verificar se o jogador descobre as abas Campo e Sinais, entende a diferença entre observação e depoimento e consegue revisitar um local sem auxílio de minimapa.

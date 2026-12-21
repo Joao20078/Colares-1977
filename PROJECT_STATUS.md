@@ -1,5 +1,13 @@
 # Estado
 
+## RC159.5 — Interiores e som
+
+A cena Colares_RC149.unity segue como entrada. As etapas solicitadas como RC153 e RC154 foram integradas após a RC159.3 local com os números RC159.4 e RC159.5. Não publicar automaticamente.
+
+- [Sound & Atmosphere](My%20project/QA/RC1594.md) acrescenta quatro arranjos e nove efeitos de produção própria. A saída das 14 faixas e de 23 efeitos foi medida em Play Mode. O ensaio noturno verificou as quatro ressonâncias no local dos fenômenos.
+- [Interior Overhaul](My%20project/QA/RC1595.md) acrescenta 27 modelos compartilhados às 13 residências, com 65 interações físicas exercitadas pela tecla E. [Comparações de câmera](My%20project/QA/Screenshots/Interiores/Comparison/geral.png).
+- Unity 6000.6.11f1 em área de QA isolada. Compilação e ensaios em Play Mode concluídos com saída 0. Sem build e sem medição de FPS em hardware de referência.
+
 ## RC159.3 — Investigação, comandos e chegada
 
 A versão de trabalho continua na cena Colares_RC149 da RC159.2. A interação contextual usa **E**, a lanterna **F**, a corrida **Shift esquerdo**, a bolsa **I**, o caderno **Tab**, o croqui **M** e a câmera **P**. Na pausa, abra **Comandos e acessibilidade**. No título, use **Configurações → Controles**. O caderno inclui fotos, relatos e observações de retorno após os quatro sinais de Nightfall.

@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC159.5 — Interiores e som
+
+A planta das casas ainda é compartilhada. O mobiliário e os tecidos variam por família de objetos. A montagem ocorre em Play Mode. As prévias estáticas da cena sem execução continuam com a marcenaria anterior. Os componentes RC17 com função de porta indevida recebem a vinculação correta antes de restaurar o estado ao iniciar.
+
+A prova automatizada reposiciona Miguel e mede sinais digitais. Falta verificar o acesso a pé numa campanha longa, a persistência depois de reiniciar o Editor, a percepção em sistemas de som diferentes e o custo em 1080p no hardware alvo. As partituras sintetizadas aguardam masterização. A compilação ainda emite avisos de APIs obsoletas, incluindo FindFirstObjectByType.
+
 ## Investigação, comandos e chegada
 
 O álbum continua associado à pasta de fotografias do jogador. Uma nova partida conserva as imagens anteriores. A leitura do caderno e a progressão são independentes das fotos. O croqui indica locais de interesse sem acompanhar a posição de Miguel.
