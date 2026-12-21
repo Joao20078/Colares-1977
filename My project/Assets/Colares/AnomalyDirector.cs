@@ -82,7 +82,9 @@ namespace Colares
                 case 12:case 19:case 23:
                     return 1-gain*a.hush*(1-Mathf.InverseLerp(4,12,distance));
                 case 14:
-                    return 1-gain*.96f*Mathf.Clamp01(1-Mathf.Abs(a.elapsed*4-7-distance)*.13f)*Mathf.Clamp01(a.hush*2);
+                    float front=a.from.x+12-36*a.elapsed/Catalog[14].seconds;
+                    return 1-gain*.97f*Mathf.Clamp01(1-Mathf.Abs(p.x-front)*.152f)*Mathf.Clamp01(a.hush*2)*
+                     (1-Mathf.InverseLerp(8,30,Mathf.Abs(p.z-a.from.z)));
                 case 16:return 1-gain*a.noise*.73f*Mathf.Clamp01(1-distance/28);
                 default:return 1;
             }
@@ -208,13 +210,15 @@ namespace Colares
             Echo(0);Paint(0);
         }
         void Echo(int n){
-            if(id<24&&n!=0&&id!=3&&id!=6&&id!=10&&id!=13&&id!=18&&id!=20&&id!=21&&id!=23)return;
+            if(id<24&&n!=0&&id!=14&&id!=16&&id!=3&&id!=6&&id!=10&&id!=13&&id!=18&&id!=20&&id!=21&&id!=23)return;
             var offset=right*(n%2==0?1:-1);
             Vector3 p=from+forward*5+offset*4;
             if(id<6)p=Vector3.Lerp(from,center,.64f);
             if(id>=18)p=from+offset*1.55f+forward;
             if(id==3)p=from+Vector3.left*(10-4*n);
             if(id==10&&n>0)p=from-forward*8;
+            if(id==14)p=from+Vector3.left*(4+7*n);
+            if(id==16)p=from+Vector3.right*(n==1?-7:7)+Vector3.forward*(5-4*n);
             if(id==18)p=from+(n<2?Vector3.down:offset)*1.4f;
             if(id==21)p=from+Vector3.down*1.6f;
             if(id==24)p=n==0?center:new Vector3(n==1?198:191,.3f,8);
@@ -266,6 +270,16 @@ namespace Colares
                 case 11:
                     for(int i=0;i<3;i++)Flare(i,center+Vector3.up*(.4f+i*2.1f)+right*(i-1),.66f,
                         Mathf.Clamp01(amp*(1.2f+i*.26f)-i*.24f),mint);break;
+                case 14:
+                    // A wick goes dark, then another across the street. A faint line
+                    // crosses the eaves toward the river, leaving the origin unseen.
+                    focus=from+Vector3.left*(u*36-12)+Vector3.up*2.8f;
+                    Flare(0,focus+Vector3.forward*6,.198f,amp*.77f,mint);
+                    Flare(1,focus+Vector3.right*2.15f+Vector3.forward*6,.082f,amp*.46f,cold);
+                    break;
+                case 16:
+                    focus=from+Vector3.right*(u<.5f?8:-8)+Vector3.up*1.5f;
+                    visual=false;break;
                 case 15:Flare(0,center+Vector3.up*13+right*(drift*4),1.18f,amp,cold);break;
                 case 17:
                     float angle=Vector3.Dot(eye.transform.forward,(center+right*9+Vector3.up*6-from).normalized);

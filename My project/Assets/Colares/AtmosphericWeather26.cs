@@ -12,6 +12,21 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  bool periodSet;
  Cinematic15 cinema;
  Light[] entries;
+ float[] lampSeed;
+ float localTime,entryCheck;
+ Quaternion initialDirection;
+ VillageSet159.Houses village;
+ public bool Evening=>Daylight<.67f;
+ public bool Night=>Daylight<.26f;
+ // Campaign beats still own the sky. Exploration instead follows a continuous day.
+ public static float Sun(float t){
+  float wave=.5f+.5f*Mathf.Cos(t*2*Mathf.PI);
+  return Mathf.SmoothStep(0,1,Mathf.InverseLerp(.17f,.85f,wave));
+ }
+ internal static bool Controlled(string name){
+  return name.Contains("porch")||name.Contains("interior")||name.Contains("varanda")||
+   name.Contains("lantern")||name.Contains("lamp")||name=="luz da entrada"||name=="luz de leitura";
+ }
  float[] entryPower;
  public static float Period(int documents)=>documents<2?1:documents<4?.52f:0;
  void Start(){
@@ -19,12 +34,19 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  var prior=FindFirstObjectByType<AmazonWeather082>();
  if(prior&&prior.rain==rain&&prior.moon==moon)prior.enabled=false;
  oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.264f,.341f,.418f);RenderSettings.ambientEquatorColor=new Color(.153f,.198f,.214f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
- if(moon)nightLight=moon.color;
+ if(moon){nightLight=moon.color;initialDirection=moon.transform.rotation;}
+ var street=GameObject.Find("Village homes");
+ if(street&&street.transform.Find("Casa 3/RC06 Interior")){
+  var model=Resources.Load<VillageSet159>("Colares/Quintais159");
+  if(model)village=new VillageSet159.Houses(model,street.transform,FindAnyObjectByType<OptionalArchive68>());
+  else Debug.LogError("Modelos de vila ausentes.");
+ }
  var lights=new System.Collections.Generic.List<Light>();
  foreach(var lamp in FindObjectsByType<Light>()){
   if(lamp.type!=LightType.Point||lamp==lightning||lamp.GetComponentInParent<FoundationPlayer>())continue;
-  if(lamp.name=="Luz da entrada"||lamp.name.ToLowerInvariant().Contains("lantern")||lamp.name.ToLowerInvariant().Contains("lamp"))lights.Add(lamp);
+  if(Controlled(lamp.name.ToLowerInvariant()))lights.Add(lamp);
  }
+ lampSeed=lights.ConvertAll(l=>VillageSet159.Houses.WindowSeed(l.transform.position)).ToArray();
  entries=lights.ToArray();entryPower=lights.ConvertAll(l=>l.intensity).ToArray();
  originalFogStart=RenderSettings.fogStartDistance;originalFogEnd=RenderSettings.fogEndDistance;signal=FindFirstObjectByType<Phenomena12>();investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();initialized=true;weatherTarget=.15f;nextWeather=25;}
  bool Sheltered(Vector3 pos){foreach(var hit in Physics.RaycastAll(pos,Vector3.up,12,roofMask,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if(n.Contains("roof")||n.Contains("telhado")||n.Contains("ceiling")||n.Contains("canopy")&&hit.collider.transform.parent&&hit.collider.transform.parent.name.StartsWith("Casa ")||n.Contains("awning")||n.Contains("porch canopy"))return true;}return false;}
@@ -35,10 +57,14 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  intensity=Mathf.MoveTowards(intensity,weatherTarget,dt*.025f);windStrength=Mathf.Lerp(.15f,1f,intensity)*(.8f+.2f*Mathf.PerlinNoise(elapsed*.3f,0));
  cam=InteractionFocus120.View();if(!cam)cam=Camera.main;
  int count=investigation?investigation.Total:0;
- if(!periodSet){Daylight=Period(count);periodSet=true;}
- if((!cinema||!cinema.Playing)&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)&&!VillageDialogue10.Speaking)
-  Daylight=Mathf.MoveTowards(Daylight,Period(count),dt/22);
+ bool free=Menu16.FreeExploration;
+ if(!periodSet){Daylight=free?1:Period(count);periodSet=true;}
+ if((!cinema||!cinema.Playing)&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)&&!VillageDialogue10.Speaking){
+  if(free)localTime=Mathf.Repeat(localTime+dt/Mathf.Max(120,cycleSeconds),1);
+  Daylight=Mathf.MoveTowards(Daylight,free?Sun(localTime):Period(count),dt/22);
+ }
  ApplyPeriod(Daylight);
+ village?.Tick(Daylight,windStrength,cam);
  float progress=Mathf.Clamp01(((investigation?investigation.collected:0)+(expansion?expansion.progress:0))/16f);if(elapsed>=nextQuiet){quietUntil=elapsed+Random.Range(5f,12f);nextQuiet=quietUntil+Random.Range(35f,85f);}quiet=Mathf.MoveTowards(quiet,elapsed<quietUntil?1:0,dt*.25f);riverMist=Mathf.MoveTowards(riverMist,cam&&!indoors?Mathf.Clamp01((-cam.transform.position.x-30)/25f):0,dt*.35f);
  if(cam&&elapsed>=nextRoof){nextRoof=elapsed+.09f;indoors=Sheltered(cam.transform.position+Vector3.up*.15f);}
  if(rain){if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;if(indoors!=wasIndoors){nextRainSettings=0;if(indoors)rain.Clear();}wasIndoors=indoors;if(elapsed>=nextRainSettings){nextRainSettings=elapsed+.15f;float quality=QualitySettings.GetQualityLevel()/(float)Mathf.Max(1,QualitySettings.names.Length-1);var main=rain.main;main.maxParticles=Mathf.RoundToInt(Mathf.Lerp(1000,2200,quality));main.startColor=new Color(.46f,.56f,.63f,.22f);var em=rain.emission;em.rateOverTime=indoors?0:intensity*Mathf.Lerp(350,650,quality)*(1-quiet*.65f);var velocity=rain.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(windStrength*3.1f);velocity.z=new ParticleSystem.MinMaxCurve(windStrength*.7f);}}
@@ -60,6 +86,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
   float disturbance=Phenomena12.Disturbance*(AmbientSound130.ReduceFlashes?.28f:1);
   Shader.SetGlobalFloat("_ColaresWind",windStrength*(1-.86f*disturbance));
   if(moon){
+   float orbit=Menu16.FreeExploration?Mathf.Sin(localTime*2*Mathf.PI):1-day;
+   moon.transform.rotation=Quaternion.AngleAxis(orbit*39f,Vector3.up)*initialDirection;
    moon.color=Color.Lerp(Color.Lerp(nightLight,new Color(1,.93f,.76f),day),new Color(1,.57f,.32f),amber*.82f);
    moon.intensity=Mathf.Lerp(Mathf.Max(.76f,originalMoon),2.15f,day)*(1-.32f*intensity);
   }
@@ -71,13 +99,21 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);
    RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);
   }
-  if(entries!=null&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive))
-   for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=AnomalyDirector.Lamp(entries[i].transform.position)*entryPower[i]*(1-Mathf.SmoothStep(0,1,Mathf.Clamp01((day-.42f)*2)));
+  if(entries!=null&&Time.time>=entryCheck&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)){
+   entryCheck=Time.time+.068f;
+   for(int i=0;i<entries.Length;i++){
+    var entry=entries[i];if(!entry)continue;
+    var p=entry.transform.position;
+    float distance=cam?Vector3.Distance(cam.transform.position,p)-entry.range:0;
+    float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));
+    entry.intensity=entryPower[i]*fade*VillageSet159.Houses.Power(day,lampSeed[i],p);
+   }
+  }
  }
  void OnDisable(){
  Shader.SetGlobalFloat("_ColaresDay",0);
  if(entries!=null)for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=entryPower[i];
- if(moon&&initialized)moon.color=nightLight;
+ if(moon&&initialized){moon.color=nightLight;moon.transform.rotation=initialDirection;}
  if(lightning)lightning.intensity=0;if(initialized){RenderSettings.fogMode=oldFogMode;RenderSettings.fogColor=oldFogColor;RenderSettings.fogDensity=oldFogDensity;RenderSettings.ambientMode=oldAmbientMode;RenderSettings.ambientSkyColor=oldSky;RenderSettings.ambientEquatorColor=oldEquator;RenderSettings.ambientGroundColor=oldGround;RenderSettings.ambientIntensity=oldAmbientIntensity;if(moon)moon.intensity=originalMoon;RenderSettings.fogStartDistance=originalFogStart;RenderSettings.fogEndDistance=originalFogEnd;}}
 }
 }

@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.0
+
+1. Percorrer a rua entre as casas 1 e 3 sem acelerar o tempo. Interromper uma conversa entre os moradores com E, sair com Esc e acompanhar os dois até o próximo destino.
+2. Ler os três bilhetes em ordens diferentes, reabrir o arquivo com J, salvar e continuar. Conferir as respostas de Raimundo, Bento e Celina e a contagem da campanha.
+3. Comparar o volume do rádio, dos grilos e da conversa em fones, dentro e fora de casa. Medir o custo no Profiler em 1080p durante o acendimento das casas.
+
 ## Após a RC158.0
 
 1. Acompanhar os seis moradores no crepúsculo, com chuva e durante os alertas. Observar as mãos ao interromper o trabalho e a saia de Francisca ao se levantar.

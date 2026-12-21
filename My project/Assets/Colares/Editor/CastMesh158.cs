@@ -91,14 +91,17 @@ namespace Colares.EditorTools {
      var top=rings[rings.Length-1];Tri(c,new(0,top.x,top.w),P(i,top),P(i+1,top));
     }
    }
-   public Transform Mount(Transform parent,string label){
-    if(v.Count==0||!cotton158||!parent||!label.Contains("158"))throw new InvalidDataException(label);
-    bool separate=label.StartsWith("Saia158-")||label.StartsWith("Oficio158-")||parent.name=="Head joint";
-    var mesh=Prepare158(label,separate);
+   public void WriteMesh(Mesh mesh){
     if(v.Count>=65535)mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
     mesh.SetVertices(v);mesh.SetTriangles(triangles,0);mesh.SetColors(color);mesh.SetNormals(normals);
     mesh.RecalculateBounds();
     mesh.SetUVs(0,v.ConvertAll(p=>new Vector2(p.x+p.z*.61f,p.y+p.z*.36f)));
+   }
+   public Transform Mount(Transform parent,string label){
+    if(v.Count==0||!cotton158||!parent||!label.Contains("158"))throw new InvalidDataException(label);
+    bool separate=label.StartsWith("Saia158-")||label.StartsWith("Oficio158-")||parent.name=="Head joint";
+    var mesh=Prepare158(label,separate);
+    WriteMesh(mesh);
     var mounted=separate?Save158(mesh):mesh;
     return Piece(parent,label,mounted,cotton158,Vector3.zero,Vector3.one);
    }

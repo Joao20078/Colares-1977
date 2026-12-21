@@ -73,6 +73,10 @@ public sealed class OptionalArchive68:MonoBehaviour {
    GUILayout.Label(titles[i],title);GUILayout.Space(7);
    GUILayout.Label(notes[i],ink);GUILayout.Space(22);
   }
+  if(Has(8)&&Has(9)&&Has(10)){
+   GUILayout.Label("À margem da caderneta",title);
+   GUILayout.Label("Pilha nova, café frio, maré cheia. Os três lembram o que faziam, mas nenhum dos papéis fixa uma hora. Não posso juntar as três noites numa só.",ink);
+  }
   if(mask==0)GUILayout.Label("Ainda não guardei nenhum registro.",ink);
   if(Has(5)&&Has(6)&&Has(7)){
    GUILayout.Label("À margem do relato",title);

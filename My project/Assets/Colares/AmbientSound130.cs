@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -79,7 +79,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  static AudioClip Synthesize(Cue cue){
   const int rate=22050;
-  float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f,2.4f,4.8f,5.3f,.58f,2.6f,1.8f,2.5f,3.9f,1.28f,2.15f};
+  float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f,2.4f,4.8f,5.3f,.58f,2.6f,1.8f,2.5f,3.9f,1.28f,2.15f,3.22f,2.46f};
   var data=new float[Mathf.RoundToInt(rate*lengths[(int)cue])];
   var rng=new System.Random(1977+(int)cue);
   float a=0,b=0;
@@ -104,7 +104,29 @@ public sealed class AmbientSound130 : MonoBehaviour {
      break;
     }
     case Cue.Pot:v=(Ring(713)+.4f*Ring(1209)+n*.16f)*Mathf.Exp(-12*(t%.43f));break;
-    case Cue.Chatter:v=0;for(int j=0;j<3;j++)v+=Pulse(2.25f+j*.39f,2)*(.4f*Mathf.Sin(w*(125+j*33)+3*Ring(4+j))+.29f*Ring(520+9*j)+a);break;
+    case Cue.Chatter:{
+     // Two overlapping, wordless responses. The pitch and pace break between phrases.
+     float phrase=Mathf.Exp(-Mathf.Pow((t-.82f)*1.64f,2));
+     float reply=Mathf.Exp(-Mathf.Pow((t-2.24f)*1.84f,2));
+     float low=w*123+5*Ring(1.83f)+.6f*Ring(5.1f);
+     float high=w*182+8*Ring(1.12f)+.7f*Ring(3.2f);
+     v=phrase*(.34f+.66f*Pulse(3.8f,1))*(Mathf.Sin(low*3)+.41f*Mathf.Sin(low*6)+2*b)+
+       reply*(.43f+.57f*Pulse(4.55f,2))*(Mathf.Sin(high*2)+.47f*Mathf.Sin(high*4)+a);
+     break;
+    }
+    case Cue.Tuning:{
+     float station=Mathf.Exp(-Mathf.Pow((t-1.64f)*2.9f,2));
+     float carrier=Ring(196)+.61f*Ring(392)+.29f*Ring(588);
+     v=(.33f*n+1.1f*b)*(.8f-.68f*station)+.21f*Mathf.Sin(w*(350+197*u)+9*Ring(1.2f))+
+       station*carrier*(.41f+Pulse(4.6f,2));
+     break;
+    }
+    case Cue.CanopyReply:{
+     float whistle=Mathf.Exp(-Mathf.Pow((t-.58f)*6.1f,2))+.62f*Mathf.Exp(-Mathf.Pow((t-.958f)*10,2));
+     float echo=Mathf.Exp(-Mathf.Pow((t-1.92f)*5.9f,2));
+     v=whistle*Mathf.Sin(w*(1350-137*t)+4*Ring(13))+.54f*echo*Mathf.Sin(w*(852+61*t)+2*Ring(16));
+     break;
+    }
     case Cue.Splash:v=(a*2+b*3+n*.13f)*(.38f+.32f*Ring(1.4f)+.27f*Pulse(3,4))+
      .19f*Mathf.Sin(w*(330-180*u))*Pulse(4.3f,8)*Mathf.Exp(-2*t);break;
     case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
@@ -182,6 +204,31 @@ public sealed class AmbientSound130 : MonoBehaviour {
   return d.sqrMagnitude>1&&Physics.Raycast(ear.position+d.normalized*.3f,d.normalized,d.magnitude-.65f,
    Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
  }
+ float nextHuman;
+ void HouseholdSounds(){
+  if(Time.time<nextHuman)return;
+  nextHuman=Time.time+1.2f;
+  float best=26*26;
+  VillageResident10 source=null;
+  Cue sound=Cue.Wood;
+  foreach(var actor in VillageResident10.ActiveResidents){
+   if(!actor||actor.OnAlert||actor.Unease>.32f)continue;
+   float d=(listener.position-actor.transform.position).sqrMagnitude;
+   if(d>=best)continue;
+   Cue cue;
+   if(actor.InCompany&&d>3.2f*3.2f)cue=Cue.Chatter;
+   else if(actor.RoutineState=="Verificando o rádio")cue=Cue.Tuning;
+   else if(actor.RoutineState=="Pescando")cue=Cue.Splash;
+   else if(actor.RoutineState=="Separando encomendas")cue=Cue.Paper;
+   else if(actor.RoutineState=="Cuidando da varanda")cue=Cue.Leaves;
+   else continue;
+   source=actor;sound=cue;best=d;
+  }
+  if(!source)return;
+  var point=source.transform.position+Vector3.up*(sound==Cue.Splash?.08f:1.22f);
+  Play(sound,Bus.Ambiente,point,sound==Cue.Chatter?.32f:.275f,true);
+  nextHuman=Time.time+Random.Range(6.2f,12.5f);
+ }
  void Soundscape(float dt,bool signal){
   if(Time.unscaledTime>nextOcclusion){
    nextOcclusion=Time.unscaledTime+.18f;
@@ -195,6 +242,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   room.enabled=indoor&&!menu;
   if(room.enabled)room.transform.position=listener.position;
   if(menu||signal||AnomalyDirector.Active||VillageDialogue10.Speaking||cinema&&cinema.Playing&&cinema.ActiveSequence!=9)return;
+  if(!cinema||!cinema.Playing)HouseholdSounds();
   delay-=dt;
   if(delay>0)return;
   delay=Random.Range(3.8f,8.6f);
@@ -222,17 +270,19 @@ public sealed class AmbientSound130 : MonoBehaviour {
   }
   if(Mathf.Abs(p.x)<20 && serial%2==0){
    pos.x=side*10;
-   Play(serial%6==0?Cue.Bark:serial%6==2?Cue.Chatter:Cue.Pot,Bus.Ambiente,pos,.26f,true);
-  }else Play(serial%4==0?Cue.Leaves:weather&&weather.Daylight>.48f?Cue.Bird:serial%2==0?Cue.Frog:Cue.Cricket,Bus.Natureza,pos,.32f,true);
+   bool evening=weather&&weather.Evening;
+   Play(evening?(serial%4==0?Cue.Cricket:Cue.Creak):serial%6==0?Cue.Bark:serial%6==2?Cue.CanopyReply:Cue.Pot,
+    Bus.Ambiente,pos,.26f,true);
+  }else Play(serial%4==0?Cue.Leaves:weather&&weather.Daylight>.48f?(serial%3==0?Cue.CanopyReply:Cue.Bird):serial%2==0?Cue.Frog:Cue.Cricket,Bus.Natureza,pos,.32f,true);
  }
- AudioSource river,forest,wind,rainLayer,tension,canopy,creek;
+ AudioSource river,forest,wind,rainLayer,tension,canopy,creek,insects;
  AudioSource[] beds;
  float drift; AtmosphericWeather26 weather; AudioLowPassFilter[] filters; Phenomena12 phenomena; Transform listener; float nextCheck; bool indoor; AudioClip[] clips;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Boot(){if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<AmbientSound130>())new GameObject("RC130 Ambient Sound").AddComponent<AmbientSound130>();}
  void Start(){
  Prepare();
- phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();clips=new[]{Make(0),Make(1),Make(2),Make(3),Make(4),Make(5),Make(6)};
+ phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();clips=new[]{Make(0),Make(1),Make(2),Make(3),Make(4),Make(5),Make(6),Make(7)};
  river=Layer("River",clips[0],new Vector3(-65,1,-32),true,100);
  forest=Layer("Forest",clips[1],new Vector3(145,2,20),true,150);
  wind=Layer("Wind",clips[2],Vector3.zero,false,1);
@@ -240,7 +290,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  creek=Layer("Igarapé",clips[6],new Vector3(194.5f,0,8),true,26);
  creek.minDistance=3;Route(creek,Bus.Natureza);
  // Keep indoor EQ off the independent obstruction filters on the one-shot pool.
- beds=new[]{river,forest,wind,rainLayer,tension,canopy,creek};
+ insects=Layer("Grilos da rua",clips[7],new Vector3(-11,1,-48),true,46);
+ insects.minDistance=4;Route(insects,Bus.Natureza);
+ beds=new[]{river,forest,wind,rainLayer,tension,canopy,creek,insects};
  filters=System.Array.ConvertAll(beds,a=>a.GetComponent<AudioLowPassFilter>());
  Route(river,Bus.Natureza);Route(forest,Bus.Natureza);Route(wind,Bus.Natureza);
  Route(rainLayer,Bus.Natureza);Route(tension,Bus.Fenomenos);Route(canopy,Bus.Natureza);
@@ -251,7 +303,15 @@ public sealed class AmbientSound130 : MonoBehaviour {
  AudioClip Make(int kind){
  const int rate=22050,seconds=12;int count=rate*seconds;var data=new float[count];var random=new System.Random(130+kind);float slow=0,fast=0;
  for(int i=0;i<count;i++){float t=i/(float)rate;float n=(float)(random.NextDouble()*2-1);slow+=.018f*(n-slow);fast+=.13f*(n-fast);float wave=.65f+.25f*Mathf.Sin(2*Mathf.PI*t/3)+.1f*Mathf.Sin(2*Mathf.PI*t/2);
- if(kind==6){
+ if(kind==7){
+  float choir=0;
+  for(int j=0;j<3;j++){
+   float gate=Mathf.Max(0,Mathf.Sin(6.283185f*t*(j+8.33f)+j));
+   float group=Mathf.Max(0,Mathf.Sin(6.283185f*t*(j+2)/6+j*1.87f));
+   choir+=Mathf.Sin(6.283185f*t*(2761+327*j)+.81f*Mathf.Sin(130*t))*gate*gate*group;
+  }
+  data[i]=choir*.096f+fast*.012f;
+ }else if(kind==6){
   float current=.54f+.19f*Mathf.Sin(t*4.21f)+.17f*Mathf.Sin(t*1.84f+slow);
   float eddy=Mathf.Max(0,Mathf.Sin(t*11.51f+.87f*Mathf.Sin(3.7f*t)));
   data[i]=current*(fast*.44f+slow*.57f)+eddy*eddy*(fast-slow)*.095f;
@@ -277,6 +337,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.75f*AnomalyDirector.Hush;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
  // Let the riverside follow the listener along the shore, not across the channel.
  var ear=listener.position;
+ float evening=weather?Mathf.SmoothStep(0,1,1-weather.Daylight):.5f;
+ insects.transform.position=new Vector3(-11,.8f,Mathf.Clamp(ear.z+4,-65,177));
+ insects.volume=Mathf.Lerp(insects.volume,evening*.37f*quiet*inside*Phenomena12.Wildlife,k);
  river.transform.position=new Vector3(-63,1,Mathf.Clamp(ear.z,-82,83));
  // Two separate tree lines. Their anchors stay near the eastern path and the
  // northern parish even beyond the reach of the village sources.
@@ -286,8 +349,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
  creek.volume=Mathf.Lerp(creek.volume,.4f*inside*quiet,k);
  float water=Mathf.InverseLerp(-24,-61,ear.x);
  float green=Mathf.InverseLerp(9,41,ear.x);
- river.volume=Mathf.Lerp(river.volume,(.21f+.088f*water)*inside*quiet,k);
- forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,.36f*inside*quiet*gust,k);
+ river.volume=Mathf.Lerp(river.volume,(.21f+.088f*water+.044f*evening*water)*inside*quiet,k);
+ forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,(.26f+.2f*(weather?weather.windStrength:.5f))*inside*quiet*gust,k);
  float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
  void OnDestroy(){if(current==this)current=null;for(int i=0;i<library.Length;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}

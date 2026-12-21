@@ -5,7 +5,7 @@ public static class InteractionFocus120 {
  public static Camera View(){if(!player)player=Object.FindFirstObjectByType<FoundationPlayer>();if(player&&(!camera||!camera.transform.IsChildOf(player.transform)))camera=player.GetComponentInChildren<Camera>();return camera&&camera.isActiveAndEnabled?camera:null;}
  static Investigation11 journal; static StoryExpansion19 expansion; static PhotoArchive45 album;
  static UnityEngine.SceneManagement.Scene checkedScene; static float nextLookup;
- public static bool Blocked(){if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Time.timeScale<=0||Cursor.lockState!=CursorLockMode.Locked||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return true;var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+ public static bool Blocked(){if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Time.timeScale<=0||(!Application.isBatchMode&&Cursor.lockState!=CursorLockMode.Locked)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return true;var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
  if(scene!=checkedScene||Time.unscaledTime>=nextLookup){
   bool changed=scene!=checkedScene;checkedScene=scene;nextLookup=Time.unscaledTime+1;
   if(changed||!journal)journal=Object.FindFirstObjectByType<Investigation11>();

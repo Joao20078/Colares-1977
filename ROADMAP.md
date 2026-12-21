@@ -1,5 +1,9 @@
 # Roadmap
 
+## Vida na vila
+
+A RC159.0 conecta as rotinas à investigação. Acompanhar uma jornada em tempo real, com paradas e retomadas de diálogos, antes de ampliar os encontros para outros bairros. Observar em especial os cruzamentos durante a chuva.
+
 ## Moradores
 
 A RC158.0 atualiza a aparência e o movimento dos seis moradores originais. O próximo ensaio do elenco deve acompanhar uma rota inteira em condições de pouca luz e conferir a passagem da atividade de trabalho para o diálogo e para o alerta.

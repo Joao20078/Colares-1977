@@ -1,5 +1,12 @@
 # Changelog
 
+## RC159.0 — Living Village
+
+- Celina e Raimundo podem parar para conversar na rua. Francisca faz compras e os demais alternam tarefas, deslocamentos e descanso. A proximidade do jogador, a chuva e os fenômenos interrompem as rotinas.
+- Acrescenta um assunto de conversa com respostas por horário e estado de alerta, além de três registros na mesa de casas habitadas. Encontrá-los muda o que Bento, Celina e Raimundo contam.
+- Instala 14 malhas compartilhadas em tempo de jogo, com roupas presas nos varais, utensílios de pesca, café, cestos, lampiões e bilhetes.
+- Faz a luz das casas acender em momentos distintos. Integra o som de atividades, sintonia, conversas distantes e natureza ao ciclo da vila. Os fenômenos afetam os pavios, o rádio e as reações dos moradores.
+
 ## RC158.0 — Os seis moradores
 
 - Reconstrói crânios, rostos, olhos, penteados, acessórios, roupas, mãos e calçados dos seis moradores originais.

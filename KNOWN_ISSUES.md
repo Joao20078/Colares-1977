@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC159.0 — Living Village
+
+Os trajetos usam desvio local, sem garantia de chegada em todas as combinações de obstáculos, chuva e interferência do jogador. O encontro depende de os vizinhos estarem livres ao mesmo tempo. A montagem dos objetos acontece no início da partida, por isso a cena em modo de edição ainda mostra os varais anteriores.
+
+As novas conversas distantes são murmúrios sintetizados. Falta avaliar a mixagem por escuta em diferentes dispositivos. A captura de amostras do mixer não mede o volume percebido em fones.
+
 ## RC158.0 — Os seis moradores
 
 A passada usa a distância percorrida e a altura do pivô. Falta ajuste independente de cada pé em degraus. A linha e a vara de Bento seguem o mecanismo da RC157. Os pesos de pele e as poses foram verificados em sequências curtas. Ainda pode haver interseções em poses extremas e transições interrompidas. O movimento labial acompanha o ritmo dos gestos, sem dublagem.

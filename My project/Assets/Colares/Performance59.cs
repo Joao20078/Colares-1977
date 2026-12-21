@@ -54,6 +54,7 @@ public sealed class Performance59 : MonoBehaviour {
   Application.Quit();
  }
  void Refresh(){
+  var weather=FindAnyObjectByType<AtmosphericWeather26>();
   dead.Clear();
   foreach(var pair in originals)if(!pair.Key)dead.Add(pair.Key);
   foreach(var l in dead)originals.Remove(l);
@@ -65,6 +66,7 @@ public sealed class Performance59 : MonoBehaviour {
     originals.Add(l,l.shadows);
    if(l.type!=LightType.Point||localIntensity.ContainsKey(l)||l.GetComponentInParent<FoundationPlayer>()||l.GetComponentInParent<VillageResident10>())continue;
    string name=l.name.ToLowerInvariant();
+   if(weather&&weather.isActiveAndEnabled&&AtmosphericWeather26.Controlled(name))continue;
    if(name.Contains("porch")||name.Contains("interior")||name.Contains("varanda"))localIntensity.Add(l,l.intensity);
   }
  }

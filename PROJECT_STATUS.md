@@ -1,5 +1,11 @@
 # Estado
 
+## RC159.0 — Living Village
+
+Na cena integrada `My project/Assets/Scenes/Colares_RC149.unity`, entre em Play Mode para ver as mudanças. Oito moradores têm novos trajetos e respostas. As casas recebem varais ao vento, lampiões e objetos de uso diário. Visite as mesas das casas 1, 2 e 3 e pergunte aos moradores como está o movimento. Os registros são opcionais e ficcionais.
+
+A campanha conserva os horários ligados à investigação. Na exploração livre o sol segue um ciclo contínuo. [Ensaio e imagens](My%20project/QA/RC159.md).
+
 ## RC158.0 — Os seis moradores
 
 A cena integrada `My project/Assets/Scenes/Colares_RC149.unity` já traz a nova versão de Bento, Celina, Raimundo, Luzia, Antônio e Francisca. A base recuperável é a RC157.0 (`3908e6c`). As rotinas de Joana e Nilo seguem com os modelos anteriores.

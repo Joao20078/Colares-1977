@@ -13,14 +13,63 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  Investigation11 book;
  bool extraQuestion,recordMargin;
  string[] topics;
+ static readonly string[] morning={
+  "Quando a maré vira, puxo o matapi. Quer ajudar? Segure pelo aro, que a tala machuca.",
+  "Estendi tudo cedo. Se chover de novo vou secar essa roupa na cozinha.",
+  "A pilha aqui vem de barco. Marquei numa caderneta a última vez que troquei as duas.",
+  "Vim abrir a capela. Antes de varrer, espero as andorinhas saírem da janela.",
+  "Dou a volta pelo lado seco. A pegada de ontem ainda está cheia d’água.",
+  "Estou somando o que cada família pediu. Se faltar sal, a gente divide o que veio.",
+  "Separei a farinha de dona Celina. Daqui a pouco ela passa com a lata vazia.",
+  "Volto pelo mesmo caminho e meço outra vez. Se der diferente, faço o risco a lápis."
+ };
+ static readonly string[] dusk={
+  "É hora de limpar a rede. Se eu deixar pra amanhã, o nó endurece.",
+  "Já tirei o café. Vou recolher o pano antes do sereno.",
+  "É agora que a estação de Belém começa a pegar. Espere o assobio baixar.",
+  "Vou fechar as folhas da janela. Deixo a porta encostada até o último sair.",
+  "Está vendo aquela copa mais alta? Quando ela perde a cor, é hora de voltar.",
+  "Vou guardar a lista. Quem não pôde vir de dia bate lá em casa depois da janta.",
+  "Se escutar a corrente, sou eu fechando a venda. Ainda falta contar os pacotes.",
+  "Essa sombra já atravessou a minha marca. Amanhã recomeço daqui."
+ };
+ static readonly string[] night={
+  "Fico no seco. Lá no meio a gente perde a conta de quantas luzes tem na margem.",
+  "Apago a luz da frente. Se alguém precisar, é só bater na madeira.",
+  "De noite o chiado muda quando viro a antena. Sem o relógio da estação não anoto a hora.",
+  "Guardei a chave. A lamparina que o senhor vê daqui é a da casa de trás.",
+  "Não atravesso a mata a essa hora. Escuto um galho e a cabeça já inventa o resto.",
+  "Caderno fechado. Hoje ainda quero escutar quem não quis falar na frente dos outros.",
+  "Fechei cedo. Deixei a conta dos fregueses debaixo da lata de bolachas.",
+  "À noite marco só a direção. Não dá pra medir distância de um ponto aceso."
+ };
+ static readonly string[] shaken={
+  "Segurei a linha e esperei. Foi o silêncio que me fez olhar primeiro.",
+  "Senti o pano parar na minha mão. Escute... nem uma folha.",
+  "Não gire o botão. Quero ver se o ruído volta na mesma sintonia.",
+  "Deixe a porta aberta mais um pouco. Quero ouvir se o sino mexe de novo.",
+  "Olhe a ponta da árvore. Se ela andar também, é a vista da gente.",
+  "Um de cada vez, seu Miguel. Se todo mundo falar junto, amanhã vira uma história só.",
+  "Nem terminei de embrulhar a encomenda. O senhor ouviu alguma coisa lá fora?",
+  "Vou marcar daqui mesmo. Se eu sair do lugar, perco a direção."
+ };
+ static string DayAnswer(VillageResident10 actor,int id){
+  if(id<0||id>=morning.Length)return "Ainda tenho serviço por aqui.";
+  if(actor.Unease>.22f)return shaken[id];
+  var archive=OptionalArchive68.Current;
+  if(archive&&id==2&&archive.Has(8))return "A conta é minha. Risquei a hora porque o relógio parou. As pilhas eram novas, isso eu garanto.";
+  if(archive&&id==0&&archive.Has(9))return "Fui buscar a corda depois da cheia. Quem riscou o papel não fui eu.";
+  if(archive&&id==1&&archive.Has(10))return "Anotei a estação pro Raimundo. A terceira xícara voltou cheia. Ninguém ficou pro café.";
+  return (actor.AfterDark?night:actor.AtDusk?dusk:morning)[id];
+ }
  void Questions(){
   var notes=Objectives1201.Margins;
   extraQuestion=residentId>=0&&residentId<notes.Length&&
    (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
    (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
   topics=extraQuestion
-   ?new[]{question,followup,"Pode me contar mais um detalhe?",notes[residentId].prompt,"Até logo."}
-   :new[]{question,followup,"Pode me contar mais um detalhe?","Até logo."};
+   ?new[]{question,followup,"Pode me contar mais um detalhe?",notes[residentId].prompt,"Como está o movimento por aqui?","Até logo."}
+   :new[]{question,followup,"Pode me contar mais um detalhe?","Como está o movimento por aqui?","Até logo."};
   if(extraQuestion&&Objectives1201.Annotated(residentId))visitedTopics|=1<<3;
   choosing=true;
   choice=extraQuestion&&(visitedTopics&8)==0?3:(visitedTopics&1)==0?0:(visitedTopics&2)==0?1:(visitedTopics&4)==0?2:topics.Length-1;
@@ -28,7 +77,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void SelectTopic(int index){
   if(index==topics.Length-1){Close();return;}
   visitedTopics|=1<<index;choosing=false;
-  secondTopic=index!=0;recordMargin=index==3;
+  secondTopic=index!=0;recordMargin=extraQuestion&&index==3;
+  if(index==topics.Length-2){
+   lines=new[]{DayAnswer(Speaking,residentId)};page=0;return;
+  }
   lines=secondTopic?new[]{recordMargin?Objectives1201.Margins[residentId].answer:index==1?followupAnswer:contextAnswer}:mainLines;
   page=secondTopic?0:1;
  }
@@ -104,7 +156,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   contextAnswer="O chiado veio primeiro. Depois vi o vidro claro, mas pode ter sido reflexo da minha lamparina.";
  if(n.residentName=="Luzia"&&(witnessed&10)!=0)
   contextAnswer="A luz sumia atrás dos troncos. Na clareira eu esperava ver mais, mas ali não vi nada.";
- if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
+ if(n.Unease>.42f)intro=shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
+ else if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
   "Fique onde está. Daí o senhor vê se ele passa por trás ou pela frente dos galhos?":
   "Espere um pouco... O senhor também viu aquilo mudar de lugar?";
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
