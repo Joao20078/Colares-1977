@@ -1,5 +1,13 @@
 # Estado
 
+## RC159.6 — Casas de ofício
+
+Continua na cena Colares_RC149, branch codex/world-narrative-reconstruction. As mudanças nas 13 casas são montadas em Play Mode e usam Casa159.asset. As bancadas respondem à tecla de interação sem bloquear o jogador e sem adicionar objetivos à campanha.
+
+[Relatório e validação](My%20project/QA/RC1596.md) · [Antes e depois](My%20project/QA/Screenshots/Moradias/Comparison/geral.png) · [Bancadas](My%20project/QA/Screenshots/Moradias/Comparison/detalhes.png)
+
+O teste começa em cada varanda e usa o controlador do jogo para atravessar a porta. Os estados das arcas foram verificados após reiniciar o Editor com preferências de QA separadas.
+
 ## RC159.5 — Interiores e som
 
 A cena Colares_RC149.unity segue como entrada. As etapas solicitadas como RC153 e RC154 foram integradas após a RC159.3 local com os números RC159.4 e RC159.5. Não publicar automaticamente.

@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -13,9 +13,12 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static readonly float[] defaults={.85f,.6f,.85f,.9f,.8f,.75f,.8f};
  static bool gentle;
  public static bool ReduceFlashes {get;private set;}
- readonly AudioSource[] voices=new AudioSource[8];
+ // Reserve one source for the tool in Miguel's hands. A burst of wind,
+ // birds or radio static must not exhaust the player's mechanical feedback.
+ const int sharedVoices=8;
+ readonly AudioSource[] voices=new AudioSource[sharedVoices+1];
  readonly AudioClip[] library=new AudioClip[System.Enum.GetValues(typeof(Cue)).Length];
- readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[8];
+ readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+1];
  float nextOcclusion;
 
  AudioReverbZone room;
@@ -191,12 +194,16 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false,float pitch=1){
   if(!current||!current.isActiveAndEnabled)return;
-  foreach(var s in current.voices){
-   if(!s||s.isPlaying)continue;
+  bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
+  int end=crank?current.voices.Length:sharedVoices;
+  for(int i=crank?sharedVoices:0;i<end;i++){
+   var s=current.voices[i];
+   if(!s||!crank&&s.isPlaying)continue;
+   if(crank)s.Stop();
    s.clip=current.library[(int)cue];s.volume=gain;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
-   s.pitch=pitch*Random.Range(.94f,1.055f);
-   var wall=s.GetComponent<AudioLowPassFilter>();
+   s.pitch=crank?pitch:pitch*Random.Range(.94f,1.055f);
+   var wall=current.obstructions[i];
    wall.cutoffFrequency=spatial&&Obstructed(current.listener,position)?1550:18700;s.ignoreListenerPause=bus==Bus.Interface;
    Route(s,bus);s.Play();return;
   }
@@ -211,7 +218,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
     if(clip&&clip.loadState!=AudioDataLoadState.Failed)library[i]=clip;
     else {
      Debug.LogWarning("Som regional ausente "+(Cue)i);
-     library[i]=library[(int)(i>=(int)Cue.Corrente?Cue.Signal:i==(int)Cue.Costado?Cue.Splash:Cue.Leaves)];
+     library[i]=library[(int)(i>=(int)Cue.Carretilha?Cue.Wood:i>=(int)Cue.Corrente?Cue.Signal:i==(int)Cue.Costado?Cue.Splash:Cue.Leaves)];
     }
    }else if(i==(int)Cue.Wake){
     library[i]=Resources.Load<AudioClip>("Banzeiro156");
@@ -219,8 +226,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
    }else library[i]=Synthesize((Cue)i);
   }
   for(int i=0;i<voices.Length;i++){
-   var g=new GameObject("Voz ambiental "+i);g.transform.SetParent(transform,false);
+   var g=new GameObject(i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
    var s=voices[i]=g.AddComponent<AudioSource>();
+   if(i==sharedVoices)s.priority=56;
    obstructions[i]=g.AddComponent<AudioLowPassFilter>();
    s.minDistance=3;s.maxDistance=33;s.dopplerLevel=0;s.rolloffMode=AudioRolloffMode.Linear;s.playOnAwake=false;
   }

@@ -13,7 +13,7 @@ namespace Colares.EditorTools {
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
   static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
   static bool baseline=>Arg("-base159");
-  static string Folder=>Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
+  static string Folder=>Arg("-plans")?"QA/Screenshots/Moradias/"+(Arg("-oldPlans")?"Before/":"After/"):Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
@@ -435,7 +435,7 @@ namespace Colares.EditorTools {
   }
   static void Tick(){
    try{
-    if(EditorApplication.timeSinceStartup-start>260)throw new TimeoutException("Ensaio da vila");
+    if(EditorApplication.timeSinceStartup-start>(Arg("-thresholds")?540:260))throw new TimeoutException("Ensaio da vila");
     if(!EditorApplication.isPlaying||Time.frameCount<9||last==Time.frameCount)return;
     last=Time.frameCount;
     if(Arg("-controls")||Arg("-controlsBefore")){ControlsCheck();return;}

@@ -1,5 +1,12 @@
 # Changelog
 
+## RC159.6 — Casas de ofício
+
+- Quatro arranjos internos nas 13 moradias, com divisórias, áreas de trabalho e mesa próxima da janela nas casas de pesca.
+- Carretilha, volante da máquina de costura, moinho de café e ralador com movimento e sons posicionais próprios.
+- Correção do colisor da cadeira e das posições dos bilhetes. As televisões continuam voltadas para os respectivos bancos.
+- [Ensaio e capturas](My%20project/QA/RC1596.md) de acesso aos documentos, mecanismos e soleiras.
+
 ## RC159.5 — Interior Overhaul
 
 - Marcenaria das casas com louça, venezianas, puxadores, talheres, caixa com cintas e chave rotativa. A folha do armário agora gira para o lado da sala.

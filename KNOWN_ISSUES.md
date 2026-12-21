@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC159.6 — Casas de ofício
+
+Os interiores mantêm as dimensões externas originais. Há quatro distribuições por ofício. Os testadores do Editor observam posições de pé nas casas e verificam a passagem da varanda para a sala. Ainda é preciso percorrer a vila inteira sem saltos de posição, em nova campanha e após carregar um save. Os ensaios de áudio medem o sinal digital. A escuta em diferentes caixas e fones e o perfil da RTX 3050 permanecem pendentes. Há avisos de APIs obsoletas em scripts anteriores.
+
 ## RC159.5 — Interiores e som
 
 A planta das casas ainda é compartilhada. O mobiliário e os tecidos variam por família de objetos. A montagem ocorre em Play Mode. As prévias estáticas da cena sem execução continuam com a marcenaria anterior. Os componentes RC17 com função de porta indevida recebem a vinculação correta antes de restaurar o estado ao iniciar.

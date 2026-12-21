@@ -15,6 +15,7 @@ public sealed class Interaction17 : MonoBehaviour {
   var homes=GameObject.Find("Village homes");
   if(!homes)return;
   var kit=Resources.Load<Domestic159>("Colares/Casa159");
+  var papers=FindAnyObjectByType<Investigation11>();
   foreach(Transform cabinet in transform){
    if(cabinet.name!="RC17 interactive cabinet"||!cabinet.Find("Cabinet base"))continue;
    Transform room=null;float best=16;
@@ -26,7 +27,7 @@ public sealed class Interaction17 : MonoBehaviour {
     room=interior;best=distance;
    }
    if(!room)continue;
-   if(kit)kit.Fit(room,cabinet);
+   if(kit)kit.Fit(room,cabinet,papers);
    if(cabinet.position.y>=room.position.y-.25f)continue;
    cabinet.SetPositionAndRotation(room.TransformPoint(-.53f,.015f,2.48f),room.rotation*Quaternion.Euler(0,180,0));
    var box=cabinet.Find("Movable wooden box");
@@ -44,7 +45,7 @@ public sealed class Interaction17 : MonoBehaviour {
  if((Tap(Cmd.Use)&&(focus||held)&&!VillageDialogue10.Speaking)){
  Arrival159.Done(Lesson.Use);
  if(held){Release();}
- else if(focus){if(focus.kind==InteractiveProp17.Kind.Pickup){held=focus.GetComponent<Rigidbody>();if(held){holdDistance=Mathf.Clamp(Vector3.Distance(view.transform.position,held.worldCenterOfMass),.85f,1.5f);oldGravity=held.useGravity;held.useGravity=false;oldDrag=held.linearDamping;held.linearDamping=4;}}else {focus.Toggle();if(focus.kind!=InteractiveProp17.Kind.Lid&&feedback&&click)feedback.PlayOneShot(click);}}
+ else if(focus){if(focus.kind==InteractiveProp17.Kind.Pickup){held=focus.GetComponent<Rigidbody>();if(held){holdDistance=Mathf.Clamp(Vector3.Distance(view.transform.position,held.worldCenterOfMass),.85f,1.5f);oldGravity=held.useGravity;held.useGravity=false;oldDrag=held.linearDamping;held.linearDamping=4;}}else {focus.Toggle();if(focus.kind!=InteractiveProp17.Kind.Lid&&focus.kind!=InteractiveProp17.Kind.Crank&&feedback&&click)feedback.PlayOneShot(click);}}
  }
  }
  void FixedUpdate(){if(held&&view){

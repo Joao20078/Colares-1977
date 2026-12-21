@@ -80,7 +80,12 @@ namespace Colares {
      fire.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
      fires.Add(fire);seeds.Add(WindowSeed(home.position));
      if(append&&id>=1&&id<=3){
-      var card=Place(room,"Bilhete de casa",set.record,new Vector3(1.131f,.82f,1.15f),set.paint);
+      var table=room.Find("Dining table");
+      // The fishing family's table faces the door. Keep the note on
+      // the aisle side instead of between the radio and the shutters.
+      var offset=id==2?new Vector3(.519f,.82f,-.217f):new Vector3(-.519f,.82f,.25f);
+      var card=Place(table?table:room,"Bilhete de casa",set.record,
+       table?offset:new Vector3(1.131f,.82f,1.15f),set.paint);
       card.gameObject.layer=0;
       card.transform.localRotation=Quaternion.Euler(0,12f*id-21,0);
       var hit=card.gameObject.AddComponent<BoxCollider>();

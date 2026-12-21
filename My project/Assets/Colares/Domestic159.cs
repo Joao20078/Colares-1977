@@ -7,6 +7,10 @@ namespace Colares {
   public Material paint,fire;
   public Mesh carcass,drawer,box,switchPlate,wick,stove,lid,stand,frame;
   public Mesh[] cupboards,linens,occupations,contents,prints;
+  public Mesh[] hems,worktops,wheels,screens;
+  static readonly string[] action={"Enrolar a linha","Girar o volante da máquina","Moer café","Girar o ralador"};
+  static readonly AmbientSound130.Cue[] sounds={AmbientSound130.Cue.Carretilha,AmbientSound130.Cue.Costura,
+   AmbientSound130.Cue.Moinho,AmbientSound130.Cue.Ralador};
   static readonly string[] trades={"pesca","costura","café","farinha"};
   // House numbers are scene IDs. Four is the gap in the residential street.
   static readonly int[] homes={2,1,0,2,0,3,0,1,3,1,2,3,0,3};
@@ -29,7 +33,89 @@ namespace Colares {
    part.localScale=new(1/s.x,1/s.y,1/s.z);
    if(anchor.TryGetComponent<Renderer>(out var old))old.enabled=false;
   }
-  internal void Fit(Transform room,Transform station){
+  // All measurements are relative to the floor. The CRT, sofa and chair
+  // present their front along local -Z. Preserve their original parent paths.
+  void Arrange(Transform room,Transform root,int id,int kind,Investigation11 papers,int dye){
+   var table=room.Find("Dining table");
+   var chair=room.Find("Wooden chair");
+   var seat=room.Find("RC83 Period interiors/Upholstered bench");
+   var tv=room.Find("RC98 Period details/Vintage CRT television");
+   if(!table||!chair||!seat||hems==null||hems.Length!=4)return;
+   (Vector3 dining,float yaw,Vector3 sofa)=kind switch{
+    0=>(new Vector3(1.94f,0,-2.134f),180f,new Vector3(2.28f,0,.92f)),
+    1=>(new Vector3(2.035f,0,.603f),90f,new Vector3(1.47f,0,-1.622f)),
+    2=>(new Vector3(1.50f,0,.536f),23f,new Vector3(1.767f,0,-2.154f)),
+    _=>(new Vector3(1.521f,0,.203f),-12f,new Vector3(1.96f,0,-2.15f))
+   };
+   // The doorway is at (0,-3). Never put a chair in the clear door swing.
+   dining.x+=.036f*((id%3)-1);
+   var origin=table.localPosition;
+   var turn=Quaternion.Euler(0,yaw,0);
+   void Move(Transform item){
+    var p=room.InverseTransformPoint(item.position);
+    var q=Quaternion.Inverse(room.rotation)*item.rotation;
+    item.SetPositionAndRotation(room.TransformPoint(dining+turn*(p-origin)),room.rotation*turn*q);
+   }
+   // The table dressing spans several generations. The item transforms in
+   // Investigation11 live outside the house, including those hidden by a save.
+   if(papers){
+    for(int i=0;i<papers.Length;i++){
+     var item=papers.Item(i);
+     if(!item||item.IsChildOf(table))continue;
+     var delta=room.InverseTransformPoint(item.position)-origin;
+     if(Mathf.Abs(delta.x)<.77f&&Mathf.Abs(delta.z)<.46f&&Mathf.Abs(delta.y-.82f)<.11f)Move(item);
+    }
+   }
+   if(id==2){
+    var bowl=room.Find("Tigela");
+    if(bowl)bowl.localPosition=origin+new Vector3(-.519f,bowl.localPosition.y,.25f);
+   }
+   foreach(Transform item in room){
+    switch(item.name){
+     case "Dining table":case "Period radio":case "Wooden chair":case "Paper notebook":
+     case "Moringa":case "Tigela":case "Copo":
+      Move(item);break;
+     case "RC54 Details":
+      foreach(Transform trim in item)if(trim.name=="Table runner"||trim.name=="Enamel bowl"||
+       trim.name.StartsWith("Radio ",System.StringComparison.Ordinal))Move(trim);
+      break;
+    }
+   }
+   var back=chair.Find("Backrest");
+   if(back&&back.TryGetComponent<BoxCollider>(out var hit)&&back.TryGetComponent<MeshFilter>(out var shape)&&shape.sharedMesh){
+    hit.size=shape.sharedMesh.bounds.size;hit.center=shape.sharedMesh.bounds.center;
+   }
+   var cloth=Place(table,"Barrado",hems[dye]);
+   cloth.transform.localPosition=-origin;
+   seat.localPosition=sofa;
+   var facing=Vector3.ProjectOnPlane(seat.position-(tv?tv.position:room.TransformPoint(-1.4f,0,.54f)),room.up);
+   seat.rotation=Quaternion.LookRotation(facing,room.up);
+   if(tv)tv.rotation=Quaternion.LookRotation(-facing,room.up);
+
+   // The partition stands between the bed and the passage to the stove.
+   var rail=Place(root,"Divisória",screens[kind],new(-1.738f,0,1.633f));
+   // The second hammock across the rear wall needs room for the fringe.
+   if(tv){
+    rail.transform.localScale=new(1,1,.76f);
+    rail.transform.localPosition=new(-1.738f,0,1.416f);
+   }
+   var edge=rail.AddComponent<BoxCollider>();
+   edge.center=new(0,1.14f,0);edge.size=new(.083f,2.28f,1.248f);
+
+   // Different corner per trade. Keep the entire sill and the radio accessible.
+   var station=Place(root,"Bancada de "+trades[kind],worktops[kind],
+    new(2.998f,0,kind==0?-.591f:id==0?-.46f:kind==1?-1.51f:-.873f));
+   station.transform.localRotation=Quaternion.Euler(0,90,0);
+   var bounds=station.AddComponent<BoxCollider>();
+   bounds.size=new(1.265f,.824f,.542f);bounds.center=new(0,.414f,0);
+   var wheel=Place(station.transform,"Manivela",wheels[kind],new(.185f,1.08f,-.164f));
+   wheel.SetActive(false);
+   var lever=wheel.AddComponent<InteractiveProp17>();
+   lever.label=action[kind];lever.kind=InteractiveProp17.Kind.Crank;lever.crankSound=sounds[kind];
+   wheel.AddComponent<SphereCollider>().radius=.184f;
+   wheel.SetActive(true);
+  }
+  internal void Fit(Transform room,Transform station,Investigation11 papers){
    if(!room.parent.name.StartsWith("Casa ")||!int.TryParse(room.parent.name.Substring(5),out int id)||
       id<0||id>=homes.Length||room.Find("Enxoval da casa"))return;
    int kind=homes[id];
@@ -71,6 +157,7 @@ namespace Colares {
    prop.houseId=room.parent.name;
    prop.kind=InteractiveProp17.Kind.Lid;prop.label=bench.name.ToLowerInvariant();
    top.SetActive(true);
+   Arrange(room,root,id,kind,papers,(kind+id)%linens.Length);
   }
  }
 }

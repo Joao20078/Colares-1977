@@ -2,7 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class InteractiveProp17 : MonoBehaviour {
- public enum Kind { Door, Drawer, Switch, Pickup, Lid }
+ public enum Kind { Door, Drawer, Switch, Pickup, Lid, Crank }
+ internal AmbientSound130.Cue crankSound;
+ float remaining;
+ public bool Turning=>remaining>0;
  internal GameObject Indicator;
  internal string houseId;
  // Some RC17 components were serialized with the default door kind.
@@ -31,7 +34,7 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   Kind.Switch=>(open?"Desligar • ":"Ligar • ")+label,
   _=>label
  };
- void Awake(){BindCabinet();rest=transform.localPosition;rotation=transform.localRotation;if(kind==Kind.Switch&&targetLight)open=targetLight.enabled;stateKey=BuildKey();if(kind!=Kind.Pickup&&PlayerPrefs.HasKey(stateKey))open=PlayerPrefs.GetInt(stateKey)!=0;amount=open?1:0;Apply();}
+ void Awake(){BindCabinet();rest=transform.localPosition;rotation=transform.localRotation;if(kind==Kind.Switch&&targetLight)open=targetLight.enabled;stateKey=BuildKey();if(kind!=Kind.Pickup&&kind!=Kind.Crank&&PlayerPrefs.HasKey(stateKey))open=PlayerPrefs.GetInt(stateKey)!=0;amount=open?1:0;Apply();}
  string BuildKey(){
   if(kind==Kind.Lid&&houseId!=null)return "Colares.Arca."+gameObject.scene.name+"."+houseId;
   string path="";for(Transform t=transform;t;t=t.parent)path="/"+t.name+"["+t.GetSiblingIndex()+"]"+path;return "Colares.Prop139."+gameObject.scene.name+path;}
@@ -43,13 +46,29 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   if(kind==Kind.Switch&&targetLight)targetLight.enabled=open;
   if(Indicator)Indicator.SetActive(open);
  }
- public void Toggle(){if(kind==Kind.Pickup)return;open=!open;PlayerPrefs.SetInt(stateKey,open?1:0);PlayerPrefs.Save();
+ public void Toggle(){
+  if(kind==Kind.Pickup)return;
+  if(kind==Kind.Crank){
+   if(Turning)return;
+   remaining=1.85f;
+   AmbientSound130.Play(crankSound,AmbientSound130.Bus.Efeitos,transform.position,.56f,true);
+   return;
+  }
+  open=!open;PlayerPrefs.SetInt(stateKey,open?1:0);PlayerPrefs.Save();
   if(kind==Kind.Lid){
    AmbientSound130.Play(open?AmbientSound130.Cue.Creak:AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.48f,true);
    return;
   }
   InteractionFeedback1203.Play(transform.position,kind==Kind.Door?0:kind==Kind.Drawer?1:2);if(kind==Kind.Switch)Apply();}
  void Update(){
+  if(kind==Kind.Crank){
+   if(!Turning)return;
+   remaining=Mathf.Max(0,remaining-Time.deltaTime);
+   float cycles=crankSound==AmbientSound130.Cue.Costura?7:3;
+   float spin=Mathf.SmoothStep(0,1,1-remaining/1.85f)*cycles;
+   transform.localRotation=Turning?rotation*Quaternion.AngleAxis(-360*spin,Vector3.forward):rotation;
+   return;
+  }
   if(kind==Kind.Switch||kind==Kind.Pickup||amount==(open?1:0))return;
   amount=Mathf.SmoothDamp(amount,open?1f:0f,ref velocity,.18f,4f);
   if(Mathf.Abs((open?1:0)-amount)<.001f){amount=open?1:0;velocity=0;}

@@ -241,7 +241,7 @@ namespace Colares.EditorTools {
     }
     return m;
    }
-   static CastMesh Linen(int index){
+   static CastMesh Linen(int index,bool table){
     var m=new CastMesh();
     Color dye=dyes[index],stripe=index%2==0?Clay:Blue;
     void Weave(int count,int rows,Func<int,int,Vector3> pt){
@@ -252,6 +252,13 @@ namespace Colares.EditorTools {
         x+y==6?Milk:x+y<6?stripe:dye;
       m.Quad(Dye158(c,.925f+.075f*Mathf.Cos(i*2+j*.7f)),pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j));
      }
+    }
+    if(table){
+    // A folded front valance. Leave the tabletop and its paper trail available.
+    Weave(24,10,(i,j)=>V(.915f+.0611f*i,.521f+.028f*j+.018f*Mathf.Sin(1.33f*i)*(1-j*.1f),
+      .449f+.014f*Mathf.Sin(i*1.61f)));
+    m.Box(dye,V(1.65f,.795f,.478f),V(1.468f,.016f,.082f));
+     return m;
     }
     Weave(18,24,(i,j)=>V(-.615f+1.23f*i/18,.031f,-1.689f+1.78f*j/24));
     for(int side=-1;side<=1;side+=2)
@@ -265,10 +272,6 @@ namespace Colares.EditorTools {
      float x=Mathf.Clamp((i-12)*.0655f,-.526f,.526f);
      return V(-2.35f+x+Mathf.Sin(j*2)*edge*.003f,.61f+.01f*Mathf.Cos(i*2)-edge*.079f,.31f+j*.076f);
     });
-    // A folded front valance. Leave the tabletop and its paper trail available.
-    Weave(24,10,(i,j)=>V(.915f+.0611f*i,.521f+.028f*j+.018f*Mathf.Sin(1.33f*i)*(1-j*.1f),
-      .449f+.014f*Mathf.Sin(i*1.61f)));
-    m.Box(dye,V(1.65f,.795f,.478f),V(1.468f,.016f,.082f));
     // Tie-back along the left side of the headboard.
     m.Rod(Honey,V(-3.223f,2.399f,2.433f),V(-1.715f,2.399f,2.433f),.023f);
     for(int side=-1;side<=1;side+=2){
@@ -315,6 +318,200 @@ namespace Colares.EditorTools {
      }
     }
     foreach(float x in new[]{-.512f,.512f})m.Box(Ipe,P(x,0,-.166f),V(.272f,.058f,.068f));
+    return m;
+   }
+   static CastMesh Alcove(int kind){
+    var m=new CastMesh();
+    var stain=dyes[kind];
+    // Short half-wall in the flour house, diagonal screen by the river,
+    // turned spindles at the coffee house and a woven panel in the seamstress's room.
+    float sill=kind==3?.78f:kind==2?.594f:.96f;
+    float head=kind==0?2.01f:kind==1?2.18f:1.84f;
+    for(int sign=-1;sign<=1;sign+=2){
+     var a=V(0,0,sign*.579f);
+     m.Box(Ipe,a+Vector3.up*1.20f,V(.091f,2.414f,.091f));
+     foreach(float h in new[]{.139f,sill,head,2.23f})
+      m.Box(Honey,a+Vector3.up*h,V(.123f,.07f,.117f));
+     m.Rod(Cedar,a+Vector3.up*2.31f,V(0,2.01f,sign*.268f),.034f,-1,4);
+    }
+    foreach(float y in new[]{.115f,sill,head,2.359f})
+     m.Box(Honey,V(0,y,0),V(.088f,.072f,1.184f));
+    for(int i=-4;i<=4;i++){
+     float z=i*.115f;
+     m.Box(i%2==0?stain:Cedar,V(0,.517f*sill+.044f,z),V(.047f,sill-.112f,.109f));
+     if(kind==2){
+      m.Rod(Cedar,V(0,sill,z),V(0,head,z),.019f,-1,6);
+      for(int k=0;k<2;k++){
+       float y=.823f+k*.62f;
+       m.Rod(Honey,V(0,y-.132f,z),V(0,y,z),.019f,.048f,7);
+       m.Rod(Honey,V(0,y,z),V(0,y+.132f,z),.048f,.019f,7);
+       m.Rod(Reed,V(0,y-.017f,z),V(0,y+.017f,z),.051f,-1,7);
+      }
+     }else if(kind==1){
+      for(int j=0;j<14;j++){
+       float y=sill+.055f+j*.083f;
+       var color=Mathf.Abs(i)+Mathf.Abs(j-6)==4?stain:(i+j)%2==0?Reed:Honey;
+       m.Box(color,V(.007f,y,z),V(.032f,.074f,.107f),Quaternion.Euler(0,0,(i+j)%2==0?10:-10));
+      }
+     }else if(kind==0){
+      float y=sill+.055f+(i+4)*.107f;
+      m.Box(i%3==0?Glass:Cedar,V(.012f,y,0),V(.075f,.074f,1.057f),Quaternion.Euler(0,0,-31));
+     }else if(i%2==0){
+      var p=V(0,head-.065f,z);
+      m.Rod(Reed,p,V(0,head,z),.008f);
+      m.Rod(stain,p,p-Vector3.up*(.298f+i*.037f),.018f,.082f,8);
+      m.Rod(Honey,p-Vector3.up*(.298f+i*.037f),p-Vector3.up*(.319f+i*.037f),.084f);
+     }
+    }
+    // Ventilation grille under the rafters. Keep the upper opening clear.
+    for(int i=-3;i<=3;i++){
+     float x=.145f*i;
+     m.Rod(stain,V(0,head,x-.071f),V(0,2.34f,x+.071f),.017f,-1,4);
+     m.Rod(stain,V(0,head,x+.071f),V(0,2.34f,x-.071f),.017f,-1,4);
+    }
+    return m;
+   }
+
+   static void Rim(CastMesh m,Vector3 center,float radius,float thick,Color color,int count=16){
+    Vector3 Pt(int i)=>center+Quaternion.Euler(0,0,360f*i/count)*Vector3.up*radius;
+    for(int i=0;i<count;i++)m.Rod(color,Pt(i),Pt(i+1),thick,-1,5);
+   }
+
+   static CastMesh Wheel(int kind){
+    var m=new CastMesh();var iron=kind==1?Iron:Ipe;
+    float radius=kind==1?.154f:.128f;
+    int spokes=kind==0?4:kind==2?3:6;
+    m.Rod(iron,V(0,0,-.041f),V(0,0,.059f),.037f,.032f);
+    if(kind!=2)Rim(m,Vector3.zero,radius,.016f,kind==0?Honey:iron);
+    for(int i=0;i<spokes;i++){
+     var p=Quaternion.Euler(0,0,360f*i/spokes)*Vector3.right*radius;
+     m.Rod(kind==2?Copper:iron,Vector3.zero,p,.017f,.01f,5);
+     if(i==0||kind==0||kind==2){
+      m.Rod(Iron,p,p-V(0,0,.086f),.009f);
+      m.Rod(i==0?Clay:Honey,p-V(0,0,.021f),p-V(0,0,.094f),.014f,.023f);
+     }
+    }
+    m.Rod(Copper,V(0,0,-.04f),V(0,0,-.049f),.023f);
+    return m;
+   }
+
+   static CastMesh Worktop(int kind){
+    var m=new CastMesh();
+    Color paint=dyes[kind];
+    var legs=kind==1?Iron:kind==0?Cedar:Ipe;
+    for(int side=-1;side<=1;side+=2){
+     float x=side*.533f;
+     for(int j=-1;j<=1;j+=2){
+      float foot=x+side*.028f;
+      m.Rod(legs,V(foot,.006f,j*.23f),V(x,.791f,j*.17f),.031f,.047f,6);
+      m.Rod(Honey,V(foot,.016f,j*.229f),V(foot,.046f,j*.227f),.036f,.039f);
+     }
+     m.Box(legs,V(x,.172f,0),V(.046f,.049f,.438f));
+     m.Box(legs,V(0,.711f,.197f*side),V(1.12f,.112f,.058f));
+     m.Box(paint,V(0,.8f,.271f*side),V(1.275f,.056f,.019f));
+     m.Rod(legs,V(x,.426f,-.185f),V(x*.48f,.721f,-.185f),.022f,-1,5);
+    }
+    for(int i=-1;i<=1;i++)
+     m.Box(i==0?Cedar:Honey,V(0,.799f,i*.18f),V(1.273f,.059f,.176f));
+    m.Rod(Ipe,V(-.535f,.195f,.112f),V(.535f,.195f,.112f),.032f);
+    m.Rod(Iron,V(.185f,1.08f,-.125f),V(.185f,1.08f,.047f),.022f);
+    // Hung tools are part of the same draw as the bench, never separate update scripts.
+    m.Box(Cedar,V(0,1.925f,.265f),V(1.23f,.095f,.067f));
+    foreach(float x in new[]{-.511f,.511f})
+     m.Box(legs,V(x,1.392f,.264f),V(.047f,1.16f,.058f));
+
+    if(kind==0){
+     // A line winder with a wire axle, twine barrel and cork floats.
+     for(int i=-1;i<=1;i+=2){
+      m.Rod(Cedar,V(.185f+i*.162f,.827f,.015f),V(.185f,1.08f,.015f),.048f,.032f,5);
+      m.Rod(Honey,V(.185f,1.08f,.053f*i),V(.185f,1.08f,.072f*i),.138f);
+     }
+     for(int j=0;j<8;j++)
+      m.Rod(j%2==0?Reed:Milk,V(.185f,1.08f,j*.013f-.052f),V(.185f,1.08f,j*.013f-.039f),.093f);
+     Vector3 Knot(int i,int j)=>V((i-5)*.109f,1.906f-.078f*j-.145f*Mathf.Sin(.314f*i),.194f+.019f*Mathf.Cos(i+j));
+     for(int i=0;i<=10;i++){
+      var top=Knot(i,0);
+      m.Ball(i%2==0?Clay:Reed,top,V(.075f,.123f,.072f),6,4);
+      if(i<10)m.Rod(Milk,top,Knot(i+1,0),.009f);
+      for(int j=0;j<6;j++){
+       if((i+j)%2!=0)continue;
+       if(i<10)m.Rod(Reed,Knot(i,j),Knot(i+1,j+1),.004f,-1,3);
+       if(i>0)m.Rod(Reed,Knot(i,j),Knot(i-1,j+1),.004f,-1,3);
+      }
+     }
+     m.Rod(Cedar,V(-.34f,.831f,0),V(-.34f,.951f,0),.143f,.198f,10);
+     for(int i=0;i<4;i++){
+      float x=-.453f+.075f*i;
+      m.Ball(i%2==0?Glass:Reed,V(x,.97f,0),V(.09f,.092f,.091f),6,4);
+     }
+    }else if(kind==1){
+     // Cast-iron treadle, curved arm, presser foot, belt wheel and spool.
+     m.Box(Iron,V(0,.231f,-.09f),V(.489f,.034f,.263f),Quaternion.Euler(13,0,0));
+     for(int i=-3;i<=3;i++)m.Box(Honey,V(.061f*i,.254f,-.09f),V(.009f,.009f,.214f),Quaternion.Euler(13,0,0));
+     m.Box(Iron,V(-.096f,.855f,0),V(.689f,.049f,.31f));
+     m.Box(Copper,V(-.096f,.881f,-.135f),V(.631f,.007f,.009f));
+     m.Rod(Iron,V(.08f,.874f,0),V(.134f,1.157f,0),.11f,.081f,9);
+     m.Ball(Iron,V(.127f,1.157f,0),V(.168f,.173f,.179f));
+     m.Rod(Iron,V(.13f,1.177f,0),V(-.316f,1.148f,0),.065f,.047f,9);
+     m.Rod(Copper,V(.148f,1.153f,-.074f),V(-.308f,1.138f,-.053f),.008f);
+     m.Rod(Iron,V(-.312f,1.183f,0),V(-.318f,1.003f,0),.07f,.044f);
+     m.Rod(Milk,V(-.318f,1.01f,0),V(-.318f,.892f,0),.005f);
+     m.Rod(Reed,V(-.155f,1.221f,0),V(-.155f,1.325f,0),.012f);
+     m.Rod(Clay,V(-.155f,1.236f,0),V(-.155f,1.308f,0),.037f);
+     for(int i=0;i<5;i++){
+      var c=i%2==0?Milk:Clay;
+      m.Box(c,V(-.34f,.897f+.016f*i,-.20f),V(.249f,.015f,.162f));
+      m.Box(c,V(-.34f,.716f,-.294f-.01f*i),V(.25f,.391f,.01f));
+     }
+     for(int i=0;i<3;i++){
+      var pos=V(-.328f+i*.326f,1.752f,.168f);
+      m.Rod(Honey,pos+Vector3.up*.167f,pos+V(0,.167f,.105f),.014f);
+      Rim(m,pos,.143f,.011f,i==1?Reed:Honey);
+      m.Rod(i==0?Milk:i==1?Glass:Clay,pos-Vector3.up*.131f,pos-Vector3.up*.321f,.013f,.04f);
+     }
+     for(int i=0;i<3;i++)m.Rod(dyes[i],V(.475f,.829f,.15f-i*.143f),V(.475f,1.033f,.15f-i*.143f),.056f);
+    }else if(kind==2){
+     // Burr mill, cloth strainer, enamel jug and a line of cups.
+     m.Box(Cedar,V(.183f,.933f,0),V(.338f,.209f,.26f));
+     m.Box(Honey,V(.183f,.911f,-.141f),V(.293f,.09f,.029f));
+     m.Ball(Copper,V(.183f,.911f,-.161f),V(.042f,.034f,.037f));
+     m.Rod(Iron,V(.185f,1.03f,0),V(.185f,1.148f,0),.072f,.101f,9);
+     m.Rod(Copper,V(.185f,1.148f,0),V(.185f,1.317f,0),.043f,.156f,10);
+     m.Rod(Tea,V(.185f,1.314f,0),V(.185f,1.324f,0),.144f);
+     m.Rod(Ipe,V(-.498f,.828f,0),V(-.498f,1.322f,0),.021f);
+     m.Rod(Ipe,V(-.498f,1.3f,0),V(-.21f,1.3f,0),.016f);
+     m.Rod(Milk,V(-.26f,1.12f,0),V(-.26f,1.315f,0),.04f,.134f,9);
+     m.Rod(Tea,V(-.26f,1.313f,0),V(-.26f,1.318f,0),.127f, .126f,9);
+     Pot(m,V(-.26f,.829f,0),.117f,.243f,Blue,true);
+     for(int i=-2;i<=2;i++){
+      float x=.213f*i;
+      m.Rod(Copper,V(x,1.918f,.282f),V(x,1.918f,.107f),.011f);
+      Rim(m,V(x,1.876f,.14f),.046f,.009f,Milk,8);
+      m.Rod(i%2==0?Milk:Glass,V(x,1.84f,.136f),V(x,1.697f,.136f),.066f,.079f);
+      m.Rod(Blue,V(x,1.705f,.136f),V(x,1.692f,.136f),.08f);
+     }
+    }else{
+     // Wooden cassava grater with hopper and sieves of split cane.
+     m.Box(Cedar,V(.185f,.938f,0),V(.419f,.216f,.328f));
+     m.Rod(Iron,V(.185f,1.08f,-.131f),V(.185f,1.08f,.103f),.119f,-1,10);
+     foreach(int s in new[]{-1,1})
+      m.Box(Honey,V(.185f+s*.117f,1.269f,0),V(.035f,.292f,.292f),Quaternion.Euler(0,0,-s*24));
+     m.Box(Cedar,V(.185f,1.269f,-.128f),V(.183f,.274f,.027f));
+     for(int i=0;i<4;i++){
+      float x=-.472f+i*.093f;
+      m.Rod(Honey,V(x,.867f,-.187f),V(x+.053f,.945f,.144f),.046f,.033f,6);
+      m.Rod(Milk,V(x,.867f,-.187f),V(x,.865f,-.196f),.039f);
+     }
+     foreach(int s in new[]{-1,1}){
+      var p=V(s*.27f,1.712f,.165f);
+      Rim(m,p,.224f,.024f,Reed);
+      for(int i=-5;i<=5;i++){
+       float x=i*.041f,h=Mathf.Sqrt(.219f*.219f-x*x);
+       m.Rod(Honey,p+V(x,h,0),p+V(x,-h,0),.008f,-1,4);
+       m.Rod(Reed,p+V(h,x,.008f),p+V(-h,x,.008f),.008f,-1,4);
+      }
+     }
+    }
     return m;
    }
    internal static void Make(){
@@ -364,7 +561,11 @@ namespace Colares.EditorTools {
     kit.stove=Bake("Cozinha",Kitchen());kit.frame=Bake("Prateleiras",Walls());
     kit.stand=Bake("Arca",Chest(false));kit.lid=Bake("Tampa",Chest(true));
     kit.cupboards=Set("Folha",4,Shutter);
-    kit.linens=Set("Enxoval",4,Linen);
+    kit.linens=Set("Enxoval",4,i=>Linen(i,false));
+    kit.hems=Set("Enxoval de mesa",4,i=>Linen(i,true));
+    kit.worktops=Set("Bancada",4,Worktop);
+    kit.wheels=Set("Manivela",4,Wheel);
+    kit.screens=Set("Divisória",4,Alcove);
     kit.contents=Set("Dentro da arca",4,i=>Belongings(i,true));
     kit.occupations=Set("Prateleira",4,i=>Belongings(i,false));
     kit.prints=Set("Gravura",2,RiverPrint);

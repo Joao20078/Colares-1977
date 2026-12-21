@@ -65,9 +65,36 @@ def effects(root):
      ("Veneziana",5.4,[(.05,4.75,183,179,.24,.09,1.24)]+[(.46+i*.49,.91,368+i*29,380+i*28,.41,.11,1.93)for i in range(8)])]
     for i,(name,duration,events) in enumerate(sounds):capture(out,name,duration,events,i)
 
+def crafts(root):
+    out=root/'Estuario'
+    out.mkdir(parents=True,exist_ok=True)
+    # Ratchet, bobbin, coffee mill and grater. Match the wheel easing curve.
+    for index,name in enumerate(('Carretilha','Costura','Moinho','Ralador')):
+        beats=(18,14,9,12)[index]
+        pulse=[]
+        for step in range(beats):
+            lo,hi=0.,1.
+            for _ in range(16):
+                t=(lo+hi)*.5
+                if t*t*(3-2*t)<(step+.35)/beats:lo=t
+                else:hi=t
+            start=t*1.85
+            weight=1 if step%2==0 else .64
+            if index==0:
+                pulse.extend([(start,.04,981,338,.47*weight,.58,2),(start+.006,.06,368,207,.29,.38,5)])
+            elif index==1:
+                pulse.extend([(start,.065,201,121,.58*weight,.36,4),(start+.017,.031,2262,530,.55,.85,3)])
+            elif index==2:
+                pulse.extend([(start,.165,361,119,.44,.96,37),(start+.04,.066,120,78,.26*weight,.62,5)])
+            else:
+                pulse.extend([(start,.104,1423,273,.26*weight,.98,62),(start+.012,.124,288,101,.27,.89,27)])
+        pulse.extend([(.015,.124,131,67,.38,.45,4),(1.795,.138,181,103,.32,.62,3)])
+        capture(out,name,2.08,pulse,31+index)
+
 if __name__=='__main__':
     root=Path(sys.argv[1])
     folder=root/'ColaresOST'/'Ilha'
     folder.mkdir(parents=True,exist_ok=True)
     for item in pieces:render(item,folder)
     effects(root)
+    crafts(root)

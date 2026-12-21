@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.6
+
+1. Fazer uma caminhada contínua do trapiche até a capela, incluindo as escadas e os quintais. A entrada de cada casa já foi testada a partir da varanda.
+2. Verificar a leitura dos documentos da campanha em um save antigo, com exploração livre desligada.
+3. Medir custo de áudio, renderização e colisões em uma partida normal a 1080p no hardware de referência.
+
 ## Após a RC159.5
 
 1. Percorrer as casas do cais à capela em campanha nova e carregada, sem reposicionar o jogador pelo Editor. Verificar o retorno à mesma arca depois de recarregar.

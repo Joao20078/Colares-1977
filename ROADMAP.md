@@ -1,5 +1,9 @@
 # Roadmap
 
+## Continuidade das moradias
+
+Conectar melhor o trabalho nas bancadas às rotinas dos moradores. Conferir a passagem dos NPCs junto às bancadas sem bloquear o acesso do jogador. Manter livre a leitura dos documentos em qualquer ordem.
+
 ## Casas e paisagem sonora
 
 A próxima revisão deve comparar a mixagem no cais, na trilha e dentro das casas em fones e caixas. Observar se o jogador descobre a arca e volta às pistas da mesa sem instruções extras. Medir o custo dos detalhes durante uma caminhada completa no hardware de referência.
