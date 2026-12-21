@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.2
+
+1. Acompanhar uma noite sem acelerar o relógio, da capela ao cais. Registrar onde a cadência dos sinais interrompe conversas ou deixa pouco tempo para a exploração.
+2. Conferir a persistência dos quatro últimos registros no caderno ao recarregar a partida, inclusive o da casa, no bit 31.
+3. Medir em 1080p o tempo de GPU da abóbada celeste, da água e das camadas transparentes com e sem chuva. Avaliar a mixagem em fones.
+
 ## Após a RC159.1
 
 1. Acompanhar uma manhã na trilha e outra na rua da venda sem acelerar o relógio. Conferir se os moradores se reencontram quando o jogador interrompe a conversa.

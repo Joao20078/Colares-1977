@@ -53,6 +53,25 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   "Nem terminei de embrulhar a encomenda. O senhor ouviu alguma coisa lá fora?",
   "Vou marcar daqui mesmo. Se eu sair do lugar, perco a direção."
  };
+ static string LastSound(VillageResident10 actor,int id){
+  // First impressions, not proof or an extra step in the investigation.
+  return (actor.RecentSignal,id) switch{
+   (28,0)=>"A linha afrouxou, seu Miguel. Olhei pra água e os círculos vinham de lá pra cá. Não puxei mais.",
+   (28,_)=>"Parecia um barco de longe. Mas cadê o motor?",
+   (29,4)=>"Pisei na folha seca e parei. O outro passo veio depois. O senhor ouviu de que lado?",
+   (29,7)=>"Marquei a direção daquele brilho. Quando ergui a vista, a marca já não servia.",
+   (29,_)=>"Estranhei a falta dos bichos. Foi isso que me fez olhar pra mata.",
+   (30,1)=>"Minha chama baixou. A do vizinho também. E a roupa continuou quietinha no varal.",
+   (30,2)=>"Ouvi uma nota fininha. Fui mexer no rádio e ele já estava desligado.",
+   (30,3)=>"Pensei que era o sino. Olhei pra torre e não vi ninguém.",
+   (30,6)=>"A sombra da banca mudou de lado. Nessa hora eu fechei a caixa.",
+   (30,_)=>"Veio uma claridade de cima. Só deu tempo de olhar a rua.",
+   (31,1)=>"Vi as frestas claras lá de fora. Quando fui chamar, já tinha escurecido.",
+   (31,2)=>"Ouvi as tábuas baterem e o rádio deu um estalo. Era o meu ou o da casa ao lado?",
+   (31,_)=>"Ouvi a janela bater duas vezes. Não deu pra saber de qual casa.",
+   _=>null
+  };
+ }
  static string DayAnswer(VillageResident10 actor,int id){
   if(id<0||id>=morning.Length)return "Ainda tenho serviço por aqui.";
   if(actor.Unease>.22f)return shaken[id];
@@ -238,7 +257,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   contextAnswer="O chiado veio primeiro. Depois vi o vidro claro, mas pode ter sido reflexo da minha lamparina.";
  if(n.residentName=="Luzia"&&(witnessed&10)!=0)
   contextAnswer="A luz sumia atrás dos troncos. Na clareira eu esperava ver mais, mas ali não vi nada.";
- if(n.Unease>.42f)intro=shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
+ if(n.Unease>.42f)intro=LastSound(n,residentId)??shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
  else if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
   "Fique onde está. Daí o senhor vê se ele passa por trás ou pela frente dos galhos?":
   "Espere um pouco... O senhor também viu aquilo mudar de lugar?";

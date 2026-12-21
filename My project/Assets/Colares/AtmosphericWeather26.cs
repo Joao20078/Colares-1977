@@ -16,6 +16,11 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  float localTime,entryCheck;
  Quaternion initialDirection;
  VillageSet159.Houses village;
+ NightAir159 air;
+ float shelter,night;
+ static readonly Vector3 MoonBearing=new Vector3(-.9f,.266f,.48f).normalized;
+ static readonly int NightShader=Shader.PropertyToID("_ColaresNight");
+ static readonly int MoonShader=Shader.PropertyToID("_ColaresMoon");
  public bool Evening=>Daylight<.67f;
  public bool Night=>Daylight<.26f;
  // Campaign beats still own the sky. Exploration instead follows a continuous day.
@@ -48,6 +53,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  }
  lampSeed=lights.ConvertAll(l=>VillageSet159.Houses.WindowSeed(l.transform.position)).ToArray();
  entries=lights.ToArray();entryPower=lights.ConvertAll(l=>l.intensity).ToArray();
+ if(street)air=new NightAir159(transform,entries);
  originalFogStart=RenderSettings.fogStartDistance;originalFogEnd=RenderSettings.fogEndDistance;signal=FindFirstObjectByType<Phenomena12>();investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();initialized=true;weatherTarget=.15f;nextWeather=25;}
  bool Sheltered(Vector3 pos){foreach(var hit in Physics.RaycastAll(pos,Vector3.up,12,roofMask,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if(n.Contains("roof")||n.Contains("telhado")||n.Contains("ceiling")||n.Contains("canopy")&&hit.collider.transform.parent&&hit.collider.transform.parent.name.StartsWith("Casa ")||n.Contains("awning")||n.Contains("porch canopy"))return true;}return false;}
  float nextRainSettings; bool wasIndoors;
@@ -60,9 +66,10 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  bool free=Menu16.FreeExploration;
  if(!periodSet){Daylight=free?1:Period(count);periodSet=true;}
  if((!cinema||!cinema.Playing)&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)&&!VillageDialogue10.Speaking){
-  if(free)localTime=Mathf.Repeat(localTime+dt/Mathf.Max(120,cycleSeconds),1);
+  if(free&&AnomalyDirector.Current<AnomalyDirector.NightStart)localTime=Mathf.Repeat(localTime+dt/Mathf.Max(120,cycleSeconds),1);
   Daylight=Mathf.MoveTowards(Daylight,free?Sun(localTime):Period(count),dt/22);
  }
+ shelter=Mathf.MoveTowards(shelter,indoors?1:0,dt*1.6f);
  ApplyPeriod(Daylight);
  village?.Tick(Daylight,windStrength,cam);
  float progress=Mathf.Clamp01(((investigation?investigation.collected:0)+(expansion?expansion.progress:0))/16f);if(elapsed>=nextQuiet){quietUntil=elapsed+Random.Range(5f,12f);nextQuiet=quietUntil+Random.Range(35f,85f);}quiet=Mathf.MoveTowards(quiet,elapsed<quietUntil?1:0,dt*.25f);riverMist=Mathf.MoveTowards(riverMist,cam&&!indoors?Mathf.Clamp01((-cam.transform.position.x-30)/25f):0,dt*.35f);
@@ -76,25 +83,44 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
      (signal?signal.SignalStrength*.12f:0));
  RenderSettings.fogStartDistance=Mathf.Lerp(34,11,mist)+Daylight*10;
  RenderSettings.fogEndDistance=Mathf.Lerp(151,69,mist)+Daylight*22;
+ float bank=night*(1-shelter);
+ RenderSettings.fogStartDistance=Mathf.Lerp(RenderSettings.fogStartDistance,Mathf.Lerp(22,7,mist),bank);
+ RenderSettings.fogEndDistance=Mathf.Lerp(RenderSettings.fogEndDistance,Mathf.Lerp(114,54,mist),bank);
  var humid=Color.Lerp(new Color(.069f,.15f,.163f),new Color(.482f,.612f,.519f),Daylight);
  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,humid,forestMist*.66f);
- if(lightning){if(intensity>.78f&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
+ RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new(.102f,.188f,.229f),bank*riverMist*.6f);
+ if(lightning){if(intensity>.78f&&!AnomalyDirector.Active&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
  }
  public void ApplyPeriod(float day){
   float amber=Mathf.Max(0,1-Mathf.Abs(day-.52f)*2.1f);
   Shader.SetGlobalFloat("_ColaresDay",day);
+  night=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.015f,.54f,day));
+  float airStill=AnomalyDirector.Hush;
+  float reduced=AmbientSound130.ReduceFlashes?.28f:1;
+  float veil=night*(1-.4f*intensity-.21f*airStill*reduced);
+  var bearing=Quaternion.AngleAxis(Menu16.FreeExploration?Mathf.Sin(localTime*2*Mathf.PI)*14:0,Vector3.up)*MoonBearing;
+  Shader.SetGlobalVector(NightShader,new Vector4(night,intensity,airStill,shelter));
+  Shader.SetGlobalVector(MoonShader,new Vector4(bearing.x,bearing.y,bearing.z,veil));
+  air?.Show(night>.001f);
   float disturbance=Phenomena12.Disturbance*(AmbientSound130.ReduceFlashes?.28f:1);
-  Shader.SetGlobalFloat("_ColaresWind",windStrength*(1-.86f*disturbance));
+  Shader.SetGlobalFloat("_ColaresWind",windStrength*(1-.86f*Mathf.Max(disturbance,airStill)));
   if(moon){
    float orbit=Menu16.FreeExploration?Mathf.Sin(localTime*2*Mathf.PI):1-day;
-   moon.transform.rotation=Quaternion.AngleAxis(orbit*39f,Vector3.up)*initialDirection;
+   var sun=Quaternion.AngleAxis(orbit*39f,Vector3.up)*initialDirection;
+   moon.transform.rotation=Quaternion.Slerp(sun,Quaternion.LookRotation(-bearing),night);
    moon.color=Color.Lerp(Color.Lerp(nightLight,new Color(1,.93f,.76f),day),new Color(1,.57f,.32f),amber*.82f);
+   moon.color=Color.Lerp(moon.color,new(.59f,.77f,1f),night);
    moon.intensity=Mathf.Lerp(Mathf.Max(.76f,originalMoon),2.15f,day)*(1-.32f*intensity);
+   moon.intensity=Mathf.Lerp(moon.intensity,1.04f*veil,night);
   }
   RenderSettings.fogColor=Color.Lerp(Color.Lerp(new Color(.081f,.129f,.161f),new Color(.594f,.685f,.682f),day),new Color(.62f,.35f,.25f),amber*.78f);
   RenderSettings.ambientSkyColor=Color.Lerp(new Color(.264f,.341f,.418f),new Color(.78f,.84f,.91f),day);
   RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.153f,.198f,.214f),new Color(.607f,.586f,.468f),day);
   RenderSettings.ambientGroundColor=Color.Lerp(new Color(.09f,.10f,.09f),new Color(.43f,.38f,.29f),day);
+  float room=night*shelter;
+  RenderSettings.ambientSkyColor=Color.Lerp(RenderSettings.ambientSkyColor,new(.176f,.276f,.412f),night);
+  RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new(.113f+.035f*room,.161f,.219f),night);
+  RenderSettings.ambientGroundColor=Color.Lerp(RenderSettings.ambientGroundColor,new(.078f+.046f*room,.081f+.016f*room,.094f),night);
   if(disturbance>0){
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);
    RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);
@@ -110,7 +136,11 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    }
   }
  }
+ void OnDestroy(){air?.Dispose();}
  void OnDisable(){
+ air?.Show(false);
+ Shader.SetGlobalVector(NightShader,Vector4.zero);
+ Shader.SetGlobalVector(MoonShader,Vector4.zero);
  Shader.SetGlobalFloat("_ColaresDay",0);
  if(entries!=null)for(int i=0;i<entries.Length;i++)if(entries[i])entries[i].intensity=entryPower[i];
  if(moon&&initialized){moon.color=nightLight;moon.transform.rotation=initialDirection;}

@@ -1,5 +1,11 @@
 # Changelog
 
+## RC159.2 — Nightfall
+
+- Revê o céu, a passagem das nuvens, o luar na superfície do rio e o feixe da lanterna. Coloca névoa baixa nas margens e clareiras, halos nas casas e vaga-lumes junto à vegetação.
+- Adiciona quatro fenômenos noturnos ao diretor existente. A luz na mata reage à lanterna. A projeção das venezianas termina quando Miguel deixa a casa.
+- Introduz quatro sons espaciais originais e mantém a fauna noturna audível além da estrada. As testemunhas próximas podem comentar o que perceberam enquanto estão inquietas.
+
 ## RC159.1 — Living Village · Ofícios e vizinhos
 
 - Integra oito atividades de trabalho à conversa com Miguel. Cada pessoa pode responder de dois modos, lembrar da participação durante a sessão e retomar a própria rotina.

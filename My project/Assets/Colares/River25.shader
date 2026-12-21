@@ -12,7 +12,7 @@ CBUFFER_END
 float4x4 _WorldToCanoe[8];
 float4 _CanoeFlow[8]; // waterline centre, underway flag, projection radius
 float _CanoeCutCount, _ColaresDay;
-float4 _ColaresGlimmer;
+float4 _ColaresGlimmer, _ColaresMoon, _ColaresNight, _ColaresWake;
 struct A {float4 positionOS:POSITION;};
 struct V {float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;float fog:TEXCOORD1;};
 V vert(A a){V o; o.world=TransformObjectToWorld(a.positionOS.xyz);o.world.y+=.035*sin(o.world.x*1.3+_Time.y*1.1)+.025*sin(o.world.z*2.1-_Time.y*.8)+.014*sin(dot(o.world.xz,float2(.58,-.93))+_Time.y*.74);o.positionCS=TransformWorldToHClip(o.world);o.fog=ComputeFogFactor(o.positionCS.z);return o;}
@@ -56,7 +56,9 @@ float slope=cos(dot(p,float2(.58,-.93))+t*.74);
 float3 n=normalize(float3(-.046*cos(a)-.045*cos(c)-.008*slope,1,-.053*cos(b)-.03*cos(c)+.013*slope));
 float3 view=normalize(_WorldSpaceCameraPos-i.world);
 float fres=pow(1-saturate(dot(n,view)),4);
-float sparkle=pow(saturate(dot(reflect(-view,n),normalize(float3(-.4,.34,.6)))),58);
+float3 reflection=reflect(-view,n);
+float3 lightDir=lerp(normalize(float3(-.4,.34,.6)),_ColaresMoon.xyz,_ColaresNight.x);
+float sparkle=pow(saturate(dot(reflection,lightDir)),58);
 float fine=sin(dot(p,float2(7.1,3.4))+t*2.3)*sin(dot(p,float2(2.2,-5.7))-t*1.4);float ripple=.5+.5*sin(a+sin(b)*.8+fine*.35);
 float3 col=lerp(_Deep.rgb,_Shallow.rgb,.18+ripple*.18+fres*.5)+_Moon.rgb*sparkle*.45;
 float shimmer=.72+.28*fine;
@@ -76,6 +78,21 @@ float eddy=sin(p.x*.71+sin(flow*.4)+t*.125)*sin(flow*.39+sin(p.x*.41));
 float silt=floor(4*saturate(.48+.37*eddy+.1*fine+.04*crest))*.25;
 float channel=smoothstep(-102,-54,p.x+4*eddy);
 col=lerp(col,col*float3(1.32,.85,.63),silt*channel*(.45+.45*_ColaresDay));
+if(_ColaresNight.x>.001){
+ // A narrow, broken silver path through the dark channel. Fade the bands before aliasing.
+ float facing=dot(normalize(-view.xz+float2(0,.0001)),normalize(_ColaresMoon.xz));
+ float lane=smoothstep(.974,1,facing+.004*fine);
+ float facets=smoothstep(.21,.91,sin(flow*6+t*.71+sin(b)+fine*.72)+.58*fine);
+ float wash=smoothstep(.88,1,dot(reflection,_ColaresMoon.xyz));
+ float glaze=lane*(.034+.43*facets*reach)*wash;
+ col=lerp(col,col*float3(.53,.68,.86)+float3(.46,.77,.91)*glaze*_ColaresMoon.w,_ColaresNight.x);
+}
+if(_ColaresWake.w>.001){
+ float radius=length(p-_ColaresWake.xy)+.23*fine;
+ float bands=.5+.5*cos(radius*5-_ColaresWake.z);
+ float rings=pow(bands,5)*smoothstep(.12,1.9,radius)*(1-smoothstep(2,10,radius));
+ col+=float3(.16,.69,.60)*rings*_ColaresWake.w*(.65+.35*fine);
+}
 col*=1-.48*shade;
 col+=float3(.43,.52,.42)*foam*(.76+.24*fine)*(.18+.82*_ColaresDay);
 // Break the light paths from the four posts into ripples as seen from the boat.

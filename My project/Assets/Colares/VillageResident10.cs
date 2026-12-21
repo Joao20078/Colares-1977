@@ -59,6 +59,8 @@ public sealed class VillageResident10 : MonoBehaviour {
  float unease,stillUntil,routeDeadline;
  int lostTurns;
  public float Unease=>unease;
+ int heardAtNight=-1;
+ public int RecentSignal=>unease>.17f?heardAtNight:-1;
  public bool InCompany=>partner&&partner.partner==this&&socialTime>0;
  public bool AfterDark=>weather&&weather.Night;
  public bool AtDusk=>weather&&weather.Evening&&!weather.Night;
@@ -129,6 +131,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(stimulus){
    if(!wasSignal)takeNotice=Time.time+.14f+Mathf.Repeat(personality*.58f,1.26f);
    if(Time.time>=takeNotice){
+    heardAtNight=!campaign&&AnomalyDirector.Current>=AnomalyDirector.NightStart?AnomalyDirector.Current:-1;
     AlertPoint=campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
     holdBreath=Time.time+.32f+.18f*personality;
    }

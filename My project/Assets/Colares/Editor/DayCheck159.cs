@@ -8,12 +8,12 @@ using UnityEngine;
 using Object=UnityEngine.Object;
 
 namespace Colares.EditorTools {
- public static class DayCheck159 {
+ public static partial class DayCheck159 {
   const string Key="Colares.DayCheck159";
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
   static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
   static bool baseline=>Arg("-base159");
-  static string Folder=>Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
+  static string Folder=>Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
   public static void Run(){
    Assert(Application.isBatchMode,"Validação em lote");
@@ -438,6 +438,7 @@ namespace Colares.EditorTools {
     last=Time.frameCount;
     if(!camera){Setup();return;}
     step++;
+    if(Arg("-nightfall")){NightWatch();return;}
     if(Arg("-chores")){Workday();return;}
     Album();
     if(!baseline)Validate();

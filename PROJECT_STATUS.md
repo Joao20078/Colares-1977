@@ -1,5 +1,9 @@
 # Estado
 
+## RC159.2 — Nightfall
+
+A noite da cena integrada agora tem luar e reflexo alinhados, neblina localizada, vaga-lumes, iluminação de varanda e quatro acontecimentos opcionais. Na campanha, a partir da quarta descoberta, observe o rio, a trilha, a rua e os interiores. A lanterna continua na tecla **L**. [Validação e capturas](My%20project/QA/RC1592.md).
+
 ## RC159.1 — Living Village · Ofícios e vizinhos
 
 A partir da RC159.0, os oito moradores podem demonstrar atividades enquanto Miguel conversa com eles. Use **E**, avance a apresentação e escolha a pergunta sobre o ofício. Há duas maneiras de participar ou a opção de deixar para depois. Os depoimentos da campanha continuam separados dessas escolhas. [Atividades e validação](My%20project/QA/RC1591.md).

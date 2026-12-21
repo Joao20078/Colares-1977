@@ -1,5 +1,9 @@
 # Roadmap
 
+## Nightfall
+
+Depois da RC159.2, acompanhar o ritmo dos encontros em uma campanha contínua, medir o custo dos efeitos com o Profiler e validar a leitura do cenário nos filtros PSX. Expandir o espaço de registros antes de ampliar o catálogo de fenômenos.
+
 ## Ofícios e vizinhos
 
 Depois da RC159.1, observar como os encontros interferem nas entrevistas e no retorno às casas em uma partida contínua. Avaliar a leitura das legendas com a chuva forte e na passagem pela trilha.

@@ -48,7 +48,12 @@ namespace Colares
             new(Area.Forest,1,14,Cue.Wood,"Na ponte, um risco verde desceu o igarapé. Ouvi uma pisada do lado oposto."),
             new(Area.Village,1,12,Cue.Wire,"No largo, um brilho correu pelas bandeirinhas e parou acima do sino."),
             new(Area.Bank,1,15,Cue.Wake,"Ao largo do cais um facho varreu o rio. A outra luz voltou pelo mesmo sulco."),
-            new(Area.Village,1,11,Cue.Static,"Dois clarões alternaram entre o posto e a venda. O chiado acompanhou a mudança.")
+            new(Area.Village,1,11,Cue.Static,"Dois clarões alternaram entre o posto e a venda. O chiado acompanhou a mudança."),
+            // Final four bits of the existing notebook mask. Do not reorder earlier sightings.
+            new(Area.Bank,4,17,Cue.Undertow,"Uma faixa de luz vinha contra a maré. A água se abriu em círculos antes de o clarão descer."),
+            new(Area.Forest,4,14,Cue.AnsweringSteps,"Parou o coro dos bichos. Ouvi passos do outro lado da picada e vi uma claridade rente ao chão."),
+            new(Area.Village,4,18,Cue.Filament,"O fio de luz passou acima da rua. Os lampiões baixaram, até o da varanda onde eu estava."),
+            new(Area.Home,4,13,Cue.Shutters,"A claridade entrou em tiras pela veneziana e voltou pelo mesmo caminho. Não ouvi motor.")
         };
 
         public static bool Active=>instance&&instance.id>=0;
@@ -57,6 +62,16 @@ namespace Colares
         public static float Noise=>Active?instance.noise:0;
         public static Vector3 Point=>Active?instance.focus:Vector3.zero;
         public static int Current=>Active?instance.id:-1;
+        internal const int NightStart=28;
+        static bool Landmark(int index)=>index>=24&&index<NightStart;
+        static readonly int Shaft=Shader.PropertyToID("_NightShaft");
+        static readonly int Spread=Shader.PropertyToID("_NightSpread");
+        static readonly int Wake=Shader.PropertyToID("_ColaresWake");
+        Texture2D slats;
+        bool wasDark;
+        FoundationPlayer reporter;
+        float retreat;
+        public static float Avoidance=>Active&&instance.id==29?instance.retreat:0;
         static AnomalyDirector instance;
         readonly Renderer[] sparks=new Renderer[3];
         readonly float[] last=new float[Catalog.Length];
@@ -86,12 +101,16 @@ namespace Colares
                     return 1-gain*.97f*Mathf.Clamp01(1-Mathf.Abs(p.x-front)*.152f)*Mathf.Clamp01(a.hush*2)*
                      (1-Mathf.InverseLerp(8,30,Mathf.Abs(p.z-a.from.z)));
                 case 16:return 1-gain*a.noise*.73f*Mathf.Clamp01(1-distance/28);
+                case 30:case 31:
+                    float near=1-Mathf.InverseLerp(5,a.id==30?27:12,distance);
+                    return 1-gain*.91f*near*a.hush;
                 default:return 1;
             }
         }
         void Start(){
             values=new MaterialPropertyBlock();
             instance=this;
+            reporter=FindAnyObjectByType<FoundationPlayer>();
             story=GetComponent<Phenomena12>();evidence=story.investigation;
             weather=FindAnyObjectByType<AtmosphericWeather26>();movie=FindAnyObjectByType<Cinematic15>();
             bloom=new Material(Resources.Load<Shader>("ColaresHalo"));
@@ -108,20 +127,26 @@ namespace Colares
             ResetSession(false);
         }
         public void ResetSession(bool clear){
-            Cancel();tension=0;previous=-1;wait=44;
+            Cancel();tension=0;previous=-1;wait=44;wasDark=false;
             for(int i=0;i<last.Length;i++)last[i]=-999;
             if(clear)PlayerPrefs.DeleteKey(Key);
             seen=PlayerPrefs.GetInt(Key,0);
         }
         void OnDisable(){Cancel();}
-        void OnDestroy(){if(bloom)Destroy(bloom);if(instance==this)instance=null;}
+        void OnDestroy(){if(slats)Destroy(slats);if(bloom)Destroy(bloom);if(instance==this)instance=null;}
         void Cancel(){
             if(id<0)return;
-            if(id<6||id==26)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
+            if(id>=NightStart){
+                Shader.SetGlobalVector(Shaft,Vector4.zero);
+                Shader.SetGlobalVector(Spread,Vector4.zero);
+                Shader.SetGlobalVector(Wake,Vector4.zero);
+                if(spill){spill.cookie=null;spill.type=LightType.Point;spill.range=10;}
+            }
+            if(id<6||id==26||id==28)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
             if(id==9)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
             foreach(var r in sparks)if(r)r.enabled=false;
             if(spill)spill.enabled=false;
-            id=-1;hush=noise=0;visibleNow=false;
+            id=-1;hush=noise=retreat=0;visibleNow=false;
         }
 
         static Area Locate(Vector3 p){
@@ -151,12 +176,20 @@ namespace Colares
             for(int n=0;n<Catalog.Length;n++){
                 var e=Catalog[n];
                 if(e.place!=place||progress<e.threshold||n==previous||Time.time-last[n]<180)continue;
-                if(n>=24&&!InReach(n))continue;
+                if(Landmark(n)&&!InReach(n))continue;
+                if(n>=NightStart){
+                    if(dark<.8f||!eye)continue;
+                    // Keep the apparition off dry land and the moving slats in a real interior.
+                    if(n==28&&(eye.transform.position.x> -51||eye.transform.forward.x>-.35f))continue;
+                    if(n==31&&(!weather||!weather.indoors))continue;
+                    if(n!=31&&weather&&weather.indoors)continue;
+                }
                 if((n==12||n==14||n==16||n==19||n==23)&&dark<.39f)continue;
                 if((n==4||n==5||n==11||n==17||n==22)&&dark<.25f)continue;
                 if(n==8&&rain>.6f)continue;
                 float score=UnityEngine.Random.value+.5f*tension*e.threshold/9f;
-                if((seen&(1<<n))==0)score+=n>=24?2:.65f;
+                if((seen&(1<<n))==0)score+=Landmark(n)?2:n>=NightStart?1.53f:.65f;
+                if(n>=NightStart)score+=.22f;
                 if(n==6||n==16||n==20)score+=.52f*rain;
                 if(score>best){best=score;pick=n;}
             }
@@ -171,6 +204,11 @@ namespace Colares
                 return;
             }
             if(id>=0){
+                // Leaving the room or walking out of the area breaks the illusion.
+                if(id>=NightStart&&((cam.transform.position-from).sqrMagnitude>32*32||
+                    (id==31&&weather&&!weather.indoors&&elapsed>.5f))){
+                    SaveSighting();Cancel();wait=34;return;
+                }
                 float old=elapsed;elapsed+=Time.deltaTime;
                 if(elapsed>=Catalog[id].seconds){
                     SaveSighting();
@@ -180,10 +218,13 @@ namespace Colares
                 Paint(elapsed/Catalog[id].seconds);
                 if(old<2.7f&&elapsed>=2.7f)Echo(1);
                 if(old<5.4f&&elapsed>=5.4f)Echo(2);
+                if(id>=NightStart&&old<9.4f&&elapsed>=9.4f)Echo(3);
                 return;
             }
             if(Time.time<Phenomena12.RestUntil)return;
             float dark=weather?1-weather.Daylight:0;
+            if(!wasDark&&dark>=.8f)wait=Mathf.Min(wait,UnityEngine.Random.Range(14f,24f));
+            wasDark=dark>=.8f;
             float rain=weather?weather.intensity:0;
             int total=evidence.Total;
             if(!Menu16.FreeExploration&&(total>=16||total==0&&PlayerPrefs.GetInt("Colares.Interviews1201",0)==0))return;
@@ -204,7 +245,17 @@ namespace Colares
             right=Vector3.Cross(Vector3.up,forward);
             center=from+forward*(id>=18?3.7f:16);
             if(id<6)center=new Vector3(Mathf.Min(-69,from.x-12),1.5f,from.z+Mathf.Sign(forward.z)*9);
-            if(id>=24)center=sites[id-24];
+            if(Landmark(id))center=sites[id-24];
+            if(id==28){
+                center=from+forward*22;
+                center.x=Mathf.Min(-72,center.x);
+                center.y=-.18f;
+            }
+            if(id==31){
+                if(!slats)slats=Slats();
+                spill.type=LightType.Spot;spill.range=8.4f;
+                spill.spotAngle=81;spill.innerSpotAngle=68;spill.cookie=slats;
+            }
             focus=center;
             Phenomena12.Rest(Catalog[id].seconds+18);
             Echo(0);Paint(0);
@@ -225,8 +276,46 @@ namespace Colares
             if(id==25)p=new Vector3(0,3.1f,167+4.5f*n);
             if(id==26)p=center+Vector3.forward*(10-6*n);
             if(id==27)p=center+Vector3.right*(n==1?8:-7);
+            if(id>=NightStart){
+                var sound=Catalog[id].sound;
+                if(id==28){
+                    p=Vector3.Lerp(from,center,.38f)+right*(6-4*n);
+                    if(n==1||n==3)sound=n==1?Cue.Wake:Cue.Splash;
+                }else if(id==29){
+                    p=from+forward*(6-3*n)+offset*(5-.83f*n);
+                    if(n==1)sound=Cue.Leaves;
+                    if(n==3)sound=Cue.Wood;
+                }else if(id==30){
+                    p=from+forward*(8-3*n)+Vector3.up*3.5f+right*(6-4*n);
+                    if(n==1||n==2)sound=n==1?Cue.Wick:Cue.Static;
+                }else{
+                    p=from+offset*1.32f+forward*(1.5f-.63f*n);
+                    if(n==1||n==2)sound=n==1?Cue.Creak:Cue.Switch;
+                }
+                AmbientSound130.Play(sound,AmbientSound130.Bus.Fenomenos,p,n==3?.27f:.51f,true,1-.064f*n);
+                return;
+            }
             AmbientSound130.Play(Catalog[id].sound,AmbientSound130.Bus.Fenomenos,p,.54f-n*.074f,true,
                 id==10?1-.19f*n:1);
+        }
+        static Texture2D Slats(){
+            var tex=new Texture2D(96,96,TextureFormat.RGBA32,false,true){
+                name="Frestas da veneziana",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
+            var data=new Color32[96*96];
+            for(int y=0;y<96;y++)for(int x=0;x<96;x++){
+                float px=(x-47.5f)/48f,py=(y-47.5f)/48f;
+                float edge=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.59f,.87f,Mathf.Max(Mathf.Abs(px),Mathf.Abs(py))));
+                float band=Mathf.Repeat(py*4.5f+.27f*px,1);
+                float gap=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.42f,band))*
+                    (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,.87f,band)));
+                float k=edge*(.04f+gap*.96f)*(Mathf.Abs(px)<.045f?.08f:1);
+                data[96*y+x]=new Color(k,k,k,1);
+            }
+            tex.SetPixels32(data);tex.Apply();return tex;
+        }
+        void Column(Vector3 at,float width,float height,float lean,float level){
+            Shader.SetGlobalVector(Shaft,new Vector4(at.x,at.y,at.z,level*(AmbientSound130.ReduceFlashes?.32f:1)));
+            Shader.SetGlobalVector(Spread,new Vector4(width,height,lean,0));
         }
         void Flare(int i,Vector3 p,float size,float visibility,Color color){
             var r=sparks[i];r.enabled=visibility>.012f;
@@ -311,15 +400,69 @@ namespace Colares
                     Flare(0,a,.88f,amp*(1-alternate),cold);Flare(1,b,.86f,amp*alternate,amber);
                     focus=Vector3.Lerp(a,b,alternate);break;
                 }
+                case 28:{
+                    // The ripples lead the descending beam, then persist as it lifts.
+                    float pool=Mathf.Sin(Mathf.PI*Mathf.Clamp01((u-.11f)/.83f));
+                    float level=pool*pool;
+                    var water=center+Vector3.forward*(8*drift);
+                    float height=3.1f+9*(1-level);
+                    float tilt=4*drift;
+                    float gain=AmbientSound130.ReduceFlashes?.32f:1;
+                    Shader.SetGlobalVector(Wake,new Vector4(water.x,water.z,u*41,amp*gain));
+                    Column(water,5,height,tilt,level);
+                    Flare(0,water+Vector3.up*height+right*tilt,1.48f,amp,cold);
+                    Flare(1,water+Vector3.up*.54f,.67f,level,mint);
+                    Shader.SetGlobalVector("_ColaresGlimmer",new Vector4(water.x,height,water.z,amp*gain));
+                    break;
+                }
+                case 29:{
+                    float along=Mathf.SmoothStep(14,4,Mathf.InverseLerp(.12f,.84f,u));
+                    float near=Mathf.Clamp01((u-.14f)*4)*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.69f,.93f,u)));
+                    var root=from+forward*along+right*(Mathf.Cos(8*rise)*2.05f);
+                    // Follow the moving glint with the torch and it slips back into the brush.
+                    var lamp=reporter?reporter.HandLight:null;
+                    float aim=lamp&&lamp.isActiveAndEnabled?Vector3.Dot(lamp.transform.forward,
+                        (root-Vector3.up*.8f-lamp.transform.position).normalized):0;
+                    float exposure=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.89f,.979f,aim));
+                    retreat=Mathf.MoveTowards(retreat,exposure,Time.deltaTime*(exposure>retreat?1.6f:.74f));
+                    root+=(forward*3.6f-right*1.5f)*retreat;
+                    near*=1-.87f*retreat;
+                    root.y=Mathf.Max(.34f,from.y-.96f);
+                    Flare(0,root,.49f,near*.9f,mint);
+                    Flare(1,root+right*1.18f+Vector3.up*.14f,.26f,near*arc,cold);
+                    Column(root-Vector3.up*.58f,2.36f,3.35f,.45f,near*.5f);
+                    noise=amp*.73f;
+                    break;
+                }
+                case 30:{
+                    float slide=Mathf.SmoothStep(-10,10,Mathf.InverseLerp(.09f,.96f,u));
+                    var foot=from+forward*14+right*slide;
+                    foot.y=from.y-1.52f;
+                    float h=7.5f+1.1f*Mathf.Sin(7*u);
+                    var top=foot+Vector3.up*h-right*1.35f;
+                    Column(foot,6.8f,h,-1.35f,amp*.81f);
+                    Flare(0,top,1.35f,amp,cold);
+                    Flare(1,top+right*1.88f,.59f,amp*rise,mint);
+                    Flare(2,top-right*1.88f,.52f,amp*(1-rise),amber);
+                    noise=amp*.81f;
+                    break;
+                }
+                case 31:{
+                    // A projected pattern, so the bands break on the furniture and walls.
+                    float pass=Mathf.Cos(u*Mathf.PI*2);
+                    focus=from+right*(.94f*pass)+Vector3.up*.31f;
+                    spill.transform.rotation=Quaternion.LookRotation(forward-right*(.72f*pass)-Vector3.up*.36f);
+                    noise=amp*.75f;visual=false;break;
+                }
                 default:visual=false;break;
             }
             if(!visual&&u>.38f)observed=true;
             if(id<6&&id!=3||id==26)Shader.SetGlobalVector("_ColaresGlimmer",new Vector4(focus.x,focus.y,focus.z,amp*(AmbientSound130.ReduceFlashes?.34f:1)));
             spill.enabled=id==19||id==22||id==7||id==11||id>=24;
             if(spill.enabled){
-                spill.transform.position=focus;
-                spill.color=id==25?amber:id<12||id==24?mint:cold;
-                spill.intensity=amp*(id>=24?6:id<12?4:2.2f)*(AmbientSound130.ReduceFlashes?.3f:1);
+                spill.transform.position=id==30?focus-Vector3.up*4:focus;
+                spill.color=id==25?amber:id<12||id==24||id==29?mint:cold;
+                spill.intensity=amp*(1-.92f*retreat)*(id==31?18:id==30?24:id==29?5.3f:id>=24?6:id<12?4:2.2f)*(AmbientSound130.ReduceFlashes?.3f:1);
             }
         }
     }

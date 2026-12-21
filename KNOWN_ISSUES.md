@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## Nightfall
+
+Os 32 bits reservados para os registros de fenômenos estão ocupados. Para adicionar mais ocorrências, é preciso ampliar o armazenamento antes de atribuir novos índices. O registro atual mantém a ordem dos 28 índices anteriores.
+
+A névoa e o feixe no ar usam camadas transparentes. A projeção das frestas é uma luz com máscara que acompanha a orientação inicial do jogador. Ela não simula o caminho físico da luz por cada janela da cena.
+
 ## RC159.1 — Living Village · Ofícios e vizinhos
 
 A lembrança de participação nos ofícios dura a sessão. Ela não entra no salvamento da investigação. Joana e Nilo mantêm os modelos e esqueletos anteriores à RC158. As mãos usam encaixes e rotação procedural, sem simulação de dedos individuais. O encontro perto da venda depende do horário e do caminho livre.

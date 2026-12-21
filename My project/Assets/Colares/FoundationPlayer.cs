@@ -43,8 +43,39 @@ namespace Colares {
   cameraVisual.gameObject.SetActive(false);reachVisual=new GameObject("RC1204 Interaction hand").transform;reachVisual.SetParent(view.transform,false);BuildHand(reachVisual,Vector3.zero,1,skin);Part(reachVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(.02f,-.04f,-.17f),new Vector3(.11f,.19f,.11f),sleeve,90);reachVisual.gameObject.SetActive(false);}
   void BuildHand(Transform root,Vector3 p,int side,Material skin){Part(root,"Palm",PrimitiveType.Sphere,p,new Vector3(.085f,.065f,.115f),skin);for(int i=0;i<4;i++){var q=p+new Vector3((i-1.5f)*.019f,-.008f,.055f);Part(root,"Finger "+i,PrimitiveType.Capsule,q,new Vector3(.018f,.035f-(i==3?.006f:0),.018f),skin,75);Part(root,"Finger tip "+i,PrimitiveType.Sphere,q+new Vector3(0,.013f,.025f),new Vector3(.018f,.022f,.025f),skin);}Part(root,"Thumb",PrimitiveType.Capsule,p+new Vector3(side*.043f,.018f,.008f),new Vector3(.026f,.042f,.026f),skin,35);}
   void Part(Transform root,string n,PrimitiveType type,Vector3 p,Vector3 s,Material m,float angle=0){var o=GameObject.CreatePrimitive(type);o.name=n;o.transform.SetParent(root,false);o.transform.localPosition=p;o.transform.localScale=s;o.transform.localRotation=Quaternion.Euler(angle,0,0);var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
-  void OnDestroy(){foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual&&!fieldLamp)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);if(reachVisual)Destroy(reachVisual.gameObject);}
-  void OnDisable(){if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);if(reachVisual)reachVisual.gameObject.SetActive(false);}
+  Texture2D reflector;
+  static readonly int Beam=Shader.PropertyToID("_ColaresBeam");
+  static readonly int BeamTarget=Shader.PropertyToID("_BeamTarget");
+  void LateUpdate(){
+   if(!torch||!torch.isActiveAndEnabled||!heldVisual||!heldVisual.gameObject.activeInHierarchy||!view||!view.isActiveAndEnabled){
+    Shader.SetGlobalVector(Beam,Vector4.zero);return;
+   }
+   var lens=heldVisual.position+heldVisual.forward*.176f;
+   var to=view.transform.position+torch.transform.forward*Mathf.Min(wallDistance,3.5f);
+   float energy=Mathf.Clamp01(torch.intensity/51)*Mathf.Clamp01(equip);
+   Shader.SetGlobalVector(Beam,new Vector4(lens.x,lens.y,lens.z,energy));
+   Shader.SetGlobalVector(BeamTarget,new Vector4(to.x,to.y,to.z,wallDistance));
+  }
+  // Point-sampled lens pattern with a softened central spot and worn outer reflector.
+  static Texture2D Lens(){
+   const int n=96;
+   var lens=new Texture2D(n,n,TextureFormat.RGBA32,false,true){
+    name="Refletor de pilha",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
+   var pixels=new Color32[n*n];
+   for(int y=0;y<n;y++)for(int x=0;x<n;x++){
+    float dx=(x+.5f)*2/n-1,dy=(y+.5f)*2/n-1;
+    float angle=Mathf.Atan2(dy,dx);
+    float r=Mathf.Sqrt(dx*dx+dy*dy)+.009f*Mathf.Sin(angle*7);
+    float rim=Mathf.Exp(-Mathf.Pow((r-.53f)*21,2));
+    float hot=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.17f,.51f,r));
+    float k=(.36f+.64f*hot+.19f*rim)*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,1,r)));
+    pixels[y*n+x]=new Color(k,k,k,1);
+   }
+   lens.SetPixels32(pixels);lens.Apply(false,false);
+   return lens;
+  }
+  void OnDestroy(){if(reflector)Destroy(reflector);foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual&&!fieldLamp)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);if(reachVisual)Destroy(reachVisual.gameObject);}
+  void OnDisable(){Shader.SetGlobalVector(Beam,Vector4.zero);if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);if(reachVisual)reachVisual.gameObject.SetActive(false);}
   Vector3 arrival;
   Quaternion arrivalRotation;
   public void ReturnToArrival(){
@@ -64,7 +95,7 @@ namespace Colares {
    controller=GetComponent<CharacterController>();view=GetComponentInChildren<Camera>();
    BuildView();
    investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();menu=FindFirstObjectByType<Menu16>();phenomena=FindFirstObjectByType<Phenomena12>();
-   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=43;torch.spotAngle=64;torch.innerSpotAngle=25;torch.intensity=15;torch.useColorTemperature=false;torch.color=new Color(1,.86f,.68f);torch.shadows=LightShadows.Soft;torch.shadowStrength=.74f;torch.shadowNormalBias=.26f;torch.shadowBias=.035f;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
+   if(view){var sys=FindFirstObjectByType<Interaction17>();if(sys)torch=sys.flashlight;if(!torch){var existing=view.transform.Find("RC17 Flashlight");if(existing)torch=existing.GetComponent<Light>();}if(!torch){var lamp=new GameObject("RC45 Flashlight");lamp.transform.SetParent(view.transform,false);lamp.transform.localPosition=new Vector3(.12f,-.08f,.15f);torch=lamp.AddComponent<Light>();torch.type=LightType.Spot;torch.range=28;torch.spotAngle=58;torch.intensity=4;torch.color=new Color(1,.92f,.76f);}if(sys)sys.flashlight=torch;torch.transform.SetParent(view.transform,false);torch.transform.localPosition=new Vector3(0,0,.08f);torch.transform.localRotation=Quaternion.identity;torch.type=LightType.Spot;torch.range=39;if(!torch.cookie){reflector=Lens();torch.cookie=reflector;}torch.spotAngle=55;torch.innerSpotAngle=25;torch.intensity=15;torch.useColorTemperature=false;torch.color=new Color(1,.86f,.68f);torch.shadows=LightShadows.Soft;torch.shadowStrength=.74f;torch.shadowNormalBias=.26f;torch.shadowBias=.035f;torch.cullingMask=~0;torch.renderingLayerMask=-1;torch.renderMode=LightRenderMode.ForcePixel;torch.enabled=true;torchRest=torch.transform.localPosition;}
    if(view){var photos=GetComponent<PhotoArchive45>();if(!photos)photos=gameObject.AddComponent<PhotoArchive45>();photos.view=view;photoArchive=photos;}
    Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
    signal=GameObject.CreatePrimitive(PrimitiveType.Sphere);signal.name="Unexplained light";
@@ -161,14 +192,14 @@ namespace Colares {
    if(torch && view && torch.enabled){
     if(Time.time >= torchProbeTime){
      torchProbeTime = Time.time + .05f;
-     torchTarget = 29;wallDistance=4;
+     torchTarget = 62;wallDistance=4;
      int hits = Physics.RaycastNonAlloc(view.transform.position, view.transform.forward, torchHits, 4, ~0, QueryTriggerInteraction.Ignore);
      for(int i = 0; i < hits; i++){
       var hit = torchHits[i];
       if(hit.transform.IsChildOf(transform)) continue;
       wallDistance=Mathf.Min(wallDistance,hit.distance);
       float distance = Mathf.InverseLerp(.45f, 4, hit.distance);
-      torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.48f,29,distance*distance*distance));
+      torchTarget = Mathf.Min(torchTarget, Mathf.Lerp(.46f,62,distance*distance*distance*distance));
      }
     }
     float signal = Phenomena12.Disturbance;
@@ -178,8 +209,8 @@ namespace Colares {
     torch.intensity = Mathf.MoveTowards(torch.intensity, beam, dt * (beam<torch.intensity?47:23));
     if(torch.type==LightType.Spot){
      float nearWall=1-Mathf.InverseLerp(.5f,14f,torchTarget);
-     torch.spotAngle=Mathf.Lerp(torch.spotAngle,38+nearWall*23,1-Mathf.Exp(-8*dt));
-     torch.innerSpotAngle=torch.spotAngle*Mathf.Lerp(.49f,.32f,nearWall);
+     torch.spotAngle=Mathf.Lerp(torch.spotAngle,49+nearWall*19,1-Mathf.Exp(-8*dt));
+     torch.innerSpotAngle=torch.spotAngle*Mathf.Lerp(.56f,.32f,nearWall);
     }
    }
    if(torch&&view&&torch.transform.parent==view.transform){torch.transform.localPosition=torchRest+new Vector3(.032f,-.026f,0);

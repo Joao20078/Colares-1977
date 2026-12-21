@@ -34,26 +34,62 @@ Shader "Colares/Noite do estuario"
                             lerp(Hash(i+float2(0,1)),Hash(i+1),uv.x),uv.y);
             }
             float _ColaresDay;
+            float4 _ColaresNight; // twilight, cloud cover, stillness, inside
+            float4 _ColaresMoon;  // xyz direction and attenuation
             half4 Frag(Output i) : SV_Target
             {
-                float3 ray = normalize(i.direction);
-                float altitude = saturate(ray.y);
-                float3 sky = lerp(float3(.028,.054,.058),float3(.004,.009,.023),sqrt(altitude));
-                float2 dome = ray.xz / (.45 + altitude);
-                float2 cloudUV = dome*float2(3,6) + _Time.y*float2(.003,.0007);
-                float clouds = smoothstep(.38,.72,.68*Noise(cloudUV)+.32*Noise(cloudUV*2.8));
-                float2 starsUV = dome*140;
-                float star = step(.985,Hash(floor(starsUV)))*(1-smoothstep(.035,.18,length(frac(starsUV)-.5)));
-                sky += star*altitude*(1-clouds)*.28;
-                float alignment = saturate(dot(ray,normalize(float3(-.4,.34,.6))));
-                sky += float3(.58,.68,.72)*(smoothstep(.99980,.99992,alignment)+.08*pow(alignment,85));
+                float3 ray=normalize(i.direction);
+                float altitude=saturate(ray.y);
+                float2 dome=ray.xz/(.45+altitude);
+                float2 cloudUV=dome*float2(3,6)+_Time.y*float2(.003,.0007);
+                float clouds=smoothstep(.38,.72,.68*Noise(cloudUV)+.32*Noise(cloudUV*2.8));
+                float alignment=saturate(dot(ray,normalize(float3(-.4,.34,.6))));
+                float3 sky=lerp(float3(.028,.054,.058),float3(.004,.009,.023),sqrt(altitude));
+                if(_ColaresNight.x>.001){
+                    float wet=_ColaresNight.y;
+                    float2 sheet=ray.xz/(.18+altitude);
+                    sheet=floor(sheet*255)*.00392157;
+                    float2 drift=float2(.012,-.004)*_Time.y;
+                    float high=.62*Noise(sheet*1.77+drift)+.25*Noise(sheet*4.7+drift)+.13*Noise(sheet*13.2);
+                    float banks=Noise(sheet*float2(1.4,3.2)-drift*.71)*.69+Noise(sheet*7.1-drift)*.31;
+                    float dark=smoothstep(.51,.77,banks+wet*.16);
+                    float gauze=smoothstep(.32,.78,high+wet*.14);
+                    float3 deep=lerp(float3(.029,.066,.078),float3(.003,.008,.025),smoothstep(0,.65,altitude));
+                    float2 starUV=dome*121;
+                    float key=Hash(floor(starUV));
+                    float star=step(.98,key)*(1-smoothstep(.05,.22,length(frac(starUV)-.5)));
+                    float belt=1-smoothstep(0,.3,abs(dot(ray,float3(.54,.69,-.49))));
+                    float3 stars=(star*(.23+.37*belt)+belt*high*high*.048)*float3(.72,.91,1)*smoothstep(.03,.48,altitude);
+                    float3 moon=_ColaresMoon.xyz;
+                    float3 east=normalize(cross(float3(0,1,0),moon));
+                    float2 disc=float2(dot(ray,east),dot(ray,cross(moon,east)))/.038;
+                    float r2=dot(disc,disc);
+                    float d=saturate(dot(ray,moon));
+                    float rock=Noise(floor(disc*18)/4);
+                    float disk=(1-smoothstep(.88,1.07,r2))*step(.95,d);
+                    float phase=1-smoothstep(.28,.87,disc.x+disc.y*.19);
+                    float3 silver=float3(.58,.84,1);
+                    float3 halo=silver*(.048*pow(d,19)+.18*pow(d,135)+.34*pow(d,730));
+                    float3 face=lerp(float3(.11,.16,.23),float3(.91,.89,.68)*(.73+rock*.45),phase);
+                    float rim=4*gauze*(1-gauze)*pow(d,26);
+                    float3 vapor=float3(.052,.085,.136)*(.54+high*.64)+.064*silver*rim;
+                    float3 veil=lerp(deep+stars,vapor,gauze*.89);
+                    veil+=halo*(1-.6*gauze)+face*disk*(1-.83*gauze);
+                    veil=lerp(veil,float3(.009,.02,.037)+halo*.08,dark*.91);
+                    veil+=float3(.028,.031,.021)*pow(1-altitude,12);
+                    sky=lerp(sky,veil,_ColaresNight.x);
+                }else{
+                    float2 starsUV=dome*140;
+                    sky+=step(.985,Hash(floor(starsUV)))*(1-smoothstep(.035,.18,length(frac(starsUV)-.5)))*altitude*(1-clouds)*.28;
+                    sky+=float3(.58,.68,.72)*(smoothstep(.99980,.99992,alignment)+.08*pow(alignment,85));
+                }
                 float dusk=saturate(1-abs(_ColaresDay-.52)*2.1);
                 float3 horizon=lerp(float3(.41,.55,.58),float3(.85,.34,.12),dusk);
                 float3 zenith=lerp(float3(.10,.24,.39),float3(.09,.06,.15),dusk);
                 float3 daylight=lerp(horizon,zenith,sqrt(altitude));
                 daylight+=float3(1,.71,.39)*(.96*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
                 daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.18,.18),dusk),clouds*.68);
-                return half4(lerp(lerp(sky,float3(.018,.030,.041),clouds*.64),daylight,smoothstep(0,.88,_ColaresDay)),1);
+                return half4(lerp(lerp(sky,float3(.018,.030,.041),clouds*.64*(1-_ColaresNight.x)),daylight,smoothstep(0,.88,_ColaresDay)),1);
             }
             ENDHLSL
         }
