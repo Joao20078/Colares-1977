@@ -62,20 +62,101 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(archive&&id==1&&archive.Has(10))return "Anotei a estação pro Raimundo. A terceira xícara voltou cheia. Ninguém ficou pro café.";
   return (actor.AfterDark?night:actor.AtDusk?dusk:morning)[id];
  }
+ // Small, optional exchanges. Neither a choice nor a replay records an interview.
+ readonly struct TaskTalk {
+  public readonly string ask,offer,a,b,first,second,again;
+  public readonly AmbientSound130.Cue sound;
+  public TaskTalk(string ask,string offer,string a,string b,string first,string second,string again,AmbientSound130.Cue sound){
+   this.ask=ask;this.offer=offer;this.a=a;this.b=b;this.first=first;this.second=second;this.again=again;this.sound=sound;
+  }
+ }
+ static readonly TaskTalk[] trade={
+  new("Me ensina a sentir a puxada?", "Repare na ponta da vara, seu Miguel. Deu um toque só. E agora?",
+   "Puxo a linha.","Espero o segundo toque.",
+   "Devagar, senão o senhor pesca é o meu chapéu. Às vezes é folha que bate na linha.",
+   "Isso. O segundo é mais fundo. Foi assim que meu pai me ensinou, sem dizer palavra.",
+   "Quer tentar outra vez? A vara mexeu de leve.",AmbientSound130.Cue.Splash),
+  new("Posso ajudar com a roupa?", "Pegue a outra ponta do pano. Eu torço pra cá. O senhor faz como?",
+   "Torço pro outro lado.","Estico o pano.",
+   "Assim mesmo. Olhe a água que ainda tinha! Agora dá tempo de secar antes do sereno.",
+   "Assim abre a costura. Torça pro outro lado. Esse pano era um vestido meu.",
+   "Olhe que ainda tem outra bacia. Vamos de novo?",AmbientSound130.Cue.Leaves),
+  new("Deixa eu ajudar na sintonia?", "Aqui, entre o assobio e o chiado. A voz vem baixinha. O que o senhor faria?",
+   "Mexeria mais um pouco no botão.","Tiraria a mão da antena.",
+   "Passou da estação. Volte só a largura de um fio de cabelo. Ouviu? Agora pegou.",
+   "Sumiu, viu? Aqui em casa eu é que sirvo de antena. Não bote isso no jornal.",
+   "A estação fugiu de novo. Onde o senhor mexeria agora?",AmbientSound130.Cue.Tuning),
+  new("Por que separou essa conta do terço?", "Estou procurando uma conta solta. No escuro dá pra achar. Quer saber como?",
+   "Pelo barulho?","Pelo espaço entre os nós?",
+   "Escute. Essa de madeira bate diferente. Foi minha irmã que pôs no lugar da que perdi.",
+   "Acertou. Onde o fio cedeu, cabe a unha. Vou refazer o nó antes de abrir a capela.",
+   "Lembra da conta que troquei? Ainda acho sem olhar.",AmbientSound130.Cue.Wood),
+  new("Como se lê uma trilha?", "Olhe este ramo. A folha está molhada de um lado só. O que o senhor procuraria no chão?",
+   "Uma pegada no barro.","Outra folha virada.",
+   "Na areia da ponte, talvez. Aqui a chuva apaga até rastro de boi. Eu olho mais alto.",
+   "Já está pegando o jeito. Um ramo só pode ser vento. Uma fileira vale a caminhada.",
+   "Vamos ver se o senhor ainda lê a mata. O que procuraria depois desse ramo?",AmbientSound130.Cue.Leaves),
+  new("Quer ajuda com a lista?", "Duas famílias pediram sal. Na venda sobrou um pacote. Como anoto isso aqui?",
+   "Um pacote pra quem pediu primeiro.","Meio pacote pra cada casa.",
+   "Já fiz isso uma vez. Passei a tarde levando recado de uma casa à outra. Hoje vou dividir.",
+   "Então escreva os dois nomes. Não quero ouvir depois que deixei alguém de fora.",
+   "Vamos conferir a conta do sal de novo?",AmbientSound130.Cue.Paper),
+  new("Como amarro essa encomenda?", "Vai de canoa até a outra margem. O papel já está dobrado. Onde passo o barbante?",
+   "Cruzo por baixo.","Dou duas voltas na largura.",
+   "Bem no meio. Agora dá pra segurar por cima, até com a mão molhada.",
+   "Se escorregar, lá se vai o café. Passe uma por baixo e deixe uma alça aqui.",
+   "Chegou outra encomenda pra canoa. Lembra do barbante?",AmbientSound130.Cue.Paper),
+  new("Posso conferir a bússola?", "A agulha não para. Minha pasta está no chão, bem aqui. O que mudamos primeiro?",
+   "Afastamos a pasta.","Viramos a caixa da bússola.",
+   "Era o fecho de ferro. Vou riscar essa medida. Ainda bem que o senhor ficou pra conferir.",
+   "A caixa gira, o desvio fica. Agora afaste a pasta. Viu por que eu meço duas vezes?",
+   "Quero repetir a leitura antes de anotar. Por onde a gente começa?",AmbientSound130.Cue.Switch)
+ };
+ static bool showing;
+ public static bool Showing(VillageResident10 actor)=>showing&&actor&&Speaking==actor;
+ bool trying;
+ string offer;
+ float soundAt;
+ int normalVisits;
+ void Demonstrate(){
+  var job=trade[residentId];
+  showing=trying=true;
+  normalVisits=visitedTopics;
+  offer=Speaking.SharedWork?job.again:job.offer;
+  topics=new[]{job.a,job.b,"Deixo para outra hora."};
+  choice=0;choosing=true;visitedTopics=0;
+  soundAt=Time.time+.54f;
+ }
+ void Reply(int index){
+  trying=false;visitedTopics=normalVisits;
+  if(index==2){Questions();return;}
+  var job=trade[residentId];
+  Speaking.SharedWork=true;
+  lines=new[]{index==0?job.first:job.second};
+  page=0;choosing=false;secondTopic=true;recordMargin=false;
+ }
  void Questions(){
+  showing=trying=false;
   var notes=Objectives1201.Margins;
   extraQuestion=residentId>=0&&residentId<notes.Length&&
    (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
    (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
-  topics=extraQuestion
-   ?new[]{question,followup,"Pode me contar mais um detalhe?",notes[residentId].prompt,"Como está o movimento por aqui?","Até logo."}
-   :new[]{question,followup,"Pode me contar mais um detalhe?","Como está o movimento por aqui?","Até logo."};
+  var prompts=new System.Collections.Generic.List<string>(7){question,followup,"Pode me contar mais um detalhe?"};
+  if(extraQuestion)prompts.Add(notes[residentId].prompt);
+  if(residentId>=0&&residentId<trade.Length)prompts.Add(trade[residentId].ask);
+  prompts.Add("Como está o movimento por aqui?");
+  prompts.Add("Até logo.");
+  topics=prompts.ToArray();
   if(extraQuestion&&Objectives1201.Annotated(residentId))visitedTopics|=1<<3;
   choosing=true;
   choice=extraQuestion&&(visitedTopics&8)==0?3:(visitedTopics&1)==0?0:(visitedTopics&2)==0?1:(visitedTopics&4)==0?2:topics.Length-1;
  }
  void SelectTopic(int index){
+  if(trying){Reply(index);return;}
   if(index==topics.Length-1){Close();return;}
+  if(index==topics.Length-3&&residentId>=0&&residentId<trade.Length){
+   Demonstrate();return;
+  }
   visitedTopics|=1<<index;choosing=false;
   secondTopic=index!=0;recordMargin=extraQuestion&&index==3;
   if(index==topics.Length-2){
@@ -87,11 +168,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  bool choosing;
  int choice;
  public static int ClosedFrame {get;private set;}=-1;
- void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=false;}
+ void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=showing=trying=false;}
  void OnDisable(){Close();}
  string question="O que você viu?",followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
+ heard=null;showing=trying=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
  followup="O que ainda não sabemos?";followupAnswer="Não tenho certeza. Registre apenas o que foi observado.";
@@ -171,6 +253,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(Speaking){
  if(lines==null||lines.Length==0){Close();return;}page=Mathf.Clamp(page,0,lines.Length-1);
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
+ if(showing&&soundAt>0&&Time.time>=soundAt){
+  soundAt=0;
+  AmbientSound130.Play(trade[residentId].sound,AmbientSound130.Bus.Ambiente,Speaking.transform.position+Vector3.up*1.12f,.29f,true);
+ }
  if(choosing){
   if(k==null)return;
   if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)
@@ -184,6 +270,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  return;
  }
  nearest=InteractionFocus120.Target() as VillageResident10;
+ if(Time.time>=listenAgain){
+  listenAgain=Time.time+.16f;Overhear(cam);
+ }
 
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
@@ -196,9 +285,33 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   return ++page>=lines.Length;
  }
  public static bool VisibleConversation=>Speaking!=null;
+ string heard;
+ float listenAgain;
+ void Overhear(Camera eye){
+  heard=null;
+  if(InteractionFocus120.Blocked()||AnomalyDirector.Active||StoryEvents1211.Active)return;
+  float best=8.6f*8.6f;
+  foreach(var a in VillageResident10.ActiveResidents){
+   if(!a||a.StreetLine==null)continue;
+   var p=a.transform.position+Vector3.up*1.45f;
+   var d=p-eye.transform.position;
+   if(d.sqrMagnitude>=best||Vector3.Dot(eye.transform.forward,d.normalized)<.24f)continue;
+   if(Physics.Linecast(eye.transform.position,p,out var hit,~0,QueryTriggerInteraction.Ignore)&&!hit.transform.IsChildOf(a.transform))continue;
+   best=d.sqrMagnitude;
+   heard=a.residentName+"   ·   "+a.StreetLine;
+  }
+ }
  void OnGUI(){
   if(Time.timeScale<=0)return;
   if(!Speaking){
+   if(heard!=null&&!InteractionFocus120.Blocked()&&!AnomalyDirector.Active){
+    var caption=RetroPrompt143.Style(Mathf.Clamp(Screen.height/45,14,22),new Color(.96f,.89f,.71f));
+    caption.alignment=TextAnchor.MiddleCenter;caption.wordWrap=true;
+    float w=Mathf.Min(650,Screen.width*.84f);
+    float captionHeight=caption.CalcHeight(new GUIContent(heard),w-18)+12;
+    var r=new Rect((Screen.width-w)*.5f,Screen.height*.77f-captionHeight,w,captionHeight);
+    RetroPrompt143.Ink(r,new(.023f,.041f,.037f,.84f));GUI.Label(r,heard,caption);
+   }
    if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw("E","Conversar com "+nearest.residentName);
    return;
   }
@@ -209,7 +322,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   float width=Mathf.Min(780,Screen.width*.87f),x=(Screen.width-width)*.5f;
   var st=RetroPrompt143.Style(size,paper);st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
   var small=RetroPrompt143.Style(Mathf.RoundToInt(size*.8f),amber);small.alignment=TextAnchor.MiddleLeft;
-  string text=mainLines[0];
+  string text=trying?offer:mainLines[0];
   if(!choosing)text=lines[Mathf.Clamp(page,0,lines.Length-1)];
   float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(new GUIContent(body),width-48)+8);
   float h=Measure(text),rows=0;
@@ -232,7 +345,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    GUI.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
    y+=rh+2;
   }
-  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     E   Perguntar     Esc   Sair":"E   Continuar     Esc   Sair",small);
+  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     E   Confirmar     Esc   Sair":"E   Continuar     Esc   Sair",small);
   GUI.depth=depth;
  }
 }

@@ -129,6 +129,63 @@ namespace Colares.EditorTools {
    m.Ball(C158("#F4DCAE"),new(-.101f,.025f,.03f),new(.02f,.005f,.02f));
    return m;
   }
+  static CastMesh ForestSample(){
+   var m=new CastMesh();
+   Vector3 twig=new(.07f,.33f,.04f);
+   m.Rod(C158("#745329"),new(-.03f,-.095f,0),twig,.006f,.002f);
+   for(int i=0;i<7;i++){
+    float side=i%2==0?1:-1;
+    Vector3 p=twig*(.15f+.132f*i);
+    Vector3 tip=p+new Vector3(side*(.158f-.013f*i),.07f+.006f*i,.032f*Mathf.Sin(4*i));
+    Vector3 fold=(p+tip)*.5f+Vector3.forward*.023f;
+    var wing=new Vector3(-side*.015f,.029f,.009f);
+    var a=C158(i%3==0?"#91A950":"#5C843C");var b=C158("#40652F");
+    foreach(int k in new[]{1,-1}){
+     var q=fold+k*wing-Vector3.forward*.016f;
+     m.Quad(k<0?a:b,p,q,tip,fold);m.Quad(k<0?b:a,p,fold,tip,q);
+    }
+    m.Rod(C158("#BAAD5C"),p,fold,.0018f,.001f,4);
+   }
+   return m;
+  }
+  static CastMesh Parcel(){
+   var m=new CastMesh();var twine=C158("#F1D598");var fold=C158("#9C5D34");
+   m.Box(C158("#C58A4B"),Vector3.zero,new(.262f,.142f,.18f));
+   m.Box(fold,new(0,.072f,.01f),new(.259f,.003f,.046f));
+   for(int side=-1;side<=1;side+=2){
+    float x=.132f*side;
+    var mid=new Vector3(x,-.01f,0);
+    for(int k=-1;k<=1;k+=2)m.Rod(fold,new(x,.07f,k*.09f),mid,.003f);
+    m.Box(twine,new(x,0,0),new(.004f,.148f,.006f));
+    m.Box(twine,new(0,0,side*.091f),new(.006f,.148f,.004f));
+    m.Box(twine,new(0,side*.074f,0),new(.267f,.004f,.006f));
+    m.Box(twine,new(0,side*.074f,0),new(.006f,.004f,.184f));
+    var loop=new Vector3(side*.043f,.094f,.008f);
+    m.Rod(twine,Vector3.up*.076f,loop,.003f);
+    m.Rod(twine,loop,new(side*.032f,.077f,.019f),.003f);
+    m.Rod(twine,new(side*.032f,.077f,.019f),Vector3.up*.076f,.003f);
+   }
+   m.Box(C158("#EFE0B9"),new(.072f,.019f,.093f),new(.077f,.046f,.004f));
+   for(int j=0;j<3;j++)m.Box(fold,new(.066f,.03f-j*.011f,.096f),new(j==2?.03f:.055f,.003f,.002f));
+   return m;
+  }
+  static CastMesh SurveyCompass(){
+   var m=new CastMesh();var brass=C158("#C3944A");var ink=C158("#2D2620");
+   void Disk(Color c,float y,float top,float r)=>m.Rod(c,Vector3.up*y,Vector3.up*top,r,-1,18);
+   Disk(ink,-.025f,0,.069f);Disk(brass,0,.015f,.07f);Disk(C158("#E9D8A6"),.015f,.017f,.061f);
+   for(int j=0;j<24;j++){
+    var q=Quaternion.Euler(0,15*j,0);
+    m.Box(ink,q*new Vector3(0,.018f,.053f),new(.003f,.002f,j%6==0?.015f:.006f),q);
+   }
+   for(int side=-1;side<=1;side+=2){
+    var c=side>0?C158("#AC3022"):ink;
+    Vector3 a=new(.012f,.021f,0),p=new(-.012f,.021f,0),t=new(.017f*side,.021f,.05f*side);
+    m.Tri(c,a,p,t);m.Tri(c,p,a,t);
+   }
+   Disk(brass,.022f,.029f,.006f);
+   m.Rod(brass,new(-.023f,0,-.072f),new(.023f,0,-.072f),.009f);
+   return m;
+  }
   public static void Bake159(){
    if(!Application.isBatchMode)throw new InvalidOperationException();
    const string path="Assets/Resources/Colares/Quintais159.asset";
@@ -144,6 +201,9 @@ namespace Colares.EditorTools {
    if(!kit.paint)throw new InvalidOperationException("Pigmento");
    kit.clothes=Enumerable.Range(0,8).Select(i=>Bake("Roupa "+i,Laundry159(i))).ToArray();
    kit.tables=Enumerable.Range(0,3).Select(i=>Bake("Ofício "+i,Porch159(i))).ToArray();
+   kit.sprig=Bake("Ramo da trilha",ForestSample());
+   kit.package=Bake("Embrulho da venda",Parcel());
+   kit.compass=Bake("Bússola de campo",SurveyCompass());
    kit.frame=Bake("Lampião",Lantern159());kit.record=Bake("Caderneta",Record159());
    var glass=new CastMesh();glass.Ball(Color.white,Vector3.zero,new(.148f,.211f,.148f),10,6);
    kit.glass=Bake("Manga de vidro",glass);
@@ -153,7 +213,7 @@ namespace Colares.EditorTools {
     AssetDatabase.AddObjectToAsset(kit.glow,kit);
    }
    EditorUtility.SetDirty(kit);AssetDatabase.SaveAssets();
-   Debug.Log("RC159 gravados 14 modelos");
+   Debug.Log("RC159 gravados 17 modelos");
   }
  }
 }

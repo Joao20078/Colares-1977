@@ -1,5 +1,9 @@
 # Estado
 
+## RC159.1 — Living Village · Ofícios e vizinhos
+
+A partir da RC159.0, os oito moradores podem demonstrar atividades enquanto Miguel conversa com eles. Use **E**, avance a apresentação e escolha a pergunta sobre o ofício. Há duas maneiras de participar ou a opção de deixar para depois. Os depoimentos da campanha continuam separados dessas escolhas. [Atividades e validação](My%20project/QA/RC1591.md).
+
 ## RC159.0 — Living Village
 
 Na cena integrada `My project/Assets/Scenes/Colares_RC149.unity`, entre em Play Mode para ver as mudanças. Oito moradores têm novos trajetos e respostas. As casas recebem varais ao vento, lampiões e objetos de uso diário. Visite as mesas das casas 1, 2 e 3 e pergunte aos moradores como está o movimento. Os registros são opcionais e ficcionais.

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Ofícios e vizinhos
+
+Depois da RC159.1, observar como os encontros interferem nas entrevistas e no retorno às casas em uma partida contínua. Avaliar a leitura das legendas com a chuva forte e na passagem pela trilha.
+
 ## Vida na vila
 
 A RC159.0 conecta as rotinas à investigação. Acompanhar uma jornada em tempo real, com paradas e retomadas de diálogos, antes de ampliar os encontros para outros bairros. Observar em especial os cruzamentos durante a chuva.

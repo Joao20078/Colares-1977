@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Após a RC159.1
+
+1. Acompanhar uma manhã na trilha e outra na rua da venda sem acelerar o relógio. Conferir se os moradores se reencontram quando o jogador interrompe a conversa.
+2. Avaliar as posições das mãos e a legibilidade das escolhas com os filtros PSX em cada resolução, inclusive no modo janela.
+3. Testar os oito ofícios numa campanha completa entre salvamentos e medir a duração das pausas sob chuva.
+
 ## Após a RC159.0
 
 1. Percorrer a rua entre as casas 1 e 3 sem acelerar o tempo. Interromper uma conversa entre os moradores com E, sair com Esc e acompanhar os dois até o próximo destino.

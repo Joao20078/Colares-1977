@@ -56,7 +56,9 @@ public sealed class Objectives1201:MonoBehaviour {
  void Awake(){instance=this;mask=PlayerPrefs.GetInt(Key,0);}
  void Start(){main=FindFirstObjectByType<Investigation11>();}
  void OnDestroy(){if(instance==this)instance=null;}
- public static void ResetLog(){PlayerPrefs.DeleteKey(Key);PlayerPrefs.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.noticeUntil=0;}}
+ public static void ResetLog(){
+  foreach(var actor in VillageResident10.ActiveResidents)if(actor)actor.SharedWork=false;
+  PlayerPrefs.DeleteKey(Key);PlayerPrefs.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.noticeUntil=0;}}
  public static int ResidentIndex(string name)=>System.Array.IndexOf(Names,name=="Antônio"?"Antonio":name);
  public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=PlayerPrefs.GetInt(Key,0),next=old|(1<<i);if(next==old)return;PlayerPrefs.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify("Depoimento registrado: "+name);}}
  void Notify(string s){notice=s;noticeUntil=Time.unscaledTime+4;}

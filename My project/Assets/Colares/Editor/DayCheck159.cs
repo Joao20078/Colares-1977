@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
+using UnityEngine.InputSystem;
 using UnityEngine;
 using Object=UnityEngine.Object;
 
@@ -12,7 +13,7 @@ namespace Colares.EditorTools {
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
   static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
   static bool baseline=>Arg("-base159");
-  static string Folder=>"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
+  static string Folder=>Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
   public static void Run(){
    Assert(Application.isBatchMode,"Validação em lote");
@@ -101,7 +102,32 @@ namespace Colares.EditorTools {
   static float peak,nightLevel,dusk,windAngle,alarm,calm;
   static Transform[] cloth;
   static Quaternion[] before;
-  static int work,chat,alerts,meetingFrames,staticSides;
+  static int work,chat,alerts,meetingFrames,staticSides,linesHeard,patrol;
+  static readonly string[] lastWords=new string[8];
+  static bool trailShot;
+  static Vector3[] rested;
+  static void StreetActivity(){
+   for(int i=0;i<actors.Length;i++){
+    var actor=actors[i];
+    if(!string.IsNullOrEmpty(actor.StreetLine)){
+     linesHeard|=1<<i;
+     lastWords[i]=actor.StreetLine;
+    }
+    if(actor.RoutineState=="Olhando a rua"){
+     if(rested[i]==Vector3.zero)rested[i]=actor.transform.position;
+     if(Vector3.Distance(rested[i],actor.transform.position)>.35f)patrol|=1<<i;
+    }else rested[i]=Vector3.zero;
+   }
+   if(!trailShot&&actors[4].InCompany&&actors[7].InCompany&&lastWords[7]!=null){
+    var mid=(actors[4].transform.position+actors[7].transform.position)*.5f;
+    Shot("trilha",mid+new Vector3(.25f,1.55f,-3.34f),mid+Vector3.up*1.08f,42);
+    trailShot=true;
+   }
+   if(step==214){
+    Debug.Log($"RC159 falas na rua={linesHeard:X} trilha={trailShot} guia={lastWords[4]} resposta={lastWords[7]}");
+    Assert((linesHeard&6)==6,"Falas de Celina e Raimundo");
+   }
+  }
   static AudioSource[] channels;
   static float radioX,staticPeak;
   static void Interference(){
@@ -123,7 +149,9 @@ namespace Colares.EditorTools {
    if(step==1003){
     Debug.Log($"RC159 estática lados={staticSides} pico={staticPeak:F6}");
     Assert(staticSides==3&&staticPeak>0&&!AnomalyDirector.Active,"Rádio nas duas margens da rua");
-    End(0);
+    // Keep a long campaign night to verify that pauses at the door end.
+    typeof(Menu16).GetProperty("FreeExploration").SetValue(null,false);
+    Time.timeScale=6;Phenomena12.Rest(180);
    }
   }
   static AudioSource insects,tuning;
@@ -195,7 +223,7 @@ namespace Colares.EditorTools {
   }
   static void Validate(){
    if(step==1){
-    origins=actors.Select(a=>a.transform.position).ToArray();ranges=new float[actors.Length];
+    origins=actors.Select(a=>a.transform.position).ToArray();ranges=new float[actors.Length];rested=new Vector3[actors.Length];
     var audio=Object.FindObjectsByType<AudioSource>();
     insects=audio.FirstOrDefault(a=>a.name=="Grilos da rua");
     Debug.Log($"RC159 ouvintes={Object.FindObjectsByType<AudioListener>().Count(l=>l.isActiveAndEnabled)} fontes={audio.Length} canais={AudioSettings.speakerMode}");
@@ -228,6 +256,7 @@ namespace Colares.EditorTools {
     Shot("encontro",midpoint+new Vector3(-3.49f,1.52f,.16f),midpoint+Vector3.up*1.02f,41);
     seenPair=true;
    }
+   StreetActivity();
    peak=Mathf.Max(peak,Maximum());
    if(step==42||step==67)
     foreach(var door in doors)typeof(HouseDoor91).GetField("open",Hidden).SetValue(door,step==42);
@@ -294,7 +323,113 @@ namespace Colares.EditorTools {
     Debug.Log($"RC159 exploração à noite={weather.Daylight:F3}");
     Assert(weather.Night,"Ciclo livre");
    }
-   if(step>=873)Interference();
+   if(step>=873&&step<=1003)Interference();
+   if(step==1420){
+    Debug.Log($"RC159 saídas depois da pausa na porta={patrol:X}");
+    Assert(patrol!=0,"Retorno à rua");
+    End(0);
+   }
+  }
+  static readonly string[] labels={"bento","celina","raimundo","luzia","antonio","francisca","joana","nilo"};
+  static Vector3[] starts;
+  static FoundationPlayer visitor;
+  static VillageDialogue10 ui;
+  static readonly Vector3[] sides={new(.4f,0,1),new(-1,0,.2f),new(-1,0,.3f),new(1,0,-.2f),
+    new(-.7f,0,-1),new(1,0,-.6f),new(-1,0,.16f),new(-.3f,0,-1)};
+  static UnityEngine.InputSystem.Keyboard keyboard;
+  static readonly System.Collections.Generic.HashSet<string> replies=new();
+  static int visitsBefore,storyBefore,ready,exits;
+  static void KeyPress(params UnityEngine.InputSystem.Key[] keys){
+   UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));
+  }
+  static void CheckWork(VillageResident10 actor,int id,ResidentAnimation14 rig){
+   var field=typeof(VillageDialogue10);
+   string[] Read(string name)=>(string[])field.GetField(name,Hidden).GetValue(ui);
+   void Ask(){ui.SendMessage("Questions");ui.SendMessage("SelectTopic",Read("topics").Length-3);}
+   Assert(actor.Demonstrating&&Read("topics").Length==3,"Escolha de ofício "+actor.name);
+   var prop=(Transform)typeof(ResidentAnimation14).GetField(id==0?"pole":"tool",Hidden).GetValue(rig);
+   Assert(prop&&prop.gameObject.activeInHierarchy&&prop.localScale.sqrMagnitude>.75f,"Objeto de ofício "+actor.name);
+   string first=(string)field.GetField("offer",Hidden).GetValue(ui);
+   ui.SendMessage("SelectTopic",2);
+   Assert(!actor.SharedWork&&!actor.Demonstrating,"Desistência alterou memória");
+   Ask();
+   ui.SendMessage("SelectTopic",(object)0);replies.Add(Read("lines")[0]);
+   Assert(actor.SharedWork,"Resposta descartada");
+   Ask();
+   Assert((string)field.GetField("offer",Hidden).GetValue(ui)!=first,"Repetição "+actor.name);
+   ui.SendMessage("SelectTopic",1);replies.Add(Read("lines")[0]);
+  }
+  static void Workday(){
+   if(step==1){
+    visitor=Object.FindAnyObjectByType<FoundationPlayer>();
+    visitor.GetComponent<CharacterController>().enabled=false;
+    visitor.enabled=false;
+    starts=actors.Select(a=>a.transform.position).ToArray();
+    ui=Object.FindAnyObjectByType<VillageDialogue10>();
+    foreach(var a in actors)a.speed=0;
+    // Batch mode has no focused Game view. Use isolated settings and a virtual keyboard.
+    var settings=Object.Instantiate(InputSystem.settings);
+    settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+    settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+    InputSystem.settings=settings;
+    keyboard=InputSystem.AddDevice<Keyboard>();
+    keyboard.MakeCurrent();
+    visitsBefore=PlayerPrefs.GetInt("Colares.Interviews1201",0);storyBefore=inv.Total;
+   }
+   int id=(step-1)/53, frame=(step-1)%53;
+   var a1=actors[id];
+   var pos=starts[id];
+   var fwd=sides[id].normalized;
+   if(frame==0){
+    visitor.transform.position=pos+fwd*2.42f;
+    visitor.transform.LookAt(pos);
+    var eye=InteractionFocus120.View();
+    eye.transform.LookAt(pos+Vector3.up*1.3f);
+    Physics.SyncTransforms();
+   }
+   if(frame==3){
+    Debug.Log($"RC159 mira {a1.name} foco={InteractionFocus120.Target()} teclado={keyboard.enabled}");
+   }
+   if(frame==3&&InteractionFocus120.Target()==a1){
+    KeyPress(UnityEngine.InputSystem.Key.E);
+   }
+   if(frame==5)KeyPress();
+   if(frame==6){
+    Debug.Log($"RC159 abertura por E {id} {VillageDialogue10.Speaking==a1}");
+    if(VillageDialogue10.Speaking==a1)ready|=1<<id;
+    else ui.SendMessage("Open",a1);
+   }
+   if(frame==9){
+    Assert(VillageDialogue10.Speaking==a1,"Conversa "+a1.name);
+    ui.SendMessage("Questions");
+    var topics=(string[])typeof(VillageDialogue10).GetField("topics",Hidden).GetValue(ui);
+    ui.SendMessage("SelectTopic",topics.Length-(Arg("-prior1591")?2:3));
+   }
+   if(frame==43){
+    Assert(VillageDialogue10.Speaking==a1,"Conversa ativa "+a1.name);
+    var rig=a1.GetComponent<ResidentAnimation14>();
+    Debug.Log($"RC159 ofício {id} {a1.residentName} rig={rig!=null} braços={rig&&rig.leftElbow&&rig.rightElbow} ação={a1.RoutineState}");
+    var angle=Quaternion.Euler(0,-24,0)*fwd;
+    Shot(labels[id],pos+angle*2.13f+Vector3.up*1.51f,pos+Vector3.up*1.13f,43);
+    if(!Arg("-prior1591"))CheckWork(a1,id,rig);
+   }
+   if(frame==46)KeyPress(UnityEngine.InputSystem.Key.Escape);
+   if(frame==48)KeyPress();
+   if(frame==50){
+    Debug.Log($"RC159 saída por Esc {id} {!VillageDialogue10.Speaking}");
+    if(!VillageDialogue10.Speaking)exits|=1<<id;
+    else ui.SendMessage("Close");
+   }
+   if(frame==52){
+    Assert(!VillageDialogue10.Speaking&&!a1.Demonstrating&&Time.timeScale>0,"Saída com Esc "+a1.name);
+    if(id==7){
+     Debug.Log($"RC159 respostas={replies.Count} alvos E={ready:X} saídas com Esc={exits:X}");
+     Assert(Arg("-prior1591")||replies.Count==16,"Respostas");
+     Assert(ready==255&&exits==255,"Entrada E e saída Esc");
+     Assert(inv.Total==storyBefore&&PlayerPrefs.GetInt("Colares.Interviews1201",0)==visitsBefore,"Progresso indevido");
+     End(0);
+    }
+   }
   }
   static void Tick(){
    try{
@@ -303,6 +438,7 @@ namespace Colares.EditorTools {
     last=Time.frameCount;
     if(!camera){Setup();return;}
     step++;
+    if(Arg("-chores")){Workday();return;}
     Album();
     if(!baseline)Validate();
    }catch(Exception e){Debug.LogException(e);End(1);}

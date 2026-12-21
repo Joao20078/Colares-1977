@@ -1,5 +1,11 @@
 # Changelog
 
+## RC159.1 — Living Village · Ofícios e vizinhos
+
+- Integra oito atividades de trabalho à conversa com Miguel. Cada pessoa pode responder de dois modos, lembrar da participação durante a sessão e retomar a própria rotina.
+- Adiciona três objetos modelados para as mãos de Antônio, Joana e Nilo. Bento, Celina, Raimundo, Luzia e Francisca usam os objetos do elenco já presentes na cena.
+- Coordena a alternância de gestos e legendas das duplas, acrescenta um encontro na trilha e intercala pausas e deslocamentos noturnos.
+
 ## RC159.0 — Living Village
 
 - Celina e Raimundo podem parar para conversar na rua. Francisca faz compras e os demais alternam tarefas, deslocamentos e descanso. A proximidade do jogador, a chuva e os fenômenos interrompem as rotinas.

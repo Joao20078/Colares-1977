@@ -6,6 +6,7 @@ namespace Colares {
  public sealed class VillageSet159:ScriptableObject {
   public Mesh[] clothes,tables;
   public Mesh frame,glass,record;
+  public Mesh sprig,package,compass;
   public Material paint,glow;
 
   // The resource holds only shared meshes. Transforms and timers belong to the current scene.
