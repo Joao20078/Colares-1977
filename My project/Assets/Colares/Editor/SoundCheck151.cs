@@ -282,7 +282,8 @@ namespace Colares.EditorTools
         static readonly Track[] sequence = {
             Track.Menu, Track.Arrival, Track.Day, Track.Investigation, Track.Night,
             Track.Suspense, Track.Incident, Track.Lights, Track.Climax, Track.Ending,
-            Track.Silence, Track.Day, Track.Night, Track.Day
+            Track.Silence, Track.Day, Track.Night, Track.Day,
+            Track.Wharf, Track.Room, Track.Canopy, Track.Crossing
         };
 
         static void CheckStoredLevels()
@@ -333,7 +334,9 @@ namespace Colares.EditorTools
             if(!Before){
                 var methodArea=typeof(DynamicMusic).GetMethod("Landscape",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
                 var area=(Func<Vector3,float,Track,Track>)methodArea.CreateDelegate(typeof(Func<Vector3,float,Track,Track>),director);
-                if(area(Vector3.zero,1,Track.Day)!=Track.Day||
+                if(area(new(-59,1,-32),1,Track.Day)!=Track.Wharf||
+                   area(new(48,1,8),0,Track.Night)!=Track.Canopy||
+                   area(Vector3.zero,1,Track.Day)!=Track.Day||
                    area(new(35,1,8),1,Track.Day)!=Track.Suspense||
                    area(new(27,1,8),1,Track.Day)!=Track.Suspense||
                    area(new(194,1,8),0,Track.Night)!=Track.Silence||
@@ -395,7 +398,7 @@ namespace Colares.EditorTools
             Debug.Log($"RC152 teste {step} {cue} pico={strongest:F5} volume={source.volume:F3}");
             ticks=0;settle=0;strongest=0;
             if(++step==sequence.Length){
-                Debug.Log("RC152 seleção, 10 faixas, fades, reversão, atenuação e silêncio aprovados");
+                Debug.Log("RC152 seleção, 14 faixas, fades, reversão, atenuação e silêncio aprovados");
                 if(Before)End(errors>0?1:0);else phase=9;
             }
         }
@@ -405,7 +408,10 @@ namespace Colares.EditorTools
             AmbientSound130.Cue.Wood,AmbientSound130.Cue.Leaves,AmbientSound130.Cue.Wick,
             AmbientSound130.Cue.Static,AmbientSound130.Cue.Cricket,AmbientSound130.Cue.Grass,
             AmbientSound130.Cue.Creak,AmbientSound130.Cue.Step,AmbientSound130.Cue.Splash,
-            AmbientSound130.Cue.Drip,AmbientSound130.Cue.Paddle
+            AmbientSound130.Cue.Drip,AmbientSound130.Cue.Paddle,
+            AmbientSound130.Cue.Assobio,AmbientSound130.Cue.Resposta,AmbientSound130.Cue.Brejo,
+            AmbientSound130.Cue.Palha,AmbientSound130.Cue.Costado,AmbientSound130.Cue.Corrente,
+            AmbientSound130.Cue.Copa,AmbientSound130.Cue.Fio,AmbientSound130.Cue.Veneziana
         };
         static int effectIndex;
         static AudioSource effect;
@@ -414,10 +420,12 @@ namespace Colares.EditorTools
             var cue=effects[effectIndex];
             if(!effect){
                 var ear=Object.FindObjectsByType<AudioListener>().Single(a=>a.isActiveAndEnabled);
-                AmbientSound130.Play(cue,AmbientSound130.Bus.Efeitos,ear.transform.position+ear.transform.forward,.6f,true);
+                var bus=(int)cue>=(int)AmbientSound130.Cue.Corrente?AmbientSound130.Bus.Fenomenos:
+                    (int)cue>=(int)AmbientSound130.Cue.Assobio?AmbientSound130.Bus.Natureza:AmbientSound130.Bus.Efeitos;
+                AmbientSound130.Play(cue,bus,ear.transform.position+ear.transform.forward,.6f,true);
                 var expected=cue==AmbientSound130.Cue.Wake?"Banzeiro156":cue.ToString();
                 effect=Object.FindObjectsByType<AudioSource>().FirstOrDefault(a=>a.isPlaying&&a.clip&&a.clip.name==expected);
-                if(!effect)throw new InvalidDataException("Efeito não tocou "+cue);
+                if(!effect||effect.spatialBlend!=1||effect.outputAudioMixerGroup.name!=bus.ToString())throw new InvalidDataException("Efeito ou rota "+cue);
                 effectStart=now;strongest=0;
             }
             effect.GetOutputData(buffer,0);

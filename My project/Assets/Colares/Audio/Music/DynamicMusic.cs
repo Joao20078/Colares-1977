@@ -8,17 +8,18 @@ namespace Colares
         public enum Track
         {
             Silence, Menu, Arrival, Day, Suspense, Incident, Lights,
-            Investigation, Night, Climax, Ending
+            Investigation, Night, Climax, Ending, Wharf, Room, Canopy, Crossing
         }
 
         public static readonly string[] Titles = {
             "Silêncio", "Colares, 1977", "Às Margens do Rio", "A Vila",
             "Além das Árvores", "Frequência Desconhecida", "Luzes no Horizonte",
-            "A Ilha em Silêncio", "O Rio à Noite", "O Mistério de Colares", "O Que Vimos Naquela Noite"
+            "A Ilha em Silêncio", "O Rio à Noite", "O Mistério de Colares", "O Que Vimos Naquela Noite",
+            "Linha de maré", "Retrato na cristaleira", "Sob a copa fechada", "Dois remos no escuro"
         };
 
         const float Level = .28f;
-        readonly AudioClip[] clips = new AudioClip[11];
+        readonly AudioClip[] clips = new AudioClip[Titles.Length];
         readonly AudioSource[] decks = new AudioSource[2];
         readonly Track[] assigned = new Track[2];
         readonly float[] weights = new float[2];
@@ -27,8 +28,8 @@ namespace Colares
         Investigation11 journal;
         AtmosphericWeather26 weather;
         Phenomena12 signal;
-        float duck = 1, rest, reading, exploreTime;
-        bool wasEvent, ended, suspended, inForest, dusk;
+        float shelter, duck = 1, rest, reading, exploreTime;
+        bool wasEvent, ended, suspended, inForest, dusk, pier, room;
         Transform player;
         public Track Current { get; private set; }
         public float Duck => duck;
@@ -50,7 +51,10 @@ namespace Colares
                     clips[i] = Resources.Load<AudioClip>("ColaresOST/Ilha/" + id);
                 if (!clips[i] || clips[i].samples == 0 || clips[i].loadState == AudioDataLoadState.Failed)
                     clips[i] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + id);
-                if (!clips[i]) Debug.LogError("Faixa ausente " + id + " " + Titles[i]);
+                if (!clips[i]){
+                    if(i<(int)Track.Wharf)Debug.LogError("Faixa ausente " + id + " " + Titles[i]);
+                    else Debug.LogWarning("Arranjo ausente, usando tema regional " + Titles[i]);
+                }
             }
             for (int i = 0; i < decks.Length; i++)
             {
@@ -100,9 +104,13 @@ namespace Colares
                 bool bridge = Mathf.Abs(p.x - 194.5f) < 8 && Mathf.Abs(p.z - 8) < 4;
                 bool darkroom = Mathf.Abs(p.x - 238) < 3 && Mathf.Abs(p.z - 35) < 3;
                 if (bridge) return Track.Silence;
-                return darkroom ? Track.Investigation : Track.Suspense;
+                return darkroom ? Track.Investigation : dusk ? Track.Canopy : Track.Suspense;
             }
+            // The mouth of the trail and the jetty have different enter/leave thresholds.
+            pier = p.x < (pier ? -38 : -44) && Mathf.Abs(p.z+32)<(pier ? 24 : 18);
             if (fallback == Track.Suspense) return fallback;
+            if (pier && !dusk) return Track.Wharf;
+            if (room && Mathf.Abs(p.x)<22 && p.z<58) return Track.Room;
             return dusk ? Track.Night : Track.Day;
         }
 
@@ -118,12 +126,15 @@ namespace Colares
             if (main || total < 16) ended = false;
             if (main)
             {
-                rest = reading = exploreTime = 0;
+                rest = reading = exploreTime = shelter = 0;
+                pier = room = inForest = false;
                 wasEvent = false;
             }
             else if (!paused)
             {
                 if (Investigation11.LastCollectionFrame == Time.frameCount) reading = 9;
+                shelter = Mathf.MoveTowards(shelter, weather && weather.indoors ? 1 : 0, Time.deltaTime*.65f);
+                room = shelter > (room ? .25f : .8f);
                 if (wasEvent && !light && !incident) rest = 7;
                 wasEvent = light || incident;
                 if (scene < 0 && !speaking && !wasEvent && !Notebook107.IsOpen)
@@ -152,6 +163,10 @@ namespace Colares
                 else if (rest <= 0 && total < 14 && player)
                     target = Landscape(player.position, daylight, target);
             }
+            if (!main && !paused && scene == 9 && target == Track.Suspense) target = Track.Crossing;
+            // Leave a hole in the score when the natural chorus drops out.
+            if (!main && !paused && scene < 0 && !light && !study && AnomalyDirector.Hush > .85f)
+                target = Track.Silence;
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
@@ -164,6 +179,8 @@ namespace Colares
                     Debug.LogError("Falha ao carregar música "+Titles[slot]);clips[slot]=null;
                 }
             }
+            if ((int)target >= (int)Track.Wharf && !clips[(int)target])
+                target = target == Track.Crossing || target == Track.Canopy ? Track.Suspense : dusk ? Track.Night : Track.Day;
             Mix(target, speaking, paused, light || incident || (scene > 0 && scene < 7), Mathf.Min(.1f, Time.unscaledDeltaTime));
         }
 

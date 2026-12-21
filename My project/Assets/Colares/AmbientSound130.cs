@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -206,7 +206,14 @@ public sealed class AmbientSound130 : MonoBehaviour {
   cinema=FindAnyObjectByType<Cinematic15>();
   if(!SetMix())Debug.LogError("Parâmetros do mixer indisponíveis");
   for(int i=0;i<library.Length;i++){
-   if(i==(int)Cue.Wake){
+   if(i>=(int)Cue.Assobio){
+    var clip=Resources.Load<AudioClip>("Estuario/"+(Cue)i);
+    if(clip&&clip.loadState!=AudioDataLoadState.Failed)library[i]=clip;
+    else {
+     Debug.LogWarning("Som regional ausente "+(Cue)i);
+     library[i]=library[(int)(i>=(int)Cue.Corrente?Cue.Signal:i==(int)Cue.Costado?Cue.Splash:Cue.Leaves)];
+    }
+   }else if(i==(int)Cue.Wake){
     library[i]=Resources.Load<AudioClip>("Banzeiro156");
     if(!library[i])library[i]=Synthesize(Cue.Splash);
    }else library[i]=Synthesize((Cue)i);
@@ -217,6 +224,14 @@ public sealed class AmbientSound130 : MonoBehaviour {
    obstructions[i]=g.AddComponent<AudioLowPassFilter>();
    s.minDistance=3;s.maxDistance=33;s.dopplerLevel=0;s.rolloffMode=AudioRolloffMode.Linear;s.playOnAwake=false;
   }
+  var emitter=new GameObject("Ressonância do sinal");
+  emitter.transform.SetParent(transform,false);
+  signature=emitter.AddComponent<AudioSource>();
+  signature.playOnAwake=false;signature.spatialBlend=1;signature.dopplerLevel=0;
+  signature.minDistance=4;signature.maxDistance=35;signature.spread=28;signature.priority=48;
+  signature.rolloffMode=AudioRolloffMode.Linear;signature.volume=0;
+  signalWall=emitter.AddComponent<AudioLowPassFilter>();
+  Route(signature,Bus.Fenomenos);
   if(!GetComponent<DynamicMusic>())gameObject.AddComponent<DynamicMusic>();
 
   var roomRoot=new GameObject("Interior");roomRoot.transform.SetParent(transform,false);
@@ -254,7 +269,85 @@ public sealed class AmbientSound130 : MonoBehaviour {
   Play(sound,Bus.Ambiente,point,sound==Cue.Chatter?.32f:.275f,true);
   nextHuman=Time.time+Random.Range(6.2f,12.5f);
  }
+ AudioSource signature;
+ AudioLowPassFilter signalWall;
+ int previousSignal=-1;
+ bool signaturePaused;
+ float nextCall,answerAt;
+ Vector3 answer;
+ bool queuedAnswer;
+
+ // The four auditory perspectives follow the source of the event. Its first
+ // echo stays in the one-shot pool so it can finish after the light is gone.
+ void FollowSignal(float dt){
+  int id=AnomalyDirector.Current;
+  if(Time.timeScale<=0){
+   if(signature.isPlaying){signature.Pause();signaturePaused=true;}
+   return;
+  }
+  if(signaturePaused){
+   if(id==previousSignal&&id>=0)signature.UnPause();else signature.Stop();
+   signaturePaused=false;
+  }
+  if(id!=previousSignal&&id>=0){
+   var cue=AnomalyDirector.Catalog[id].place switch{
+    AnomalyDirector.Area.Bank=>Cue.Corrente,
+    AnomalyDirector.Area.Forest=>Cue.Copa,
+    AnomalyDirector.Area.Home=>Cue.Veneziana,
+    _=>Cue.Fio
+   };
+   signature.Stop();
+   signature.clip=library[(int)cue];
+   signature.pitch=.91f+(id%5)*.037f;
+   signature.volume=0;
+   signature.transform.position=AnomalyDirector.Point;
+   signature.Play();
+  }
+  previousSignal=id;
+  if(!signature.isPlaying)return;
+  float target=0;
+  if(id>=0){
+   Vector3 origin=listener.position;
+   Vector3 offset=Vector3.ClampMagnitude(AnomalyDirector.Point-origin,19);
+   signature.transform.position=Vector3.Lerp(signature.transform.position,origin+offset,1-Mathf.Exp(-dt*10));
+   target=(.23f+.11f*AnomalyDirector.Hush)*(VillageDialogue10.Speaking?.24f:1);
+   if(Time.unscaledTime>=nextOcclusion)
+    signalWall.cutoffFrequency=Obstructed(listener,signature.transform.position)?1900:14000;
+  }
+  signature.volume=Mathf.MoveTowards(signature.volume,target,dt*.84f);
+  if(id<0&&signature.volume<=0)signature.Stop();
+ }
+ void Wildlife(){
+  var p=listener.position;
+  bool evening=weather&&weather.Evening;
+  if(queuedAnswer&&Time.time>=answerAt){
+   queuedAnswer=false;
+   if(!evening&&(p-answer).sqrMagnitude<27*27)Play(Cue.Resposta,Bus.Natureza,answer,.31f,true,.96f);
+  }
+  if(Time.time<nextCall)return;
+  nextCall=Time.time+Random.Range(9.2f,16.3f);
+  float side=Random.value<.5f?-1:1;
+  bool water=p.x< -39||Mathf.Abs(p.x-194)<11;
+  if(water){
+   float x=p.x< -39?Mathf.Min(-56,p.x-2):194.5f;
+   Play(evening&&side<0?Cue.Brejo:Cue.Costado,Bus.Natureza,new Vector3(x,.25f,p.z+5*side),.4f,true);
+  }else if(weather&&(weather.windStrength>.63f||weather.intensity>.36f)){
+   Play(Cue.Palha,Bus.Natureza,p+new Vector3(side*7,4,5),.26f,true);
+  }else if(evening){
+   Play(Cue.Brejo,Bus.Natureza,new Vector3(p.x+side*8,.25f,p.z-7),.26f,true);
+  }else{
+   // Leave the calls in the branches as Miguel walks away.
+   var trees=new Vector3(p.x+side*11,6,p.z+6);
+   Play(Cue.Assobio,Bus.Natureza,trees,.31f,true);
+   answer=new Vector3(p.x-side*14,4.2f,p.z+12);
+   answerAt=Time.time+Random.Range(2.4f,3.9f);queuedAnswer=true;
+  }
+ }
  void Soundscape(float dt,bool signal){
+  FollowSignal(dt);
+  if(signal||AnomalyDirector.Active||VillageDialogue10.Speaking||indoor||cinema&&cinema.Playing)
+   queuedAnswer=false;
+  else if(Time.timeScale>0&&Phenomena12.Wildlife>.6f)Wildlife();
   if(Time.unscaledTime>nextOcclusion){
    nextOcclusion=Time.unscaledTime+.18f;
    for(int i=0;i<voices.Length;i++){
@@ -354,7 +447,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  if(Time.unscaledTime>=nextCheck){
   nextCheck=Time.unscaledTime+.5f;
-  indoor=Physics.Raycast(listener.position,Vector3.up,4f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+  indoor=weather&&(!cinema||!cinema.Playing)?weather.indoors:
+   Physics.Raycast(listener.position,Vector3.up,4f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
   if(!AudioListener.pause)foreach(var bed in beds)
    if(bed&&bed.isActiveAndEnabled&&bed.loop&&!bed.isPlaying&&bed.clip&&bed.clip.loadState==AudioDataLoadState.Loaded)bed.Play();
  }
@@ -381,6 +475,13 @@ public sealed class AmbientSound130 : MonoBehaviour {
  forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*(1-.29f*evening)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,(.26f+.2f*(weather?weather.windStrength:.5f))*(1-.18f*evening)*inside*quiet*gust,k);
  float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
- void OnDestroy(){if(current==this)current=null;for(int i=0;i<library.Length;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
+ void OnDisable(){
+  queuedAnswer=false;previousSignal=-1;signaturePaused=false;
+  if(signature)signature.Stop();
+  if(room)room.enabled=false;
+  foreach(var voice in voices)if(voice)voice.Stop();
+  if(beds!=null)foreach(var bed in beds)if(bed)bed.Stop();
+ }
+ void OnDestroy(){if(current==this)current=null;for(int i=0;i<(int)Cue.Assobio;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }
 }

@@ -65,6 +65,13 @@ def render(spec, directory):
                 val=sin(pi*u)**2*(sin(p+1.74*sin(p*.503))+sin(p*1.009)*.45)
             elif kind=='glass':
                 val=sin(pi*u)**2*(sin(p)+.4*sin(2.011*p)+.15*sin(3.95*p))
+            elif kind=='tine':
+                # Bent metal reed with a second, sympathetically vibrating tongue.
+                env=(1-exp(-t*99))*exp(-2.12*t)*(1-u**4)
+                val=env*(sin(p+.11*sin(2*p))+.32*sin(2.016*p)+.47*sin(4.26*p)*exp(-7*t))
+            elif kind=='nylon':
+                env=(1-exp(-105*t))*exp(-1.44*t)*(1-u**2)
+                val=env*(sin(p)+.46*sin(2*p+.07)*exp(-t)+.3*sin(3.01*p)*exp(-2*t)+.22*sin(p*1.004))
             else:
                 rate={'felt':1.72,'wire':2.95,'hollow':3.81,'pulse':8.4}[kind]
                 env=(1-exp(-t*180))*exp(-rate*t)*(1-u**3)
@@ -94,6 +101,23 @@ def render(spec, directory):
         if code in (3,8,9):
             for k in (0,6,9,14):
                 note(pos+k,root+changes[2*m+k//8],3,.17,.09,'pulse')
+        if code in (11,12,13,14):
+            for k in (0,8):
+                base=root+changes[2*m+k//8]
+                if code==11:
+                    # Two hands across the gunwale, grouped 3 + 3 + 2.
+                    for j,offset in enumerate((0,3,6)):
+                        note(pos+k+offset,base+(0,7,12)[j],4,(.19,.12,.09)[j],-.42,'nylon')
+                if code==12 and (m!=2 or k):
+                    note(pos+k+1.5,base+12,10,.084,.38,'glass')
+                    note(pos+k+4,base+7,7,.14,-.38,'felt')
+                if code==13:
+                    note(pos+k-3,base+13,13,.092,(-1)**m*.5,'tape')
+                    if m!=3:note(pos+k+6.25,base+19,3,.085,-.5,'hollow')
+                if code==14:
+                    for j in (0,4.5):
+                        note(pos+k+j,base+7,3,.19,.22 if j else -.22,'pulse')
+                    note(pos+k+.4,base+19,7,.085,.54,'glass')
     notes=phrase.replace('|','').split()
     assert len(notes)==64
     for j,v in enumerate(notes):

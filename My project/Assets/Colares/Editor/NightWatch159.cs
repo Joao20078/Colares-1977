@@ -90,7 +90,9 @@ namespace Colares.EditorTools {
    }finally{flag.SetValue(null,prior);paint.Invoke(anomalies,new object[]{.5f});}
   }
   static AudioSource[] sounds;
-  static float highest,lowest=1;
+  static float highest,lowest=1,signaturePeak;
+  static int resonances;
+  static readonly string[] timbres={"Corrente","Copa","Fio","Veneziana"};
   static readonly System.Type Director=typeof(AnomalyDirector);
   static void Probe(int id){
    var locate=Director.GetMethod("Locate",BindingFlags.Static|BindingFlags.NonPublic);
@@ -116,10 +118,15 @@ namespace Colares.EditorTools {
     if(segment==0)sounds=Object.FindObjectsByType<AudioSource>();
    }
    if(tick<16)return;
-   if(tick==16){Probe(id);highest=0;lowest=1;}
+   if(tick==16){Probe(id);signaturePeak=highest=0;lowest=1;}
    int age=tick-16;
    if(age<38){
     foreach(var s in sounds){
+     if(s&&s.name=="Ressonância do sinal"&&s.isPlaying&&s.clip&&s.clip.name==timbres[segment]&&
+        s.spatialBlend==1&&s.outputAudioMixerGroup.name=="Fenomenos"&&s.timeSamples>0){
+      signaturePeak=Mathf.Max(signaturePeak,Maximum(s));
+      if(signaturePeak>.00001f)resonances|=1<<segment;
+     }
      if(s&&s.isPlaying&&s.spatialBlend>.9f&&s.clip&&s.clip.name==entry.sound.ToString()&&s.timeSamples>0){
       highest=Mathf.Max(highest,Maximum(s));if(highest>0)played|=1<<segment;
      }
@@ -148,11 +155,12 @@ namespace Colares.EditorTools {
     Assert(lowest<.15f,"Silêncio da mata");
     CheckMemory(id);
     stopped|=1<<segment;
-    Debug.Log($"RC159 evento={id} sinal={highest:F6} fauna={lowest:F2} sons={played:X} observado={visible:X} fim={stopped:X}");
+    Debug.Log($"RC159 evento={id} sinal={highest:F6} {timbres[segment]}={signaturePeak:F6} fauna={lowest:F2} sons={played:X} observado={visible:X} fim={stopped:X}");
     if(segment==3){
      Debug.Log($"RC159 recuo={retreatMax:F2} lembranças={memories:X}");
      Assert(retreatMax>.45f&&AnomalyDirector.Avoidance==0,"Resposta à lanterna");
      Assert(memories==15,"Reações próximas");
+     Assert(resonances==15,"Ressonância posicional");
      Assert(played==15&&offered==15&&visible==15&&stopped==15,"Noite incompleta");
      Assert(inv.Total==4,"Investigação alterada");
      // Leave the room mid-event and check for lingering slats, noise and light.
