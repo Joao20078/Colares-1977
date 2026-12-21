@@ -30,7 +30,7 @@ public sealed class Menu16 : MonoBehaviour {
  cinema=FindAnyObjectByType<Cinematic15>();
  free=FreeExploration=PlayerPrefs.GetInt("Colares.FreeExploration",0)!=0;
  menuAudio=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(menuAudio,AmbientSound130.Bus.Interface);menuAudio.playOnAwake=false;menuAudio.spatialBlend=0;menuAudio.ignoreListenerPause=true;menuAudio.volume=.18f;tick=AudioClip.Create("Archive navigation",1323,1,22050,false);var samples=new float[1323];for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=Mathf.Sin(t*680*2*Mathf.PI)*Mathf.Exp(-t*95)*.35f;}tick.SetData(samples,0);
- heading=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Arial Black","Arial"},64);body=Font.CreateDynamicFontFromOSFont(new[]{"Courier New","Consolas","Arial"},24);gradient=new Texture2D(128,1);for(int i=0;i<128;i++)gradient.SetPixel(i,0,new Color(.015f,.025f,.025f,.88f*Mathf.Pow(1-i/127f,1.6f)));gradient.Apply();normal=Pixel(Color.clear);hover=Pixel(new Color(.23f,.25f,.19f));active=Pixel(new Color(.35f,.30f,.19f));
+ heading=Font.CreateDynamicFontFromOSFont(new[]{"Impact","Arial Black","Arial"},64);body=Font.CreateDynamicFontFromOSFont(new[]{"Courier New","Consolas","Arial"},24);gradient=new Texture2D(128,1);for(int i=0;i<128;i++)gradient.SetPixel(i,0,new Color(.015f,.025f,.025f,.94f*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.18f,.97f,i/127f)))));gradient.Apply();normal=Pixel(Color.clear);hover=Pixel(new Color(.33f,.27f,.19f,.26f));active=Pixel(new Color(.35f,.30f,.19f));
  sensitivity=PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);motion=PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);
  snap=PlayerPrefs.GetInt("Colares.Snap",1)>0;grain=PlayerPrefs.GetFloat("Colares.Grain",.15f);
  scale=PlayerPrefs.GetFloat("Colares.Scale",1);
@@ -76,7 +76,12 @@ public sealed class Menu16 : MonoBehaviour {
   PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=motion;}AmbientSound130.Store();Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
  void OnDisable(){ReleaseBackdrop();Resume();}
  void Line(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
- bool MenuButton(string caption,GUIStyle style,int index){var rect=GUILayoutUtility.GetRect(new GUIContent(caption),style,GUILayout.Height(44),GUILayout.ExpandWidth(true));bool selected=selection==index;var ink=new Color(.88f,.85f,.73f);if(Event.current.type==EventType.MouseMove&&rect.Contains(Event.current.mousePosition))selection=index;if(selected&&Event.current.type==EventType.Repaint){Line(rect,new Color(.35f,.36f,.25f,.38f));Line(new Rect(rect.x,rect.y,2,rect.height),ink);Line(new Rect(rect.xMax-2,rect.y,2,rect.height),ink);Line(new Rect(rect.x,rect.y,12,1),ink);Line(new Rect(rect.xMax-12,rect.yMax-1,12,1),ink);}bool clicked=GUI.Button(rect,caption,style);if(selected&&keyboardSubmit&&GUI.enabled&&Event.current.type==EventType.Repaint){keyboardSubmit=false;clicked=true;}if(clicked)AmbientSound130.Play(AmbientSound130.Cue.Confirm,AmbientSound130.Bus.Interface);return clicked;}
+ bool MenuButton(string caption,GUIStyle style,int index){var rect=GUILayoutUtility.GetRect(new GUIContent(caption),style,GUILayout.Height(50),GUILayout.ExpandWidth(true));bool selected=selection==index;var ink=new Color(.88f,.85f,.73f);if(Event.current.type==EventType.MouseMove&&rect.Contains(Event.current.mousePosition))selection=index;if(selected&&Event.current.type==EventType.Repaint){Line(rect,new Color(.60f,.32f,.115f,.34f));
+   Line(new Rect(rect.x,rect.y+3,4,rect.height-6),new Color(1,.68f,.32f));}var number=new GUIStyle(style){fontSize=15,fontStyle=FontStyle.Normal,alignment=TextAnchor.MiddleCenter,padding=new RectOffset()};
+  number.normal.textColor=selected?new Color(1,.77f,.46f):new Color(.78f,.71f,.56f);
+  GUI.Label(new Rect(rect.x+6,rect.y,49,rect.height),(index+1).ToString("00"),number);
+  var text=new GUIStyle(style){padding=new RectOffset(61,5,0,0)};
+  bool clicked=GUI.Button(rect,caption,text);if(selected&&keyboardSubmit&&GUI.enabled&&Event.current.type==EventType.Repaint){keyboardSubmit=false;clicked=true;}if(clicked)AmbientSound130.Play(AmbientSound130.Cue.Confirm,AmbientSound130.Bus.Interface);return clicked;}
  void OnGUI(){
  if(page==0)return;
  int depth=GUI.depth;GUI.depth=-10000;var matrix=GUI.matrix;var previous=GUI.color;
@@ -93,24 +98,35 @@ public sealed class Menu16 : MonoBehaviour {
  var year=new GUIStyle(label){fontSize=34,fontStyle=FontStyle.Bold};year.normal.textColor=ink;
  var button=new GUIStyle(GUI.skin.button){font=body,fontSize=22,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleLeft,padding=new RectOffset(12,8,4,4),border=new RectOffset(0,0,0,0)};
  button.normal.background=normal;button.hover.background=hover;button.active.background=active;button.normal.textColor=ink;button.hover.textColor=Color.white;button.active.textColor=Color.white;
- GUI.Label(new Rect(70,55,600,24),"CADERNO DE CAMPO     /     MIGUEL ALMEIDA",label);
- GUI.Label(new Rect(70,80,650,110),"COLARES",title);GUI.Label(new Rect(75,page==1?174:132,400,50),"  1977",year);
- GUI.Label(new Rect(1000,55,240,60),page==2?"PAUSA":"OUTUBRO  /  1977",label);
- if(page==1){var stamp=new GUIStyle(label){fontSize=16,fontStyle=FontStyle.Bold};stamp.normal.textColor=new Color(.65f,.27f,.23f);GUI.Label(new Rect(535,55,250,25),"[ FICÇÃO ]",stamp);}float y0=page==1?270:235;
+ var accent=new Color(.978f,.704f,.391f);
+ var small=new GUIStyle(label){fontStyle=FontStyle.Bold,fontSize=17};
+ small.normal.textColor=accent;
+ GUI.Label(new Rect(70,55,655,26),page==1?"CADERNO DE MIGUEL ALMEIDA":"COLARES   /   PARÁ",small);
+ GUI.Label(new Rect(70,80,650,110),"COLARES",title);
  if(page==1){
-  Line(new Rect(72,237,79,2),new Color(.86f,.55f,.28f));
-  GUI.Label(new Rect(167,225,525,28),"ILHA DE COLARES     •     PARÁ",label);
+  Line(new Rect(75,207,118,2),accent);
+  GUI.Label(new Rect(205,180,190,49),"1977",year);
+  Line(new Rect(316,207,93,2),accent);
+ }else GUI.Label(new Rect(72,134,250,44),"1977",year);
+ if(page==1){
+  Line(new Rect(925,51,298,39),new Color(.026f,.063f,.064f,.84f));
+  GUI.Label(new Rect(940,56,278,30),"PARÁ  /  OUT. 1977",small);
+ }
+ float y0=page==1?267:233;
+ if(page==1){
+  Line(new Rect(75,548,369,1),muted);
+  GUI.Label(new Rect(72,559,530,57),free?"EXPLORAÇÃO LIVRE   /   Sem cenas automáticas":"CAMPANHA   /   Oito capítulos e um epílogo",label);
  }
  if(page!=1){var sub=new GUIStyle(year){fontSize=28};GUI.Label(new Rect(70,180,900,48),page==2?"INVESTIGAÇÃO SUSPENSA":page==3?"CONFIGURAÇÕES DO SISTEMA":"CRÉDITOS",sub);}
- GUI.enabled=confirmation==0&&pending==0;GUILayout.BeginArea(new Rect(70,y0,page==3?740:610,390));scroll=GUILayout.BeginScrollView(scroll);
+ GUI.enabled=confirmation==0&&pending==0;GUILayout.BeginArea(new Rect(70,y0,page==3?740:page==1?429:594,390));scroll=GUILayout.BeginScrollView(scroll);
  if(page==1||page==2){
- if(MenuButton(page==1?"[01]  NOVA INVESTIGAÇÃO":"[01]  RETOMAR INVESTIGAÇÃO",button,0)){if(page==1){if(PlayerPrefs.HasKey("Colares.Progress"))confirmation=1;else Begin(1);}else Resume();}
- GUI.enabled=confirmation==0&&pending==0&&PlayerPrefs.HasKey("Colares.Progress");if(MenuButton(page==1?"[02]  CONTINUAR":"[02]  CARREGAR CHECKPOINT",button,1))Begin(2);GUI.enabled=confirmation==0&&pending==0;
- if(page==2&&MenuButton("[03]  SALVAR PROGRESSO",button,2))Save();
- if(MenuButton(page==1?"[03]  CONFIGURAÇÕES":"[04]  CONFIGURAÇÕES",button,page==1?2:3)){returnPage=page;page=3;scroll=Vector2.zero;}
- if(page==1&&MenuButton("[04]  CRÉDITOS",button,3)){returnPage=page;page=4;}
- if(page==2&&MenuButton("[05]  MENU PRINCIPAL",button,4)){Save();page=1;}
- if(MenuButton(page==1?"[05]  SAIR":"[06]  SAIR DO JOGO",button,page==1?4:5)){confirmation=2;}
+ if(MenuButton(page==1?"NOVA INVESTIGAÇÃO":"RETOMAR INVESTIGAÇÃO",button,0)){if(page==1){if(PlayerPrefs.HasKey("Colares.Progress"))confirmation=1;else Begin(1);}else Resume();}
+ GUI.enabled=confirmation==0&&pending==0&&PlayerPrefs.HasKey("Colares.Progress");if(MenuButton(page==1?"CONTINUAR":"CARREGAR CHECKPOINT",button,1))Begin(2);GUI.enabled=confirmation==0&&pending==0;
+ if(page==2&&MenuButton("SALVAR PROGRESSO",button,2))Save();
+ if(MenuButton(page==1?"CONFIGURAÇÕES":"CONFIGURAÇÕES",button,page==1?2:3)){returnPage=page;page=3;scroll=Vector2.zero;}
+ if(page==1&&MenuButton("CRÉDITOS",button,3)){returnPage=page;page=4;}
+ if(page==2&&MenuButton("MENU PRINCIPAL",button,4)){Save();page=1;}
+ if(MenuButton(page==1?"SAIR":"SAIR DO JOGO",button,page==1?4:5)){confirmation=2;}
  }else if(page==3){
  GUILayout.BeginHorizontal();foreach(var name in new[]{"VÍDEO","ÁUDIO","CONTROLES","JOGO"}){int index=name=="VÍDEO"?0:name=="ÁUDIO"?1:name=="CONTROLES"?2:3;if(GUILayout.Button((tab==index?"> ":"")+name,button,GUILayout.Height(40)))tab=index;}GUILayout.EndHorizontal();
  GUILayout.Space(12);
@@ -132,18 +148,18 @@ public sealed class Menu16 : MonoBehaviour {
  GUILayout.Space(20);if(GUILayout.Button("[ APLICAR E VOLTAR ]",button,GUILayout.Height(44))){Apply();page=returnPage;scroll=Vector2.zero;}
  }else if(page==4){GUILayout.Label("Ficção investigativa inspirada no contexto histórico da Operação Prato.",label);if(GUILayout.Button("VOLTAR",button))page=returnPage;}
  GUILayout.EndScrollView();GUILayout.EndArea();GUI.enabled=true;
- Line(new Rect(70,655,390,1),muted);GUI.Label(new Rect(70,665,950,30),"COLARES  •  PARÁ, BRASIL    /    NARRATIVA FICCIONAL",label);
+ Line(new Rect(30,649,1220,42),new Color(.014f,.033f,.035f,.82f));GUI.Label(new Rect(70,656,730,30),"COLARES  •  PARÁ, BRASIL    /    NARRATIVA FICCIONAL",label);
  if(page==2){
  GUI.Label(new Rect(910,408,310,30),"TAB  Caderno     J  Arquivo",label);
  GUI.Label(new Rect(910,444,310,30),"F7   Mostrar objetivo",label);
- var extra=FindFirstObjectByType<StoryExpansion19>();int total=(investigation?investigation.collected:0)+(extra?extra.progress:0);Line(new Rect(900,245,290,145),new Color(.025f,.04f,.035f,.85f));GUI.Label(new Rect(915,260,260,30),"ARQUIVO DE CAMPO / 1977",label);GUI.Label(new Rect(915,300,260,30),"EVIDÊNCIAS: "+total+" / 16",label);Line(new Rect(915,345,250,3),new Color(.25f,.29f,.24f));Line(new Rect(915,345,250*Mathf.Clamp01(total/16f),3),ink);}if(Event.current.type==EventType.Repaint){float scan=Mathf.Repeat(Time.unscaledTime*35,720);Line(new Rect(30,scan,1220,1),new Color(.8f,.85f,.7f,.045f));if(transition>0)Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,transition*.65f));}if(page==1||page==2)GUI.Label(new Rect(850,665,370,25),"↑ ↓ NAVEGAR  /  ENTER CONFIRMAR",label);if(saveUntil>Time.unscaledTime)GUI.Label(new Rect(900,610,350,30),"REGISTRO SALVO",label);
+ var extra=FindFirstObjectByType<StoryExpansion19>();int total=(investigation?investigation.collected:0)+(extra?extra.progress:0);Line(new Rect(900,245,290,145),new Color(.025f,.04f,.035f,.85f));GUI.Label(new Rect(915,260,260,30),"ARQUIVO DE CAMPO / 1977",label);GUI.Label(new Rect(915,300,260,30),"EVIDÊNCIAS: "+total+" / 16",label);Line(new Rect(915,345,250,3),new Color(.25f,.29f,.24f));Line(new Rect(915,345,250*Mathf.Clamp01(total/16f),3),ink);}if(Event.current.type==EventType.Repaint){float scan=Mathf.Repeat(Time.unscaledTime*35,720);Line(new Rect(30,scan,1220,1),new Color(.8f,.85f,.7f,.045f));if(transition>0)Line(new Rect(0,0,1280,720),new Color(.01f,.02f,.02f,transition*.65f));}if(page==1||page==2)GUI.Label(new Rect(850,656,370,29),"SETAS  /  ENTER CONFIRMA",label);if(saveUntil>Time.unscaledTime)GUI.Label(new Rect(900,610,350,30),"REGISTRO SALVO",label);
  if(pending!=0){
   Line(new Rect(0,0,1280,720),new Color(.012f,.024f,.022f,.94f));
   float boarding=Mathf.SmoothStep(0,1,1-(startAt-Time.unscaledTime)/.65f);
   Line(new Rect(450,384,370,2),new Color(.34f,.3f,.22f));
   Line(new Rect(450,384,370*boarding,2),new Color(.83f,.7f,.45f));
   GUI.Label(new Rect(450,330,560,40),pending==1?"Travessia para Colares…":"Abrindo o caderno de Miguel…",label);
-  Line(new Rect(450,374,360*Mathf.Clamp01(1-(startAt-Time.unscaledTime)/.65f),2),ink);
+  GUI.Label(new Rect(450,288,436,33),"ILHA DE COLARES   /   PARÁ",small);
  }
  if(confirmation!=0){Line(new Rect(0,0,1280,720),new Color(0,0,0,.7f));Line(new Rect(340,240,600,230),new Color(.06f,.09f,.07f,1));GUI.Label(new Rect(370,265,540,65),confirmation==1?"INICIAR NOVA INVESTIGAÇÃO?\nO progresso anterior será substituído.":"ENCERRAR INVESTIGAÇÃO?",label);if(GUI.Button(new Rect(370,370,250,50),"CONFIRMAR",button)){int action=confirmation;confirmation=0;if(action==1)Begin(1);else{if(page==2)Save();Application.Quit();}}if(GUI.Button(new Rect(640,370,250,50),"CANCELAR",button))confirmation=0;}
 

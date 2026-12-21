@@ -1,0 +1,104 @@
+Colares 1977  |  RC157.0  |  Unity 6000.6.11f1  |  D3D11
+Linhas selecionadas dos registros do Editor. As etiquetas RC anteriores identificam o teste de origem.
+
+=== RC157-original.log ===
+RC157 Game View 1920x1080 perto=0,3 FOV=60
+RC157 saída 0
+
+=== RC157-after.log ===
+RC157 percurso rua 1920x1080, 401 quadros, 40,0 FPS, p95=28,8 ms, 1007 MiB, foco=True AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 percurso mata 1920x1080, 921 quadros, 92,0 FPS, p95=12,8 ms, 1007 MiB, foco=True AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 percurso ponte à noite 1920x1080, 1091 quadros, 109,0 FPS, p95=10,7 ms, 1008 MiB, foco=True AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 saída 0
+
+=== RC157-register.log ===
+RC157 tábuas 1443 renderizadores em 50 conjuntos, corte adicional 1852
+RC149 audit: 32726 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC151 áudio volume=1, pause=False, taxa=48000
+RC151 fase 1 ouvintes=1 cine=False amostras=118784 RMS=0,047100 pico=0,11604 fontes=17 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,28 Night insects=0,34 Forest=0,11 Creek ambience=0,22 River=0,17 Música 1=0,28 Rain ambience=0,10 Canopy calls=0,34 Forest ambience=0,62 Rain texture=0,00 Atmospheric tone=0,00 Wind=0,23 Igarapé=0,32 Fishing canoe 1=0,29
+RC151 fase 2 ouvintes=1 cine=True amostras=208896 RMS=0,029707 pico=0,11216 fontes=17 Música 2=0,28 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,57 Night insects=0,12 Forest=0,13 Creek ambience=0,22 River=0,30 Rain ambience=0,04 Canopy calls=0,42 Forest ambience=0,59 Rain texture=0,01 Atmospheric tone=0,00 Wind=0,27 Igarapé=0,40 Fishing canoe 1=0,29
+RC151 fase 3 ouvintes=1 cine=False amostras=147456 RMS=0,025404 pico=0,10253 fontes=17 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,57 Night insects=0,12 Forest=0,13 Creek ambience=0,22 River=0,21 Música 1=0,28 Rain ambience=0,05 Canopy calls=0,42 Forest ambience=0,59 Rain texture=0,02 Atmospheric tone=0,00 Wind=0,29 Igarapé=0,40 Fishing canoe 1=0,29
+RC155 cursores de áudio em avanço 10/10 Fishing canoe 0, Fishing canoe 2, Forest, River, Canopy calls, Rain texture, Atmospheric tone, Wind, Igarapé, Fishing canoe 1
+RC156 eventos=28 em quatro áreas, início, fase intermediária e restauração
+RC151 fase 4 ouvintes=1 cine=False amostras=169984 RMS=0,010977 pico=0,06716 fontes=17 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,28 Night insects=0,34 Forest=0,11 Creek ambience=0,22 River=0,17 Voz ambiental 2=0,54 Rain ambience=0,10 Canopy calls=0,34 Forest ambience=0,62 Rain texture=0,01 Atmospheric tone=0,00 Wind=0,23 Igarapé=0,32 Fishing canoe 1=0,29
+RC151 fase 5 ouvintes=1 cine=False amostras=157696 RMS=0,028589 pico=0,12763 fontes=18 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,57 Night insects=0,12 Forest=0,13 Creek ambience=0,22 River=0,21 Música 1=0,28 Rain ambience=0,05 Voz ambiental 0=0,26 Canopy calls=0,42 Forest ambience=0,59 Rain texture=0,02 Atmospheric tone=0,00 Wind=0,32 Igarapé=0,40 Fishing canoe 1=0,29
+RC151 sete grupos do mixer verificados
+RC151 fase 6 ouvintes=1 cine=False amostras=165888 RMS=0,000000 pico=0,00000 fontes=18 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,57 Night insects=0,12 Forest=0,13 Creek ambience=0,22 River=0,21 Música 1=0,28 Rain ambience=0,05 Voz ambiental 0=0,32 Canopy calls=0,42 Forest ambience=0,59 Rain texture=0,02 Atmospheric tone=0,00 Wind=0,28 Igarapé=0,40 Fishing canoe 1=0,29
+RC151 fase 7 ouvintes=1 cine=False amostras=165888 RMS=0,019265 pico=0,07265 fontes=21 Música 2=0,13 Roof rain=0,00 Fishing canoe 0=0,29 Fishing canoe 2=0,29 River ambience=0,57 Night insects=0,00 Forest=0,00 Creek ambience=0,22 River=0,02 Rain ambience=0,05 Canopy calls=0,00 Forest ambience=0,00 Period radio=0,32 Rain texture=0,00 Atmospheric tone=0,16 Period radio=0,34 Vintage CRT television=0,26 Wind=0,02 RC12 Phenomena=0,18 Igarapé=0,03 Fishing canoe 1=0,29
+RC151 exploração livre, aparição, interferência, som e restauração aprovados
+RC153 janela, rejeição de olhar oposto, silêncio e retorno da fauna aprovados
+RC157 transições da mata, ponte, cabana e amanhecer aprovadas
+RC152 teste 0 Menu pico=0,11117 volume=0,280
+RC152 teste 1 Arrival pico=0,18855 volume=0,280
+RC152 teste 2 Day pico=0,08956 volume=0,280
+RC152 teste 3 Investigation pico=0,05986 volume=0,280
+RC152 teste 4 Night pico=0,10889 volume=0,280
+RC152 teste 5 Suspense pico=0,13580 volume=0,280
+RC152 teste 6 Incident pico=0,05926 volume=0,126
+RC152 teste 7 Lights pico=0,05540 volume=0,126
+RC152 teste 8 Climax pico=0,11483 volume=0,280
+RC152 teste 9 Ending pico=0,13015 volume=0,280
+RC152 teste 10 Silence pico=0,00000 volume=0,000
+RC152 teste 11 Day pico=0,01699 volume=0,053
+RC152 teste 13 Day pico=0,09937 volume=0,280
+RC156 efeito Wake pico=0,019826 mixer=Efeitos
+RC156 efeito Wire pico=0,015660 mixer=Efeitos
+RC156 efeito Bell pico=0,282818 mixer=Efeitos
+RC156 efeito Wood pico=0,206589 mixer=Efeitos
+RC156 efeito Leaves pico=0,034343 mixer=Efeitos
+RC156 efeito Wick pico=0,016789 mixer=Efeitos
+RC156 efeito Static pico=0,011281 mixer=Efeitos
+RC156 efeito Cricket pico=0,019024 mixer=Efeitos
+RC156 efeito Grass pico=0,075307 mixer=Efeitos
+RC156 efeito Creak pico=0,064083 mixer=Efeitos
+RC156 efeito Step pico=0,145962 mixer=Efeitos
+RC156 efeito Splash pico=0,047388 mixer=Efeitos
+RC156 efeito Drip pico=0,174681 mixer=Efeitos
+RC156 efeito Paddle pico=0,204771 mixer=Efeitos
+RC157 igarapé após interrupção, distância=2,8, pico=0,055547, volume=0,400
+RC151 saída 0, medições fora da faixa 0
+
+=== RC157-final.log ===
+RC157 copa podada junto ao posto (-6.00, 4.21, 103.87)
+RC149 audit: 32726 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC157 Game View 1920x1080 perto=0,068 FOV=60
+RC157 pista 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC157 pista 1 (-46.75, 0.92, -13.30) Anotação do pescador
+RC157 pista 2 (13.90, 1.59, -67.20) Registro do rádio
+RC157 pista 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC157 pista 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC157 pista 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC157 pista 6 (-49.87, 0.42, -32.65) Relato do cais
+RC157 pista 7 (-13.90, 1.59, -62.81) Última anotação
+RC157 pista 8 (-11.31, 0.94, 116.00) Registro do posto
+RC157 pista 9 (13.32, 0.94, 116.00) Carta do comércio
+RC157 pista 10 (0.68, 0.94, 184.00) Caderno da capela
+RC157 pista 11 (-19.00, 0.94, 133.31) Bilhete de família
+RC157 pista 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC157 pista 13 (240.26, 0.92, 36.20) Registro da clareira
+RC157 pista 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC157 pista 15 (-6.49, 0.92, 114.00) Rascunho do relatório
+RC157 lanterna True 25,56672 (188.50, 1.68, 8.00) 60,0
+RC157 lanterna (188.50, 1.68, 8.00) (1.00, -0.04, 0.00)
+RC157 retorno de luz, câmera, ouvinte e quatro objetos OK
+RC157 percurso rua 1920x1080, 451 quadros, 45,0 FPS, p95=27,2 ms, 1015 MiB, foco=False AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 percurso mata 1920x1080, 855 quadros, 85,4 FPS, p95=14,9 ms, 1014 MiB, foco=False AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 percurso ponte à noite 1920x1080, 1012 quadros, 101,2 FPS, p95=12,3 ms, 1015 MiB, foco=False AMD Ryzen 5 4600G with Radeon Graphics NVIDIA GeForce RTX 3050
+RC157 oito perguntas e respostas extras OK
+RC157 saída 0
+
+=== RC157-campaign.log ===
+RC149 audit: 32726 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC149: entrada e saída da introdução e oito limiares de capítulo aprovados.
+RC149: checkpoint gravado e posição restaurada no distrito norte com chave isolada.
+RC150 configurações dos 3 filtros aprovadas
+RC150 migração, 16 coletas fora de ordem, duplicatas, persistência e 8 capítulos aprovados
+RC149: 24 arcos de porta testados em intervalos de 3 graus.
+RC149 Play Mode: menu, retomada, lanterna ligada e abrir/fechar diálogo aprovados.
+RC157 verificados 27 planos, 4 objetos em movimento, Bento, luzes, saída e estados da lanterna
+RC154 introdução, campanha ordenada 16/16, 8 capítulos, epílogo, 16 inícios alternativos e diálogos do elenco aprovados
+RC154 travessia de 28 s e retorno aprovados. Deslocamentos Nilo Pires 5,84 | Raimundo 6,43 | Dona Celina 2,11 | Francisca 0,01 | Joana Sales 2,15 | Luzia 3,13 | Antonio 3,33 | Seu Bento 0,00
+RC154 rotinas dia Nilo Pires 5,71 | Raimundo 6,30 | Dona Celina 8,93 | Francisca 19,55 | Joana Sales 2,01 | Luzia 2,99 | Antonio 4,59 | Seu Bento 4,87 • Caminhando, Indo à venda, Pescando, Aguardando na rua, Observando a rua, Separando encomendas, Conferindo a bússola, Conferindo o caminho, Conversando com Raimundo, Conversando com Dona Celina, Cuidando da varanda, Voltando, Descansando, Buscando mantimentos, Verificando o rádio
+RC154 rotinas noite Nilo Pires 17,45 | Raimundo 3,19 | Dona Celina 5,26 | Francisca 2,20 | Joana Sales 5,05 | Luzia 2,48 | Antonio 6,21 | Seu Bento 2,92 • Voltando, Descansando, Pescando, Conferindo o caminho, Sentada, Escutando o sinal, Observando o rio, Voltando para casa, Ronda noturna, À porta de casa

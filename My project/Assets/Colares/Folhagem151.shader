@@ -11,7 +11,11 @@ Shader "Colares/Folhagem151"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_instancing
+            #pragma target 3.5
             #pragma multi_compile_fog
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
@@ -46,6 +50,25 @@ Shader "Colares/Folhagem151"
                 float stripes=frac((i.uv.y-.09*abs(i.uv.x-.5))*17);
                 half3 pigment=_BaseColor.rgb*(.72+.37*i.uv.y+.16*step(.75,stripes)+.65*rib);
                 half3 col=pigment*(SampleSH(float3(0,1,0))+.5*sun.color*(.18+abs(dot(normal,sun.direction))));
+                // Illuminate nearby leaves with the actual torch, lanterns and apparitions.
+                #if defined(_ADDITIONAL_LIGHTS) || USE_CLUSTER_LIGHT_LOOP
+                float3 d = i.world - _WorldSpaceCameraPos;
+                float distance2 = dot(d,d);
+                UNITY_BRANCH if(distance2 < 1024.0)
+                {
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = i.world;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.p);
+                    half3 local = 0;
+                    uint count = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(count)
+                        Light lamp = GetAdditionalLight(lightIndex,i.world,half4(1,1,1,1));
+                        half scatter = .27 + .73 * abs(dot(normal,lamp.direction));
+                        local += lamp.color * (scatter * lamp.distanceAttenuation * lamp.shadowAttenuation);
+                    LIGHT_LOOP_END
+                    col += pigment * min(local, 3.0) * (1-smoothstep(540,1024,distance2));
+                }
+                #endif
                 float2 shadow=(i.world.xz-_ColaresShadow.xz)*float2(.34,.119);
                 col*=1-.81*_ColaresShadow.w*(1-smoothstep(.12,1,dot(shadow,shadow)));
                 return half4(MixFog(col,i.fog),1);

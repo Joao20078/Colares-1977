@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
+
 namespace Colares {
 public sealed class VillageDialogue10 : MonoBehaviour {
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -9,16 +9,39 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  VillageResident10 nearest;
  string[] lines, mainLines;
  int page;
- float reveal;
+ int residentId;
+ Investigation11 book;
+ bool extraQuestion,recordMargin;
+ string[] topics;
+ void Questions(){
+  var notes=Objectives1201.Margins;
+  extraQuestion=residentId>=0&&residentId<notes.Length&&
+   (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
+   (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
+  topics=extraQuestion
+   ?new[]{question,followup,"Pode me contar mais um detalhe?",notes[residentId].prompt,"Até logo."}
+   :new[]{question,followup,"Pode me contar mais um detalhe?","Até logo."};
+  if(extraQuestion&&Objectives1201.Annotated(residentId))visitedTopics|=1<<3;
+  choosing=true;
+  choice=extraQuestion&&(visitedTopics&8)==0?3:(visitedTopics&1)==0?0:(visitedTopics&2)==0?1:(visitedTopics&4)==0?2:topics.Length-1;
+ }
+ void SelectTopic(int index){
+  if(index==topics.Length-1){Close();return;}
+  visitedTopics|=1<<index;choosing=false;
+  secondTopic=index!=0;recordMargin=index==3;
+  lines=secondTopic?new[]{recordMargin?Objectives1201.Margins[residentId].answer:index==1?followupAnswer:contextAnswer}:mainLines;
+  page=secondTopic?0:1;
+ }
  bool choosing;
  int choice;
  public static int ClosedFrame {get;private set;}=-1;
  void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=false;}
- void OnDisable(){Close();if(overlay)overlay.gameObject.SetActive(false);}
+ void OnDisable(){Close();}
  string question="O que você viu?",followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
- page=0;reveal=1;choosing=false;choice=0;secondTopic=false;
+ page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
+ residentId=Objectives1201.ResidentIndex(n.residentName);
  followup="O que ainda não sabemos?";followupAnswer="Não tenho certeza. Registre apenas o que foi observado.";
  var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=PlayerPrefs.GetInt(key,0)>0;visitedTopics=0;
  string intro="Boa noite. O que deseja saber?",detail="É tudo o que consigo lembrar.",later="Continue anotando os relatos.";
@@ -66,7 +89,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  }
  if(progress<2&&n.residentName=="Dona Celina")intro="Tire a poeira da viagem, seu Miguel. O café acabou de coar.";
  if(progress>3&&Objectives1201.ResidentIndex(n.residentName)==4)intro="Depois que escurece, até quem conhece o caminho erra a volta.";
- if(returningVisit)intro="Você voltou, Miguel. O que mais precisa esclarecer?";
+ book=inv;
+ if(returningVisit&&residentId>=0&&residentId<Objectives1201.Margins.Length)
+  intro=Objectives1201.Margins[residentId].greeting;
  if(n.residentName=="Dona Celina"){
   bool window=(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0;
   detail=window?"Passou pela sua janela também? Pois eu só ouvi o chiado do rádio. Quando olhei, já tinha passado.":"Fique junto da janela da frente um instante. Antes da luz, até a cigarra se cala.";
@@ -93,52 +118,69 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(Speaking){
  if(lines==null||lines.Length==0){Close();return;}page=Mathf.Clamp(page,0,lines.Length-1);
  if(Vector3.Distance(cam.transform.position,Speaking.transform.position)>4.5f||k!=null&&k.escapeKey.wasPressedThisFrame){Close();return;}
- if(choosing){if(k!=null){if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)choice=(choice+(k.upArrowKey.wasPressedThisFrame?3:1))%4;if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame){if(choice==3){Close();return;}choosing=false;visitedTopics|=1<<choice;if(choice==1||choice==2){secondTopic=true;lines=new[]{choice==1?followupAnswer:contextAnswer};page=0;}else{secondTopic=false;lines=mainLines;page=1;}reveal=0;}}return;}
- reveal+=Time.deltaTime*38;
- if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)){if(page==0&&!secondTopic){choosing=true;}else if(AdvancePage()){if(!secondTopic){page=0;choosing=true;choice=1;}else {page=0;choosing=true;choice=3;}}else reveal=0;}return;
+ if(choosing){
+  if(k==null)return;
+  if(k.upArrowKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)
+   choice=(choice+(k.upArrowKey.wasPressedThisFrame?topics.Length-1:1))%topics.Length;
+  if(k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame)SelectTopic(choice);
+  return;
+ }
+ if(k!=null&&(k.eKey.wasPressedThisFrame||k.fKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame)){
+  if(page==0&&!secondTopic||AdvancePage()){page=0;Questions();}
+ }
+ return;
  }
  nearest=InteractionFocus120.Target() as VillageResident10;
 
  if(nearest&&k!=null&&(k.fKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame))Open(nearest);
  }
- bool AdvancePage(){if(!secondTopic&&page==1&&Speaking){Objectives1201.Record(Speaking.residentName);PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();}return ++page>=lines.Length;}
- public static bool VisibleConversation=>Speaking!=null; Canvas overlay; Text speech,answers,hint; Image backdrop; Font uiFont;
- Text MakeText(string name,Vector2 min,Vector2 max,int size,Color color){
- var g=new GameObject(name,typeof(RectTransform),typeof(Text));g.transform.SetParent(overlay.transform,false);
- var rt=(RectTransform)g.transform;rt.anchorMin=min;rt.anchorMax=max;rt.offsetMin=Vector2.zero;rt.offsetMax=Vector2.zero;
- var t=g.GetComponent<Text>();t.font=uiFont;t.fontSize=size;t.fontStyle=FontStyle.Bold;t.color=color;t.alignment=TextAnchor.UpperLeft;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Overflow;t.raycastTarget=false;
- var outline=g.AddComponent<Outline>();outline.effectColor=new Color(0,0,0,.95f);outline.effectDistance=new Vector2(2,-2);return t;
+ bool AdvancePage(){
+  if(!secondTopic&&page==1&&Speaking){
+   Objectives1201.Record(Speaking.residentName);
+   PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
+  }
+  if(recordMargin&&Speaking){Objectives1201.Annotate(residentId);recordMargin=false;}
+  return ++page>=lines.Length;
  }
+ public static bool VisibleConversation=>Speaking!=null;
  void OnGUI(){
- if(!Speaking||Time.timeScale<=0||lines==null||lines.Length==0)return;
- int depth=GUI.depth;GUI.depth=-32000;var old=GUI.color;
- int size=Mathf.Clamp(Screen.height/40,15,23);var st=RetroPrompt143.Style(size,new Color(.96f,.92f,.81f));st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
- float w=Mathf.Min(820,Screen.width*.84f),x=(Screen.width-w)/2,y=Screen.height*(choosing?.41f:.59f);
- string body=Speaking.residentName+"  •  "+lines[Mathf.Clamp(page,0,lines.Length-1)];float h=Mathf.Max(size+12,st.CalcHeight(new GUIContent(body),w-20)+12);
- GUI.color=new Color(0,0,0,.86f);GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(x+10,y,w-20,h),body,st);y+=h+6;
- if(choosing){string[] opts={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++){float rh=Mathf.Max(size+9,st.CalcHeight(new GUIContent("■ "+opts[j]),w-20)+6);GUI.color=j==choice?new Color(.24f,.19f,.10f,.95f):new Color(.02f,.04f,.035f,.88f);GUI.DrawTexture(new Rect(x,y,w,rh),Texture2D.whiteTexture);GUI.color=old;st.normal.textColor=j==choice?new Color(1,.85f,.35f):new Color(.96f,.92f,.81f);GUI.Label(new Rect(x+10,y,w-20,rh),(j==choice?"■ ":"  ")+opts[j],st);y+=rh+2;}}
- RetroPrompt143.Draw("E",choosing?"Confirmar | Esc: sair":"Continuar | Esc: sair");GUI.color=old;GUI.depth=depth;
- }
- void EnsureOverlay(){
- if(overlay)return;
- var g=new GameObject("RC1437 Dialogue Overlay",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler));g.transform.SetParent(transform,false);
- overlay=g.GetComponent<Canvas>();overlay.renderMode=RenderMode.ScreenSpaceOverlay;overlay.sortingOrder=32000;
- var scaler=g.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=.5f;
- uiFont=Font.CreateDynamicFontFromOSFont(new[]{"Consolas","Courier New","Arial"},28);if(!uiFont)uiFont=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
- speech=MakeText("Speech",new Vector2(.14f,.29f),new Vector2(.88f,.52f),30,new Color(.98f,.96f,.89f));
- answers=MakeText("Answers",new Vector2(.14f,.07f),new Vector2(.9f,.29f),23,new Color(.94f,.85f,.66f));
- hint=MakeText("Hint",new Vector2(.035f,.015f),new Vector2(.95f,.07f),20,Color.white);
- }
- void LateUpdate(){
- try{
- EnsureOverlay();bool show=Time.timeScale>0&&!Speaking&&nearest&&!InteractionFocus120.Blocked();overlay.gameObject.SetActive(show);if(!show)return;
- speech.text="";answers.text="";hint.text="";
- if(!Speaking){hint.text="[ E ]  Conversar com "+nearest.residentName;return;}
- if(lines==null||lines.Length==0){Close();return;}page=Mathf.Clamp(page,0,lines.Length-1);
- string line=lines[page]??"";speech.text=line;
- if(choosing){string[] options={question,followup,"Pode esclarecer mais um detalhe?","Até logo."};for(int j=0;j<4;j++)answers.text+=(j==choice?"■ ":"   ")+options[j]+"\n";hint.text="[ ↑ ↓ ] Escolher    [ E ] Confirmar    [ Esc ] Sair";}
- else hint.text="[ E ] Continuar    [ Esc ] Sair";
- }catch(System.Exception ex){Debug.LogException(ex);Close();if(overlay)overlay.gameObject.SetActive(false);}
+  if(Time.timeScale<=0)return;
+  if(!Speaking){
+   if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw("E","Conversar com "+nearest.residentName);
+   return;
+  }
+  if(lines==null||lines.Length==0)return;
+  int depth=GUI.depth;GUI.depth=-32000;
+  int size=Mathf.Clamp(Screen.height/41,13,23);
+  Color paper=new(.96f,.92f,.81f),amber=new(1,.77f,.37f),faded=new(.67f,.68f,.6f);
+  float width=Mathf.Min(780,Screen.width*.87f),x=(Screen.width-width)*.5f;
+  var st=RetroPrompt143.Style(size,paper);st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
+  var small=RetroPrompt143.Style(Mathf.RoundToInt(size*.8f),amber);small.alignment=TextAnchor.MiddleLeft;
+  string text=mainLines[0];
+  if(!choosing)text=lines[Mathf.Clamp(page,0,lines.Length-1)];
+  float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(new GUIContent(body),width-48)+8);
+  float h=Measure(text),rows=0;
+  if(choosing)foreach(var topic in topics)rows+=Measure(topic)+2;
+  float header=size+12,foot=size+10;
+  float height=header+h+rows+foot+8;
+  float y=Mathf.Max(4,Screen.height*.93f-height);
+  RetroPrompt143.Ink(new Rect(x,y,width,height),new(.025f,.045f,.043f,.94f));
+  RetroPrompt143.Ink(new Rect(x,y,3,height),new(.71f,.47f,.24f));
+  GUI.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
+  y+=header;
+  GUI.Label(new Rect(x+16,y,width-32,h),text,st);
+  y+=h+4;
+  if(choosing)for(int j=0;j<topics.Length;j++){
+   bool current=j==choice,read=(visitedTopics&(1<<j))!=0;
+   float rh=Measure(topics[j]);
+   if(current)RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
+   st.normal.textColor=current?amber:read?faded:paper;
+   GUI.Label(new Rect(x+17,y,21,rh),current?">":read?"·":"",st);
+   GUI.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
+   y+=rh+2;
+  }
+  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     E   Perguntar     Esc   Sair":"E   Continuar     Esc   Sair",small);
+  GUI.depth=depth;
  }
 }
 }

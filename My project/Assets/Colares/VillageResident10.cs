@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class VillageResident10 : MonoBehaviour {
  public string residentName;
+ internal bool Recounting;
+ internal float Glance;
  public Transform residence;
  public string trade;
  public string address;
@@ -22,6 +24,32 @@ public sealed class VillageResident10 : MonoBehaviour {
  static readonly string[] Jobs={"Pescando","Cuidando da varanda","Verificando o rádio","Observando a rua","Conferindo o caminho","Buscando mantimentos","Separando encomendas","Conferindo a bússola"};
  static readonly string[] Reactions={"Recolhendo a linha","Protegendo os olhos","Escutando o sinal","Procurando a origem","Apontando para a mata","Chamando os vizinhos","Protegendo a mercadoria","Marcando a direção"};
  bool wasNight,market,meeting;
+ internal bool OnAlert {get;private set;}
+ internal Vector3 AlertPoint {get;private set;}
+ internal bool SocialTurn=>partner&&((Mathf.FloorToInt(Time.time*.53f)&1)==0)==(personality<partner.personality);
+ float takeNotice,holdBreath;
+ // A fisherman watches the river, a radio operator follows static, and a neighbour can
+ // notice the other people looking up. Stagger both the interruption and the return.
+ void Listen(){
+  bool campaign=CinematicAtmosphere133.Visible||phenomena&&phenomena.SignalActive&&phenomena.apparition;
+  bool nearby=AnomalyDirector.Active&&(AnomalyDirector.Point-transform.position).sqrMagnitude<36*36;
+  bool hears=nearby&&(
+   (personality==2||personality==6)&&AnomalyDirector.Noise>.15f||
+   (personality==0||personality==4)&&AnomalyDirector.Current==3||
+   AnomalyDirector.Hush>(personality==1||personality==5?.55f:.88f));
+  bool stimulus=campaign||nearby&&AnomalyDirector.Witness||hears;
+  if(stimulus){
+   if(!wasSignal)takeNotice=Time.time+.14f+Mathf.Repeat(personality*.58f,1.26f);
+   if(Time.time>=takeNotice){
+    AlertPoint=campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
+    holdBreath=Time.time+.32f+.18f*personality;
+   }
+  }
+  wasSignal=stimulus;
+  bool alert=Time.time<holdBreath;
+  if(alert&&!OnAlert){wait=Mathf.Max(wait,Random.Range(2f,5f));avoidanceTime=0;}
+  OnAlert=alert;
+ }
  Transform porch;
  // Keep the doorstep clear. These three residents live along the east side of the street.
  void LocatePorch(){
@@ -67,9 +95,11 @@ public sealed class VillageResident10 : MonoBehaviour {
  }
  void Update(){
   if(Time.timeScale<=0)return;
+  if(Recounting){Pose(0);return;}
   var cam=InteractionFocus120.View();
   bool speaking=VillageDialogue10.Speaking==this;float distance=cam?Vector3.Distance(cam.transform.position,transform.position):float.PositiveInfinity;bool near=speaking||distance<1.5f;if(!attentive&&distance<3.2f&&cam){var direction=cam.transform.position-transform.position;direction.y=0;if(direction.sqrMagnitude>.01f&&Clear(direction.normalized,Mathf.Max(.1f,distance-.65f))){attentive=true;attentionUntil=Time.time+2.5f+personality*.25f;}}if(distance>4.2f)attentive=false;bool noticing=attentive&&Time.time<attentionUntil;
-  bool signal=phenomena&&phenomena.SignalActive||CinematicAtmosphere133.Visible||AnomalyDirector.Witness&&Vector3.Distance(transform.position,AnomalyDirector.Point)<36;
+  Listen();
+  bool signal=OnAlert;
   bool night=weather&&weather.Daylight<.26f;
   bool rain=weather&&weather.intensity>.7f;
   if(wasNight!=night){
@@ -80,8 +110,13 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(near||noticing||signal||rain||StoryEvents1211.Active){if(partner&&partner.partner==this){partner.partner=null;partner.socialTime=0;}partner=null;socialTime=0;}
   if(StoryEvents1211.Active&&!near&&!signal){RoutineState="Atento ao ambiente";Pose(0);return;}
   if(!near&&!noticing&&!signal&&!rain){if(partner&&socialTime>0&&Vector3.Distance(transform.position,partner.transform.position)<3){socialTime-=Time.deltaTime;RoutineState="Conversando com "+partner.residentName;var face=partner.transform.position-transform.position;face.y=0;if(face.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(face),Time.deltaTime*3);Pose(0);return;}partner=null;if(socialCooldown<=0||meeting&&returning&&wait>0){socialCooldown=Random.Range(25f,50f);foreach(var other in neighbors){if(!other||other==this||other.partner||other.socialCooldown>0&&!other.meeting||VillageDialogue10.Speaking==other)continue;var d=other.transform.position-transform.position;d.y=0;if(d.magnitude<1.2f||d.magnitude>2.6f||!Clear(d.normalized,Mathf.Max(.1f,d.magnitude-.5f)))continue;meeting=other.meeting=false;partner=other;other.partner=this;socialTime=other.socialTime=Random.Range(4f,8f);other.socialCooldown=40;break;}}}
-  if(signal&&!wasSignal){wait=Mathf.Max(wait,Random.Range(2f,5f));avoidanceTime=0;}wasSignal=signal;
-  if(signal&&!near){RoutineState=Reactions[personality];if(CinematicAtmosphere133.Visible||phenomena&&phenomena.apparition){var look=(AnomalyDirector.Witness?AnomalyDirector.Point:CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position)-transform.position;look.y=0;if(look.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(look),Time.deltaTime*2);}Pose(0);return;}
+  if(signal&&!speaking){
+   RoutineState=Reactions[personality];
+   var look=AlertPoint-transform.position;look.y=0;
+   if(look.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(look),Time.deltaTime*2);
+   Pose(0);return;
+  }
+  // Resume the interrupted routine after looking away.
   if(near||noticing||wait>0||speed<=.05f){RoutineState=speaking?"Conversando":near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){
    transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(personality==0?Vector3.forward:Vector3.back),Time.deltaTime*3);
   }else if(!near&&!noticing&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if((near||noticing)&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
@@ -91,7 +126,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   Vector3 delta=target-transform.position;delta.y=0;
   if(delta.magnitude<(personality==5?.055f:.15f)){
    if(rain)returning=false;
-   else {visits++;returning=!returning;}
+   else {if(returning&&!night)visits++;returning=!returning;}
    hasRoutineTarget=false;SelectActivity(night);
    wait=rain?Random.Range(8f,18f):night?(porch&&returning?Random.Range(17f,24f):Random.Range(8f,16f)):meeting&&returning?18:market&&returning?12:Random.Range(6f,14f)+personality*.6f;
    if(meeting&&returning)socialCooldown=0;

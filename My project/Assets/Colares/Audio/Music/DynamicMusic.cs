@@ -28,7 +28,8 @@ namespace Colares
         AtmosphericWeather26 weather;
         Phenomena12 signal;
         float duck = 1, rest, reading, exploreTime;
-        bool wasEvent, ended, suspended;
+        bool wasEvent, ended, suspended, inForest, dusk;
+        Transform player;
         public Track Current { get; private set; }
         public float Duck => duck;
 
@@ -39,11 +40,14 @@ namespace Colares
             journal = FindAnyObjectByType<Investigation11>();
             weather = FindAnyObjectByType<AtmosphericWeather26>();
             signal = FindAnyObjectByType<Phenomena12>();
+            var reporter = FindAnyObjectByType<FoundationPlayer>();
+            if (reporter) player = reporter.transform;
             for (int i = 1; i < clips.Length; i++)
             {
                 string id = i.ToString("00");
                 clips[i] = Resources.Load<AudioClip>("ColaresOST/Finais/" + id);
-                if(!clips[i]&&i!=2&&i!=10)clips[i]=Resources.Load<AudioClip>("ColaresOST/Ilha/"+id);
+                if (!clips[i] || clips[i].samples == 0 || clips[i].loadState == AudioDataLoadState.Failed)
+                    clips[i] = Resources.Load<AudioClip>("ColaresOST/Ilha/" + id);
                 if (!clips[i] || clips[i].samples == 0 || clips[i].loadState == AudioDataLoadState.Failed)
                     clips[i] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + id);
                 if (!clips[i]) Debug.LogError("Faixa ausente " + id + " " + Titles[i]);
@@ -74,14 +78,32 @@ namespace Colares
             if (scene == 9) return quiet ? Track.Silence : Track.Suspense;
             if (incident) return Track.Incident;
             if (scene == 7) return Track.Climax;
+            if (scene == 2) return Track.Incident;
+            if (scene == 4) return Track.Investigation;
+            if (scene == 3 || scene == 5 || scene == 6) return Track.Suspense;
             if (study) return Track.Investigation;
             if (total >= 16) return Track.Ending;
-            if (total >= 14) return Track.Climax;
             if (quiet && scene < 0) return Track.Silence;
-            if (uneasy || scene == 2 || scene == 3 || scene == 5 || scene == 6)
-                return Track.Suspense;
-            if (scene == 4) return Track.Investigation;
+            if (total >= 14) return Track.Climax;
+            if (uneasy) return Track.Suspense;
             return daylight > .35f ? Track.Day : Track.Night;
+        }
+
+        // Keep the forest motif across small steps back and forth along the path.
+        // At the creek the close water and wood take over from the drone.
+        Track Landscape(Vector3 p, float daylight, Track fallback)
+        {
+            inForest = p.x > (inForest ? 24 : 31);
+            dusk = daylight < (dusk ? .42f : .32f);
+            if (inForest)
+            {
+                bool bridge = Mathf.Abs(p.x - 194.5f) < 8 && Mathf.Abs(p.z - 8) < 4;
+                bool darkroom = Mathf.Abs(p.x - 238) < 3 && Mathf.Abs(p.z - 35) < 3;
+                if (bridge) return Track.Silence;
+                return darkroom ? Track.Investigation : Track.Suspense;
+            }
+            if (fallback == Track.Suspense) return fallback;
+            return dusk ? Track.Night : Track.Day;
         }
 
         void LateUpdate()
@@ -121,18 +143,22 @@ namespace Colares
             }
             bool study = Notebook107.IsOpen || OptionalArchive68.IsOpen || FieldArchive134.IsOpen || reading > 0;
             bool uneasy = total >= 9 && exploreTime % 43 > 31;
-            var target = paused ? Current : Choose(main, scene, total, weather ? weather.Daylight : 0,
+            float daylight = weather ? weather.Daylight : 0;
+            var target = paused ? Current : Choose(main, scene, total, daylight,
                 light, incident, study, uneasy, rest > 0);
-            if(!main&&!paused&&scene<0&&!study&&!light&&!incident&&total<14){
-                if(AnomalyDirector.Hush>.56f)target=Track.Silence;
-                else if(rest<=0&&Camera.main&&Camera.main.transform.position.x>27)
-                    target=Track.Suspense;
+            if (!main && !paused && scene < 0 && !study && !light && !incident && total < 16)
+            {
+                if (AnomalyDirector.Hush > .56f) target = Track.Silence;
+                else if (rest <= 0 && total < 14 && player)
+                    target = Landscape(player.position, daylight, target);
             }
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
                 int slot = (int)target;
-                clips[slot] = Resources.Load<AudioClip>("ColaresOST/Provisorias/" + slot.ToString("00"));
+                var score = Resources.Load<AudioClip>("ColaresOST/Ilha/" + slot.ToString("00"));
+                clips[slot] = score && score.loadState != AudioDataLoadState.Failed && score.samples > 0 ?
+                    score : Resources.Load<AudioClip>("ColaresOST/Provisorias/" + slot.ToString("00"));
                 for (int i=0;i<2;i++) if(assigned[i]==target) assigned[i]=Track.Silence;
                 if (!clips[slot] || clips[slot].loadState==AudioDataLoadState.Failed){
                     Debug.LogError("Falha ao carregar música "+Titles[slot]);clips[slot]=null;
@@ -149,7 +175,10 @@ namespace Colares
             if (paused && duck <= 0)
             {
                 if (!suspended)
+                {
+                    ApplyLevels();
                     foreach (var source in decks) if (source.isPlaying) source.Pause();
+                }
                 suspended = true;
                 return;
             }

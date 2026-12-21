@@ -1,5 +1,13 @@
 # Estado
 
+## RC157.0 — Ultimate Amazon
+
+O trabalho parte da RC156.0 (`b622adf`) na branch `codex/world-narrative-reconstruction`. Abra a cena integrada `My project/Assets/Scenes/Colares_RC149.unity`. Ela já contém as alterações. Não é preciso executar geradores.
+
+Há 16 pistas de campanha e oito registros opcionais. Na cabana, no rádio e na máquina de escrever, use E para examinar. J abre o arquivo e N dá acesso aos depoimentos no caderno. O menu preserva exploração livre, filtros e áudio independente.
+
+[Validação no Editor](My%20project/QA/RC157.md) · [Comparar 51 enquadramentos](My%20project/QA/Screenshots/UltimateAmazon/Comparison/index.html)
+
 ## RC156.0 — The Living Island
 
 A cena integrada continua em `My project/Assets/Scenes/Colares_RC149.unity`. A partir da RC155 (`f4eaa1d4`), o percurso da venda à peixaria liga duas descobertas opcionais à história de Joana. Há oito moradores, cinco documentos complementares e 24 ocorrências ficcionais além da campanha. A estiva, as casas, os acessórios das canoas e a mata já estão salvos na cena.

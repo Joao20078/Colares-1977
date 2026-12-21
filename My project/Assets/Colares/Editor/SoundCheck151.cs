@@ -11,7 +11,8 @@ namespace Colares.EditorTools
     public static class SoundCheck151
     {
         static bool Before=>Array.IndexOf(Environment.GetCommandLineArgs(),"-rc155Before")>=0;
-        const string Root="QA/Screenshots/TheLivingIsland/";
+        static bool FieldSession=>Array.IndexOf(Environment.GetCommandLineArgs(),"-ultimate157")>=0;
+        static string Root=>FieldSession?"QA/Screenshots/UltimateAmazon/Field/":"QA/Screenshots/TheLivingIsland/";
         static string Folder=>Root+(Before?"Before/":"After/");
         static bool WithUI=>Array.IndexOf(Environment.GetCommandLineArgs(),"-islandUI")>=0;
         static int uiFrame,uiStage,previousFrame;
@@ -92,7 +93,8 @@ namespace Colares.EditorTools
             var shader=AssetDatabase.LoadAssetAtPath<Shader>("Assets/Colares/Resources/ColaresHalo.shader");
             if(!shader||!shader.isSupported||ShaderUtil.ShaderHasError(shader))
                 throw new InvalidDataException(!shader?"Shader ausente":string.Join(" | ",ShaderUtil.GetShaderMessages(shader).Select(m=>m.message)));
-            Reconstruction150.Audit();
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-register157")>=0)Village151.Register157();
+            else Reconstruction150.Audit();
             var residents=Object.FindObjectsByType<VillageResident10>();
             Directory.CreateDirectory(Folder);
             if(Before&&GameObject.Find("Encomendas 156"))
@@ -324,8 +326,23 @@ namespace Colares.EditorTools
                 Pick(4,study:true)!=Track.Investigation || Pick(3,incident:true)!=Track.Incident ||
                 Pick(9,light:true,study:true)!=Track.Lights || Pick(14)!=Track.Climax ||
                 Pick(0,scene:9)!=Track.Suspense||Pick(0,scene:9,light:true)!=Track.Lights||Pick(0,scene:9,quiet:true)!=Track.Silence||
-                Pick(16)!=Track.Ending || Pick(5,quiet:true)!=Track.Silence)
+                Pick(16)!=Track.Ending || Pick(5,quiet:true)!=Track.Silence ||
+                Pick(15,quiet:true)!=Track.Silence || Pick(4,2,study:true)!=Track.Incident ||
+                Pick(12,6,study:true)!=Track.Suspense)
                 throw new InvalidDataException("Seleção de música");
+            if(!Before){
+                var methodArea=typeof(DynamicMusic).GetMethod("Landscape",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+                var area=(Func<Vector3,float,Track,Track>)methodArea.CreateDelegate(typeof(Func<Vector3,float,Track,Track>),director);
+                if(area(Vector3.zero,1,Track.Day)!=Track.Day||
+                   area(new(35,1,8),1,Track.Day)!=Track.Suspense||
+                   area(new(27,1,8),1,Track.Day)!=Track.Suspense||
+                   area(new(194,1,8),0,Track.Night)!=Track.Silence||
+                   area(new(238,1,35),0,Track.Night)!=Track.Investigation||
+                   area(Vector3.zero,.38f,Track.Day)!=Track.Night||
+                   area(Vector3.zero,.46f,Track.Day)!=Track.Day)
+                    throw new InvalidDataException("Música da mata, igarapé e cabana");
+                Debug.Log("RC157 transições da mata, ponte, cabana e amanhecer aprovadas");
+            }
             CheckStoredLevels();
             director.enabled=false;
             players=director.GetComponentsInChildren<AudioSource>().Where(s=>s.name.StartsWith("Música ")).ToArray();
@@ -371,7 +388,7 @@ namespace Colares.EditorTools
                 float expected=.28f*(talk?.19f:important?.45f:1);
                 if(Mathf.Abs(source.volume-expected)>.002f)throw new InvalidDataException("Atenuação "+cue);
             }
-            if(!Before&&cue!=Track.Silence&&cue!=Track.Arrival&&cue!=Track.Ending&&
+            if(!Before&&cue!=Track.Silence&&
                 source.clip!=(Resources.Load<AudioClip>("ColaresOST/Finais/"+((int)cue).ToString("00"))??
                                  Resources.Load<AudioClip>("ColaresOST/Ilha/"+((int)cue).ToString("00"))))
                 throw new InvalidDataException("Trilha diferente da partitura "+cue);
@@ -387,7 +404,8 @@ namespace Colares.EditorTools
             AmbientSound130.Cue.Wake,AmbientSound130.Cue.Wire,AmbientSound130.Cue.Bell,
             AmbientSound130.Cue.Wood,AmbientSound130.Cue.Leaves,AmbientSound130.Cue.Wick,
             AmbientSound130.Cue.Static,AmbientSound130.Cue.Cricket,AmbientSound130.Cue.Grass,
-            AmbientSound130.Cue.Creak,AmbientSound130.Cue.Step,AmbientSound130.Cue.Splash
+            AmbientSound130.Cue.Creak,AmbientSound130.Cue.Step,AmbientSound130.Cue.Splash,
+            AmbientSound130.Cue.Drip,AmbientSound130.Cue.Paddle
         };
         static int effectIndex;
         static AudioSource effect;
@@ -404,11 +422,34 @@ namespace Colares.EditorTools
             }
             effect.GetOutputData(buffer,0);
             foreach(float x in buffer)strongest=Mathf.Max(strongest,Mathf.Abs(x));
-            if(now-effectStart<.17)return;
+            if(now-effectStart<.17 || strongest<.000001f&&now-effectStart<.8)return;
             Debug.Log($"RC156 efeito {cue} pico={strongest:F6} mixer={effect.outputAudioMixerGroup.name}");
             if(strongest<.000001f)errors++;
             effect.Stop();effect=null;
-            if(++effectIndex==effects.Length)End(errors>0?1:0);
+            if(++effectIndex==effects.Length){
+                var actor=Object.FindAnyObjectByType<FoundationPlayer>();
+                var capsule=actor.GetComponent<CharacterController>();
+                capsule.enabled=false;
+                actor.transform.position=new Vector3(194.5f,1,8);
+                capsule.enabled=true;
+                effect=Object.FindObjectsByType<AudioSource>().Single(a=>a.name=="Igarapé");
+                // Deliberately interrupt the loop to exercise recovery while the listener is near.
+                effect.Stop();effectStart=now;strongest=0;phase=10;
+            }
+        }
+        static void VerifyCreek(double now){
+            if(effect.isPlaying&&!effect.isVirtual){
+                effect.GetOutputData(buffer,0);
+                foreach(float sample in buffer)strongest=Mathf.Max(strongest,Mathf.Abs(sample));
+            }
+            if(now-effectStart<2.5)return;
+            var ear=Object.FindObjectsByType<AudioListener>().Single(a=>a.isActiveAndEnabled);
+            float distance=Vector3.Distance(effect.transform.position,ear.transform.position);
+            Debug.Log($"RC157 igarapé após interrupção, distância={distance:F1}, pico={strongest:F6}, volume={effect.volume:F3}");
+            if(!effect.isPlaying || !effect.loop || effect.timeSamples<=0 || strongest<.00001f ||
+               effect.outputAudioMixerGroup.name!="Natureza" || distance>6 || effect.spatialBlend<.99f)
+                throw new InvalidDataException("Retomada do igarapé");
+            End(errors>0?1:0);
         }
 
         static void Encounters(Camera view,Action<string,Vector3,Vector3> shot){
@@ -432,12 +473,18 @@ namespace Colares.EditorTools
                 var entry=AnomalyDirector.Catalog[i];
                 int place=(int)entry.place;
                 var pos=positions[place];var axis=axes[place];
+                switch(i){
+                    case 24:pos=new(194.5f,1.75f,8);axis=new(0,-.075f,1);break;
+                    case 25:pos=new(0,1.65f,164);axis=new(0,.18f,1);break;
+                    case 26:pos=new(-65,1.75f,-32);axis=new(-1,.05f,-.24f);break;
+                    case 27:pos=new(1.2f,1.75f,102);axis=new(-.49f,.32f,1);break;
+                }
                 t.SetPositionAndRotation(pos,Quaternion.LookRotation(axis));
                 Invoke("Begin",i,view);
                 if(AnomalyDirector.Current!=i)throw new InvalidDataException("Ativação "+i);
                 Invoke("Paint",.29f);Invoke("Paint",.53f);
                 if(AnomalyDirector.Hush<=0||!float.IsFinite(AnomalyDirector.Point.x))throw new InvalidDataException("Envoltória "+i);
-                if(i==1||i==11||i==15||i==19)shot("evento-"+i,pos,pos+axis);
+                if(i==1||i==11||i==15||i==19||i>=24)shot("evento-"+i,pos,pos+axis);
                 Invoke("Cancel");
                 if(AnomalyDirector.Active||AnomalyDirector.Hush!=0||AnomalyDirector.Noise!=0)throw new InvalidDataException("Restauração "+i);
                 checkedEvents++;
@@ -453,6 +500,7 @@ namespace Colares.EditorTools
                 double now=EditorApplication.timeSinceStartup;
                 if(now-start>325)throw new TimeoutException();
                 if(!EditorApplication.isPlaying||Time.frameCount<1)return;
+                if(phase==10){VerifyCreek(now);return;}
                 if(phase==9){Effects(now);return;}
                 if(phase==8){MusicChecks(now);return;}
                 var menu=Object.FindAnyObjectByType<Menu16>();
@@ -468,7 +516,7 @@ namespace Colares.EditorTools
                 if(phase==3&&now>next-2&&cursors==null){
                     ambience=Object.FindObjectsByType<AudioSource>().Where(a=>a.clip&&
                         (a.name=="Forest"||a.name=="Wind"||a.name=="Canopy calls"||a.name=="River"||
-                         a.name=="Rain texture"||a.name=="Atmospheric tone"||a.clip.name=="Amarra de canoa")).ToArray();
+                         a.name=="Rain texture"||a.name=="Atmospheric tone"||a.name=="Igarapé"||a.clip.name=="Amarra de canoa")).ToArray();
                     cursors=ambience.Select(a=>a.timeSamples).ToArray();
                 }
 
@@ -505,7 +553,8 @@ namespace Colares.EditorTools
                 if(phase==3){
                     int advancing=ambience.Where((a,i)=>a&&a.isPlaying&&a.timeSamples!=cursors[i]).Count();
                     Debug.Log($"RC155 cursores de áudio em avanço {advancing}/{ambience.Length} "+string.Join(", ",ambience.Select(a=>a.name)));
-                    if(advancing!=9||ambience.Length!=9)errors++;
+                    int expected=Before?9:10;
+                    if(advancing!=expected||ambience.Length!=expected)errors++;
                     if(Array.IndexOf(Environment.GetCommandLineArgs(),"-colaresViews")>=0){Views();}
                     positionBeforePause=test.timeSamples;menu.SendMessage("Pause");next=EditorApplication.timeSinceStartup+5;}
                 if(phase==4){

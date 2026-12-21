@@ -417,8 +417,16 @@ namespace Colares.EditorTools
                     if(stage==1 && Time.frameCount>12)
                     {
                         var interaction=Object.FindFirstObjectByType<Interaction17>();
-                        if(!interaction || !interaction.flashlight || !interaction.flashlight.enabled)
-                            throw new InvalidDataException("Lanterna");
+                        var cine=Object.FindAnyObjectByType<Cinematic15>();
+                        if(!interaction || !interaction.flashlight || !cine)
+                            throw new InvalidDataException("Lanterna ou câmera ausente");
+                        // With the story enabled the opening can start before this frame.
+                        if(cine.Playing){
+                            if(cine.ActiveSequence!=0 || interaction.flashlight.enabled)
+                                throw new InvalidDataException("Iluminação na introdução");
+                            cine.SendMessage("Finish");
+                        }
+                        if(!interaction.flashlight.enabled)throw new InvalidDataException("Lanterna");
                         var dialogue=Object.FindFirstObjectByType<VillageDialogue10>();
                         var resident=Object.FindFirstObjectByType<VillageResident10>();
                         dialogue.SendMessage("Open",resident);
@@ -445,7 +453,6 @@ namespace Colares.EditorTools
                             tested++;
                         }
                         if(blocked.Count>0)throw new InvalidDataException("Portas: "+string.Join(" | ",blocked));
-                        var cine=Object.FindFirstObjectByType<Cinematic15>();
                         if(!cine.Playing)cine.SendMessage("Begin",(object)0);
                         if(!cine.Playing)throw new InvalidDataException("Introdução");
                         cine.SendMessage("Finish");
@@ -549,7 +556,7 @@ namespace Colares.EditorTools
                     cine.SendMessage("AdvanceChapter");
                     int expected=count%2==0?count/2:-1;
                     if(cine.ActiveSequence!=expected)throw new InvalidDataException("Sequência "+count);
-                    if(cine.Playing)cine.SendMessage("Finish");
+                    if(cine.Playing)Reels157.CheckSequence(cine,expected);
                     if(!cine.gameplay.enabled||VillageDialogue10.Speaking)throw new InvalidDataException("Retomada "+count);
                     int id=inv.Suggestion();
                     if(count==16){

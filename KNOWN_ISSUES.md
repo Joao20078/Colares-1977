@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC157.0 — Ultimate Amazon
+
+A rua foi o trecho mais pesado do ensaio em movimento, com 45 FPS no Editor em 1080p. As janelas de amostragem duraram dez segundos por trecho. O foco da janela mudou entre rodadas. A meta de 60 FPS contínuos não foi alcançada.
+
+A validação usa avanço dirigido dos capítulos e dos encontros. Ainda faltam uma partida longa sem atalhos, revisão do áudio em fones e ensaios de cada casco em temporais. Enquadramentos de Bento podem variar conforme sua rotina. As músicas permanecem versões de trabalho. [Detalhes](My%20project/QA/RC157.md).
+
 ## RC156.0 — The Living Island
 
 O teste da campanha automatiza a coleta e as conversas. Ainda falta percorrer a pé todas as rotas com um salvamento antigo, inclusive na chuva. Os testes dirigidos de fenômenos cobrem a seleção, a apresentação e o encerramento. O espaçamento de cada encontro em sessões longas ainda precisa de avaliação.

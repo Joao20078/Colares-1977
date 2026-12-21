@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Cue=Colares.AmbientSound130.Cue;
 namespace Colares {
 public sealed class Cinematic15 : MonoBehaviour {
  public Investigation11 investigation;
  public Camera gameplay;
  public Vector3 villageCenter;
+ [SerializeField] Transform bellPull,dialIndex,hangingPrint,carriage;
  Camera cinematic;
+ Light bounce;
  StoryExpansion19 expansion;
  AudioListener cinematicListener;
  AudioListener listener;
@@ -13,7 +16,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool[] states;
  bool playing,originalCamera,originalListener;
  int next,sequence;
- float elapsed; Vector3 smoothLook; Vector3 smoothPosition; bool shotInitialized;
+ float elapsed;
  public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
  bool initialized;
  CanoeMotion25 boat;
@@ -43,10 +46,9 @@ public sealed class Cinematic15 : MonoBehaviour {
  public bool Playing=>playing;
  public int ActiveSequence=>playing?sequence:-1;
  public static int ClosedFrame {get;private set;}=-1;
- float duration=14; bool prologue; float prologueTime; readonly string[] opening={"Sou Miguel Almeida, jornalista. Esta é uma história de ficção.","Colares, Pará, 1977. Em Belém, ouvi histórias de luzes que passavam sobre a ilha.","As histórias eram diferentes. Algumas pessoas falavam de clarões sobre o rio. Outras diziam ter visto algo entre as árvores.","Na primeira folha do caderno, anotei duas perguntas. De onde viram a luz? O que ouviram antes?","Na primeira casa à esquerda, deixaram um bilhete para mim. É por ali que vou começar."};
+ float duration=14; bool prologue; float prologueTime;
  readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
- readonly string[] captions={"COLARES, PARÁ | 1977\nProcure o bilhete na cômoda do quarto. [N] Caderno   [F7] Destino","Os depoimentos apontam para algo sobre o rio.","Um ruído curto interrompe a transmissão.","Do trapiche, a margem oposta desaparece na névoa.","Os arquivos revelam relatos contraditórios.","A capela guarda novas perguntas.","Miguel segue os registros da floresta.","Miguel reúne as últimas evidências para preparar seu relatório.","O relatório foi concluído. A origem dos fenômenos permanece em aberto."};
  void Start(){
  if(!gameplay){var player=FindFirstObjectByType<FoundationPlayer>();if(player)gameplay=player.GetComponentInChildren<Camera>();}
  if(!gameplay){enabled=false;return;}
@@ -74,7 +76,15 @@ public sealed class Cinematic15 : MonoBehaviour {
      !OptionalArchive68.IsOpen&&!Notebook107.IsOpen&&(!expansion||!expansion.JournalOpen)))AdvanceChapter();
   return;
  }
- if(prologue){prologueTime+=Time.deltaTime;var keyboard=Keyboard.current;if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}if(prologueTime>=16f||prologueTime>.5f&&keyboard!=null&&keyboard.anyKey.wasPressedThisFrame){prologue=false;elapsed=0;}return;}
+ if(prologue){
+  prologueTime+=Time.deltaTime;Opening();
+  var keyboard=Keyboard.current;
+  if(keyboard!=null&&keyboard.escapeKey.wasPressedThisFrame){Finish();return;}
+  if(prologueTime>=IntroSeconds||prologueTime>.5f&&keyboard!=null&&keyboard.spaceKey.wasPressedThisFrame){
+   prologue=false;elapsed=0;EditShot();
+  }
+  return;
+ }
  var skip=Keyboard.current;if(skip!=null&&skip.escapeKey.wasPressedThisFrame){Finish();return;}
  elapsed+=Time.deltaTime;
  if(sequence==9){
@@ -84,45 +94,227 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   Crossing(elapsed/duration);return;
  }
- if(sequence==0){ArrivalShot();var input=Keyboard.current;if(elapsed>=duration||input!=null&&input.spaceKey.wasPressedThisFrame)Finish();return;}
- float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/duration));
- Vector3 center=villageCenter+new Vector3(0,0,sequence*9-15);
- Vector3 from=center+new Vector3(-16,8,-18),to=center+new Vector3(-9,4,-8);
- if(sequence==1||sequence==3){from=center+new Vector3(-25,6,-12);to=center+new Vector3(-38,4,0);}
- if(sequence==2){from=center+new Vector3(12,7,-14);to=center+new Vector3(19,4,-5);}
- if(sequence>=4){center=sequence==4?new Vector3(0,0,115):sequence==5?new Vector3(0,0,183):sequence==6?new Vector3(100,0,0):new Vector3(-12,0,115);from=center+new Vector3(-8,5,-12);to=center+new Vector3(-4,3,-6);}
- if(sequence==0){center=new Vector3(0,0,-55);from=new Vector3(-12,7,-78);to=new Vector3(-4,2.8f,-62);}
- if(sequence>=7){center=new Vector3(-45,0,-32);from=new Vector3(-25,5,-38);to=new Vector3(-38,8,-42);}
- if(sequence==0&&elapsed>duration*.5f){center=new Vector3(-48,0,-32);from=new Vector3(-36,4,-40);to=new Vector3(-45,3,-36);t=Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-duration*.5f)/(duration*.5f)));}else if(sequence==0)t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/(duration*.5f)));if(sequence==8){from=new Vector3(-38,4,-42);to=new Vector3(-24,10,-49);}
- Vector3 mid=(from+to)*.5f+new Vector3(1.8f,.7f,-1.2f);
- Vector3 desired=Vector3.Lerp(Vector3.Lerp(from,mid,t),Vector3.Lerp(mid,to,t),t);
- Vector3 look=center+new Vector3(sequence==1||sequence==3?-45:0,2.4f+Mathf.Sin(t*Mathf.PI)*.6f,5);
- if(!shotInitialized){smoothLook=look;smoothPosition=desired;shotInitialized=true;}else smoothLook=Vector3.Lerp(smoothLook,look,1-Mathf.Exp(-Time.deltaTime*4));
- var sight=desired-smoothLook;float distance=sight.magnitude;if(distance>.1f&&Physics.SphereCast(smoothLook,.18f,sight/distance,out RaycastHit obstruction,distance,~0,QueryTriggerInteraction.Ignore))desired=smoothLook+sight.normalized*Mathf.Max(.2f,obstruction.distance-.25f);smoothPosition=Vector3.Lerp(smoothPosition,desired,1-Mathf.Exp(-Time.deltaTime*6));if(Physics.Linecast(smoothLook,smoothPosition,out RaycastHit safeHit,~0,QueryTriggerInteraction.Ignore))smoothPosition=safeHit.point+(smoothLook-safeHit.point).normalized*.25f;cinematic.transform.position=smoothPosition;cinematic.fieldOfView=Mathf.Lerp(sequence==0?64:58,sequence==7?54:46,t);
- if((smoothLook-smoothPosition).sqrMagnitude>.01f)cinematic.transform.rotation=Quaternion.LookRotation(smoothLook-smoothPosition,Vector3.up);
- var k=Keyboard.current;if(elapsed>=duration||k!=null&&k.spaceKey.wasPressedThisFrame)Finish();
+ if(elapsed>=duration||skip!=null&&skip.spaceKey.wasPressedThisFrame){Finish();return;}
+ EditShot();
  }
- void ArrivalShot(){
- float half=duration*.5f;
- float motion=reporter?reporter.cameraMotion:0;
- if(elapsed<half){
- float t=Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/half));
- Vector3 pos=Vector3.Lerp(new Vector3(-86,2.1f,-42),new Vector3(-70,2.1f,-36),t);
- pos.y+=Mathf.Sin(elapsed*1.8f)*.065f*motion;
- cinematic.transform.position=pos;
- cinematic.transform.rotation=Quaternion.LookRotation(new Vector3(-58,1.65f,-32)-pos)*Quaternion.Euler(Mathf.Sin(elapsed*1.3f)*.5f*motion,0,Mathf.Sin(elapsed*1.1f)*.8f*motion);
- }else{
- float t=Mathf.SmoothStep(0,1,Mathf.Clamp01((elapsed-half)/half));
- Vector3 end=gameplay.transform.position;
- Vector3 start=new Vector3(-46,2.1f,-32);
- Vector3 pos=Vector3.Lerp(start,end,t);
- if(Physics.Linecast(start,pos,out RaycastHit hit,~0,QueryTriggerInteraction.Ignore))pos=hit.point-(pos-start).normalized*.3f;
- cinematic.transform.position=pos;
- Vector3 dir=end-start;dir.y=0;
- Quaternion facing=dir.sqrMagnitude>.01f?Quaternion.LookRotation(dir):gameplay.transform.rotation;
- cinematic.transform.rotation=Quaternion.Slerp(facing,gameplay.transform.rotation,t);
+ // The cut, its sound and the physical action all use the same local clock.
+ readonly struct Beat {
+  public readonly string text;
+  public readonly AmbientSound130.Cue cue;
+  public Beat(string line,AmbientSound130.Cue sound){text=line;cue=sound;}
  }
- cinematic.fieldOfView=gameplay.fieldOfView;
+ static readonly Beat[] reel={
+  new("O motor parou antes de a gente encostar.",Cue.Engine),
+  new("Do cais dava para ouvir uma colher batendo num copo.",Cue.Bell),
+  new("Primeira casa à esquerda. Deixaram um bilhete na cômoda.",Cue.Paper),
+
+  new("Bento puxou a rede e ficou com a mão no ar.",Cue.Creak),
+  new("“O senhor quer saber a cor. Eu lembro é do silêncio.”",Cue.Wake),
+  new("Quando perguntei de que lado vinha a luz, ele apontou para terra.",Cue.Leaves),
+
+  new("Raimundo tirou a mão do botão.",Cue.Switch),
+  new("O ponteiro correu sozinho até o fim da escala.",Cue.Static),
+  new("Na volta, ouvi três pancadas no meio do chiado.",Cue.Wire),
+
+  new("O clarão apareceu primeiro na água.",Cue.Wake),
+  new("",Cue.Signal),
+  new("Fiquei esperando o barulho do motor. Não veio.",Cue.Creak),
+
+  new("No posto, duas iniciais iguais em folhas diferentes.",Cue.Paper),
+  new("Anotei a data errada. Aquela era a manhã em que vieram pedir ajuda.",Cue.Wood),
+  new("A noite que me contaram ainda não tinha data.",Cue.Paper),
+
+  new("Luzia jurou que tinha prendido a corda.",Cue.Wick),
+  new("",Cue.Bell),
+  new("Lá fora, as bandeirinhas estavam paradas.",Cue.Wire),
+
+  new("Uma tábua cedeu um pouco debaixo do meu pé.",Cue.Creak),
+  new("O segundo passo veio da outra margem.",Cue.Wood),
+  new("Na cabana, só uma fotografia balançava.",Cue.Leaves),
+
+  new("“O senhor pode escrever. Só não põe meu nome.”",Cue.Paper),
+  new("Voltei o carro da máquina. Cobri as letras uma por uma.",Cue.Switch),
+  new("Na última linha, deixei a pergunta que trouxe de Belém.",Cue.Wood),
+
+  new("O que vimos naquela noite?",Cue.Paper),
+  new("Entreguei a matéria. Guardei o negativo.",Cue.Wake),
+  new("",Cue.Leaves)
+ };
+ const float IntroSeconds=6.3f;
+ int beat=-1;
+ float localTime;
+ Vector3 indexRest,carriageRest;
+ Quaternion pullRest,printRest;
+ bool lampWasOn;
+ float playerFov;
+ VillageResident10 witness;
+ Vector3 witnessForward,witnessRight;
+ int phase;
+ void SetStage(){
+  beat=-1;localTime=0;phase=0;
+  if(dialIndex)indexRest=dialIndex.localPosition;
+  if(carriage)carriageRest=carriage.localPosition;
+  if(bellPull)pullRest=bellPull.localRotation;
+  if(hangingPrint)printRest=hangingPrint.localRotation;
+  if(sequence==1){
+   foreach(var resident in VillageResident10.ActiveResidents){
+    if(!resident||resident.residentName!="Seu Bento")continue;
+    witness=resident;
+    witnessForward=resident.transform.forward;witnessRight=resident.transform.right;
+    witness.Recounting=true;break;
+   }
+  }
+  if(sequence==1&&witness&&!bounce){
+   var fill=new GameObject("Luz refletida do cais");
+   fill.transform.SetParent(cinematic.transform,false);
+   bounce=fill.AddComponent<Light>();
+   bounce.range=2.48f;bounce.color=new Color(1,.782f,.554f);
+   bounce.shadows=LightShadows.None;bounce.enabled=false;
+  }
+  lampWasOn=reporter&&reporter.HandLight&&reporter.HandLight.enabled;
+  if(lampWasOn)reporter.HandLight.enabled=false;
+  playerFov=gameplay.fieldOfView;
+  cinematic.fieldOfView=playerFov;
+  if(sequence<9){
+   if(prologue)Opening();else EditShot();
+  }
+ }
+ void ClearStage(){
+  if(bounce)bounce.enabled=false;
+  if(witness){witness.Recounting=false;witness.Glance=0;witness=null;}
+  if(dialIndex)dialIndex.localPosition=indexRest;
+  if(carriage)carriage.localPosition=carriageRest;
+  if(bellPull)bellPull.localRotation=pullRest;
+  if(hangingPrint)hangingPrint.localRotation=printRest;
+  if(lampWasOn&&reporter&&reporter.HandLight)reporter.HandLight.enabled=true;
+  if(atmosphere)atmosphere.EndReel();
+  if(cinematic)cinematic.fieldOfView=playerFov;
+ }
+ void Frame(Vector3 from,Vector3 end,Vector3 aim,Vector3 then,float angle,float shift=0,float tilt=0){
+  float u=Mathf.SmoothStep(0,1,localTime);
+  float motion=reporter?reporter.cameraMotion:0;
+  Vector3 p=Vector3.Lerp(from,end,u);
+  var target=Vector3.Lerp(aim,then,u);
+  var r=Quaternion.LookRotation(target-p,Vector3.up);
+  if(tilt!=0&&motion>0){
+   p.y+=.053f*motion*tilt*Mathf.Sin(elapsed*1.72f+prologueTime);
+   r*=Quaternion.Euler(0,0,.9f*motion*tilt*Mathf.Sin(elapsed*1.2f+prologueTime));
+  }
+  cinematic.transform.SetPositionAndRotation(p,r);
+  cinematic.fieldOfView=angle+shift*u;
+ }
+ void Opening(){
+  localTime=Mathf.Clamp01(prologueTime/IntroSeconds);
+  Frame(new(-106,1.03f,-27),new(-96,1.4f,-29),new(-64,.56f,-32),new(-58,2.24f,-32),46,4,1);
+ }
+ void EditShot(){
+  float time=Mathf.Clamp01(elapsed/duration);
+  float cut=sequence==8?.245f:.335f;
+  float last=sequence==8?.616f:.665f;
+  int part=time<cut?0:time<last?1:2;
+  localTime=Mathf.InverseLerp(part==0?0:part==1?cut:last,part==0?cut:part==1?last:1,time);
+  int id=sequence*3+part;
+  float t=localTime;
+  float pulse=Mathf.Pow(Mathf.Sin(t*Mathf.PI),2);
+  bool changed=beat!=id;
+  if(changed){beat=id;phase=0;if(atmosphere)atmosphere.EndReel();}
+  if(bounce){
+   bool portrait=(id==3||id==4)&&witness;
+   bounce.enabled=portrait;
+   if(portrait){
+    bounce.transform.localPosition=new Vector3(.39f,.073f,.015f);
+    bounce.intensity=id==3?.87f:.36f;
+   }
+  }
+  Vector3 point=default;
+  switch(id){
+   case 0:Frame(new(-86,1.41f,-38),new(-72,1.27f,-35),new(-61,1.81f,-32),new(-60,1.41f,-32),55,-4,1);break;
+   case 1:Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
+   case 2:Frame(new(-1,1.79f,-72),new(-2.52f,1.66f,-68),new(-10,2.55f,-65),new(-10,1.75f,-65),54,-6);break;
+   case 3:case 4:{
+    if(!witness){Frame(new(-55,1.85f,-32),new(-57,1.92f,-32),new(-62,1.5f,-31),new(-64,1.6f,-31),44);break;}
+    Vector3 face=witness.transform.position+Vector3.up*1.52f;
+    witness.Glance=part==0?0:Mathf.SmoothStep(0,1,t);
+    var offset=witnessForward*(part==0?.93f:.74f)+witnessRight*(part==0?1.16f:-.423f);
+    if(Physics.SphereCast(face,.09f,offset.normalized,out var obstruction,offset.magnitude,~0,QueryTriggerInteraction.Ignore)
+      &&!obstruction.transform.IsChildOf(witness.transform))offset=offset.normalized*Mathf.Max(.75f,obstruction.distance-.17f);
+    var focus=face-Vector3.up*(part==0?.174f:.034f);
+    Frame(face+offset,face+offset*.88f,focus,focus+witnessRight*.08f,part==0?48:39,-2);
+    break;
+   }
+   case 5:Frame(new(-50,1.24f,-32),new(-48,1.86f,-32),new(-28,1.44f,-31),new(-14,4.6f,-35),37,7);break;
+   case 6:Frame(new(-2.05f,1.79f,109),new(-3.54f,1.69f,110.87f),new(-7,4.79f,114),new(-6.13f,1.284f,114),41,4);break;
+   case 7:case 8:{
+    var panel=new Vector3(-6.152f,1.121f,113.746f);
+    point=panel;
+    if(dialIndex)dialIndex.localPosition=indexRest+Vector3.right*(part==1?
+     Mathf.SmoothStep(0,.143f,t):Mathf.SmoothStep(.143f,0,t)+.007f*pulse*Mathf.Sin(t*85));
+    if(part==1)Frame(panel+new Vector3(.23f,.083f,-.55f),panel+new Vector3(.046f,.019f,-.459f),panel,panel+Vector3.right*.052f,32,-5);
+    else{
+     Frame(new(-6.86f,1.377f,112.87f),new(-7.01f,1.406f,112.66f),panel,new(-6.11f,1.068f,113.9f),36,6);
+     Knock(t,point,Cue.Wood);
+    }
+    break;
+   }
+   case 9:case 10:{
+    float u=(part+t)*.5f;
+    point=new(-83+4*u,2.8f+2.24f*Mathf.Sin(u*3.14f),-26+17*u);
+    if(atmosphere)atmosphere.ReelLight(point,Mathf.Clamp01(4*Mathf.Min(u,1-u)),part==1,true);
+    if(part==0)Frame(new(-65,1.16f,-32),new(-66,1.09f,-31.85f),new(-70,-.35f,-29.6f),new(-77,.42f,-22),47,-3,.25f);
+    else Frame(new(-66.41f,1.66f,-32),new(-66.41f,1.79f,-32),point-Vector3.up*2,point+Vector3.up*.2f,40,-9,.12f);
+    break;
+   }
+   case 11:Frame(new(-63.7f,1.96f,-31.98f),new(-62.73f,1.68f,-32),new(-70,2.27f,-24),new(-71,1.09f,-19),48,4);break;
+   case 12:Frame(new(-6.71f,1.649f,106.64f),new(-8.43f,1.66f,106.91f),new(-12.02f,2.1f,111.55f),new(-12,1.98f,111.34f),49,-4);break;
+   case 13:Frame(new(-12.41f,1.58f,116.57f),new(-12.63f,1.47f,116.78f),new(-12.664f,1.153f,117.51f),new(-13.09f,1.228f,117.56f),38,0);break;
+   case 14:Frame(new(5.92f,1.545f,102.6f),new(7.36f,1.62f,103.02f),new(10.82f,1.26f,102.82f),new(12,1.98f,111),51,-6);break;
+   case 15:Frame(new(.18f,1.564f,180.54f),new(.023f,1.393f,182.39f),new(-.43f,1.55f,187),new(-2.5f,1.22f,186.8f),44,-5);break;
+   case 16:{
+    point=new(-1.21f,1.42f,179.274f);
+    if(bellPull)bellPull.localRotation=pullRest*Quaternion.Euler(0,0,14*Mathf.Sin(12*t)*(1-t));
+    Frame(new(-.155f,1.574f,180.54f),new(-.47f,1.536f,180.379f),point-Vector3.up*.08f,point+Vector3.up*.07f,40,1);
+    if(atmosphere)atmosphere.ReelLight(new(-1.92f,1.73f,179.9f),pulse,false,false);
+    break;
+   }
+   case 17:Frame(new(.71f,1.28f,167.52f),new(-.52f,1.226f,168.52f),new(.33f,4.24f,179.83f),new(-.539f,5.34f,179.412f),43,-6);break;
+   case 18:Frame(new(189.07f,.769f,7.8f),new(192.28f,1.12f,8),new(192.3f,.23f,8.2f),new(199,.93f,8),56,-5,.36f);break;
+   case 19:{
+    point=new(197.5f,1.36f,16+t*6);
+    Frame(new(194.2f,1.57f,8),new(194.94f,1.66f,8),new(197,.6f,17),new(197,1.316f,20),47,-6);
+    if(atmosphere)atmosphere.ReelLight(point,pulse,true,false);
+    break;
+   }
+   case 20:{
+    if(hangingPrint)hangingPrint.localRotation=printRest*Quaternion.Euler(17*Mathf.Sin(t*9)*pulse,18*Mathf.Sin(13*t)*pulse,0);
+    Frame(new(237.24f,1.81f,35.32f),new(237.98f,1.94f,36.26f),new(238.13f,1.891f,37),new(238,1.92f,37),38,-5);break;
+   }
+   case 21:Frame(new(238.1f,1.464f,35.17f),new(237.78f,1.34f,34.86f),new(238,1.33f,32.33f),new(238,1.44f,30),49,-4);break;
+   case 22:case 23:case 24:{
+    point=new(-13.18f,1.31f,117.56f);
+    if(carriage){
+     float step=Mathf.Floor(t*13)/13;
+     float shift=id==22?.068f-.123f*step:id==23?Mathf.SmoothStep(-.055f,0,t):0;
+     carriage.localPosition=carriageRest+new Vector3(shift,id==23?.011f*pulse:0,0);
+     if(id==22)Knock(t,point,Cue.Switch,13);
+    }
+    if(id==22)Frame(new(-13.62f,1.456f,117.025f),new(-13.463f,1.406f,117.19f),point,point+Vector3.up*.04f,36,-5);
+    else if(id==23)Frame(new(-12.62f,1.69f,116.92f),new(-13.01f,1.71f,116.76f),point,point,43,-8);
+    else Frame(new(-13.212f,1.474f,117.074f),new(-13.196f,1.456f,117.207f),point+new Vector3(0,.052f,.14f),point+new Vector3(0,.087f,.14f),34,-5);
+    break;
+   }
+   case 25:case 26:Frame(new(-74,1.36f,-31),new(-91,1.63f,-26),new(-58,1.45f,-32),new(-58,2.71f,-32),48,6,.54f);break;
+  }
+  if(changed){
+   var sound=reel[id].cue;
+   AmbientSound130.Play(sound,AmbientSound130.Bus.Efeitos,point==default?cinematic.transform.position+cinematic.transform.forward*2:point,
+    id==26?.09f:.34f,true,sequence==5?.69f:1);
+  }
+ }
+ void Knock(float t,Vector3 place,Cue cue,int count=3){
+  int n=Mathf.FloorToInt(t*count+.72f);
+  if(n<=phase)return;
+  phase=n;
+  AmbientSound130.Play(cue,AmbientSound130.Bus.Efeitos,place,.286f,true,.805f+n%3*.097f);
  }
  void AdvanceChapter(){
   if(playing)return;
@@ -139,8 +331,8 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(next<thresholds.Length&&total>=thresholds[next])Begin(next++);
  }
  void Begin(int index){
- sequence=index;elapsed=0;prologue=index==0;prologueTime=0;shotInitialized=false;playing=true;duration=14;
- duration=index==9?28:index==0?12:index==8?24:index==7?18:14;
+ sequence=index;elapsed=0;prologue=index==0;prologueTime=0;playing=true;
+ duration=index==9?28:index==0?15:index==8?18:index==7?16:13.8f;
  if(index==9){boat.CastOff();canBoard=false;Phenomena12.Rest(duration+10);}
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
  var player=gameplay.GetComponentInParent<CharacterController>();
@@ -151,9 +343,10 @@ public sealed class Cinematic15 : MonoBehaviour {
  for(int i=0;i<suspended.Length;i++){states[i]=suspended[i].enabled;suspended[i].enabled=false;}
  cinematic.transform.SetPositionAndRotation(gameplay.transform.position,gameplay.transform.rotation);
  gameplay.enabled=false;cinematic.enabled=true;if(listener)listener.enabled=false;if(cinematicListener)cinematicListener.enabled=true;
+ SetStage();
  }
  void Finish(){
- if(!playing)return;ClosedFrame=Time.frameCount;playing=false;prologue=false;
+ if(!playing)return;ClosedFrame=Time.frameCount;playing=false;prologue=false;ClearStage();
  if(sequence==9){
   if(boat)boat.Dock();
   if(atmosphere)atmosphere.RiverPass(1);
@@ -164,26 +357,59 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void OnDisable(){Finish();}
  void OnGUI(){
- if(Time.timeScale<=0)return;
- if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("B","Sair de canoa e voltar ao trapiche");return;}
- if(sequence==9){DrawCrossing();return;}
- if(prologue){DrawPrologue();return;}
- float h=Screen.height*.12f*Mathf.SmoothStep(0,1,Mathf.Clamp01(elapsed/.6f));var old=GUI.color;GUI.color=Color.black;
- GUI.DrawTexture(new Rect(0,0,Screen.width,h),Texture2D.whiteTexture);GUI.DrawTexture(new Rect(0,Screen.height-h,Screen.width,h),Texture2D.whiteTexture);GUI.color=old;
- var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.Clamp(Screen.height/35,14,28),wordWrap=true};style.normal.textColor=Color.white;
- var chapterStyle=new GUIStyle(style){fontStyle=FontStyle.Bold,fontSize=Mathf.Clamp(Screen.height/28,16,34)};
- GUI.Label(new Rect(20,0,Screen.width-40,h),sequence==8?"EPÍLOGO":"CAPÍTULO "+(sequence+1).ToString("00")+" | "+chapterNames[sequence],chapterStyle);
- string line=captions[sequence];if(elapsed>duration*.55f&&sequence>0&&sequence<7){string[] second={"","Miguel: Os horários dos relatos precisam ser comparados.","Miguel: Uma luz não explica sua própria origem.","Miguel: O rio parece diferente esta noite.","Miguel: Há lacunas nestes registros.","Miguel: Preciso voltar aos depoimentos.","Miguel: Ainda há perguntas sem resposta.",""};line=investigation&&investigation.Latest>=0?investigation.Reflection():second[sequence];}if(sequence==0){line=elapsed<duration*.2f?"A viagem pelo rio parecia interminável.":elapsed<duration*.4f?"Finalmente, avistei as primeiras casas de Colares.":elapsed<duration*.6f?"O barulho do motor cobria até o canto das aves.":elapsed<duration*.8f?"Precisava encontrar alguém disposto a conversar.":"Primeira casa à esquerda. O bilhete está na cômoda. [N] Caderno   [F7] Destino";}if(sequence==7&&elapsed>10)line="Miguel: Se alguém pediu sigilo, o nome fica fora da matéria.";GUI.Label(new Rect(20,Screen.height-h,Screen.width-40,h*.72f),line,style);
- GUI.DrawTexture(new Rect(0,Screen.height-3,Screen.width*Mathf.Clamp01(elapsed/duration),3),Texture2D.whiteTexture);GUI.Label(new Rect(Screen.width-190,Screen.height-25,180,25),"ESPAÇO / ESC - Pular");
- if(sequence==0&&elapsed>2&&elapsed<5){var logo=RetroPrompt143.Style(Mathf.Clamp(Screen.height/12,28,72),new Color(.94f,.88f,.73f));logo.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.35f,Screen.width,Screen.height*.2f),"COLARES — 1977",logo);}if(sequence==8&&elapsed>10){GUI.color=new Color(0,0,0,.92f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;GUI.Label(new Rect(20,Screen.height*.24f,Screen.width-40,70),"COLARES — 1977",chapterStyle);GUI.Label(new Rect(20,Screen.height*.40f,Screen.width-40,Screen.height*.35f),"Fim da investigação\n\nUma narrativa ficcional inspirada nos relatos de Colares, Pará.\nPersonagens e documentos do jogo são ficcionais.\n\nObrigado por jogar.",style);}float fade=Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Max(1-elapsed/1.5f,(elapsed-(duration-1.5f))/1.5f)));if(sequence==0){float cut=1-Mathf.Clamp01(Mathf.Abs(elapsed-duration*.5f)/.65f);fade=Mathf.Max(fade,cut);}if(fade>0){GUI.color=new Color(0,0,0,fade);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;}
+  if(Time.timeScale<=0)return;
+  if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("B","Sair de canoa e voltar ao trapiche");return;}
+  int depth=GUI.depth;GUI.depth=-9000;
+  if(sequence==9){DrawCrossing();GUI.depth=depth;return;}
+  float w=Screen.width,h=Screen.height;
+  float bar=Mathf.Clamp(h*.091f,43,102);
+  var paper=new Color(.955f,.895f,.74f);
+  var brass=new Color(.91f,.637f,.301f);
+  var black=new Color(.013f,.019f,.017f,.986f);
+  var face=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/37),15,32),paper);
+  face.alignment=TextAnchor.MiddleCenter;face.wordWrap=true;
+  var detail=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/52),12,23),brass);
+  detail.alignment=TextAnchor.MiddleLeft;
+  void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
+  void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
+  Ink(0,0,w,bar,black);Ink(0,h-bar,w,bar,black);
+  var old=GUI.color;
+  if(prologue){
+   float u=Mathf.Clamp01(prologueTime/IntroSeconds);
+   Matte(.33f);
+   GUI.color=new Color(1,1,1,Mathf.Min(1,prologueTime*1.5f));
+   var logo=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/12),29,90),paper);
+   logo.alignment=TextAnchor.MiddleLeft;
+   GUI.Label(new Rect(.08f*w,.47f*h,.87f*w,.16f*h),"COLARES   1977",logo);
+   Ink(.082f*w,.64f*h,.232f*w,2,brass);
+   GUI.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),"PARÁ     /     CADERNO DE MIGUEL ALMEIDA",detail);
+   GUI.Label(new Rect(0,h-bar,w,bar),"Sou jornalista. Vim de Belém para ouvir quem viu a luz.",face);
+   GUI.Label(new Rect(.042f*w,0,.71f*w,bar),"NARRATIVA FICCIONAL",detail);
+   Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
+  }else if(sequence==8&&beat==26){
+   Matte(.88f);
+   var title=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/19),26,55),paper);
+   title.alignment=TextAnchor.MiddleCenter;
+   GUI.Label(new Rect(0,.252f*h,w,.146f*h),"COLARES   1977",title);
+   Ink(.424f*w,.413f*h,.152f*w,2,brass);
+   GUI.Label(new Rect(w*.1f,h*.435f,w*.8f,h*.27f),"Fim da investigação\n\nUma ficção inspirada em relatos de Colares, Pará.\nOs personagens, documentos e diálogos do jogo são inventados.",face);
+   Matte(Mathf.Clamp01((localTime-.78f)*4.55f));
+  }else{
+   if(elapsed<3.56f){
+    GUI.color=new Color(1,1,1,Mathf.Clamp01((3.56f-elapsed)*2));
+    var title=sequence==8?"EPÍLOGO":(sequence+1).ToString("00")+"    /    "+chapterNames[sequence];
+    GUI.Label(new Rect(w*.042f,0,w*.84f,bar),title,detail);
+   }
+   GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12)));
+   if(beat>=0)GUI.Label(new Rect(w*.047f,h-bar,.906f*w,bar),reel[beat].text,face);
+   Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
+  }
+  GUI.color=old;
+  if(prologue||elapsed<2.65f){
+   detail.alignment=TextAnchor.MiddleRight;
+   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?"ESPAÇO  Avançar":"ESC  Pular",detail);
+  }
+  GUI.depth=depth;
  }
- void DrawPrologue(){
- int depth=GUI.depth;GUI.depth=-9000;var old=GUI.color;GUI.color=new Color(.025f,.025f,.021f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=old;
- int size=Mathf.Clamp(Screen.height/30,14,30);var style=RetroPrompt143.Style(size,new Color(.88f,.82f,.67f));style.alignment=TextAnchor.MiddleCenter;
- float w=Screen.width*.86f,x=(Screen.width-w)/2,y=Screen.height*.08f,step=Screen.height*.145f;
- for(int i=0;i<opening.Length;i++){float alpha=Mathf.Clamp01((prologueTime-i*1.38f)/.35f);if(alpha<=0)continue;GUI.color=new Color(1,1,1,alpha);GUI.Label(new Rect(x,y+i*step,w,step),opening[i],style);}
- GUI.color=old;if(prologueTime>=.3f){var hint=RetroPrompt143.Style(Mathf.Max(14,size-5),Color.white);hint.alignment=TextAnchor.MiddleCenter;GUI.Label(new Rect(0,Screen.height*.89f,Screen.width,Screen.height*.07f),"[Pressione qualquer tecla]",hint);}GUI.depth=depth;
- }
-
 }
 }

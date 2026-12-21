@@ -27,33 +27,55 @@ public sealed class CanoeMotion25:MonoBehaviour {
  void OnDestroy(){if(rubbing)Destroy(rubbing);}
  void Awake(){origin=transform.localPosition;rotation=transform.localRotation;phase=origin.x*.7f;}
  bool underway;
- Transform[] lines;
+ [SerializeField] Transform bollard,pierHalf,bowHalf;
  float stroke;
  public bool Underway=>underway;
  public void CastOff(){
-  if(lines==null){
-   var group=GameObject.Find("RC1272 Waterfront details");
-   var ropes=new System.Collections.Generic.List<Transform>();
-   if(group)foreach(Transform t in group.transform)
-    if(t.name=="Mooring rope"&&t.position.x< -63&&t.gameObject.activeSelf)ropes.Add(t);
-   lines=ropes.ToArray();
-  }
-  foreach(var line in lines)if(line)line.gameObject.SetActive(false);
+  SetLine(false);
   underway=true;stroke=0;
  }
  public void Dock(){
   underway=false;
-  if(lines!=null)foreach(var line in lines)if(line)line.gameObject.SetActive(true);
+  SetLine(true);
   Float(origin,rotation,0);
  }
+ void SetLine(bool on){
+  if(pierHalf)pierHalf.gameObject.SetActive(on);
+  if(bowHalf)bowHalf.gameObject.SetActive(on);
+ }
+ static void Stretch(Transform rope,Vector3 a,Vector3 b){
+  var d=b-a;
+  rope.SetPositionAndRotation((a+b)*.5f,Quaternion.FromToRotation(Vector3.up,d));
+  rope.localScale=new Vector3(.035f,d.magnitude*.5f,.035f);
+ }
+ // Matching River25.vert. A long hull spans several short waves.
+ static float Surface(Vector3 p,float t)=>
+  .035f*Mathf.Sin(p.x*1.3f+t*1.1f)+.025f*Mathf.Sin(p.z*2.1f-t*.8f)
+  +.014f*Mathf.Sin(p.x*.58f-p.z*.93f+t*.74f);
  void Float(Vector3 point,Quaternion heading,float speed){
   float t=Time.time;
-  float wave=.029f*Mathf.Sin(point.x*1.3f+t*1.1f)+.021f*Mathf.Sin(point.z*2.1f-t*.8f)
-   +.012f*Mathf.Sin(point.x*.58f-point.z*.93f+t*.74f);
-  float roll=Mathf.Cos(point.x*1.3f+t*1.1f)*1.05f;
-  float trim=Mathf.Cos(point.z*2.1f-t*.8f)*1.14f;
-  transform.localPosition=point+Vector3.up*(.065f+wave);
-  transform.localRotation=heading*Quaternion.Euler(trim+Mathf.Sin(t*.8f+phase)*(.49f+speed*.42f),0,roll+Mathf.Sin(t*1.1f+phase)*(.76f+speed*.63f));
+  if(!underway){
+   // The bow stays tethered. It is the stern that drifts with the current.
+   var fixedBow=heading*Vector3.forward*2.49f;
+   float swing=2.34f*Mathf.Sin(t*.44f+phase)+.71f*Mathf.Sin(t*.72f+phase);
+   heading*=Quaternion.Euler(0,swing,0);
+   point+=fixedBow-heading*Vector3.forward*2.49f;
+  }
+  var keel=heading*Vector3.forward*1.67f;
+  var beam=heading*Vector3.right*.53f;
+  float front=Surface(point+keel,t),back=Surface(point-keel,t);
+  float rise=.55f*Surface(point,t)+.225f*(front+back);
+  float roll=29*(Surface(point+beam,t)-Surface(point-beam,t));
+  float trim=13*(back-front);
+  transform.localPosition=point+Vector3.up*(.065f+rise);
+  transform.localRotation=heading*Quaternion.Euler(trim+.35f*Mathf.Sin(t*.8f+phase),0,
+   roll+speed*.77f*Mathf.Sin(t*1.683f+phase));
+  if(underway||!bollard||!pierHalf||!bowHalf)return;
+  var anchor=bollard.position+Vector3.up*.22f;
+  var bow=transform.TransformPoint(0,.248f,2.49f);
+  var slack=(anchor+bow)*.5f-Vector3.up*(.15f+.32f*rise);
+  Stretch(pierHalf,anchor,slack);
+  Stretch(bowHalf,slack,bow);
  }
  public void Sail(float u,Camera view,float motion){
   // Closed loop in the deep channel west of the moorings. The player capsule stays ashore.
@@ -61,7 +83,7 @@ public sealed class CanoeMotion25:MonoBehaviour {
   var point=origin+new Vector3(-11*(1-c),0,-5*s-6*(1-c));
   var tangent=new Vector3(-11*s,0,-5*c-6*s);
   var facing=Quaternion.LookRotation(tangent);
-  Float(point,facing,1);
+  Float(point,facing,Mathf.Clamp01(tangent.magnitude*.115f));
   var eye=transform.position+Vector3.up*(.94f+motion*.022f*Mathf.Sin(Time.time*2))-facing*Vector3.forward*.75f;
   var look=Vector3.Lerp(facing*Vector3.forward,new Vector3(.24f,0,1),Mathf.SmoothStep(0,1,Mathf.Clamp01((u-.27f)*5))*Mathf.SmoothStep(0,1,Mathf.Clamp01((.8f-u)*6)));
   view.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(look.normalized-Vector3.up*.095f));
@@ -73,7 +95,7 @@ public sealed class CanoeMotion25:MonoBehaviour {
   }
  }
  void Update(){
-  if(creak)creak.mute=Time.timeScale==0||StoryEvents1211.Active;
+  if(creak)creak.mute=underway||Time.timeScale==0||StoryEvents1211.Active;
   if(!underway)Float(origin,rotation,0);
  }
 }

@@ -53,7 +53,21 @@ public sealed class Performance59 : MonoBehaviour {
   Debug.Log($"RC149 benchmark: {Screen.width}x{Screen.height}, {times.Count} frames, {elapsed:F2} s, {times.Count/elapsed:F1} FPS, p95 {times[(times.Count-1)*95/100]:F1} ms, Unity {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} MiB, {SystemInfo.processorType}, {SystemInfo.graphicsDeviceName}");
   Application.Quit();
  }
- void Refresh(){dead.Clear();foreach(var pair in originals)if(!pair.Key)dead.Add(pair.Key);foreach(var l in dead)originals.Remove(l);foreach(var l in FindObjectsByType<Light>(FindObjectsSortMode.None))if(l.type!=LightType.Directional&&!originals.ContainsKey(l)&&l.shadows!=LightShadows.None)originals.Add(l,l.shadows);}
+ void Refresh(){
+  dead.Clear();
+  foreach(var pair in originals)if(!pair.Key)dead.Add(pair.Key);
+  foreach(var l in dead)originals.Remove(l);
+  dead.Clear();
+  foreach(var pair in localIntensity)if(!pair.Key)dead.Add(pair.Key);
+  foreach(var l in dead)localIntensity.Remove(l);
+  foreach(var l in FindObjectsByType<Light>()){
+   if(l.type!=LightType.Directional&&!originals.ContainsKey(l)&&l.shadows!=LightShadows.None)
+    originals.Add(l,l.shadows);
+   if(l.type!=LightType.Point||localIntensity.ContainsKey(l)||l.GetComponentInParent<FoundationPlayer>()||l.GetComponentInParent<VillageResident10>())continue;
+   string name=l.name.ToLowerInvariant();
+   if(name.Contains("porch")||name.Contains("interior")||name.Contains("varanda"))localIntensity.Add(l,l.intensity);
+  }
+ }
  int CompareDistance(Light a,Light b){return (a.transform.position-eye).sqrMagnitude.CompareTo((b.transform.position-eye).sqrMagnitude);}
  void Update(){float dt=Time.unscaledDeltaTime;seconds+=dt;frames++;smoothMs=Mathf.Lerp(smoothMs,dt*1000,1-Mathf.Exp(-dt*3));windowPeak=Mathf.Max(windowPeak,dt*1000);if(seconds>=1){fps=frames/seconds;ms=1000/Mathf.Max(fps,.01f);peakMs=windowPeak;windowPeak=0;seconds=0;frames=0;if(Time.timeScale>0){if(fps<48){slowWindows++;fastWindows=0;}else if(fps>58){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=4){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}var k=Keyboard.current;if(k!=null&&k.f10Key.wasPressedThisFrame)visible=!visible;
  if(Time.unscaledTime<next)return;next=Time.unscaledTime+.5f;
@@ -62,9 +76,9 @@ public sealed class Performance59 : MonoBehaviour {
  if(!observer||!observer.isActiveAndEnabled)return;
  eye=observer.transform.position;
  distantLights=0;
- foreach(var l in FindObjectsByType<Light>(FindObjectsSortMode.None)){if(l.type!=LightType.Point||l.GetComponentInParent<FoundationPlayer>()||l.GetComponentInParent<VillageResident10>())continue;string name=l.name.ToLowerInvariant();if(!name.Contains("porch")&&!name.Contains("interior")&&!name.Contains("varanda"))continue;if(!localIntensity.ContainsKey(l))localIntensity.Add(l,l.intensity);}
- foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));l.intensity=pair.Value*fade;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);range*=1-adaptiveTier*.12f;if(lastQuality!=quality){lastQuality=quality;QualitySettings.lodBias=Mathf.Lerp(.7f,1.5f,tier);QualitySettings.shadowDistance=Mathf.Lerp(25,60,tier);QualitySettings.maximumLODLevel=0;}
- SetCutoff(Mathf.Lerp(50f,77f,tier)-adaptiveTier*6f);
+
+ foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));l.intensity=pair.Value*fade;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);range*=1-adaptiveTier*.12f;if(lastQuality!=quality){lastQuality=quality;QualitySettings.lodBias=Mathf.Lerp(.7f,1.5f,tier);QualitySettings.shadowDistance=Mathf.Lerp(24,46,tier);QualitySettings.maximumLODLevel=0;}
+ SetCutoff(Mathf.Lerp(32f,48f,tier)-adaptiveTier*4f);
  candidates.Clear();foreach(var pair in originals){var l=pair.Key;if(!l)continue;if(l.isActiveAndEnabled&&(l.transform.position-eye).sqrMagnitude<=range*range)candidates.Add(l);}
  candidates.Sort(CompareDistance);selected.Clear();for(int i=0;i<Mathf.Min(budget,candidates.Count);i++)selected.Add(candidates[i]);activeShadows=0;
  foreach(var pair in originals){var l=pair.Key;if(!l)continue;bool allow=selected.Contains(l);var desired=allow?pair.Value:LightShadows.None;if(l.shadows!=desired)l.shadows=desired;if(allow)activeShadows++;}

@@ -1,4 +1,4 @@
-"""Render the eight original The Living Island cues. Python stdlib + FFmpeg with libvorbis.
+"""Render the original The Living Island cues. Python stdlib + FFmpeg with libvorbis.
 Run from My project, specifying a fresh destination. No samples or external recordings.
 """
 from array import array
@@ -12,6 +12,12 @@ RATE = 32000
 # Each line is 8 measures. The main motif goes up a fifth then closes by a semitone.
 # File id, name, bpm, bass note, changes, melody, instrument, amount of wash.
 SCORE = [
+ # One-shot cues follow the edits in Cinematic15. Sustains and tape tails
+ # decay before the return to gameplay. Leave a short handle for crossfades.
+ (2, "Às Margens do Rio", 82, 38, [0,0,3,5,5,-2,0,0],
+  ". . . . 7 . . . | 12 . . 19 . 18 . . | . 15 . . . 14 . 12 | . . 7 . . . . . | 12 . 15 . . 19 . . | 22 . 19 . . . . . | . 18 . . 12 . . . | . . . . . . . .", "wire", .57),
+ (10, "O Que Vimos Naquela Noite", 96, 38, [0,-2,-2,3,0,1,0,0],
+  ". . . 24 . . . . | . . 19 . . 18 . . | . 15 . . . . 12 . | . . . 10 . . . . | 12 . . 19 . 18 . . | . . . . 13 . . . | . 12 . . . . . . | . . . . . . . .", "felt", .72),
  (1, "Colares, 1977", 48, 38, [0,0,-2,-5,3,0,-2,0],
   "12 . 19 18 . 15 . . | . 12 . . 10 . . . | 12 . 17 . 19 . . . | 15 . 14 . . . . . | 22 . . 19 . 18 . . | 15 . . . 12 . . . | 10 . 14 . 13 . . . | 12 . . . . . . .", "felt", .68),
  (3, "A Vila", 62, 38, [0,5,0,-2,3,5,0,0],
@@ -33,6 +39,7 @@ SCORE = [
 def render(spec, directory):
     code,title,bpm,root,changes,phrase,voice,depth = spec
     step = 30/bpm
+    once = code in (2,10)
     total = round(RATE*64*step)
     left,right = array('f',[0])*total,array('f',[0])*total
     rng=Random(197700+code)
@@ -48,6 +55,7 @@ def render(spec, directory):
         for j in range(n):
             t=j/RATE
             u=j/n
+            if once and not 0<=onset+j<total:continue
             i=(onset+j)%total
             # tape speed fluctuation under a cent, with a slower beating oscillator
             p=freq*j+.072*sin(3.13*t+offset)+.013*sin(t*32)
@@ -73,6 +81,15 @@ def render(spec, directory):
         pos=16*m
         note(pos-4,root+changes[2*m]-12,24,.38*depth,0,"pad")
         note(pos-6,root+changes[2*m+1]+7,21,.14*depth,(-1)**m*.39,"pad")
+        if code==2:
+            # A rocking pattern that breaks off when the boat lands.
+            if m<2:
+                for k in (0,3,8,11):
+                    note(pos+k,root+(7 if k%2 else 0),3,.17,.26 if k%2 else -.26,'pulse')
+            note(pos+3,root+changes[2*m]+19,12,.118,(-1)**m*.58,"glass")
+        if code==10:
+            note(pos+4,root+(19,18,13,12)[m],14,.122,(-1)**m*.65,"glass")
+            if m==2:note(pos+6,root+13,14,.082,-.2,"tape")
         if code in (4,5,9):note(pos+4,root+13,15,.09,(-1)**m*.71,"tape")
         if code in (3,8,9):
             for k in (0,6,9,14):
@@ -87,15 +104,16 @@ def render(spec, directory):
     for delay,level in ((.193,.255),(.354,.208),(.622,.153),(1.213,.118)):
         off=int(delay*RATE)
         l,r=left[:],right[:]
-        for i in range(total):
+        for i in range(off if once else 0,total):
             left[i]+=r[i-off]*level
             right[i]+=l[i-off]*level
     peak=max(max(map(abs,left)),max(map(abs,right)))
     factor=.77/peak
     out=array('h')
     for i in range(total):
-        out.append(round(30500*tanh(left[i]*factor)))
-        out.append(round(30500*tanh(right[i]*factor)))
+        env=min(1,i/(RATE*.35),(total-i)/(RATE*3.3)) if once else 1
+        out.append(round(30500*env*tanh(left[i]*factor)))
+        out.append(round(30500*env*tanh(right[i]*factor)))
     dest=directory/f"{code:02}.ogg"
     subprocess.run(['ffmpeg','-loglevel','error','-n','-f','s16le','-ar',str(RATE),'-ac','2','-i','pipe:0',
                     '-metadata','title='+title,'-metadata','album=Colares 1977 - The Living Island',
@@ -106,4 +124,5 @@ if __name__=='__main__':
     dest=Path(sys.argv[1])
     dest.mkdir(parents=True,exist_ok=True)
     for spec in SCORE:
+        if len(sys.argv)>2 and str(spec[0]) not in sys.argv[2:]:continue
         render(spec,dest)

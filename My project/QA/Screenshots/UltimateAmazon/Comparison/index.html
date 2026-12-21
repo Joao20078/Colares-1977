@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colares 1977 • Mapa, lanterna e campanha</title>
+<style>
+*{box-sizing:border-box}body{background:#131b1b;margin:0;color:#eee4c4;font:16px/1.48 system-ui}
+main{max-width:1500px;padding:clamp(12px,3vw,44px);margin:auto}
+small,button,select,figcaption,output{font:600 14px/1.55 monospace;letter-spacing:.07em}
+header,nav,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #5c655a;padding-bottom:18px}h1{font:normal clamp(30px,4vw,58px)/1.1 Georgia;margin:8px 0}
+small,output,figcaption{color:#e8b473;text-transform:uppercase}
+nav{margin:18px 0}select,button{color:inherit;background:#22312f;padding:10px 14px;border:1px solid #687368;cursor:pointer}button:hover{background:#394d48}
+select{max-width:100%}figure{margin:0;position:relative;background:#080d0c;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+a{color:#d9cbb0}img{width:100%;display:block}figcaption{position:absolute;background:#0b1413cf;padding:5px 13px;left:8px;top:8px}
+figure a{display:block;position:relative}figure.slide{display:block}figure.slide a:first-child{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0);z-index:2;pointer-events:none;border-right:0}
+figure.slide a:last-child figcaption{left:auto;right:8px}input{width:100%;accent-color:#f0b176;margin:21px 0}
+p{color:#b5c3b9;max-width:900px}footer{border-top:1px solid #5c655a;margin-top:26px;padding-top:16px}
+.study{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.study a{text-decoration:none;color:#dfca99}.study img{margin-bottom:8px}
+h2{font:normal 26px Georgia;color:#eee4c4;margin-top:40px}
+audio{margin:8px auto 0;display:block;width:100%}
+@media(max-width:820px){figure,.study{grid-template-columns:1fr}}
+</style>
+<main><header><div><small>Colares • Pará / 1977</small><h1>Ultimate Amazon</h1>Capturas do Unity Editor</div><output id="count"></output></header>
+<nav><button id="prev">← Anterior</button><select aria-label="Enquadramento" id="pick"></select><button id="next">Próxima →</button><button id="toggle">Lado a lado</button></nav>
+<figure class="slide" id="photos" style="--split:50%"><a target="_blank"><img alt="Antes"><figcaption>RC156</figcaption></a><a target="_blank"><img alt="Depois"><figcaption>RC157</figcaption></a></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Divisão entre as duas capturas" id="bar">
+<p id="note"></p>
+<footer><span><a id="old" target="_blank">Original da RC156</a> · <a id="new" target="_blank">Original da RC157</a></span><span>← → &nbsp; Navegar por teclado</span></footer>
+<p>Capturas reais da Game View do Unity em 1920 × 1080. Nos exteriores, a câmera segue as mesmas coordenadas de referência. Nas cenas de campanha, as imagens mostram momentos equivalentes da sequência antiga e da nova. A câmera, as ações e o tempo de cada corte mudaram. Os tempos foram controlados durante a captura. O filtro PSX está ativo. Na chegada, a câmera antiga usa a posição do jogador, que neste ensaio estava na cabana.</p>
+<h2>Quatro ocorrências na ilha</h2>
+<p>Ensaios dirigidos em Play Mode. Uma câmera auxiliar registrou a fase intermediária de cada ocorrência em 960 × 540. Clique na imagem para abrir a captura.</p>
+<div class="study">
+<a href="../Field/After/evento-24.png"><img loading="lazy" src="../Field/After/evento-24.png" alt="Reflexo verde se aproximando da ponte">O segundo passo • Igarapé</a>
+<a href="../Field/After/evento-25.png"><img loading="lazy" src="../Field/After/evento-25.png" alt="Brilho no largo">As bandeirinhas • Capela</a>
+<a href="../Field/After/evento-26.png"><img loading="lazy" src="../Field/After/evento-26.png" alt="Dois pontos de luz acima do rio">A contracorrente • Trapiche</a>
+<a href="../Field/After/evento-27.png"><img loading="lazy" src="../Field/After/evento-27.png" alt="Luz perto da antena">A resposta • Posto e venda</a>
+</div>
+<h2>Trilha de trabalho</h2>
+<p>Duas composições originais da RC157. Estes arquivos são os arranjos antes da mixagem em cena.</p>
+<div class="study">
+<label>02 • Às Margens do Rio<audio controls preload="none" src="../../../../Assets/Colares/Audio/Music/Resources/ColaresOST/Ilha/02.ogg"></audio></label>
+<label>10 • O Que Vimos Naquela Noite<audio controls preload="none" src="../../../../Assets/Colares/Audio/Music/Resources/ColaresOST/Ilha/10.ogg"></audio></label>
+</div>
+</main>
+<script>
+const frames=[["menu","Menu • Caderno de Miguel"],["vila","Vista geral da vila"],["rua","Rua principal"],["fachada","Casa de Miguel"],["sala","Sala da casa"],["cozinha","Cozinha da casa"],["mata","Entrada da mata"],["trilha","Trilha leste"],["rio","Rio • margem da vila"],["canoa","Canoa • recorte do casco"],["cais","Cais de madeira"],["lanterna","Lanterna • ponte"],["escuro","Lanterna • cabana"],["vigilia","Lanterna • largo"],["ponte","Travessia do igarapé"],["igarape","Margens do igarapé"],["cabana","Cabana de revelação"],["interior","Interior da cabana"],["largo","Largo da capela"],["capela","Altar e sala de oração"],["feira","Feira da farinha"],["radio","Rádio do posto"],["posto","Posto de atendimento"],["travessa","Travessa das casas"],["cena-0-abertura","Prólogo • Pará, 1977"],["cena-0-18","01 • Chegada pelo rio"],["cena-0-51","01 • Desembarque"],["cena-0-84","01 • Primeira casa"],["cena-1-17","02 • Seu Bento"],["cena-1-50","02 • O silêncio de Bento"],["cena-1-81","02 • Para o lado da terra"],["cena-2-16","03 • A antena"],["cena-2-51","03 • Ponteiro do rádio"],["cena-2-82","03 • Três batidas"],["cena-3-17","04 • Reflexo"],["cena-3-51","04 • Luz no rio"],["cena-3-83","04 • Rastro"],["cena-4-18","05 • Iniciais"],["cena-4-83","05 • Sem data"],["cena-5-17","06 • Promessas"],["cena-5-51","06 • Cordão do sino"],["cena-5-83","06 • Nenhum vento"],["cena-6-18","07 • Uma tábua"],["cena-6-51","07 • A outra margem"],["cena-6-82","07 • O negativo"],["cena-7-16","08 • Sigilo"],["cena-7-50","08 • Máquina de escrever"],["cena-7-82","08 • Última linha"],["cena-8-14","Epílogo • A pergunta"],["cena-8-36","Epílogo • Partida"],["cena-8-82","Epílogo • Encerramento"]];
+const $=id=>document.getElementById(id),pick=$('pick'),bar=$('bar'),photos=$('photos');
+frames.forEach(([id,title],i)=>pick.add(new Option(title,i)));
+function show(i){
+ i=(i+frames.length)%frames.length;pick.selectedIndex=i;
+ const [key,title]=frames[i];$('count').textContent=(i+1)+' / '+frames.length;
+ [...photos.querySelectorAll('a')].forEach((a,k)=>{
+ const path='../'+(k?'After':'Before')+'/'+key+'.png';
+ a.href=path;a.querySelector('img').src=path;$(k?'new':'old').href=path;
+ });
+ $('note').textContent=key.startsWith('cena-')?'Compare a composição e a legenda no mesmo trecho do capítulo. As imagens estáticas não mostram o movimento nem o áudio.':'Arraste a divisão central para comparar '+title.toLowerCase()+'.';
+ location.hash=key;
+}
+$('toggle').onclick=()=>{const slide=photos.classList.toggle('slide');bar.hidden=!slide;$('toggle').textContent=slide?'Lado a lado':'Sobrepor'};
+pick.onchange=()=>show(+pick.value);$('prev').onclick=()=>show(+pick.value-1);$('next').onclick=()=>show(+pick.value+1);
+bar.oninput=()=>photos.style.setProperty('--split',bar.value+'%');
+document.onkeydown=e=>{if(e.target===bar||e.target===pick)return;if(e.key==='ArrowLeft')show(+pick.value-1);if(e.key==='ArrowRight')show(+pick.value+1)};
+show(Math.max(0,frames.findIndex(f=>f[0]===location.hash.slice(1))));
+</script></html>

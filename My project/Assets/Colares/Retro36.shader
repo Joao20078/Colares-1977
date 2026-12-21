@@ -19,6 +19,10 @@ float band=smoothstep(.75,.98,noise(float2(row,floor(_Clock*2))));
 uv.x+=drift+band*_Signal*.009;
 float offset=(.0015*_Analog+.003*_Signal);
 float3 c=float3(tex2D(_MainTex,saturate(uv+float2(offset,0))).r,tex2D(_MainTex,saturate(uv)).g,tex2D(_MainTex,saturate(uv-float2(offset,0))).b);
+// This pass presents the linear camera texture through IMGUI in display space.
+#ifndef UNITY_COLORSPACE_GAMMA
+c=LinearToGammaSpace(max(c,0));
+#endif
 float grain=noise(p+floor(_Clock*12))-.5;
 c+=grain*(.035*_Analog+.025*_Signal);
 c*=1-.045*_Analog*fmod(p.y,2);

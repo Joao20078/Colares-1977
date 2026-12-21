@@ -1,5 +1,9 @@
 # Roadmap
 
+## Ultimate Amazon
+
+A RC157.0 liga os locais visitados na exploração aos planos da campanha. A foto, o rádio e a folha datilografada continuam disponíveis fora das cenas. O próximo ciclo prioriza o custo de renderização da vila e o ritmo de uma partida longa. [Ensaios em aberto](NEXT_UPDATE.md).
+
 ## Ilha viva
 
 A RC156.0 integra o trajeto entre a venda e a peixaria, o elenco ampliado, o diretor de ocorrências e a nova partitura de trabalho. Os próximos ciclos devem cobrir exploração livre prolongada, navegação em temporais, desempenho em movimento e escuta da mixagem. [Roteiro de validação](NEXT_UPDATE.md).

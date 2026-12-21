@@ -1,5 +1,13 @@
 # Changelog
 
+## RC157.0 — Ultimate Amazon
+
+- Reconstrói o trecho entre a capela, o posto e a venda, a ponte, as margens do igarapé e a cabana de revelação. Adiciona acabamentos nas residências, vegetação na trilha, redes, cavernas de madeira e amarras móveis nas três canoas.
+- Substitui o modelo da lanterna e liga a iluminação local à folhagem. Atualiza menu e arquivo de campo.
+- Integra prólogo, 27 planos, quatro novas ocorrências, perguntas opcionais para oito personagens e três registros examináveis. Os textos do arquivo e da campanha identificam a ficção.
+- Adiciona duas faixas originais de trabalho, efeitos de remo e goteira e correnteza espacial. Agrupa tábuas fixas das casas e limita detalhes distantes.
+- [Resultados dos testes e limitações](My%20project/QA/RC157.md).
+
 ## RC156.0 — The Living Island
 
 - Adiciona a peixaria sobre esteios, a estiva, o balcão de encomendas e dois documentos que podem ser lidos em qualquer ordem.

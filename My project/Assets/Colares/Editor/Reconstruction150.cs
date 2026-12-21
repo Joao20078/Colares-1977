@@ -757,7 +757,7 @@ namespace Colares.EditorTools
                 throw new InvalidDataException("Suporte de demonstração");
             var archive=Object.FindFirstObjectByType<OptionalArchive68>();
             var items=Enumerable.Range(0,16).Select(inv.Item).Concat(archive.documents).Distinct().ToArray();
-            int expected=GameObject.Find("Encomendas 156")?21:19;
+            int expected=GameObject.Find("Caminhos 157")?24:GameObject.Find("Encomendas 156")?21:19;
             if(archive.titles.Length!=archive.documents.Length||archive.notes.Length!=archive.documents.Length||
                items.Length!=expected||items.Any(t=>!t||!t.gameObject.activeInHierarchy))
                 throw new InvalidDataException("Pistas ausentes ou repetidas");
@@ -780,7 +780,7 @@ namespace Colares.EditorTools
                     camera.transform.position=hit.point+Vector3.up*1.65f;
                     camera.transform.LookAt(point);
                     clear=id<16 ? inv.Aim(camera)==id :
-                        Physics.Raycast(camera.transform.position,camera.transform.forward,out var doc,3,~0,QueryTriggerInteraction.Ignore)
+                        inv.Aim(camera)<0&&Physics.Raycast(camera.transform.position,camera.transform.forward,out var doc,3,~0,QueryTriggerInteraction.Ignore)
                         && (doc.transform==items[id]||doc.transform.IsChildOf(items[id]));
                 }
                 if(clear)ok++;

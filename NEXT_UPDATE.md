@@ -1,5 +1,12 @@
 # Próxima atualização
 
+## Após a RC157.0
+
+1. No Profiler, comparar os custos da CPU e da GPU na rua entre Z = −72 e Z = −41, mantendo a Game View em foco e a mesma qualidade. Examinar os objetos visíveis antes de reduzir mais a distância de desenho.
+2. Percorrer a campanha sem avanço automático de QA. Ler o verso da foto, a marca do rádio e a folha de carbono em ordens diferentes. Confirmar a anotação conjunta e as respostas do elenco ao reabrir um salvamento antigo.
+3. Acompanhar o aparecimento espontâneo dos quatro novos fenômenos e a volta das rotinas durante a chuva. Conferir as amarras e o recorte da água nas três canoas sob luz rasante.
+4. Avaliar a mixagem em fones e caixas e a legibilidade das legendas em outras resoluções. Preservar os guias musicais até aprovação dos masters.
+
 ## Após a RC156.0
 
 1. Abrir a cena integrada, falar com Joana na banca e recolher primeiro a caderneta da peixaria. Repetir em ordem inversa com um salvamento anterior. Checar a leitura em N e J após sair e voltar.

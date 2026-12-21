@@ -6,6 +6,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  public float cycleSeconds=240; public float intensity; public bool indoors;
  public LayerMask roofMask=~0;
  float elapsed,nextFlash,flashEnd,nextRoof; Camera cam;
+ float forestMist;
  public float windStrength; float weatherTarget,nextWeather; bool initialized; float originalMoon,originalFogStart,originalFogEnd; UnityEngine.Rendering.AmbientMode oldAmbientMode; Color oldSky,oldEquator,oldGround; float oldAmbientIntensity; FogMode oldFogMode; Color oldFogColor; float oldFogDensity; float riverMist,quiet,quietUntil,nextQuiet=35; Phenomena12 signal; Investigation11 investigation; StoryExpansion19 expansion;
  Color nightLight;
  bool periodSet;
@@ -17,7 +18,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  cinema=FindAnyObjectByType<Cinematic15>();
  var prior=FindFirstObjectByType<AmazonWeather082>();
  if(prior&&prior.rain==rain&&prior.moon==moon)prior.enabled=false;
- oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.242f,.313f,.39f);RenderSettings.ambientEquatorColor=new Color(.15f,.18f,.20f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
+ oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.264f,.341f,.418f);RenderSettings.ambientEquatorColor=new Color(.153f,.198f,.214f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
  if(moon)nightLight=moon.color;
  var lights=new System.Collections.Generic.List<Light>();
  foreach(var lamp in FindObjectsByType<Light>()){
@@ -42,7 +43,15 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  if(cam&&elapsed>=nextRoof){nextRoof=elapsed+.09f;indoors=Sheltered(cam.transform.position+Vector3.up*.15f);}
  if(rain){if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;if(indoors!=wasIndoors){nextRainSettings=0;if(indoors)rain.Clear();}wasIndoors=indoors;if(elapsed>=nextRainSettings){nextRainSettings=elapsed+.15f;float quality=QualitySettings.GetQualityLevel()/(float)Mathf.Max(1,QualitySettings.names.Length-1);var main=rain.main;main.maxParticles=Mathf.RoundToInt(Mathf.Lerp(1000,2200,quality));main.startColor=new Color(.46f,.56f,.63f,.22f);var em=rain.emission;em.rateOverTime=indoors?0:intensity*Mathf.Lerp(350,650,quality)*(1-quiet*.65f);var velocity=rain.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(windStrength*3.1f);velocity.z=new ParticleSystem.MinMaxCurve(windStrength*.7f);}}
 
- float mist=Mathf.Clamp01(intensity*.65f+riverMist*.25f+progress*.10f+(signal?signal.SignalStrength*.12f:0));RenderSettings.fogStartDistance=Mathf.Lerp(35f,20f,mist)+Daylight*12;RenderSettings.fogEndDistance=Mathf.Lerp(150f,85f,mist)+Daylight*24;
+ // Denser humid air underneath the canopy. Smooth transitions at the edge of the clearing.
+ float canopy=cam&&!indoors?Mathf.SmoothStep(0,1,Mathf.InverseLerp(23,70,cam.transform.position.x)):0;
+ forestMist=Mathf.MoveTowards(forestMist,canopy,dt*.3f);
+ float mist=Mathf.Clamp01(intensity*.65f+riverMist*.34f+progress*.10f+forestMist*.42f+
+     (signal?signal.SignalStrength*.12f:0));
+ RenderSettings.fogStartDistance=Mathf.Lerp(34,11,mist)+Daylight*10;
+ RenderSettings.fogEndDistance=Mathf.Lerp(151,69,mist)+Daylight*22;
+ var humid=Color.Lerp(new Color(.069f,.15f,.163f),new Color(.482f,.612f,.519f),Daylight);
+ RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,humid,forestMist*.66f);
  if(lightning){if(intensity>.78f&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
  }
  public void ApplyPeriod(float day){
@@ -55,8 +64,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    moon.intensity=Mathf.Lerp(Mathf.Max(.76f,originalMoon),2.15f,day)*(1-.32f*intensity);
   }
   RenderSettings.fogColor=Color.Lerp(Color.Lerp(new Color(.081f,.129f,.161f),new Color(.594f,.685f,.682f),day),new Color(.62f,.35f,.25f),amber*.78f);
-  RenderSettings.ambientSkyColor=Color.Lerp(new Color(.242f,.313f,.39f),new Color(.78f,.84f,.91f),day);
-  RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.15f,.18f,.20f),new Color(.607f,.586f,.468f),day);
+  RenderSettings.ambientSkyColor=Color.Lerp(new Color(.264f,.341f,.418f),new Color(.78f,.84f,.91f),day);
+  RenderSettings.ambientEquatorColor=Color.Lerp(new Color(.153f,.198f,.214f),new Color(.607f,.586f,.468f),day);
   RenderSettings.ambientGroundColor=Color.Lerp(new Color(.09f,.10f,.09f),new Color(.43f,.38f,.29f),day);
   if(disturbance>0){
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);

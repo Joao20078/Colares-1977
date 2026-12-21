@@ -102,6 +102,15 @@ public sealed class Notebook107:MonoBehaviour {
     GUILayout.Label(person.residentName+"   /   "+person.trade,heading);
     GUILayout.Label(person.address,small);
     GUILayout.Label(person.testimony,ink);
+    if(id<Objectives1201.Margins.Length){
+     var edge=Objectives1201.Margins[id];
+     if(Objectives1201.Annotated(id)){
+      GUILayout.Label("Segunda pergunta • "+edge.prompt,small);
+      GUILayout.Label("“"+edge.answer+"”",ink);
+     }else if(edge.Available(investigation,PlayerPrefs.GetInt(AnomalyDirector.Key,0))){
+      GUILayout.Label("Voltar a perguntar • "+edge.prompt,small);
+     }
+    }
     if(id==0&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
      GUILayout.Label("À margem do relato • Voltar ao trapiche e conferir a direção do clarão.",ink);
     if(id==1&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0)

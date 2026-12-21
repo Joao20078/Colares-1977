@@ -50,6 +50,29 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
     Finish();
    }
  }
+ bool inReel;
+ internal void ReelLight(Vector3 at,float amount,bool orbVisible,bool water){
+  if(!glow||crossing)return;
+  if(active)Finish();
+  inReel=true;
+  Visible=amount>.05f;
+  Position=at;Strength=amount*.78f;
+  float level=amount*(AmbientSound130.ReduceFlashes?.27f:1);
+  glow.transform.position=at;glow.color=new(.47f,.82f,.94f);
+  glow.range=water?16:8;glow.intensity=level*(water?5:3.5f);
+  if(orb){
+   orb.enabled=orbVisible&&level>.012f;
+   orb.transform.localScale=Vector3.one*level*(water?.92f:.42f);
+  }
+  if(water)Shader.SetGlobalVector("_ColaresGlimmer",new(at.x,at.y,at.z,level));
+ }
+ internal void EndReel(){
+  if(!inReel)return;
+  inReel=false;Strength=0;Visible=false;
+  if(glow){glow.intensity=0;glow.range=19;}
+  if(orb)orb.enabled=false;
+  Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
+ }
  bool crossing;
  public void RiverPass(float progress){
   if(progress<.28f||progress>=.76f){
@@ -71,7 +94,7 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   Shader.SetGlobalVector("_ColaresGlimmer",new Vector4(Position.x,Position.y,Position.z,Strength*(AmbientSound130.ReduceFlashes?.35f:1)));
  }
  void Update(){
-  if(crossing)return;
+  if(crossing||inReel)return;
   if(!player||!glow||Time.timeScale==0)return;
   if(!InteractionFocus120.View()||InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||VillageDialogue10.Speaking){
    if(active)Finish();
@@ -102,6 +125,6 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   started=Time.time;active=true;Visible=true;Phenomena12.Rest(38);
  }
  void OnDestroy(){if(orbMaterial)Destroy(orbMaterial);}
- void OnDisable(){RiverPass(1);Strength=0;if(glow)glow.intensity=0;if(orb)orb.enabled=false;active=false;Visible=false;}
+ void OnDisable(){EndReel();RiverPass(1);Strength=0;if(glow)glow.intensity=0;if(orb)orb.enabled=false;active=false;Visible=false;}
 }
 }
