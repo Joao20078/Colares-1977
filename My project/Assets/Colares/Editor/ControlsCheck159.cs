@@ -15,6 +15,7 @@ namespace Colares.EditorTools {
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
    if(Arg("-immersion"))path=FilmFolder;
    if(Arg("-slots163")||Arg("-open163"))path="QA/Screenshots/Checkpoints/";
+   if(Arg("-story164"))path="QA/Screenshots/Relato/"+(Arg("-houses164")?"Casas/":Arg("-tide164")?"Mare/":"After/");
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    Directory.CreateDirectory(path);
@@ -94,6 +95,11 @@ namespace Colares.EditorTools {
     if(i!=j)pairs++;
    }
    Debug.Log("RC159 conflitos rejeitados "+pairs);
+   if(Arg("-story164")){
+    var story=Story164(menu);
+    while(story.MoveNext())yield return story.Current;
+    yield break;
+   }
    if(Arg("-slots163")||Arg("-open163")){
     var check=Slots163(menu,Arg("-open163"));
     while(check.MoveNext())yield return check.Current;

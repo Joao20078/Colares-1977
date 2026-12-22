@@ -25,6 +25,49 @@ public sealed class Narrative121:MonoBehaviour {
   Lex.Key("Narrative.31")
  };
  public static readonly string[] Notes={Lex.Key("Narrative.32"),Lex.Key("Narrative.33"),Lex.Key("Narrative.34"),Lex.Key("Narrative.35"),Lex.Key("Narrative.36"),Lex.Key("Narrative.37"),Lex.Key("Narrative.38"),Lex.Key("Narrative.39"),Lex.Key("Narrative.40"),Lex.Key("Narrative.41"),Lex.Key("Narrative.42"),Lex.Key("Narrative.43"),Lex.Key("Narrative.44"),Lex.Key("Narrative.45"),Lex.Key("Narrative.46"),Lex.Key("Narrative.47"),Lex.Key("Narrative.48")};
+ // The submitted copy is immutable. New conversations after the credits
+ // may add to the notebook, but cannot rewrite the article sent to Belém.
+ const string Edition="Colares.Edition164",Corrections="Colares.Proofs164";
+ internal static bool Filed=>Campaign163.GetInt(Edition)>0;
+ internal static int Opening=>Filed?(Campaign163.GetInt(Edition)-1)%2:0;
+ internal static string Correction(int id)=>Lex.Key("Copy."+id);
+ internal static bool Corrected(int id)=>id>=0&&id<8&&(Campaign163.GetInt(Corrections)&(1<<id))!=0;
+ internal static void Correct(int id){
+  if(id<0||id>=8||Filed)return;
+  Campaign163.SetInt(Corrections,Campaign163.GetInt(Corrections)|(1<<id));
+  Campaign163.SetInt("Colares.LastProof164",id+1);
+ }
+ internal static int Source=>Filed?Mathf.Clamp((Campaign163.GetInt(Edition)-1)/2,0,2):
+  TideCase160.ComparedNotes?2:Campaign163.GetInt("Colares.Interviews1201")!=0?1:0;
+ internal static void FileCopy(int opening){
+  if(Filed||Campaign163.Active<0)return;
+  Campaign163.SetInt(Edition,1+Mathf.Clamp(opening,0,1)+2*Source);
+ }
+ internal static string Heading(int opening)=>Lex.Key("Press.head"+opening);
+ internal static string Lead(int opening)=>Lex.Key("Press.lead"+opening);
+ internal static string Account(){
+  int id=Campaign163.GetInt("Colares.LastProof164")-1;
+  if(Corrected(id)){
+   var corrected=Lex.Key("Press.fact"+id);
+   return Source==2?corrected+"  "+Lex.Key("Press.tide"):corrected;
+  }
+  return Lex.Key(Source==2?"Press.tide":Source==1?"Press.heard":"Press.files");
+ }
+ internal static void ReadCopy(GUIStyle heading,GUIStyle ink,GUIStyle small){
+  Lex.Line(Heading(Opening),heading);
+  Lex.Line("Miguel Almeida    /    "+Lex.Key("Cinematic.47"),small);
+  Lex.Line(Lead(Opening),ink);
+  Lex.Line(Account()+"  "+Lex.Key("Press.close"),ink);
+  GUILayout.Space(10);
+  Lex.Line(Lex.Key("Press.private"),small);
+  int id=Campaign163.GetInt("Colares.LastProof164")-1;
+  if(Corrected(id)){
+   Lex.Line(Lex.Key("Press.corrected"),ink);
+   Lex.Line("“"+Correction(id)+"”",ink);
+  }
+  Lex.Line(Lex.Key("Press.knock"),ink);
+  GUILayout.Space(16);
+ }
  Investigation11 main;
  Cinematic15 cinematic;
  int chapter=-1,count=-1;

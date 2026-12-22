@@ -1,5 +1,12 @@
 # Changelog
 
+## RC164.0 — Story & Ending Overhaul
+
+- Abertura, oito reflexões e cenas de transição ligam a travessia de Miguel ao último som ouvido no rio. Os depoimentos preservam as incertezas e os pedidos de anonimato.
+- Oito correções opcionais do rascunho e duas aberturas da reportagem. A cópia entregue fica na aba Relato, com espaço separado para o diário privado.
+- A câmera do menu mantém o porto em tempo real. O tratamento noturno acompanha o lampião da venda sem aplicar o efeito aos textos ou ao jogo.
+- 33 chaves novas e 41 revistas em dez idiomas. A edição escolhida usa o registro de campanha da RC163.
+
 ## RC163.0 — Campanhas e checkpoints
 
 - JSON v2 por campanha, verificação de integridade, gravação atômica, cópia recuperável e leitura de PlayerPrefs anteriores.

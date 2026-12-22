@@ -335,11 +335,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: Due bussi allo scafo. Ho aspettato che l'uomo sul molo rispondesse.
+    m_Localized: Due colpi sullo scafo. Il barcaiolo mi fece cenno di ascoltare.
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: Qualcuno mi aveva lasciato un messaggio nella prima casa a sinistra.
+    m_Localized: "All\u2019arrivo alla casa dove avrei dormito, aspettavo ancora la risposta."
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: Quando ho chiesto da che parte proveniva la luce, ha indicato l'interno.
+    m_Localized: "Indic\xF2 l\u2019entroterra. Avevo gi\xE0 tracciato una freccia verso il fiume."
     m_Metadata:
       m_Items: []
   - m_Id: 85
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87
-    m_Localized: Sulla via del ritorno ho sentito tre colpi attraverso la statica.
+    m_Localized: Tra i fruscii, due colpi. Una pausa, poi un altro.
     m_Metadata:
       m_Items: []
   - m_Id: 88
@@ -383,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: Non ho ancora avuto appuntamento per la notte che hanno descritto.
+    m_Localized: "Cancellai l\u2019ora dal titolo. Le iniziali rimasero sul taccuino."
     m_Metadata:
       m_Items: []
   - m_Id: 93
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: All'esterno, le piccole bandiere appese perfettamente ancora.
+    m_Localized: "La corda si ferm\xF2. Il legno continu\xF2 a battere allo stesso ritmo."
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97
-    m_Localized: Solo una fotografia stava nuotando nella cabina.
+    m_Localized: "La foto oscillava. Sul retro, a matita, qualcuno aveva scritto \xABChi ha risposto?\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 98
@@ -415,15 +415,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Sull'ultima riga ho lasciato la domanda che avevo portato da Bel\xE9m."
+    m_Localized: Una pagina. Dovevo ancora decidere da dove cominciare.
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: Cos'abbiamo visto quella notte?
+    m_Localized: Infilai la carta carbone tra i due fogli.
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: Ho passato la storia. Ho mantenuto il negativo.
+    m_Localized: "Lasciai una copia in paese. Portai l\u2019altra a Bel\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sono un giornalista. Vengo da Bel\xE9m per ascoltare chi ha visto la luce."
+    m_Localized: "Il caporedattore a Bel\xE9m mi ha dato una pagina. Mi ha chiesto se sarei tornato con una risposta."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -1101,35 +1101,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: Riesco ancora a sentire la barca che rovesce. Ho lasciato una pagina vuota per il nome della prima persona disposta a parlare.
+    m_Localized: "Il barcaiolo ha battuto due volte sullo scafo. Ho aperto il taccuino sulle ginocchia. Ho segnato solo l\u2019ora d\u2019arrivo."
     m_Metadata:
       m_Items: []
   - m_Id: 272
-    m_Localized: Ho descritto la stessa luce su due pagine. Prima di mettere insieme i conti devo sapere su quale riva del fiume si trovava ogni persona.
+    m_Localized: "Ho disegnato il molo di fronte. Ho girato il foglio per vederlo dalla canoa. Ora la freccia punta all\u2019altra sponda."
     m_Metadata:
       m_Items: []
   - m_Id: 273
-    m_Localized: Ho segnato il guasto della radio nella matita. Se qualcuno ricorda il tempo della trasmissione posso essere in grado di mettere i conti in ordine.
+    m_Localized: "In redazione regoliamo l\u2019orologio con la radio. Qui la canzone si \xE8 interrotta proprio quando mi serviva l\u2019ora."
     m_Metadata:
       m_Items: []
   - m_Id: 274
-    m_Localized: Dalla riva del fiume anche le luci del villaggio sembrano muoversi. Disegnero' la banca accanto alla testimonianza.
+    m_Localized: "Ho segnato dove la luce ha toccato l\u2019acqua. Quando ho rialzato gli occhi, il segno doveva essere pi\xF9 vicino a me."
     m_Metadata:
       m_Items: []
   - m_Id: 275
-    m_Localized: Ho piegato l'angolo della pagina sul fiume. Voglio confrontare i tempi che ho notato con le date sui giornali del nord.
+    m_Localized: "All\u2019ambulatorio ho copiato l\u2019ora dalla colonna sbagliata. Era quella d\u2019arrivo. Quanti sono venuti a piedi fin qui al buio?"
     m_Metadata:
       m_Items: []
   - m_Id: 276
-    m_Localized: Ho preso una copia del documento alla cappella. Dalla porta vedo quali parti del sentiero erano visibili ai testimoni.
+    m_Localized: "Dalla porta della cappella vedo il sentiero. Il fiume \xE8 nascosto. Si sente una pagaia da qui?"
     m_Metadata:
       m_Items: []
   - m_Id: 277
-    m_Localized: "Il sentiero continua oltre l'ultima casa. Segnaler\xF2 il punto in cui il villaggio scompare dalla vista prima di andare oltre."
+    m_Localized: "Sul ponte mi sono fermato col piede a mezz\u2019aria. Ho aspettato che l\u2019asse smettesse di cigolare. Di l\xE0 qualcuno ha fatto un altro passo."
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "La mia scrittura sulle prime pagine \xE8 affrettata. Nella relazione finale chiamer\xF2 la fonte di ogni affermazione."
+    m_Localized: "Ho cancellato i nomi dalla copia per Bel\xE9m. Sul foglio sotto sento ancora ogni lettera con la punta del dito."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -1161,7 +1161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 286
-    m_Localized: Quali conclusioni supportano le prove? Quali domande rimangono aperte?
+    m_Localized: Cosa pubblicare e cosa tenere sul taccuino?
     m_Metadata:
       m_Items: []
   - m_Id: 287
@@ -1193,7 +1193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294
-    m_Localized: Raccogli le tue fonti e scrivi il rapporto finale.
+    m_Localized: Rileggi la bozza e scegli come iniziare il pezzo.
     m_Metadata:
       m_Items: []
   - m_Id: 295
@@ -1281,7 +1281,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 316
-    m_Localized: Ho passato la storia. Ho lasciato delle domande aperte.
+    m_Localized: "Una copia \xE8 rimasta in paese. Ho tenuto l\u2019altra nel taccuino."
     m_Metadata:
       m_Items: []
   - m_Id: 317
@@ -2441,15 +2441,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 606
-    m_Localized: "Ho visto una canoa prima del buio. Non posso dire se qualcuno era sul fiume quando \xE8 apparso il bagliore."
+    m_Localized: "\xC8 passata una canoa prima del buio. Dopo si sarebbe sentito cadere uno spillo."
     m_Metadata:
       m_Items: []
   - m_Id: 607
-    m_Localized: Non ho sentito nessun motore. La luce sembrava fermarsi sopra l'acqua.
+    m_Localized: "Era del colore della pancia del pesce. L\u2019ho girato per controllare. La luce era ancora l\xEC, ferma."
     m_Metadata:
       m_Items: []
   - m_Id: 608
-    m_Localized: "Celina \xE8 preoccupata anche. Vai a trovarla."
+    m_Localized: "Si \xE8 illuminata anche la finestra di Celina. Le chieda da che parte d\xE0."
     m_Metadata:
       m_Items: []
   - m_Id: 609
@@ -2461,11 +2461,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 611
-    m_Localized: Hai visto la luce da solo?
+    m_Localized: Ha visto da dove veniva?
     m_Metadata:
       m_Items: []
   - m_Id: 612
-    m_Localized: Ho visto un flash dalla mia finestra. Ho sentito il resto dai miei vicini.
+    m_Localized: "Quando ho aperto la finestra era gi\xE0 passato. Del fiume mi ha parlato la vicina."
     m_Metadata:
       m_Items: []
   - m_Id: 613
@@ -2489,15 +2489,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 618
-    m_Localized: "Forse. La radio era gi\xE0 inaffidabile nelle notti piovose. Non riuscivo a trovare la causa."
+    m_Localized: "Con la pioggia ha gi\xE0 fatto i capricci. Ma come fa una pila scarica a far bussare il tavolo?"
     m_Metadata:
       m_Items: []
   - m_Id: 619
-    m_Localized: "La statica \xE8 iniziata senza preavviso. Poi la trasmissione \xE8 tornata."
+    m_Localized: "Il cantante stava per ripetere il verso. Quando \xE8 tornato il suono, teneva ancora la stessa sillaba."
     m_Metadata:
       m_Items: []
   - m_Id: 620
-    m_Localized: Confronta i tempi in cui le persone ti danno con i tuoi dischi.
+    m_Localized: "Vuole sentire? Lasci la manopola l\xEC. Aspetto quel ritornello tutte le sere."
     m_Metadata:
       m_Items: []
   - m_Id: 621
@@ -2513,15 +2513,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 624
-    m_Localized: C'erano persone in strada. Non so chi altro abbia notato quel silenzio.
+    m_Localized: "C\u2019era gente sul sentiero. Ognuno pensava che la campana l\u2019avesse suonata un altro."
     m_Metadata:
       m_Items: []
   - m_Id: 625
-    m_Localized: Non posso dire se era la luce o solo la tempesta. Non faro' una risposta.
+    m_Localized: "Avevo fatto due nodi alla corda. Ho ricontrollato, c\u2019erano tutti e due."
     m_Metadata:
       m_Items: []
   - m_Id: 626
-    m_Localized: Forse i vecchi documenti aiuteranno.
+    m_Localized: "Quel nodo me l\u2019ha insegnato mia nonna. Per scioglierlo ci vuole l\u2019unghia."
     m_Metadata:
       m_Items: []
   - m_Id: 627
@@ -2537,15 +2537,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 630
-    m_Localized: Non posso dire di sicuro. Ero lontano dal molo e gli alberi si nascosero parte del bagliore.
+    m_Localized: "Dal ruscello non si vede neanche il molo. Mentirei se dicessi di s\xEC."
     m_Metadata:
       m_Items: []
   - m_Id: 631
-    m_Localized: Un raggio lontano. Non riuscivo a capire la sua forma.
+    m_Localized: "Ne vedevo un pezzo tra due tronchi. Ho fatto un passo di lato e la luce si \xE8 spostata con me."
     m_Metadata:
       m_Items: []
   - m_Id: 632
-    m_Localized: "Quello che ho visto non pu\xF2 dimostrare che era la stessa luce di quella sopra il fiume."
+    m_Localized: "Al ritorno ci ho legato uno straccio. La mattina ho dovuto cercare di nuovo l\u2019albero."
     m_Metadata:
       m_Items: []
   - m_Id: 633
@@ -2553,23 +2553,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: Di quali conti posso fidarmi?
+    m_Localized: Cosa ha annotato per prima cosa?
     m_Metadata:
       m_Items: []
   - m_Id: 635
-    m_Localized: Come posso organizzare il mio rapporto?
+    m_Localized: Posso copiare la scheda?
     m_Metadata:
       m_Items: []
   - m_Id: 636
-    m_Localized: Test di testimone oculare separato da voci e le proprie osservazioni. Scrivi anche i tuoi dubbi.
+    m_Localized: "Pieghi il foglio qui. Cos\xEC copia l\u2019ora e nessuno legge il nome."
     m_Metadata:
       m_Items: []
   - m_Id: 637
-    m_Localized: "Bento parla del fiume. Ant\xF4nio parla della foresta. Tenere i conti separati."
+    m_Localized: "L\u2019ora in cui hanno bussato. Solo dopo ho chiesto cos\u2019era successo."
     m_Metadata:
       m_Items: []
   - m_Id: 638
-    m_Localized: Scrivi quello che ancora non sai.
+    m_Localized: Se esce il pezzo, ci tenga una copia. Qui il giornale arriva come carta da pacchi.
     m_Metadata:
       m_Items: []
   - m_Id: 639
@@ -3430,6 +3430,138 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 853
     m_Localized: Sovrascrivere questo salvataggio?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854
+    m_Localized: Prima che mandi il pezzo, vuole correggere qualcosa?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855
+    m_Localized: "Ha scritto che ho mollato la rete. L\u2019ho stretta cos\xEC forte che ho ancora il segno sulla mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 856
+    m_Localized: Tolga la parte sulla casa vuota. Ero dentro con la tazza in mano, ad aspettare mia figlia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 857
+    m_Localized: La radio era mia. Il colpo veniva dal tavolo. Ho perfino tolto le pile per controllare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 858
+    m_Localized: "La chiave ce l\u2019avevo io. Se scrive che la porta si \xE8 aperta, domani me la chiedono indietro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 859
+    m_Localized: "Cancelli \xABmi ha seguito\xBB. Sono io che ho cambiato strada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 860
+    m_Localized: Ha contato due volte la stessa famiglia. Erano tornati per il sandalo del bambino.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 861
+    m_Localized: "La scritta sulla piega \xE8 mia. L\u2019ora scritta sopra no. Guardi la punta del sette."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 862
+    m_Localized: "Qui ha scritto un\u2019altezza. Le ho dato solo la direzione. Mi presta la gomma?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 863
+    m_Localized: Correzione della bozza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 864
+    m_Localized: "Ha portato la nostra copia? La lasci l\xEC. Voglio leggerla con calma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 865
+    m_Localized: Come inizio il pezzo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 866
+    m_Localized: "Dalle case chiuse di buon\u2019ora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 867
+    m_Localized: Dal ritornello interrotto alla radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 868
+    m_Localized: Prima del buio il paese chiude le imposte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 869
+    m_Localized: La notte in cui la musica tacque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870
+    m_Localized: A Colares il sole batte ancora sui tetti quando si chiudono le prime imposte. Dalle fessure le famiglie guardano tornare le canoe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 871
+    m_Localized: "Nella casa a destra del molo una canzone si \xE8 interrotta a met\xE0 del ritornello. Qualcuno ha segnato l\u2019ora accanto alla radio. All\u2019ambulatorio quella colonna indica l\u2019arrivo delle famiglie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 872
+    m_Localized: "I fogli raccolti indicano due direzioni per il bagliore. Una freccia punta al fiume, l\u2019altra torna alle case."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 873
+    m_Localized: Mi hanno chiesto di annotare dove si trovava ciascun testimone. Spostandomi, la riva sembrava cambiare lato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 874
+    m_Localized: "Due colpi di pagaia chiamano qualcuno a riva. Ho ripetuto l\u2019intervallo sul mulinello. Il terzo colpo \xE8 arrivato tardi, fuori tempo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875
+    m_Localized: "Al momento di andare in stampa l\u2019origine della luce restava ignota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 876
+    m_Localized: "Fuori dall\u2019articolo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 877
+    m_Localized: "Ho battuto due volte sullo scafo. Stavolta la risposta \xE8 venuta da dentro la mia valigia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 878
+    m_Localized: "Ho letto il pezzo ad alta voce prima di chiudere la busta. Una mano mi ha fermato a met\xE0 frase."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 879
+    m_Localized: "Il bagliore sul fiume dur\xF2 poco. L\u2019indomani sul palmo di una mano si vedeva ancora l\u2019impronta della rete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 880
+    m_Localized: In una casa ritenuta vuota, una madre aspettava la figlia alla finestra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 881
+    m_Localized: Secondo un abitante il colpo veniva dal tavolo della radio. Per verificare ha persino tolto le pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 882
+    m_Localized: "La corda della campana aveva ancora due nodi. Nessuno ha confermato l\u2019apertura della porta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 883
+    m_Localized: "Un testimone cambi\xF2 strada. Tra i tronchi sembr\xF2 spostarsi anche la luce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884
+    m_Localized: Due schede riguardavano la stessa famiglia. La seconda volta erano venuti per un sandalo dimenticato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 885
+    m_Localized: "Sulla piega della carta da pacchi si distinguono due grafie. Non si sa chi abbia corretto l\u2019ora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 886
+    m_Localized: "La misura sul ciglio della strada indica una direzione. Senza la distanza non si pu\xF2 calcolare l\u2019altezza della luce."
     m_Metadata:
       m_Items: []
   references:

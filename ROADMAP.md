@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC164.0 — Story & Ending Overhaul
+
+O fechamento da matéria depende das fontes ouvidas e da decisão de Miguel na máquina de escrever. O retorno à vila conserva a edição entregue. Priorizar leitura crítica dos textos localizados, testes de ritmo e continuidade em percursos livres.
+
 ## RC163.0 — Continuidade da campanha
 
 O fluxo de chegada, o menu e o caderno compartilham as tabelas de idioma. As três partidas possuem registros independentes. A cobertura atual inclui encerramento, reabertura do Editor e recuperação da cópia. As próximas verificações incluem campanha manual prolongada, revisão de traduções e medição do tempo de gravação com um álbum extenso.

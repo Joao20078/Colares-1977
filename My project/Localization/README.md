@@ -6,20 +6,20 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 
 ## Cobertura observada
 
-853 entradas por idioma. O agrupamento abaixo conta chaves de tabela e inclui algumas descrições internas e alternativas de apresentação. Não mede a porcentagem de texto humano revisado. O código resolve as chaves dos scripts e os textos existentes da cena. Os originais em português continuam disponíveis na inspeção do caderno. Os letreiros VENDA e PESCA permanecem em português. Os nomes dos atores e locais não são traduzidos.
+886 entradas por idioma. O agrupamento abaixo conta chaves de tabela e inclui algumas descrições internas e alternativas de apresentação. Não mede a porcentagem de texto humano revisado. O código resolve as chaves dos scripts e os textos existentes da cena. Os originais em português continuam disponíveis na inspeção do caderno. Os letreiros VENDA e PESCA permanecem em português. Os nomes dos atores e locais identificam as mesmas pessoas e lugares. Algumas línguas usam transliteração.
 
 | Idioma | Células preenchidas | Iguais ao PT após aparar espaços | Redação ou ajuste direto e derivados | Ainda sem revisão integral |
 |---|---:|---:|---:|---:|
-| pt-BR | 853 | — | original | base |
-| en | 853 | 3 | 693 | sim |
-| es | 853 | 55 | 261 | sim |
-| fr | 853 | 5 | 259 | sim |
-| de | 853 | 3 | 259 | sim |
-| it | 853 | 7 | 259 | sim |
-| ru | 853 | 1 | 259 | sim |
-| zh-Hans | 853 | 1 | 261 | sim |
-| ja | 853 | 1 | 261 | sim |
-| ko | 853 | 1 | 333 | sim |
+| pt-BR | 886 | — | original | base |
+| en | 886 | 3 | 738 | sim |
+| es | 886 | 55 | 334 | sim |
+| fr | 886 | 5 | 332 | sim |
+| de | 886 | 3 | 332 | sim |
+| it | 886 | 7 | 332 | sim |
+| ru | 886 | 1 | 332 | sim |
+| zh-Hans | 886 | 1 | 334 | sim |
+| ja | 886 | 1 | 334 | sim |
+| ko | 886 | 1 | 402 | sim |
 
 [Matriz de revisão por chave](Review.tsv). “Ajuste” identifica textos redigidos ou ajustados diretamente, inclusive títulos e atalhos derivados. “Assistida” sinaliza rascunho de tradução automática. “=pt” pede inspeção da coincidência, que inclui termos válidos em mais de um idioma, como Interface. Todas as traduções ainda precisam de revisão por falantes dos respectivos idiomas. Nenhuma foi homologada para publicação.
 
@@ -29,8 +29,9 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | AmbientSound | 10 | 7 |
 | AnomalyDirector | 32 | 1 |
 | Arrival | 15 | 15 |
-| Cinematic | 46 | 17 |
+| Cinematic | 46 | 27 |
 | Controls | 31 | 31 |
+| Copy | 11 | 11 |
 | Domestic | 15 | 10 |
 | FieldArchive | 22 | 0 |
 | ForestSecrets | 6 | 0 |
@@ -42,20 +43,21 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | Investigation | 11 | 1 |
 | Locations | 23 | 15 |
 | Menu | 56 | 56 |
-| Narrative | 61 | 12 |
+| Narrative | 61 | 23 |
 | Notebook | 51 | 24 |
 | Objectives | 26 | 0 |
 | OptionalArchive | 8 | 3 |
 | Performance | 7 | 1 |
 | Phenomena | 10 | 0 |
 | PhotoArchive | 9 | 8 |
+| Press | 22 | 22 |
 | RadioInteraction | 3 | 3 |
 | Save | 15 | 15 |
-| Scene | 86 | 3 |
+| Scene | 86 | 4 |
 | StoryEvents | 9 | 0 |
 | Television | 2 | 2 |
 | TideCase | 27 | 4 |
-| VillageDialogue | 197 | 5 |
+| VillageDialogue | 197 | 24 |
 | VillageResident | 18 | 0 |
 | VillageSet | 6 | 0 |
 

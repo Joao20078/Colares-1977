@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC164.0 — Apuração e legibilidade
+
+- Ao pular a escolha antes de selecionar, prevalece a abertura sobre as casas. A mesma abertura é atribuída às partidas concluídas antes da RC164 e à exploração livre que completa os 16 registros.
+- As correções ficam no caderno. A última ouvida antes da entrega orienta o parágrafo da reportagem. O caso da maré é opcional e não reescreve uma matéria já entregue.
+- Os testes usam entradas automatizadas, posições controladas e coleta acelerada. Permanecem pendentes a leitura por falantes nativos, sessões integrais em ordem livre, avaliação auditiva da mixagem e medidas no PC alvo.
+
 ## RC163.0 — Limites da validação
 
 - O perfil antigo sem máscara conserva apenas contagens. A migração infere a sequência e não conhece o tempo anterior. Uma cópia recuperada pode estar um checkpoint atrás. As fotos exigem a pasta Photographs.

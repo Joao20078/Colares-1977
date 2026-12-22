@@ -10,6 +10,140 @@ using Object=UnityEngine.Object;
 
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
+  static IEnumerator Story164(Menu16 menu){
+   Assert(Application.productName=="ControlsQA159","Somente dados isolados");
+   Time.captureDeltaTime=1f/30;
+   Campaign163.TestRoot=Path.GetFullPath("QA/SlotTests/"+Guid.NewGuid().ToString("N"));
+   Campaign163.Scan();
+   Lex.Select(0,true);
+   if(Read<bool>(menu,"splash"))yield return K.Space;
+   if(Read<int>(menu,"page")==6)yield return K.Enter;
+   yield return 31;
+   Frame("menu");yield return 7;
+   yield return K.Enter;yield return K.Enter;
+   for(int i=0;i<70&&!film.Playing;i++)yield return 1;
+   Assert(film.Playing&&film.ActiveSequence==0,"Chegada");
+   yield return K.Escape;yield return 22;
+   eye=InteractionFocus120.View();
+   Assert(eye,"Câmera após a chegada");
+   bool radio=!Arg("-houses164");
+   Atlas162.Check();
+   Assert(Read<Material>(menu,"nightPrint")&&Read<Material>(menu,"nightPrint").shader.isSupported,"Material do título");
+   for(int i=1;i<=8;i++){
+    if(i==5&&radio){
+     // Approach the fisherman, then use the keyboard for the full exchange.
+     visitor.enabled=false;
+     var actor=Object.FindObjectsByType<VillageResident10>().First(r=>Objectives1201.ResidentIndex(r.residentName)==0);
+     actor.speed=0;var place=actor.transform.position;
+     Position(place+sides[0].normalized*1.54f,place+Vector3.up*1.36f);
+     yield return 5;
+     Assert(InteractionFocus120.Target()==actor,"Foco na rede");
+     yield return K.E;yield return K.E;
+     yield return K.E;yield return K.E;yield return K.E;yield return K.E;
+     var dialogue=Object.FindAnyObjectByType<VillageDialogue10>();
+     Assert(Read<bool>(dialogue,"choosing")&&Read<int>(dialogue,"choice")==Read<int>(dialogue,"proofIndex"),"Nova pergunta");
+     Frame("pergunta");yield return 5;
+     yield return K.E;
+     Assert(Campaign163.GetInt("Colares.Proofs164")==0,"Não anotar antes de ouvir");
+     Frame("bento");yield return 4;
+     yield return K.E;yield return K.Escape;
+     Assert(Campaign163.GetInt("Colares.Proofs164")==1&&!VillageDialogue10.Speaking,"Correção e saída");
+     Position(new Vector3(0,.12f,-75),new Vector3(0,1.6f,-66));
+     visitor.GetComponent<CharacterController>().enabled=true;visitor.enabled=true;
+     yield return 21;
+     if(Arg("-tide164"))Campaign163.SetInt("Colares.Mare160",63);
+     Debug.Log("RC164 entrevista e correção OK");
+    }
+    Assert(inv.Register(i-1)&&inv.Register(i+7),"Pistas "+i);
+    for(int f=0;f<120&&!film.Playing;f++)yield return 1;
+    Assert(film.Playing&&film.ActiveSequence==i,"Sequência "+i);
+    if(i==8){
+     Time.captureDeltaTime=1f/15;
+     float duration=Read<float>(film,"duration");
+     for(int f=0;f<120&&!Read<bool>(film,"editingCopy");f++)yield return 1;
+     Assert(Read<bool>(film,"editingCopy")&&film.Playing,"Escolha na máquina");
+     Frame("escolha");yield return 5;
+     Assert(Campaign163.Slot(0).nextFilm==8,"Adiar checkpoint durante escolha");
+     if(radio)yield return K.DownArrow;
+     yield return radio?K.E:K.Enter;
+     Assert(!Read<bool>(film,"editingCopy")&&Read<int>(film,"lead")== (radio?1:0),"Confirmar abertura");
+     if(Arg("-tide164")){
+      Time.captureDeltaTime=1f/30;
+      Controls159.Accessibility(1.4f,true);
+      for(int lang=0;lang<10;lang++){
+       Lex.Select(lang);yield return 3;Frame("prova-"+Lex.Codes[lang]);yield return 3;
+      }
+      Controls159.Accessibility(1,false);Lex.Select(0);
+      Time.captureDeltaTime=1f/15;
+     }
+     foreach(var shot in new[]{(radio?"radio":"casas",.29f),("rio",.42f),("resposta",.658f),("fim",.817f)}){
+      for(int f=0;f<180&&film.Playing&&Read<float>(film,"elapsed")<shot.Item2*duration;f++)yield return 1;
+      Assert(film.Playing,"Duração do epílogo");Frame(shot.Item1);yield return 3;
+     }
+     for(int f=0;f<300&&film.Playing;f++)yield return 1;
+    }else yield return K.Escape;
+    yield return 17;
+   }
+   Assert(!film.Playing&&visitor.enabled&&Campaign163.Slot(0).nextFilm==9,"Controle e checkpoint final");
+   int edition=radio?(Arg("-tide164")?6:4):1;
+   Assert(Campaign163.GetInt("Colares.Edition164")==edition,"Matéria gravada");
+   yield return K.Tab;yield return 10;
+   var notebook=Object.FindAnyObjectByType<Notebook107>();
+   Assert(Notebook107.IsOpen&&Read<int>(notebook,"selected")==8,"Abrir matéria");
+   Frame(radio?"relato":"relato-casas");yield return 6;
+   if(Arg("-tide164")){
+    Controls159.Accessibility(1.4f,true);yield return 7;
+    float excess=Read<float>(notebook,"copyOverflow");
+    if(excess>0){
+     yield return K.DownArrow;
+     Assert(Read<int>(notebook,"selected")==8&&Read<Vector2>(notebook,"scroll").y>0,"Rolar sem fechar matéria");
+     for(int n=0;n<10&&Read<Vector2>(notebook,"scroll").y+.5f<excess;n++)yield return K.DownArrow;
+     Assert(Read<Vector2>(notebook,"scroll").y+.5f>=excess,"Alcançar rodapé");
+     Frame("rolagem");yield return 4;
+     yield return K.DownArrow;
+     Assert(Read<int>(notebook,"selected")==-1,"Selecionar capítulo após leitura");
+    }
+    Debug.Log("RC164 rolagem a 140% excedente="+excess);
+    Controls159.Accessibility(1,false);
+   }
+   yield return K.RightArrow;yield return K.RightArrow;
+   Assert(Read<int>(notebook,"tab")==2,"Conservar documentos");
+   yield return K.Escape;yield return 5;
+   Campaign163.Scan();
+   Assert(Campaign163.Slot(0).journal.Any(e=>e.key=="Colares.Edition164"&&e.value==edition),"Edição no JSON");
+   menu.SendMessage("Pause");menu.SendMessage("Load");
+   yield return 17;
+   Assert(!film.Playing&&Campaign163.GetInt("Colares.Edition164")==edition,"Restauração editorial");
+   Assert(visitor.enabled&&eye.enabled&&Time.timeScale>0,"Retomar controle");
+   if(radio)Assert(Campaign163.GetInt("Colares.LastProof164")==1,"Preservar última correção");
+   Debug.Log("RC164 percurso da redação OK edição="+edition);
+   if(!radio){
+    // Isolate all optional second readings from the no-interview ending.
+    Campaign163.Open(2,true);
+    inv.RestoreMask(0x0fff);
+    visitor.enabled=false;
+    var manager=Object.FindAnyObjectByType<VillageDialogue10>();
+    var cast=Object.FindObjectsByType<VillageResident10>();
+    var report=typeof(Narrative121).GetMethod("Account",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+    Assert(Campaign163.GetInt("Colares.Edition164")==0,"Edição separada por campanha");
+    for(int id=0;id<8;id++){
+     var person=cast.First(a=>Objectives1201.ResidentIndex(a.residentName)==id);
+     var p=person.transform.position;
+     Position(p+sides[id].normalized*1.45f,p+Vector3.up*1.4f);
+     Objectives1201.Record(person.residentName);
+     manager.SendMessage("Open",person);
+     yield return 2;yield return K.E;
+     Assert(Read<int>(manager,"proofIndex")>=3&&Read<int>(manager,"choice")==Read<int>(manager,"proofIndex"),"Retorno "+id);
+     yield return K.E;
+     Assert(Lex.Show(Read<string[]>(manager,"lines")[0])==Lex.T("Copy."+id),"Correção individual "+id);
+     if(id==3||id==5){Frame("retorno-"+id);yield return 3;}
+     yield return K.Enter;yield return K.Escape;
+     Assert(Lex.Show((string)report.Invoke(null,null))==Lex.T("Press.fact"+id),"Revisão no texto "+id);
+    }
+    Assert(Campaign163.GetInt("Colares.Proofs164")==255,"Oito correções");
+    Debug.Log("RC164 oito correções independentes e texto sem nomes OK");
+   }
+  }
   static IEnumerator Slots163(Menu16 menu,bool reopen){
    Assert(Application.productName=="ControlsQA159","Somente dados isolados");
    Time.captureDeltaTime=1f/30;
@@ -109,6 +243,7 @@ namespace Colares.EditorTools {
      var data=Campaign163.Slot(0);
      Assert(!Campaign163.Pending&&data.nextFilm==i+1&&data.chapter==Math.Min(8,i+1)&&
       Campaign163.EvidenceMask(data)==mask&&data.completed==(i==8),"Checkpoint "+i);
+     Assert((Campaign163.GetInt("Colares.Edition164")!=0)==(i==8),"Edição somente após o final");
      File.Copy(file(0),proof(i));
      Assert(data.objects.Select(o=>o.id).Distinct().Count()==data.objects.Length,"IDs de objetos em duplicidade");
      Assert(data.inventory.Length==3&&data.objects.Any(o=>o.id.StartsWith("radio.")&&o.state>0),"Rádio e equipamento");
@@ -153,6 +288,7 @@ namespace Colares.EditorTools {
      Assert(Object.FindObjectsByType<InteractiveProp17>().Any(v=>v.kind==InteractiveProp17.Kind.Drawer&&v.IsOpen),"Gaveta "+i);
      Assert(Object.FindObjectsByType<RadioBroadcast29>().Any(r=>r.Powered),"Rádio ligado");
      Assert(Campaign163.GetInt("Colares.Dialogue1212.Seu Bento")==1&&Campaign163.GetInt("Colares.Ilha156")==9,"Relato e anomalias");
+     Assert((Campaign163.GetInt("Colares.Edition164")!=0)==(i==8),"Restaurar edição "+i);
      Assert(d.inventory.Length==3&&Math.Abs(d.seconds-Campaign163.Seconds)<3,"Equipamento e tempo");
      Assert(inv.Suggestion()<0?d.completed:Campaign163.Evidence[inv.Suggestion()]==d.objective,"Objetivo da próxima pista");
      Debug.Log($"RC163 leitura {i+1} máscara={Bits():X4} posição={visitor.transform.position} cena seguinte={i+1}");

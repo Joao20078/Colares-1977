@@ -1,5 +1,13 @@
 # Próxima atualização
 
+## RC164.0 — Próximas verificações
+
+1. Jogar a campanha em ordem livre e consultar o texto de cada entrevista antes e depois da última coleta. Observar o tempo necessário para ler a prova da matéria.
+2. Revisar as novas falas e manchetes com falantes nativos, sobretudo os regionalismos e o vocabulário de pesca e redação.
+3. Conferir as transições sonoras do retorno pelo rio com fones e alto-falantes. Medir o custo do menu na RTX 3050.
+
+[Percursos e capturas](My%20project/QA/RC1640.md)
+
 ## RC163.0 — Próximas verificações
 
 1. Jogar a campanha em ordem livre e confirmar o retorno em travessias, interiores e eventos da floresta. Usar dados de QA e preservar Campaigns e Photographs juntos.

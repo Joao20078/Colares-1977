@@ -98,6 +98,8 @@ namespace Colares {
    FindAnyObjectByType<CinematicAtmosphere133>()?.ResetForLoad();
    if(signals)signals.RestoreEvents();
    if(cinema)cinema.RestoreFilms(data?.nextFilm??0);
+   // RC163 saves already past the epilogue did not record an editorial choice.
+   if(data!=null&&data.completed&&data.nextFilm>=9)Narrative121.FileCopy(0);
    if(sky)sky.RestoreClock(data?.clock??0);
    ApplyItems(data);
    if(!actor.RestoreLocation(data)){

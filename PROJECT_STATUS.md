@@ -1,5 +1,11 @@
 # Estado
 
+## RC164.0 — Story & Ending Overhaul
+
+A vila do menu ganhou luz de lampião e uma presença distante entre as árvores. Miguel pode conferir o rascunho com oito pessoas e escolher a abertura da matéria. O caderno conserva a edição enviada e separa as notas que ficaram de fora. O formato de salvamento continua na versão 2.
+
+[Relatório do desfecho](My%20project/QA/RC1640.md) · [Menu antes e depois](My%20project/QA/Screenshots/Relato/Comparison/menu.png) · [Edições da reportagem](My%20project/QA/Screenshots/Relato/Comparison/aberturas.png)
+
 ## RC163.0 — Campanhas e checkpoints
 
 A cena permanece Colares_RC149 no Unity 6000.6.11f1 com URP. Há três partidas, salvamento manual e automático, migração do perfil antigo e recuperação por cópia. O Play Mode gravou e releu os oito capítulos e o desfecho em dois processos do Editor. O roteiro final de interação passou nas 76 verificações.

@@ -335,11 +335,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: "Dos golpes en el casco. Esper\xE9 a que el hombre del muelle respondiera."
+    m_Localized: "Dos golpes en el casco. El barquero me hizo una se\xF1a para que escuchara."
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "Alguien me hab\xEDa dejado un mensaje en la primera casa de la izquierda."
+    m_Localized: "Al llegar a la casa donde iba a quedarme, a\xFAn esperaba la respuesta."
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Cuando le pregunt\xE9 de qu\xE9 manera vino la luz, se\xF1al\xF3 hacia el interior."
+    m_Localized: "Se\xF1al\xF3 tierra adentro. Yo ya hab\xEDa dibujado una flecha hacia el r\xEDo."
     m_Metadata:
       m_Items: []
   - m_Id: 85
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87
-    m_Localized: "En el camino de regreso escuch\xE9 tres golpes por la est\xE1tica."
+    m_Localized: "Entre las interferencias, dos golpes. Una pausa y otro m\xE1s."
     m_Metadata:
       m_Items: []
   - m_Id: 88
@@ -383,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "Todav\xEDa no ten\xEDa fecha para la noche que describieron."
+    m_Localized: "Tach\xE9 la hora del titular. Las iniciales se quedaron en mi cuaderno."
     m_Metadata:
       m_Items: []
   - m_Id: 93
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: "En el exterior, las peque\xF1as banderas colgaban perfectamente."
+    m_Localized: "La cuerda se detuvo. La madera segu\xEDa golpeando al mismo ritmo."
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97
-    m_Localized: "S\xF3lo una fotograf\xEDa estaba balance\xE1ndose en la caba\xF1a."
+    m_Localized: "La foto se balanceaba. Al dorso, a l\xE1piz, alguien escribi\xF3 \xAB\xBFQui\xE9n respondi\xF3?\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 98
@@ -415,15 +415,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "En la \xFAltima l\xEDnea dej\xE9 la pregunta que hab\xEDa tra\xEDdo Bel\xE9m."
+    m_Localized: "Una p\xE1gina. Faltaba elegir por d\xF3nde empezar."
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: "\xBFQu\xE9 vimos esa noche?"
+    m_Localized: "Puse papel carb\xF3n entre las dos hojas."
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: He entregado la historia. Mantuve el negativo.
+    m_Localized: "Dej\xE9 una copia en el pueblo. Llev\xE9 la otra a Bel\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Soy periodista. Vine de Bel\xE9m para escuchar a quienes vieron la luz."
+    m_Localized: "Mi jefe en Bel\xE9m me dio una p\xE1gina. Me pregunt\xF3 si volver\xEDa con una respuesta."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -1099,35 +1099,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: "Todav\xEDa puedo sentir el barco rozando. Dej\xE9 una p\xE1gina en blanco para el nombre de la primera persona dispuesta a hablar."
+    m_Localized: "El barquero golpe\xF3 dos veces el casco. Abr\xED el cuaderno sobre las rodillas. Solo he apuntado la hora de llegada."
     m_Metadata:
       m_Items: []
   - m_Id: 272
-    m_Localized: "He descrito la misma luz en dos p\xE1ginas. Antes de reunir las cuentas necesito saber en qu\xE9 ribera estaba cada persona."
+    m_Localized: "Dibuj\xE9 el muelle de frente. Gir\xE9 la hoja para verlo desde la canoa. Ahora mi flecha se\xF1ala la otra orilla."
     m_Metadata:
       m_Items: []
   - m_Id: 273
-    m_Localized: "He marcado el fallo de radio en l\xE1piz. Si alguien recuerda el tiempo de la emisi\xF3n, puedo poner las cuentas en orden."
+    m_Localized: "En la redacci\xF3n ponemos el reloj en hora con la radio. Aqu\xED la canci\xF3n se cort\xF3 justo cuando necesitaba saber la hora."
     m_Metadata:
       m_Items: []
   - m_Id: 274
-    m_Localized: "Desde la orilla del r\xEDo, incluso las luces de la aldea parecen moverse. Esbocer\xE9 el banco al lado del testimonio."
+    m_Localized: "Marqu\xE9 en la hoja d\xF3nde toc\xF3 el agua la luz. Al levantar la vista, la marca deb\xEDa quedar m\xE1s cerca."
     m_Metadata:
       m_Items: []
   - m_Id: 275
-    m_Localized: "He doblado la esquina de la p\xE1gina sobre el r\xEDo. Quiero comparar los tiempos que he notado con las fechas en los papeles del norte."
+    m_Localized: "En el puesto copi\xE9 la hora de la columna equivocada. Era la de llegada. \xBFCu\xE1ntos vinieron a pie a oscuras?"
     m_Metadata:
       m_Items: []
   - m_Id: 276
-    m_Localized: "Tom\xE9 una copia del documento a la capilla. Desde la puerta puedo ver qu\xE9 partes del camino eran visibles a los testigos."
+    m_Localized: "Desde la puerta de la capilla veo el camino. El r\xEDo queda oculto. \xBFSe oye un remo desde aqu\xED?"
     m_Metadata:
       m_Items: []
   - m_Id: 277
-    m_Localized: "El camino contin\xFAa m\xE1s all\xE1 de la \xFAltima casa. Voy a marcar el punto en que la aldea desaparece de vista antes de ir m\xE1s lejos."
+    m_Localized: "En el puente dej\xE9 el pie en alto. Esper\xE9 a que la tabla dejara de crujir. Del otro lado alguien dio otro paso."
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "Mi escritura en las primeras p\xE1ginas es apresurada. En el informe final nombrar\xE9 la fuente de cada declaraci\xF3n."
+    m_Localized: "Tach\xE9 los nombres de la copia para Bel\xE9m. A\xFAn siento cada letra con la yema del dedo en la hoja de abajo."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -1159,7 +1159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 286
-    m_Localized: "\xBFQu\xE9 conclusiones apoya la evidencia? \xBFQu\xE9 preguntas siguen abiertas?"
+    m_Localized: "\xBFQu\xE9 ir\xE1 al art\xEDculo y qu\xE9 quedar\xE1 en mi cuaderno?"
     m_Metadata:
       m_Items: []
   - m_Id: 287
@@ -1191,7 +1191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294
-    m_Localized: "Re\xFAne tus fuentes y escribe el informe final."
+    m_Localized: "Revisa el borrador y elige c\xF3mo empezar el art\xEDculo."
     m_Metadata:
       m_Items: []
   - m_Id: 295
@@ -1279,7 +1279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 316
-    m_Localized: "He entregado la historia. Dej\xE9 algunas preguntas abiertas."
+    m_Localized: "Dej\xE9 una copia en el pueblo. Guard\xE9 la otra en mi cuaderno."
     m_Metadata:
       m_Items: []
   - m_Id: 317
@@ -2439,15 +2439,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 606
-    m_Localized: "Vi un canoe antes de la oscuridad. No puedo decir si alguien estaba en el r\xEDo cuando apareci\xF3 el resplandor."
+    m_Localized: "Pas\xF3 una canoa antes de oscurecer. Despu\xE9s se habr\xEDa o\xEDdo caer un alfiler."
     m_Metadata:
       m_Items: []
   - m_Id: 607
-    m_Localized: "No escuch\xE9 ning\xFAn motor en absoluto. La luz parec\xEDa detenerse sobre el agua."
+    m_Localized: "Era del color del vientre del pescado. Le di la vuelta para comprobarlo y la luz segu\xEDa all\xED, quieta."
     m_Metadata:
       m_Items: []
   - m_Id: 608
-    m_Localized: "Celina Tambi\xE9n est\xE1 preocupado. Ve a verla."
+    m_Localized: "Tambi\xE9n se ilumin\xF3 la ventana de Celina. Preg\xFAntele hacia d\xF3nde da."
     m_Metadata:
       m_Items: []
   - m_Id: 609
@@ -2459,11 +2459,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 611
-    m_Localized: "\xBFViste la luz?"
+    m_Localized: "\xBFPudo ver de d\xF3nde ven\xEDa?"
     m_Metadata:
       m_Items: []
   - m_Id: 612
-    m_Localized: "Vi un flash desde mi ventana. O\xED el resto de mis vecinos."
+    m_Localized: "Cuando abr\xED la ventana ya hab\xEDa pasado. Fue la vecina quien me habl\xF3 del r\xEDo."
     m_Metadata:
       m_Items: []
   - m_Id: 613
@@ -2487,15 +2487,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 618
-    m_Localized: Tal vez. La radio ya no era fiable en las noches lluviosas. No pude encontrar la causa.
+    m_Localized: "Con lluvia ya ha fallado, s\xED. Pero d\xEDgame c\xF3mo una pila gastada hace que golpee la mesa."
     m_Metadata:
       m_Items: []
   - m_Id: 619
-    m_Localized: "La est\xE1tica empez\xF3 sin avisar. Luego volvi\xF3 la emisi\xF3n."
+    m_Localized: "El cantante iba a repetir el verso. Cuando volvi\xF3 el sonido, segu\xEDa alargando la misma s\xEDlaba."
     m_Metadata:
       m_Items: []
   - m_Id: 620
-    m_Localized: Compara los tiempos que la gente te da con tus registros.
+    m_Localized: "\xBFQuiere o\xEDrlo? Deje el dial ah\xED. Espero ese estribillo cada noche."
     m_Metadata:
       m_Items: []
   - m_Id: 621
@@ -2511,15 +2511,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 624
-    m_Localized: "Hab\xEDa gente en la calle. No s\xE9 qui\xE9n m\xE1s not\xF3 ese silencio."
+    m_Localized: "Hab\xEDa gente en el camino. Cada uno pens\xF3 que otro hab\xEDa tocado la campana."
     m_Metadata:
       m_Items: []
   - m_Id: 625
-    m_Localized: "No puedo decir si era la luz o simplemente la tormenta. No inventar\xE9 una respuesta."
+    m_Localized: "Hab\xEDa hecho dos nudos en la cuerda. Volv\xED a mirar y cont\xE9 los dos."
     m_Metadata:
       m_Items: []
   - m_Id: 626
-    m_Localized: Tal vez los documentos antiguos ayuden.
+    m_Localized: "Mi abuela me ense\xF1\xF3 ese nudo. Solo se deshace con la u\xF1a."
     m_Metadata:
       m_Items: []
   - m_Id: 627
@@ -2535,15 +2535,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 630
-    m_Localized: "No puedo decir con seguridad. Estaba lejos del muelle y los \xE1rboles ocultaban parte del resplandor."
+    m_Localized: "Desde el arroyo ni se ve el muelle. Le mentir\xEDa si le dijera que s\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 631
-    m_Localized: Un resplandor lejano. No pude distinguir su forma.
+    m_Localized: Vi una franja entre dos troncos. Di un paso al lado y el resplandor vino conmigo.
     m_Metadata:
       m_Items: []
   - m_Id: 632
-    m_Localized: "Lo que vi no puede probar que era la misma luz que el del r\xEDo."
+    m_Localized: "Al volver at\xE9 un trapo all\xED. Por la ma\xF1ana tuve que buscar el \xE1rbol otra vez."
     m_Metadata:
       m_Items: []
   - m_Id: 633
@@ -2551,23 +2551,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: "\xBFEn qu\xE9 cuentas puedo confiar?"
+    m_Localized: "\xBFQu\xE9 anot\xF3 primero?"
     m_Metadata:
       m_Items: []
   - m_Id: 635
-    m_Localized: "\xBFC\xF3mo deber\xEDa organizar mi informe?"
+    m_Localized: "\xBFPuedo copiar la ficha?"
     m_Metadata:
       m_Items: []
   - m_Id: 636
-    m_Localized: "Las cuentas separadas del testigo ocular de los rumores y sus propias observaciones. Escribe tus dudas tambi\xE9n."
+    m_Localized: "Doble la hoja por aqu\xED. As\xED copia la hora sin que nadie lea el nombre."
     m_Metadata:
       m_Items: []
   - m_Id: 637
-    m_Localized: "Bento habla del r\xEDo. Ant\xF4nio habla del bosque. Mant\xE9n esas cuentas separadas."
+    m_Localized: "La hora a la que llamaron a la puerta. Solo despu\xE9s pregunt\xE9 qu\xE9 hab\xEDa pasado."
     m_Metadata:
       m_Items: []
   - m_Id: 638
-    m_Localized: "Escribe lo que a\xFAn no sabes."
+    m_Localized: "Si sale el art\xEDculo, gu\xE1rdenos un ejemplar. Aqu\xED el peri\xF3dico llega envolviendo cosas."
     m_Metadata:
       m_Items: []
   - m_Id: 639
@@ -3428,6 +3428,138 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 853
     m_Localized: "\xBFSobrescribir esta partida?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854
+    m_Localized: "Antes de enviar el art\xEDculo, \xBFquiere corregir algo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855
+    m_Localized: "Escribi\xF3 que solt\xE9 la red. La apret\xE9 tanto que todav\xEDa tengo la marca en la mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 856
+    m_Localized: "Quite lo de la casa vac\xEDa. Estaba dentro, con la taza en la mano, esperando a mi hija."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 857
+    m_Localized: "La radio era m\xEDa. El golpe vino de la mesa. Hasta le quit\xE9 las pilas para comprobarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 858
+    m_Localized: "Yo ten\xEDa la llave. Si escribe que la puerta se abri\xF3, ma\xF1ana me van a pedir que la devuelva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 859
+    m_Localized: "Tache \xABme sigui\xF3\xBB. El que cambi\xF3 de camino fui yo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 860
+    m_Localized: "Cont\xF3 dos veces a la misma familia. Volvieron por la sandalia del ni\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 861
+    m_Localized: "La letra del doblez es m\xEDa. La hora que pusieron encima, no. F\xEDjese en la punta del siete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 862
+    m_Localized: "Aqu\xED apunt\xF3 una altura. Solo le di la direcci\xF3n. \xBFMe presta la goma?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 863
+    m_Localized: "Correcci\xF3n del borrador"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 864
+    m_Localized: "\xBFTrajo nuestra copia? D\xE9jela ah\xED. Quiero leerla con calma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 865
+    m_Localized: "\xBFC\xF3mo empiezo el art\xEDculo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 866
+    m_Localized: Por las casas que cerraron temprano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 867
+    m_Localized: "Por el estribillo que se cort\xF3 en la radio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 868
+    m_Localized: Antes del anochecer, el pueblo cierra las ventanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 869
+    m_Localized: "La noche en que se apag\xF3 la m\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870
+    m_Localized: "En Colares a\xFAn da el sol en los tejados cuando se cierran las primeras ventanas. Por las rendijas, las familias ven volver las canoas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 871
+    m_Localized: "En la casa a la derecha del muelle, una canci\xF3n se cort\xF3 en pleno estribillo. Alguien apunt\xF3 la hora junto a la radio. En el puesto de salud esa columna indica cu\xE1ndo llegaron las familias."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 872
+    m_Localized: "Los papeles recogidos dan dos direcciones para el destello. Una flecha apunta al r\xEDo. La otra vuelve a las casas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 873
+    m_Localized: "Me pidieron que anotara d\xF3nde estaba cada testigo. Al cambiar de sitio, la orilla parec\xEDa cambiar de lado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 874
+    m_Localized: "Dos golpes de remo llaman a alguien en la orilla. Repet\xED el intervalo en el carrete. El tercer golpe lleg\xF3 tarde, a destiempo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875
+    m_Localized: "Al cierre de esta edici\xF3n se desconoc\xEDa el origen de la luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 876
+    m_Localized: "Fuera del art\xEDculo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 877
+    m_Localized: "Golpe\xE9 dos veces el casco. Esta vez la respuesta vino de dentro de mi maleta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 878
+    m_Localized: "Le\xED el art\xEDculo en voz alta antes de cerrar el sobre. Una mano me detuvo a mitad de frase."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 879
+    m_Localized: "El resplandor sobre el r\xEDo dur\xF3 poco. A la ma\xF1ana siguiente a\xFAn se ve\xEDa la marca de la red en la palma de una mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 880
+    m_Localized: "En una casa que se cre\xEDa vac\xEDa, una madre esperaba junto a la ventana el regreso de su hija."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 881
+    m_Localized: "Un vecino situ\xF3 el golpe en la mesa donde estaba la radio. Hasta quit\xF3 las pilas para comprobarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 882
+    m_Localized: "La cuerda de la campana a\xFAn ten\xEDa dos nudos. Nadie confirm\xF3 que se hubiera abierto la puerta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 883
+    m_Localized: "Un testigo cambi\xF3 de camino. Entre los troncos, la luz pareci\xF3 moverse tambi\xE9n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884
+    m_Localized: Dos fichas eran de la misma familia. En su segunda visita recogieron una sandalia olvidada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 885
+    m_Localized: "En el doblez del envoltorio hay dos caligraf\xEDas. Se desconoce qui\xE9n corrigi\xF3 la hora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 886
+    m_Localized: "La medici\xF3n junto al camino indica una direcci\xF3n. Sin la distancia no se puede calcular la altura de la luz."
     m_Metadata:
       m_Items: []
   references:

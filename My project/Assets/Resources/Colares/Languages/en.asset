@@ -335,11 +335,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: Two knocks on the hull. I waited for the man on the pier to reply.
+    m_Localized: Two taps on the hull. The boatman motioned for me to listen.
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: Someone had left a message for me in the first house on the left.
+    m_Localized: I was still waiting for an answer when I reached my lodgings.
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: When I asked which way the light came from, he pointed inland.
+    m_Localized: He pointed inland. I had already drawn an arrow toward the river.
     m_Metadata:
       m_Items: []
   - m_Id: 85
@@ -363,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 87
-    m_Localized: On the way back I heard three knocks through the static.
+    m_Localized: Under the static, two taps. A pause, then one more.
     m_Metadata:
       m_Items: []
   - m_Id: 88
@@ -383,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: I still had no date for the night they described.
+    m_Localized: I struck the time from the headline. The initials stayed in my notebook.
     m_Metadata:
       m_Items: []
   - m_Id: 93
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: Outside, the little flags hung perfectly still.
+    m_Localized: The rope came to rest. The wood kept tapping in time.
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97
-    m_Localized: Only one photograph was swaying in the cabin.
+    m_Localized: "The print swayed. Pencilled on the back were the words \u201CWho answered?\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 98
@@ -415,15 +415,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "On the last line I left the question I had brought from Bel\xE9m."
+    m_Localized: One page. I still had to decide where to start.
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: What did we see that night?
+    m_Localized: I slipped carbon paper between the two sheets.
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: I handed in the story. I kept the negative.
+    m_Localized: "One copy stayed in the village. I took the other to Bel\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "I\u2019m a journalist. I came from Bel\xE9m to talk to those who saw the light."
+    m_Localized: "My editor in Bel\xE9m gave me one page. He asked if I would bring back an answer."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -1101,35 +1101,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: I can still feel the boat rocking. I left a blank page for the name of the first person willing to talk.
+    m_Localized: The boatman tapped twice on the hull. I opened my notebook on my lap. So far I have only written down my arrival time.
     m_Metadata:
       m_Items: []
   - m_Id: 272
-    m_Localized: I described the same light on two pages. Before I put the accounts together I need to know which riverbank each person was on.
+    m_Localized: I drew the pier from the front. I turned the page to face the incoming canoe. My arrow now points to the opposite bank.
     m_Metadata:
       m_Items: []
   - m_Id: 273
-    m_Localized: I marked the radio failure in pencil. If anyone remembers the time of the broadcast I may be able to put the accounts in order.
+    m_Localized: At the paper we set our watches by the radio. Here the music cut out halfway through the song at the very moment I needed a time.
     m_Metadata:
       m_Items: []
   - m_Id: 274
-    m_Localized: From the riverbank even the lights of the village seem to move. I will sketch the bank beside the testimony.
+    m_Localized: I marked where the light touched the water. When I looked up, the mark should have been closer to me.
     m_Metadata:
       m_Items: []
   - m_Id: 275
-    m_Localized: I folded the corner of the page about the river. I want to compare the times I noted with the dates on the papers from the north.
+    m_Localized: At the clinic I copied a time from the wrong column. It was the arrival time. How many people walked here in the dark?
     m_Metadata:
       m_Items: []
   - m_Id: 276
-    m_Localized: I took a copy of the document to the chapel. From the doorway I can see which parts of the path were visible to the witnesses.
+    m_Localized: I can see the path from the chapel door. The river is hidden. Can you hear a paddle from here?
     m_Metadata:
       m_Items: []
   - m_Id: 277
-    m_Localized: The path continues past the last house. I will mark the point where the village disappears from view before I go any further.
+    m_Localized: On the bridge I froze mid-step. I waited for the plank to stop creaking. Across the water someone took another step.
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: My handwriting on the first pages is rushed. In the final report I will name the source of each statement.
+    m_Localized: "I struck the names from the copy bound for Bel\xE9m. I can still feel each letter with my fingertip on the sheet underneath."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -1161,7 +1161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 286
-    m_Localized: Which conclusions does the evidence support? Which questions remain open?
+    m_Localized: What belongs in the story and what should stay in my notebook?
     m_Metadata:
       m_Items: []
   - m_Id: 287
@@ -1193,7 +1193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294
-    m_Localized: Gather your sources and write the final report.
+    m_Localized: Check the draft and choose how to open the story.
     m_Metadata:
       m_Items: []
   - m_Id: 295
@@ -1281,7 +1281,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 316
-    m_Localized: I handed in the story. I left some questions open.
+    m_Localized: One copy stayed in the village. I kept the other in my notebook.
     m_Metadata:
       m_Items: []
   - m_Id: 317
@@ -2441,15 +2441,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 606
-    m_Localized: I saw a canoe before dark. I cannot say if anyone was on the river when the glow appeared.
+    m_Localized: A canoe went by before dark. After that I could have heard a pin drop.
     m_Metadata:
       m_Items: []
   - m_Id: 607
-    m_Localized: I heard no engine at all. The light seemed to stop over the water.
+    m_Localized: "It was the colour of a fish\u2019s belly. I turned the fish over in my hand to check. The light stayed still."
     m_Metadata:
       m_Items: []
   - m_Id: 608
-    m_Localized: Celina is worried too. Go and see her.
+    m_Localized: "The window at Celina\u2019s house lit up too. Ask her which way it faces."
     m_Metadata:
       m_Items: []
   - m_Id: 609
@@ -2461,11 +2461,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 611
-    m_Localized: Did you see the light yourself?
+    m_Localized: Could you see where it came from?
     m_Metadata:
       m_Items: []
   - m_Id: 612
-    m_Localized: I saw a flash from my window. I heard the rest from my neighbours.
+    m_Localized: By the time I opened the window it was over. My neighbour was the one who told me about the river.
     m_Metadata:
       m_Items: []
   - m_Id: 613
@@ -2489,15 +2489,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 618
-    m_Localized: Maybe. The radio was already unreliable on rainy nights. I could not find the cause.
+    m_Localized: Rain has cut it out before. But tell me how a flat battery makes a table knock.
     m_Metadata:
       m_Items: []
   - m_Id: 619
-    m_Localized: The static started without warning. Then the broadcast came back.
+    m_Localized: The singer was about to repeat the verse. When the sound came back he was still holding the very same note.
     m_Metadata:
       m_Items: []
   - m_Id: 620
-    m_Localized: Compare the times people give you with your records.
+    m_Localized: Want to hear it? Leave the dial there. I wait for that chorus every night.
     m_Metadata:
       m_Items: []
   - m_Id: 621
@@ -2513,15 +2513,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 624
-    m_Localized: There were people in the street. I do not know who else noticed that silence.
+    m_Localized: There were people on the path. Each one thought someone else had rung the bell.
     m_Metadata:
       m_Items: []
   - m_Id: 625
-    m_Localized: I cannot say if it was the light or just the storm. I will not make up an answer.
+    m_Localized: I had tied two knots in the rope. I checked again and counted both of them.
     m_Metadata:
       m_Items: []
   - m_Id: 626
-    m_Localized: Maybe the old documents will help.
+    m_Localized: My grandmother taught me that knot. You need your fingernails to undo it.
     m_Metadata:
       m_Items: []
   - m_Id: 627
@@ -2537,15 +2537,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 630
-    m_Localized: I cannot say for sure. I was far from the pier and the trees hid part of the glow.
+    m_Localized: You cannot even see the pier from the creek. I would be lying if I said yes.
     m_Metadata:
       m_Items: []
   - m_Id: 631
-    m_Localized: A distant glow. I could not make out its shape.
+    m_Localized: I saw a sliver between two trunks. I stepped sideways and the light came with me.
     m_Metadata:
       m_Items: []
   - m_Id: 632
-    m_Localized: What I saw cannot prove it was the same light as the one over the river.
+    m_Localized: On my way back I tied a rag there. In the morning I had to find the tree all over again.
     m_Metadata:
       m_Items: []
   - m_Id: 633
@@ -2553,23 +2553,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: Which accounts can I trust?
+    m_Localized: What did you write down first?
     m_Metadata:
       m_Items: []
   - m_Id: 635
-    m_Localized: How should I organise my report?
+    m_Localized: May I copy the record?
     m_Metadata:
       m_Items: []
   - m_Id: 636
-    m_Localized: Separate eyewitness accounts from rumours and your own observations. Write down your doubts too.
+    m_Localized: Fold the page here. That way you can copy the time and nobody can read the name.
     m_Metadata:
       m_Items: []
   - m_Id: 637
-    m_Localized: "Bento talks about the river. Ant\xF4nio talks about the forest. Keep those accounts separate."
+    m_Localized: The time they knocked on the door. Only then did I ask what had happened.
     m_Metadata:
       m_Items: []
   - m_Id: 638
-    m_Localized: Write down what you still do not know.
+    m_Localized: If the story runs, save us a copy. Here the newspaper comes wrapped around things.
     m_Metadata:
       m_Items: []
   - m_Id: 639
@@ -3430,6 +3430,138 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 853
     m_Localized: Overwrite the save in this slot?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854
+    m_Localized: Before I send the story, is there anything you want to correct?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855
+    m_Localized: You wrote that I dropped my net. I gripped it so hard I still have the mark on my hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 856
+    m_Localized: Take out the part about the empty house. I was inside, cup in hand, waiting for my daughter to come home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 857
+    m_Localized: The radio was mine. The knock came from the table. I even took the batteries out to check.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 858
+    m_Localized: I had the key. If you say the door opened, tomorrow they will ask me to give the key back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 859
+    m_Localized: "Cross out the word \u201Cfollowed\u201D. I was the one who changed course."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 860
+    m_Localized: "You counted one family twice. They came back for the boy\u2019s sandal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 861
+    m_Localized: The handwriting on the fold is mine. The time written over it is not. Look at the tip of the seven.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 862
+    m_Localized: You put a height here. I only gave you a direction. May I borrow your eraser?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 863
+    m_Localized: Correction to the draft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 864
+    m_Localized: Did you bring our copy? Leave it there. I want to take my time reading it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 865
+    m_Localized: How should I open the story?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 866
+    m_Localized: With the houses that closed up early
+    m_Metadata:
+      m_Items: []
+  - m_Id: 867
+    m_Localized: With the chorus that cut out on the radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 868
+    m_Localized: Before dark, the village closes its shutters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 869
+    m_Localized: The night the music stopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870
+    m_Localized: In Colares the sun is still on the roofs when the first shutters close. Through the cracks, families watch the canoes return.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 871
+    m_Localized: In the house to the right of the landing, a song broke off mid-chorus. Someone wrote the time down beside the radio. At the clinic that column records when families arrived.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 872
+    m_Localized: The collected papers give two directions for the flash. One arrow points to the river. The other leads back to the houses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 873
+    m_Localized: I was asked to note where each witness stood. As I moved from one spot to the next, the riverbank seemed to change sides.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 874
+    m_Localized: Two paddle taps call someone on shore. I repeated the interval on the reel. The third knock came late, out of time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875
+    m_Localized: At press time the source of the light remained unknown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 876
+    m_Localized: Left out of the story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 877
+    m_Localized: I tapped the hull twice. This time the answer came from inside my suitcase.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 878
+    m_Localized: I read the article aloud before sealing the envelope. A hand stopped me in mid-sentence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 879
+    m_Localized: The flash over the river was brief. The next morning, the imprint of a fishing net was still visible on one palm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 880
+    m_Localized: A house thought empty had someone at the window. A mother was waiting for her daughter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 881
+    m_Localized: A resident traced a knock to the table under the radio. He even removed the batteries to check.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 882
+    m_Localized: The chapel bell rope was still tied in two knots. Nobody could confirm the door had opened.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 883
+    m_Localized: A witness on the trail changed course. Between the trunks the light seemed to move too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884
+    m_Localized: Two clinic entries belonged to one family. Their second visit was to collect a forgotten sandal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 885
+    m_Localized: Two hands wrote on the fold of the wrapping paper. Who changed the time remains unclear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 886
+    m_Localized: A roadside measurement gives a direction. Without the distance the height of the light cannot be calculated.
     m_Metadata:
       m_Items: []
   references:

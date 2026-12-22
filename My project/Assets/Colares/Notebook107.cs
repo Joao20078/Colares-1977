@@ -15,6 +15,7 @@ public sealed class Notebook107:MonoBehaviour {
  string latestField;
  readonly List<int> rows=new();
  int cursor;
+ float copyOverflow;
  void IndexRows(){
   rows.Clear();cursor=0;
   if(tab==2){
@@ -22,6 +23,7 @@ public sealed class Notebook107:MonoBehaviour {
    var archive=OptionalArchive68.Current;
    if(archive)for(int i=0;i<archive.documents.Length;i++)if(archive.Has(i))rows.Add(investigation.Length+i);
   }
+  if(tab==0&&Narrative121.Filed)rows.Add(8);
   if(tab<2)for(int i=0;i<8;i++)if((mask&(1<<i))!=0)rows.Add(i);
  }
  void Choose(int id){
@@ -49,7 +51,7 @@ public sealed class Notebook107:MonoBehaviour {
  void Update(){
   if(!investigation||Time.timeScale<=0||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(cinematic&&cinematic.Playing)||Inventory1202.IsOpen||Locations1213.IsOpen){Close();return;}
   if(!open){
-   if(Tap(Cmd.Book)&&!InteractionFocus120.Blocked()&&InteractionFocus120.View())Open(2);
+   if(Tap(Cmd.Book)&&!InteractionFocus120.Blocked()&&InteractionFocus120.View())Open(Narrative121.Filed?0:2);
    return;
   }
   if(Tap(Cmd.Book)||Tap(Cmd.Close)){Close();return;}
@@ -60,6 +62,10 @@ public sealed class Notebook107:MonoBehaviour {
    TideCase160.Compare();scroll.y=0;return;
   }
   if(tab==Photos&&photos&&step!=0)photos.Flip(step);
+  else if(tab==0&&selected==8&&((step>0&&scroll.y+.5f<copyOverflow)||(step<0&&scroll.y>0))){
+   // Finish reading the long edition with the same keys used for the list.
+   scroll.y=Mathf.Clamp(scroll.y+step*94,0,copyOverflow);
+  }
   else if(rows.Count>0){
    if(step!=0){
     cursor=(cursor+step+rows.Count)%rows.Count;
@@ -71,7 +77,7 @@ public sealed class Notebook107:MonoBehaviour {
  }
  void Section(int index){
   if(photos&&(tab==Photos||index==Photos))photos.Album(index==Photos);
-  tab=index;selected=-1;scroll=Vector2.zero;IndexRows();
+  tab=index;copyOverflow=0;selected=tab==0&&Narrative121.Filed?8:-1;scroll=Vector2.zero;IndexRows();
  }
  void Open(int section){
   if(!open){previousLock=Cursor.lockState;previousVisible=Cursor.visible;}
@@ -138,6 +144,7 @@ public sealed class Notebook107:MonoBehaviour {
   GUI.backgroundColor=tint;
   if(section!=tab)Section(section);
   GUILayout.Space(9);
+  float copyEnd=0;
   scroll=GUILayout.BeginScrollView(scroll);
   if(tab==Photos){
    if(photos)photos.DrawAlbum(ink,h-245-(TextPt(16)-16)*6);
@@ -212,6 +219,10 @@ public sealed class Notebook107:MonoBehaviour {
     Lex.Line(person.residentName+"   /   "+Lex.Scene(person.trade),heading);
     Lex.Line(person.address,small);
     Lex.Line(person.testimony,ink);
+    if(Narrative121.Corrected(id)){
+     Lex.Line(Lex.Key("Copy.note"),small);
+     Lex.Line("“"+Narrative121.Correction(id)+"”",ink);
+    }
     if(id<Objectives1201.Margins.Length){
      var edge=Objectives1201.Margins[id];
      if(Objectives1201.Annotated(id)){
@@ -227,14 +238,23 @@ public sealed class Notebook107:MonoBehaviour {
      Lex.Line(Lex.Key("Notebook.45"),ink);
     GUILayout.Space(10);
    }
-  }else for(int i=0;i<8;i++){
-   if((mask&(1<<i))==0)continue;
-   Row(i,categories[i]+"  /  "+Narrative121.Chapters[i]);
-   if(selected!=i)continue;
-   Lex.Line(tab==1?alternatives[i]:Narrative121.Reflections[i],ink);
-   Lex.Line(Narrative121.Questions[i],ink);
+  }else{
+   if(tab==0&&Narrative121.Filed){
+    Row(8,Lex.Key("Narrative.56"));
+    if(selected==8)Narrative121.ReadCopy(heading,ink,small);
+   }
+   for(int i=0;i<8;i++){
+    if((mask&(1<<i))==0)continue;
+    Row(i,categories[i]+"  /  "+Narrative121.Chapters[i]);
+    if(i==0&&selected==8&&Event.current.type==EventType.Repaint)copyEnd=GUILayoutUtility.GetLastRect().y;
+    if(selected!=i)continue;
+    Lex.Line(tab==1?alternatives[i]:Narrative121.Reflections[i],ink);
+    Lex.Line(Narrative121.Questions[i],ink);
+   }
   }
   GUILayout.EndScrollView();
+  if(Event.current.type==EventType.Repaint)
+   copyOverflow=Mathf.Max(0,copyEnd-GUILayoutUtility.GetLastRect().height);
   Lex.Line(Label(Cmd.Book)+" / "+Label(Cmd.Close)+Lex.Key("Notebook.46")+Label(Cmd.Previous)+" "+Label(Cmd.Next)+Lex.Key("Notebook.47")+Label(Cmd.Up)+" "+Label(Cmd.Down)+"   "+(tab==Photos?Lex.Key("Notebook.48"):rows.Count>0?Lex.Key("Notebook.49")+Label(Cmd.Use)+Lex.Key("Notebook.50"):Lex.Key("Notebook.51")),small);
   GUILayout.EndArea();GUI.depth=depth;
  }
