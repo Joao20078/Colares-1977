@@ -1,5 +1,11 @@
 # Estado
 
+## RC166.0 — Créditos e acabamento
+
+As cartelas da Sombra Games estão no menu e após o epílogo, com tema original, leitor de licenças e arte oficial no ícone. A travessia e as passagens de capítulo usam a vila em tempo real. O Input System reconhece controles Xbox e PlayStation. O Editor reabriu seis finais e recuperou os ajustes do controle. Testes com dispositivos virtuais, sem build ou push.
+
+[Relatório](My%20project/QA/RC1660.md) · [Créditos](My%20project/QA/Screenshots/Acabamento/Comparison/expediente.png) · [Pendências de origem](My%20project/QA/RC1660-licencas.md)
+
 ## RC165.0 — Horror Director 2.0
 
 A segunda página do caderno guarda oito sinais novos. Os moradores lembram de ocorrências próximas por campanha. Miguel usa uma câmera de filme com visor e alavanca, alcança objetos com a mão esquerda e conserva a lanterna na direita. A trilha norte termina entre raízes, taboas e linhas de pesca. O Editor verificou os oito capítulos nas seis variantes do desfecho, com estados de teste controlados.

@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC166.0 — Conferências pendentes
+
+Faltam testes em controles físicos Xbox e PlayStation, em modo tela cheia fora do Editor e no hardware alvo. A arte do ícone é um recorte de 512 px. As tabelas passaram na conferência de dados e as cartelas foram verificadas no Editor, com revisão linguística integral ainda pendente. Antes de distribuir, verificar [permissões e arquivos locais](My%20project/QA/RC1660-licencas.md), sobretudo as sete texturas, os quatro áudios do rádio, os modelos RC149 e o efeito gerado no ElevenLabs.
+
 ## RC165.0 — Limites da validação
 
 Os eventos foram iniciados de forma dirigida após conferir elegibilidade. A frequência espontânea em sessões longas ainda precisa de observação. Seis amostras de borda e uma queda controlada não cobrem todo o perímetro. As rotas usam posicionamento controlado, avanço de tempo e preparação de dados. A mixagem foi aferida por janelas de amostras. Faltam avaliação auditiva, revisão das 19 chaves novas em nove traduções e medição de desempenho no PC de referência.

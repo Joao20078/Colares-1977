@@ -1,5 +1,12 @@
 # Changelog
 
+## RC166.0 — Travessia e créditos
+
+- Crédito de criação e direção para João Gabriel Rosa Lima e ficha institucional da Sombra Games. Tema instrumental “Depois da última página”, cinco cartelas, aviso de ficção, licenças consultáveis e ícone com o símbolo oficial.
+- Novas transições e correção da camada PSX que encobria a tela do encerramento. Recuperação do filtro e do controle após o checkpoint.
+- Analógicos e botões do controle integrados ao mapa de ações do teclado. Ajustes persistentes e instruções de dispositivo nas dez línguas.
+- [Validação no Editor, capturas e restrições](My%20project/QA/RC1660.md).
+
 ## RC165.0 — Horror Director 2.0
 
 - Oito sequências noturnas, com movimentos próprios, som posicional, influência do ambiente e registro independente dos 32 sinais anteriores. Corrigida a visada além da barreira invisível do rio.

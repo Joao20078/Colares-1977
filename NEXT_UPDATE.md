@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC166.0 — Ponto de retomada
+
+Partir de [RC166.0](My%20project/QA/RC1660.md). Priorizar as pendências de autoria e licença, a navegação com controles físicos e a escuta do tema em caixas e fones. Preservar os oito capítulos, a recuperação de campanha, os 921 IDs por idioma e a separação entre a tela de créditos e o filtro PSX. Nenhuma build foi gerada nesta etapa.
+
 ## RC165.0 — Próxima verificação
 
 1. Percorrer a campanha em tempo real com os contatos da vila e as fontes da maré encontrados a pé. Cronometrar os intervalos dos sinais sem chamadas do teste.

@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC166.0 — Apresentação da campanha
+
+Menu, epílogo e leitor de licenças integrados. A próxima validação deve comparar controles físicos com os dois dispositivos virtuais e completar a documentação dos assets antes de uma distribuição.
+
 ## RC165.0 — Campanha e imersão
 
 - Validados em percursos automatizados os oito capítulos e as seis combinações editoriais. O diretor oferece 40 ocorrências, oito delas com novas cenas noturnas.
