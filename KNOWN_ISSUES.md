@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC168.0 — Pendências da revisão de campanha
+
+- Entre os endereços, a automação usa reposicionamento. Falta jogar a campanha inteira a pé, com entrevistas, percursos opcionais, retornos intermediários e exploração prolongada. Em partes da vila há folhas próximas às cercas e aos degraus. A primeira escada foi transposta em Play Mode.
+- O ensaio de desempenho foi na Game View de 1216 × 624. A rua ficou abaixo de 60 FPS. Ponte e quarto variaram para baixo na comparação inicial. Repetir com perfil de CPU e GPU, 1080p e clima controlado.
+- As respostas de luz são discretas e dependem da superfície e da posição da câmera. Confirmar legibilidade com a lanterna ligada e baixa exposição. Faltam escuta por fonte, revisão nativa e visual dos dez idiomas e limpeza dos avisos de APIs antigas. [Detalhes](My%20project/QA/RC1680.md).
+
 ## RC167.0 — Cobertura da primeira pessoa
 
 - Uma execução chegou ao fim do percurso e o Unity registrou falha nativa em Baselib durante o encerramento. Ver o [registro das sessões](My%20project/QA/RC1670-checks.txt) para distinguir a saída do roteiro da saída do processo.

@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC168.0 — Próxima revisão
+
+1. Percorrer a pé o trajeto do quarto ao barracão, ao posto e à ilha sem reposicionar Miguel. Retomar um checkpoint com várias duplas abertas e alternar conversa, mapa e caderno.
+2. Medir tempos de CPU e GPU a 1080p durante a chuva e na ponte. Verificar a linha do horizonte em movimento e distinguir o custo da cena do custo do Editor.
+3. Conferir traduções nos dez idiomas e legibilidade de cada resposta com a lanterna ligada. Preservar as preferências, as dez tabelas, os IDs e o save v2. [Base de comparação](My%20project/QA/RC1680.md).
+
 ## RC167.0 — Ponto de retomada
 
 Partir do [relatório de primeira pessoa](My%20project/QA/RC1670.md) e das [pendências de autoria](My%20project/QA/RC1660-licencas.md). Em uma partida isolada, repetir a chegada e a primeira noite em tempo real. Conferir quinas de janelas e portas em movimento com a câmera erguida e a lanterna apagada. Verificar a saída nativa do Editor e medir tempos de quadro em 1080p no hardware de referência. Manter a cena e os identificadores de malha.

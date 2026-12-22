@@ -1,0 +1,257 @@
+RC168.0 — trechos dos logs do Unity Editor por execução, em ordem cronológica.
+O texto das falhas iniciais foi mantido. Os nomes se referem aos logs locais de QA.
+
+[RC159-isle-baseline168.log]
+InvalidDataException: Filme 8
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 amostra cais frames=96 ms=2862.0 fps=33.54 mediana=28.69 p95=39.08 pico=0.096493 luz=False dia=1.00 pos=(0.00, 0.10, -75.00)
+RC168 amostra quarto frames=96 ms=1022.9 fps=93.85 mediana=9.86 p95=11.81 pico=0.045208 luz=False dia=1.00 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=7 tentativas=1 ponto=(-13.57, 0.84, -62.07)
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-13.57, 0.84, -62.07)
+RC168 E=True id=1 tentativas=3 ponto=(-45.78, 0.44, -12.97)
+RC168 E=True id=6 tentativas=1 ponto=(-49.87, 0.31, -31.53)
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-49.87, 0.31, -31.53)
+RC168 amostra noite frames=96 ms=2679.5 fps=35.83 mediana=27.08 p95=34.51 pico=0.066579 luz=False dia=0.00 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=3234.2 fps=29.68 mediana=30.66 p95=49.44 pico=0.067953 luz=True dia=0.00 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.51)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC168 amostra ponte frames=96 ms=987.9 fps=97.18 mediana=10.13 p95=11.53 pico=0.074791 luz=True dia=0.00 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC159 saída 1
+
+[RC159-isle-survey168.log]
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC159 saída 0
+
+[RC159-isle-story168.log]
+Assets\Colares\Cinematic15.cs(569,9): error CS0136: A local or parameter named 'reveal' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+
+[RC159-isle-storyfix168.log]
+Assets\Colares\Editor\PassageCheck168.cs(177,44): error CS0117: 'StoryEvents1211' does not contain a definition for 'Passage'
+Assets\Colares\Editor\PassageCheck168.cs(177,75): error CS0117: 'StoryEvents1211' does not contain a definition for 'Exposure'
+
+[RC159-isle-voices168.log]
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+[RC159-isle-sites168.log]
+KeyNotFoundException: The given key 'Salga' was not present in the dictionary.
+RC162 tabela pt-BR = 921
+RC162 tabela en = 921
+RC162 tabela es = 921
+RC162 tabela fr = 921
+RC162 tabela de = 921
+RC162 tabela it = 921
+RC162 tabela ru = 921
+RC162 tabela zh-Hans = 921
+RC162 tabela ja = 921
+RC162 tabela ko = 921
+RC168 paradas 7 malhas, 12601 triângulos
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC159 saída 0
+
+[RC159-isle-entrance168.log]
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC159 saída 0
+
+[RC159-isle-campaign168.log]
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-49.87, 0.42, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 amostra cais frames=96 ms=2126.7 fps=45.14 mediana=20.79 p95=30.37 pico=0.090389 luz=False dia=1.00 corte=188 pos=(0.00, 0.10, -75.00)
+RC168 amostra quarto frames=96 ms=1036.9 fps=92.58 mediana=9.90 p95=15.25 pico=0.089184 luz=False dia=1.00 corte=188 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 1 fase=0 luz=0,83 visível=True memória=1
+RC168 E=True id=7 tentativas=1 ponto=(-13.57, 0.84, -62.07)
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-13.57, 0.84, -62.07)
+RC168 E=True id=1 tentativas=4 ponto=(-45.78, 0.48, -14.02)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=3
+RC168 E=True id=6 tentativas=1 ponto=(-49.87, 0.31, -31.53)
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-49.87, 0.31, -31.53)
+RC168 amostra noite frames=96 ms=2332.5 fps=41.16 mediana=23.08 p95=35.11 pico=0.043456 luz=False dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1945.4 fps=49.35 mediana=19.95 p95=24.06 pico=0.062383 luz=True dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 resposta 3 fase=2 luz=0,77 visível=True memória=7
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 resposta 5 fase=4 luz=0,83 visível=True memória=31
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.51)
+RC168 resposta 6 fase=5 luz=0,83 visível=True memória=63
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC168 amostra ponte frames=96 ms=1107.4 fps=86.69 mediana=11.03 p95=15.70 pico=0.091410 luz=True dia=0.00 corte=120 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 7 fase=6 luz=0,83 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC168 resposta 8 fase=7 luz=0,83 visível=True memória=255
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00465
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.00, 0.32, 144.00)
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+menu / 01 / plano-01 / passagem / chegada / esquina / fachada / pista-01 / resposta-01 / caderno / 02 / plano-02 / pista-02 / pista-02 / resposta-02 / 03 / plano-03 / escuro / feixe / pista-03 / resposta-03 / 04 / plano-04 / pista-04 / resposta-04 / 05 / plano-05 / pista-05 / resposta-05 / 06 / plano-06 / pista-06 / resposta-06 / 07 / plano-07 / ponte / pista-07 / resposta-07 / 08 / plano-08 / pista-08 / resposta-08 / epilogo / manchete / plano-epilogo / creditos / retorno
+
+[RC159-isle-open168.log]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC168 última ficha=14 próximo=-1 respostas=255
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+[RC159-isle-settle168.log]
+RC168 visita 0 ponto=(-48.00, 0.00, -25.00) piso=RC081 Natural terrain y=0,66 vizinhos=Salga/Trunk
+RC168 visita 1 ponto=(150.00, 0.00, 18.00) piso=Western sculpted terrain y=0,15 vizinhos=Bifurcação/Near/Fita de vento/Exposed root/Far/Exposed root/Taquaras
+RC168 visita 2 ponto=(3.70, 0.00, 145.00) piso=Balança y=2,41 vizinhos=Far foliage/Balança/Near foliage/Lampião/Far foliage/Near foliage
+RC168 visita 3 ponto=(-3.70, 0.00, 174.70) piso=Pedidos y=1,63 vizinhos=Pedidos/Lampião
+RC168 visita 4 ponto=(-6.05, 0.10, -66.75) piso=RC081 Natural terrain y=-0,05 vizinhos=Cerca155-0/Venda da chegada/Ripas155-0/Stair post/Stair handrail
+RC168 visita 5 ponto=(188.00, 0.12, 10.30) piso=Western sculpted terrain y=-0,05 vizinhos=Cheia/Pacova
+RC168 visita 6 ponto=(72.00, 0.04, -3.60) piso=Eastern forest terrain y=-0,05 vizinhos=Capoeira/Capoeira
+RC168 visita 7 ponto=(3.75, 0.00, 37.00) piso=RC081 Natural terrain y=-0,05 vizinhos=Folhagem de margem
+RC168 visita 8 ponto=(-47.00, 0.00, -13.60) piso=Work bench y=0,91 vizinhos=Trunk/Samambaia/Side wall/Bench leg/Trunk
+RC168 visita 9 ponto=(231.00, 0.05, 35.00) piso=Revelação y=0,86 vizinhos=Pacova/Pacova/Revelação
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 a pé / curva (0.00, 0.14, -65.00)
+RC168 a pé / escada (-8.50, 0.83, -64.97) alvo Door hinge
+RC168 dobradiça 1 bloqueio=
+RC168 a pé / interior (-11.52, 0.84, -65.02) alvo=RC11 Investigation
+RC168 observação registrada 0
+RC168 observação registrada 1
+RC168 observação registrada 2
+RC168 observação registrada 3
+RC159 saída 0
+menu / 01 / plano-01 / passagem / chegada / mapa / batente / entrada / quarto / local-0 / nota-0 / local-1 / nota-1 / local-2 / nota-2 / local-3 / nota-3 / local-4 / local-5 / local-6 / local-7 / local-8 / local-9
+
+[RC159-isle-nonlinear168.log]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 amostra cais frames=96 ms=1986.4 fps=48.33 mediana=20.19 p95=23.61 pico=0.097965 luz=False dia=1.00 corte=188 pos=(0.00, 0.10, -75.00)
+RC168 E=True id=1 tentativas=4 ponto=(-45.78, 0.48, -14.02)
+RC168 resposta 1 fase=0 luz=0,83 visível=True memória=1
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-19.00, 0.24, 134.43)
+RC168 amostra quarto frames=96 ms=1021.7 fps=93.96 mediana=10.27 p95=14.16 pico=0.047927 luz=False dia=0.52 corte=156 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=3
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC168 amostra noite frames=96 ms=2019.7 fps=47.53 mediana=20.61 p95=26.16 pico=0.050075 luz=False dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=2123.9 fps=45.20 mediana=21.93 p95=27.06 pico=0.069819 luz=True dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 3 fase=2 luz=0,77 visível=True memória=7
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.51)
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(0.40, 0.32, 187.51)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 resposta 5 fase=4 luz=0,83 visível=True memória=31
+RC168 E=True id=6 tentativas=1 ponto=(-49.87, 0.31, -31.53)
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-49.87, 0.31, -31.53)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 resposta 6 fase=5 luz=0,83 visível=True memória=63
+RC168 E=True id=7 tentativas=1 ponto=(-13.57, 0.84, -62.07)
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(-13.57, 0.84, -62.07)
+RC168 amostra ponte frames=96 ms=1236.0 fps=77.67 mediana=11.95 p95=18.22 pico=0.094182 luz=True dia=0.00 corte=120 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 7 fase=6 luz=0,83 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC168 resposta 8 fase=7 luz=0,83 visível=True memória=255
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00491
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.00, 0.32, 144.00)
+RC168 edição 1 desvio=True
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+menu / 01 / plano-01 / passagem / chegada / esquina / fachada / pista-01 / pista-01 / resposta-01 / caderno / 02 / plano-02 / pista-02 / resposta-02 / 03 / plano-03 / escuro / feixe / pista-03 / resposta-03 / 04 / plano-04 / pista-04 / resposta-04 / 05 / plano-05 / pista-05 / resposta-05 / 06 / plano-06 / pista-06 / resposta-06 / 07 / plano-07 / ponte / pista-07 / resposta-07 / 08 / plano-08 / pista-08 / resposta-08 / epilogo / manchete / plano-epilogo / creditos / retorno
+
+[RC159-isle-restore168.log]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC168 última ficha=14 próximo=-1 respostas=255
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+reabertura / acervo / limite
+
+[RC159-isle-backup168.log]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+Colares campaign-1.json / ArgumentException
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+Colares campaign-1.json / ArgumentException
+RC168 backup 15/16 última=13 próximo=14 respostas=255
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+[Verificação dos dois slots isolados depois das sessões]
+passage168 {"version": 2, "chapter": 8, "nextFilm": 9, "completed": true, "evidence": ["arrival.letter", "fisher.note", "radio.log", "chapel.note", "forest.map", "horizon.print", "pier.account", "article.initial", "clinic.register", "shop.letter", "chapel.book", "family.note", "trail.east", "clearing.log", "witness.letter", "article.draft"]}
+passage168 {"Colares.Edition164": 2, "Colares.Answers168": 255, "Colares.LastPage168": 15} backup OK
+detour168 {"version": 2, "chapter": 8, "nextFilm": 9, "completed": true, "evidence": ["arrival.letter", "fisher.note", "radio.log", "chapel.note", "forest.map", "horizon.print", "pier.account", "article.initial", "clinic.register", "shop.letter", "chapel.book", "family.note", "trail.east", "clearing.log", "witness.letter", "article.draft"]}
+detour168 {"Colares.Edition164": 1, "Colares.Answers168": 255, "Colares.LastPage168": 15} backup OK

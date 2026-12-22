@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC168.0 — Rota da reportagem
+
+Duas ordens de investigação exercitadas no Editor. Próximos ensaios incluem uma rota contínua a pé, retorno de slots incompletos em áreas distantes e comparação de desempenho com clima e visibilidade fixos. [Capturas e métricas](My%20project/QA/RC1680.md).
+
 ## RC167.0 — Exploração em primeira pessoa
 
 Chegada, troca de acessórios e restauração da lanterna verificadas no Editor. Ampliar a cobertura dos gestos em ângulos fechados, medir a leitura dos comandos em telas menores e acompanhar uma visita completa sem reposicionamento do jogador.

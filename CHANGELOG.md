@@ -1,5 +1,12 @@
 # Changelog
 
+## RC168.0 — Gameplay Experience Overhaul
+
+- A câmera da chegada termina nos olhos de Miguel. O quarto da primeira casa, a referência no mapa e as perguntas do caderno acompanham a busca. Dicas de iniciante ficam ocultas após a publicação, com opção de reiniciar o tutorial.
+- Salga, taquaras, feira, pedidos da capela, marca de cheia e fotografias junto à cabana. O sub-bosque deixa o documento do pescador à vista. Melhorias no céu, na distância de renderização e na validação das margens.
+- Oito sequências ligadas à coleta. Luz, ruído espacial, música e silêncio se alternam conforme o capítulo. O slot lembra a última página e as respostas já ouvidas sem alterar o formato v2.
+- Seis textos revistos nos dez idiomas. Ensaios de Play Mode em duas ordens de coleta, retorno à campanha, quedas e dicas. [Registro](My%20project/QA/RC1680.md).
+
 ## RC167.0 — As mãos de Miguel
 
 - Corrigida a luz que voltava com a câmera de jogo após o prólogo. O estado persistente da lanterna passou a ser independente da apresentação nas conversas e no visor.

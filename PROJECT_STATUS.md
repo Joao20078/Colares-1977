@@ -1,5 +1,11 @@
 # Estado
 
+## RC168.0 — Gameplay Experience Overhaul
+
+A chegada orienta Miguel até o primeiro bilhete. O caderno acompanha as descobertas fora de ordem. A vila ganhou seis pontos de referência, quatro observações de campo revistas e oito respostas de luz e som. As duas rotas automatizadas chegaram à matéria, aos créditos e ao retorno do controle. O save final foi reaberto pelo Editor. Não houve build.
+
+[Resultados e limites](My%20project/QA/RC1680.md) · [Oito capítulos](My%20project/QA/Screenshots/Experiencia/Comparison/capitulos.png) · [Pontos de referência](My%20project/QA/Screenshots/Experiencia/Comparison/trilha.png) · [Barracão antes e depois](My%20project/QA/Screenshots/Experiencia/Comparison/pista-02.png)
+
 ## RC167.0 — Primeira pessoa
 
 Miguel desembarca de mãos livres. Um toque na ação da lanterna acende ou apaga. Manter a tecla pressionada tira a lanterna apagada da bolsa ou guarda o equipamento. A campanha salva essa escolha. A resistência só aparece durante a corrida e a recuperação.
