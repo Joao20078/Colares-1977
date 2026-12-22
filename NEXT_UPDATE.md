@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## Beta 1 — Próxima sessão de teste
+
+1. Conferir movimento, câmera, lanterna e pausa com dispositivos físicos no Windows.
+2. Revisar mesas, cadeiras, rádios e acesso ao primeiro bilhete nos interiores após o processamento da cena.
+3. Testar os oito capítulos e finais, medir o desempenho e guardar os relatos com capítulo, local e passos de reprodução.
+
 ## RC168.0 — Próxima revisão
 
 1. Percorrer a pé o trajeto do quarto ao barracão, ao posto e à ilha sem reposicionar Miguel. Retomar um checkpoint com várias duplas abertas e alternar conversa, mapa e caderno.

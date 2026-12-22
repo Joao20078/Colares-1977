@@ -82,8 +82,14 @@ namespace Colares {
     }
    }
    var back=chair.Find("Backrest");
-   if(back&&back.TryGetComponent<BoxCollider>(out var hit)&&back.TryGetComponent<MeshFilter>(out var shape)&&shape.sharedMesh){
-    hit.size=shape.sharedMesh.bounds.size;hit.center=shape.sharedMesh.bounds.center;
+   if(back&&back.TryGetComponent<BoxCollider>(out var hit)){
+    // Local dimensions of Village151's Ripado154. Never copy the bounds
+    // of a static batch (potentially the entire street) into a collider.
+    var backBounds=new Bounds(new Vector3(0,0,.003f),new Vector3(.426f,.427f,.056f));
+    if(back.TryGetComponent<MeshRenderer>(out var renderer)&&!renderer.isPartOfStaticBatch&&
+       back.TryGetComponent<MeshFilter>(out var shape)&&shape.sharedMesh)
+     backBounds=shape.sharedMesh.bounds;
+    hit.size=backBounds.size;hit.center=backBounds.center;
    }
    var cloth=Place(table,"Barrado",hems[dye]);
    cloth.transform.localPosition=-origin;

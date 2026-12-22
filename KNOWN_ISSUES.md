@@ -1,5 +1,10 @@
 # Problemas conhecidos
 
+## Beta 1 — Validação no Windows
+
+- Confirmar F e Esc com teclado físico. A automação de janela não produziu resposta visível. Na dica de movimento em 720p o D ficou sozinho na segunda linha.
+- Investigar o aviso de consulta da fila de diagnóstico do Direct3D 12 e revisar os 93 avisos da build. [Detalhes](My%20project/QA/Beta1.md).
+
 ## RC168.0 — Pendências da revisão de campanha
 
 - Entre os endereços, a automação usa reposicionamento. Falta jogar a campanha inteira a pé, com entrevistas, percursos opcionais, retornos intermediários e exploração prolongada. Em partes da vila há folhas próximas às cercas e aos degraus. A primeira escada foi transposta em Play Mode.

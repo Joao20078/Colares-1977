@@ -11,6 +11,40 @@ using Object = UnityEngine.Object;
 
 namespace Colares.EditorTools
 {
+    // Only change the scene copy used by the player build. Domestic159 moves
+    // these groups on startup, after the Editor has combined static meshes.
+    // A combined mesh has world-sized bounds and cannot follow the furniture.
+    internal sealed class MovableInteriors : UnityEditor.Build.IProcessSceneWithReport
+    {
+        public int callbackOrder => -10000;
+
+        public void OnProcessScene(Scene scene, BuildReport report)
+        {
+            if ((report == null && !BuildPipeline.isBuildingPlayer) || scene.path != Immersion149.Destination) return;
+            int count = 0, backs = 0;
+            foreach (var village in scene.GetRootGameObjects())
+            foreach (var room in village.GetComponentsInChildren<Transform>(true))
+            {
+                if (room.name != "RC06 Interior" || !room.parent || !room.parent.name.StartsWith("Casa ")) continue;
+                foreach (Transform item in room)
+                {
+                    if (item.name is not ("Dining table" or "Wooden chair" or "Period radio" or "Paper notebook"
+                        or "Moringa" or "Tigela" or "Copo" or "RC54 Details" or "RC83 Period interiors"
+                        or "RC98 Period details")) continue;
+                    foreach (var part in item.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        if (part.name == "Backrest") backs++;
+                        var flags = GameObjectUtility.GetStaticEditorFlags(part.gameObject);
+                        if ((flags & StaticEditorFlags.BatchingStatic) == 0) continue;
+                        GameObjectUtility.SetStaticEditorFlags(part.gameObject, flags & ~StaticEditorFlags.BatchingStatic);
+                        count++;
+                    }
+                }
+            }
+            Debug.Log($"Colares / móveis fora do lote estático={count}, encostos={backs}");
+        }
+    }
+
     public static class Immersion149
     {
         const string Source = "Assets/Colares/Generated/RC1472/Colares_RC1472.unity";
@@ -235,6 +269,54 @@ namespace Colares.EditorTools
             if(!EditorSceneManager.SaveScene(scene)) throw new IOException(Destination);
             Debug.Log($"RC149 ambiente: {roofs} águas de telhado e {ferns} samambaias");
             Verify();
+        }
+
+        // Batch-only. Never save a modified scene, replace another beta, or share the Editor save profile.
+        public static void BuildBeta1()
+        {
+            const string root = "Builds/Beta1-RC1680";
+            const string output = root + "/Colares1977-Beta1-Win64/Colares1977.exe";
+            const BuildTarget target = BuildTarget.StandaloneWindows64;
+            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Execute em modo de lote fora do Play Mode.");
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+                throw new InvalidOperationException("Windows x64 indisponível.");
+            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            if (scenes.Length != 1 || scenes[0] != Destination)
+                throw new InvalidDataException("Confira a cena inicial da campanha.");
+            if (Directory.Exists(Path.GetDirectoryName(output)))
+                throw new IOException("A pasta desta Beta já existe. Preserve a saída anterior.");
+
+            Reconstruction150.Audit();
+            if (!Resources.Load<Mesh>("Ramos168") || !Resources.Load<Shader>("Vestigio168")
+                || !File.Exists("Assets/StreamingAssets/ThirdPartyNotices.txt"))
+                throw new InvalidDataException("Recursos ou avisos de licença da Beta incompletos.");
+
+            string company = PlayerSettings.companyName, product = PlayerSettings.productName;
+            string version = PlayerSettings.bundleVersion;
+            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            try
+            {
+                PlayerSettings.companyName = "Sombra Games";
+                PlayerSettings.productName = "Colares 1977 Beta";
+                PlayerSettings.bundleVersion = "0.168.0-beta.1";
+                Debug.Log($"Beta1 {scenes[0]} {Application.unityVersion} {target} backend={PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)}");
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                    scenes = scenes, locationPathName = output, target = target, options = BuildOptions.CleanBuildCache
+                });
+                var result = report.summary;
+                string summary = $"Beta1 {result.result} {result.platform} {result.options} errors={result.totalErrors} warnings={result.totalWarnings} bytes={result.totalSize} elapsed={result.totalTime}";
+                Debug.Log(summary);
+                File.WriteAllText(Path.Combine(root, "BuildReport.txt"),summary + Environment.NewLine);
+                if (result.result != BuildResult.Succeeded || result.totalErrors != 0 || !File.Exists(output))
+                    throw new InvalidOperationException(summary);
+            }
+            finally
+            {
+                PlayerSettings.companyName = company;
+                PlayerSettings.productName = product;
+                PlayerSettings.bundleVersion = version;
+            }
         }
 
         public static void BuildWindows()

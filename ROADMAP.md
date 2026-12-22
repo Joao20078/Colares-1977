@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 1 — Testes em PC
+
+Primeira entrega local x64 com início e retomada validados. O próximo marco é percorrer a campanha completa no executável e medir os tempos de quadro em 1080p.
+
 ## RC168.0 — Rota da reportagem
 
 Duas ordens de investigação exercitadas no Editor. Próximos ensaios incluem uma rota contínua a pé, retorno de slots incompletos em áreas distantes e comparação de desempenho com clima e visibilidade fixos. [Capturas e métricas](My%20project/QA/RC1680.md).

@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 1 — RC168.0
+
+A primeira Beta de teste para Windows x64 está em `My project/Builds/Beta1-RC1680`. A chegada, o checkpoint e a retomada após reabrir o jogo passaram no executável. [Pacote, testes e limitações](My%20project/QA/Beta1.md).
+
 ## RC168.0 — Gameplay Experience Overhaul
 
 A chegada orienta Miguel até o primeiro bilhete. O caderno acompanha as descobertas fora de ordem. A vila ganhou seis pontos de referência, quatro observações de campo revistas e oito respostas de luz e som. As duas rotas automatizadas chegaram à matéria, aos créditos e ao retorno do controle. O save final foi reaberto pelo Editor. Não houve build.

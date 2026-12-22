@@ -1,5 +1,10 @@
 # Changelog
 
+## Beta 1 — Windows x64
+
+- Corrigida a colisão de encostos que impedia iniciar uma campanha no executável. Os móveis reposicionados ficam separados da geometria estática na cópia da cena da build.
+- A recuperação de posição verifica o piso, o espaço de Miguel e as laterais da rua. A Beta usa perfil de salvamento próprio. [Relatório](My%20project/QA/Beta1.md).
+
 ## RC168.0 — Gameplay Experience Overhaul
 
 - A câmera da chegada termina nos olhos de Miguel. O quarto da primeira casa, a referência no mapa e as perguntas do caderno acompanham a busca. Dicas de iniciante ficam ocultas após a publicação, com opção de reiniciar o tutorial.

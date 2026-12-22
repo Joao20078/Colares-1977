@@ -155,20 +155,58 @@ namespace Colares {
    save.scene=gameObject.scene.name;save.position=transform.position;save.location=Campaign163.Region(save.position);
    save.yaw=transform.eulerAngles.y;save.pitch=pitch;save.flashlight=LampLit;save.flashlightEquipped=LampEquipped;
   }
-  bool TryFoot(Vector3 point,Quaternion facing){
-    if(!float.IsFinite(point.sqrMagnitude)||point.y< -2||point.y>10||Mathf.Abs(point.x)>340||Mathf.Abs(point.z)>320)return false;
-    if(!Physics.Raycast(point+Vector3.up*.36f,Vector3.down,out var ground,.96f,~0,QueryTriggerInteraction.Ignore)||
-       Submerged(ground)||ground.normal.y<.67f||ground.rigidbody||ground.collider.GetComponentInParent<VillageResident10>())return false;
-    // A saved foot can sit slightly below a newly imported floor. Never jump to a roof.
-    point.y=ground.point.y+controller.height*.5f-controller.center.y+.038f;
-    var center=point+facing*controller.center;
-    float radius=controller.radius;
-    float half=Mathf.Max(0,controller.height*.5f-radius);
-    if(Physics.CheckCapsule(center-Vector3.up*half,center+Vector3.up*half,radius,~0,QueryTriggerInteraction.Ignore))return false;
+  // Search from above the saved sole, independently of the camera. The built
+  // scene can have more than one bank / road surface under a single footprint.
+  readonly RaycastHit[] footHits=new RaycastHit[24];
+  readonly Collider[] footObstacles=new Collider[24];
+  bool TryFoot(Vector3 point,Quaternion facing,bool trace=false){
+   if(!float.IsFinite(point.sqrMagnitude)||point.y< -2||point.y>10||Mathf.Abs(point.x)>340||Mathf.Abs(point.z)>320)return false;
+   float sole=controller.height*.5f-controller.center.y;
+   int count=Physics.RaycastNonAlloc(point+Vector3.up*(.36f-sole),Vector3.down,footHits,.96f,~0,QueryTriggerInteraction.Ignore);
+   float highest=float.NegativeInfinity;
+   for(int i=0;i<count;i++){
+    var ground=footHits[i];
+    if(ground.point.y<=highest||Submerged(ground)||ground.normal.y<.67f||ground.rigidbody||
+       ground.collider.transform.IsChildOf(transform)||ground.collider.GetComponentInParent<VillageResident10>())continue;
+    highest=ground.point.y;
+   }
+   if(!float.IsFinite(highest)){
+    if(trace)Debug.LogWarning($"Colares / piso indisponível em {point}, impactos={count}, base={sole}, objeto={(count==0?"-":footHits[0].collider.name)}");
+    return false;
+   }
+   float radius=controller.radius,half=Mathf.Max(0,controller.height*.5f-radius);
+   // Allow a small vertical correction on steps and overlapping road sections.
+   // Every candidate still needs a walkable floor and a full clear capsule.
+   for(int n=0;n<3;n++){
+    point.y=highest+sole+.038f+n*.095f;
+    Vector3 center=point+facing*controller.center;
+    int overlaps=Physics.OverlapCapsuleNonAlloc(center-Vector3.up*half,center+Vector3.up*half,
+     radius,footObstacles,~0,QueryTriggerInteraction.Ignore);
+    bool blocked=overlaps==footObstacles.Length;
+    for(int i=0;i<overlaps;i++){
+     var hit=footObstacles[i];
+     if(!hit||hit.transform.IsChildOf(transform))continue;
+     if(trace&&n==0)Debug.Log($"Colares / volume ocupado em {point} por {hit.name} ({hit.GetType().Name})");
+     blocked=true;break;
+    }
+    if(blocked)continue;
     transform.SetPositionAndRotation(point,facing);
     islandSafePosition=point;islandSafeValid=true;
     return true;
    }
+   return false;
+  }
+  bool TryArrival(bool trace){
+   if(TryFoot(arrival,arrivalRotation,trace))return true;
+   // Try both sides of the lane before moving any closer to the village.
+   for(int i=0;i<18;i++){
+    Vector3 anchor=arrival+arrivalRotation*Vector3.forward*(i*.71f);
+    if(i>0&&TryFoot(anchor,arrivalRotation))return true;
+    for(int side=-1;side<=1;side+=2)
+     if(TryFoot(anchor+arrivalRotation*Vector3.right*(side*.84f),arrivalRotation))return true;
+   }
+   return false;
+  }
   static bool Submerged(RaycastHit hit){
    if(!hit.collider||hit.point.y>-.12f)return false;
    return hit.collider.name is "River" or "Creek bed" or "Horizon ground";
@@ -209,7 +247,7 @@ namespace Colares {
     bool placed=islandSafeValid&&TryFoot(islandSafePosition,facing);
     for(int i=0;!placed&&i<8&&islandSafeValid;i++)
      placed=TryFoot(islandSafePosition+Quaternion.Euler(0,45*i,0)*Vector3.forward*.88f,facing);
-    for(int i=0;!placed&&i<18;i++)placed=TryFoot(arrival+Vector3.forward*(i*.71f),arrivalRotation);
+    if(!placed)placed=TryArrival(false);
     if(!placed)transform.SetPositionAndRotation(arrival+Vector3.up*.12f,arrivalRotation);
     vertical=0;velocity=Vector3.zero;runLatched=false;
     islandSafeAt=0;islandRecoveryUntil=Time.unscaledTime+1.7f;
@@ -231,10 +269,13 @@ namespace Colares {
      ok=Place(save.position+delta);
     }
     if(!ok){
-     facing=arrivalRotation;
-     for(int i=0;i<18&&!ok;i++)ok=Place(arrival+Vector3.forward*(i*.71f));
+     ok=TryArrival(true);
     }
-    if(!ok)return false;
+    if(!ok){
+     Debug.LogError($"Colares / sem local seguro na chegada {arrival}, controlador {controller.center}, {controller.height}, {controller.radius}");
+     return false;
+    }
+    Debug.Log($"Colares / {(same?"retorno":"chegada")} em {transform.position}");
     vertical=0;velocity=Vector3.zero;islandRecoveryUntil=0;
     pitch=same&&float.IsFinite(save.pitch)?Mathf.Clamp(save.pitch,-85,85):0;
     if(view)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
