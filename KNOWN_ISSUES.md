@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC170.0 — Limites verificados
+
+A rua marcou 59,10 FPS e a sala 103,56 FPS em amostras curtas no Editor a 1216 × 624. A meta em 1080p continua aberta. A classificação de terreno compartilhado usa também a posição e o clima. Falta conferir as transições de timbre em percurso contínuo. A auditoria de saves usou arquivos temporários e reabertura no mesmo processo. Há 391 avisos C# distintos na compilação principal, sem erros. [Detalhes](My%20project/QA/RC1700.md).
+
 ## RC169.0 — Limites do teste
 
 O Editor mantém a tela física do Windows. A matriz de resoluções usa renderização do menu em superfícies do tamanho anunciado pelo monitor. Ainda falta conferir a mudança física de modo, frequências alternativas e cadência de quadros no player. O monitor de QA só anunciou 144 Hz. O teste de circulação começa em cada endereço e cobre a passagem frontal. Faltam retornos noturnos com o jogador parado na soleira e verificação prolongada dos trajetos. A RC169.0 não gerou executável.

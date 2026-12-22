@@ -142,26 +142,15 @@ namespace Colares
             return true;
         }
 
-        public int Aim(Camera camera)
-        {
-            focus = -1;
-            if (!camera || JournalOpen || (cinema && cinema.Playing)) return -1;
-            var eye = camera.transform.position;
-            float best = .965f;
-            for (int i = 0; i < Length; i++)
-            {
-                if (Has(i)) continue;
-                var paper = Item(i);
-                if (!paper || !paper.gameObject.activeInHierarchy) continue;
-                var delta = paper.position - eye;
-                if (delta.sqrMagnitude > 7.84f) continue;
-                float score = Vector3.Dot(camera.transform.forward, delta.normalized);
-                if (score <= best) continue;
-                if (InteractionFocus120.Sight(eye,delta.normalized,out _,delta.magnitude-.025f)) continue;
-                best = score;
-                focus = i;
-            }
-            return focus;
+        System.Func<int,bool> collectedItem;
+        System.Func<int,Transform> byId;
+        public int Aim(Camera camera){
+            float best=float.PositiveInfinity;
+            return Focus(camera,ref best);
+        }
+        internal int Focus(Camera camera,ref float best){
+            if(!camera||JournalOpen||(cinema&&cinema.Playing))return focus=-1;
+            return focus=InteractionFocus120.Paper(camera,null,Length,collectedItem??=Has,byId??=Item,ref best);
         }
 
         void Update()
@@ -177,6 +166,7 @@ namespace Colares
             if (player) player.SaveCheckpoint();
             PlayerPrefs.Save();
             InteractionFeedback1203.Evidence(position);
+            AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Efeitos,position,.26f,true,.91f);
         }
 
         void OnGUI()

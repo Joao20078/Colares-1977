@@ -105,8 +105,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
    float v=0;
    switch(cue){
     case Cue.Confirm:v=(Ring(440)+.6f*Ring(660))*Mathf.Exp(-22*t);break;
-    case Cue.Paper:v=(n-a)*(.32f+Pulse(7,3))+.7f*a;break;
-    case Cue.Switch:v=(n+Ring(1210))*Mathf.Exp(-90*t)+a*Pulse(14,8);break;
+    case Cue.Paper:v=(n-a)*(.21f+.8f*Pulse(7,3))+a*(.48f+Pulse(3.2f,5))+.23f*b*Ring(63);break;
+    case Cue.Switch:v=(.82f*n+.75f*Ring(1210))*Mathf.Exp(-96*t)+.65f*a*Pulse(14,8)+.27f*Ring(585)*Mathf.Exp(-94*Mathf.Abs(t-.039f));break;
     case Cue.Frog:v=Pulse(1.4f,3)*(.7f*Ring(188)+.3f*Ring(373))*(.7f+.3f*Ring(29));break;
     case Cue.Bird:v=Pulse(2.7f,3)*Mathf.Sin(w*1660+68*Ring(3)+4*Ring(11));break;
     case Cue.Bark:v=Pulse(1.85f,6)*(a*2+Mathf.Sin(w*245+18*Ring(4))*.58f+Ring(492)*.23f);break;
@@ -166,15 +166,15 @@ public sealed class AmbientSound130 : MonoBehaviour {
     }
     case Cue.Splash:v=(a*2+b*3+n*.13f)*(.38f+.32f*Ring(1.4f)+.27f*Pulse(3,4))+
      .19f*Mathf.Sin(w*(330-180*u))*Pulse(4.3f,8)*Mathf.Exp(-2*t);break;
-    case Cue.Creak:v=(.6f*Mathf.Sin(w*167+11*Ring(3)+.4f*a)+a)*(.55f+.3f*Ring(7));break;
+    case Cue.Creak:v=(.6f*Mathf.Sin(w*(154+26*t)+11*Ring(3)+.4f*a+.19f*Ring(38))+a)*(.55f+.3f*Ring(7));break;
     case Cue.Grass:v=(n-a+1.6f*b)*(.35f+Pulse(6,2));break;
     case Cue.Step:v=(a*2+Ring(93)*.64f)*Mathf.Exp(-15*t)+.26f*Ring(191)*Mathf.Exp(-33*Mathf.Abs(t-.076f));break;
 
     case Cue.Pause:v=Mathf.Sin(w*(360-430*t))*Mathf.Exp(-10*t);break;
     case Cue.Wire:v=.57f*Mathf.Sin(w*91+8*Ring(.41f))+.2f*Mathf.Sin(w*369+15*Ring(.36f))+.19f*Ring(93.68f);break;
     case Cue.Bell:v=(Ring(386)+.48f*Ring(811)+.29f*Ring(1023)+.24f*Ring(389))*Mathf.Exp(-.98f*t);break;
-    case Cue.Wood:v=(Ring(143)+.61f*Ring(231)+.35f*Ring(527)+a*1.2f)*Mathf.Exp(-16*t);break;
-    case Cue.Leaves:v=(.4f*(n-a)+1.6f*a)*(.18f+Pulse(1.73f,3)+Pulse(4.9f,6))*(.56f+.26f*Ring(11));break;
+    case Cue.Wood:v=(Ring(143)+.61f*Ring(231)+.35f*Ring(527)+a*1.12f)*Mathf.Exp(-16*t)+.24f*Ring(105)*Mathf.Exp(-42*Mathf.Abs(t-.061f));break;
+    case Cue.Leaves:v=(.32f*(n-a)+1.43f*a)*(.14f+Pulse(1.73f,3)+Pulse(4.9f,6)+.27f*Pulse(9.42f,9))*(.56f+.26f*Ring(11));break;
     case Cue.Wick:v=.19f*(n-a)*(.27f+Pulse(11,5))+.48f*Ring(1337)*Mathf.Exp(-22*Mathf.Abs(t-.55f))+.18f*Ring(714)*Pulse(2,21);break;
     case Cue.Static:v=(n-a+.18f*Ring(435)+.21f*Mathf.Sin(w*(1170-715*u)))*(.22f+.6f*Pulse(4.3f,5));break;
     case Cue.Cricket:v=(Ring(3460)+.57f*Ring(3550))*Pulse(15,2)*(.12f+Pulse(1.1f,2))+.11f*Ring(4140)*Pulse(3.4f,3);break;

@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC170.0 — Investigação e interiores
+
+As quatro famílias de marcenaria, as impressões de época, os cinco pisos sonoros e o caderno de sete abas chegaram ao Play Mode. A próxima rodada deve medir a travessia da vila em 1080p, inclusive com chuva e iluminação noturna, e revisar as páginas em escala de acessibilidade. [Roteiro e limites](My%20project/QA/RC1700.md).
+
 ## RC169.0 — Revisão pós-teste
 
 - [x] Legibilidade do menu, opções de vídeo com reversão e assistência fotográfica configurável.

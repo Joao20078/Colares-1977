@@ -3794,6 +3794,26 @@ MonoBehaviour:
     m_Localized: Peticiones junto a las flores
     m_Metadata:
       m_Items: []
+  - m_Id: 945
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 947
+    m_Localized: Puesto de salud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 948
+    m_Localized: Tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949
+    m_Localized: "Marqu\xE9 las casas, el muelle y la tienda. Anotar\xE9 los dem\xE1s lugares cuando los visite."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

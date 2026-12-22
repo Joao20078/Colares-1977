@@ -1,0 +1,286 @@
+Colares — 1977 | RC170.0 | Registros selecionados dos ensaios
+Cena Colares_RC149.unity | SHA-256 4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58
+
+Referência RC169.0
+RC170 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC170 perfil sala frames=72 FPS=95.05 mediana=10.28 p95=12.48 ms pico=0.119101
+RC170 perfil rua frames=72 FPS=54.00 mediana=18.25 p95=19.70 ms pico=0.060656
+RC170 coleta total=33/33
+RC159 saída 0
+
+Play Mode | ControlsQA159 | -controls -polish170 -thresholds -sound170 -field170 -idiomas170
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC170 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC170 marcha correr=False metros=6,50 passos=6 piso=Earth pico=0,179543
+RC159 OK Marcha audível False
+RC170 marcha correr=True metros=10,83 passos=9 piso=Earth pico=0,257502
+RC159 OK Marcha audível True
+RC159 OK Sem passos em repouso
+RC170 som Earth distintos=4 repetição=False pico=0,252439
+RC159 OK Fonte de passos Earth
+RC170 som Timber distintos=5 repetição=False pico=0,300513
+RC159 OK Fonte de passos Timber
+RC170 som Mud distintos=4 repetição=False pico=0,276700
+RC159 OK Fonte de passos Mud
+RC170 som Grass distintos=5 repetição=False pico=0,276119
+RC159 OK Fonte de passos Grass
+RC170 som Wet distintos=3 repetição=False pico=0,258352
+RC159 OK Fonte de passos Wet
+RC159 captura Casa-0 1216x624
+RC170 perfil sala frames=72 FPS=103.56 mediana=9.38 p95=11.64 ms pico=0.074945
+RC159 captura Casa-1 1216x624
+RC159 captura mesa-Casa-1 1216x624
+RC159 captura Casa-10 1216x624
+RC159 captura Casa-11 1216x624
+RC159 captura Casa-12 1216x624
+RC159 captura Casa-13 1216x624
+RC159 captura Casa-2 1216x624
+RC159 captura mesa-Casa-2 1216x624
+RC159 captura Casa-3 1216x624
+RC159 captura Casa-5 1216x624
+RC159 captura Casa-6 1216x624
+RC159 captura mesa-Casa-6 1216x624
+RC159 captura Casa-7 1216x624
+RC159 captura Casa-8 1216x624
+RC159 captura Casa-9 1216x624
+RC170 parada CAIS 0 (-3.56, -0.05, -36.28)
+RC170 parada POSTO 1 (4.65, -0.05, 66.80)
+RC170 parada CAPELA 2 (-3.94, -0.05, 131.50)
+RC170 parada VILA 3 (4.28, -0.05, 101.43)
+RC159 OK Paradas e sinalização
+RC159 OK Cadeiras nas 13 casas
+RC159 captura via-0 1216x624
+RC170 perfil rua frames=72 FPS=59.10 mediana=16.75 p95=17.94 ms pico=0.059357
+RC159 captura via-1 1216x624
+RC159 captura via-2 1216x624
+RC159 captura via-3 1216x624
+RC159 captura via-4 1216x624
+RC159 captura via-5 1216x624
+RC159 captura via-6 1216x624
+RC159 captura via-7 1216x624
+RC159 captura via-8 1216x624
+RC159 captura mapa 1216x624
+RC159 OK Visada a pé 0-0
+RC159 OK Fora do alcance 0-0
+RC159 captura papel-0-0 1216x624
+RC170 coleta 0-0 Carta de chegada apoio=Wooden dresser -0,004 vistas=20/31 pé=(-10.54, 0.81, -67.98) foco=True ok=True
+RC159 OK Visada a pé 0-1
+RC159 OK Fora do alcance 0-1
+RC159 captura papel-0-1 1216x624
+RC170 coleta 0-1 Anotação do pescador apoio=Work bench 0,011 vistas=25/32 pé=(-48.00, 0.36, -12.97) foco=True ok=True
+RC159 OK Visada a pé 0-2
+RC159 OK Fora do alcance 0-2
+RC159 captura papel-0-2 1216x624
+RC170 coleta 0-2 Registro do rádio apoio=Top 0,011 vistas=20/23 pé=(13.05, 0.81, -65.75) foco=True ok=True
+RC159 OK Visada a pé 0-3
+RC159 OK Fora do alcance 0-3
+RC159 captura papel-0-3 1216x624
+RC170 coleta 0-3 Bilhete da capela apoio=Altar 0,011 vistas=22/32 pé=(-0.57, 0.29, 185.91) foco=True ok=True
+RC159 OK Visada a pé 0-4
+RC159 OK Fora do alcance 0-4
+RC159 captura papel-0-4 1216x624
+RC170 coleta 0-4 Mapa da floresta apoio=RC081 Natural terrain 0,851 vistas=48/48 pé=(-17.31, 0.00, -47.41) foco=True ok=True
+RC159 OK Visada a pé 0-5
+RC159 OK Fora do alcance 0-5
+RC159 captura papel-0-5 1216x624
+RC170 coleta 0-5 Fotografia do horizonte apoio=Wooden dresser -0,004 vistas=18/30 pé=(-12.64, 0.81, -13.98) foco=True ok=True
+RC159 OK Visada a pé 0-6
+RC159 OK Fora do alcance 0-6
+RC159 captura papel-0-6 1216x624
+RC170 coleta 0-6 Relato do cais apoio=Deck plank 0,349 vistas=29/29 pé=(-50.00, 0.36, -31.36) foco=True ok=True
+RC159 OK Visada a pé 0-7
+RC159 OK Fora do alcance 0-7
+RC159 captura papel-0-7 1216x624
+RC170 coleta 0-7 Última anotação apoio=Top 0,011 vistas=19/21 pé=(-12.08, 0.81, -63.37) foco=True ok=True
+RC159 OK Visada a pé 0-8
+RC159 OK Fora do alcance 0-8
+RC159 captura papel-0-8 1216x624
+RC170 coleta 0-8 Registro do posto apoio=Table 0,011 vistas=44/44 pé=(-11.64, 0.29, 114.75) foco=True ok=True
+RC159 OK Visada a pé 0-9
+RC159 OK Fora do alcance 0-9
+RC159 captura papel-0-9 1216x624
+RC170 coleta 0-9 Carta do comércio apoio=Table 0,011 vistas=45/45 pé=(13.32, 0.29, 114.71) foco=True ok=True
+RC159 OK Visada a pé 0-10
+RC159 OK Fora do alcance 0-10
+RC159 captura papel-0-10 1216x624
+RC170 coleta 0-10 Caderno da capela apoio=Table 0,011 vistas=35/35 pé=(0.35, 0.29, 182.75) foco=True ok=True
+RC159 OK Visada a pé 0-11
+RC159 OK Fora do alcance 0-11
+RC159 captura papel-0-11 1216x624
+RC170 coleta 0-11 Bilhete de família apoio=Table 0,011 vistas=40/40 pé=(-17.75, 0.29, 133.64) foco=True ok=True
+RC159 OK Visada a pé 0-12
+RC159 OK Fora do alcance 0-12
+RC159 captura papel-0-12 1216x624
+RC170 coleta 0-12 Mapa da trilha leste apoio=Table 0,011 vistas=45/45 pé=(17.71, 0.29, 167.32) foco=True ok=True
+RC159 OK Visada a pé 0-13
+RC159 OK Fora do alcance 0-13
+RC159 captura papel-0-13 1216x624
+RC170 coleta 0-13 Registro da clareira apoio=Old table 0,011 vistas=16/31 pé=(240.26, 0.21, 34.91) foco=True ok=True
+RC159 OK Visada a pé 0-14
+RC159 OK Fora do alcance 0-14
+RC159 captura papel-0-14 1216x624
+RC170 coleta 0-14 Carta de uma testemunha apoio=Table 0,011 vistas=40/40 pé=(17.71, 0.29, 142.68) foco=True ok=True
+RC159 OK Visada a pé 0-15
+RC159 OK Fora do alcance 0-15
+RC159 captura papel-0-15 1216x624
+RC170 coleta 0-15 Rascunho do relatório apoio=Radio table 0,011 vistas=25/36 pé=(-7.14, 0.00, 112.88) foco=True ok=True
+RC159 OK Visada a pé 1-0
+RC159 OK Fora do alcance 1-0
+RC159 captura papel-1-0 1216x624
+RC170 coleta 1-0 Registro do armazém apoio=Work bench 0,011 vistas=45/45 pé=(-25.65, 0.25, 243.75) foco=True ok=True
+RC159 OK Visada a pé 1-1
+RC159 OK Fora do alcance 1-1
+RC159 captura papel-1-1 1216x624
+RC159 OK Abrir o anexo na ficha correta
+RC159 captura anexo 1216x624
+RC170 coleta 1-1 Carta sem destinatário apoio=Work bench 0,011 vistas=42/42 pé=(22.68, 0.25, 219.71) foco=True ok=True
+RC159 OK Visada a pé 1-2
+RC159 OK Fora do alcance 1-2
+RC159 captura papel-1-2 1216x624
+RC170 coleta 1-2 Anotação do pescador apoio=Work bench 0,011 vistas=42/42 pé=(24.68, 0.25, 264.71) foco=True ok=True
+RC159 OK Visada a pé 1-3
+RC159 OK Fora do alcance 1-3
+RC159 captura papel-1-3 1216x624
+RC170 coleta 1-3 Papel de embrulho de Joana apoio=Balcão de encomendas 0,013 vistas=40/40 pé=(4.48, 0.00, -32.41) foco=True ok=True
+RC159 OK Visada a pé 1-4
+RC159 OK Fora do alcance 1-4
+RC159 captura papel-1-4 1216x624
+RC170 coleta 1-4 Caderneta da balança apoio=Balcão de peixes 0,012 vistas=37/38 pé=(-58.61, 0.80, -21.77) foco=True ok=True
+RC159 OK Visada a pé 1-5
+RC159 OK Fora do alcance 1-5
+RC159 captura papel-1-5 1216x624
+RC170 coleta 1-5 Prova de contato apoio=- vistas=22/38 pé=(239.11, 0.96, 36.33) foco=True ok=True
+RC159 OK Visada a pé 1-6
+RC159 OK Fora do alcance 1-6
+RC159 captura papel-1-6 1216x624
+RC170 coleta 1-6 Marca no mostrador apoio=Radio table 0,172 vistas=38/38 pé=(-6.22, 0.00, 112.45) foco=True ok=True
+RC159 OK Visada a pé 1-7
+RC159 OK Fora do alcance 1-7
+RC159 captura papel-1-7 1216x624
+RC170 coleta 1-7 Folha de carbono apoio=Mesa do posto 0,384 vistas=26/36 pé=(-13.18, 0.29, 116.41) foco=True ok=True
+RC159 OK Visada a pé 1-8
+RC159 OK Fora do alcance 1-8
+RC159 captura papel-1-8 1216x624
+RC170 coleta 1-8 A conta de pilhas apoio=Top 0,015 vistas=12/19 pé=(14.12, 0.81, -66.00) foco=True ok=True
+RC159 OK Visada a pé 1-9
+RC159 OK Fora do alcance 1-9
+RC159 captura papel-1-9 1216x624
+RC170 coleta 1-9 No verso da encomenda apoio=Top 0,015 vistas=22/25 pé=(-12.37, 0.81, -45.54) foco=True ok=True
+RC159 OK Visada a pé 1-10
+RC159 OK Fora do alcance 1-10
+RC159 captura papel-1-10 1216x624
+RC170 coleta 1-10 Café para três apoio=Top 0,015 vistas=23/25 pé=(13.10, 0.81, -47.82) foco=True ok=True
+RC159 OK Visada a pé 2-0
+RC159 OK Fora do alcance 2-0
+RC159 captura papel-2-0 1216x624
+RC170 coleta 2-0 Optional investigation document 0 apoio=Table top 0,020 vistas=29/29 pé=(-35.50, 0.29, 112.71) foco=True ok=True
+RC159 OK Visada a pé 2-1
+RC159 OK Fora do alcance 2-1
+RC159 captura papel-2-1 1216x624
+RC170 coleta 2-1 Optional investigation document 1 apoio=Table top 0,024 vistas=24/30 pé=(36.00, 0.29, 146.31) foco=True ok=True
+RC159 OK Visada a pé 2-2
+RC159 OK Fora do alcance 2-2
+RC159 captura papel-2-2 1216x624
+RC170 coleta 2-2 Optional investigation document 2 apoio=Table top 0,020 vistas=35/36 pé=(-36.00, 0.29, 178.71) foco=True ok=True
+RC159 OK Visada a pé 3-0
+RC159 OK Fora do alcance 3-0
+RC159 captura papel-3-0 1216x624
+RC170 coleta 3-0 Forest document 0 apoio=Old table 0,011 vistas=20/26 pé=(239.80, 0.21, 34.91) foco=True ok=True
+RC159 OK Visada a pé 3-1
+RC159 OK Fora do alcance 3-1
+RC159 captura papel-3-1 1216x624
+RC170 coleta 3-1 Forest document 1 apoio=Bridge plank 0,011 vistas=25/25 pé=(195.40, 0.22, 7.24) foco=True ok=True
+RC159 OK Visada a pé 3-2
+RC159 OK Fora do alcance 3-2
+RC159 captura papel-3-2 1216x624
+RC170 coleta 3-2 Forest document 2 apoio=Floor 0,560 vistas=18/28 pé=(235.80, 0.21, 32.91) foco=True ok=True
+RC170 oclusão=33/33 margem=33/33
+RC170 coleta total=33/33
+RC159 OK Foto de Miguel adicionada ao álbum
+RC159 captura aba-0 1216x624
+RC159 captura aba-1 1216x624
+RC159 captura aba-2 1216x624
+RC159 captura leitura 1216x624
+RC159 OK Leitura da carta
+RC159 captura lupa 1216x624
+RC159 OK Ampliar e girar
+RC159 captura croqui 1216x624
+RC159 OK Croqui no caderno
+RC159 OK Voltar sem fechar o caderno
+RC159 captura idioma-0 1216x624
+RC159 captura idioma-1 1216x624
+RC159 captura idioma-2 1216x624
+RC159 captura idioma-3 1216x624
+RC159 captura idioma-4 1216x624
+RC159 captura idioma-5 1216x624
+RC159 captura idioma-6 1216x624
+RC159 captura idioma-7 1216x624
+RC159 captura idioma-8 1216x624
+RC159 captura idioma-9 1216x624
+RC159 captura aba-3 1216x624
+RC159 captura aba-4 1216x624
+RC159 captura aba-5 1216x624
+RC159 captura aba-6 1216x624
+RC159 captura fotografia 1216x624
+RC159 OK Fotografia da campanha
+RC159 captura campo 1216x624
+RC159 OK Indicador através do barracão
+RC159 captura distancia 1216x624
+RC159 OK Distância do registro
+RC159 captura enquadramento 1216x624
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 captura sem-guia 1216x624
+RC159 captura foto-0 1216x624
+RC159 OK Em foco 0
+RC159 captura registrada 1216x624
+RC159 OK Registro e remoção 0
+RC159 captura foto-1 1216x624
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC159 captura foto-2 1216x624
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC159 captura foto-3 1216x624
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 captura album 1216x624
+RC159 OK Caderno fotográfico
+RC159 OK Quatro locais iniciais
+RC159 OK Inspeção posterior ao fenômeno 4
+RC159 captura vestigio-4 1216x624
+RC159 OK Inspeção posterior ao fenômeno 5
+RC159 captura vestigio-5 1216x624
+RC159 OK Inspeção posterior ao fenômeno 6
+RC159 captura vestigio-6 1216x624
+RC159 OK Inspeção posterior ao fenômeno 7
+RC159 captura vestigio-7 1216x624
+RC159 OK Leitura dos 33 registros
+RC159 OK Parede impede interação
+RC159 OK Tolerância de 16,5 cm
+RC170 save pendente=False arquivo=True evidências=16 documentos=25
+RC159 OK Dados relidos do disco
+RC159 OK Reabrir por ID
+RC159 OK Oito locais recuperados
+RC159 OK Fotos e legendas recuperadas
+RC159 OK Cópia de segurança gerada
+RC159 OK Recuperar uma cópia íntegra
+RC170 fim
+RC159 saída 0
+
+Projeto principal | Atlas162.Check
+*** Tundra build success (20.34 seconds), 11 items updated, 1112 evaluated
+RC162 tabela pt-BR = 949
+RC162 tabela en = 949
+RC162 tabela es = 949
+RC162 tabela fr = 949
+RC162 tabela de = 949
+RC162 tabela it = 949
+RC162 tabela ru = 949
+RC162 tabela zh-Hans = 949
+RC162 tabela ja = 949
+RC162 tabela ko = 949
+Exiting batchmode successfully now!

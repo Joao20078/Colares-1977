@@ -18,6 +18,34 @@ public static class InteractionFocus120 {
   }
   return hit.collider!=null;
  }
+ // Compare paper centres by apparent miss, then distance. A single unobstructed
+ // segment is required even for papers with no collider and for already-read notes.
+ internal static int Paper(Camera view,Transform[] set,int length,System.Func<int,bool> skip,
+     System.Func<int,Transform> item,ref float best){
+  if(!view)return -1;
+  var from=view.transform.position;var aim=view.transform.forward;int result=-1;
+  for(int i=0;i<length;i++){
+   if(skip!=null&&skip(i))continue;
+   var t=set==null?item(i):set[i];
+   if(!t||!t.gameObject.activeInHierarchy)continue;
+   // Sample the printed face, above the centre of the old paper prefab.
+   var delta=t.position+t.up*.009f-from;
+   float square=delta.sqrMagnitude;
+   if(square>3.15f*3.15f||square<.0001f)continue;
+   float along=Vector3.Dot(aim,delta);
+   if(along<=0)continue;
+   float miss=Mathf.Sqrt(Mathf.Max(0,square-along*along));
+   float radius=Mathf.Min(.515f,.133f+.224f*along);
+   if(miss>radius)continue;
+   float distance=Mathf.Sqrt(square);
+   float rank=miss/radius+.026f*distance;
+   if(rank>=best)continue;
+   if(Sight(from,delta/distance,out var obstruction,distance-.004f)&&
+      !obstruction.collider.transform.IsChildOf(t))continue;
+   best=rank;result=i;
+  }
+  return result;
+ }
  static ForestSecrets1174 forest;
  static AbandonedInvestigation1192 abandoned;
  static RadioInteraction29 radio;
@@ -47,14 +75,18 @@ public static class InteractionFocus120 {
  }
  return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||album.Aiming));}
  public static Component Target(){if(VillageDialogue10.ClosedFrame==Time.frameCount||Cinematic15.ClosedFrame==Time.frameCount)return null;if(frame==Time.frameCount)return target;frame=Time.frameCount;target=null;var c=View();if(!c||Blocked()||VillageDialogue10.Speaking)return null;if(hands&&hands.isActiveAndEnabled&&hands.Carrying)return target=hands;
- if(journal && journal.Aim(c)>=0)return target=journal;
- if(abandoned&&abandoned.isActiveAndEnabled&&abandoned.Nearby()>=0)return target=abandoned;
- if(forest&&forest.isActiveAndEnabled&&forest.Nearby()>=0)return target=forest;
- var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(InteractionFocus120.Sight(pos,dir,out var hit,limit)){limit=hit.distance+.1f;var archive=OptionalArchive68.Current;
- if(archive && archive.Index(hit.transform)>=0 && hit.distance<=3)return target=archive;
+ float rank=float.PositiveInfinity;
+ var optional=OptionalArchive68.Current;
+ if(journal&&journal.Focus(c,ref rank)>=0)target=journal;
+ if(optional&&optional.Focus(c,ref rank)>=0)target=optional;
+ if(abandoned&&abandoned.isActiveAndEnabled&&abandoned.Nearby(ref rank)>=0)target=abandoned;
+ if(forest&&forest.isActiveAndEnabled&&forest.Nearby(ref rank)>=0)target=forest;
+ if(target&&rank<.48f)return target;
+ var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(InteractionFocus120.Sight(pos,dir,out var hit,limit)){limit=hit.distance+.1f;
  var door=hit.collider.GetComponentInParent<HouseDoor91>();if(door)return target=door;}
  // A direct hit on a small drawer or handle wins over the wider appliance cones.
  if(hit.collider){var prop=hit.collider.GetComponentInParent<InteractiveProp17>();if(prop)return target=prop;}
+ if(target)return target;
  if(radio&&radio.isActiveAndEnabled&&radio.Aim(c))return target=radio;
  if(tv&&tv.isActiveAndEnabled&&tv.Aim(c))return target=tv;
  float best=.82f;foreach(var n in VillageResident10.ActiveResidents){var delta=n.transform.position+Vector3.up*1.35f-pos;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(dir,delta/d);if(dot<best)continue;if(InteractionFocus120.Sight(pos,delta/d,out var obstruction,d)&&!obstruction.transform.IsChildOf(n.transform)&&obstruction.transform!=n.transform)continue;best=dot;target=n;}

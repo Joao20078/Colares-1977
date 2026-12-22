@@ -164,6 +164,7 @@ namespace Colares {
    prop.kind=InteractiveProp17.Kind.Lid;prop.label=Lex.Key("Domestic.41")+Lex.Key("Domestic."+(4+kind));
    top.SetActive(true);
    Arrange(room,root,id,kind,papers,(kind+id)%linens.Length);
+   if(Press170.Library)Press170.Library.Furnish(room,kind);
   }
  }
 }

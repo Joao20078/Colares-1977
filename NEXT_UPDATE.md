@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC170.0 — Continuidade da Beta
+
+Começar por uma travessia sem teletransporte do cais à ponte, alternando noite e chuva. Conferir a mixagem por piso, as aproximações por controle, o caderno com texto ampliado e a reabertura de um save anterior em outro processo. Comparar com o [ensaio da RC170](My%20project/QA/RC1700.md). Manter os testes de modos de vídeo da RC169 na fila do próximo executável autorizado.
+
 ## RC169.0 — Continuidade dos testes
 
 Retomar pela [matriz de validação](My%20project/QA/RC1690.md). No próximo teste autorizado em Windows, alternar janela, sem bordas e tela cheia exclusiva. Deixar uma mudança expirar, confirmar outra, reabrir e verificar persistência. Conferir o retorno dos moradores à noite, a interação com as portas da rua e a restauração do álbum após fechar o jogo. Preservar a Beta 1.

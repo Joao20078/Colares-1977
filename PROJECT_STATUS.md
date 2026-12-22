@@ -1,5 +1,9 @@
 # Estado
 
+## RC170.0 — Beta Polish 02
+
+A revisão local sobre `370f219` integra a inspeção das evidências, o caderno e o croqui, as paradas na vila, a marcenaria das treze casas e os novos passos. O ensaio no Editor passou nas 110 verificações. A cena original, os IDs de campanha e a trilha foram mantidos. A Beta 1 continua sendo o executável de referência. [Relatório, medições e imagens](My%20project/QA/RC1700.md).
+
 ## RC169.0 — Revisão após a Beta 1
 
 Correções no projeto Unity a partir de `109d826`. O menu usa a resolução da tela para os textos, as treze casas têm acessos protegidos e Joana e Nilo usam o mesmo sistema de animação facial e corporal dos demais moradores. Quatro observações do caderno permitem anexar fotos opcionais. O executável anterior permanece na RC168.0.

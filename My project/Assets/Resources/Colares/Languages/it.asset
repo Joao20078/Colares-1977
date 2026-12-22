@@ -3796,6 +3796,26 @@ MonoBehaviour:
     m_Localized: Preghiere accanto ai fiori
     m_Metadata:
       m_Items: []
+  - m_Id: 945
+    m_Localized: Lente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946
+    m_Localized: Ruota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 947
+    m_Localized: Ambulatorio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 948
+    m_Localized: Emporio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949
+    m_Localized: "Ho segnato le case, il molo e l\u2019emporio. Aggiunger\xF2 gli altri luoghi quando ci passer\xF2."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

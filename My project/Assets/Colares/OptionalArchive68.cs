@@ -14,6 +14,10 @@ public sealed class OptionalArchive68:MonoBehaviour {
    if(documents[i] && (hit==documents[i] || hit.IsChildOf(documents[i])))return i;
   return -1;
  }
+ int focused=-1;
+ internal int Focus(Camera camera,ref float best){
+  return focused=InteractionFocus120.Paper(camera,documents,documents.Length,null,null,ref best);
+ }
  void Start(){mask=Campaign163.GetInt("Colares.Archive68",0);view=Camera.main;main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();}
  void Update(){
   if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking||
@@ -21,6 +25,9 @@ public sealed class OptionalArchive68:MonoBehaviour {
 
   if((!open&&InteractionFocus120.Blocked()))return;
   if(open){
+   if(Tap(Cmd.Confirm)&&selected>=0&&Notebook107.InspectArchive(selected)){
+    IsOpen=open=false;ClosedFrame=Time.frameCount;return;
+   }
    if(Tap(Cmd.Close)||Tap(Cmd.Book)){
     ClosedFrame=Time.frameCount;
     IsOpen=open=false;
@@ -29,11 +36,10 @@ public sealed class OptionalArchive68:MonoBehaviour {
   }
 
   if(!(Tap(Cmd.Use))||InteractionFocus120.Target()!=this)return;
-  if(!InteractionFocus120.Sight(view.transform.position,view.transform.forward,out var hit,3))return;
-  int id=Index(hit.transform);
+  int id=focused;
   if(id<0)return;
   if(!Has(id))AmbientSound130.Play(id==6?AmbientSound130.Cue.Switch:AmbientSound130.Cue.Paper,
-   AmbientSound130.Bus.Efeitos,hit.point,.42f,true,1);
+   AmbientSound130.Bus.Efeitos,documents[id].position,.42f,true,1);
   mask|=1<<id;
   Campaign163.SetInt("Colares.Archive68",mask);
   PlayerPrefs.Save();
@@ -85,7 +91,8 @@ public sealed class OptionalArchive68:MonoBehaviour {
    Lex.Line(Lex.Key("OptionalArchive.6"),ink);
   }
   GUILayout.EndScrollView();
-  GUILayout.Space(12);Lex.Line(Label(Cmd.Book)+Lex.Key("OptionalArchive.7"),tag);
+  GUILayout.Space(12);
+  Lex.Line(Label(Cmd.Book)+Lex.Key("OptionalArchive.7")+"     "+Label(Cmd.Confirm)+"   "+Lex.Key("Notebook.16"),tag);
   GUILayout.EndArea();GUI.depth=depth;
  }
 }

@@ -10,7 +10,11 @@ public class AbandonedInvestigation1192:MonoBehaviour {
  const string Key="Colares.Abandoned1192";
  void Start()=>Restore();
  internal void Restore(){pulse=0;active=-1;mask=Campaign163.GetInt(Key,0);for(int i=0;i<documents.Length;i++)if(documents[i])documents[i].gameObject.SetActive((mask&(1<<i))==0);foreach(var l in glows)if(l)l.enabled=false;}
- internal int Nearby(){var cam=InteractionFocus120.View();if(!cam)return -1;for(int i=0;i<documents.Length&&i<3;i++){var d=documents[i];if(!d||!d.gameObject.activeInHierarchy)continue;var delta=d.position-cam.transform.position;if(delta.magnitude<2.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.65f){if(!Physics.Linecast(cam.transform.position,d.position,out RaycastHit hit)||hit.transform==d)return i;}}return -1;}
+ internal int Nearby(){
+  float best=float.PositiveInfinity;
+  return Nearby(ref best);
+ }
+ internal int Nearby(ref float best)=>InteractionFocus120.Paper(InteractionFocus120.View(),documents,Mathf.Min(documents.Length,titles.Length),null,null,ref best);
  void Update(){
   if(Time.timeScale<=0)return;
   var cam=InteractionFocus120.View();if(!cam)return;

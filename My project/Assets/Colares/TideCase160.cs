@@ -69,11 +69,7 @@ namespace Colares {
    if(Has(m,Compared)){
     Lex.Line(Lex.Key("TideCase.22"),small);
    }else if(Ready(m)){
-    var button=new GUIStyle(GUI.skin.button){fontSize=TextPt(15),wordWrap=true};
-    var prior=GUI.backgroundColor;
-    GUI.backgroundColor=new Color(.41f,.24f,.117f);
-    if(Lex.Button(Label(Cmd.Use)+Lex.Key("TideCase.23"),button,GUILayout.MinHeight(TextPt(29))))Compare();
-    GUI.backgroundColor=prior;
+    if(Notebook107.Stamp(Label(Cmd.Use)+Lex.Key("TideCase.23")))Compare();
    }else{
     string line=!Has(m,Bento|Celina)?Lex.Key("TideCase.24"):
      !Has(m,Paper)?Lex.Key("TideCase.25"):

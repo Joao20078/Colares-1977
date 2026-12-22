@@ -31,41 +31,75 @@ public sealed class Locations1213:MonoBehaviour {
    }
    return;
   }
-  var matrix=GUI.matrix;
+  DrawMap();
+ }
+ internal static string District(Vector3 p){
+  if(p.x>80)return Lex.Key("FieldArchive.1");
+  if(p.z>188)return Lex.Key("Locations.18");
+  if(p.z>110)return Lex.Key(p.x<0?"Desk.clinic":"Desk.store");
+  if(p.x< -30)return Lex.Key("Locations.16");
+  return Lex.Key(p.z> -36&&p.z< -28?"Desk.store":"Locations.15");
+ }
+ internal void DrawMap(){
   int depth=GUI.depth;GUI.depth=-8100;
-  float k=Mathf.Min(Screen.width/1120f,Screen.height/640f);
-  GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1120*k)/2,(Screen.height-640*k)/2,0),Quaternion.identity,Vector3.one*k);
-  Color ink=new(.135f,.16f,.117f),rust=new(.44f,.186f,.087f),water=new(.24f,.397f,.399f);
-  var type=RetroPrompt143.Style(TextPt(15),ink);
-  var accent=RetroPrompt143.Style(TextPt(16),rust);
-  RetroPrompt143.Ink(new Rect(20,20,1080,600),new Color(.15f,.101f,.065f));
-  RetroPrompt143.Ink(new Rect(26,26,1068,588),new Color(.85f,.775f,.59f));
-  Lex.Label(new Rect(60,46,995,43),Lex.Key("Locations.14"),RetroPrompt143.Style(TextPt(24),ink));
-  RetroPrompt143.Ink(new Rect(60,95,997,2),rust);
-  for(int j=0;j<18;j++)RetroPrompt143.Ink(new Rect(59,117+24*j,481,1),new Color(.2f,.22f,.17f,.14f));
-  Vector2 Point(Vector3 p)=>new(185+p.x*1.35f,415-p.z*1.46f);
+  var matrix=GUI.matrix;
+  float scale=Mathf.Min(1.35f,Mathf.Min(Screen.width/1120f,Screen.height/602f));
+  GUI.matrix=Matrix4x4.Translate(new Vector3(Mathf.Floor((Screen.width-1120*scale)/2),Mathf.Floor((Screen.height-602*scale)/2),0));
+  Color ink=new(.125f,.145f,.092f),rust=new(.476f,.168f,.084f),water=new(.209f,.397f,.408f);
+  void Box(float x,float y,float w,float h,Color color)=>RetroPrompt143.Ink(new Rect(Mathf.Round(x*scale),Mathf.Round(y*scale),Mathf.Max(1,w*scale),Mathf.Max(1,h*scale)),color);
+  void Text(float x,float y,float w,float h,string name,int pt,Color color,bool bold=false){
+   var type=new GUIStyle(Lex.Style(GUI.skin.label)){alignment=TextAnchor.MiddleLeft,wordWrap=true,
+    fontSize=Mathf.Max(11,Mathf.RoundToInt(scale*TextPt(pt))),fontStyle=bold?FontStyle.Bold:FontStyle.Normal};
+   type.normal.textColor=type.hover.textColor=color;
+   while(type.fontSize>11&&type.CalcHeight(Lex.Content(name),w*scale)>h*scale)type.fontSize--;
+   Lex.Label(new(Mathf.Round(x*scale),Mathf.Round(y*scale),w*scale,h*scale),name,type);
+  }
   void Stroke(Vector2 a,Vector2 b,float size,Color color){
    var m=GUI.matrix;
-   GUI.matrix=m*Matrix4x4.TRS(a,Quaternion.Euler(0,0,Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg),Vector3.one);
-   RetroPrompt143.Ink(new Rect(0,-size/2,(b-a).magnitude,size),color);GUI.matrix=m;
+   GUI.matrix=m*Matrix4x4.TRS(a*scale,Quaternion.Euler(0,0,Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg),Vector3.one);
+   Box(0,-size*.5f,(b-a).magnitude+.66f,size,color);GUI.matrix=m;
   }
-  Stroke(new(70,548),new(91,402),29,water);Stroke(new(91,410),new(63,269),29,water);
-  Stroke(new(94,462),new(185,462),4,ink);Stroke(new(185,493),new(185,150),3,ink);
-  Stroke(new(185,416),new(367,389),3,ink);Stroke(new(367,389),new(507,364),3,ink);
-  Lex.Label(new Rect(204,474,326,42),Lex.Key("Locations.15"),type);
-  Lex.Label(new Rect(106,402,84,36),Lex.Key("Locations.16"),type);
-  Lex.Label(new Rect(271,309,253,44),Lex.Key("FieldArchive.1"),type);
-  Lex.Label(new Rect(290,198,241,57),Lex.Key("Locations.18"),type);
-  Lex.Label(new Rect(61,122,65,48),Lex.Key("Locations.19"),type);
-  // Symbols on the sketch are landmarks, never a live player tracker.
-  for(int i=0;i<4;i++){
-   float x=158+i%2*44,y=427+i/2*21;
-   Stroke(new(x,y),new(x+8,y-6),2,rust);
-   Stroke(new(x+8,y-6),new(x+16,y),2,rust);
-   RetroPrompt143.Ink(new Rect(x+2,y,12,8),rust);
+  Box(-400,-400,2000,1400,new Color(.014f,.025f,.021f,.73f));
+  Box(13,12,1094,578,new Color(.079f,.162f,.139f));
+  Box(21,21,1078,560,new Color(.885f,.815f,.669f));
+  if(Press170.Library)for(int i=0;i<2;i++)GUI.DrawTexture(new Rect((22+i*538)*scale,21*scale,538*scale,558*scale),Press170.Library.page);
+  Box(558,21,4,558,new Color(.371f,.236f,.139f,.51f));
+  Text(45,31,487,51,Lex.Key("Locations.14"),20,ink,true);Box(48,86,487,2,rust);
+  for(int j=0;j<17;j++)Box(46,111+24*j,490,1,new Color(.2f,.22f,.17f,.124f));
+  Vector2 Point(Vector3 p)=>new(204+p.x*1.3f,398-p.z*1.45f);
+  Vector2 River(int j)=>new(83+11*Mathf.Sin(j*.391f)+.056f*j,98+10*j);
+  for(int j=0;j<42;j++){
+   Stroke(River(j),River(j+1),27,water);
+   if(j%3==0)Stroke(River(j)+Vector2.right*5,River(j+1)+Vector2.right*5,1,new Color(.686f,.759f,.712f));
   }
+  void Trail(Vector2 a,Vector2 b){
+   Stroke(a,b,6,new Color(.545f,.313f,.171f,.55f));Stroke(a,b,2,ink);
+  }
+  Trail(new(84,447),new(203,447));Trail(new(204,500),new(204,121));
+  Trail(new(204,386),new(365,381));Trail(new(365,381),new(513,353));
+  void House(float x,float y,bool shop=false){
+   var color=shop?rust:ink;
+   Box(x-6,y-2,12,8,color);
+   Stroke(new(x-8,y-1),new(x,y-8),2,color);Stroke(new(x,y-8),new(x+8,y-1),2,color);
+   Box(x-1,y+1,3,5,new Color(.87f,.789f,.616f));
+  }
+  for(int i=0;i<7;i++){
+   House(185,494-15*i);
+   if(i!=2)House(222,494-15*i);
+  }
+  House(223,465,true);House(221,231,true);
+  Box(183,222,5,17,rust);Box(177,228,17,5,rust);
+  House(204,134,true);Box(202,113,4,13,rust);Box(198,117,12,3,rust);
+  Text(236,108,279,44,Lex.Key("FieldArchive.3"),15,rust,true);
+  Text(243,163,284,46,Lex.Key("Locations.18"),16,ink,true);
+  Text(248,205,264,48,Lex.Key("Desk.clinic")+"   /   "+Lex.Key("Desk.store"),16,rust);
+  Text(264,260,257,39,Lex.Key("FieldArchive.1"),15,ink,true);
+  Text(239,453,259,33,Lex.Key("Desk.store"),16,rust);
+  Text(240,483,276,42,Lex.Key("Locations.15"),16,ink,true);
+  Text(102,409,77,33,Lex.Key("Locations.16"),16,rust,true);
+  Text(115,107,67,42,Lex.Key("Locations.19"),18,ink,true);
   for(int i=0;i<10;i++){
-   float x=245+i*26,y=355-i*2.2f+Mathf.Sin(i*4.3f)*7;
+   float x=241+i*26,y=337-i*1.86f+Mathf.Sin(i*4.3f)*7;
    Stroke(new(x+3,y),new(x,y+21),2,ink);
    for(int side=-1;side<=1;side+=2){
     Stroke(new(x+3,y),new(x+3+side*6,y-4),2,ink);
@@ -73,38 +107,36 @@ public sealed class Locations1213:MonoBehaviour {
     Stroke(new(x+3,y),new(x+3+side*9,y+6),2,ink);
    }
   }
-  // Pencil circle on the paper map only when Miguel has pinned a lead. No live player marker.
+  int done=Completed(),line=0;
   int lead=story&&Objectives1201.Pinned?story.Suggestion():-1;
+  Text(588,31,472,49,Lex.Key("Notebook.22"),20,ink,true);Box(589,86,477,2,rust);
   if(lead>=0&&story.Item(lead)){
-   var dest=story.Item(lead).position;
-   // The two blocks and the wharf are drawn as symbols, not to scale.
-   Vector2 pos=dest.z>=0?Point(dest):dest.x<-30?new(122,dest.z<-24?462:445):
-       new(dest.x<0?166:210,dest.z<-40?452:431);
+   var pos=Point(story.Item(lead).position);
    Vector2 Ring(int i){
     float a=i*.282f;
-    return pos+new Vector2(Mathf.Cos(a)*22,Mathf.Sin(a)*15)*(1+.074f*Mathf.Cos(a*3));
+    return pos+new Vector2(Mathf.Cos(a)*21,Mathf.Sin(a)*14)*(1+.074f*Mathf.Cos(a*3));
    }
-   for(int i=0;i<24;i++)Stroke(Ring(i),Ring(i+1),1.8f,rust);
-   var pen=RetroPrompt143.Style(TextPt(15),rust);
-   pen.wordWrap=true;
-   Lex.Label(new Rect(240,506,306,55),story.Title(lead),pen);
+   for(int i=0;i<24;i++)Stroke(Ring(i),Ring(i+1),2,rust);
+   Text(588,91,471,44,story.Title(lead),16,rust,true);
   }
-  int done=Completed(),line=0;
-  StepTo(0,185,249);StepTo(1,185,220);StepTo(2,185,182);
-  void StepTo(int i,int x,int y){if(Available(i))Stroke(new(x,y),Point(Centers[i]),2,ink);}
   for(int i=0;i<4;i++){
-   if(!Available(i))continue;
+   if(!Available(i)||((done|seen)&(1<<i))==0)continue;
    var pos=Point(Centers[i]);
    bool collected=(done&(1<<i))!=0;
    string id=(i+1).ToString("00");
-   RetroPrompt143.Ink(new Rect(pos.x-17,pos.y-14,36,29),collected?water:rust);
-   Lex.Label(new Rect(pos.x-12,pos.y-14,37,36),id,RetroPrompt143.Style(18,Color.white));
-   float y=115+line++*109;
-   Lex.Label(new Rect(564,y,512,34),id+"  "+Names[i],accent);
-   string state=collected?Lex.Key("Locations.20"):(seen&(1<<i))!=0?Lex.Key("Locations.21"):Lex.Key("Locations.22");
-   Lex.Label(new Rect(564,y+30,494,78),state+" • "+(collected?Findings[i]:Tasks[i]),type);
+   if(i<3)Stroke(new(204,pos.y),pos,1,ink);
+   Box(pos.x-12,pos.y-12,26,24,collected?water:rust);
+   Text(pos.x-9,pos.y-12,23,24,id,13,Color.white,true);
+   float y=139+line++*96;
+   Text(588,y,469,31,id+"   "+Names[i],16,rust,true);
+   string state=Lex.Key(collected?"Locations.20":"Locations.21");
+   Text(588,y+28,472,66,state+"   •   "+(collected?Findings[i]:Tasks[i]),15,ink);
   }
-  Lex.Label(new Rect(60,563,995,42),Label(Cmd.Map)+Lex.Key("Locations.23"),accent);
+  if(line==0){
+   Text(588,149,458,82,Lex.T("Desk.sketch"),18,ink);
+   if(story)Text(588,246,458,130,story.Reflection(),16,rust);
+  }
+  Text(45,528,478,48,Label(Cmd.Map)+Lex.Key("Locations.23"),14,ink);
   GUI.matrix=matrix;GUI.depth=depth;
  }
 }

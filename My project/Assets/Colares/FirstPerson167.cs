@@ -61,6 +61,8 @@ namespace Colares {
    AmbientSound130.Play(hold?AmbientSound130.Cue.Paper:AmbientSound130.Cue.Switch,AmbientSound130.Bus.Efeitos);
   }
 
+  AmazonAudio09 footAudio;
+  float stepPace;
   void Stride(Vector3 walked,float dt){
    // Use actual travel so pushing against a wall does not bob the view or tire Miguel.
    float distance=walked.magnitude;
@@ -80,7 +82,19 @@ namespace Colares {
    float target=grounded?Mathf.Clamp01(speed/Mathf.Max(.1f,walkSpeed)):0;
    strideBlend=Mathf.MoveTowards(strideBlend,target,dt*5);
    sprintBlend=Mathf.MoveTowards(sprintBlend,sprinting&&!Reduced?1:0,dt*4);
-   if(grounded)gait=Mathf.Repeat(gait+distance*Mathf.Lerp(2.92f,2.48f,sprintBlend),Mathf.PI*2);
+   // A sole takes weight at each low point of the same cycle as the camera
+   // and equipment. Accessibility can suppress the sway without muting footsteps.
+   if(grounded&&distance>.0001f&&distance<1.98f){
+    stepPace=Mathf.MoveTowards(stepPace,Mathf.InverseLerp(walkSpeed,runSpeed,speed),dt*5);
+    float nextPhase=gait+distance*Mathf.Lerp(2.92f,2.48f,stepPace);
+    int beat=Mathf.FloorToInt(nextPhase/Mathf.PI+.25f);
+    if(beat!=Mathf.FloorToInt(gait/Mathf.PI+.25f)&&speed>.12f){
+     if(!footAudio)footAudio=FindAnyObjectByType<AmazonAudio09>();
+     if(footAudio&&footAudio.isActiveAndEnabled)
+      footAudio.Contact(transform,stepPace,beat%2==0?1:-1);
+    }
+    gait=Mathf.Repeat(nextPhase,Mathf.PI*2);
+   }else stepPace=0;
    breathPhase=Mathf.Repeat(breathPhase+dt*Mathf.Lerp(1.38f,2.1f,sprintBlend),Mathf.PI*2);
    if(!Reduced&&grounded&&!previousGrounded)landingDip=Mathf.Clamp(-vertical*.004f,0,.032f);
    previousGrounded=grounded;

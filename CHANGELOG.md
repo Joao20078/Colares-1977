@@ -1,5 +1,13 @@
 # Changelog
 
+## RC170.0 — Beta Polish 02
+
+- Unifica o alcance e a oclusão das pistas. Corrige o apoio do jornal, das fichas da capela e da mata e a sobreposição no posto.
+- Integra sete abas em páginas pautadas, a lupa, a rotação, o álbum e o mapa de locais com descoberta gradual. Inclui 949 entradas em cada idioma.
+- Acrescenta quatro grupos de detalhes de interiores, amarrações de redes, louça, bancos e sinalização, preservando a cena.
+- Sincroniza os passos com o deslocamento, com cinco variações por piso. Refina sons de objetos, folhas e chuva.
+- Registra a [validação e os comparativos](My%20project/QA/RC1700.md) da atualização local, sem gerar build.
+
 ## RC169.0 — Nitidez, vídeo, moradias e fotografia
 
 - Rasterização do texto em pixels inteiros e importação da marca nas proporções originais. A câmera da vila continua independente.

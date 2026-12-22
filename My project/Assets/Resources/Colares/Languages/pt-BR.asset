@@ -3796,6 +3796,26 @@ MonoBehaviour:
     m_Localized: "Pedidos junto \xE0s flores"
     m_Metadata:
       m_Items: []
+  - m_Id: 945
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 947
+    m_Localized: "Posto de sa\xFAde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 948
+    m_Localized: "Com\xE9rcio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949
+    m_Localized: "Marquei a rua das casas, o cais e a venda. Vou anotar os outros lugares quando passar por l\xE1."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

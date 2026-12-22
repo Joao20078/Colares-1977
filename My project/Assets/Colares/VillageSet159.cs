@@ -390,6 +390,13 @@ namespace Colares {
       Border(side*4.36f,z-.72f,false,.75f);
      }
      Stops(region,set,Lamp);
+     if(Press170.Library)Press170.Library.RestStops(region,accesses);
+     foreach(int side in new[]{-1,1})for(int n=0;n<14;n++){
+      float z0=56.78f+n*1.29f+side*.87f;
+      Border(side*(8.4f+Mathf.Sin(z0*.66f)*2.31f),z0,n%4==0,1.06f);
+      if(n%3==1)Border(side*12.62f,z0,true,1.3f);
+     }
+     for(int n=0;n<18;n++)Border(20+n*1.25f,8+(n%2==0?1:-1)*(3.66f+Mathf.Sin(n*.63f)),n%3==1);
     Debug.Log($"Colares estuário {region.childCount} peças, {palms.Count} touceiras, {slot} canteiros");
     }else Debug.LogError("Conjunto Estuario161 incompleto");
     foreach(string root in new[]{"RC1271 World details","RC1183 Household details"}){
@@ -457,6 +464,8 @@ namespace Colares {
      Array.Resize(ref book.titles,11);Array.Copy(headlines,0,book.titles,8,3);
      Array.Resize(ref book.notes,11);Array.Copy(entries,0,book.notes,8,3);
     }
+    if(Press170.Library)Press170.Library.Dress(UnityEngine.Object.FindAnyObjectByType<Investigation11>(),book,
+     UnityEngine.Object.FindAnyObjectByType<AbandonedInvestigation1192>(),UnityEngine.Object.FindAnyObjectByType<ForestSecrets1174>());
    }
    public static float WindowSeed(Vector3 p)=>Mathf.Repeat(Mathf.Floor((p.z+74)/18)*.618f+(p.x<0?.39f:.08f),1);
    public static float Power(float day,float phase,Vector3 p){

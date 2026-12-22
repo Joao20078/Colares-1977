@@ -84,8 +84,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  public bool Capturing=>busy;
  internal float LastShutter {get;private set;}=-10;
  string Folder=>Campaign163.Album;
- void Refresh(){files.Clear();if(Directory.Exists(Folder)){files.AddRange(Campaign163.Photos());files.Sort();files.Reverse();}selected=0;LoadPreview();}
- void LoadPreview(){if(preview)Destroy(preview);preview=null;if(files.Count==0)return;try{preview=new Texture2D(2,2);if(!preview.LoadImage(File.ReadAllBytes(files[selected]))) {Destroy(preview);preview=null;}}catch(System.Exception e){Debug.LogWarning(e.Message);}}
+ Investigation11 story;
+ bool Horizon=>story&&story.Has(5)&&story.horizonPrint;
+ int Prints=>files.Count+(Horizon?1:0);
+ void Refresh(){if(!story)story=FindAnyObjectByType<Investigation11>();files.Clear();if(Directory.Exists(Folder)){files.AddRange(Campaign163.Photos());files.Sort();files.Reverse();}selected=0;LoadPreview();}
+ void LoadPreview(){if(preview)Destroy(preview);preview=null;if(selected>=files.Count)return;try{preview=new Texture2D(2,2);if(!preview.LoadImage(File.ReadAllBytes(files[selected]))) {Destroy(preview);preview=null;}}catch(System.Exception e){Debug.LogWarning(e.Message);}}
  public static bool UsingCamera {get;private set;}
  public static int ClosedFrame {get;private set;}=-1;
  internal void Album(bool show){
@@ -94,21 +97,34 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   else if(preview){Destroy(preview);preview=null;}
  }
  internal void Flip(int direction){
-  if(files.Count==0)return;
-  selected=(selected+files.Count+direction)%files.Count;LoadPreview();
+  if(Prints==0)return;
+  selected=(selected+Prints+direction)%Prints;LoadPreview();
  }
  internal void DrawAlbum(GUIStyle ink,float height){
-  if(files.Count==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
+  if(Prints==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
   GUILayout.BeginHorizontal();
-  if(Lex.Button(Lex.Key("PhotoArchive.3"),GUILayout.Width(110)))Flip(-1);
+  if(Notebook107.Stamp(Lex.Key("PhotoArchive.3"),101))Flip(-1);
   GUILayout.FlexibleSpace();
-  string title=Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1];
+  bool attached=Horizon&&selected==files.Count;
+  string title=attached?story.Title(5):Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1];
   if(title.StartsWith("field",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(5),out int index)&&index>=0&&index<4)title=SubjectName(index);
-  Lex.Line((selected+1)+" / "+files.Count+"   •   "+title,ink);
+  if(!attached&&title.Contains("_"))title=Lex.Key("Notebook.20");
+  Lex.Line((selected+1)+" / "+Prints+"   •   "+title,ink);
   GUILayout.FlexibleSpace();
-  if(Lex.Button(Lex.Key("PhotoArchive.4"),GUILayout.Width(110)))Flip(1);
+  if(Notebook107.Stamp(Lex.Key("PhotoArchive.4"),101))Flip(1);
   GUILayout.EndHorizontal();
-  if(preview)GUI.DrawTexture(GUILayoutUtility.GetRect(100,Mathf.Max(130,height),GUILayout.ExpandWidth(true)),preview,ScaleMode.ScaleToFit);
+  if(attached)Lex.Line(story.Place(5),ink);
+  // The campaign print is a shared asset. Never pass it to Destroy(preview).
+  var print=attached?story.horizonPrint:preview;
+  if(print){
+   var r=GUILayoutUtility.GetRect(100,Mathf.Max(119,height-(attached?45:0)),GUILayout.ExpandWidth(true));
+   float w=Mathf.Min(r.width-14,(r.height-12)*print.width/print.height);
+   float h=w*print.height/print.width;
+   var card=new Rect(r.center.x-w*.5f,r.center.y-h*.5f,w,h);
+   RetroPrompt143.Ink(new Rect(card.x-4,card.y-4,w+10,h+11),new Color(.28f,.162f,.085f));
+   RetroPrompt143.Ink(new Rect(card.x-5,card.y-5,w+10,h+10),new Color(.973f,.935f,.793f));
+   GUI.DrawTexture(card,print,ScaleMode.ScaleToFit);
+  }
   else Lex.Line(Lex.Key("PhotoArchive.5"),ink);
  }
  void Update(){

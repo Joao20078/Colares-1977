@@ -25,8 +25,17 @@ namespace Colares.EditorTools {
    if(Arg("-bakePort"))Village151.BakeLanding();
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();
-   Reconstruction150.Audit();
-   if(ControlsSession&&Arg("-correct169"))Application.runInBackground=true;
+   try{Reconstruction150.Audit();}
+   catch(System.Exception e) when(ControlsSession&&Arg("-polish170")){
+    Debug.LogException(e);EditorApplication.Exit(1);return;
+   }
+   if(ControlsSession&&(Arg("-correct169")||Arg("-polish170")))Application.runInBackground=true;
+   if((Arg("-acervo170")||Arg("-marcenaria170"))&&ControlsSession){
+    try{
+     if(Arg("-marcenaria170"))Village151.ReviewJoinery170();else Village151.Bake170();
+    }
+    catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);return;}
+   }
    if(Arg("-atelier169")&&ControlsSession){
     try{Village151.Bake169();}
     catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);return;}

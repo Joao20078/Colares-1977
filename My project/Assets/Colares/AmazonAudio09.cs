@@ -6,15 +6,14 @@ public sealed class AmazonAudio09 : MonoBehaviour {
  public float master=.65f;
  public AudioClip woodStep,soilStep,interiorStep;
  AtmosphericWeather26 climate;
- Phenomena12 phenomena; AudioSource insects,roofRain; AudioClip insectClip,roofClip; float tension; float wetBlend; bool audioPaused; AudioClip generatedWood,generatedSoil,generatedMud;
+ Phenomena12 phenomena; AudioSource insects,roofRain; AudioClip insectClip,roofClip; float tension; float wetBlend; bool audioPaused;
  AudioLowPassFilter forestFilter,rainFilter,riverFilter;
  float shelter,roofCheck,previousFlash,thunderDelay=-1;
  Vector3 thunderPosition;
  AudioSource ambience,water,weather,feet,eventSource;
  Transform player;
  CharacterController controller;
- float stride,nextEvent=28;
- Vector3 previous;
+ float nextEvent=28;
  System.Random rng=new System.Random(197709);
  AudioSource Source(string name,AudioClip clip,bool loop,float spatial,Vector3 pos){
   var o=new GameObject(name);o.transform.SetParent(transform,false);o.transform.position=pos;
@@ -35,10 +34,10 @@ public sealed class AmazonAudio09 : MonoBehaviour {
    float envelope=Mathf.Clamp01(Mathf.Min(i,length-1-i)/1102f);
    if(roof){
     if(random.NextDouble()<.0017){
-     drop=.12f+(float)random.NextDouble()*.11f;
+     drop=.105f+(float)random.NextDouble()*.125f;
      pitch=1150+2600*(float)random.NextDouble();age=0;
     }
-    samples[i]=envelope*(smooth*.24f+drop*(Mathf.Sin(age*pitch)+.28f*n));
+    samples[i]=envelope*(smooth*.19f+drop*(Mathf.Sin(age*pitch)+.21f*n+.36f*Mathf.Sin(age*pitch*2.71f)));
     drop*=.987f;age+=1f/rate;
    }else{
     float near=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*9+.9f*Mathf.Sin(3*t))),10);
@@ -48,17 +47,106 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   }
   var clip=AudioClip.Create(name,length,1,rate,false);clip.SetData(samples,0);return clip;
  }
- AudioClip Footstep(string name,int type){int rate=22050,n=rate/3;var data=new float[n];var random=new System.Random(1977+type);float low=0;for(int i=0;i<n;i++){float t=i/(float)rate;float noise=(float)random.NextDouble()*2-1;low=Mathf.Lerp(low,noise,type==2?.08f:.25f);float env=Mathf.Exp(-t*(type==2?13:24))*Mathf.Min(1,t*250);data[i]=env*(low*.35f+(type==0?.14f*Mathf.Sin(t*2*Mathf.PI*95):noise*.07f));}var clip=AudioClip.Create(name,n,1,rate,false);clip.SetData(data,0);return clip;}
+ enum MaterialUnderfoot { Earth, Timber, Mud, Grass, Wet }
+ const int Variants=5;
+ readonly AudioClip[] soles=new AudioClip[5*Variants];
+ readonly int[] recent={-1,-1,-1,-1,-1},older={-1,-1,-1,-1,-1};
+ readonly System.Random tread=new System.Random(197710);
+ // Initial heel impact, pressure across the sole, then toe-off. Filter the
+ // stochastic layer independently of the pitched resonances of the substrate.
+ static AudioClip Sole(MaterialUnderfoot floor,int variant){
+  const int rate=22050;
+  var noise=new System.Random(10177+variant*731+(int)floor*31);
+  float Rand()=>(float)noise.NextDouble();
+  var pcm=new float[(int)(rate*(.29f+.06f*Rand()))];
+  float bass=0,grain=0,last=0,crunch=0,peak=0;
+  float heel=74+32*Rand(),toe=.063f+.043f*Rand(),res=155+54*Rand();
+  for(int i=0;i<pcm.Length;i++){
+   float t=i/(float)rate,w=2*Mathf.PI*t;
+   float n=Rand()*2-1;
+   grain+=(n-grain)*.34f;
+   bass+=(grain-bass)*.08f;
+   float fine=(n-last)*.43f;last=n;
+   float knock=Mathf.Sin(w*(heel-39*t))*Mathf.Exp(-32*t);
+   float pressure=Mathf.Exp(-22*Mathf.Abs(t-toe));
+   if(Rand()<.004f)crunch=Rand();else crunch*=.962f;
+   float roll=pressure*(.33f+crunch);
+   float sample=.42f*knock+bass*(Mathf.Exp(-16*t)+pressure);
+   switch(floor){
+    case MaterialUnderfoot.Timber:
+     sample+=Mathf.Sin(w*res)*.32f*Mathf.Exp(-18*t)+.24f*Mathf.Sin(w*res*2.49f)*Mathf.Exp(-33*t);
+     sample+=grain*roll+.19f*Mathf.Sin(w*res*.68f)*pressure;break;
+    case MaterialUnderfoot.Grass:
+     sample+=.73f*(fine*.44f+grain)*(.16f+crunch)*Mathf.Exp(-11*t)+fine*roll*.81f;
+     sample+=grain*Mathf.Exp(-21*Mathf.Abs(t-.172f))*.46f;break;
+    case MaterialUnderfoot.Mud:
+     sample+=bass*roll*2.7f+.19f*Mathf.Sin(w*(171+390*t))*Mathf.Exp(-43*Mathf.Abs(t-toe-.062f));
+     sample+=grain*crunch*Mathf.Exp(-10*t);break;
+    case MaterialUnderfoot.Wet:
+     sample+=.52f*(n-grain)*Mathf.Exp(-17*t)+grain*roll;
+     sample+=.42f*crunch*Mathf.Sin(w*(530+res+800*t))*Mathf.Exp(-12*t);break;
+    default:
+     sample+=grain*Mathf.Exp(-16*t)*.83f+(grain+.4f*fine)*roll*.91f;break;
+   }
+   pcm[i]=sample*Mathf.Min(1,Mathf.Min(t*710,(pcm.Length-i-1)/530f));
+   peak=Mathf.Max(peak,Mathf.Abs(pcm[i]));
+  }
+  float gain=.76f/Mathf.Max(peak,.01f);
+  for(int j=0;j<pcm.Length;j++)pcm[j]*=gain;
+  var clip=AudioClip.Create("Passo "+floor+" "+(variant+1),pcm.Length,1,rate,false);
+  clip.SetData(pcm,0);return clip;
+ }
+ static MaterialUnderfoot Ground(string name,Vector3 point,bool inside,float wet){
+  string surface=name.ToLowerInvariant();
+  if(surface.Contains("plank")||surface.Contains("wood")||surface.Contains("pier")||surface.Contains("porch")||
+     surface.Contains("floor")||surface.Contains("assoalho")||surface.Contains("trapiche")||
+     surface.Contains("passarela")||surface.Contains("stair")||inside)return MaterialUnderfoot.Timber;
+  if(surface.Contains("puddle")||surface.Contains("poça")||surface.Contains("wet"))return MaterialUnderfoot.Wet;
+  if(surface.Contains("lama")||surface.Contains("mud"))return MaterialUnderfoot.Mud;
+  bool path=Mathf.Abs(point.x)<2.61f||Mathf.Abs(point.z+32)<2.8f||
+    Mathf.Abs(point.z)<1.96f||Mathf.Abs(point.z-8)<2.06f&&point.x>25||
+    surface.Contains("road")||surface.Contains("street")||surface.Contains("trilha");
+  if(wet>.56f)return path&&Mathf.PerlinNoise(point.x*.36f,point.z*.36f)>.49f?MaterialUnderfoot.Mud:MaterialUnderfoot.Wet;
+  if(!path&&(surface.Contains("terrain")||surface.Contains("land")||surface.Contains("grass")||
+     surface.Contains("grama")||surface.Contains("solo")||surface.Contains("mata")||point.x>24))return MaterialUnderfoot.Grass;
+  return MaterialUnderfoot.Earth;
+ }
+ int contacts,lastVariant;
+ MaterialUnderfoot lastFloor;
+ internal void Contact(Transform actor,float pace,int side){
+  if(!feet||Time.timeScale<=0)return;
+  Vector3 at=actor.position+actor.right*(side*.102f);
+  if(!InteractionFocus120.Sight(at+Vector3.up*.41f,Vector3.down,out var hit,1.38f))return;
+  Strike(Ground(hit.collider.name,hit.point,climate&&climate.indoors,wetBlend),pace,side,hit.point);
+ }
+ void Strike(MaterialUnderfoot floor,float pace,int side,Vector3 at){
+  int m=(int)floor,choice=tread.Next(Variants);
+  while(choice==recent[m]||choice==older[m])choice=(choice+1)%Variants;
+  older[m]=recent[m];recent[m]=choice;
+  int id=m*Variants+choice;
+  feet.panStereo=side*.073f;
+  feet.pitch=.935f+.093f*(float)tread.NextDouble()+.07f*pace;
+  float gain=master*Mathf.Lerp(.50f,.72f,pace);
+  feet.PlayOneShot(soles[id],gain);
+  AudioClip under=floor==MaterialUnderfoot.Timber?(shelter>.5f&&interiorStep?interiorStep:woodStep):
+    floor==MaterialUnderfoot.Earth?soilStep?soilStep:step:null;
+  if(under&&choice==2)feet.PlayOneShot(under,gain*.24f);
+  if(wetBlend>.42f&&floor==MaterialUnderfoot.Timber&&shelter<.18f)
+   feet.PlayOneShot(soles[(int)MaterialUnderfoot.Wet*Variants+choice],gain*.33f*wetBlend);
+  if(floor==MaterialUnderfoot.Grass&&choice==1)
+   AmbientSound130.Play(AmbientSound130.Cue.Leaves,AmbientSound130.Bus.Efeitos,at,.115f,true,1.26f);
+  contacts++;lastFloor=floor;lastVariant=choice;
+ }
  void Start(){
-  var cam=Camera.main;if(cam!=null){controller=cam.GetComponentInParent<CharacterController>();player=controller!=null?controller.transform:cam.transform;previous=player.position;}
+  var cam=Camera.main;if(cam!=null){controller=cam.GetComponentInParent<CharacterController>();player=controller!=null?controller.transform:cam.transform;}
   ambience=Source("Forest ambience",forest,true,0,Vector3.zero);
   water=Source("River ambience",river,true,1,new Vector3(-55,0,-32));water.minDistance=12;water.maxDistance=85;
   weather=Source("Rain ambience",rain,true,0,Vector3.zero);
   feet=Source("Footsteps",step,false,0,Vector3.zero);
   eventSource=Source("Distant events",thunder,false,1,Vector3.zero);eventSource.maxDistance=100;
  phenomena=FindFirstObjectByType<Phenomena12>();insectClip=Generate("Night insects",false);roofClip=Generate("Rain on roof",true);insects=Source("Night insects",insectClip,true,0,Vector3.zero);roofRain=Source("Roof rain",roofClip,true,0,Vector3.zero);
- generatedWood=Footstep("Wood footstep",0);generatedSoil=Footstep("Soil footstep",1);generatedMud=Footstep("Wet mud footstep",2);
- if(!woodStep)woodStep=generatedWood;if(!soilStep)soilStep=generatedSoil;if(!interiorStep)interiorStep=generatedWood;climate=FindFirstObjectByType<AtmosphericWeather26>();forestFilter=ambience.gameObject.AddComponent<AudioLowPassFilter>();rainFilter=weather.gameObject.AddComponent<AudioLowPassFilter>();riverFilter=water.gameObject.AddComponent<AudioLowPassFilter>();
+ for(int i=0;i<soles.Length;i++)soles[i]=Sole((MaterialUnderfoot)(i/Variants),i%Variants);
+ climate=FindFirstObjectByType<AtmosphericWeather26>();forestFilter=ambience.gameObject.AddComponent<AudioLowPassFilter>();rainFilter=weather.gameObject.AddComponent<AudioLowPassFilter>();riverFilter=water.gameObject.AddComponent<AudioLowPassFilter>();
  }
  void Update(){
 
@@ -70,7 +158,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
    if(!audioPaused){feet.Pause();eventSource.Pause();audioPaused=true;}
    return;
   }
-  if(audioPaused){feet.UnPause();eventSource.UnPause();audioPaused=false;if(player)previous=player.position;}
+  if(audioPaused){feet.UnPause();eventSource.UnPause();audioPaused=false;}
   roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
   shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
   tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.9f,.36f,shelter)*(1-tension*.85f)*Phenomena12.Wildlife;water.volume=master*Mathf.Lerp(.88f,.32f,shelter);
@@ -78,39 +166,13 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.65f;
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
-  Vector3 delta=player.position-previous;previous=player.position;delta.y=0;
   // Keep the sound beside the listener as Miguel follows the riverbank.
   water.transform.position=new Vector3(-55,0,Mathf.Clamp(player.position.z,-88,276));
-  if(controller!=null&&controller.isGrounded&&delta.magnitude<2){
-   stride+=delta.magnitude;
-   float pace=Mathf.InverseLerp(1.5f,5,delta.magnitude/Mathf.Max(Time.deltaTime,.001f));
-   float stepLength=Mathf.Lerp(.68f,1.15f,pace);
-   if(stride>=stepLength){
-    stride%=stepLength;
-    feet.pitch=.88f+(float)rng.NextDouble()*.18f+pace*.08f;
-    AudioClip clip=step?step:generatedSoil;
-    if(Physics.Raycast(player.position+Vector3.up*.3f,Vector3.down,out var ground,3,~0,QueryTriggerInteraction.Ignore)){
-     string surface=ground.collider.name.ToLowerInvariant();
-     if(surface.Contains("plank")||surface.Contains("wood")||surface.Contains("pier")||surface.Contains("porch"))clip=woodStep?woodStep:generatedWood;
-     else if(shelter>.5f)clip=interiorStep?interiorStep:generatedWood;
-     else if(wet>.55f||surface.Contains("mud"))clip=generatedMud;
-     else if(surface.Contains("terrain")||surface=="land"){
-      AmbientSound130.Play(AmbientSound130.Cue.Grass,AmbientSound130.Bus.Efeitos,default,.22f);
-      clip=soilStep;
-     }else clip=soilStep;
-     if(ground.point.x>24&&Mathf.Abs(ground.point.z)>1.6f&&clip==soilStep)
-      AmbientSound130.Play(AmbientSound130.Cue.Leaves,AmbientSound130.Bus.Efeitos,ground.point,.13f,true,1.43f);
-    }
-    if(clip==woodStep||clip==interiorStep)
-     AmbientSound130.Play(AmbientSound130.Cue.Step,AmbientSound130.Bus.Efeitos,player.position,.13f+pace*.08f,true);
-    if(clip)feet.PlayOneShot(clip,master*Mathf.Lerp(.32f,.54f,pace));
-   }
-  }
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
  nextEvent-=Time.deltaTime;
   if(nextEvent<=0&&!StoryEvents1211.Active&&!VillageDialogue10.Speaking&&tension<.1f&&Phenomena12.Wildlife>.95f){nextEvent=35+(float)rng.NextDouble()*55;float a=(float)rng.NextDouble()*Mathf.PI*2;eventSource.transform.position=player.position+new Vector3(Mathf.Cos(a)*28,5,Mathf.Sin(a)*28);if(wet>.6f&&!climate&&thunder)eventSource.PlayOneShot(thunder,master*.65f);}
  }
- void OnDestroy(){if(insectClip)Destroy(insectClip);if(roofClip)Destroy(roofClip);if(generatedWood)Destroy(generatedWood);if(generatedSoil)Destroy(generatedSoil);if(generatedMud)Destroy(generatedMud);}
+ void OnDestroy(){if(insectClip)Destroy(insectClip);if(roofClip)Destroy(roofClip);foreach(var variant in soles)if(variant)Destroy(variant);}
 }
 }

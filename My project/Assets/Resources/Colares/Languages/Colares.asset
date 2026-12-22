@@ -3791,6 +3791,26 @@ MonoBehaviour:
     m_Key: Photo.3
     m_Metadata:
       m_Items: []
+  - m_Id: 945
+    m_Key: Desk.zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946
+    m_Key: Desk.turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 947
+    m_Key: Desk.clinic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 948
+    m_Key: Desk.store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 949
+    m_Key: Desk.sketch
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

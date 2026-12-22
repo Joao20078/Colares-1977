@@ -9,16 +9,10 @@ public class ForestSecrets1174:MonoBehaviour {
  void Start()=>Restore();
  internal void Restore(){encounter=0;triggered=false;mask=Campaign163.GetInt("Colares.Forest1174",0);for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive((mask&(1<<i))==0);if(distantLight)distantLight.enabled=false;}
  internal int Nearby(){
-  var cam=InteractionFocus120.View();if(!cam)return -1;
-  for(int i=0;i<clues.Length&&i<titles.Length;i++){
-   var paper=clues[i];
-   if(!paper||!paper.gameObject.activeInHierarchy||(mask&(1<<i))!=0)continue;
-   var delta=paper.position-cam.transform.position;
-   if(delta.sqrMagnitude>6.25f||Vector3.Dot(cam.transform.forward,delta.normalized)<.8f)continue;
-   if(!Physics.Linecast(cam.transform.position,paper.position,out var hit,~0,QueryTriggerInteraction.Ignore)||hit.transform.IsChildOf(paper))return i;
-  }
-  return -1;
+  float best=float.PositiveInfinity;
+  return Nearby(ref best);
  }
+ internal int Nearby(ref float best)=>InteractionFocus120.Paper(InteractionFocus120.View(),clues,Mathf.Min(clues.Length,titles.Length),null,null,ref best);
  void Update(){
   if(Time.timeScale<=0)return;
   var cam=InteractionFocus120.View();if(!cam)return;
