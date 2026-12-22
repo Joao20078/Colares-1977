@@ -61,11 +61,15 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  float dt=Time.deltaTime;if(dt<=0)return;elapsed+=dt;
  if(elapsed>=nextWeather){weatherTarget=Random.value<.35f?Random.Range(0f,.2f):Random.Range(.35f,1f);nextWeather=elapsed+Random.Range(45f,Mathf.Max(46,cycleSeconds*.5f));}
  intensity=Mathf.MoveTowards(intensity,weatherTarget,dt*.025f);windStrength=Mathf.Lerp(.15f,1f,intensity)*(.8f+.2f*Mathf.PerlinNoise(elapsed*.3f,0));
- cam=InteractionFocus120.View();if(!cam)cam=Camera.main;
+ cam=cinema&&cinema.Playing?cinema.Lens:InteractionFocus120.View();if(!cam)cam=Camera.main;
  int count=investigation?investigation.Total:0;
  bool free=Menu16.FreeExploration;
  if(!periodSet){Daylight=free?1:Period(count);periodSet=true;}
- if((!cinema||!cinema.Playing)&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)&&!VillageDialogue10.Speaking){
+ // Advance the campaign clock across a cut too. A river scene must not inherit daylight
+ // just because the previous document was opened and the player is watching the film.
+ if(!free&&cinema&&cinema.Playing&&cinema.ActiveSequence<9)
+  Daylight=Mathf.MoveTowards(Daylight,Period(count),dt/5.5f);
+ else if((!cinema||!cinema.Playing)&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)&&!VillageDialogue10.Speaking){
   if(free&&AnomalyDirector.Current<AnomalyDirector.NightStart)localTime=Mathf.Repeat(localTime+dt/Mathf.Max(120,cycleSeconds),1);
   Daylight=Mathf.MoveTowards(Daylight,free?Sun(localTime):Period(count),dt/22);
  }
@@ -95,7 +99,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
   float amber=Mathf.Max(0,1-Mathf.Abs(day-.52f)*2.1f);
   Shader.SetGlobalFloat("_ColaresDay",day);
   night=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.015f,.54f,day));
-  float airStill=AnomalyDirector.Hush;
+  float airStill=Mathf.Max(AnomalyDirector.Hush,StoryEvents1211.Stillness);
   float reduced=AmbientSound130.ReduceFlashes?.28f:1;
   float veil=night*(1-.4f*intensity-.21f*airStill*reduced);
   var bearing=Quaternion.AngleAxis(Menu16.FreeExploration?Mathf.Sin(localTime*2*Mathf.PI)*14:0,Vector3.up)*MoonBearing;
@@ -125,7 +129,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);
    RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);
   }
-  if(entries!=null&&Time.time>=entryCheck&&!StoryEvents1211.Active&&(!signal||!signal.SignalActive)){
+  if(entries!=null&&Time.time>=entryCheck&&(!StoryEvents1211.Active||StoryEvents1211.Vigil)&&(!signal||!signal.SignalActive)){
    entryCheck=Time.time+.068f;
    for(int i=0;i<entries.Length;i++){
     var entry=entries[i];if(!entry)continue;

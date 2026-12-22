@@ -64,11 +64,29 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
    orb.enabled=orbVisible&&level>.012f;
    orb.transform.localScale=Vector3.one*level*(water?.92f:.42f);
   }
-  if(water)Shader.SetGlobalVector("_ColaresGlimmer",new(at.x,at.y,at.z,level));
+  if(water){
+   Shader.SetGlobalVector("_ColaresGlimmer",new(at.x,at.y,at.z,level));
+   if(orbVisible){
+    Shader.SetGlobalVector("_NightShaft",new Vector4(at.x,-.19f,at.z,level*.89f));
+    Shader.SetGlobalVector("_NightSpread",new Vector4(3.6f,at.y+.19f,0,0));
+    Shader.SetGlobalVector("_ColaresWake",new Vector4(at.x,at.z,Time.time*3.1f,level));
+   }
+  }
+ }
+ internal void Afterglow(Vector3 at,float t){
+  inReel=true;
+  float opacity=Mathf.SmoothStep(0,1,t*4)*Mathf.SmoothStep(0,1,(1-t)*3);
+  float level=opacity*(AmbientSound130.ReduceFlashes?.22f:.9f);
+  Strength=level*.54f;Position=at;Visible=level>.02f;
+  Shader.SetGlobalVector("_Batel",new Vector4(at.x,at.z,.16f+t*2,level));
  }
  internal void EndReel(){
   if(!inReel)return;
   inReel=false;Strength=0;Visible=false;
+  Shader.SetGlobalVector("_NightShaft",Vector4.zero);
+  Shader.SetGlobalVector("_NightSpread",Vector4.zero);
+  Shader.SetGlobalVector("_ColaresWake",Vector4.zero);
+  Shader.SetGlobalVector("_Batel",Vector4.zero);
   if(glow){glow.intensity=0;glow.range=19;}
   if(orb)orb.enabled=false;
   Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);

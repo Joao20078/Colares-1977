@@ -5,7 +5,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  public string residentName;
  internal bool Recounting;
  public bool SharedWork {get;internal set;}
- internal float Glance;
+ internal float Glance,Reach;
  public Transform residence;
  public string trade;
  public string address;
@@ -127,12 +127,13 @@ public sealed class VillageResident10 : MonoBehaviour {
    (personality==0||personality==4)&&AnomalyDirector.Current==3||
    AnomalyDirector.Hush>(personality==1||personality==5?.55f:.88f));
   bool passing=nearby&&AnomalyDirector.Current==14&&AnomalyDirector.Hush>.1f;
-  bool stimulus=campaign||nearby&&AnomalyDirector.Witness||hears||passing;
+  bool vigil=StoryEvents1211.Vigil&&StoryEvents1211.Stillness>.4f&&(StoryEvents1211.Attention-transform.position).sqrMagnitude<33*33;
+  bool stimulus=vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
   if(stimulus){
    if(!wasSignal)takeNotice=Time.time+.14f+Mathf.Repeat(personality*.58f,1.26f);
    if(Time.time>=takeNotice){
     heardAtNight=!campaign&&AnomalyDirector.Current>=AnomalyDirector.NightStart?AnomalyDirector.Current:-1;
-    AlertPoint=campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
+    AlertPoint=vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
     holdBreath=Time.time+.32f+.18f*personality;
    }
   }

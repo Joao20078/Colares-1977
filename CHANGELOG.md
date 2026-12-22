@@ -1,5 +1,13 @@
 # Changelog
 
+## RC161.0 — Final Immersion Overhaul
+
+- Ficha lateral de capítulo e caderno com título, oito marcas de progresso, tecla configurável e destino sob demanda. O tempo de leitura fica suspenso enquanto a câmera está ocupada.
+- Novo tratamento dos planos do cais, de Bento, do rio e do relatório. A luz da campanha acompanha as cenas. O sinal some antes do reflexo.
+- Acesso norte desobstruído com pouso, sulcos de barro e plantas nas margens. Postes, cordas, matapis, cipós e oratórios compartilham as malhas do Estuario161.
+- A vigília combina uma onda nos lampiões, pausa dos animais, atenção dos moradores e batida espacial. A opção de reduzir oscilações atenua a queda de luz.
+- A cena, os IDs das pistas, o modo livre e os dados anteriores permanecem no projeto.
+
 ## RC160.0 — O terceiro toque
 
 - Caso ficcional com cinco fontes, duas testemunhas alternativas e uma síntese no caderno ao cruzar os registros.

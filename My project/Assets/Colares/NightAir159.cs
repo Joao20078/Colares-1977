@@ -54,7 +54,7 @@ namespace Colares {
    }
    for(int i=0;i<6;i++)Fireflies(-47+Range(-4,4),-54+7*i);
    foreach(var light in entries){
-    if(light.name=="Warm lantern")Patch(light.transform.position,1.85f,1.85f,2);
+    if(light.name=="Warm lantern"||light.name=="Lampião do largo")Patch(light.transform.position,1.85f,1.85f,2);
    }
    // A single movable light shaft. Its position and life are owned by AnomalyDirector.
    Patch(Vector3.zero,1,1,3);

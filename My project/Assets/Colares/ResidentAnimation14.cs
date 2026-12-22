@@ -52,7 +52,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   float beat=gesturePhase*(localId==1?5.4f:localId==4?7.5f:6.4f);
   float sentence=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.67f,.2f,Mathf.Sin(beat*.23f+individual)));
   float syllable=.5f+.33f*Mathf.Sin(beat)+.17f*Mathf.Sin(beat*1.83f+.12f);
-  voice=Mathf.Lerp(voice,talkBlend*syllable*sentence,1-Mathf.Exp(-dt*17));
+  voice=Mathf.Lerp(voice,talkBlend*syllable*sentence*(resident&&resident.Recounting?1-resident.Glance:1),1-Mathf.Exp(-dt*17));
   lowerLip.localPosition=new(.001f*voice,-.0062f*voice,.0006f*voice);
   float emphasis=gestureGain*voice+.3f*alertBlend;
   brows.localPosition=new Vector3(0,.00265f*emphasis,.00023f*emphasis);
@@ -347,6 +347,13 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(localId==0?-47+test*13:-64,-7,localId==0?2:18),raiseArm);
   rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(localId==0?-31+test*9:-108,0,0),raiseArm);
  }
+ if(resident&&resident.Recounting&&rightElbow&&resident.rightArm){
+  // Bento stops talking before his gaze reaches the distant bank.
+  float hold=Mathf.SmoothStep(0,1,resident.Reach*1.8f);
+  float point=resident.Glance;
+  resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(-42-41*point,-12,12+point*11),hold);
+  rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(-63+55*point,0,-7),hold);
+ }
  if(pole){
   if(!fishingLine){
    fishingLine=pole.gameObject.AddComponent<LineRenderer>();
@@ -402,6 +409,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
  if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*4.6f*stride*blend,wave*2.1f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+(fitted?-(.012f+.037f*wave*wave)*blend:Mathf.Abs(wave)*.012f*stride*blend));}
  if(skirt&&leftKnee&&rightKnee)Drape(Mathf.SmoothStep(0,1,seatBlend));
+ if(torso&&resident&&resident.Recounting)torso.localRotation*=Quaternion.Euler(0,10*resident.Glance*resident.Reach,0);
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);
  if(cam){Vector3 delta=cam.transform.position-head.position;if(delta.sqrMagnitude<(talkBlend>.1f?25:16)){Vector3 d=transform.InverseTransformDirection(delta);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;if(Mathf.Abs(yaw)<100){float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-18,18),Mathf.Clamp(yaw,-55,55),0);target=Quaternion.Slerp(headRest,target,Mathf.Lerp(.65f,1f,attention));}}}
  if(resident&&resident.OnAlert&&!talking){var d=transform.InverseTransformDirection(resident.AlertPoint-head.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;float pitch=-Mathf.Atan2(d.y,new Vector2(d.x,d.z).magnitude)*Mathf.Rad2Deg;target=headRest*Quaternion.Euler(Mathf.Clamp(pitch,-25,20),Mathf.Clamp(yaw,-55,55),0);}

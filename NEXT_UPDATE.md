@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC161.0 — Próximas verificações
+
+1. Fazer uma campanha contínua com coleta manual em ordem livre, incluindo a vigília e a volta ao menu pelo epílogo. Repetir a partir de uma cópia de save anterior.
+2. Testar o eixo do pouso até as casas de pesca por caminhos laterais, os vãos da cerca e a aproximação por trás da capela.
+3. Conferir a ficha em 4:3 e ultrawide. Medir tempo de quadro, memória e custo dos lampiões no equipamento alvo.
+
 ## RC160.0 — Próximas verificações
 
 1. Caminhar do trapiche às casas de pesca e à capela sem reposicionar o jogador. Medir o tempo até encontrar o fenômeno à noite.

@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC161.0 — Final Immersion Overhaul
+
+A apresentação dos capítulos, o arco do rio e o caminho entre a margem e o largo passaram pela mesma revisão. A próxima rodada de QA deve observar como o jogador encontra os locais sem manter o destino fixado. Manter as imagens de referência e a cena original para comparação.
+
 ## RC160.0 — Investigação na margem
 
 O terceiro toque conecta comandos, rotinas, noite, investigação, ambiente e interiores em um caso opcional. A próxima etapa é verificar o ritmo de descoberta em exploração contínua e repetir o teste com um arquivo antigo de campanha.

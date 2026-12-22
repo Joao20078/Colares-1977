@@ -13,11 +13,12 @@ namespace Colares.EditorTools {
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
   static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
   static bool baseline=>Arg("-base159");
-  static string Folder=>Arg("-plans")?"QA/Screenshots/Moradias/"+(Arg("-oldPlans")?"Before/":"After/"):Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
+  static string Folder=>Arg("-immersion")?FilmFolder:Arg("-plans")?"QA/Screenshots/Moradias/"+(Arg("-oldPlans")?"Before/":"After/"):Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
+   if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();
    Reconstruction150.Audit();
    Directory.CreateDirectory(Folder);
@@ -181,9 +182,14 @@ namespace Colares.EditorTools {
      }
     }
     Assert(clear,"Registro encoberto "+id);
-    var hinge=home.parent.GetComponentInChildren<HouseDoor91>();
+    // A letter may be on a dining table or directly under the room.
+    // The entrance is a sibling of the interior, not part of the furniture.
+    var house=home;
+    while(house&&house.parent!=homes)house=house.parent;
+    Assert(house&&house.Find("RC06 Interior"),"Casa do bilhete "+id);
+    var hinge=house.GetComponentsInChildren<HouseDoor91>().FirstOrDefault(d=>d.transform.Find("Door"));
     doors[id-8]=hinge;
-    Assert(hinge&&hinge.enabled&&hinge.transform.Find("Door").GetComponent<Collider>(),"Porta de "+home.parent.name);
+    Assert(hinge&&hinge.enabled&&hinge.transform.Find("Door").GetComponent<Collider>(),"Porta de "+house.name);
    }
    Debug.Log("RC159 três documentos com visada a menos de 3 m e portas articuladas");
   }
@@ -441,6 +447,7 @@ namespace Colares.EditorTools {
     if(Arg("-controls")||Arg("-controlsBefore")){ControlsCheck();return;}
     if(!camera){Setup();return;}
     step++;
+    if(Arg("-immersion")){Valley();return;}
     if(Arg("-rooms")){Rooms();return;}
     if(Arg("-nightfall")){NightWatch();return;}
     if(Arg("-chores")){Workday();return;}

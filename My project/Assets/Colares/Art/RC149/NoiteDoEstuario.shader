@@ -89,7 +89,21 @@ Shader "Colares/Noite do estuario"
                 float3 daylight=lerp(horizon,zenith,sqrt(altitude));
                 daylight+=float3(1,.71,.39)*(.96*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
                 daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.18,.18),dusk),clouds*.68);
-                return half4(lerp(lerp(sky,float3(.018,.030,.041),clouds*.64*(1-_ColaresNight.x)),daylight,smoothstep(0,.88,_ColaresDay)),1);
+                float3 color=lerp(lerp(sky,float3(.018,.030,.041),clouds*.64*(1-_ColaresNight.x)),daylight,smoothstep(0,.88,_ColaresDay));
+                // Mangroves across the open channel. Quantize the tree line, not camera rotation.
+                if(ray.y<.086 && ray.x<-.18){
+                    float2 edge=floor(ray.xz*647.)/647.;
+                    float bank=Noise(edge*4.8);
+                    float crowns=Noise(edge*69.)*.65+Hash(floor(edge*227.))*.35;
+                    float ridge=.006+.045*bank*bank+.011*crowns;
+                    float gap=smoothstep(.21,.41,bank);
+                    float nearer=1-smoothstep(ridge-.003,ridge+.0015,ray.y);
+                    float behind=1-smoothstep(ridge+.002,ridge+.014,ray.y);
+                    float3 distant=lerp(float3(.026,.055,.063),float3(.187,.328,.296),_ColaresDay);
+                    float haze=(.21*behind+.53*nearer)*gap*smoothstep(.18,.48,-ray.x)*(1-.46*_ColaresNight.y);
+                    color=lerp(color,distant,haze);
+                }
+                return half4(color,1);
             }
             ENDHLSL
         }

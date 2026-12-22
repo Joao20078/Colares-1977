@@ -13,6 +13,7 @@ namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   static void Frame(string id){
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
+   if(Arg("-immersion"))path=FilmFolder;
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
@@ -100,6 +101,11 @@ namespace Colares.EditorTools {
    yield return K.Enter;
    for(int i=0;i<60&&!film.Playing;i++)yield return 3;
    Assert(film.Playing&&inv.Total==0,"Nova investigação e introdução");
+   if(Arg("-immersion")){
+    var tour=Immersion();
+    while(tour.MoveNext())yield return tour.Current;
+    yield break;
+   }
    yield return 25;yield return K.Space;yield return 6;
    Verify(!Read<bool>(film,"prologue"),"Avançar introdução");
    yield return K.Escape;yield return 13;

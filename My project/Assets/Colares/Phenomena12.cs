@@ -14,7 +14,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  float seed; public float SignalStrength {get;private set;}
  bool running;
  public static float Disturbance=>Mathf.Max(AnomalyDirector.Noise,Mathf.Max(Interference,CinematicAtmosphere133.Strength));
- public static float Wildlife=>(1-AnomalyDirector.Hush)*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.06f,.5f,Disturbance)));
+ public static float Wildlife=>(1-Mathf.Max(AnomalyDirector.Hush,StoryEvents1211.Stillness))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.06f,.5f,Disturbance)));
  public const string SeenKey="Colares.Luzes151";
  public static float RestUntil {get;private set;}
  public static void Rest(float delay){RestUntil=Mathf.Max(RestUntil,Time.time+delay);}

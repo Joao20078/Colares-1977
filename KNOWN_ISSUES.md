@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC161.0 — Cobertura de validação
+
+A caminhada até o largo cobre o eixo da rua. Faltam os atalhos laterais e percursos com uma partida antiga. Os ensaios dos capítulos restauram estados de progresso. As imagens da Game View usam a resolução da janela de QA. A família da fonte de título depende das fontes instaladas no Windows. Desempenho em 1080p ainda sem medição.
+
 ## RC160.0 — O terceiro toque
 
 As capturas usam horários e câmeras de ensaio. O teste de abrigo sob chuva abrangeu a casa 1. Os estados da investigação foram exercitados em memória. Ainda falta conferir um save antigo em disco e o tempo de espera real na margem. Persistem avisos de APIs obsoletas nos geradores históricos. Não há medição de FPS em 1080p.

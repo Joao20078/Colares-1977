@@ -8,6 +8,7 @@ Shader "Colares/Ar do estuario" {
    #pragma fragment frag
    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    float4 _ColaresNight; // dark, rain, hush, indoors
+   float4 _ColaresVigil;
    float4 _NightShaft;   // base in world space and intensity
    float4 _NightSpread;  // width, height, horizontal lean
    float4 _ColaresBeam, _BeamTarget;
@@ -40,6 +41,11 @@ Shader "Colares/Ar do estuario" {
      opacity*=pulse*pulse*(1-_ColaresNight.z)*(1-_ColaresNight.y*.8);
     }else if(k<2.5){
      opacity*=1-.78*_ColaresNight.z;
+     if(_ColaresVigil.w>0){
+      float radius=length(p.xz-_ColaresVigil.xy);
+      float lag=_ColaresVigil.z-2.47*(1-saturate(radius/35.));
+      opacity*=1-_ColaresVigil.w*smoothstep(0,.67,lag)*smoothstep(0,1.36,3.44-lag)*(1-saturate((radius-34)/13));
+     }
     }else{
      p=_NightShaft.xyz;
      opacity*=_NightShaft.w;

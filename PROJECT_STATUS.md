@@ -1,5 +1,11 @@
 # Estado
 
+## RC161.0 — Final Immersion Overhaul
+
+A cena continua sendo Colares_RC149, no Unity 6000.6.11f1. A apresentação do capítulo fica à esquerda. A tecla de objetivo alterna entre consulta do destino e tela livre. A rua agora segue do trapiche ao largo, passando pelo pouso de palha. A vigília noturna se aproxima de Miguel a partir dos lampiões mais distantes.
+
+[Relatório de Play Mode](My%20project/QA/RC1610.md) · [Chegada antes e depois](My%20project/QA/Screenshots/FinalImmersion/Comparison/chegada.png) · [Cena do rio e prólogo](My%20project/QA/Screenshots/FinalImmersion/Comparison/cinema.png)
+
 ## RC160.0 — O terceiro toque
 
 Na cena Colares_RC149, a investigação opcional liga as casas de pesca, Bento, Celina e o fenômeno do trapiche. Aba Sinais do caderno. A campanha conserva os objetivos e o modo livre.

@@ -17,6 +17,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool playing,originalCamera,originalListener;
  int next,sequence;
  float elapsed;
+ internal Camera Lens=>playing?cinematic:gameplay;
  public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
  bool initialized;
  CanoeMotion25 boat;
@@ -103,8 +104,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  static readonly Beat[] reel={
   new("O motor parou antes de a gente encostar.",Cue.Engine),
-  new("Do cais dava para ouvir uma colher batendo num copo.",Cue.Bell),
-  new("Primeira casa à esquerda. Deixaram um bilhete na cômoda.",Cue.Paper),
+  new("Dois toques no casco. Esperei o homem do cais responder.",Cue.Batel),
+  new("Na primeira casa à esquerda, tinham deixado recado pra mim.",Cue.Paper),
 
   new("Bento puxou a rede e ficou com a mão no ar.",Cue.Creak),
   new("“O senhor quer saber a cor. Eu lembro é do silêncio.”",Cue.Wake),
@@ -116,7 +117,7 @@ public sealed class Cinematic15 : MonoBehaviour {
 
   new("O clarão apareceu primeiro na água.",Cue.Wake),
   new("",Cue.Signal),
-  new("Fiquei esperando o barulho do motor. Não veio.",Cue.Creak),
+  new("A luz já tinha sumido. O reflexo continuou vindo.",Cue.Creak),
 
   new("No posto, duas iniciais iguais em folhas diferentes.",Cue.Paper),
   new("Anotei a data errada. Aquela era a manhã em que vieram pedir ajuda.",Cue.Wood),
@@ -162,7 +163,7 @@ public sealed class Cinematic15 : MonoBehaviour {
     witness.Recounting=true;break;
    }
   }
-  if(sequence==1&&witness&&!bounce){
+  if((sequence==1&&witness||sequence==2)&&!bounce){
    var fill=new GameObject("Luz refletida do cais");
    fill.transform.SetParent(cinematic.transform,false);
    bounce=fill.AddComponent<Light>();
@@ -179,7 +180,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void ClearStage(){
   if(bounce)bounce.enabled=false;
-  if(witness){witness.Recounting=false;witness.Glance=0;witness=null;}
+  if(witness){witness.Recounting=false;witness.Glance=0;witness.Reach=0;witness=null;}
   if(dialIndex)dialIndex.localPosition=indexRest;
   if(carriage)carriage.localPosition=carriageRest;
   if(bellPull)bellPull.localRotation=pullRest;
@@ -203,7 +204,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Opening(){
   localTime=Mathf.Clamp01(prologueTime/IntroSeconds);
-  Frame(new(-106,1.03f,-27),new(-96,1.4f,-29),new(-64,.56f,-32),new(-58,2.24f,-32),46,4,1);
+  Frame(new(-105,.51f,-22),new(-91,1.13f,-26),new(-64,.77f,-24),new(-61,1.55f,-30),42,-4,.86f);
  }
  void EditShot(){
   float time=Mathf.Clamp01(elapsed/duration);
@@ -218,7 +219,12 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(changed){beat=id;phase=0;if(atmosphere)atmosphere.EndReel();}
   if(bounce){
    bool portrait=(id==3||id==4)&&witness;
-   bounce.enabled=portrait;
+   bool receiver=id==7||id==8;
+   bounce.enabled=portrait||receiver;
+   if(receiver){
+    bounce.transform.localPosition=new Vector3(-.34f,.33f,-.042f);
+    bounce.intensity=id==7?.73f:1.23f;
+   }
    if(portrait){
     bounce.transform.localPosition=new Vector3(.39f,.073f,.015f);
     bounce.intensity=id==3?.87f:.36f;
@@ -232,15 +238,16 @@ public sealed class Cinematic15 : MonoBehaviour {
    case 3:case 4:{
     if(!witness){Frame(new(-55,1.85f,-32),new(-57,1.92f,-32),new(-62,1.5f,-31),new(-64,1.6f,-31),44);break;}
     Vector3 face=witness.transform.position+Vector3.up*1.52f;
-    witness.Glance=part==0?0:Mathf.SmoothStep(0,1,t);
-    var offset=witnessForward*(part==0?.93f:.74f)+witnessRight*(part==0?1.16f:-.423f);
+    witness.Glance=part==0?.15f*(1-t):Mathf.SmoothStep(0,1,Mathf.InverseLerp(.23f,.77f,t));
+    witness.Reach=part==0?Mathf.SmoothStep(0,.57f,t):Mathf.Lerp(.57f,1,Mathf.SmoothStep(0,1,t));
+    var offset=witnessForward*(part==0?1.24f:.98f)+witnessRight*(part==0?1.13f:-.32f);
     if(Physics.SphereCast(face,.09f,offset.normalized,out var obstruction,offset.magnitude,~0,QueryTriggerInteraction.Ignore)
       &&!obstruction.transform.IsChildOf(witness.transform))offset=offset.normalized*Mathf.Max(.75f,obstruction.distance-.17f);
-    var focus=face-Vector3.up*(part==0?.174f:.034f);
-    Frame(face+offset,face+offset*.88f,focus,focus+witnessRight*.08f,part==0?48:39,-2);
+    var focus=face-Vector3.up*(part==0?.129f:.009f)+witnessRight*(part==0?-.21f:.12f);
+    Frame(face+offset,face+offset*.942f,focus,focus+witnessRight*.077f,part==0?47:38,-2);
     break;
    }
-   case 5:Frame(new(-50,1.24f,-32),new(-48,1.86f,-32),new(-28,1.44f,-31),new(-14,4.6f,-35),37,7);break;
+   case 5:if(witness)witness.Reach=1-Mathf.SmoothStep(0,1,t*3);Frame(new(-50,1.24f,-32),new(-48,1.86f,-32),new(-28,1.44f,-31),new(-14,4.6f,-35),37,7);break;
    case 6:Frame(new(-2.05f,1.79f,109),new(-3.54f,1.69f,110.87f),new(-7,4.79f,114),new(-6.13f,1.284f,114),41,4);break;
    case 7:case 8:{
     var panel=new Vector3(-6.152f,1.121f,113.746f);
@@ -256,22 +263,28 @@ public sealed class Cinematic15 : MonoBehaviour {
    }
    case 9:case 10:{
     float u=(part+t)*.5f;
-    point=new(-83+4*u,2.8f+2.24f*Mathf.Sin(u*3.14f),-26+17*u);
-    if(atmosphere)atmosphere.ReelLight(point,Mathf.Clamp01(4*Mathf.Min(u,1-u)),part==1,true);
+    float dip=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.68f,.95f,u));
+    point=new(-83+4*u,1.9f+3.6f*Mathf.Sin(u*Mathf.PI)-1.56f*dip,-26+17*u);
+    if(atmosphere)atmosphere.ReelLight(point,Mathf.Clamp01(5*Mathf.Min(u,1-u)),part==1,true);
     if(part==0)Frame(new(-65,1.16f,-32),new(-66,1.09f,-31.85f),new(-70,-.35f,-29.6f),new(-77,.42f,-22),47,-3,.25f);
     else Frame(new(-66.41f,1.66f,-32),new(-66.41f,1.79f,-32),point-Vector3.up*2,point+Vector3.up*.2f,40,-9,.12f);
     break;
    }
-   case 11:Frame(new(-63.7f,1.96f,-31.98f),new(-62.73f,1.68f,-32),new(-70,2.27f,-24),new(-71,1.09f,-19),48,4);break;
+   case 11:{
+    var trail=Vector3.Lerp(new Vector3(-79,-.19f,-9),new(-71,-.19f,-28),Mathf.SmoothStep(0,1,t));
+    if(atmosphere)atmosphere.Afterglow(trail,t);
+    Frame(new(-65.8f,1.98f,-31.98f),new(-66.54f,1.89f,-32),new(-76,.44f,-16),new(-71,.04f,-28),45,1);
+    break;
+   }
    case 12:Frame(new(-6.71f,1.649f,106.64f),new(-8.43f,1.66f,106.91f),new(-12.02f,2.1f,111.55f),new(-12,1.98f,111.34f),49,-4);break;
    case 13:Frame(new(-12.41f,1.58f,116.57f),new(-12.63f,1.47f,116.78f),new(-12.664f,1.153f,117.51f),new(-13.09f,1.228f,117.56f),38,0);break;
    case 14:Frame(new(5.92f,1.545f,102.6f),new(7.36f,1.62f,103.02f),new(10.82f,1.26f,102.82f),new(12,1.98f,111),51,-6);break;
    case 15:Frame(new(.18f,1.564f,180.54f),new(.023f,1.393f,182.39f),new(-.43f,1.55f,187),new(-2.5f,1.22f,186.8f),44,-5);break;
    case 16:{
     point=new(-1.21f,1.42f,179.274f);
-    if(bellPull)bellPull.localRotation=pullRest*Quaternion.Euler(0,0,14*Mathf.Sin(12*t)*(1-t));
+    if(bellPull)bellPull.localRotation=pullRest*Quaternion.Euler(0,0,19*Mathf.Sin(11*t)*Mathf.Exp(-2.2f*t));
     Frame(new(-.155f,1.574f,180.54f),new(-.47f,1.536f,180.379f),point-Vector3.up*.08f,point+Vector3.up*.07f,40,1);
-    if(atmosphere)atmosphere.ReelLight(new(-1.92f,1.73f,179.9f),pulse,false,false);
+    if(atmosphere)atmosphere.ReelLight(new(-2.38f+1.38f*t,1.13f+1.12f*t,179.98f),pulse,false,false);
     break;
    }
    case 17:Frame(new(.71f,1.28f,167.52f),new(-.52f,1.226f,168.52f),new(.33f,4.24f,179.83f),new(-.539f,5.34f,179.412f),43,-6);break;
@@ -353,6 +366,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(cinematic)cinematic.enabled=false;if(cinematicListener)cinematicListener.enabled=false;if(gameplay)gameplay.enabled=originalCamera;if(listener)listener.enabled=originalListener;
  if(suspended!=null)for(int i=0;i<suspended.Length;i++)if(suspended[i])suspended[i].enabled=states[i];
  }
+ Font masthead;
+ void OnDestroy(){if(masthead)Destroy(masthead);}
  void OnDisable(){Finish();}
  void OnGUI(){
   if(Time.timeScale<=0)return;
@@ -364,24 +379,29 @@ public sealed class Cinematic15 : MonoBehaviour {
   var paper=new Color(.955f,.895f,.74f);
   var brass=new Color(.91f,.637f,.301f);
   var black=new Color(.013f,.019f,.017f,.986f);
-  var face=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/37),15,32),paper);
+  var face=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/39),15,30)),paper);
   face.alignment=TextAnchor.MiddleCenter;face.wordWrap=true;
   var detail=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/52),12,23),brass);
   detail.alignment=TextAnchor.MiddleLeft;
   void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
   void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
+  string subtitle=prologue?"Sou jornalista. Vim de Belém para ouvir quem viu a luz.":beat>=0?reel[beat].text:"";
+  bar=Mathf.Max(bar,face.CalcHeight(new GUIContent(subtitle),w*.906f)+12);
   Ink(0,0,w,bar,black);Ink(0,h-bar,w,bar,black);
   var old=GUI.color;
   if(prologue){
    float u=Mathf.Clamp01(prologueTime/IntroSeconds);
-   Matte(.33f);
+   Matte(.28f);
    GUI.color=new Color(1,1,1,Mathf.Min(1,prologueTime*1.5f));
-   var logo=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/12),29,90),paper);
+   var logo=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/8.3f),33,113),paper);
+   if(!masthead)masthead=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},70);
+   logo.font=masthead;logo.wordWrap=false;
    logo.alignment=TextAnchor.MiddleLeft;
-   GUI.Label(new Rect(.08f*w,.47f*h,.87f*w,.16f*h),"COLARES   1977",logo);
+   GUI.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
+   GUI.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),"PARÁ    /    OUTUBRO DE 1977",detail);
    Ink(.082f*w,.64f*h,.232f*w,2,brass);
-   GUI.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),"PARÁ     /     CADERNO DE MIGUEL ALMEIDA",detail);
-   GUI.Label(new Rect(0,h-bar,w,bar),"Sou jornalista. Vim de Belém para ouvir quem viu a luz.",face);
+   GUI.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),"CADERNO DE MIGUEL ALMEIDA",detail);
+   GUI.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
    GUI.Label(new Rect(.042f*w,0,.71f*w,bar),"NARRATIVA FICCIONAL",detail);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(sequence==8&&beat==26){
@@ -405,7 +425,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   GUI.color=old;
   if(prologue||elapsed<2.65f){
    detail.alignment=TextAnchor.MiddleRight;
-   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+"  Avançar":"ESC  Pular",detail);
+   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+"  Avançar":Label(Cmd.Close)+"  Pular",detail);
   }
   GUI.depth=depth;
  }
