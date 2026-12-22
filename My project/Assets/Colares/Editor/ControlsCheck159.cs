@@ -13,12 +13,14 @@ namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   static void Frame(string id){
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
+   if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");
   }
   static void ControlsCheck(){
    Assert(Application.productName=="ControlsQA159","Somente em projeto de teste com preferências separadas");
+   Application.runInBackground=true;
    if(Arg("-controls")){RunKeys();return;}
    var menu=Object.FindAnyObjectByType<Menu16>();
    step++;
@@ -37,7 +39,7 @@ namespace Colares.EditorTools {
     if(--release==0)KeyPress();
     wait--;return;
    }
-   route??=Walkthrough();
+   route??=Arg("-tide")?TideWalk():Walkthrough();
    if(!route.MoveNext()){End(fails>0?1:0);return;}
    if(route.Current is K key){
     KeyPress(key);release=2;wait=4;

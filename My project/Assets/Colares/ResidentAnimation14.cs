@@ -4,6 +4,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  public Transform head,torso,leftKnee,rightKnee,leftElbow,rightElbow;
  public VillageResident10 resident;
  Vector3 previous,torsoPosition;
+ float tideBlend;
  float stepDistance,castBlend,seatBlend,blinkTime;
  Transform skirt;
  Mesh cloth;
@@ -337,6 +338,15 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    lid.localScale=new Vector3(.042f,.008f+.014f*blink,.014f);
   }
  }
+ bool listening=activity=="Escutando a correnteza"||activity=="De ouvido na janela";
+ tideBlend=Mathf.MoveTowards(tideBlend,listening&&!talking&&alertBlend<.05f?1:0,dt*2.6f);
+ if(tideBlend>0&&rightElbow&&resident&&resident.rightArm){
+  float raiseArm=Mathf.SmoothStep(0,1,tideBlend);
+  float beat=Time.time-resident.ListeningAtDusk;
+  float test=localId==0?Mathf.Pow(Mathf.Max(0,Mathf.Cos((beat-.89f)*16.98f)),3)*Mathf.Clamp01((1.57f-beat)*6):0;
+  resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(localId==0?-47+test*13:-64,-7,localId==0?2:18),raiseArm);
+  rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(localId==0?-31+test*9:-108,0,0),raiseArm);
+ }
  if(pole){
   if(!fishingLine){
    fishingLine=pole.gameObject.AddComponent<LineRenderer>();
@@ -403,6 +413,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  if(resident&&!talking&&activity=="Marcando a direção")target*=Quaternion.Euler(6+10*Mathf.Sin(idlePhase*3),0,-5);
  if(talking){float nod=Mathf.Max(0,Mathf.Sin(gesturePhase*.73f+individual*4));target*=Quaternion.Euler(5f*nod*nod*nod*talkBlend,0,dominant*1.8f*talkBlend);}
  if(resident&&resident.Recounting)target=headRest*Quaternion.Euler(5-resident.Glance*19,4+resident.Glance*38,-3);
+   if(tideBlend>0)target*=Quaternion.Euler(tideBlend*(localId==0?15:-8),tideBlend*17,tideBlend*(localId==0?5:-13));
    head.localRotation=Quaternion.Slerp(head.localRotation,target,1-Mathf.Exp(-poseDt*5));}
  }
 }

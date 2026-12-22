@@ -170,8 +170,31 @@ namespace Colares.EditorTools {
    }
   }
   static void NightWatch(){
-   if(step==1)NightSetup();
+   if(step==1){
+    NightSetup();
+    if(Arg("-tideStates"))CheckTideStates();
+   }
    const int frames=32;
+   if(Arg("-squall")){
+    if(step==1){
+     weather.intensity=.76f;
+     typeof(AtmosphericWeather26).GetField("weatherTarget",Hidden).SetValue(weather,.76f);
+     PointNight(3);
+    }
+    if(step==40){
+     float rain=Shader.GetGlobalVector("_ColaresNight").y;
+     Assert(!weather.indoors&&rain>.65f&&Shader.GetGlobalFloat("_ColaresWind")>.4f,"Chuva no cais");
+     NightPhoto(3,"aguaceiro");
+     PointNight(4);
+    }
+    if(step==76){NightPhoto(4,"vento");PointNight(8);}
+    if(step==118){
+     Assert(weather.indoors&&weather.rain&&weather.rain.particleCount==0,"Chuva dentro da sala");
+     Debug.Log("RC159 chuva fora e abrigo dentro da casa OK");
+     End(0);
+    }
+    return;
+   }
    int index=(step-1)/frames;
    if(index<stops.Length){
     if((step-1)%frames==0)PointNight(index);

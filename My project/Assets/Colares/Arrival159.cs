@@ -63,13 +63,18 @@ namespace Colares {
    if(Time.time<next)return;
    // The key in the lower-left prompt already names the action and target.
    if(target){
-    if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,"Converse com o morador. Use ↑ ↓ para escolher a pergunta.");
+    if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,"Converse com o morador. Use "+Label(Cmd.Up)+" "+Label(Cmd.Down)+" para escolher a pergunta.");
+    else if(target is InteractiveProp17 prop&&prop.kind==InteractiveProp17.Kind.Crank&&prop.crankSound==AmbientSound130.Cue.Carretilha&&!TideCase160.Recorded&&Needs(Lesson.Record))
+     Show(Lesson.Record,Label(Cmd.Use)+"   •   Gire a carretilha e ouça o intervalo dos estalos.");
+    else if(target is RadioInteraction29&&Needs(Lesson.Use))
+     Show(Lesson.Use,Label(Cmd.Use)+"   •   Ligue o rádio. "+Label(Cmd.Tune)+" muda a sintonia.");
     else if((target is Investigation11||target is OptionalArchive68||target is FieldArchive134||target is ForestSecrets1174||target is AbandonedInvestigation1192)&&Needs(Lesson.Record))
      Show(Lesson.Record,"Examine a pista. Miguel guarda a anotação no caderno.");
     else if((target is HouseDoor91||target is RadioInteraction29||target is Television106||target is InteractiveProp17||target is Cinematic15)&&Needs(Lesson.Use))Show(Lesson.Use,"Mire no objeto e use a tecla indicada no canto da tela.");
    }
    if(hint!=null||target)return;
-   if(Needs(Lesson.Walk))Show(Lesson.Walk,"Siga pela rua com "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
+   if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+"   •   Abra o caderno. "+Label(Cmd.Next)+" "+Label(Cmd.Next)+" leva até Sinais.");
+   else if(Needs(Lesson.Walk))Show(Lesson.Walk,"Siga pela rua com "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
    else if(Needs(Lesson.Look))Show(Lesson.Look,"Mova o mouse para olhar as casas dos dois lados.");
    else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+"   •   Ligue ou apague a lanterna.");
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||PlayerPrefs.GetInt("Colares.Interviews1201",0)!=0))

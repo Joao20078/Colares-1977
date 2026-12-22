@@ -12,6 +12,7 @@ CBUFFER_END
 float4x4 _WorldToCanoe[8];
 float4 _CanoeFlow[8]; // waterline centre, underway flag, projection radius
 float _CanoeCutCount, _ColaresDay;
+float4 _Batel;
 float4 _ColaresGlimmer, _ColaresMoon, _ColaresNight, _ColaresWake;
 struct A {float4 positionOS:POSITION;};
 struct V {float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;float fog:TEXCOORD1;};
@@ -92,6 +93,29 @@ if(_ColaresWake.w>.001){
  float bands=.5+.5*cos(radius*5-_ColaresWake.z);
  float rings=pow(bands,5)*smoothstep(.12,1.9,radius)*(1-smoothstep(2,10,radius));
  col+=float3(.16,.69,.60)*rings*_ColaresWake.w*(.65+.35*fine);
+}
+// Rings centred on the answering light, and its reflection seen from either shore.
+if(_Batel.w>.001){
+ float2 rel=p-_Batel.xy;
+ float2 toward=_WorldSpaceCameraPos.xz-_Batel.xy;
+ toward*=rsqrt(max(.01,dot(toward,toward)));
+ float dist=dot(rel,toward);
+ float stepWave=length(rel)+.16*fine;
+ float band=abs(stepWave-_Batel.z*2.95);
+ float fringe=1-smoothstep(.055,.25,min(band,abs(band-.58)));
+ float width=abs(dot(rel,float2(-toward.y,toward.x))+.22*fine+.21*sin(b));
+ float path=(1-smoothstep(.02,.76+.098*max(0,dist),width))*smoothstep(-.93,.46,dist)*(1-smoothstep(3,16,dist));
+ float facet=smoothstep(.02,.84,sin(dist*6.2+t*.81+fine*2)+fine);
+ col+=float3(1,.475,.11)*(_Batel.w*(path*(.2+facet)+fringe*(.39+.37*fine)));
+}
+// Small, staggered rain crowns. Limit their screen frequency beyond the bow.
+if(_ColaresNight.y>.26&&dot(p-_WorldSpaceCameraPos.xz,p-_WorldSpaceCameraPos.xz)<256){
+ float2 cell=p*2.08;
+ float seed=frac(dot(frac(floor(cell)*float2(.117,.371)),float2(23.33,14.71)));
+ float age=frac(t*1.41+seed*3.94);
+ float2 uv=frac(cell)-.5+.19*float2(seed-.5,frac(seed*6)-.5);
+ float rim=1-smoothstep(.015,.049,abs(length(uv)-age*.39));
+ col+=float3(.18,.26,.285)*rim*(1-age)*smoothstep(.26,1,_ColaresNight.y)*step(seed,_ColaresNight.y);
 }
 col*=1-.48*shade;
 col+=float3(.43,.52,.42)*foam*(.76+.24*fine)*(.18+.82*_ColaresDay);

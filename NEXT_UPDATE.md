@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC160.0 — Próximas verificações
+
+1. Caminhar do trapiche às casas de pesca e à capela sem reposicionar o jogador. Medir o tempo até encontrar o fenômeno à noite.
+2. Carregar uma cópia de save anterior com o bilhete ou o avistamento já registrado e concluir o caso por Celina.
+3. Ampliar o ensaio de abrigo às demais casas e medir custo gráfico e de áudio em 1080p.
+
 ## Após a RC159.6
 
 1. Fazer uma caminhada contínua do trapiche até a capela, incluindo as escadas e os quintais. A entrada de cada casa já foi testada a partir da varanda.

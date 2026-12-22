@@ -395,6 +395,53 @@ namespace Colares.EditorTools {
     return m;
    }
 
+   static void FishingKit(CastMesh m){
+    // A little split-cane matapi. The inner cone is visible through the open slats.
+    Vector3 Cane(float x,float radius,int i){
+     float angle=i*Mathf.PI/9;
+     return V(x,.286f+radius*Mathf.Cos(angle),-.07f+radius*Mathf.Sin(angle));
+    }
+    for(int i=0;i<18;i++){
+     var color=i%3==0?Reed:Honey;
+     m.Rod(color,Cane(-.392f,.148f,i),Cane(.351f,.148f,i),.011f,-1,4);
+     m.Rod(Honey,Cane(.351f,.148f,i),Cane(.153f,.051f,i),.008f,-1,3);
+     foreach(float x in new[]{-.372f,-.204f,.159f,.33f})
+      m.Rod(x<0?Ipe:Glass,Cane(x,.154f,i),Cane(x,.154f,i+1),.013f,-1,4);
+    }
+    for(int j=0;j<2;j++){
+     var foot=V(j==0?-.297f:.262f,.067f,-.067f);
+     m.Box(Ipe,foot,V(.064f,.134f,.321f));
+    }
+    // A worn paddle hangs in front of the net. Bands distinguish the handle in torch light.
+    Vector3 P(float h)=>V(-.53f+.073f*h,h,.085f);
+    m.Rod(Honey,P(1.338f),P(2.052f),.022f,.018f);
+    m.Rod(Cedar,P(2.051f)+V(-.071f,.005f,0),P(2.051f)+V(.071f,-.005f,0),.027f);
+    for(int i=0;i<4;i++)
+     m.Rod(i%2==0?Milk:Glass,P(1.61f+i*.039f),P(1.65f+i*.039f),.024f);
+    m.Rod(Ipe,P(1.931f),V(-.389f,1.931f,.24f),.03f);
+    float[] heights={1.011f,1.069f,1.25f,1.38f,1.45f};
+    float[] widths={.046f,.096f,.082f,.049f,.021f};
+    for(int i=0;i<4;i++){
+     Vector3 Edge(int j,int sign)=>P(heights[j])+V(sign*widths[j],0,sign==0?-.026f:0);
+     m.Quad(i==1?Clay:Cedar,Edge(i,-1),Edge(i+1,-1),Edge(i+1,0),Edge(i,0));
+     m.Quad(i==1?Glass:Honey,Edge(i,0),Edge(i+1,0),Edge(i+1,1),Edge(i,1));
+     m.Quad(Ipe,Edge(i,1),Edge(i+1,1),Edge(i+1,-1),Edge(i,-1));
+    }
+    // Three individually lashed floats with a wider gap before the last.
+    for(int i=0;i<3;i++){
+     float x=i==2?.51f:-.233f+.144f*i;
+     float h=i==0?1.39f:i==1?1.32f:1.21f;
+     Vector3 C(float y)=>V(x,h+y,.022f);
+     m.Rod(Cedar,V(x,1.93f,.024f),V(x,1.93f,.251f),.016f);
+     m.Rod(Reed,V(x,1.93f,.024f),C(.109f),.006f,-1,4);
+     m.Rod(Ipe,C(-.139f),C(.144f),.011f);
+     m.Rod(Milk,C(-.105f),C(-.027f),.022f,.051f);
+     m.Rod(i==2?Clay:Blue,C(-.027f),C(.047f),.051f,.048f);
+     m.Rod(Copper,C(.047f),C(.108f),.048f,.016f);
+     m.Rod(Milk,C(-.01f),C(.003f),.053f);
+    }
+   }
+
    static CastMesh Worktop(int kind){
     var m=new CastMesh();
     Color paint=dyes[kind];
@@ -421,6 +468,7 @@ namespace Colares.EditorTools {
      m.Box(legs,V(x,1.392f,.264f),V(.047f,1.16f,.058f));
 
     if(kind==0){
+     FishingKit(m);
      // A line winder with a wire axle, twine barrel and cork floats.
      for(int i=-1;i<=1;i+=2){
       m.Rod(Cedar,V(.185f+i*.162f,.827f,.015f),V(.185f,1.08f,.015f),.048f,.032f,5);

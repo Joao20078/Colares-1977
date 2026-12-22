@@ -1,5 +1,13 @@
 # Changelog
 
+## RC160.0 — O terceiro toque
+
+- Caso ficcional com cinco fontes, duas testemunhas alternativas e uma síntese no caderno ao cruzar os registros.
+- Tutorial sensível ao remapeamento, lista de perguntas com rolagem, contraste do caderno e novas pausas de Bento e Celina ao anoitecer.
+- Matapi, boias e remo nas casas de pesca. Estalos da carretilha e resposta espacial do rio com o mesmo ritmo.
+- Reflexo âmbar no facho da maré, anéis de chuva na água e vento na folhagem. Mantido o requisito de progresso da noite.
+- [Testes e comparação](My%20project/QA/RC1600.md).
+
 ## RC159.6 — Casas de ofício
 
 - Quatro arranjos internos nas 13 moradias, com divisórias, áreas de trabalho e mesa próxima da janela nas casas de pesca.

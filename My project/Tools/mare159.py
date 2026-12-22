@@ -72,6 +72,11 @@ def crafts(root):
     for index,name in enumerate(('Carretilha','Costura','Moinho','Ralador')):
         beats=(18,14,9,12)[index]
         pulse=[]
+        if index==0:
+            # Clacking pin makes two close knocks. It catches again on the last turn.
+            for at,hz in ((.04,273),(.41,286),(1.44,187)):
+                pulse.extend([(at,.049,1180,561,.45,.65,4),
+                              (at+.005,.136,hz,hz*.81,.64,.19,3)])
         for step in range(beats):
             lo,hi=0.,1.
             for _ in range(16):
@@ -81,15 +86,29 @@ def crafts(root):
             start=t*1.85
             weight=1 if step%2==0 else .64
             if index==0:
-                pulse.extend([(start,.04,981,338,.47*weight,.58,2),(start+.006,.06,368,207,.29,.38,5)])
+                if step%6==2:continue
+                pulse.extend([(start,.04,981,338,.064*weight,.58,2),(start+.006,.06,368,207,.049,.38,5)])
             elif index==1:
                 pulse.extend([(start,.065,201,121,.58*weight,.36,4),(start+.017,.031,2262,530,.55,.85,3)])
             elif index==2:
                 pulse.extend([(start,.165,361,119,.44,.96,37),(start+.04,.066,120,78,.26*weight,.62,5)])
             else:
                 pulse.extend([(start,.104,1423,273,.26*weight,.98,62),(start+.012,.124,288,101,.27,.89,27)])
-        pulse.extend([(.015,.124,131,67,.38,.45,4),(1.795,.138,181,103,.32,.62,3)])
+        if index==0:pulse.append((1.81,.138,181,103,.065,.62,3))
+        else:pulse.extend([(.015,.124,131,67,.38,.45,4),(1.795,.138,181,103,.32,.62,3)])
         capture(out,name,2.08,pulse,31+index)
+
+def batel(root):
+    # Dois golpes secos na borda da canoa. A resposta chega atrasada e mais grave.
+    out=root/'Estuario'
+    out.mkdir(parents=True,exist_ok=True)
+    hits=[]
+    for at,hz,gain in ((.04,273,1.),(.41,286,.8),(1.44,159,.93)):
+        hits.extend([(at,.033,hz*6,hz*2,.43*gain,.72,1),
+                     (at+.005,.142,hz,hz*.81,.66*gain,.17,3),
+                     (at+.033,.36,hz*.54,hz*.48,.29*gain,.27,2)])
+    hits.extend([(1.5,.84,94,81,.145,.33,4),(1.67,.78,443,310,.074,.97,16)])
+    capture(out,"Batel",2.7,hits,160)
 
 if __name__=='__main__':
     root=Path(sys.argv[1])
@@ -98,3 +117,4 @@ if __name__=='__main__':
     for item in pieces:render(item,folder)
     effects(root)
     crafts(root)
+    batel(root)

@@ -11,7 +11,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  int page;
  int residentId;
  Investigation11 book;
- bool extraQuestion,recordMargin;
+ bool extraQuestion,recordMargin,recordTide;
+ int tideIndex=-1;
  string[] topics;
  static readonly string[] morning={
   "Quando a maré vira, puxo o matapi. Quer ajudar? Segure pelo aro, que a tala machuca.",
@@ -162,6 +163,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
   var prompts=new System.Collections.Generic.List<string>(7){question,followup,"Pode me contar mais um detalhe?"};
   if(extraQuestion)prompts.Add(notes[residentId].prompt);
+  string tide=TideCase160.Question(residentId);
+  tideIndex=tide==null?-1:prompts.Count;
+  if(tide!=null){
+   prompts.Add(tide);
+   if(TideCase160.Heard(residentId))visitedTopics|=1<<tideIndex;
+  }
   if(residentId>=0&&residentId<trade.Length)prompts.Add(trade[residentId].ask);
   prompts.Add("Como está o movimento por aqui?");
   prompts.Add("Até logo.");
@@ -178,6 +185,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   }
   visitedTopics|=1<<index;choosing=false;
   secondTopic=index!=0;recordMargin=extraQuestion&&index==3;
+  if(index==tideIndex){
+   recordTide=true;lines=new[]{TideCase160.Reply(residentId)};page=0;return;
+  }
   if(index==topics.Length-2){
    lines=new[]{DayAnswer(Speaking,residentId)};page=0;return;
   }
@@ -192,7 +202,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  string question="O que você viu?",followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
- heard=null;showing=trying=false;
+ heard=null;showing=trying=recordTide=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
  followup="O que ainda não sabemos?";followupAnswer="Não tenho certeza. Registre apenas o que foi observado.";
@@ -300,6 +310,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    Objectives1201.Record(Speaking.residentName);
    PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
   }
+  if(recordTide&&Speaking){TideCase160.Interview(residentId);recordTide=false;}
   if(recordMargin&&Speaking){Objectives1201.Annotate(residentId);recordMargin=false;}
   return ++page>=lines.Length;
  }
@@ -345,17 +356,30 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(!choosing)text=lines[Mathf.Clamp(page,0,lines.Length-1)];
   float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(new GUIContent(body),width-48)+8);
   float h=Measure(text),rows=0;
-  if(choosing)foreach(var topic in topics)rows+=Measure(topic)+2;
   float header=size+12,foot=size+10;
+  int top=0,end=choosing?topics.Length:0;
+  if(choosing){
+   // At large text sizes keep the answer and the exit keys within the frame.
+   for(int i=0;i<end;i++)rows+=Measure(topics[i])+2;
+   float limit=Mathf.Max(Measure(topics[choice])+2,Screen.height*.45f-header-foot-h-10);
+   while(rows>limit&&end-top>1){
+    if(choice-top>end-1-choice)rows-=Measure(topics[top++])+2;
+    else rows-=Measure(topics[--end])+2;
+   }
+  }
   float height=header+h+rows+foot+8;
   float y=Mathf.Max(4,Screen.height*.93f-height);
   RetroPrompt143.Ink(new Rect(x,y,width,height),new(.025f,.045f,.043f,.94f));
   RetroPrompt143.Ink(new Rect(x,y,3,height),new(.71f,.47f,.24f));
   GUI.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
+  if(choosing&&(top>0||end<topics.Length)){
+   var info=(choice+1)+" / "+topics.Length;
+   GUI.Label(new Rect(x+width-87,y,77,header),info,small);
+  }
   y+=header;
   GUI.Label(new Rect(x+16,y,width-32,h),text,st);
   y+=h+4;
-  if(choosing)for(int j=0;j<topics.Length;j++){
+  if(choosing)for(int j=top;j<end;j++){
    bool current=j==choice,read=(visitedTopics&(1<<j))!=0;
    float rh=Measure(topics[j]);
    if(current)RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
@@ -364,7 +388,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    GUI.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
    y+=rh+2;
   }
-  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?"↑ ↓   Escolher     "+Label(Cmd.Use)+"   Confirmar     Esc   Sair":Label(Cmd.Use)+"   Continuar     Esc   Sair",small);
+  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?Label(Cmd.Up)+" "+Label(Cmd.Down)+"   Escolher     "+Label(Cmd.Use)+"   Confirmar     "+Label(Cmd.Close)+"   Sair":Label(Cmd.Use)+"   Continuar     "+Label(Cmd.Close)+"   Sair",small);
   GUI.depth=depth;
  }
 }

@@ -56,6 +56,9 @@ public sealed class Notebook107:MonoBehaviour {
   int dir=Tap(Cmd.Next)?1:Tap(Cmd.Previous)?-1:0;
   if(dir!=0)Section((tab+dir+tabsText.Length)%tabsText.Length);
   int step=Tap(Cmd.Down)?1:Tap(Cmd.Up)?-1:0;
+  if(tab==4&&TideCase160.CanCompare&&(Tap(Cmd.Use)||Tap(Cmd.Confirm))){
+   TideCase160.Compare();scroll.y=0;return;
+  }
   if(tab==Photos&&photos&&step!=0)photos.Flip(step);
   else if(rows.Count>0){
    if(step!=0){
@@ -112,10 +115,10 @@ public sealed class Notebook107:MonoBehaviour {
   for(int y=119;y<h-34;y+=25)Sheet(new Rect(rect.x+35,rect.y+y,w-46,1),new Color(.29f,.3f,.225f,.15f));
   GUI.color=old;
   var ink=new GUIStyle(GUI.skin.label){fontSize=TextPt(16),wordWrap=true};
-  ink.normal.textColor=new Color(.12f,.119f,.084f);
+  ink.normal.textColor=ink.hover.textColor=ink.active.textColor=new Color(.12f,.119f,.084f);
   var heading=new GUIStyle(ink){fontSize=TextPt(21),fontStyle=FontStyle.Bold};
   var small=new GUIStyle(ink){fontSize=TextPt(14)};
-  small.normal.textColor=new Color(.39f,.15f,.074f);
+  small.normal.textColor=small.hover.textColor=small.active.textColor=new Color(.39f,.15f,.074f);
   GUILayout.BeginArea(new Rect(rect.x+46,rect.y+14,w-63,h-26));
   GUILayout.Label($"CADERNO DE MIGUEL    /    {investigation.Total} de {investigation.Length} registros",heading);
   GUILayout.Label("COLARES   /   OUTUBRO DE 1977     •     NARRATIVA FICCIONAL",small);
@@ -150,6 +153,7 @@ public sealed class Notebook107:MonoBehaviour {
    if((PlayerPrefs.GetInt("Colares.Forest1174",0)&1)!=0&&investigation.Has(1))
     GUILayout.Label("O papel da cabana fala do silêncio. No cais, quem estava acordado quando os insetos pararam?",ink);
   }else if(tab==4){
+   TideCase160.Draw(heading,ink,small);
    GUILayout.Label("Anotações de Miguel  •  Ficção",ink);
    int seen=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
    int entries=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
@@ -179,6 +183,8 @@ public sealed class Notebook107:MonoBehaviour {
     GUILayout.Space(10);
    }
   }else if(tab==2){
+   if(TideCase160.Started)
+    GUILayout.Label("O terceiro toque     /     Ver na aba Sinais   "+Label(Cmd.Next)+" "+Label(Cmd.Next),small);
    GUILayout.Label("Próxima visita • "+investigation.Lead(),ink);
    if(investigation.Total==0)GUILayout.Label("Vou deixar a mala na primeira casa à esquerda e perguntar pelo pescador.",ink);
    for(int id=0;id<investigation.Length;id++){
@@ -229,7 +235,7 @@ public sealed class Notebook107:MonoBehaviour {
    GUILayout.Label(Narrative121.Questions[i],ink);
   }
   GUILayout.EndScrollView();
-  GUILayout.Label(Label(Cmd.Book)+" / Esc   Fechar     ← →   Abas     ↑ ↓   "+(tab==Photos?"Fotografias":rows.Count>0?"Selecionar     "+Label(Cmd.Use)+"   Ler":"Rolar"),small);
+  GUILayout.Label(Label(Cmd.Book)+" / "+Label(Cmd.Close)+"   Fechar     "+Label(Cmd.Previous)+" "+Label(Cmd.Next)+"   Abas     "+Label(Cmd.Up)+" "+Label(Cmd.Down)+"   "+(tab==Photos?"Fotografias":rows.Count>0?"Selecionar     "+Label(Cmd.Use)+"   Ler":"Rolar"),small);
   GUILayout.EndArea();GUI.depth=depth;
  }
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(FindAnyObjectByType<FoundationPlayer>()&&!FindAnyObjectByType<Notebook107>())new GameObject("RC107 Field notebook").AddComponent<Notebook107>();}

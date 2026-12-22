@@ -60,6 +60,7 @@ public sealed class Menu16 : MonoBehaviour {
   FindFirstObjectByType<StoryEvents1211>()?.ResetStory();
   FindFirstObjectByType<Phenomena12>()?.ResetStory();
   FindFirstObjectByType<FoundationPlayer>()?.ReturnToArrival();
+  TideCase160.Clear();
   PlayerPrefs.DeleteKey("Colares.Documents150");PlayerPrefs.DeleteKey("colares.fieldarchive134");PlayerPrefs.DeleteKey("Colares.CheckpointScene");Objectives1201.ResetLog();PlayerPrefs.DeleteKey("Colares.Locations1213");PlayerPrefs.DeleteKey("Colares.Abandoned1192");PlayerPrefs.DeleteKey("Colares.Forest1174");foreach(string n in new[]{"Seu Bento","Dona Celina","Raimundo","Luzia","Antonio","Antônio","Francisca","Joana Sales","Nilo Pires"})PlayerPrefs.DeleteKey("Colares.Dialogue1212."+n);PlayerPrefs.DeleteKey("Colares.StoryEvents1211");PlayerPrefs.DeleteKey("Colares.Archive68");var archive=FindFirstObjectByType<OptionalArchive68>();if(archive)archive.ResetArchive();FindAnyObjectByType<FieldArchive134>()?.Restore();
  FindAnyObjectByType<ForestSecrets1174>()?.Restore();
  FindAnyObjectByType<AbandonedInvestigation1192>()?.Restore();

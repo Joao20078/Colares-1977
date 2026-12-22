@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC160.0 — Investigação na margem
+
+O terceiro toque conecta comandos, rotinas, noite, investigação, ambiente e interiores em um caso opcional. A próxima etapa é verificar o ritmo de descoberta em exploração contínua e repetir o teste com um arquivo antigo de campanha.
+
 ## Continuidade das moradias
 
 Conectar melhor o trabalho nas bancadas às rotinas dos moradores. Conferir a passagem dos NPCs junto às bancadas sem bloquear o acesso do jogador. Manter livre a leitura dos documentos em qualquer ordem.

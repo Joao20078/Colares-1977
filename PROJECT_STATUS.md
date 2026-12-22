@@ -1,5 +1,11 @@
 # Estado
 
+## RC160.0 — O terceiro toque
+
+Na cena Colares_RC149, a investigação opcional liga as casas de pesca, Bento, Celina e o fenômeno do trapiche. Aba Sinais do caderno. A campanha conserva os objetivos e o modo livre.
+
+Unity 6000.6.11f1. Ensaios de interface, estados da investigação, noite, chuva, moradores e casas aprovados no projeto isolado. [Relatório e capturas](My%20project/QA/RC1600.md).
+
 ## RC159.6 — Casas de ofício
 
 Continua na cena Colares_RC149, branch codex/world-narrative-reconstruction. As mudanças nas 13 casas são montadas em Play Mode e usam Casa159.asset. As bancadas respondem à tecla de interação sem bloquear o jogador e sem adicionar objetivos à campanha.

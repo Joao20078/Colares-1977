@@ -51,6 +51,7 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   if(kind==Kind.Crank){
    if(Turning)return;
    remaining=1.85f;
+   if(crankSound==AmbientSound130.Cue.Carretilha)TideCase160.Wind();
    AmbientSound130.Play(crankSound,AmbientSound130.Bus.Efeitos,transform.position,.56f,true);
    return;
   }

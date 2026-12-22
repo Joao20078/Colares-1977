@@ -140,6 +140,7 @@ namespace Colares
                 Shader.SetGlobalVector(Shaft,Vector4.zero);
                 Shader.SetGlobalVector(Spread,Vector4.zero);
                 Shader.SetGlobalVector(Wake,Vector4.zero);
+                Shader.SetGlobalVector("_Batel",Vector4.zero);
                 if(spill){spill.cookie=null;spill.type=LightType.Point;spill.range=10;}
             }
             if(id<6||id==26||id==28)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
@@ -190,6 +191,7 @@ namespace Colares
                 float score=UnityEngine.Random.value+.5f*tension*e.threshold/9f;
                 if((seen&(1<<n))==0)score+=Landmark(n)?2:n>=NightStart?1.53f:.65f;
                 if(n>=NightStart)score+=.22f;
+                if(n==28&&TideCase160.AwaitingTide)score+=1.4f;
                 if(n==6||n==16||n==20)score+=.52f*rain;
                 if(score>best){best=score;pick=n;}
             }
@@ -281,6 +283,10 @@ namespace Colares
                 if(id==28){
                     p=Vector3.Lerp(from,center,.38f)+right*(6-4*n);
                     if(n==1||n==3)sound=n==1?Cue.Wake:Cue.Splash;
+                    if(n==2){
+                        AmbientSound130.Play(Cue.Batel,AmbientSound130.Bus.Fenomenos,from+forward*3+right*2,.62f,true);
+                        return;
+                    }
                 }else if(id==29){
                     p=from+forward*(6-3*n)+offset*(5-.83f*n);
                     if(n==1)sound=Cue.Leaves;
@@ -412,6 +418,12 @@ namespace Colares
                     Column(water,5,height,tilt,level);
                     Flare(0,water+Vector3.up*height+right*tilt,1.48f,amp,cold);
                     Flare(1,water+Vector3.up*.54f,.67f,level,mint);
+                    // After the long pause in Batel the return travels across the current.
+                    float since=u*Catalog[28].seconds-6.84f;
+                    float answer=Mathf.SmoothStep(0,1,since/.7f)*Mathf.SmoothStep(0,1,(6-since)/2);
+                    var echo=water+right*(7.7f-.91f*since);
+                    Flare(2,echo+Vector3.up*(.47f+.17f*level),.89f,answer,amber);
+                    Shader.SetGlobalVector("_Batel",new Vector4(echo.x,echo.z,since,answer*gain));
                     Shader.SetGlobalVector("_ColaresGlimmer",new Vector4(water.x,height,water.z,amp*gain));
                     break;
                 }

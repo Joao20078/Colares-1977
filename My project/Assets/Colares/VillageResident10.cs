@@ -201,6 +201,15 @@ public sealed class VillageResident10 : MonoBehaviour {
   else if(market&&returning)activity="Buscando mantimentos";
   else activity=personality==5?"Descansando":returning||personality==0?Jobs[personality]:"Descansando";
  }
+ public float ListeningAtDusk {get;private set;}
+ float tideBreak;
+ // Brief stops within the normal rest at the dock or porch, never during navigation.
+ bool WatchRiver(){
+  if(activityClock<1.2f||Time.time<tideBreak||wait<2.2f||!TideCase160.Started)return false;
+  ListeningAtDusk=Time.time;
+  tideBreak=Time.time+42+personality*11;
+  return true;
+ }
  void Update(){
   if(Time.timeScale<=0)return;
   if(Recounting){Pose(0);return;}
@@ -236,6 +245,14 @@ public sealed class VillageResident10 : MonoBehaviour {
    var facing=cam.transform.position-transform.position;facing.y=0;
    if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),1-Mathf.Exp(-Time.deltaTime*4));
    routeDeadline=0;Pose(0);return;
+  }
+  // The two witnesses pause differently and can still be approached mid-gesture.
+  if(!near&&!noticing&&wait>0&&evening&&!rain&&personality<=1&&!InCompany&&
+     ((ListeningAtDusk>0&&Time.time-ListeningAtDusk<3.6f)||WatchRiver())){
+   RoutineState=personality==0?"Escutando a correnteza":"De ouvido na janela";
+   var toward=new Vector3(-1,0,personality==0?.16f:.46f);
+   transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(toward),Time.deltaTime*72);
+   wait=Mathf.Max(0,wait-Time.deltaTime);routeDeadline=0;Pose(0);return;
   }
   // Resume the interrupted routine after looking away.
   if(near||noticing||wait>0||speed<=.05f){routeDeadline=0;RoutineState=near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){

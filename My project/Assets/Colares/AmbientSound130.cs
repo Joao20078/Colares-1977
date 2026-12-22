@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -16,9 +16,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  // Reserve one source for the tool in Miguel's hands. A burst of wind,
  // birds or radio static must not exhaust the player's mechanical feedback.
  const int sharedVoices=8;
- readonly AudioSource[] voices=new AudioSource[sharedVoices+1];
+ readonly AudioSource[] voices=new AudioSource[sharedVoices+2];
  readonly AudioClip[] library=new AudioClip[System.Enum.GetValues(typeof(Cue)).Length];
- readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+1];
+ readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+2];
  float nextOcclusion;
 
  AudioReverbZone room;
@@ -195,14 +195,16 @@ public sealed class AmbientSound130 : MonoBehaviour {
  public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false,float pitch=1){
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
-  int end=crank?current.voices.Length:sharedVoices;
-  for(int i=crank?sharedVoices:0;i<end;i++){
+  // Keep the delayed reply in sync with the second reflection, even during heavy rain.
+  int channel=cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
+  int end=channel<0?sharedVoices:channel+1;
+  for(int i=channel<0?0:channel;i<end;i++){
    var s=current.voices[i];
-   if(!s||!crank&&s.isPlaying)continue;
-   if(crank)s.Stop();
+   if(!s||channel<0&&s.isPlaying)continue;
+   if(channel>=0)s.Stop();
    s.clip=current.library[(int)cue];s.volume=gain;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
-   s.pitch=crank?pitch:pitch*Random.Range(.94f,1.055f);
+   s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);
    var wall=current.obstructions[i];
    wall.cutoffFrequency=spatial&&Obstructed(current.listener,position)?1550:18700;s.ignoreListenerPause=bus==Bus.Interface;
    Route(s,bus);s.Play();return;
@@ -226,9 +228,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
    }else library[i]=Synthesize((Cue)i);
   }
   for(int i=0;i<voices.Length;i++){
-   var g=new GameObject(i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
+   var g=new GameObject(i>sharedVoices?"Resposta da margem":i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
    var s=voices[i]=g.AddComponent<AudioSource>();
-   if(i==sharedVoices)s.priority=56;
+   if(i>=sharedVoices)s.priority=56;
    obstructions[i]=g.AddComponent<AudioLowPassFilter>();
    s.minDistance=3;s.maxDistance=33;s.dopplerLevel=0;s.rolloffMode=AudioRolloffMode.Linear;s.playOnAwake=false;
   }

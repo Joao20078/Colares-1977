@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC160.0 — O terceiro toque
+
+As capturas usam horários e câmeras de ensaio. O teste de abrigo sob chuva abrangeu a casa 1. Os estados da investigação foram exercitados em memória. Ainda falta conferir um save antigo em disco e o tempo de espera real na margem. Persistem avisos de APIs obsoletas nos geradores históricos. Não há medição de FPS em 1080p.
+
 ## RC159.6 — Casas de ofício
 
 Os interiores mantêm as dimensões externas originais. Há quatro distribuições por ofício. Os testadores do Editor observam posições de pé nas casas e verificam a passagem da varanda para a sala. Ainda é preciso percorrer a vila inteira sem saltos de posição, em nova campanha e após carregar um save. Os ensaios de áudio medem o sinal digital. A escuta em diferentes caixas e fones e o perfil da RTX 3050 permanecem pendentes. Há avisos de APIs obsoletas em scripts anteriores.
