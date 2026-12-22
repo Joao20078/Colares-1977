@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC167.0 — Exploração em primeira pessoa
+
+Chegada, troca de acessórios e restauração da lanterna verificadas no Editor. Ampliar a cobertura dos gestos em ângulos fechados, medir a leitura dos comandos em telas menores e acompanhar uma visita completa sem reposicionamento do jogador.
+
 ## RC166.0 — Apresentação da campanha
 
 Menu, epílogo e leitor de licenças integrados. A próxima validação deve comparar controles físicos com os dois dispositivos virtuais e completar a documentação dos assets antes de uma distribuição.

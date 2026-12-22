@@ -1,0 +1,300 @@
+Colares — RC167.0
+Unity 6000.6.11f1, DX11, Game View, perfil ControlsQA159
+Trechos selecionados dos logs do Editor em ordem de execução. Incluem diagnóstico e tentativas anteriores.
+
+[before167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=True mão=True energia=1
+RC167 corrida posição=(0.00, 0.14, -69.13) energia=0,93
+RC167 conversa=True luz=True mão=True
+RC167 porta=True posição=(-11.42, 0.84, -46.97)
+RC167 aberta=True
+RC167 carta=False posição=(-11.79, 0.76, -66.53)
+RC167 percurso da chegada
+RC159 saída 0
+
+[state167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 corrida posição=(0.00, 0.14, -69.13) energia=0,93
+RC167 conversa=True luz=False mão=False
+RC167 porta=True posição=(-12.00, 0.32, 112.79)
+RC167 aberta=True
+RC167 foco carta= id=-1 ponto=(-11.79, 1.77, -67.65) olho=(-11.79, 2.41, -66.53) mira=1 obstáculo=Miguel Almeida (UnityEngine.CharacterController) dist=1,29162
+RC167 carta=False posição=(-11.79, 0.76, -66.53)
+RC167 percurso da chegada
+RC159 saída 0
+
+[mesh167]
+RC162 tabela pt-BR = 921
+RC162 tabela en = 921
+RC162 tabela es = 921
+RC162 tabela fr = 921
+RC162 tabela de = 921
+RC162 tabela it = 921
+RC162 tabela ru = 921
+RC162 tabela zh-Hans = 921
+RC162 tabela ja = 921
+RC162 tabela ko = 921
+RC167 nove malhas, triângulos 10999
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 corrida posição=(0.00, 0.14, -69.13) energia=0,93
+RC167 conversa=True luz=False mão=False
+RC167 porta=True posição=(-11.42, 0.84, -46.97)
+RC167 aberta=True
+RC167 foco carta=RC11 Investigation (Colares.Investigation11) id=0 ponto=(-11.79, 1.77, -67.65) olho=(-11.79, 2.41, -66.53) mira=1 obstáculo=Miguel Almeida (UnityEngine.CharacterController) dist=1,29161
+RC167 carta=True posição=(-11.79, 0.76, -66.53)
+RC167 percurso da chegada
+RC159 saída 0
+
+[kit167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 três estados de lanterna, troca de equipamento e bloqueio no visor
+RC167 intro pulada, mãos livres
+RC159 saída 0
+
+[load167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 reaberto slot=1 estado=Stored luz=False mão=False
+RC167 reaberto slot=2 estado=Lit luz=True mão=True
+InvalidDataException: Restaurar Ready
+RC159 saída 1
+
+[walk167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 minutos 0,00 início posição=(0.00, 0.10, -75.00) dia=1,00 provas=0
+RC167 câmera na porta, folga=0,160m
+RC167 lanterna apagada na porta, folga=0,101m
+RC167 minutos 0,14 porta e caixa posição=(-14.92, 0.84, -66.30) dia=1,00 provas=0
+RC167 minutos 3,14 vila posição=(1.16, 0.14, -69.24) dia=1,00 provas=0
+RC167 pista 0 por E=True
+RC167 pista 1 por E=False
+RC167 minutos 3,39 tarde posição=(0.00, 0.10, -75.00) dia=0,52 provas=2
+RC167 pista 2 por E=True
+RC167 pista 3 por E=False
+RC167 minutos 7,24 noite posição=(0.00, 0.10, -75.00) dia=0,00 provas=4
+RC167 dica à noite=True noite=True tempo=441,9
+RC167 minutos 10,98 rua à noite posição=(2.01, 0.14, -69.53) dia=0,00 provas=4
+RC167 minutos 15,08 fim posição=(2.07, 0.15, -69.55) dia=0,00 provas=4
+RC159 saída 0
+
+[field167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 reflexo da rua Colares/Varzea
+RC167 corrida posição=(0.00, 0.14, -69.13) energia=0,93
+RC167 conversa=True luz=False mão=False
+RC167 porta=True posição=(-11.42, 0.84, -46.97)
+RC167 aberta=True
+RC167 foco carta=RC11 Investigation (Colares.Investigation11) id=0 ponto=(-11.79, 1.77, -67.65) olho=(-11.79, 2.41, -66.53) mira=1 obstáculo=Miguel Almeida (UnityEngine.CharacterController) dist=1,29161
+RC167 carta=True posição=(-11.79, 0.76, -66.53)
+RC167 percurso da chegada
+RC159 saída 0
+
+[store167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 três estados de lanterna, troca de equipamento e bloqueio no visor
+RC167 intro pulada, mãos livres
+RC159 saída 0
+
+[reopen167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 reaberto slot=1 estado=Stored luz=False mão=False
+RC167 reaberto slot=2 estado=Ready luz=False mão=True
+RC167 reaberto slot=3 estado=Lit luz=True mão=True
+RC167 JSON anterior, 16 provas e estado Lit
+RC159 saída 0
+
+[tour167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 minutos 0,00 início posição=(0.00, 0.10, -75.00) dia=1,00 provas=0
+RC167 câmera na porta, folga=0,160m
+RC167 lanterna apagada na porta, folga=0,101m
+RC167 minutos 0,14 porta e caixa posição=(-14.92, 0.84, -66.30) dia=1,00 provas=0
+RC167 minutos 3,14 vila posição=(1.16, 0.14, -69.24) dia=1,00 provas=0
+RC167 pista 0 por E=True posições=1 local=(-11.79, 0.76, -66.53)
+RC167 pista 1 por E=True posições=3 local=(-45.78, 0.47, -12.98)
+RC167 minutos 3,41 tarde posição=(0.00, 0.10, -75.00) dia=0,52 provas=2
+RC167 pista 2 por E=True posições=1 local=(13.05, 0.76, -65.92)
+RC167 pista 3 por E=True posições=3 local=(0.40, 0.32, 187.51)
+RC167 minutos 7,20 noite posição=(0.00, 0.10, -75.00) dia=0,00 provas=4
+RC167 dica à noite=True noite=True tempo=482,6
+RC167 minutos 10,94 rua à noite posição=(1.17, 0.14, -69.24) dia=0,00 provas=4
+RC167 minutos 15,04 fim posição=(1.24, 0.14, -69.25) dia=0,00 provas=4
+RC159 saída 0
+
+Processo do Editor após a saída registrada pelo roteiro = -1073741819 (0xC0000005)
+\C\Baselib_ThreadLocalStorage.inl.h(20): Assertion failed ((result != NULL) || (GetLastError() == 0L))
+
+[keys167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 OK Configurações por setas e Enter
+RC159 OK Avançar introdução
+RC159 OK Andar e correr
+RC159 OK Movimento e mouse
+RC159 OK Movimento A
+RC159 OK Movimento S
+RC159 OK Movimento D
+RC159 remapeamentos aceitos e restaurados 15
+RC159 OK Recusar F em Interagir
+RC159 OK Vincular Q
+RC159 OK Cancelar captura sem sair da página
+RC159 OK Desativar dicas pelo menu
+RC159 OK Pular pelo menu
+RC159 OK Reiniciar pelo menu
+RC159 OK Persistência de tecla e acessibilidade
+RC159 OK Voltar com balanço desativado
+RC159 OK Lanterna F
+RC159 OK Objetivo F7
+RC159 OK Desempenho F10
+RC159 OK Inventário I
+RC159 OK Exclusão de painéis
+RC159 OK Mapa M
+RC159 OK Foco de conversa Seu Bento (Colares.VillageResident10)
+RC159 OK Tecla anterior livre
+RC159 OK Conversa remapeada
+RC159 OK Depoimento anotado
+RC159 OK Checkpoint de conversa em jogo
+RC159 OK Restaurar E
+RC159 OK Visada do documento
+RC159 OK Registro com E
+RC159 OK Checkpoint da carta por identificador
+RC159 OK Caderno Tab
+RC159 OK Ler com E no caderno
+RC159 OK Visor P
+RC159 OK Fotografia gravada
+RC159 OK Esc do visor sem pausa
+RC159 OK Prévia do arquivo PNG
+RC159 OK Porta com E
+RC159 OK Anotação de campo
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Alcance Drawer 13/13
+RC159 OK Pegar objeto
+RC159 OK Soltar objeto
+RC159 OK Alcance Pickup 1/13
+RC159 OK Ação em Switch
+RC159 OK Alcance Switch 1/13
+RC159 OK Rádio com E
+RC159 OK Sintonia com T
+RC159 OK Televisão com E
+RC159 OK Papel opcional com E
+RC159 OK Documento Forest document 0
+RC159 OK Documento Optional investigation document 0
+RC159 OK Travessia de canoa com E
+RC159 OK Sem retorno antecipado 0
+RC159 OK Retorno 0 pelo caderno
+RC159 OK Sem retorno antecipado 1
+RC159 OK Retorno 1 pelo caderno
+RC159 OK Sem retorno antecipado 2
+RC159 OK Retorno 2 pelo caderno
+RC159 OK Sem retorno antecipado 3
+RC159 OK Retorno 3 pelo caderno
+RC159 OK Lição da lanterna
+RC159 OK Pular tutorial
+RC159 OK Desativar
+RC159 OK Revisitar
+RC159 OK Equipar sem acender em XInputController
+RC159 OK Ligar em XInputController
+RC159 OK Movimento reduzido em XInputController
+RC159 OK Guardar em XInputController
+RC159 OK Equipar sem acender em DualShockGamepad
+RC159 OK Ligar em DualShockGamepad
+RC159 OK Movimento reduzido em DualShockGamepad
+RC159 OK Guardar em DualShockGamepad
+RC159 fim do percurso, falhas=0
+RC159 saída 0
+
+[night167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 minutos 0,00 início posição=(0.00, 0.10, -75.00) dia=1,00 provas=0
+RC167 câmera na porta, folga=0,160m
+RC167 lanterna apagada na porta, folga=0,101m
+RC167 minutos 0,14 porta e caixa posição=(-14.92, 0.84, -66.30) dia=1,00 provas=0
+RC167 minutos 3,14 vila posição=(1.16, 0.14, -69.24) dia=1,00 provas=0
+RC167 pista 0 por E=True posições=1 local=(-11.79, 0.76, -66.53)
+RC167 pista 1 por E=True posições=3 local=(-45.78, 0.47, -12.98)
+RC167 minutos 3,41 tarde posição=(0.00, 0.10, -75.00) dia=0,52 provas=2
+RC167 pista 2 por E=True posições=1 local=(13.05, 0.76, -65.92)
+RC167 pista 3 por E=True posições=3 local=(0.40, 0.32, 187.51)
+RC167 minutos 7,36 noite posição=(0.00, 0.10, -75.00) dia=0,00 provas=4
+RC167 espera pela dica após retorno à rua=20,00s
+RC167 dica à noite=False noite=True tempo=461,4
+InvalidDataException: Tutorial de iluminação
+RC159 saída 1
+
+[return167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 minutos 0,00 início posição=(0.00, 0.10, -75.00) dia=1,00 provas=0
+RC167 câmera na porta, folga=0,160m
+RC167 lanterna apagada na porta, folga=0,101m
+RC167 minutos 0,14 porta e caixa posição=(-14.92, 0.84, -66.30) dia=1,00 provas=0
+RC167 minutos 3,14 vila posição=(1.16, 0.14, -69.24) dia=1,00 provas=0
+RC167 pista 0 por E=True posições=1 local=(-11.79, 0.76, -66.53)
+RC167 pista 1 por E=True posições=3 local=(-45.78, 0.47, -12.98)
+RC167 minutos 3,41 tarde posição=(0.00, 0.10, -75.00) dia=0,52 provas=2
+RC167 pista 2 por E=True posições=1 local=(13.05, 0.76, -65.92)
+RC167 pista 3 por E=True posições=3 local=(0.40, 0.32, 187.51)
+RC167 minutos 7,20 noite posição=(0.00, 0.10, -75.00) dia=0,00 provas=4
+RC167 luz alvo= ocupado=False evento=False oferecida=True dica=Light espera=-454,6 lições=27
+RC167 espera pela dica após retorno à rua=0,00s
+RC167 dica à noite=True noite=True tempo=432,2
+RC167 minutos 10,94 rua à noite posição=(1.25, 0.14, -69.25) dia=0,00 provas=4
+RC167 minutos 15,04 fim posição=(1.32, 0.14, -69.26) dia=0,00 provas=4
+RC159 saída 0
+
+[box167]
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC167 chegada posição=(0.00, 0.10, -75.00) dia=1,00 luz=False mão=False energia=1
+RC167 minutos 0,00 início posição=(0.00, 0.10, -75.00) dia=1,00 provas=0
+RC167 câmera na porta, folga=0,160m
+RC167 lanterna apagada na porta, folga=0,101m
+RC167 alcance ao levantar 0,160m, alvo Movable wooden box
+RC167 minutos 0,14 porta e caixa posição=(-14.92, 0.84, -66.30) dia=1,00 provas=0
+RC159 saída 0

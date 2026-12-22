@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC167.0 — Ponto de retomada
+
+Partir do [relatório de primeira pessoa](My%20project/QA/RC1670.md) e das [pendências de autoria](My%20project/QA/RC1660-licencas.md). Em uma partida isolada, repetir a chegada e a primeira noite em tempo real. Conferir quinas de janelas e portas em movimento com a câmera erguida e a lanterna apagada. Verificar a saída nativa do Editor e medir tempos de quadro em 1080p no hardware de referência. Manter a cena e os identificadores de malha.
+
 ## RC166.0 — Ponto de retomada
 
 Partir de [RC166.0](My%20project/QA/RC1660.md). Priorizar as pendências de autoria e licença, a navegação com controles físicos e a escuta do tema em caixas e fones. Preservar os oito capítulos, a recuperação de campanha, os 921 IDs por idioma e a separação entre a tela de créditos e o filtro PSX. Nenhuma build foi gerada nesta etapa.

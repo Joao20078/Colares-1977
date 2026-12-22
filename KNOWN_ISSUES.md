@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC167.0 — Cobertura da primeira pessoa
+
+- Uma execução chegou ao fim do percurso e o Unity registrou falha nativa em Baselib durante o encerramento. Ver o [registro das sessões](My%20project/QA/RC1670-checks.txt) para distinguir a saída do roteiro da saída do processo.
+- As folgas foram medidas diante de uma folha de porta. Faltam quinas oblíquas, colisores finos em movimento e ensaio manual com controles físicos e diferentes campos de visão.
+- A partida de 15 minutos usou tempo de simulação acelerado e reposicionamento em pontos de observação. Falta a primeira visita contínua em tempo real e medição de desempenho no PC alvo. Continuam válidas as pendências de licenças da RC166.0.
+
 ## RC166.0 — Conferências pendentes
 
 Faltam testes em controles físicos Xbox e PlayStation, em modo tela cheia fora do Editor e no hardware alvo. A arte do ícone é um recorte de 512 px. As tabelas passaram na conferência de dados e as cartelas foram verificadas no Editor, com revisão linguística integral ainda pendente. Antes de distribuir, verificar [permissões e arquivos locais](My%20project/QA/RC1660-licencas.md), sobretudo as sete texturas, os quatro áudios do rádio, os modelos RC149 e o efeito gerado no ElevenLabs.

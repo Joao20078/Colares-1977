@@ -1,5 +1,14 @@
 # Changelog
 
+## RC167.0 — As mãos de Miguel
+
+- Corrigida a luz que voltava com a câmera de jogo após o prólogo. O estado persistente da lanterna passou a ser independente da apresentação nas conversas e no visor.
+- Novas malhas de mãos, mangas e acessórios, revisão da câmera analógica e da lanterna de duas pilhas. Animações de troca, maçaneta, coleta e disparo. Recuo diante de obstáculos.
+- Movimento proporcional ao deslocamento, opção de conforto respeitada e indicador de esforço contextual.
+- A cápsula de Miguel deixou de bloquear a coleta da primeira carta. Dica de luz na primeira oportunidade à noite. Instruções atualizadas em dez idiomas.
+- Reflexos e bordas de barro nas poças, aviso de salvamento fora do visor e da empunhadura.
+- [Percurso, resultados e comparações](My%20project/QA/RC1670.md).
+
 ## RC166.0 — Travessia e créditos
 
 - Crédito de criação e direção para João Gabriel Rosa Lima e ficha institucional da Sombra Games. Tema instrumental “Depois da última página”, cinco cartelas, aviso de ficção, licenças consultáveis e ícone com o símbolo oficial.

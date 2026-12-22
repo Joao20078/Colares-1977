@@ -1,5 +1,11 @@
 # Estado
 
+## RC167.0 — Primeira pessoa
+
+Miguel desembarca de mãos livres. Um toque na ação da lanterna acende ou apaga. Manter a tecla pressionada tira a lanterna apagada da bolsa ou guarda o equipamento. A campanha salva essa escolha. A resistência só aparece durante a corrida e a recuperação.
+
+[Validação no Editor](My%20project/QA/RC1670.md) · [Chegada](My%20project/QA/Screenshots/PrimeiraPessoa/Comparison/chegada.png) · [Conversa](My%20project/QA/Screenshots/PrimeiraPessoa/Comparison/conversa.png) · [Checkpoints](My%20project/QA/Screenshots/PrimeiraPessoa/Comparison/estados.png)
+
 ## RC166.0 — Créditos e acabamento
 
 As cartelas da Sombra Games estão no menu e após o epílogo, com tema original, leitor de licenças e arte oficial no ícone. A travessia e as passagens de capítulo usam a vila em tempo real. O Input System reconhece controles Xbox e PlayStation. O Editor reabriu seis finais e recuperou os ajustes do controle. Testes com dispositivos virtuais, sem build ou push.
