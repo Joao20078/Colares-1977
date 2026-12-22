@@ -175,7 +175,8 @@ namespace Colares {
   }
   bool Footing(Vector3 point){
    if(!Physics.Raycast(point+Vector3.up*.31f,Vector3.down,out var hit,1.32f,~0,QueryTriggerInteraction.Ignore))return false;
-   return !Submerged(hit);
+   // A dropped crate, a resident or the vertical side of a pier is not a bank.
+   return hit.normal.y>.58f&&!hit.rigidbody&&!hit.collider.GetComponentInParent<VillageResident10>()&&!Submerged(hit);
   }
   void GuardShore(){
    if(!controller.isGrounded||velocity.sqrMagnitude<.001f)return;

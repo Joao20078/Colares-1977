@@ -193,6 +193,12 @@ public sealed class Notebook107:MonoBehaviour {
   }else if(tab==2){
    if(TideCase160.Started)
     Lex.Line(Lex.Key("Notebook.37")+Label(Cmd.Next)+" "+Label(Cmd.Next),small);
+   int missing=investigation.Suggestion();
+   for(int pair=0;pair<Narrative121.Tasks.Length&&missing>=0;pair++){
+    if(investigation.PairMember(pair,0)!=missing&&investigation.PairMember(pair,1)!=missing)continue;
+    Lex.Line(Narrative121.Questions[pair],ink);
+    break;
+   }
    Lex.Line(Lex.Key("Notebook.38")+investigation.Lead(),ink);
    if(investigation.Total==0)Lex.Line(Lex.Key("Notebook.39"),ink);
    for(int id=0;id<investigation.Length;id++){

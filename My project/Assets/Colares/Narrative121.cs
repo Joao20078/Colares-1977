@@ -102,7 +102,7 @@ public sealed class Narrative121:MonoBehaviour {
   bool end=main.Length>0&&total==main.Length;
   if(next!=chapter||end!=complete||total!=count){
    note=chapter==next&&count>=0&&total>count&&!end;
-   lifetime=end?10:note?5:5.4f;
+   lifetime=end?10:note?6:total==0?8:6.3f;
    remaining=Menu16.FreeExploration?0:lifetime;
    complete=end;chapter=next;count=total;
   }
@@ -147,7 +147,7 @@ public sealed class Narrative121:MonoBehaviour {
   string cap=complete?Lex.Key("Cinematic.13"):entry?Lex.Key("Narrative.54"):Lex.Key("Narrative.55")+(chapter+1).ToString("00");
   string title=complete?Lex.Key("Narrative.56"):entry?Lex.Key("Narrative.57")+count.ToString("00"):Chapters[chapter];
   string body=complete?Lex.Key("Narrative.58"):pinned?main.Lead():
-   entry?(main.Latest>=0?main.Reflection():Notes[Mathf.Clamp(count,0,Notes.Length-1)]):Tasks[chapter];
+   entry?(main.Latest>=0?main.Reflection():Notes[Mathf.Clamp(count,0,Notes.Length-1)]):main.NextStep();
   string key=Label(entry||complete?Cmd.Book:Cmd.Goal);
   string action=complete?Lex.Key("Narrative.59"):entry?Lex.Key("Narrative.60"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
   if(complete&&pinned){key=Label(Cmd.Goal);action=Lex.Key("Narrative.61");}

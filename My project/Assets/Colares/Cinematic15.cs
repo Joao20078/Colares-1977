@@ -254,7 +254,22 @@ public sealed class Cinematic15 : MonoBehaviour {
   switch(id){
    case 0:Frame(new(-86,1.41f,-38),new(-72,1.27f,-35),new(-61,1.81f,-32),new(-60,1.41f,-32),55,-4,1);break;
    case 1:Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
-   case 2:Frame(new(-1,1.79f,-72),new(-2.52f,1.66f,-68),new(-10,2.55f,-65),new(-10,1.75f,-65),54,-6);break;
+   case 2:{
+   // From the room to the street. The last frame shares Miguel's real lens and pose.
+   float u=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.09f,.96f,t));
+   var eye=gameplay.transform;
+   var start=eye.position+new Vector3(-.62f,.18f,1.18f);
+   var aim=Quaternion.LookRotation(new Vector3(-9.9f,1.95f,-65)-start);
+   float pass=Reduced?1:u;
+   cinematic.transform.SetPositionAndRotation(Vector3.Lerp(start,eye.position,pass),
+    Quaternion.Slerp(aim,eye.rotation,pass));
+   cinematic.fieldOfView=Mathf.Lerp(49,playerFov,pass);
+   if(phase==0&&t>.34f){
+    phase=1;
+    AmbientSound130.Play(Cue.Creak,AmbientSound130.Bus.Ambiente,new(-6.2f,1.1f,-65),.36f,true,.86f);
+   }
+   break;
+  }
    case 3:case 4:{
     if(!witness){Frame(new(-55,1.85f,-32),new(-57,1.92f,-32),new(-62,1.5f,-31),new(-64,1.6f,-31),44);break;}
     Vector3 face=witness.transform.position+Vector3.up*1.52f;
@@ -505,7 +520,10 @@ public sealed class Cinematic15 : MonoBehaviour {
   string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
   if(sequence==8&&beat==25)subtitle=localTime<.3f?subtitle:localTime<.63f?"":Lex.Key("Press.knock");
   bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
-  Ink(0,0,w,bar,black);Ink(0,h-bar,w,bar,black);
+  bool arriving=sequence==0&&!prologue&&beat==2;
+  float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;
+  float bars=bar*(1-handoff);
+  Ink(0,0,w,bars,black);Ink(0,h-bars,w,bars,black);
   var old=GUI.color;
   if(prologue){
    float u=Mathf.Clamp01(prologueTime/IntroSeconds);
@@ -560,9 +578,9 @@ public sealed class Cinematic15 : MonoBehaviour {
   Ink(x,y+h*.068f,w*.22f*reveal,2,brass);
   Lex.Label(new Rect(x,y+.073f*h,w*.745f,h*.117f),title,heading);
  }
-   GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12)));
+   GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12))*(1-handoff));
    if(beat>=0)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
-   Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
+   if(!arriving)Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
   }
   GUI.color=old;
   if(prologue||elapsed<2.65f){

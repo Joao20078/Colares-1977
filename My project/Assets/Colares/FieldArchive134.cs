@@ -15,7 +15,7 @@ public sealed class FieldArchive134 : MonoBehaviour {
   Lex.Key("FieldArchive.18"),Lex.Key("FieldArchive.19")
  };
  static readonly int[] witnesses={0,3,2,1};
- readonly Vector3[] sites={new Vector3(-48,0,-25),new Vector3(150,0,18),new Vector3(0,0,145),new Vector3(0,0,177),
+ readonly Vector3[] sites={new Vector3(-48,0,-25),new Vector3(150,0,18),new Vector3(2.62f,0,144.7f),new Vector3(-2.78f,0,174.9f),
   new(-65,0,-32),new(31,0,0),new(2.45f,0,-58.6f),Vector3.zero};
  Transform player,home;
  int mask;

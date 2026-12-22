@@ -38,12 +38,19 @@ namespace Colares
         };
         public int Latest { get; private set; } = -1;
         public int PairMember(int pair, int side) => itinerary[pair*2+side];
+        const string LastPage="Colares.LastPage168";
         public int Suggestion()
         {
+            // Rejoin the most recent unfinished comparison, even after a detour or a reload.
+            int latest=System.Array.IndexOf(itinerary,Latest);
+            if(latest>=0&&Has(Latest)){
+                int other=itinerary[latest^1];
+                if(other<Length&&!Has(other))return other;
+            }
             // Follow a lead already opened, even if the first find was in the last district.
             for(int i=0;i<itinerary.Length;i+=2){
                 int a=itinerary[i], b=itinerary[i+1];
-                if(Has(a)!=Has(b))return Has(a)?b:a;
+                if(a<Length&&b<Length&&Has(a)!=Has(b))return Has(a)?b:a;
             }
             foreach(int id in itinerary)if(id<Length&&!Has(id))return id;
             for(int id=0;id<Length;id++)if(!Has(id))return id;
@@ -53,6 +60,15 @@ namespace Colares
         {
             int id=Suggestion();
             return id<0?Lex.Key("Investigation.9"):Place(id);
+        }
+        public string NextStep()
+        {
+            int id=Suggestion();
+            if(id<0||Total==0)return Lead();
+            string place=Place(id);
+            int dot=place.IndexOf('•');
+            // The objective card gives a landmark. Pinning it reveals the precise surface.
+            return Title(id)+"  /  "+(dot>0?place.Substring(0,dot).TrimEnd():place);
         }
         public string Reflection()
         {
@@ -88,8 +104,9 @@ namespace Colares
 
         public void RestoreMask(int bits)
         {
-            Latest = -1;
             found = bits & ((1 << Length)-1);
+            int last=Campaign163.GetInt(LastPage)-1;
+            Latest=Has(last)?last:-1;
             collected = 0;
             if (expansion) expansion.progress = 0;
             for (int i = 0; i < Length; i++)
@@ -115,6 +132,7 @@ namespace Colares
         {
             if (id < 0 || id >= Length || Has(id) || !Item(id)) return false;
             Latest = id;
+            if(Campaign163.Active>=0)Campaign163.SetInt(LastPage,id+1);
             Campaign163.Request();
             found |= 1 << id;
             if (id < evidence.Length) collected++;

@@ -21,6 +21,7 @@ namespace Colares.EditorTools {
    if(Arg("-icons166"))Icon166();
    if(Arg("-import162"))Atlas162.Import();
    if(Arg("-mesh165"))Village151.Bake165();
+   if(Arg("-bake168"))Village151.Bake168();
    if(Arg("-bakePort"))Village151.BakeLanding();
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();

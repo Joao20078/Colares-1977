@@ -29,6 +29,86 @@ namespace Colares {
    Quaternion hung;
    Material flood;
    public void Dispose(){if(flood)UnityEngine.Object.Destroy(flood);}
+   Transform ribbon;
+   float nextTap,replyTap;
+   void Clappers(float gust,Camera eye){
+    if(!ribbon)return;
+    bool listening=eye&&(eye.transform.position-ribbon.position).sqrMagnitude<11*11&&
+     !StoryEvents1211.Active&&!AnomalyDirector.Active&&!VillageDialogue10.Speaking;
+    float catchWind=listening?Mathf.Clamp01((Time.time-nextTap+1)*3):0;
+    float tick=Time.time;
+    ribbon.localRotation=Quaternion.Euler(6+gust*.86f*Mathf.Sin(tick*1.63f),0,
+     gust*.53f*Mathf.Sin(tick*2.25f)+13*catchWind);
+    if(!listening){replyTap=0;return;}
+    if(replyTap>0&&tick>=replyTap){
+     AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Ambiente,ribbon.position,.33f,true,1.28f);
+     replyTap=0;
+    }
+    if(tick<nextTap)return;
+    nextTap=tick+Mathf.Lerp(14,6,Mathf.Clamp01(gust/17));
+    replyTap=tick+.58f;
+    AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Ambiente,ribbon.position,.41f,true,1.51f);
+   }
+   void Stops(Transform region,VillageSet159 set,System.Action<Vector3,float,bool> lamp){
+    var figures=new Dictionary<string,Mesh>();
+    foreach(var m in Resources.LoadAll<Mesh>("Ramos168"))figures.Add(m.name,m);
+    if(!figures.ContainsKey("Ramos168")||!figures.ContainsKey("Pedidos")||!figures.ContainsKey("Revelação")||
+       !figures.ContainsKey("Taquaras")||!figures.ContainsKey("Fita de vento")||!figures.ContainsKey("Cheia")||!figures.ContainsKey("Balança")){Debug.LogError("Colares / Ramos168");return;}
+    Transform Site(string name,Vector3 point,float yaw,Vector3 center,Vector3 size){
+     var obj=new GameObject(name);
+     var t=obj.transform;t.SetParent(region,false);t.SetPositionAndRotation(point,Quaternion.Euler(0,yaw,0));
+     obj.AddComponent<MeshFilter>().sharedMesh=figures[name=="Salga"?"Ramos168":name];
+     obj.AddComponent<MeshRenderer>().sharedMaterial=set.paint;
+     Solid(t,center,size);
+     return t;
+    }
+    void Solid(Transform t,Vector3 center,Vector3 size){
+     var box=t.gameObject.AddComponent<BoxCollider>();
+     box.center=center;box.size=size;
+    }
+    // The four observation spots already have archive IDs. Leave the street,
+    // both end doors and the edge of the crossing open in either direction.
+    var fish=Site("Salga",new(-48.08f,.66f,-24.46f),-14,new(0,.326f,.056f),new(2.2f,.69f,.584f));
+    foreach(int sign in new[]{-1,1})Solid(fish,new(1.06f*sign,1.23f,0),new(.144f,1.39f,.152f));
+    var wind=Site("Taquaras",new(150.17f,.15f,17.67f),198,new(-.53f,1,0),new(.202f,2.43f,.19f));
+    var tie=new GameObject("Fita de vento");
+    tie.transform.SetParent(wind,false);ribbon=tie.transform;ribbon.localPosition=new(.15f,2.018f,.116f);
+    tie.AddComponent<MeshFilter>().sharedMesh=figures[tie.name];
+    tie.AddComponent<MeshRenderer>().sharedMaterial=set.paint;
+    var market=Site("Balança",new(3.86f,-.05f,145.1f),217,new(0,.422f,.09f),new(2.984f,.94f,1.17f));
+    foreach(int side in new[]{-1,1})Solid(market,new(1.27f*side,1.54f,0),new(.13f,1.38f,1.28f));
+    Solid(market,new(0,2.29f,0),new(2.98f,.346f,1.51f));
+    lamp(market.TransformPoint(-1.045f,1.74f,.46f),.59f,true);
+    var chapel=Site("Pedidos",new(-3.35f,-.05f,174.58f),159,new(0,.81f,.045f),new(.94f,1.74f,.58f));
+    lamp(chapel.TransformPoint(.006f,1.314f,.312f),.46f,true);
+    Site("Cheia",new(188.52f,-.05f,10.61f),251,new(-.186f,.96f,.02f),new(.895f,2.07f,.481f));
+    var cabin=Site("Revelação",new(231,.012f,35.35f),173,new(0,.393f,.079f),new(1.65f,.91f,.72f));
+    foreach(int sign in new[]{-1,1})Solid(cabin,new(1.233f*sign,1,0),new(.124f,2.09f,.124f));
+
+    // Restrict pruning to the low understory. Check both LODs and their swept
+    // footprint, otherwise the foliage can reappear over the fishing ledger.
+    int layer=LayerMask.NameToLayer("Detalhes da vila");
+    bool Clear(Vector3 p){
+     bool Rect(float x,float z,float w,float h)=>Mathf.Abs(p.x-x)<w&&Mathf.Abs(p.z-z)<h;
+     return Rect(-46,-15,3.62f,3.15f)||Rect(-48,-24,1.95f,2.62f)||
+      Rect(-5.62f,-65.82f,3.39f,2.89f)||Rect(150,16.9f,1.3f,1.44f)||
+      Rect(3.65f,144.5f,1.98f,1.96f)||Rect(-3.8f,174.1f,1.21f,1.47f)||
+      Rect(187.26f,9.85f,3.06f,1.8f)||Rect(231,33.74f,1.93f,2.31f)||
+      Rect(72,-4.68f,1.97f,3.37f);
+    }
+    foreach(string root in new[]{"RC97 Tropical understory","RC1163 Northern understory","Mata e rio 155","RC149 Margens e sub-bosque","Encomendas 156","Sub-bosque 155","Ribeira 156",region.name}){
+     var group=GameObject.Find(root);if(!group)continue;
+     foreach(var plant in group.GetComponentsInChildren<MeshRenderer>()){
+      switch(plant.name){
+       case "Near foliage": case "Far foliage": case "Folhagem de margem": case "Pacova":
+       case "Samambaia": case "Helicônia": case "Várzea": case "Capoeira": break;
+       default:continue;
+      }
+      if(Clear(plant.bounds.center)||Clear(plant.transform.position))plant.enabled=false;
+      else if(plant.name!="Várzea"&&layer>=0&&plant.gameObject.layer==0&&!plant.TryGetComponent<Collider>(out _))plant.gameObject.layer=layer;
+     }
+    }
+   }
    void Landing(Transform region,VillageSet159 set,System.Action<Vector3,float,bool> lamp){
     var models=new Dictionary<string,Mesh>();
     foreach(var m in Resources.LoadAll<Mesh>("Colares/Porto162"))models.Add(m.name,m);
@@ -303,7 +383,8 @@ namespace Colares {
       Border(side*(i<2?3.59f:2.7f+.62f*(float)dice.NextDouble()),z,i==6||i==9);
       Border(side*4.36f,z-.72f,false,.75f);
      }
-     Debug.Log($"Colares estuário {region.childCount} peças, {palms.Count} touceiras, {slot} canteiros");
+     Stops(region,set,Lamp);
+    Debug.Log($"Colares estuário {region.childCount} peças, {palms.Count} touceiras, {slot} canteiros");
     }else Debug.LogError("Conjunto Estuario161 incompleto");
     foreach(string root in new[]{"RC1271 World details","RC1183 Household details"}){
      var lots=GameObject.Find(root);
@@ -385,6 +466,7 @@ namespace Colares {
      r.SetPropertyBlock(flame);
     }
     float gust=(3+wind*14)*(1-.92f*AnomalyDirector.Hush);
+    Clappers(gust,eye);
     if(net)net.localRotation=hung*Quaternion.Euler(gust*.32f*Mathf.Sin(Time.time*.97f),0,0);
     for(int i=0;i<palms.Count;i++){
      var t=palms[i];

@@ -12,24 +12,34 @@ public sealed class Performance59 : MonoBehaviour {
  // ground cover and small timber details share the distance cutoff.
  int detailLayer=-1;
  Camera detailView;
- float previousCutoff,appliedCutoff;
+ float previousCutoff,appliedCutoff,previousWorld,appliedWorld;
  void ReleaseCutoff(){
   if(detailView&&detailLayer>=0){
    var distances=detailView.layerCullDistances;
    distances[detailLayer]=previousCutoff;
+   distances[0]=previousWorld;
    detailView.layerCullDistances=distances;
   }
-  detailView=null;appliedCutoff=0;
+  detailView=null;appliedCutoff=appliedWorld=0;
  }
  void SetCutoff(float range){
   if(detailLayer<0)return;
   if(detailView!=observer){
    ReleaseCutoff();detailView=observer;
-   previousCutoff=observer.layerCullDistances[detailLayer];
+   var saved=observer.layerCullDistances;
+   previousCutoff=saved[detailLayer];previousWorld=saved[0];
   }
-  if(Mathf.Approximately(appliedCutoff,range))return;
+  // Retire whole renderers only after they disappear into the fog. Per-layer
+  // culling leaves the projection and large water and shoreline meshes intact.
+  float world=previousWorld;
+  if(RenderSettings.fog&&RenderSettings.fogMode==FogMode.Linear&&observer.GetComponentInParent<FoundationPlayer>()){
+   float edge=Mathf.Max(120,Mathf.Ceil(RenderSettings.fogEndDistance/8)*8+20);
+   if(edge<observer.farClipPlane&&(world<=0||edge<world))world=edge;
+  }
+  if(Mathf.Approximately(appliedCutoff,range)&&Mathf.Approximately(appliedWorld,world))return;
   var distances=detailView.layerCullDistances;
-  distances[detailLayer]=range;detailView.layerCullDistances=distances;appliedCutoff=range;
+  distances[detailLayer]=range;distances[0]=world;detailView.layerCullDistances=distances;
+  appliedCutoff=range;appliedWorld=world;
  }
  void Start(){detailLayer=LayerMask.NameToLayer("Detalhes da vila");originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-colaresBenchmark")>=0)

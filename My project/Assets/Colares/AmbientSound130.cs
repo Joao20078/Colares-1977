@@ -493,6 +493,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  LandingSounds(signal);
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
+ if(StoryEvents1211.Passage>=0)quiet*=Mathf.Lerp(1,.035f,StoryEvents1211.Stillness);
   quiet*=VillageDialogue10.Speaking?.62f:Mathf.Lerp(1,.72f,AnomalyDirector.Noise);
   if(AnomalyDirector.Current==35)quiet*=1-Mathf.SmoothStep(0,.94f,AnomalyDirector.Hush);
  // Let the riverside follow the listener along the shore, not across the channel.

@@ -11,11 +11,12 @@ namespace Colares {
   static int learned;
   static float distance,turn;
   static int revision;
+  static bool practice;
   public static bool Hints {get;private set;}
   public static bool Skipped=>learned==All;
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
   static void Init(){
-   distance=turn=0;
+   distance=turn=0;practice=false;
    learned=Campaign163.GetInt(Progress,0);
    Hints=PlayerPrefs.GetInt(Enabled,1)!=0;
   }
@@ -24,6 +25,7 @@ namespace Colares {
    Hints=on;PlayerPrefs.SetInt(Enabled,on?1:0);PlayerPrefs.Save();revision++;
   }
   public static void Restart(bool replay=true){
+   practice=replay&&Narrative121.Filed;
    distance=turn=0;learned=0;revision++;Campaign163.SetInt(Progress,0);
    if(replay)EnableHints(true);
   }
@@ -58,6 +60,9 @@ namespace Colares {
   void LateUpdate(){
    hint=null;
    if(!Hints||Skipped||Time.timeScale<=0||!story)return;
+   // The last page already tells the reader how to open the printed story.
+   // Respect an explicit tutorial restart from the settings even after filing.
+   if(!practice&&!Menu16.FreeExploration&&Narrative121.Filed&&story.Length>0&&story.Total==story.Length)return;
    if(VillageDialogue10.Speaking){Done(Lesson.Talk);return;}
    if(Notebook107.IsOpen){Done(Lesson.Book);return;}
    if(generation!=revision){generation=revision;next=since=0;offeredAtNight=false;}

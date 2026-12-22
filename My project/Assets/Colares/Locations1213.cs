@@ -8,10 +8,11 @@ public sealed class Locations1213:MonoBehaviour {
  static readonly string[] Tasks={Lex.Key("Locations.4"),Lex.Key("Locations.5"),Lex.Key("Locations.6"),Lex.Key("Locations.7")};
  static readonly string[] Findings={Lex.Key("Locations.8"),Lex.Key("Locations.9"),Lex.Key("Locations.10"),Lex.Key("Locations.11")};
  static readonly Vector3[] Centers={new Vector3(-37,0,112),new Vector3(36,0,145),new Vector3(-36,0,178),new Vector3(238,0,35)};
+ Investigation11 story;
  FoundationPlayer player;AbandonedInvestigation1192 abandoned;ForestSecrets1174 forest;int seen,previous;float until;string notice;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){IsOpen=false;ClosedFrame=-1;if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<Locations1213>())new GameObject("RC1213 Location investigation").AddComponent<Locations1213>();}
- void Start(){player=FindFirstObjectByType<FoundationPlayer>();abandoned=FindFirstObjectByType<AbandonedInvestigation1192>();forest=FindFirstObjectByType<ForestSecrets1174>();seen=Campaign163.GetInt("Colares.Locations1213",0);previous=Completed();}
+ void Start(){story=FindFirstObjectByType<Investigation11>();player=FindFirstObjectByType<FoundationPlayer>();abandoned=FindFirstObjectByType<AbandonedInvestigation1192>();forest=FindFirstObjectByType<ForestSecrets1174>();seen=Campaign163.GetInt("Colares.Locations1213",0);previous=Completed();}
  bool Available(int i)=>i<3?abandoned&&abandoned.documents!=null&&i<abandoned.documents.Length&&abandoned.documents[i]:forest&&forest.clues!=null&&forest.clues.Length>0&&forest.clues[0];
  int Completed()=> (Campaign163.GetInt("Colares.Abandoned1192",0)&7)|((Campaign163.GetInt("Colares.Forest1174",0)&1)<<3);
  void Close(){IsOpen=false;ClosedFrame=Time.frameCount;}
@@ -22,7 +23,7 @@ public sealed class Locations1213:MonoBehaviour {
  void OnGUI(){
   if(Time.timeScale<=0)return;
   if(!IsOpen){
-   if(Time.unscaledTime<until&&!InteractionFocus120.Blocked()&&!VillageDialogue10.Speaking){
+   if(Time.unscaledTime<until&&!StoryEvents1211.Active&&InteractionFocus120.View()&&!InteractionFocus120.Blocked()&&!VillageDialogue10.Speaking){
     var style=RetroPrompt143.Style(TextPt(15),Color.white);style.alignment=TextAnchor.MiddleCenter;
     var r=new Rect(Screen.width*.2f,Screen.height*.66f,Screen.width*.6f,38);
     RetroPrompt143.Ink(r,new Color(.02f,.05f,.042f,.87f));
@@ -71,6 +72,22 @@ public sealed class Locations1213:MonoBehaviour {
     Stroke(new(x+3+side*6,y-4),new(x+3+side*11,y-1),2,ink);
     Stroke(new(x+3,y),new(x+3+side*9,y+6),2,ink);
    }
+  }
+  // Pencil circle on the paper map only when Miguel has pinned a lead. No live player marker.
+  int lead=story&&Objectives1201.Pinned?story.Suggestion():-1;
+  if(lead>=0&&story.Item(lead)){
+   var dest=story.Item(lead).position;
+   // The two blocks and the wharf are drawn as symbols, not to scale.
+   Vector2 pos=dest.z>=0?Point(dest):dest.x<-30?new(122,dest.z<-24?462:445):
+       new(dest.x<0?166:210,dest.z<-40?452:431);
+   Vector2 Ring(int i){
+    float a=i*.282f;
+    return pos+new Vector2(Mathf.Cos(a)*22,Mathf.Sin(a)*15)*(1+.074f*Mathf.Cos(a*3));
+   }
+   for(int i=0;i<24;i++)Stroke(Ring(i),Ring(i+1),1.8f,rust);
+   var pen=RetroPrompt143.Style(TextPt(15),rust);
+   pen.wordWrap=true;
+   Lex.Label(new Rect(240,506,306,55),story.Title(lead),pen);
   }
   int done=Completed(),line=0;
   StepTo(0,185,249);StepTo(1,185,220);StepTo(2,185,182);

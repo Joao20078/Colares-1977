@@ -98,7 +98,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  var humid=Color.Lerp(new Color(.069f,.15f,.163f),new Color(.482f,.612f,.519f),Daylight);
  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,humid,forestMist*.66f);
  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new(.102f,.188f,.229f),bank*riverMist*.6f);
- if(lightning){if(intensity>.78f&&!AnomalyDirector.Active&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
+ if(lightning){if(intensity>.78f&&!AnomalyDirector.Active&&!StoryEvents1211.Active&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
  }
  public void ApplyPeriod(float day){
   float amber=Mathf.Max(0,1-Mathf.Abs(day-.52f)*2.1f);

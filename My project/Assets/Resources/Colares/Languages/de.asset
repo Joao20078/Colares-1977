@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: Als ich meine Unterkunft erreichte, wartete ich noch immer auf die Antwort.
+    m_Localized: "Er zeigte aufs erste Haus links. \u201EAuf der Kommode liegt ein Zettel.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -655,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 160
-    m_Localized: Zweite Kapelle
+    m_Localized: Kapelle im Norden
     m_Metadata:
       m_Items: []
   - m_Id: 161
@@ -675,19 +675,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: "Die Reflexion scheint sich mit dem Strom zu \xE4ndern. Ich muss diesen Ort mit den Konten der Dorfbewohner vergleichen."
+    m_Localized: "Ein Fisch drehte sich an der Leine und warf das Sonnenlicht zur\xFCck. Kurz h\xE4tte ich geschworen, das Licht k\xE4me vom Fluss."
     m_Metadata:
       m_Items: []
   - m_Id: 166
-    m_Localized: "Die B\xE4ume d\xE4mpfen die Ger\xE4usche des Dorfes. Ich muss die Richtung und das Wetter f\xFCr jede Beobachtung hier aufzeichnen."
+    m_Localized: "Das rote Band hing still. Zweimal klapperte noch der Bambus, dann h\xF6rte ich wieder die V\xF6gel."
     m_Metadata:
       m_Items: []
   - m_Id: 167
-    m_Localized: "Die Konten aus dem n\xF6rdlichen Dorf unterscheiden sich in kleinen Details. Ich sollte sie vergleichen, bevor ich Schlussfolgerungen ziehen kann."
+    m_Localized: "Einer sah das Licht vor Marktschluss. Der andere hatte die Waage schon wegger\xE4umt. Ich halte beide Aussagen fest."
     m_Metadata:
       m_Items: []
   - m_Id: 168
-    m_Localized: Es ist still hier nach der Hektik des Dorfes. Ich schreibe nur das auf, was ich beobachten konnte.
+    m_Localized: "Gefaltete Gebetszettel neben den Blumen. Ich lie\xDF sie zu. Von hier aus sieht man die ganze Marktstra\xDFe."
     m_Metadata:
       m_Items: []
   - m_Id: 169

@@ -87,7 +87,8 @@ Shader "Colares/Noite do estuario"
                 float3 horizon=lerp(float3(.41,.55,.58),float3(.85,.34,.12),dusk);
                 float3 zenith=lerp(float3(.10,.24,.39),float3(.09,.06,.15),dusk);
                 float3 daylight=lerp(horizon,zenith,sqrt(altitude));
-                daylight+=float3(1,.71,.39)*(.96*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
+                // Fade the direct sun below the cloud bank before the moon resolves.
+                daylight+=float3(1,.71,.39)*(.96*smoothstep(.40,.56,_ColaresDay)*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
                 daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.18,.18),dusk),clouds*.68);
                 float3 color=lerp(lerp(sky,float3(.018,.030,.041),clouds*.64*(1-_ColaresNight.x)),daylight,smoothstep(0,.88,_ColaresDay));
                 // Mangroves across the open channel. Quantize the tree line, not camera rotation.

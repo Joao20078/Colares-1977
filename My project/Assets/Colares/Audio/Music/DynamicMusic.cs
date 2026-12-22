@@ -182,6 +182,11 @@ namespace Colares
                     target = Landscape(player.position, daylight, target);
             }
             if (!main && !paused && scene == 9 && target == Track.Suspense) target = Track.Crossing;
+            if (!main && !paused && scene < 0 && StoryEvents1211.Passage >= 0)
+                target = StoryEvents1211.Passage switch {
+                    1 => Track.Wharf, 2 => Track.Incident, 3 => Track.Lights,
+                    4 => Track.Investigation, 7 => Track.Climax, _ => Track.Silence
+                };
             // Leave a hole in the score when the natural chorus drops out.
             if (!main && !paused && scene < 0 && !light && !study && AnomalyDirector.Hush > .85f)
                 target = Track.Silence;

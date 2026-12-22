@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "All\u2019arrivo alla casa dove avrei dormito, aspettavo ancora la risposta."
+    m_Localized: "Indic\xF2 la prima casa a sinistra. \xABC\u2019\xE8 un biglietto sul com\xF2.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -655,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 160
-    m_Localized: Seconda cappella
+    m_Localized: Cappella a nord
     m_Metadata:
       m_Items: []
   - m_Id: 161
@@ -675,19 +675,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: La riflessione sembra cambiare con la corrente. Devo confrontare questo posto con i conti degli abitanti del villaggio.
+    m_Localized: Un pesce appeso a seccare ha riflesso il sole girandosi. Per un istante avrei giurato che la luce venisse dal fiume.
     m_Metadata:
       m_Items: []
   - m_Id: 166
-    m_Localized: Gli alberi mormorano i suoni del villaggio. Devo registrare la direzione e il tempo per ogni osservazione qui.
+    m_Localized: "Il nastro rosso si \xE8 fermato. Ho contato altri due colpi di bamb\xF9 prima di risentire gli uccelli."
     m_Metadata:
       m_Items: []
   - m_Id: 167
-    m_Localized: I conti del villaggio settentrionale differiscono in piccoli dettagli. Devo confrontarli prima di trarre conclusioni.
+    m_Localized: "Al mercato uno dice che la luce \xE8 passata prima della chiusura del banco. Un altro aveva gi\xE0 riposto la bilancia. Segno entrambe le versioni."
     m_Metadata:
       m_Items: []
   - m_Id: 168
-    m_Localized: "\xC8 silenzioso qui dopo il trambusto del villaggio. Sto scrivendo solo quello che ho potuto osservare."
+    m_Localized: Preghiere ripiegate accanto ai fiori. Non ne ho aperta nessuna. Da qui si vede tutta la via del mercato.
     m_Metadata:
       m_Items: []
   - m_Id: 169

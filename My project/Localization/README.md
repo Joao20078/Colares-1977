@@ -12,14 +12,14 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 |---|---:|---:|---:|---:|
 | pt-BR | 921 | — | original | base |
 | en | 921 | 3 | 774 | sim |
-| es | 921 | 55 | 370 | sim |
-| fr | 921 | 5 | 368 | sim |
-| de | 921 | 3 | 368 | sim |
-| it | 921 | 7 | 368 | sim |
-| ru | 921 | 1 | 368 | sim |
-| zh-Hans | 921 | 1 | 371 | sim |
-| ja | 921 | 1 | 370 | sim |
-| ko | 921 | 1 | 440 | sim |
+| es | 921 | 55 | 375 | sim |
+| fr | 921 | 5 | 373 | sim |
+| de | 921 | 3 | 373 | sim |
+| it | 921 | 7 | 373 | sim |
+| ru | 921 | 1 | 373 | sim |
+| zh-Hans | 921 | 1 | 376 | sim |
+| ja | 921 | 1 | 375 | sim |
+| ko | 921 | 1 | 444 | sim |
 
 [Matriz de revisão por chave](Review.tsv). “Ajuste” identifica textos redigidos ou ajustados diretamente, inclusive títulos e atalhos derivados. “Assistida” sinaliza rascunho de tradução automática. “=pt” pede inspeção da coincidência, que inclui termos válidos em mais de um idioma, como Interface. Todas as traduções ainda precisam de revisão por falantes dos respectivos idiomas. Nenhuma foi homologada para publicação.
 
@@ -33,7 +33,7 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | Controls | 31 | 31 |
 | Copy | 11 | 11 |
 | Domestic | 15 | 10 |
-| FieldArchive | 22 | 0 |
+| FieldArchive | 22 | 5 |
 | ForestSecrets | 6 | 0 |
 | FoundationPlayer | 10 | 0 |
 | HouseDoor | 2 | 2 |

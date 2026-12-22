@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "En arrivant \xE0 la maison o\xF9 je devais loger, j\u2019attendais toujours la r\xE9ponse."
+    m_Localized: "Il a montr\xE9 la premi\xE8re maison \xE0 gauche. \xAB Il y a un mot sur la commode. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -655,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 160
-    m_Localized: "Deuxi\xE8me chapelle"
+    m_Localized: Chapelle du nord
     m_Metadata:
       m_Items: []
   - m_Id: 161
@@ -675,19 +675,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: "La r\xE9flexion semble changer avec le courant. Je dois comparer cet endroit avec les r\xE9cits des villageois."
+    m_Localized: "Un poisson a tourn\xE9 sur le fil du s\xE9choir et a renvoy\xE9 le soleil. Un instant, j\u2019aurais jur\xE9 que la lumi\xE8re venait du fleuve."
     m_Metadata:
       m_Items: []
   - m_Id: 166
-    m_Localized: "Les arbres \xE9touffent les sons du village. Je dois noter la direction et le temps pour chaque observation ici."
+    m_Localized: "Le ruban rouge s\u2019est immobilis\xE9. Le bambou a claqu\xE9 encore deux fois avant que je n\u2019entende de nouveau les oiseaux."
     m_Metadata:
       m_Items: []
   - m_Id: 167
-    m_Localized: "Les r\xE9cits du village du nord diff\xE8rent en petits d\xE9tails. Je dois les comparer avant de tirer des conclusions."
+    m_Localized: "Au march\xE9, l\u2019un dit que la lumi\xE8re est pass\xE9e avant la fermeture du stand. L\u2019autre avait d\xE9j\xE0 rang\xE9 la balance. Je note les deux versions."
     m_Metadata:
       m_Items: []
   - m_Id: 168
-    m_Localized: "Il est silencieux ici apr\xE8s l'agitation du village. Je n'\xE9cris que ce que j'ai pu observer."
+    m_Localized: "Des pri\xE8res pli\xE9es pr\xE8s des fleurs. Je n\u2019en ai d\xE9pli\xE9 aucune. D\u2019ici, on voit toute la rue du march\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 169

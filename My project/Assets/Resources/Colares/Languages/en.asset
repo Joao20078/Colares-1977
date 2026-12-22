@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: I was still waiting for an answer when I reached my lodgings.
+    m_Localized: "He pointed to the first house on the left. \u201CThere\u2019s a note on the dresser.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -655,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 160
-    m_Localized: Second chapel
+    m_Localized: Northern chapel
     m_Metadata:
       m_Items: []
   - m_Id: 161
@@ -675,19 +675,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: The reflection seems to change with the current. I need to compare this spot with the accounts of the villagers.
+    m_Localized: A fish turned on the drying line and caught the sun. For a moment I could have sworn the light came from the river.
     m_Metadata:
       m_Items: []
   - m_Id: 166
-    m_Localized: The trees muffle the sounds of the village. I must record the direction and the weather for every observation here.
+    m_Localized: The red ribbon went still. I counted two more taps of bamboo before I heard the birds again.
     m_Metadata:
       m_Items: []
   - m_Id: 167
-    m_Localized: The accounts from the northern village differ in small details. I should compare them before drawing any conclusions.
+    m_Localized: "One person said the light passed before the stall closed. Another had already put away the scales. I\u2019ll keep both accounts."
     m_Metadata:
       m_Items: []
   - m_Id: 168
-    m_Localized: It is silent here after the bustle of the village. I am writing down only what I could observe.
+    m_Localized: Folded prayers beside the flowers. I left them unopened. From here I can see the whole market street.
     m_Metadata:
       m_Items: []
   - m_Id: 169

@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "Esperei a resposta at\xE9 chegar \xE0 casa onde ia ficar."
+    m_Localized: "Ele apontou a primeira casa \xE0 esquerda. \u201CTem um bilhete na c\xF4moda.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -655,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 160
-    m_Localized: "Capela secund\xE1ria"
+    m_Localized: Capela do norte
     m_Metadata:
       m_Items: []
   - m_Id: 161
@@ -675,19 +675,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: O reflexo da luz parece mudar com a corrente. Preciso comparar este ponto com os relatos dos moradores.
+    m_Localized: Na salga, um peixe virou no fio e devolveu o sol. Por um instante, juraria que a luz vinha do rio.
     m_Metadata:
       m_Items: []
   - m_Id: 166
-    m_Localized: "A vegeta\xE7\xE3o abafa os sons da vila. As observa\xE7\xF5es feitas aqui devem registrar a dire\xE7\xE3o e as condi\xE7\xF5es do tempo."
+    m_Localized: "A fita vermelha parou. Contei mais dois toques de taquara antes de ouvir os p\xE1ssaros de novo."
     m_Metadata:
       m_Items: []
   - m_Id: 167
-    m_Localized: "Os relatos da vila do norte divergem em pequenos detalhes. Vale comparar os depoimentos antes de tirar conclus\xF5es."
+    m_Localized: "Na feira, um diz que a luz passou antes de fechar a banca. Outro j\xE1 tinha guardado a balan\xE7a. Vou anotar as duas vers\xF5es."
     m_Metadata:
       m_Items: []
   - m_Id: 168
-    m_Localized: "O sil\xEAncio deste lugar contrasta com a movimenta\xE7\xE3o da vila. Registro apenas o que pude observar."
+    m_Localized: "Pedidos dobrados junto \xE0s flores. N\xE3o abri nenhum. Daqui se v\xEA a rua da feira inteira."
     m_Metadata:
       m_Items: []
   - m_Id: 169
