@@ -27,6 +27,8 @@ namespace Colares {
    float next;
    Transform net;
    Quaternion hung;
+   Material flood;
+   public void Dispose(){if(flood)UnityEngine.Object.Destroy(flood);}
    void Landing(Transform region,VillageSet159 set,System.Action<Vector3,float,bool> lamp){
     var models=new Dictionary<string,Mesh>();
     foreach(var m in Resources.LoadAll<Mesh>("Colares/Porto162"))models.Add(m.name,m);
@@ -77,8 +79,21 @@ namespace Colares {
     }
     Make("Beira",region,Vector3.zero);
     var puddle=GameObject.Find("RC1162 Mud roads/Road puddle 1");
-    if(puddle&&puddle.TryGetComponent<Renderer>(out var sheen))
+    var shader=Resources.Load<Shader>("Varzea167");
+    if(shader&&shader.isSupported){
+     flood=new Material(shader){name="Barro da várzea"};
+     var track=GameObject.Find("RC101 Muddy roads/Rain puddles");
+     if(track&&track.TryGetComponent<Renderer>(out var wet))wet.sharedMaterial=flood;
+     if(puddle)foreach(Transform pool in puddle.transform.parent)
+      if(pool.name.StartsWith("Road puddle ",StringComparison.Ordinal)&&pool.TryGetComponent<Renderer>(out var patch))
+       patch.sharedMaterial=flood;
+     var edge=Make("Chuva",region,Vector3.zero,0,flood).GetComponent<Renderer>();
+     var block=new MaterialPropertyBlock();
+     block.SetFloat("_Radial",0);
+     edge.SetPropertyBlock(block);
+    }else if(puddle&&puddle.TryGetComponent<Renderer>(out var sheen)){
      Make("Chuva",region,Vector3.zero,0,sheen.sharedMaterial);
+    }
    }
    readonly List<Transform> palms=new();
    readonly List<Quaternion> leaning=new();

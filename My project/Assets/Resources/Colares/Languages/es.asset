@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Enciende o apaga la linterna."
+    m_Localized: "   \u2022   Pulsa para encender la linterna. Mant\xE9n pulsado para guardarla."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -863,7 +863,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 Apaga la linterna o apagada."
+    m_Localized: "   \u2022   Pulsa para encender o apagar. Mant\xE9n pulsado para sacar la linterna apagada o guardarla."
     m_Metadata:
       m_Items: []
   - m_Id: 213

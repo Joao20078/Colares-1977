@@ -29,7 +29,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
   }
 
   if(!(Tap(Cmd.Use))||InteractionFocus120.Target()!=this)return;
-  if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,3,~0,QueryTriggerInteraction.Ignore))return;
+  if(!InteractionFocus120.Sight(view.transform.position,view.transform.forward,out var hit,3))return;
   int id=Index(hit.transform);
   if(id<0)return;
   if(!Has(id))AmbientSound130.Play(id==6?AmbientSound130.Cue.Switch:AmbientSound130.Cue.Paper,

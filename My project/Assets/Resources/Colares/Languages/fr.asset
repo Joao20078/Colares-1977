@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Allumez ou \xE9teignez la lampe torche."
+    m_Localized: "   \u2022   Appuyez pour allumer la lampe. Maintenez pour la ranger."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -863,7 +863,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 \xC9teignez ou \xE9teindre la lampe de poche."
+    m_Localized: "   \u2022   Appuyez pour allumer ou \xE9teindre. Maintenez pour sortir la lampe \xE9teinte ou la ranger."
     m_Metadata:
       m_Items: []
   - m_Id: 213

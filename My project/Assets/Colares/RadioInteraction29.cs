@@ -12,7 +12,7 @@ public sealed class RadioInteraction29:MonoBehaviour {
    var d=radio.transform.position+Vector3.up*.1f-cam.transform.position;
    float distance=d.magnitude;
    if(distance>=best||Vector3.Dot(cam.transform.forward,d.normalized)<.96f)continue;
-   if(Physics.Raycast(cam.transform.position,d.normalized,out var hit,distance-.15f,~0,QueryTriggerInteraction.Ignore)&&!hit.transform.IsChildOf(radio.transform))continue;
+   if(InteractionFocus120.Sight(cam.transform.position,d.normalized,out var hit,distance-.15f)&&!hit.transform.IsChildOf(radio.transform))continue;
    best=distance;nearby=radio;
   }
   return nearby;

@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Accendi o spegni la torcia."
+    m_Localized: "   \u2022   Premi per accendere la torcia. Tieni premuto per riporla."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 Accendere o spegnere la torcia."
+    m_Localized: "   \u2022   Premi per accendere o spegnere. Tieni premuto per estrarre la torcia spenta o riporla."
     m_Metadata:
       m_Items: []
   - m_Id: 213

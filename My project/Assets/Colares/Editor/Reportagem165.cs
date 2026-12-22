@@ -24,6 +24,41 @@ namespace Colares.EditorTools {
    Color leather=C158("#332D27"),black=C158("#191C1C"),brass=C158("#C6904F"),steel=C158("#A8AAA1"),inlay=C158("#DAD0AF");
    Color skin=C158("#AA6848"),nail=C158("#D2906D"),shadow=C158("#74432E"),cloth=C158("#666549");
    var x=Vector3.right;var y=Vector3.up;var z=Vector3.forward;
+   // A chain of elliptical cross sections follows the centre of each digit.
+   // The shared rings keep knuckles connected, with a darker plane under the hand.
+   Color shade=C158("#80503B"),ridge=C158("#C5825B"),seam=C158("#9B885D");
+   void Form(Color paint,float flat,params (Vector3 p,float radius)[] path){
+    const int count=9;
+    var last=new Vector3[count];var ring=new Vector3[count];
+    var side=Vector3.zero;
+    for(int j=0;j<path.Length;j++){
+     var tangent=(path[Math.Min(path.Length-1,j+1)].p-path[Math.Max(j-1,0)].p).normalized;
+     if(j==0)side=Vector3.Cross(tangent,Mathf.Abs(tangent.y)<.88f?y:x).normalized;
+     else side=Vector3.ProjectOnPlane(side,tangent).normalized;
+     var up=Vector3.Cross(tangent,side);
+     for(int i=0;i<count;i++){
+      float a=i*Mathf.PI*2/count;
+      ring[i]=path[j].p+path[j].radius*(side*Mathf.Cos(a)+up*(flat*Mathf.Sin(a)));
+     }
+     for(int i=0;i<count;i++){
+      int k=(i+1)%count;
+      var c=Color.Lerp(paint,Color.black,Mathf.Max(0,(path[j].p-ring[i]).normalized.y)*.20f);
+      if(j==0)m.Tri(c,path[j].p,ring[k],ring[i]);
+      else m.Quad(c,last[i],last[k],ring[k],ring[i]);
+      if(j==path.Length-1)m.Tri(c,path[j].p,ring[i],ring[k]);
+     }
+     (last,ring)=(ring,last);
+    }
+   }
+   void Sleeve(Vector3 arm,Vector3 cuff,Vector3 wrist,float sign){
+    Vector3 axis=(wrist-arm).normalized;
+    Form(cloth,.87f,(arm,.072f),(Vector3.Lerp(arm,cuff,.54f),.061f),(cuff-axis*.03f,.067f),(cuff,.052f));
+    Form(C158("#877653"),.89f,(cuff-axis*.024f,.063f),(cuff-axis*.016f,.065f),(cuff+axis*.017f,.054f));
+    Form(leather,.9f,(cuff+axis*.014f,.055f),(cuff+axis*.018f,.055f));
+    Form(skin,.86f,(cuff,.044f),(wrist,.035f),(wrist+axis*.022f,.033f));
+    var button=cuff+new Vector3(-sign*.041f,.03f,-.015f);
+    m.Rod(seam,button,button+y*.004f,.0065f);
+   }
    // Chamfered case with a raised pentaprism, rear eyepiece, pressure plate and reminder window.
    void Case(Color c,float width,float depth,float lo,float hi,float chamfer){
     Vector3[] edge={new(-width+chamfer,0,-depth),new(width-chamfer,0,-depth),
@@ -54,9 +89,27 @@ namespace Colares.EditorTools {
    m.Box(C158("#8FB4A4"),new(-.012f,.069f,-.062f),new(.013f,.004f,.002f));
    m.Box(black,new(0,-.009f,-.04f),new(.126f,.068f,.004f));
    m.Box(leather,new(0,-.009f,-.043f),new(.118f,.059f,.003f));
-   m.Box(steel,new(0,-.006f,-.046f),new(.048f,.038f,.003f));
-   m.Box(C158("#B65A28"),new(0,-.006f,-.048f),new(.042f,.032f,.002f));
-   for(int i=0;i<3;i++)m.Box(inlay,new(-.003f,-.002f-i*.006f,-.05f),new(.027f-i*.005f,.002f,.001f));
+   // A folded film carton in the reminder slot and a knurled rewind dial.
+   m.Box(steel,new(-.009f,-.008f,-.046f),new(.059f,.042f,.003f));
+   m.Box(C158("#A53B24"),new(-.009f,-.008f,-.048f),new(.054f,.036f,.002f));
+   m.Box(C158("#E4AB44"),new(-.009f,-.001f,-.05f),new(.053f,.019f,.001f));
+   for(int j=0;j<4;j++)m.Box(black,new(-.029f+.003f*j,-.005f,-.051f),new(.0012f,.009f,.0008f));
+   for(int j=0;j<2;j++)m.Box(inlay,new(-.004f,-.014f-.005f*j,-.05f),new(.035f-.01f*j,.002f,.001f));
+   var wheel=new Vector3(.041f,-.007f,-.046f);
+   m.Rod(steel,wheel,wheel-z*.006f,.018f,-1,14);
+   m.Rod(black,wheel-z*.006f,wheel-z*.008f,.015f,-1,14);
+   for(int i=0;i<12;i++){
+    var a=Quaternion.Euler(0,0,30*i);
+    m.Box(i==0?brass:inlay,wheel-z*.009f+a*y*.012f,new(.0014f,.004f,.001f),a);
+   }
+   m.Box(brass,wheel-z*.009f,new(.013f,.0025f,.001f),Quaternion.Euler(0,0,-35));
+   // Rubber gasket, reflected sky and the shoe contact behind the pentaprism.
+   for(int i=-1;i<=1;i+=2){
+    m.Box(black,new(0,.063f+i*.015f,-.062f),new(.058f,.006f,.009f));
+    m.Box(black,new(.026f*i,.063f,-.062f),new(.006f,.03f,.009f));
+    m.Box(steel,new(.067f*i,-.006f,-.043f),new(.003f,.088f,.004f));
+   }
+   m.Box(brass,new(0,.1f,.005f),new(.012f,.002f,.014f));
    for(int i=0;i<3;i++)m.Rod(i==1?steel:black,z*(.037f+.022f*i),z*(.059f+.022f*i),.044f,.043f,16);
    m.Rod(C158("#335252"),z*.104f,z*.107f,.036f,-1,14);
    for(int s=-1;s<2;s+=2){
@@ -70,24 +123,33 @@ namespace Colares.EditorTools {
      if(j%2==0)m.Box(j==0?brass:inlay,dial+y*.0205f+a*z*.01f,new(.002f,.001f,.004f),a);
     }
     m.Rod(black,new(.101f*s,.052f,-.04f),new(.101f*s,.052f,-.042f),.004f);
-    // Broad palm below each chrome shoulder. Thumbs wrap around the back.
-    var hand=new Vector3(.124f*s,-.017f,0);
-    m.Rod(cloth,hand+new Vector3(.09f*s,-.13f,-.18f),hand+new Vector3(.032f*s,-.061f,-.07f),.067f,.046f,10);
-    m.Rod(skin,hand+new Vector3(.032f*s,-.061f,-.07f),hand,.041f,.039f,9);
-    m.Ball(skin,hand,new(.064f,.103f,.09f));
-    m.Rod(skin,hand-z*.029f,new(.086f*s,.015f,-.054f),.021f,.017f);
-    m.Ball(skin,new(.086f*s,.015f,-.054f),new(.035f,.033f,.033f));
-    m.Ball(nail,new(.084f*s,.018f,-.069f),new(.015f,.014f,.004f),6,3);
-    for(int i=0;i<4;i++){
-     var knuckle=hand+y*(.043f-.022f*i)+z*.022f;
-     var joint=knuckle+z*.03f-x*s*.009f;
-     m.Rod(skin,knuckle,joint,.014f,.012f);m.Rod(skin,joint,joint-x*s*.027f,.012f,.009f);
+    var palm=new Vector3(.122f*s,-.019f,.002f);
+    Sleeve(palm+new Vector3(.104f*s,-.116f,-.215f),palm+new Vector3(.049f*s,-.065f,-.103f),
+     palm+new Vector3(.022f*s,-.038f,-.05f),s);
+    Form(skin,.88f,(palm+new Vector3(.021f*s,-.043f,-.066f),.033f),
+     (palm+new Vector3(.012f*s,-.024f,-.03f),.042f),(palm,.045f),(palm+y*.024f+z*.02f,.032f));
+    // Thenar pad and thumb lie against the back without covering the viewfinder.
+    Form(skin,.78f,(palm-z*.014f,.031f),(palm-y*.005f-z*.035f,.026f),
+     (palm+new Vector3(-.014f*s,.014f,-.054f),.019f),
+     (palm+new Vector3(-.036f*s,.032f,-.059f),.015f),
+     (palm+new Vector3(-.045f*s,.037f,-.058f),.009f));
+    m.Ball(nail,palm+new Vector3(-.036f*s,.034f,-.07f),new(.018f,.014f,.004f),7,3,Quaternion.Euler(0,0,-s*31));
+    for(int i=s==1?1:0;i<4;i++){
+     var knuckle=palm+y*(.045f-.022f*i)+z*.02f;
+     Form(skin,.92f,(knuckle-z*.03f,.016f),(knuckle,.014f),(knuckle+z*.028f-x*s*.006f,.012f),
+      (knuckle+z*.035f-x*s*.026f,.011f),(knuckle+z*.028f-x*s*.047f,.008f));
     }
+    // Steel strap lug and a short piece of stitched leather.
+    m.Rod(steel,new(.113f*s,.037f,0),new(.139f*s,.037f,0),.006f);
+    m.Rod(leather,new(.139f*s,.037f,0),new(.173f*s,-.148f,-.043f),.006f);
    }
-   m.Rod(skin,new(.131f,.022f,.016f),new(.126f,.073f,.024f),.014f,.012f);
-   m.Rod(skin,new(.126f,.073f,.024f),new(.097f,.076f,.021f),.013f,.01f);
    m.Rod(brass,new(.098f,.063f,.021f),new(.098f,.069f,.021f),.009f);
    Save("Reportagem165",m);
+   m=new CastMesh();
+   Form(skin,.96f,(Vector3.zero,.016f),(new(-.004f,.027f,.009f),.014f),
+    (new(-.015f,.043f,.014f),.013f),(new(-.033f,.047f,.012f),.012f),(new(-.04f,.043f,.01f),.008f));
+   m.Ball(nail,new(-.031f,.057f,.012f),new(.015f,.004f,.013f),7,3);
+   Save("Disparador",m);
    m=new CastMesh();m.Rod(brass,Vector3.zero,y*.004f,.007f);
    m.Box(steel,new(.012f,0,-.021f),new(.012f,.004f,.049f),Quaternion.Euler(0,-29,0));
    m.Box(black,new(.027f,.001f,-.043f),new(.025f,.007f,.012f),Quaternion.Euler(0,-16,0));
@@ -103,17 +165,24 @@ namespace Colares.EditorTools {
    m.Rod(leather,new(-.009f,-.005f,-.057f),new(-.005f,-.003f,-.03f),.041f,.04f,10);
    m.Rod(brass,wrist,wrist+y*.009f,.023f,-1,12);
    m.Rod(black,wrist+y*.009f,wrist+y*.011f,.019f,-1,12);
+   m.Rod(brass,wrist+x*.021f+y*.004f,wrist+x*.026f+y*.004f,.003f);
+   for(int i=0;i<5;i++)m.Box(seam,new(-.036f,-.004f,-.145f-.01f*i),new(.002f,.002f,.006f));
    for(int i=0;i<12;i++){
     var a=Quaternion.Euler(0,30*i,0);
     m.Box(inlay,wrist+y*.011f+a*z*.016f,new(.0018f,.001f,.003f),a);
    }
    m.Rod(inlay,wrist+y*.012f,wrist+y*.012f+new Vector3(-.01f,0,.007f),.001f);
    m.Rod(inlay,wrist+y*.013f,wrist+y*.013f+new Vector3(.006f,0,.004f),.0013f);
-   m.Ball(skin,new(0,-.003f,.025f),new(.095f,.053f,.113f),10,6);
-   m.Rod(skin,new(.025f,-.004f,.009f),new(.055f,-.011f,.042f),.022f,.017f);
-   m.Rod(skin,new(.055f,-.011f,.042f),new(.077f,-.025f,.068f),.018f,.011f);
-   m.Ball(nail,new(.073f,-.015f,.065f),new(.013f,.005f,.016f));
-   for(int i=0;i<4;i++)m.Ball(skin,new((i-1.5f)*.021f,.004f,.058f),new(.025f,.033f,.031f),7,4);
+   Form(skin,.60f,(new(0,0,-.022f),.032f),(new(0,0,.008f),.038f),
+    (new(0,0,.035f),.048f),(new(0,.001f,.056f),.043f),(new(0,.001f,.064f),.034f));
+   Form(skin,.88f,(new(.018f,-.006f,.009f),.022f),(new(.046f,-.006f,.032f),.018f),
+    (new(.061f,-.019f,.051f),.014f),(new(.069f,-.024f,.07f),.009f));
+   m.Ball(nail,new(.066f,-.012f,.063f),new(.013f,.005f,.016f),7,4,Quaternion.Euler(24,22,0));
+   for(int i=0;i<4;i++){
+    var knuckle=new Vector3((i-1.5f)*.021f,.004f,.058f);
+    m.Ball(skin,knuckle,new(.023f,.032f,.029f),7,4);
+    m.Rod(ridge,knuckle+y*.015f,knuckle*.53f+y*.021f,.0017f,.001f);
+   }
    Save("Pulso",m);
    m=new CastMesh();
    for(int i=0;i<4;i++){
@@ -122,17 +191,25 @@ namespace Colares.EditorTools {
     var joint=basePoint+new Vector3((i-1.5f)*.004f,.002f,length*.46f);
     var mid=joint+new Vector3((i-1.5f)*.002f,-.008f,length*.29f);
     var tip=mid+new Vector3(0,-.011f,length*.20f);
-    m.Rod(skin,basePoint-z*.006f,joint,.012f,.0106f);
-    m.Rod(shadow,joint,joint+z*.0025f,.0106f);
-    m.Rod(skin,joint+z*.002f,mid,.011f,.009f);
-    m.Rod(skin,mid,tip,.0094f,.007f);
-    m.Ball(skin,tip,new(.014f,.014f,.016f),7,4);
+    Form(skin,.86f,(basePoint-z*.006f,.0118f),(joint-z*.009f,.0098f),(joint,.0109f),
+     (joint+z*.007f,.0097f),(mid,.0096f),(tip-z*.004f,.0082f),(tip+z*.003f,.0054f));
+    m.Rod(shade,joint+y*.0096f-x*.005f,joint+y*.0096f+x*.005f,.00084f);
     m.Ball(nail,tip+new Vector3(0,.007f,-.003f),new(.011f,.005f,.013f),7,3,Quaternion.Euler(24,0,0));
    }
    Save("Falanges",m);
    m=new CastMesh();
+   // Right hand: the fingers wrap underneath the two-cell enamel cylinder.
+   Sleeve(new(.163f,-.183f,-.263f),new(.086f,-.088f,-.134f),new(.061f,-.054f,-.079f),1);
+   Form(skin,1.14f,(new(.061f,-.062f,-.105f),.033f),(new(.054f,-.046f,-.074f),.038f),
+    (new(.052f,-.026f,-.039f),.043f),(new(.052f,-.022f,.005f),.037f),(new(.048f,-.025f,.024f),.022f));
    for(int i=0;i<4;i++){
-    var pad=new Vector3(-.049f,.006f-(i==3?.011f:0),.014f-.0233f*i);
+    float a=.014f-.0233f*i,h=i==3?.84f:1;
+    var top=new Vector3(-.042f,.009f-(1-h)*.074f,a);
+    Form(skin,.94f,(new(.049f,-.026f,a),.016f*h),(new(.024f,-.044f,a),.014f*h),
+     (new(-.004f,-.048f,a),.013f*h),(new(-.026f,-.04f,a),.012f*h),
+     (new(-.04f,-.023f,a),.0133f*h),(top-y*.013f,.0118f*h),(top,.0104f*h),(top+y*.006f,.007f*h));
+    m.Rod(ridge,new(-.052f,-.021f,a-.005f),new(-.052f,-.021f,a+.004f),.0013f);
+    var pad=new Vector3(-.052f,.006f-(i==3?.011f:0),.014f-.0233f*i);
     m.Ball(nail,pad,new(.005f,.014f,.013f),7,3);
    }
    for(int i=0;i<3;i++){
@@ -145,11 +222,33 @@ namespace Colares.EditorTools {
     var a=Quaternion.Euler(0,0,i*22.5f);
     m.Box(i%4==0?brass:steel,a*y*.032f-z*.124f,new(.0017f,.005f,.004f),a);
    }
+   // Recessed tail contact, castellated fastening and a punched brass lanyard eye.
+   m.Rod(steel,-z*.127f,-z*.13f,.026f,-1,16);
+   m.Rod(black,-z*.13f,-z*.132f,.021f,-1,16);
+   m.Rod(brass,-z*.132f,-z*.134f,.014f,-1,12);
+   m.Box(shadow,-z*.1343f,new(.021f,.003f,.001f),Quaternion.Euler(0,0,27));
+   for(int j=0;j<14;j++){
+    float a=2*Mathf.PI*j/14;
+    m.Rod(brass,new(-.027f+.009f*Mathf.Cos(a),-.015f+.009f*Mathf.Sin(a),-.129f),
+     new(-.027f+.009f*Mathf.Cos(a+.45f),-.015f+.009f*Mathf.Sin(a+.45f),-.129f),.0024f);
+   }
+   for(float d=.065f;d<.124f;d+=.0075f){
+    float radius=.038f+Mathf.Max(0,d-.086f)*.61f;
+    for(int i=0;i<14;i++){
+     var r=Quaternion.Euler(0,0,i*360f/14);
+     m.Box(i%2==0?steel:leather,z*d+r*y*radius,new(.004f,.003f,.0029f),r);
+    }
+   }
    Save("Gravação",m);
+   m=new CastMesh();
+   Form(skin,.93f,(Vector3.zero,.026f),(new(-.004f,.026f,.012f),.023f),
+    (new(-.018f,.047f,.03f),.02f),(new(-.037f,.056f,.049f),.016f),(new(-.047f,.055f,.061f),.011f));
+   m.Ball(nail,new(-.04f,.069f,.053f),new(.018f,.005f,.021f),7,4,Quaternion.Euler(-7,-30,6));
+   Save("Polegar",m);
    Save("Mangue",Mangrove165());
    Save("Taboa",Marsh165());
    AssetDatabase.SaveAssets();
-   Debug.Log("RC165 sete malhas, triângulos "+tris);
+   Debug.Log("RC167 nove malhas, triângulos "+tris);
   }
   // Shore dressing shared by several different arrangements. No collision on leaves.
   static CastMesh Mangrove165(){

@@ -42,13 +42,16 @@ namespace Colares {
 
   Investigation11 story;
   AtmosphericWeather26 sky;
+  FoundationPlayer reporter;
   Cinematic15 film;
   float since,next;
+  bool offeredAtNight;
   string hint;
   int generation;
   Lesson current;
   void Start(){
    sky=FindAnyObjectByType<AtmosphericWeather26>();
+   reporter=FindAnyObjectByType<FoundationPlayer>();
    film=FindAnyObjectByType<Cinematic15>();
    story=FindAnyObjectByType<Investigation11>();
   }
@@ -57,11 +60,17 @@ namespace Colares {
    if(!Hints||Skipped||Time.timeScale<=0||!story)return;
    if(VillageDialogue10.Speaking){Done(Lesson.Talk);return;}
    if(Notebook107.IsOpen){Done(Lesson.Book);return;}
-   if(generation!=revision){generation=revision;next=since=0;}
+   if(generation!=revision){generation=revision;next=since=0;offeredAtNight=false;}
    if((film&&film.Playing)||StoryEvents1211.Active||InteractionFocus120.Blocked()||!InteractionFocus120.View())return;
    if(!Needs(current)&&since>0){next=Time.time+.25f;since=0;}
    var target=InteractionFocus120.Target();
+   // A reminder from the afternoon must not postpone the first useful night prompt.
+   // Respect contextual actions and restart an interrupted reminder when control returns.
+   if((sky&&!sky.Night)||Cinematic15.ClosedFrame==Time.frameCount)offeredAtNight=false;
+   bool dark=!target&&Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit;
+   if(dark&&!offeredAtNight){offeredAtNight=true;since=next=0;}
    if(Time.time<next)return;
+   if(dark){Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));return;}
    // The key in the lower-left prompt already names the action and target.
    if(target){
     if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,Lex.Key("Arrival.0")+Label(Cmd.Up)+" "+Label(Cmd.Down)+Lex.Key("Arrival.1"));
@@ -77,7 +86,6 @@ namespace Colares {
    if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
    else if(Needs(Lesson.Walk))Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
    else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
-   else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
     Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.12"));
    else if(Needs(Lesson.Photo)&&(story.Total>0||Phenomena12.Disturbance>.1f||!Needs(Lesson.Record)))

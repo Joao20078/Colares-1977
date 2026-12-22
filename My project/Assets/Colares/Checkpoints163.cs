@@ -125,7 +125,7 @@ namespace Colares {
    if(!Safe()){if(!automatic)Notice("unsafe");return false;}
    if(!Campaign163.Store(index,investigation,Capture)){Notice("failed");return false;}
    if(automatic){
-    if(toastUntil<=Time.unscaledTime)Notice("auto",1.75f);
+    if(toastUntil<=Time.unscaledTime)Notice("auto",1.35f);
    }else{saveUntil=Time.unscaledTime+2.5f;toastUntil=0;}
    return true;
   }
@@ -140,13 +140,13 @@ namespace Colares {
   // RetroDisplay36 draws its final image in IMGUI. Render this notification in
   // the existing HUD pass, after the PSX effect and outside the menu canvas.
   void OnGUI(){
-   if(page!=0||toastUntil<=Time.unscaledTime||cinema&&cinema.Playing||Event.current.type!=EventType.Repaint||
+   if(page!=0||toastUntil<=Time.unscaledTime||PhotoArchive45.UsingCamera||FieldArchive134.IsOpen||cinema&&cinema.Playing||Event.current.type!=EventType.Repaint||
     Notebook107.IsOpen||Inventory1202.IsOpen||VillageDialogue10.Speaking||Locations1213.IsOpen||OptionalArchive68.IsOpen)return;
    int before=GUI.depth;GUI.depth=-980;
    float unit=Mathf.Min(Screen.width/1280f,Screen.height/720f);
    float left=Screen.width-unit*345;
    // Keep testimony notices, the tutorial and the field objective unobstructed.
-   var box=new Rect(left,Screen.height-94*unit,315*unit,42*unit);
+   var box=new Rect(left,toast=="auto"?Screen.height*.055f:Screen.height-94*unit,315*unit,42*unit);
    RetroPrompt143.Ink(box,coal);
    RetroPrompt143.Ink(new Rect(left,box.y,4*unit,box.height),gold);
    var caption=RetroPrompt143.Style(Mathf.Max(14,Mathf.RoundToInt(unit*16)),cream);

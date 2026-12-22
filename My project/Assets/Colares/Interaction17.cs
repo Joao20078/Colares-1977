@@ -45,7 +45,7 @@ public sealed class Interaction17 : MonoBehaviour {
  if((Tap(Cmd.Use)&&(focus||held)&&!VillageDialogue10.Speaking)){
  Arrival159.Done(Lesson.Use);
  if(held){Release();}
- else if(focus){if(focus.kind==InteractiveProp17.Kind.Pickup){held=focus.GetComponent<Rigidbody>();if(held){holdDistance=Mathf.Clamp(Vector3.Distance(view.transform.position,held.worldCenterOfMass),.85f,1.5f);oldGravity=held.useGravity;held.useGravity=false;oldDrag=held.linearDamping;held.linearDamping=4;}}else {focus.Toggle();if(focus.kind!=InteractiveProp17.Kind.Lid&&focus.kind!=InteractiveProp17.Kind.Crank&&feedback&&click)feedback.PlayOneShot(click);}}
+ else if(focus){if(focus.kind==InteractiveProp17.Kind.Pickup){held=focus.GetComponent<Rigidbody>();if(held){InteractionFeedback1203.Reach(held.worldCenterOfMass,InteractionFeedback1203.Grip.Lift);holdDistance=Mathf.Clamp(Vector3.Distance(view.transform.position,held.worldCenterOfMass),.85f,1.5f);oldGravity=held.useGravity;held.useGravity=false;oldDrag=held.linearDamping;held.linearDamping=4;}}else {focus.Toggle();if(focus.kind!=InteractiveProp17.Kind.Lid&&focus.kind!=InteractiveProp17.Kind.Crank&&feedback&&click)feedback.PlayOneShot(click);}}
  }
  }
  void FixedUpdate(){if(held&&view){

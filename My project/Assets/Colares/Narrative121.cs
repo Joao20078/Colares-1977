@@ -102,7 +102,7 @@ public sealed class Narrative121:MonoBehaviour {
   bool end=main.Length>0&&total==main.Length;
   if(next!=chapter||end!=complete||total!=count){
    note=chapter==next&&count>=0&&total>count&&!end;
-   lifetime=end?10:note?5:6.8f;
+   lifetime=end?10:note?5:5.4f;
    remaining=Menu16.FreeExploration?0:lifetime;
    complete=end;chapter=next;count=total;
   }
@@ -164,7 +164,7 @@ public sealed class Narrative121:MonoBehaviour {
   float y=Mathf.Max(9,Mathf.Round(Screen.height*.835f-h+(Reduced?0:10*(1-fade))));
   var old=GUI.color;
   GUI.color=new Color(.029f,.066f,.062f,fade);
-  GUI.DrawTexture(new Rect(0,y-h*.19f,(left+width)*1.305f,h*1.38f),Wash());
+  GUI.DrawTexture(new Rect(0,y-h*.19f,(left+width)*1.18f,h*1.31f),Wash());
   GUI.color=Color.white;
   void Mark(float x,float top,float w,float height,Color color){
    color.a*=fade;

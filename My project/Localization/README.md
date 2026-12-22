@@ -11,15 +11,15 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | Idioma | Células preenchidas | Iguais ao PT após aparar espaços | Redação ou ajuste direto e derivados | Ainda sem revisão integral |
 |---|---:|---:|---:|---:|
 | pt-BR | 921 | — | original | base |
-| en | 921 | 3 | 773 | sim |
-| es | 921 | 55 | 369 | sim |
-| fr | 921 | 5 | 367 | sim |
-| de | 921 | 3 | 367 | sim |
-| it | 921 | 7 | 367 | sim |
-| ru | 921 | 1 | 367 | sim |
-| zh-Hans | 921 | 1 | 370 | sim |
-| ja | 921 | 1 | 369 | sim |
-| ko | 921 | 1 | 439 | sim |
+| en | 921 | 3 | 774 | sim |
+| es | 921 | 55 | 370 | sim |
+| fr | 921 | 5 | 368 | sim |
+| de | 921 | 3 | 368 | sim |
+| it | 921 | 7 | 368 | sim |
+| ru | 921 | 1 | 368 | sim |
+| zh-Hans | 921 | 1 | 371 | sim |
+| ja | 921 | 1 | 370 | sim |
+| ko | 921 | 1 | 440 | sim |
 
 [Matriz de revisão por chave](Review.tsv). “Ajuste” identifica textos redigidos ou ajustados diretamente, inclusive títulos e atalhos derivados. “Assistida” sinaliza rascunho de tradução automática. “=pt” pede inspeção da coincidência, que inclui termos válidos em mais de um idioma, como Interface. Todas as traduções ainda precisam de revisão por falantes dos respectivos idiomas. Nenhuma foi homologada para publicação.
 
@@ -39,7 +39,7 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | HouseDoor | 2 | 2 |
 | Interaction | 2 | 2 |
 | InteractiveProp | 11 | 11 |
-| Inventory | 19 | 9 |
+| Inventory | 19 | 10 |
 | Investigation | 11 | 1 |
 | Locations | 23 | 15 |
 | Menu | 75 | 75 |

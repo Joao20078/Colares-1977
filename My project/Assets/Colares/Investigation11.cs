@@ -139,7 +139,7 @@ namespace Colares
                 if (delta.sqrMagnitude > 7.84f) continue;
                 float score = Vector3.Dot(camera.transform.forward, delta.normalized);
                 if (score <= best) continue;
-                if (Physics.Raycast(eye, delta.normalized, delta.magnitude-.025f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (InteractionFocus120.Sight(eye,delta.normalized,out _,delta.magnitude-.025f)) continue;
                 best = score;
                 focus = i;
             }

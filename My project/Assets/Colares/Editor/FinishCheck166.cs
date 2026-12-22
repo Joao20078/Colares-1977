@@ -116,7 +116,7 @@ namespace Colares.EditorTools {
     try{
      var light=Read<Light>(visitor,"torch");
      bool before=light.enabled;
-     Press(GamepadButton.West);yield return 2;
+     Press(GamepadButton.West);yield return 2;Send(default);yield return 3;
      Assert(light.enabled!=before,"Lanterna "+layout);
      Send(default);yield return 2;
      var pos=visitor.transform.position;

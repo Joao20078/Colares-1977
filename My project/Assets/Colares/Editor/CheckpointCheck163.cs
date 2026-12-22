@@ -205,6 +205,9 @@ namespace Colares.EditorTools {
     Assert(Read<float>(menu,"toastUntil")>Time.unscaledTime,"Indicador automático");
     Frame("auto");yield return 5;
     KeyPress(K.W);yield return 15;KeyPress();yield return 38;
+    Assert(!Read<Light>(visitor,"torch").enabled,"Início sem lanterna");
+    yield return K.F;yield return 5;
+    Assert(Read<Light>(visitor,"torch").enabled,"Lanterna acesa");
     yield return K.F;yield return 5;
     var torch=Read<Light>(visitor,"torch");Assert(!torch.enabled,"Lanterna apagada");
     Campaign163.SetInt("Colares.Dialogue1212.Seu Bento",1);Objectives1201.Record("Seu Bento");

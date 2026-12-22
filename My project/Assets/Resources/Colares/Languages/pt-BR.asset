@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Ligue ou apague a lanterna."
+    m_Localized: "   \u2022   Toque para acender a lanterna. Segure para guardar."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 ligar ou desligar a lanterna."
+    m_Localized: "   \u2022   Toque para acender ou apagar. Segure para tirar a lanterna da bolsa apagada ou guard\xE1-la."
     m_Metadata:
       m_Items: []
   - m_Id: 213

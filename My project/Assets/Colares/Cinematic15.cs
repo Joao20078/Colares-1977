@@ -168,7 +168,6 @@ public sealed class Cinematic15 : MonoBehaviour {
  float localTime;
  Vector3 indexRest,carriageRest;
  Quaternion pullRest,printRest;
- bool lampWasOn;
  float playerFov;
  VillageResident10 witness;
  Vector3 witnessForward,witnessRight;
@@ -194,8 +193,6 @@ public sealed class Cinematic15 : MonoBehaviour {
    bounce.range=2.48f;bounce.color=new Color(1,.782f,.554f);
    bounce.shadows=LightShadows.None;bounce.enabled=false;
   }
-  lampWasOn=reporter&&reporter.HandLight&&reporter.HandLight.enabled;
-  if(lampWasOn)reporter.HandLight.enabled=false;
   playerFov=gameplay.fieldOfView;
   cinematic.fieldOfView=playerFov;
   if(sequence<9){
@@ -209,7 +206,6 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(carriage)carriage.localPosition=carriageRest;
   if(bellPull)bellPull.localRotation=pullRest;
   if(hangingPrint)hangingPrint.localRotation=printRest;
-  if(lampWasOn&&reporter&&reporter.HandLight)reporter.HandLight.enabled=true;
   if(atmosphere)atmosphere.EndReel();
   if(cinematic)cinematic.fieldOfView=playerFov;
  }

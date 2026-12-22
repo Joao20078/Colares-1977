@@ -16,6 +16,7 @@ namespace Colares.EditorTools {
    if(Arg("-immersion"))path=FilmFolder;
    if(Arg("-slots163")||Arg("-open163"))path="QA/Screenshots/Checkpoints/";
    if(Arg("-coast165")||Arg("-tour165"))path="QA/Screenshots/Diretor/"+(Arg("-prior165")?"Before/":"After/");
+   if(Arg("-field167"))path="QA/Screenshots/PrimeiraPessoa/"+(Arg("-prior167")?"Before/":"After/");
    if(Arg("-finish166")||id=="epilogo")path="QA/Screenshots/Acabamento/"+(Arg("-prior166")?"Before/":"After/");
    if(Arg("-story164"))path="QA/Screenshots/Relato/"+(Arg("-houses164")?"Casas/":Arg("-tide164")?"Mare/":"After/");
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
@@ -100,6 +101,11 @@ namespace Colares.EditorTools {
    if(Arg("-coast165")||Arg("-tour165")){
     var trial=Horizon165(menu);
     while(trial.MoveNext())yield return trial.Current;
+    yield break;
+   }
+   if(Arg("-field167")){
+    var fieldRun=Field167(menu);
+    while(fieldRun.MoveNext())yield return fieldRun.Current;
     yield break;
    }
    if(Arg("-finish166")){
@@ -426,6 +432,10 @@ namespace Colares.EditorTools {
    Arrival159.EnableHints(false);Controls159.Reload();Verify(!Arrival159.Hints,"Desativar");
    Arrival159.Restart();Verify(Arrival159.Hints&&!Arrival159.Skipped,"Revisitar");
    Accessibility(1,false);PlayerPrefs.Save();
+   if(Arg("-equipment167")){
+    var test=Pads167();
+    while(test.MoveNext())yield return test.Current;
+   }
    Debug.Log("RC159 fim do percurso, falhas="+fails);
   }
  }

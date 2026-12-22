@@ -1,6 +1,23 @@
 using UnityEngine;
 namespace Colares {
 public static class InteractionFocus120 {
+ // A downward ray can enter Miguel's capsule below the eyes. Keep the nearest
+ // real obstacle, including thin cabinet doors, without changing global physics layers.
+ static readonly RaycastHit[] sightHits=new RaycastHit[24];
+ internal static bool Sight(Vector3 from,Vector3 dir,out RaycastHit hit,float range){
+  if(!Physics.Raycast(from,dir,out hit,range,~0,QueryTriggerInteraction.Ignore))return false;
+  if(!hit.collider.GetComponentInParent<FoundationPlayer>())return true;
+  int count=Physics.RaycastNonAlloc(from,dir,sightHits,range,~0,QueryTriggerInteraction.Ignore);
+  if(count==sightHits.Length)return true;
+  hit=default;
+  float best=float.PositiveInfinity;
+  for(int i=0;i<count;i++){
+   var candidate=sightHits[i];
+   if(candidate.distance>=best||candidate.collider.GetComponentInParent<FoundationPlayer>())continue;
+   best=candidate.distance;hit=candidate;
+  }
+  return hit.collider!=null;
+ }
  static ForestSecrets1174 forest;
  static AbandonedInvestigation1192 abandoned;
  static RadioInteraction29 radio;
@@ -33,14 +50,14 @@ public static class InteractionFocus120 {
  if(journal && journal.Aim(c)>=0)return target=journal;
  if(abandoned&&abandoned.isActiveAndEnabled&&abandoned.Nearby()>=0)return target=abandoned;
  if(forest&&forest.isActiveAndEnabled&&forest.Nearby()>=0)return target=forest;
- var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(Physics.Raycast(pos,dir,out var hit,limit,~0,QueryTriggerInteraction.Ignore)){limit=hit.distance+.1f;var archive=OptionalArchive68.Current;
+ var pos=c.transform.position;var dir=c.transform.forward;float limit=3.5f;if(InteractionFocus120.Sight(pos,dir,out var hit,limit)){limit=hit.distance+.1f;var archive=OptionalArchive68.Current;
  if(archive && archive.Index(hit.transform)>=0 && hit.distance<=3)return target=archive;
  var door=hit.collider.GetComponentInParent<HouseDoor91>();if(door)return target=door;}
  // A direct hit on a small drawer or handle wins over the wider appliance cones.
  if(hit.collider){var prop=hit.collider.GetComponentInParent<InteractiveProp17>();if(prop)return target=prop;}
  if(radio&&radio.isActiveAndEnabled&&radio.Aim(c))return target=radio;
  if(tv&&tv.isActiveAndEnabled&&tv.Aim(c))return target=tv;
- float best=.82f;foreach(var n in VillageResident10.ActiveResidents){var delta=n.transform.position+Vector3.up*1.35f-pos;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(dir,delta/d);if(dot<best)continue;if(Physics.Raycast(pos,delta/d,out var obstruction,d,~0,QueryTriggerInteraction.Ignore)&&!obstruction.transform.IsChildOf(n.transform)&&obstruction.transform!=n.transform)continue;best=dot;target=n;}
+ float best=.82f;foreach(var n in VillageResident10.ActiveResidents){var delta=n.transform.position+Vector3.up*1.35f-pos;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(dir,delta/d);if(dot<best)continue;if(InteractionFocus120.Sight(pos,delta/d,out var obstruction,d)&&!obstruction.transform.IsChildOf(n.transform)&&obstruction.transform!=n.transform)continue;best=dot;target=n;}
  if(!target&&field&&field.isActiveAndEnabled&&field.Nearby()>=0)return target=field;
  if(!target&&cinema&&cinema.CanBoard)return target=cinema;
  return target;}

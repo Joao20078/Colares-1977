@@ -27,7 +27,8 @@ namespace Colares {
    public double seconds;
    public Vector3 position;
    public float yaw,pitch,clock;
-   public bool flashlight=true,exploration,completed;
+   // Additive v2 field. Old lit saves imply equipped, old dark saves imply stowed.
+   public bool flashlight,flashlightEquipped,exploration,completed;
    public string[] evidence,documents,inventory,photos;
    public Entry[] journal;
    public Item[] objects;
@@ -145,7 +146,8 @@ namespace Colares {
    d.utc="";d.scene=PlayerPrefs.GetString(prefix+"Scene","");
    d.position=new Vector3(PlayerPrefs.GetFloat(prefix+"X"),PlayerPrefs.GetFloat(prefix+"Y"),PlayerPrefs.GetFloat(prefix+"Z"));
    d.yaw=PlayerPrefs.GetFloat(prefix+"Yaw");d.pitch=PlayerPrefs.GetFloat(prefix+"Pitch");
-   d.flashlight=PlayerPrefs.GetInt(prefix+"Torch",1)>0;d.exploration=Menu16.FreeExploration;
+   d.flashlight=PlayerPrefs.GetInt(prefix+"Torch",0)>0;
+   d.flashlightEquipped=d.flashlight||PlayerPrefs.GetInt(prefix+"TorchHeld",0)>0;d.exploration=Menu16.FreeExploration;
    d.location=Region(d.position);d.nextFilm=Mathf.Min(9,d.evidence.Length/2+1);
    return d;
   }

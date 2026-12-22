@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Taschenlampe an oder aus."
+    m_Localized: "   \u2022   Zum Einschalten kurz dr\xFCcken. Zum Verstauen gedr\xFCckt halten."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -863,7 +863,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 Schalten Sie die Taschenlampe ein oder aus."
+    m_Localized: "   \u2022   Kurz dr\xFCcken zum Ein- oder Ausschalten. Gedr\xFCckt halten, um die Lampe unbeleuchtet herauszunehmen oder zu verstauen."
     m_Metadata:
       m_Items: []
   - m_Id: 213

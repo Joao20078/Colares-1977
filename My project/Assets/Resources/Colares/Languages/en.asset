@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 61
-    m_Localized: "   \u2022   Switch the flashlight on or off."
+    m_Localized: "   \u2022   Tap to turn the flashlight on. Hold to put it away."
     m_Metadata:
       m_Items: []
   - m_Id: 62
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 212
-    m_Localized: " \u2022 Turn the flashlight on or off."
+    m_Localized: "   \u2022   Tap to switch the light on or off. Hold to take it out unlit or put it away."
     m_Metadata:
       m_Items: []
   - m_Id: 213

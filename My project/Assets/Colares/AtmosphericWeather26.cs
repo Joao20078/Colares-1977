@@ -145,7 +145,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    }
   }
  }
- void OnDestroy(){air?.Dispose();}
+ void OnDestroy(){air?.Dispose();village?.Dispose();}
  void OnDisable(){
  air?.Show(false);
  Shader.SetGlobalVector(NightShader,Vector4.zero);
