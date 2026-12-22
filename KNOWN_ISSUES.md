@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC165.0 — Limites da validação
+
+Os eventos foram iniciados de forma dirigida após conferir elegibilidade. A frequência espontânea em sessões longas ainda precisa de observação. Seis amostras de borda e uma queda controlada não cobrem todo o perímetro. As rotas usam posicionamento controlado, avanço de tempo e preparação de dados. A mixagem foi aferida por janelas de amostras. Faltam avaliação auditiva, revisão das 19 chaves novas em nove traduções e medição de desempenho no PC de referência.
+
 ## RC164.0 — Apuração e legibilidade
 
 - Ao pular a escolha antes de selecionar, prevalece a abertura sobre as casas. A mesma abertura é atribuída às partidas concluídas antes da RC164 e à exploração livre que completa os 16 registros.

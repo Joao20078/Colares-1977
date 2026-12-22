@@ -1,5 +1,10 @@
 # Roadmap
 
+## RC165.0 — Campanha e imersão
+
+- Validados em percursos automatizados os oito capítulos e as seis combinações editoriais. O diretor oferece 40 ocorrências, oito delas com novas cenas noturnas.
+- Próxima passada em campo com caminhada contínua, comparação das fontes sem preparação e escuta em diferentes dispositivos. Medir custo da vegetação e dos sinais em 1080p.
+
 ## RC164.0 — Story & Ending Overhaul
 
 O fechamento da matéria depende das fontes ouvidas e da decisão de Miguel na máquina de escrever. O retorno à vila conserva a edição entregue. Priorizar leitura crítica dos textos localizados, testes de ritmo e continuidade em percursos livres.

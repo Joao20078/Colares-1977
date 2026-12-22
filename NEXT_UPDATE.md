@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC165.0 — Próxima verificação
+
+1. Percorrer a campanha em tempo real com os contatos da vila e as fontes da maré encontrados a pé. Cronometrar os intervalos dos sinais sem chamadas do teste.
+2. Caminhar ao longo de toda a costa e atravessar os trapiches com diferentes velocidades. Conferir novas plantas à distância e o gesto da mão junto a paredes.
+3. Medir tempos de quadro e memória em 1080p no hardware de referência. Ouvir a gravação em fones e caixas, incluindo a opção de redução de picos.
+
 ## RC164.0 — Próximas verificações
 
 1. Jogar a campanha em ordem livre e consultar o texto de cada entrevista antes e depois da última coleta. Observar o tempo necessário para ler a prova da matéria.

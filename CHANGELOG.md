@@ -1,5 +1,12 @@
 # Changelog
 
+## RC165.0 — Horror Director 2.0
+
+- Oito sequências noturnas, com movimentos próprios, som posicional, influência do ambiente e registro independente dos 32 sinais anteriores. Corrigida a visada além da barreira invisível do rio.
+- Memória de testemunho e ofício por morador, oito respostas individuais, sete malhas de equipamento e margem, proteção de bordas e retorno a um ponto com apoio.
+- Música com redução contextual, controle do ganho de saída, canal reservado à interface, contraste de interação, corrida por toque e restauração individual de vínculos.
+- 905 chaves por idioma. Cobertura de Play Mode ampliada para as seis variantes do encerramento.
+
 ## RC164.0 — Story & Ending Overhaul
 
 - Abertura, oito reflexões e cenas de transição ligam a travessia de Miguel ao último som ouvido no rio. Os depoimentos preservam as incertezas e os pedidos de anonimato.

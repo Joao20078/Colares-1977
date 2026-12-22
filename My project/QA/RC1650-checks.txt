@@ -1,0 +1,377 @@
+base165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 captura lanterna 1216x624
+RC159 captura visor 1216x624
+RC159 captura alcance 1216x624
+RC165 equip (2.45, 0.15, -58.60)
+RC159 saída 0
+
+borders165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 captura lanterna 1216x624
+RC159 captura visor 1216x624
+RC159 captura alcance 1216x624
+RC165 equip (2.45, 0.15, -58.60)
+RC159 captura norte 1216x624
+RC159 captura igarape 1216x624
+RC159 captura barranco 1216x624
+RC159 saída 0
+
+reopen165
+RC165 sete malhas, triângulos 6625
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC165 reabertura 1 OK
+RC165 reabertura 2 OK
+RC165 reabertura 3 OK
+RC165 reabertura 4 OK
+RC165 reabertura 5 OK
+RC165 reabertura 6 OK
+RC159 saída 0
+
+shore165c
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 captura lanterna 1216x624
+RC159 captura visor 1216x624
+RC159 OK Visor com P
+RC159 OK Negativo salvo
+RC159 captura alcance 1216x624
+RC165 equip (2.45, 0.15, -58.60)
+RC159 captura norte 1216x624
+RC159 captura igarape 1216x624
+RC159 captura barranco 1216x624
+RC159 OK Barreira na ponta norte (0.00, 0.13, 276.46)
+RC159 OK Queda e recuperação (0.00, 0.09, 276.46)
+RC159 OK Margem do rio (-56.57, -0.04, 52.00)
+RC159 OK Trocar tecla individual
+RC159 OK Restaurar só o comando destacado
+RC159 captura conforto 1216x624
+RC159 OK Conforto aplicado e recarregado
+RC159 OK Corrida com um toque
+RC159 OK Corrida desativada
+RC159 OK Independência dos bits 0, 31 e 32
+RC159 OK Elegibilidade 32 interior=False olho=(-64.00, 2.04, -32.00)
+RC159 captura sinal-32 1216x624
+RC165 visada 32 Map boundary renderer=True
+RC165 evento 32 visto=True pico=0,024165 luz=6,000 memórias=1
+RC159 OK Sinal registrado 32
+RC159 OK Encerramento 32
+RC159 OK Elegibilidade 33 interior=False olho=(-64.00, 2.04, -32.00)
+RC159 captura sinal-33 1216x624
+RC165 visada 33 Map boundary renderer=True
+RC165 evento 33 visto=True pico=0,023910 luz=5,917 memórias=1
+RC159 OK Sinal registrado 33
+RC159 OK Encerramento 33
+RC159 OK Elegibilidade 34 interior=False olho=(31.00, 1.85, 0.00)
+RC159 captura sinal-34 1216x624
+RC165 evento 34 visto=True pico=0,145877 luz=5,991 memórias=2
+RC159 OK Sinal registrado 34
+RC159 OK Encerramento 34
+RC159 OK Elegibilidade 35 interior=False olho=(31.00, 1.85, 0.00)
+RC159 captura sinal-35 1216x624
+RC165 evento 35 visto=True pico=0,086361 luz=6,000 memórias=2
+RC159 OK Sinal registrado 35
+RC159 OK Encerramento 35
+RC159 OK Elegibilidade 36 interior=False olho=(2.45, 1.80, -58.60)
+RC159 captura sinal-36 1216x624
+RC165 evento 36 visto=True pico=0,107180 luz=12,996 memórias=3
+RC159 OK Sinal registrado 36
+RC159 OK Encerramento 36
+RC159 OK Elegibilidade 37 interior=False olho=(2.45, 1.79, -58.60)
+RC159 captura sinal-37 1216x624
+RC165 evento 37 visto=True pico=0,126317 luz=5,988 memórias=3
+RC159 OK Sinal registrado 37
+RC159 OK Encerramento 37
+RC159 OK Elegibilidade 38 interior=True olho=(11.35, 2.44, -65.05)
+RC159 captura sinal-38 1216x624
+RC165 evento 38 visto=True pico=0,126992 luz=1,398 memórias=3
+RC159 OK Sinal registrado 38
+RC159 OK Encerramento 38
+RC159 OK Elegibilidade 39 interior=True olho=(11.35, 2.44, -65.05)
+RC159 captura sinal-39 1216x624
+RC165 evento 39 visto=True pico=0,128380 luz=15,991 memórias=3
+RC159 OK Sinal registrado 39
+RC159 OK Encerramento 39
+RC165 amostras música=0,100155 efeitos=0,103302 saída=0,125848 sinais=8/8
+RC159 OK Sinal efetivo e ouvinte
+RC159 OK Página anterior intacta
+RC159 OK Interrupção limpa
+RC159 OK Pelo menos uma testemunha próxima
+RC159 OK Gravar memórias fora do fenômeno
+RC159 OK Memórias e caderno recarregados
+RC165 caderno FF para FF lembranças -1/-1,36/36,35/35,33/33,36/36,-1/-1,35/35,36/36
+RC159 OK Conversa após recordar
+RC159 OK Lembrança individual na conversa
+RC159 captura lembranca 1216x624
+RC159 OK Novo slot sem lembranças
+RC159 saída 0
+
+full165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC165 rota 1 passagem 1 OK 0003
+RC165 rota 1 passagem 2 OK 000F
+RC165 rota 1 passagem 3 OK 003F
+RC165 rota 1 passagem 4 OK 00FF
+RC165 rota 1 passagem 5 OK 03FF
+RC165 rota 1 passagem 6 OK 0FFF
+RC165 rota 1 passagem 7 OK 3FFF
+RC159 captura final-1 1216x624
+RC165 rota 1 passagem 8 OK FFFF
+RC165 edição 1 OK
+RC165 rota 2 passagem 1 OK 0081
+RC165 rota 2 passagem 2 OK 00C3
+RC165 rota 2 passagem 3 OK 02C7
+RC165 rota 2 passagem 4 OK 02F7
+RC165 rota 2 passagem 5 OK 83F7
+RC165 rota 2 passagem 6 OK 87FF
+RC165 rota 2 passagem 7 OK 9FFF
+RC159 captura final-2 1216x624
+RC165 rota 2 passagem 8 OK FFFF
+RC165 edição 2 OK
+RC165 rota 3 passagem 1 OK 0003
+RC165 rota 3 passagem 2 OK 000F
+RC165 rota 3 passagem 3 OK 003F
+RC165 rota 3 passagem 4 OK 00FF
+RC165 rota 3 depoimento com E
+RC165 rota 3 passagem 5 OK 03FF
+RC165 rota 3 passagem 6 OK 0FFF
+RC165 rota 3 passagem 7 OK 3FFF
+RC159 captura final-3 1216x624
+RC165 rota 3 passagem 8 OK FFFF
+RC165 edição 3 OK
+RC165 rota 4 passagem 1 OK 0081
+RC165 rota 4 passagem 2 OK 00C3
+RC165 rota 4 passagem 3 OK 02C7
+RC165 rota 4 passagem 4 OK 02F7
+RC165 rota 4 passagem 5 OK 83F7
+RC165 rota 4 passagem 6 OK 87FF
+RC165 rota 4 passagem 7 OK 9FFF
+RC159 captura final-4 1216x624
+RC165 rota 4 passagem 8 OK FFFF
+RC165 edição 4 OK
+RC165 rota 5 passagem 1 OK 0003
+RC165 rota 5 passagem 2 OK 000F
+RC165 rota 5 passagem 3 OK 003F
+RC165 rota 5 passagem 4 OK 00FF
+RC165 rota 5 depoimento com E
+RC165 rota 5 passagem 5 OK 03FF
+RC165 rota 5 passagem 6 OK 0FFF
+RC165 rota 5 passagem 7 OK 3FFF
+RC159 captura final-5 1216x624
+RC165 rota 5 passagem 8 OK FFFF
+RC165 edição 5 OK
+RC165 rota 6 passagem 1 OK 0081
+RC165 rota 6 passagem 2 OK 00C3
+RC165 rota 6 passagem 3 OK 02C7
+RC165 rota 6 passagem 4 OK 02F7
+RC165 rota 6 passagem 5 OK 83F7
+RC165 rota 6 passagem 6 OK 87FF
+RC165 rota 6 passagem 7 OK 9FFF
+RC159 captura final-6 1216x624
+RC165 rota 6 passagem 8 OK FFFF
+RC165 edição 6 OK
+RC159 saída 0
+
+load165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC165 reabertura 1 OK
+RC165 reabertura 2 OK
+RC165 reabertura 3 OK
+RC165 reabertura 4 OK
+RC165 reabertura 5 OK
+RC165 reabertura 6 OK
+RC165 perímetro sul (1.00, 0.03, -85.00) > (1.00, 0.03, -88.35)
+RC159 OK Limite sul
+RC165 perímetro leste (248.00, -0.10, -12.00) > (252.35, -0.09, -12.00)
+RC159 OK Limite leste
+RC165 perímetro igarapé (188.00, 0.36, -18.00) > (190.50, 0.04, -18.00)
+RC159 OK Limite igarapé
+RC165 perímetro margem norte (-51.00, 0.03, 214.00) > (-54.35, 0.03, 214.00)
+RC159 OK Limite margem norte
+RC159 OK Biblioteca sonora 45
+RC165 mix sob carga saída=0,236160 ambiente=0,029922 interface=0,086008
+RC159 OK Leitura simultânea de ambiente e interface sob carga
+RC159 saída 0
+
+ctrl165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 captura 01-menu 1216x624
+RC159 OK Configurações por setas e Enter
+RC159 captura 02-ajustes 1216x624
+RC159 OK Avançar introdução
+RC159 captura 03-chegada 1216x624
+RC159 OK Andar e correr
+RC159 captura 04-olhar 1216x624
+RC159 OK Movimento e mouse
+RC159 OK Movimento A
+RC159 OK Movimento S
+RC159 OK Movimento D
+RC159 captura 05-pausa 1216x624
+RC159 captura 06-comandos 1216x624
+RC159 remapeamentos aceitos e restaurados 15
+RC159 OK Recusar F em Interagir
+RC159 captura 07-conflito 1216x624
+RC159 OK Vincular Q
+RC159 OK Cancelar captura sem sair da página
+RC159 OK Desativar dicas pelo menu
+RC159 OK Pular pelo menu
+RC159 OK Reiniciar pelo menu
+RC159 OK Persistência de tecla e acessibilidade
+RC159 captura 08-leitura 1216x624
+RC159 captura 25-ampliado 1216x624
+RC159 OK Voltar com balanço desativado
+RC159 OK Lanterna F
+RC159 OK Objetivo F7
+RC159 OK Desempenho F10
+RC159 OK Inventário I
+RC159 captura 09-inventario 1216x624
+RC159 OK Exclusão de painéis
+RC159 OK Mapa M
+RC159 captura 10-mapa 1216x624
+RC159 OK Foco de conversa Seu Bento (Colares.VillageResident10)
+RC159 captura 11-morador 1216x624
+RC159 OK Tecla anterior livre
+RC159 OK Conversa remapeada
+RC159 captura 12-perguntas 1216x624
+RC159 OK Depoimento anotado
+RC159 OK Checkpoint de conversa em jogo
+RC159 OK Restaurar E
+RC159 OK Visada do documento
+RC159 captura 13-pista 1216x624
+RC159 OK Registro com E
+RC159 OK Checkpoint da carta por identificador
+RC159 captura 14-caderno 1216x624
+RC159 OK Caderno Tab
+RC159 OK Ler com E no caderno
+RC159 captura 15-documentos 1216x624
+RC159 captura 16-relato 1216x624
+RC159 captura 17-camera 1216x624
+RC159 OK Visor P
+RC159 captura 18-visor 1216x624
+RC159 OK Fotografia gravada
+RC159 OK Esc do visor sem pausa
+RC159 OK Prévia do arquivo PNG
+RC159 captura 19-album 1216x624
+RC159 OK Porta com E
+RC159 OK Anotação de campo
+RC159 captura 20-campo 1216x624
+RC159 captura 26-gaveta 1216x624
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Alcance Drawer 13/13
+RC159 OK Pegar objeto
+RC159 OK Soltar objeto
+RC159 OK Alcance Pickup 1/13
+RC159 OK Ação em Switch
+RC159 OK Alcance Switch 1/13
+RC159 OK Rádio com E
+RC159 OK Sintonia com T
+RC159 OK Televisão com E
+RC159 captura 21-bilhete 1216x624
+RC159 OK Papel opcional com E
+RC159 OK Documento Forest document 0
+RC159 OK Documento Optional investigation document 0
+RC159 OK Travessia de canoa com E
+RC159 OK Sem retorno antecipado 0
+RC159 captura 22-sinais 1216x624
+RC159 OK Retorno 0 pelo caderno
+RC159 captura 23-retorno 1216x624
+RC159 OK Sem retorno antecipado 1
+RC159 OK Retorno 1 pelo caderno
+RC159 OK Sem retorno antecipado 2
+RC159 OK Retorno 2 pelo caderno
+RC159 OK Sem retorno antecipado 3
+RC159 OK Retorno 3 pelo caderno
+RC159 captura 24-lanterna 1216x624
+RC159 OK Lição da lanterna
+RC159 OK Pular tutorial
+RC159 OK Desativar
+RC159 OK Revisitar
+RC159 fim do percurso, falhas=0
+RC159 saída 0
+
+slots165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 9944, rodada a835d55ba51b415f88e58ab9b37d4b79, reabertura=False
+RC159 captura legacy 1216x624
+RC163 legado OK máscaras e contadores
+RC159 captura new 1216x624
+RC159 captura auto 1216x624
+RC159 captura manual 1216x624
+RC159 captura replace 1216x624
+RC163 gravação 1 máscara=0000 cursor=1 objetos=102
+RC163 gravação 2 máscara=0081 cursor=2 objetos=102
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=102
+RC163 gravação 4 máscara=02C7 cursor=4 objetos=102
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=102
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=102
+RC163 gravação 7 máscara=87FF cursor=7 objetos=102
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=102
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=102
+RC159 captura slots 1216x624
+RC159 captura slot-pt-BR 1216x624
+RC159 captura slot-en 1216x624
+RC159 captura slot-es 1216x624
+RC159 captura slot-fr 1216x624
+RC159 captura slot-de 1216x624
+RC159 captura slot-it 1216x624
+RC159 captura slot-ru 1216x624
+RC159 captura slot-zh-Hans 1216x624
+RC159 captura slot-ja 1216x624
+RC159 captura slot-ko 1216x624
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+
+resume165
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 24684, rodada a835d55ba51b415f88e58ab9b37d4b79, reabertura=True
+RC159 captura recovery 1216x624
+RC159 captura restored 1216x624
+RC163 leitura 1 máscara=0000 posição=(0.00, 0.10, -73.40) cena seguinte=1
+RC159 captura chapter-1 1216x624
+RC163 leitura 2 máscara=0081 posição=(0.00, 0.10, -73.40) cena seguinte=2
+RC163 leitura 3 máscara=00C3 posição=(0.00, 0.10, -73.40) cena seguinte=3
+RC163 leitura 4 máscara=02C7 posição=(0.00, 0.10, -73.40) cena seguinte=4
+RC163 leitura 5 máscara=02F7 posição=(0.00, 0.10, -73.40) cena seguinte=5
+RC159 captura chapter-5 1216x624
+RC163 leitura 6 máscara=83F7 posição=(0.00, 0.10, -73.40) cena seguinte=6
+RC163 leitura 7 máscara=87FF posição=(0.00, 0.10, -73.40) cena seguinte=7
+RC163 leitura 8 máscara=9FFF posição=(0.00, 0.10, -73.40) cena seguinte=8
+RC159 captura chapter-8 1216x624
+RC163 leitura 9 máscara=FFFF posição=(0.00, 0.10, -73.40) cena seguinte=9
+RC159 captura chapter-9 1216x624
+RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK
+RC159 saída 0
+
+Avisos esperados nos arquivos corrompidos de teste
+Colares campaign-1.json / InvalidDataException
+Colares campaign-2.json / InvalidDataException
+Colares campaign-2.json.bak / InvalidDataException

@@ -19,6 +19,7 @@ namespace Colares.EditorTools {
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
    if(Arg("-import162"))Atlas162.Import();
+   if(Arg("-mesh165"))Village151.Bake165();
    if(Arg("-bakePort"))Village151.BakeLanding();
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();

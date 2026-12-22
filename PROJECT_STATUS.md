@@ -1,5 +1,11 @@
 # Estado
 
+## RC165.0 — Horror Director 2.0
+
+A segunda página do caderno guarda oito sinais novos. Os moradores lembram de ocorrências próximas por campanha. Miguel usa uma câmera de filme com visor e alavanca, alcança objetos com a mão esquerda e conserva a lanterna na direita. A trilha norte termina entre raízes, taboas e linhas de pesca. O Editor verificou os oito capítulos nas seis variantes do desfecho, com estados de teste controlados.
+
+[Relatório e limitações](My%20project/QA/RC1650.md) · [Sinais](My%20project/QA/Screenshots/Diretor/Comparison/sinais.png) · [Trilha norte](My%20project/QA/Screenshots/Diretor/Comparison/norte.png) · [Edições](My%20project/QA/Screenshots/Diretor/Comparison/finais.png)
+
 ## RC164.0 — Story & Ending Overhaul
 
 A vila do menu ganhou luz de lampião e uma presença distante entre as árvores. Miguel pode conferir o rascunho com oito pessoas e escolher a abertura da matéria. O caderno conserva a edição enviada e separa as notas que ficaram de fora. O formato de salvamento continua na versão 2.
