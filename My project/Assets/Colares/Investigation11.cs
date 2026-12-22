@@ -21,20 +21,20 @@ namespace Colares
         public int Length => (evidence?.Length ?? 0) + (expansion ? expansion.clues.Length : 0);
         public bool Has(int id) => id >= 0 && id < Length && (found & (1 << id)) != 0;
         public Transform Item(int id) => id < evidence.Length ? evidence[id] : expansion.clues[id-evidence.Length];
-        public string Title(int id) => id < evidence.Length ? titles[id] : expansion.titles[id-evidence.Length];
+        public string Title(int id) => Lex.Scene(id < evidence.Length ? titles[id] : expansion.titles[id-evidence.Length]);
         public string Text(int id) => id < evidence.Length ? descriptions[id] : expansion.notes[id-evidence.Length];
-        public string Place(int id) => locations != null && id < locations.Length ? locations[id] : Title(id);
+        public string Place(int id) => locations != null && id < locations.Length ? Lex.Scene(locations[id]) : Title(id);
         // Pairs follow Miguel's questions. Neither interviews nor the river excursion gate collection.
         static readonly int[] itinerary = { 0,7, 1,6, 2,9, 5,4, 8,15, 3,10, 11,12, 13,14 };
         public static readonly string[] CrossChecks = {
-            "A chave do quarto veio com dois endereços. Bento está no rio e as famílias do norte procuraram o posto.",
-            "Na bancada, o pescador escreveu que o motor parou. Na caixa do trapiche, duas pessoas apontam direções opostas.",
-            "O rádio falhou numa casa, mas tocava perto da venda. Falta saber se os relógios batiam juntos.",
-            "O verso da foto diz ‘poente’. A curva no mapa permite olhar de volta para o rio. Uma mancha não dá a distância.",
-            "Separei a data da consulta da noite descrita pela família. Confundir as duas mudaria a ordem dos relatos.",
-            "O desenho do zelador mostra um intervalo entre árvores. Da porta da capela, a venda esconde a água.",
-            "Uma família ouviu uma canoa. A outra anotação indica o caminho do igarapé. Preciso ouvir o que chega até a cabana.",
-            "A folha da cabana não tem hora. No texto para Belém vou omitir o nome pedido e deixar a origem da luz em aberto."
+            Lex.Key("Investigation.1"),
+            Lex.Key("Investigation.2"),
+            Lex.Key("Investigation.3"),
+            Lex.Key("Investigation.4"),
+            Lex.Key("Investigation.5"),
+            Lex.Key("Investigation.6"),
+            Lex.Key("Investigation.7"),
+            Lex.Key("Investigation.8")
         };
         public int Latest { get; private set; } = -1;
         public int PairMember(int pair, int side) => itinerary[pair*2+side];
@@ -52,13 +52,13 @@ namespace Colares
         public string Lead()
         {
             int id=Suggestion();
-            return id<0?"Relato entregue. Releia as conclusões no caderno.":Place(id);
+            return id<0?Lex.Key("Investigation.9"):Place(id);
         }
         public string Reflection()
         {
             for(int i=0;i<itinerary.Length;i++)
                 if(itinerary[i]==Latest&&Has(itinerary[i^1]))return CrossChecks[i/2];
-            return "Próxima visita sugerida • "+Lead();
+            return Lex.Key("Investigation.10")+Lead();
         }
         public int DocumentAt(int row)
         {
@@ -161,7 +161,7 @@ namespace Colares
         void OnGUI()
         {
             if (InteractionFocus120.Target() == this && focus >= 0)
-                RetroPrompt143.Draw(Label(Cmd.Use), "Guardar " + Title(focus).ToLowerInvariant());
+                RetroPrompt143.Draw(Label(Cmd.Use), Lex.Key("Investigation.13") + Title(focus).ToLowerInvariant());
         }
     }
 }

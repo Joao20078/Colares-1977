@@ -14,6 +14,7 @@ namespace Colares.EditorTools {
   static void Frame(string id){
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
    if(Arg("-immersion"))path=FilmFolder;
+   if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
@@ -92,13 +93,22 @@ namespace Colares.EditorTools {
     if(i!=j)pairs++;
    }
    Debug.Log("RC159 conflitos rejeitados "+pairs);
+   if(Arg("-atlas")){
+    var trial=International(menu);
+    while(trial.MoveNext())yield return trial.Current;
+    yield break;
+   }
+   // Skip studio card in legacy test routes.
+   Lex.Select(0,true);
+   if(Read<bool>(menu,"splash"))yield return K.Space;
+   if(Read<int>(menu,"page")==6)yield return K.Enter;
    yield return 21;Frame("01-menu");
    yield return K.DownArrow;yield return K.DownArrow;yield return K.Enter;yield return 15;
    Verify(Read<int>(menu,"page")==3,"Configurações por setas e Enter");
    typeof(Menu16).GetField("tab",Hidden).SetValue(menu,2);
    yield return 8;Frame("02-ajustes");yield return 4;
    yield return K.Escape;yield return 3;
-   yield return K.Enter;
+   yield return K.UpArrow;yield return K.UpArrow;yield return K.Enter;
    for(int i=0;i<60&&!film.Playing;i++)yield return 3;
    Assert(film.Playing&&inv.Total==0,"Nova investigação e introdução");
    if(Arg("-immersion")){
@@ -146,15 +156,29 @@ namespace Colares.EditorTools {
    Verify(Listening<0&&Binding(Cmd.Use)==K.Q&&Label(Cmd.Use)=="Q","Vincular Q");
    yield return K.Enter;yield return K.Escape;
    Verify(Listening<0&&Read<int>(menu,"page")==5,"Cancelar captura sem sair da página");
+   yield return K.Escape; // back to Controls, third row
+   yield return K.Tab;yield return K.Tab; // Accessibility
+   yield return K.DownArrow;yield return K.RightArrow;yield return K.RightArrow;
+   yield return K.DownArrow;yield return K.Enter;
+   yield return K.Tab;yield return K.Tab;yield return K.Tab;yield return K.Tab;yield return K.Tab;
    for(int i=0;i<3;i++)yield return K.DownArrow;
    yield return K.Enter;
-   yield return K.RightArrow;yield return K.Enter;
-   yield return K.RightArrow;yield return K.Enter;
+   for(int i=0;i<3;i++)yield return K.DownArrow;
+   yield return K.Enter;
    Verify(!Arrival159.Hints,"Desativar dicas pelo menu");
-   yield return K.DownArrow;yield return K.RightArrow;yield return K.Enter;
-   Verify(Arrival159.Skipped,"Pular pelo menu");
-   yield return K.RightArrow;yield return K.Enter;
-   Verify(Arrival159.Hints&&!Arrival159.Skipped,"Reiniciar pelo menu");
+   for(int action=3;action<=4;action++){
+    if(action==3)yield return K.UpArrow;
+    yield return K.Enter;
+    for(int i=0;i<3;i++)yield return K.Tab;
+    for(int i=0;i<=action;i++)yield return K.DownArrow;
+    yield return K.Enter;
+    for(int i=action;i<5;i++)yield return K.DownArrow;
+    yield return K.Enter;
+    if(action==3)Verify(Arrival159.Skipped,"Pular pelo menu");
+    else Verify(Arrival159.Hints&&!Arrival159.Skipped,"Reiniciar pelo menu");
+   }
+   yield return K.Enter;
+   for(int i=0;i<4;i++)yield return K.Tab;
    Controls159.Reload();yield return 4;
    Verify(Binding(Cmd.Use)==K.Q&&Reduced&&TextPt(20)==24,"Persistência de tecla e acessibilidade");
    Frame("08-leitura");yield return 4;

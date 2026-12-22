@@ -17,13 +17,66 @@ namespace Colares {
    readonly List<float> seeds=new();
    readonly MaterialPropertyBlock flame=new();
    static readonly int Tint=Shader.PropertyToID("_BaseColor");
-   static readonly string[] headlines={"A conta de pilhas","No verso da encomenda","Café para três"};
+   static readonly string[] headlines={Lex.Key("VillageSet.0"),Lex.Key("VillageSet.1"),Lex.Key("VillageSet.2")};
    static readonly string[] entries={
-    "Casa de Raimundo   /   Duas pilhas grandes, uma lâmpada de escala. No verso, ele desenhou a posição do ponteiro.\n\n“Chiou na faixa toda. Troquei as pilhas. Chiou de novo.” A hora foi apagada duas vezes.",
-    "Casa do lado do rio   /   A lápis, no papel de embrulho\n\n“Deixar a corda seca na varanda. Bento vai buscar antes de encher.” Alguém riscou “antes” e escreveu “depois”. O bilhete não diz quem saiu na canoa.",
-    "Casa de Celina   /   Do lado da lista de mantimentos\n\n“Duas xícaras na mesa, outra no batente. A visita saiu quando apagou a luz.” No canto, a mesma sintonia do rádio de Raimundo. Celina teria ouvido o ruído de casa?"
+    Lex.Key("VillageSet.3"),
+    Lex.Key("VillageSet.4"),
+    Lex.Key("VillageSet.5")
    };
    float next;
+   Transform net;
+   Quaternion hung;
+   void Landing(Transform region,VillageSet159 set,System.Action<Vector3,float,bool> lamp){
+    var models=new Dictionary<string,Mesh>();
+    foreach(var m in Resources.LoadAll<Mesh>("Colares/Porto162"))models.Add(m.name,m);
+    if(models.Count!=5){Debug.LogError("Colares / Porto162");return;}
+    Transform Make(string id,Transform parent,Vector3 at,float yaw=0,Material material=null){
+     var obj=new GameObject(id);
+     obj.transform.SetParent(parent,false);obj.transform.localPosition=at;
+     obj.transform.localRotation=Quaternion.Euler(0,yaw,0);
+     obj.AddComponent<MeshFilter>().sharedMesh=models[id];
+     obj.AddComponent<MeshRenderer>().sharedMaterial=material?material:set.paint;
+     return obj.transform;
+    }
+    var bank=GameObject.Find("Mata e rio 155");
+    for(int side=-1;side<2;side+=2){
+     bool shop=side<0;
+     var stall=Make(shop?"Porto162":"Pesca",region,new Vector3(side*5.38f,0,-71.19f),side*52);
+     stall.name=shop?"Venda da chegada":"Abrigo da pesca";
+     void Hull(Vector3 center,Vector3 size){
+      var c=stall.gameObject.AddComponent<BoxCollider>();c.center=center;c.size=size;
+     }
+     if(shop)Hull(new(0,1.25f,0),new(4.15f,2.68f,2.72f));
+     else{
+      foreach(int s in new[]{-1,1})foreach(int z in new[]{-1,1})Hull(new(1.81f*s,1.17f,.987f*z),new(.18f,2.4f,.18f));
+      Hull(new(0,.44f,.65f),new(3.65f,.92f,.72f));
+      Hull(new(-1.45f,.9f,-1.12f),new(.69f,1.9f,.38f));
+      net=Make("Rede",stall,new(0,.91f,.42f));hung=net.localRotation;
+     }
+     Hull(new(shop?-1.31f:1.11f,.27f,-1.72f),new(.932f,.55f,.67f));
+     var roof=new GameObject("Roof").transform;
+     roof.SetParent(stall,false);roof.localPosition=Vector3.up*2.53f;
+     roof.gameObject.AddComponent<BoxCollider>().size=shop?new(4.76f,.32f,3.92f):new(4.43f,.29f,2.72f);
+     lamp(stall.TransformPoint(shop?1.65f:-1.48f,1.80f,shop?-1.75f:-.94f),.79f,true);
+     if(bank)foreach(Transform herb in bank.transform){
+      if(herb.name!="Folhagem de margem")continue;
+      var point=stall.InverseTransformPoint(herb.position);
+      if(Mathf.Abs(point.x)<2.34f&&Mathf.Abs(point.z)<1.77f)herb.gameObject.SetActive(false);
+     }
+    }
+    // Only replace the baked verge at the landing, leaving every other path intact.
+    var roads=GameObject.Find("Caminhos 157");
+    if(roads)foreach(Transform first in roads.transform){
+     if(first.name!="Picada da rua"||(first.position-new Vector3(0,0,-78)).sqrMagnitude>.01f)continue;
+     foreach(Transform part in first)
+      if(part.name.StartsWith("Picada0-157-",System.StringComparison.Ordinal))part.gameObject.SetActive(false);
+     break;
+    }
+    Make("Beira",region,Vector3.zero);
+    var puddle=GameObject.Find("RC1162 Mud roads/Road puddle 1");
+    if(puddle&&puddle.TryGetComponent<Renderer>(out var sheen))
+     Make("Chuva",region,Vector3.zero,0,sheen.sharedMaterial);
+   }
    readonly List<Transform> palms=new();
    readonly List<Quaternion> leaning=new();
    public Houses(VillageSet159 set,Transform street,OptionalArchive68 book){
@@ -61,6 +114,7 @@ namespace Colares {
       light.type=LightType.Point;light.range=5.4f;light.intensity=2.85f;
       light.color=new Color(1,.56f,.217f);light.shadows=LightShadows.None;
      }
+     Landing(region,set,Lamp);
      var road=GameObject.Find("RC03 Amazon village");
      if(road){
       var block=road.transform.Find("Chapel");
@@ -153,6 +207,9 @@ namespace Colares {
       Border(5.35f,z,j%2==1);Border(-5.67f,z-1,j%3==0);
       Border(-4.38f,z+1);Border(4.85f,z-2.19f);
      }
+     Border(-3.85f,-74.53f,false,.87f);Border(4.04f,-74.39f,false,.69f);
+     Border(-3.59f,-68.42f,false,.72f);Border(4.56f,-68.34f);
+     Border(-7.07f,-74.15f,true);Border(7.67f,-73.74f,true);
      Border(-5.04f,69.43f,true);Border(-5.16f,74.44f);
      Border(5.3f,82,true);Border(-5.8f,92.42f,true);
      for(int i=0;i<34;i++){
@@ -260,6 +317,7 @@ namespace Colares {
      r.SetPropertyBlock(flame);
     }
     float gust=(3+wind*14)*(1-.92f*AnomalyDirector.Hush);
+    if(net)net.localRotation=hung*Quaternion.Euler(gust*.32f*Mathf.Sin(Time.time*.97f),0,0);
     for(int i=0;i<palms.Count;i++){
      var t=palms[i];
      if(!t||eye&&(eye.transform.position-t.position).sqrMagnitude>69*69)continue;

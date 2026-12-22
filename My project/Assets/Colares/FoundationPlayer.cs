@@ -229,14 +229,14 @@ namespace Colares {
    if(!investigation && Tap(Cmd.Use) && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;
   }
   void OnGUI(){
-   if(Time.unscaledTime<islandRecoveryUntil&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("!","Retornando ao terreno seguro");
+   if(Time.unscaledTime<islandRecoveryUntil&&!VillageDialogue10.Speaking)RetroPrompt143.Draw("!",Lex.Key("FoundationPlayer.46"));
    if(Locations1213.IsOpen||FieldArchive134.IsOpen||Inventory1202.IsOpen||Time.timeScale<=0||!view||!view.enabled||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
    if(!VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!diary){var old=GUI.color;GUI.color=new Color(.9f,.88f,.78f,.8f);GUI.DrawTexture(new Rect(Screen.width*.5f-1,Screen.height*.5f-1,2,2),Texture2D.whiteTexture);GUI.color=old;}
    if(stamina<.99f){var oldColor=GUI.color;GUI.color=new Color(.1f,.12f,.1f,.8f);GUI.DrawTexture(new Rect(20,Screen.height-51,120,5),Texture2D.whiteTexture);GUI.color=exhausted?new Color(.75f,.48f,.22f):new Color(.75f,.79f,.65f);GUI.DrawTexture(new Rect(20,Screen.height-51,120*stamina,5),Texture2D.whiteTexture);GUI.color=oldColor;}
-   if(!investigation)GUI.Label(new Rect(20,48,700,28),found?"Registro coletado. Observe o céu.":"Objetivo: investigue o cais. "+Label(Cmd.Book)+" • diário");
-   if(!investigation && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)GUI.Label(new Rect(20,76,500,30),Label(Cmd.Use)+" • registrar relato do cais");
-   if(diary){GUI.Box(new Rect(20,110,400,150),"Diário de Miguel");GUI.Label(new Rect(35,145,370,90),found?"Moradores relatam luzes incomuns sobre o rio.\nPreciso observar e documentar.":"Cheguei à vila. Vou começar pelo cais.");}
-   if(paused){GUI.Box(new Rect(Screen.width/2-120,Screen.height/2-55,240,110),"Pausado");if(GUI.Button(new Rect(Screen.width/2-90,Screen.height/2,180,35),"Continuar")){paused=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}}
+   if(!investigation)Lex.Label(new Rect(20,48,700,28),found?Lex.Key("FoundationPlayer.47"):Lex.Key("FoundationPlayer.48")+Label(Cmd.Book)+Lex.Key("FoundationPlayer.49"));
+   if(!investigation && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7&&!found)Lex.Label(new Rect(20,76,500,30),Label(Cmd.Use)+Lex.Key("FoundationPlayer.50"));
+   if(diary){Lex.Box(new Rect(20,110,400,150),Lex.Key("FoundationPlayer.51"));Lex.Label(new Rect(35,145,370,90),found?Lex.Key("FoundationPlayer.52"):Lex.Key("FoundationPlayer.53"));}
+   if(paused){Lex.Box(new Rect(Screen.width/2-120,Screen.height/2-55,240,110),Lex.Key("FoundationPlayer.54"));if(Lex.Click(new Rect(Screen.width/2-90,Screen.height/2,180,35),Lex.Key("FoundationPlayer.55"))){paused=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}}
   }
  }
 }

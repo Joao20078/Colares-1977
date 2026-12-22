@@ -18,6 +18,8 @@ namespace Colares.EditorTools {
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
+   if(Arg("-import162"))Atlas162.Import();
+   if(Arg("-bakePort"))Village151.BakeLanding();
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();
    Reconstruction150.Audit();
@@ -219,7 +221,7 @@ namespace Colares.EditorTools {
     ui.SendMessage("Open",actors[i]);
     ui.SendMessage("Questions");
     var topics=(string[])typeof(VillageDialogue10).GetField("topics",Hidden).GetValue(ui);
-    Assert(topics[^2].Contains("movimento"),"Opção de conversa");
+    Assert(Lex.Show(topics[^2]).Contains("movimento"),"Opção de conversa");
     ui.SendMessage("SelectTopic",topics.Length-2);
     var lines=(string[])typeof(VillageDialogue10).GetField("lines",Hidden).GetValue(ui);
     answers.Add(lines[0]);

@@ -24,7 +24,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
  }
  const string Key="Colares.StoryEvents1211";
  readonly int[] thresholds={3,7,9,13};
- readonly string[] lines={"Miguel: A iluminação oscilou. Preciso anotar o horário.","Miguel: Uma interferência breve. Será que os moradores também ouviram?","Miguel: O silêncio voltou. Vou continuar examinando os registros.","Miguel: Outra oscilação. Ainda não tenho uma explicação."};
+ readonly string[] lines={Lex.Key("StoryEvents.0"),Lex.Key("StoryEvents.1"),Lex.Key("StoryEvents.2"),Lex.Key("StoryEvents.3")};
  Investigation11 main;StoryExpansion19 extra;Phenomena12 phenomena;Cinematic15 cinematic;FoundationPlayer player;
  Light lamp;float baseline,elapsed,wait=5;int stage=-1,mask;AudioSource source;AudioClip clip;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -51,10 +51,10 @@ public sealed class StoryEvents1211:MonoBehaviour {
  void OnDestroy(){if(clip)Destroy(clip);}
  string Observation(){
   int heard=PlayerPrefs.GetInt("Colares.Interviews1201",0);
-  if(stage==0&&main.Has(1))return "Miguel: O pescador marcou a hora em que o motor parou. E agora a luz da vila falha.";
-  if(stage==1&&main.Has(2))return (heard&4)!=0?"Miguel: O mesmo chiado que Raimundo descreveu. Preciso conferir a hora na venda.":"Miguel: O chiado voltou. Vou perguntar a Raimundo se ele reconhece esse som.";
-  if(stage==2&&main.Has(6))return "Miguel: No trapiche, cada um apontou para um lado. Agora só ouço a água.";
-  if(stage==3)return "Até os bichos calaram. A última pancada veio de trás de mim.";
+  if(stage==0&&main.Has(1))return Lex.Key("StoryEvents.5");
+  if(stage==1&&main.Has(2))return (heard&4)!=0?Lex.Key("StoryEvents.6"):Lex.Key("StoryEvents.7");
+  if(stage==2&&main.Has(6))return Lex.Key("StoryEvents.8");
+  if(stage==3)return Lex.Key("StoryEvents.9");
   return lines[stage];
  }
  void OnGUI(){
@@ -62,11 +62,11 @@ public sealed class StoryEvents1211:MonoBehaviour {
   var style=RetroPrompt143.Style(Controls159.TextPt(Mathf.Clamp(Screen.height/42,15,22)),new Color(.97f,.9f,.75f));
   style.alignment=TextAnchor.MiddleCenter;
   string line=Observation();
-  float w=Mathf.Min(Screen.width*.88f,style.CalcSize(new GUIContent(line)).x+36);
-  float h=style.CalcHeight(new GUIContent(line),w-26)+15;
+  float w=Mathf.Min(Screen.width*.88f,style.CalcSize(Lex.Content(line)).x+36);
+  float h=style.CalcHeight(Lex.Content(line),w-26)+15;
   var rect=new Rect((Screen.width-w)/2,Screen.height*.826f-h,w,h);
   RetroPrompt143.Ink(rect,new(.027f,.055f,.047f,.9f));
-  GUI.Label(new Rect(rect.x+13,rect.y,w-26,h),line,style);
+  Lex.Label(new Rect(rect.x+13,rect.y,w-26,h),line,style);
  }
 }
 }

@@ -35,51 +35,51 @@ namespace Colares {
    AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Interface);
   }
   internal static string Question(int id)=>id switch {
-   0=>Recorded?"Falta um dente na carretilha?":"Como o senhor chama alguém da margem?",
-   1 when Started=>"Daqui dá pra ouvir o pessoal do rio?",
+   0=>Recorded?Lex.Key("TideCase.0"):Lex.Key("TideCase.1"),
+   1 when Started=>Lex.Key("TideCase.2"),
    _=>null
   };
   internal static bool Heard(int id)=>Has(Notes,id==0?Bento:Celina);
   internal static void Interview(int id){Write(id==0?Bento:Celina);Arrival159.Done(Lesson.Record);}
   internal static string Reply(int id){
    if(id==0){
-    if(ComparedNotes)return "O senhor anotou a hora? Eu queria era saber de que lado da canoa o senhor escutou.";
-    if(Has(Evidence,River))return "Dou dois toques com o remo. Quando vi o clarão no fundo da canoa, ouvi o terceiro lá fora. Minha mão nem tava no remo.";
-    return "Dou dois toques com o remo. A carretilha lá de casa faz igual. Ontem a resposta veio do meio do rio. Uma só. E eu tava com a canoa em terra.";
+    if(ComparedNotes)return Lex.Key("TideCase.3");
+    if(Has(Evidence,River))return Lex.Key("TideCase.4");
+    return Lex.Key("TideCase.5");
    }
-   if(Has(Notes,Bento))return "Ouvi os dois de Bento, lá no rio. Mas o terceiro veio debaixo do meu assoalho. A xícara andou no pires.";
-   return "Ouço os dois toques do remo de Bento. Ontem veio mais um, bem depois. Fui olhar o papel da encomenda. Tinham mudado a hora.";
+   if(Has(Notes,Bento))return Lex.Key("TideCase.6");
+   return Lex.Key("TideCase.7");
   }
 
   // Only show sources already discovered. The last line is Miguel's next question.
   internal static void Draw(GUIStyle heading,GUIStyle ink,GUIStyle small){
    int m=Evidence;
    if(m==0)return;
-   GUILayout.Label("O terceiro toque",heading);
-   GUILayout.Label("MARGEM DO RIO    /    "+(Has(m,Compared)?"REGISTROS CRUZADOS":"EM ABERTO"),small);
+   Lex.Line(Lex.Key("TideCase.8"),heading);
+   Lex.Line(Lex.Key("TideCase.9")+(Has(m,Compared)?Lex.Key("TideCase.10"):Lex.Key("TideCase.11")),small);
    void Entry(int bit,string source,string line){
-    if(Has(m,bit))GUILayout.Label(source+"   ·   "+line,ink);
+    if(Has(m,bit))Lex.Line(source+"   ·   "+line,ink);
    }
-   Entry(Paper,"Papel de embrulho","Trocaram “antes” por “depois”. A corda era para Bento.");
-   Entry(Reel,"Carretilha","Dois estalos, uma falha no giro. O terceiro som demora mais.");
-   Entry(Bento,"Seu Bento","Dois golpes de remo chamam da margem. Ele ouviu outro, do lado do rio.");
-   Entry(Celina,"Dona Celina","Ela ouviu um terceiro toque dentro de casa, depois dos dois de Bento.");
-   Entry(River,"Visto da margem","A claridade desceu sobre o rio. Não consegui distinguir um casco.");
+   Entry(Paper,Lex.Key("TideCase.12"),Lex.Key("TideCase.13"));
+   Entry(Reel,Lex.Key("TideCase.14"),Lex.Key("TideCase.15"));
+   Entry(Bento,"Seu Bento",Lex.Key("TideCase.17"));
+   Entry(Celina,"Dona Celina",Lex.Key("TideCase.19"));
+   Entry(River,Lex.Key("TideCase.20"),Lex.Key("TideCase.21"));
    GUILayout.Space(6);
    if(Has(m,Compared)){
-    GUILayout.Label("A lápis   /   Se era eco do remo, por que a pausa foi tão longa? A hora da entrega foi corrigida. Não tenho como provar que a luz e o som vieram juntos.",small);
+    Lex.Line(Lex.Key("TideCase.22"),small);
    }else if(Ready(m)){
     var button=new GUIStyle(GUI.skin.button){fontSize=TextPt(15),wordWrap=true};
     var prior=GUI.backgroundColor;
     GUI.backgroundColor=new Color(.41f,.24f,.117f);
-    if(GUILayout.Button(Label(Cmd.Use)+"    Cruzar os registros",button,GUILayout.MinHeight(TextPt(29))))Compare();
+    if(Lex.Button(Label(Cmd.Use)+Lex.Key("TideCase.23"),button,GUILayout.MinHeight(TextPt(29))))Compare();
     GUI.backgroundColor=prior;
    }else{
-    string line=!Has(m,Bento|Celina)?"Quem conhece o sinal dos canoeiros? Bento ou Celina talvez saibam.":
-     !Has(m,Paper)?"Na casa do lado do rio ficou um embrulho. Quero conferir a hora.":
-     !Has(m,Reel)?"Quero girar a carretilha de uma das bancadas de pesca e ouvir o intervalo.":
-     "Seguir com a reportagem. Quando a noite fechar, olhar para o largo da ponta do trapiche.";
-    GUILayout.Label("Na margem da folha   /   "+line,small);
+    string line=!Has(m,Bento|Celina)?Lex.Key("TideCase.24"):
+     !Has(m,Paper)?Lex.Key("TideCase.25"):
+     !Has(m,Reel)?Lex.Key("TideCase.26"):
+     Lex.Key("TideCase.27");
+    Lex.Line(Lex.Key("TideCase.28")+line,small);
    }
    GUILayout.Space(14);
   }

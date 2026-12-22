@@ -37,12 +37,12 @@ public sealed class Cinematic15 : MonoBehaviour {
   float u=elapsed/duration;
   var style=RetroPrompt143.Style(Mathf.Clamp(Screen.height/38,15,24),new Color(.95f,.9f,.78f));
   style.alignment=TextAnchor.MiddleCenter;
-  string caption=u<.23f?"Daqui, as casas já se confundem com a margem.":u<.38f?"O som da mata sumiu.":u<.65f?"":u<.82f?"Foi a luz que virou, ou foi a canoa?":"Vou anotar a posição das árvores antes que eu esqueça.";
+  string caption=u<.23f?Lex.Key("Cinematic.0"):u<.38f?Lex.Key("Cinematic.1"):u<.65f?"":u<.82f?Lex.Key("Cinematic.2"):Lex.Key("Cinematic.3");
   if(caption.Length>0){
    RetroPrompt143.Ink(new Rect(0,Screen.height*.8f,Screen.width,Screen.height*.1f),new Color(.02f,.03f,.02f,.8f));
-   GUI.Label(new Rect(8,Screen.height*.8f,Screen.width-16,Screen.height*.1f),caption,style);
+   Lex.Label(new Rect(8,Screen.height*.8f,Screen.width-16,Screen.height*.1f),caption,style);
   }
-  GUI.Label(new Rect(15,12,180,28),"[Esc] Voltar ao cais",style);
+  Lex.Label(new Rect(15,12,180,28),Lex.Key("Cinematic.4"),style);
   float fade=1-Mathf.Clamp01(Mathf.Min(u,1-u)*24);
   RetroPrompt143.Ink(new Rect(0,0,Screen.width,Screen.height),new Color(0,0,0,fade));
  }
@@ -50,7 +50,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  public int ActiveSequence=>playing?sequence:-1;
  public static int ClosedFrame {get;private set;}=-1;
  float duration=14; bool prologue; float prologueTime;
- readonly string[] chapterNames={"A CHEGADA","VOZES DA VILA","O SINAL","A LUZ SOBRE O RIO","ARQUIVOS ESQUECIDOS","O SILÊNCIO DA CAPELA","ALÉM DA VILA","O RELATO FINAL","EPÍLOGO"};
+ readonly string[] chapterNames={Lex.Key("Cinematic.5"),Lex.Key("Cinematic.6"),Lex.Key("Cinematic.7"),Lex.Key("Cinematic.8"),Lex.Key("Cinematic.9"),Lex.Key("Cinematic.10"),Lex.Key("Cinematic.11"),Lex.Key("Cinematic.12"),Lex.Key("Cinematic.13")};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
  void Start(){
  if(!gameplay){var player=FindFirstObjectByType<FoundationPlayer>();if(player)gameplay=player.GetComponentInChildren<Camera>();}
@@ -103,40 +103,40 @@ public sealed class Cinematic15 : MonoBehaviour {
   public Beat(string line,AmbientSound130.Cue sound){text=line;cue=sound;}
  }
  static readonly Beat[] reel={
-  new("O motor parou antes de a gente encostar.",Cue.Engine),
-  new("Dois toques no casco. Esperei o homem do cais responder.",Cue.Batel),
-  new("Na primeira casa à esquerda, tinham deixado recado pra mim.",Cue.Paper),
+  new(Lex.Key("Cinematic.15"),Cue.Engine),
+  new(Lex.Key("Cinematic.16"),Cue.Batel),
+  new(Lex.Key("Cinematic.17"),Cue.Paper),
 
-  new("Bento puxou a rede e ficou com a mão no ar.",Cue.Creak),
-  new("“O senhor quer saber a cor. Eu lembro é do silêncio.”",Cue.Wake),
-  new("Quando perguntei de que lado vinha a luz, ele apontou para terra.",Cue.Leaves),
+  new(Lex.Key("Cinematic.18"),Cue.Creak),
+  new(Lex.Key("Cinematic.19"),Cue.Wake),
+  new(Lex.Key("Cinematic.20"),Cue.Leaves),
 
-  new("Raimundo tirou a mão do botão.",Cue.Switch),
-  new("O ponteiro correu sozinho até o fim da escala.",Cue.Static),
-  new("Na volta, ouvi três pancadas no meio do chiado.",Cue.Wire),
+  new(Lex.Key("Cinematic.21"),Cue.Switch),
+  new(Lex.Key("Cinematic.22"),Cue.Static),
+  new(Lex.Key("Cinematic.23"),Cue.Wire),
 
-  new("O clarão apareceu primeiro na água.",Cue.Wake),
+  new(Lex.Key("Cinematic.24"),Cue.Wake),
   new("",Cue.Signal),
-  new("A luz já tinha sumido. O reflexo continuou vindo.",Cue.Creak),
+  new(Lex.Key("Cinematic.25"),Cue.Creak),
 
-  new("No posto, duas iniciais iguais em folhas diferentes.",Cue.Paper),
-  new("Anotei a data errada. Aquela era a manhã em que vieram pedir ajuda.",Cue.Wood),
-  new("A noite que me contaram ainda não tinha data.",Cue.Paper),
+  new(Lex.Key("Cinematic.26"),Cue.Paper),
+  new(Lex.Key("Cinematic.27"),Cue.Wood),
+  new(Lex.Key("Cinematic.28"),Cue.Paper),
 
-  new("Luzia jurou que tinha prendido a corda.",Cue.Wick),
+  new(Lex.Key("Cinematic.29"),Cue.Wick),
   new("",Cue.Bell),
-  new("Lá fora, as bandeirinhas estavam paradas.",Cue.Wire),
+  new(Lex.Key("Cinematic.30"),Cue.Wire),
 
-  new("Uma tábua cedeu um pouco debaixo do meu pé.",Cue.Creak),
-  new("O segundo passo veio da outra margem.",Cue.Wood),
-  new("Na cabana, só uma fotografia balançava.",Cue.Leaves),
+  new(Lex.Key("Cinematic.31"),Cue.Creak),
+  new(Lex.Key("Cinematic.32"),Cue.Wood),
+  new(Lex.Key("Cinematic.33"),Cue.Leaves),
 
-  new("“O senhor pode escrever. Só não põe meu nome.”",Cue.Paper),
-  new("Voltei o carro da máquina. Cobri as letras uma por uma.",Cue.Switch),
-  new("Na última linha, deixei a pergunta que trouxe de Belém.",Cue.Wood),
+  new(Lex.Key("Cinematic.34"),Cue.Paper),
+  new(Lex.Key("Cinematic.35"),Cue.Switch),
+  new(Lex.Key("Cinematic.36"),Cue.Wood),
 
-  new("O que vimos naquela noite?",Cue.Paper),
-  new("Entreguei a matéria. Guardei o negativo.",Cue.Wake),
+  new(Lex.Key("Cinematic.37"),Cue.Paper),
+  new(Lex.Key("Cinematic.38"),Cue.Wake),
   new("",Cue.Leaves)
  };
  const float IntroSeconds=6.3f;
@@ -371,7 +371,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void OnDisable(){Finish();}
  void OnGUI(){
   if(Time.timeScale<=0)return;
-  if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw(Label(Cmd.Use),"Sair de canoa e voltar ao trapiche");return;}
+  if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("Cinematic.41"));return;}
   int depth=GUI.depth;GUI.depth=-9000;
   if(sequence==9){DrawCrossing();GUI.depth=depth;return;}
   float w=Screen.width,h=Screen.height;
@@ -385,8 +385,8 @@ public sealed class Cinematic15 : MonoBehaviour {
   detail.alignment=TextAnchor.MiddleLeft;
   void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
   void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
-  string subtitle=prologue?"Sou jornalista. Vim de Belém para ouvir quem viu a luz.":beat>=0?reel[beat].text:"";
-  bar=Mathf.Max(bar,face.CalcHeight(new GUIContent(subtitle),w*.906f)+12);
+  string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
+  bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
   Ink(0,0,w,bar,black);Ink(0,h-bar,w,bar,black);
   var old=GUI.color;
   if(prologue){
@@ -397,35 +397,35 @@ public sealed class Cinematic15 : MonoBehaviour {
    if(!masthead)masthead=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},70);
    logo.font=masthead;logo.wordWrap=false;
    logo.alignment=TextAnchor.MiddleLeft;
-   GUI.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
-   GUI.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),"PARÁ    /    OUTUBRO DE 1977",detail);
+   Lex.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
+   Lex.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),Lex.Key("Cinematic.47"),detail);
    Ink(.082f*w,.64f*h,.232f*w,2,brass);
-   GUI.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),"CADERNO DE MIGUEL ALMEIDA",detail);
-   GUI.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
-   GUI.Label(new Rect(.042f*w,0,.71f*w,bar),"NARRATIVA FICCIONAL",detail);
+   Lex.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),Lex.Key("Cinematic.48"),detail);
+   Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
+   Lex.Label(new Rect(.042f*w,0,.71f*w,bar),Lex.Key("Cinematic.49"),detail);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(sequence==8&&beat==26){
    Matte(.88f);
    var title=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/19),26,55),paper);
    title.alignment=TextAnchor.MiddleCenter;
-   GUI.Label(new Rect(0,.252f*h,w,.146f*h),"COLARES   1977",title);
+   Lex.Label(new Rect(0,.252f*h,w,.146f*h),"COLARES   1977",title);
    Ink(.424f*w,.413f*h,.152f*w,2,brass);
-   GUI.Label(new Rect(w*.1f,h*.435f,w*.8f,h*.27f),"Fim da investigação\n\nUma ficção inspirada em relatos de Colares, Pará.\nOs personagens, documentos e diálogos do jogo são inventados.",face);
+   Lex.Label(new Rect(w*.1f,h*.435f,w*.8f,h*.27f),Lex.Key("Cinematic.51"),face);
    Matte(Mathf.Clamp01((localTime-.78f)*4.55f));
   }else{
    if(elapsed<3.56f){
     GUI.color=new Color(1,1,1,Mathf.Clamp01((3.56f-elapsed)*2));
-    var title=sequence==8?"EPÍLOGO":(sequence+1).ToString("00")+"    /    "+chapterNames[sequence];
-    GUI.Label(new Rect(w*.042f,0,w*.84f,bar),title,detail);
+    var title=sequence==8?Lex.Key("Cinematic.13"):(sequence+1).ToString("00")+"    /    "+chapterNames[sequence];
+    Lex.Label(new Rect(w*.042f,0,w*.84f,bar),title,detail);
    }
    GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12)));
-   if(beat>=0)GUI.Label(new Rect(w*.047f,h-bar,.906f*w,bar),reel[beat].text,face);
+   if(beat>=0)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),reel[beat].text,face);
    Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
   }
   GUI.color=old;
   if(prologue||elapsed<2.65f){
    detail.alignment=TextAnchor.MiddleRight;
-   GUI.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+"  Avançar":Label(Cmd.Close)+"  Pular",detail);
+   Lex.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+Lex.Key("Cinematic.52"):Label(Cmd.Close)+Lex.Key("Cinematic.53"),detail);
   }
   GUI.depth=depth;
  }

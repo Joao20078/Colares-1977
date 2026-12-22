@@ -17,37 +17,37 @@ public sealed class Objectives1201:MonoBehaviour {
  }
  // Indexed by ResidentIndex, including the shopkeeper and the visiting surveyor.
  internal static readonly Margin[] Margins={
-  new(6,26,"Deixe a rede aí, seu Miguel. A maré já virou.",
-   "Quem estava de costas pra vila?",
-   "Eu. O rapaz via o casario por cima do meu ombro. Quando disse ‘lá’, a gente apontou pra lados diferentes."),
-  new(11,21,"O café ainda está no fogo. Quer levar um pouco na garrafa?",
-   "Dá pra ouvir canoa daqui?",
-   "Encoste a orelha no esteio. Meu menino reconhecia o remo do pai antes mesmo de a canoa dobrar a ponta."),
-  new(2,20,"A pilha nova durou menos que a velha. Já viu isso?",
-   "O que fez o rádio voltar?",
-   "Encostei a unha na chapa. Veio metade de um bolero. Tirei a mão e a música ficou. Pode ser mau contato."),
-  new(10,25,"Fale baixo. Tem gente rezando lá dentro.",
-   "O sino se ouve na venda?",
-   "Da venda, sim. Do banco da frente eu só escutei a corda raspar. O sino mesmo, naquela hora, ficou quieto."),
-  new(12,24,"Olhe onde pisa, a primeira tábua está lisa.",
-   "Como se volta da clareira no escuro?",
-   "Pelo barulho do igarapé. Naquela noite escutei água dos dois lados da ponte. Sentei e esperei clarear."),
-  new(14,15,"O senhor guardou o que eu lhe pedi?",
-   "E se alguém reconhecer a história?",
-   "Não basta tirar o nome. Se escrever de que janela a pessoa olhou, qualquer um aqui sabe de quem se trata."),
-  new(9,27,"Vou fechar o caixa. Se o senhor me der um instante...",
-   "A venda e o posto ficaram sem luz?",
-   "Daqui eu via o balcão do posto todo claro. Agora, se era luz de dentro ou o vidro refletindo, aí já não sei."),
-  new(5,17,"Ande dois passos comigo. Repare na linha do telhado.",
-   "Uma fotografia basta pra medir a distância?",
-   "Falta outra tomada, de outro lugar. Sem as duas eu não separo um ponto perto da lente de uma luz sobre a mata.")
+  new(6,26,Lex.Key("Objectives.8"),
+   Lex.Key("Objectives.9"),
+   Lex.Key("Objectives.10")),
+  new(11,21,Lex.Key("Objectives.11"),
+   Lex.Key("Objectives.12"),
+   Lex.Key("Objectives.13")),
+  new(2,20,Lex.Key("Objectives.14"),
+   Lex.Key("Objectives.15"),
+   Lex.Key("Objectives.16")),
+  new(10,25,Lex.Key("Objectives.17"),
+   Lex.Key("Objectives.18"),
+   Lex.Key("Objectives.19")),
+  new(12,24,Lex.Key("Objectives.20"),
+   Lex.Key("Objectives.21"),
+   Lex.Key("Objectives.22")),
+  new(14,15,Lex.Key("Objectives.23"),
+   Lex.Key("Objectives.24"),
+   Lex.Key("Objectives.25")),
+  new(9,27,Lex.Key("Objectives.26"),
+   Lex.Key("Objectives.27"),
+   Lex.Key("Objectives.28")),
+  new(5,17,Lex.Key("Objectives.29"),
+   Lex.Key("Objectives.30"),
+   Lex.Key("Objectives.31"))
  };
  internal static bool Annotated(int id)=>(PlayerPrefs.GetInt(FollowUpKey,0)&(1<<id))!=0;
  internal static void Annotate(int id){
   if(id<0||id>=Margins.Length||Annotated(id))return;
   PlayerPrefs.SetInt(FollowUpKey,PlayerPrefs.GetInt(FollowUpKey,0)|(1<<id));
   PlayerPrefs.Save();
-  if(instance)instance.Notify("Nova anotação • "+Names[id]);
+  if(instance)instance.Notify(Lex.Key("Objectives.32")+Names[id]);
  }
  static Objectives1201 instance;
  int mask;float noticeUntil;string notice;bool visible;
@@ -59,7 +59,7 @@ public sealed class Objectives1201:MonoBehaviour {
   foreach(var actor in VillageResident10.ActiveResidents)if(actor)actor.SharedWork=false;
   PlayerPrefs.DeleteKey(Key);PlayerPrefs.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.visible=false;instance.noticeUntil=0;}}
  public static int ResidentIndex(string name)=>System.Array.IndexOf(Names,name=="Antônio"?"Antonio":name);
- public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=PlayerPrefs.GetInt(Key,0),next=old|(1<<i);if(next==old)return;PlayerPrefs.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify("Depoimento registrado: "+name);}}
+ public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=PlayerPrefs.GetInt(Key,0),next=old|(1<<i);if(next==old)return;PlayerPrefs.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify(Lex.Key("Objectives.34")+name);}}
  internal static void DismissNotice(){if(instance)instance.noticeUntil=0;}
  void Notify(string s){notice=s;noticeUntil=Time.unscaledTime+4;}
  int Count(){int n=0;for(int i=0;i<Names.Length;i++)if((mask&(1<<i))!=0)n++;return n;}
@@ -74,10 +74,10 @@ public sealed class Objectives1201:MonoBehaviour {
   var style=RetroPrompt143.Style(TextPt(15),new Color(.97f,.89f,.71f));
   style.alignment=TextAnchor.MiddleCenter;
   float w=Mathf.Min(TextPt(374),Screen.width-24);
-  float h=style.CalcHeight(new GUIContent(notice),w-20)+12;
+  float h=style.CalcHeight(Lex.Content(notice),w-20)+12;
   var r=new Rect(Screen.width-w-14,Screen.height*.052f,w,h);
   RetroPrompt143.Ink(r,new(.022f,.054f,.047f,.94f));
-  GUI.Label(new Rect(r.x+10,r.y,w-20,h),notice,style);
+  Lex.Label(new Rect(r.x+10,r.y,w-20,h),notice,style);
  }
 }
 }

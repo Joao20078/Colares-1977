@@ -31,6 +31,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  void Start(){SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){
  float desired=analog&&phenomena?Mathf.Clamp01(Phenomena12.Disturbance):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
+ if(Time.timeScale<=0){ReleaseCamera();NormalMode();return;}
  if(Notebook107.IsOpen||OptionalArchive68.IsOpen||VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
  EnsurePresenter();

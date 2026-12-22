@@ -63,24 +63,24 @@ namespace Colares {
    if(Time.time<next)return;
    // The key in the lower-left prompt already names the action and target.
    if(target){
-    if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,"Converse com o morador. Use "+Label(Cmd.Up)+" "+Label(Cmd.Down)+" para escolher a pergunta.");
+    if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,Lex.Key("Arrival.0")+Label(Cmd.Up)+" "+Label(Cmd.Down)+Lex.Key("Arrival.1"));
     else if(target is InteractiveProp17 prop&&prop.kind==InteractiveProp17.Kind.Crank&&prop.crankSound==AmbientSound130.Cue.Carretilha&&!TideCase160.Recorded&&Needs(Lesson.Record))
-     Show(Lesson.Record,Label(Cmd.Use)+"   •   Gire a carretilha e ouça o intervalo dos estalos.");
+     Show(Lesson.Record,Label(Cmd.Use)+Lex.Key("Arrival.2"));
     else if(target is RadioInteraction29&&Needs(Lesson.Use))
-     Show(Lesson.Use,Label(Cmd.Use)+"   •   Ligue o rádio. "+Label(Cmd.Tune)+" muda a sintonia.");
+     Show(Lesson.Use,Label(Cmd.Use)+Lex.Key("Arrival.3")+Label(Cmd.Tune)+Lex.Key("Arrival.4"));
     else if((target is Investigation11||target is OptionalArchive68||target is FieldArchive134||target is ForestSecrets1174||target is AbandonedInvestigation1192)&&Needs(Lesson.Record))
-     Show(Lesson.Record,"Examine a pista. Miguel guarda a anotação no caderno.");
-    else if((target is HouseDoor91||target is RadioInteraction29||target is Television106||target is InteractiveProp17||target is Cinematic15)&&Needs(Lesson.Use))Show(Lesson.Use,"Mire no objeto e use a tecla indicada no canto da tela.");
+     Show(Lesson.Record,Lex.Key("Arrival.5"));
+    else if((target is HouseDoor91||target is RadioInteraction29||target is Television106||target is InteractiveProp17||target is Cinematic15)&&Needs(Lesson.Use))Show(Lesson.Use,Lex.Key("Arrival.6"));
    }
    if(hint!=null||target)return;
-   if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+"   •   Abra o caderno. "+Label(Cmd.Next)+" "+Label(Cmd.Next)+" leva até Sinais.");
-   else if(Needs(Lesson.Walk))Show(Lesson.Walk,"Siga pela rua com "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
-   else if(Needs(Lesson.Look))Show(Lesson.Look,"Mova o mouse para olhar as casas dos dois lados.");
-   else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+"   •   Ligue ou apague a lanterna.");
+   if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
+   else if(Needs(Lesson.Walk))Show(Lesson.Walk,Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
+   else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key("Arrival.10"));
+   else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||PlayerPrefs.GetInt("Colares.Interviews1201",0)!=0))
-    Show(Lesson.Book,Label(Cmd.Book)+"   •   Consulte as anotações de Miguel.");
+    Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.12"));
    else if(Needs(Lesson.Photo)&&(story.Total>0||Phenomena12.Disturbance>.1f||!Needs(Lesson.Record)))
-    Show(Lesson.Photo,Label(Cmd.Camera)+"   •   Enquadre o local. "+Label(Cmd.Shutter)+" para fotografar.");
+    Show(Lesson.Photo,Label(Cmd.Camera)+Lex.Key("Arrival.13")+Label(Cmd.Shutter)+Lex.Key("Arrival.14"));
   }
   void Show(Lesson lesson,string text){
    if(hint!=null)return;
@@ -92,12 +92,12 @@ namespace Colares {
    if(hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
    var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Screen.height/46,14,21)),new Color(.99f,.91f,.73f));
    style.alignment=TextAnchor.MiddleLeft;
-   float w=Mathf.Min(Screen.width*.56f,style.CalcSize(new GUIContent(hint)).x+33);
-   float h=style.CalcHeight(new GUIContent(hint),w-26)+12;
+   float w=Mathf.Min(Screen.width*.56f,style.CalcSize(Lex.Content(hint)).x+33);
+   float h=style.CalcHeight(Lex.Content(hint),w-26)+12;
    var r=new Rect(Screen.width*.035f,Screen.height*.055f,w,h);
    RetroPrompt143.Ink(r,new Color(.024f,.053f,.048f,.93f));
    RetroPrompt143.Ink(new Rect(r.x,r.y,3,h),new Color(.96f,.62f,.26f));
-   GUI.Label(new Rect(r.x+14,r.y+5,w-26,h-10),hint,style);
+   Lex.Label(new Rect(r.x+14,r.y+5,w-26,h-10),hint,style);
   }
  }
 }

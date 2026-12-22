@@ -58,6 +58,6 @@ public sealed class Interaction17 : MonoBehaviour {
  void Release(){if(held){held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
  void OnDisable(){Release();}
  void OnDestroy(){if(click)Destroy(click);}
- void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?"Soltar objeto":focus.kind==InteractiveProp17.Kind.Pickup?"Pegar: "+focus.label:focus.ActionLabel);}
+ void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?Lex.Key("Interaction.4"):focus.kind==InteractiveProp17.Kind.Pickup?Lex.Key("Interaction.5")+focus.label:focus.ActionLabel);}
 }
 }

@@ -8,7 +8,7 @@ namespace Colares {
   public Mesh carcass,drawer,box,switchPlate,wick,stove,lid,stand,frame;
   public Mesh[] cupboards,linens,occupations,contents,prints;
   public Mesh[] hems,worktops,wheels,screens;
-  static readonly string[] action={"Enrolar a linha","Girar o volante da máquina","Moer café","Girar o ralador"};
+  static readonly string[] action={Lex.Key("Domestic.0"),Lex.Key("Domestic.1"),Lex.Key("Domestic.2"),Lex.Key("Domestic.3")};
   static readonly AmbientSound130.Cue[] sounds={AmbientSound130.Cue.Carretilha,AmbientSound130.Cue.Costura,
    AmbientSound130.Cue.Moinho,AmbientSound130.Cue.Ralador};
   static readonly string[] trades={"pesca","costura","café","farinha"};
@@ -155,7 +155,7 @@ namespace Colares {
    hit.size=new(.88f,.06f,.5f);hit.center=new(0,.012f,-.224f);
    var prop=top.AddComponent<InteractiveProp17>();
    prop.houseId=room.parent.name;
-   prop.kind=InteractiveProp17.Kind.Lid;prop.label=bench.name.ToLowerInvariant();
+   prop.kind=InteractiveProp17.Kind.Lid;prop.label=Lex.Key("Domestic.41")+Lex.Key("Domestic."+(4+kind));
    top.SetActive(true);
    Arrange(room,root,id,kind,papers,(kind+id)%linens.Length);
   }

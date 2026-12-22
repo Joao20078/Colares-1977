@@ -1,0 +1,3375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 02a3f6619bfba4242863fbdc621e0aef, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1
+    m_Localized: Wohnlogbuch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2
+    m_Localized: Kapellenaufzeichnungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3
+    m_Localized: Beobachtungsheft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4
+    m_Localized: Oktober 1977. Die Bewohner kommentieren Klarheit am Horizont. Die Herkunft bleibt unbekannt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5
+    m_Localized: "W\xE4hrend der Nacht berichteten Zeugen von einem fernen Licht. Die Berichte unterscheiden sich in Bezug auf Farbe und Bewegung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6
+    m_Localized: "Beobachtungen wurden in verschiedenen N\xE4chten notiert. Wir m\xFCssen die Zeitpl\xE4ne vergleichen und anderen Zeugen zuh\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7
+    m_Localized: "Pr\xFCfungsdokument"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8
+    m_Localized: Gesamt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10
+    m_Localized: Umgebung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11
+    m_Localized: Natur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12
+    m_Localized: Effekte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13
+    m_Localized: "Ph\xE4nomene"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14
+    m_Localized: "Men\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15
+    m_Localized: "Reduzieren Sie Peaks von Effekten und Ph\xE4nomenen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16
+    m_Localized: Reduzieren Sie Blitze und Schwingungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17
+    m_Localized: Volumen wiederherstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18
+    m_Localized: Die Spur kam vom fernen Ufer. Ich sah kein Boot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19
+    m_Localized: Zwei Punkte an der Wasserlinie. Einer ging gegen den Strom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20
+    m_Localized: Eine Reflexion in der Mitte des Flusses. Kein Licht am Himmel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21
+    m_Localized: Die Bretter des Piers knarrten an drei Stellen vom anderen Ende in Richtung Ufer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22
+    m_Localized: "Ein Leuchten kam herunter, um den Fluss zu ber\xFChren und ging auf die gleiche Weise wieder nach oben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23
+    m_Localized: "Die Lichter schalteten die Pl\xE4tze. F\xFCr einen Moment gab es eine dritte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24
+    m_Localized: "Bl\xE4tter rasteten auf der einen Seite des Waldwegs und dann auf der anderen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25
+    m_Localized: "Ein gr\xFCnlicher Punkt verschwand hinter den Baumst\xE4mmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26
+    m_Localized: Ein Frosch rief zum letzten Mal. Sogar die Insekten verstummten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27
+    m_Localized: Ein langer Schatten kreuzte den Weg. Es gab keinen Wind in den Baumkronen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28
+    m_Localized: Die Pfeife kam wieder hinter mir her. Diesmal eine niedrigere Note.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29
+    m_Localized: "Drei Lichter leuchteten zwischen den Bl\xE4ttern von unten nach oben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30
+    m_Localized: "Die n\xE4chste Flamme schrumpfte. Ich sp\xFCrte keinen Wind."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31
+    m_Localized: "Ein metallisches Ger\xE4usch kam von der Stra\xDFe. Die Kapelle ist weit von hier entfernt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32
+    m_Localized: "Die \xD6llampen verdunkelten eine nach der anderen in Richtung Hafen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33
+    m_Localized: Die Nachbarn hielten an und schauten auf den gleichen Himmel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34
+    m_Localized: "Ich h\xF6rte statisch zwischen den H\xE4usern. Die Schlafzimmerlichter flackerten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35
+    m_Localized: "Ich konnte nur die blasse Linie \xFCber den D\xE4chern von der Seite sehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36
+    m_Localized: Zwei Klopfen unter den Boden. Dann eine an der Wand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37
+    m_Localized: "Die Lampe ging fast aus. Ein blauer Schatten f\xFCllte den Raum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38
+    m_Localized: Das Radio zischte zwischen zwei Klicks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39
+    m_Localized: "Wasser gegen Holz. F\xFCr einen Moment schien es unter dem Bett zu kommen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40
+    m_Localized: "Etwas z\xFCndete die Fensterl\xE4den von au\xDFen an. Die Stra\xDFe war leer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41
+    m_Localized: Der Klang des Glases wurde lauter, als das Haus dunkel wurde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42
+    m_Localized: "Von der Br\xFCcke aus sah ich eine gr\xFCne Ader, die sich flussabw\xE4rts bewegte. Ich h\xF6rte einen Schritt auf der anderen Seite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43
+    m_Localized: "Auf dem Platz lief ein Leuchten entlang der kleinen Flaggen und blieb \xFCber der Glocke stehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44
+    m_Localized: "Hinter dem Pier fegte ein Balken \xFCber den Fluss. Das andere Licht kam entlang der gleichen Linie zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45
+    m_Localized: Zwei Lichtblitze wechselten zwischen der Krankenstation und dem Laden. Das Rauschen wechselte im selben Takt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46
+    m_Localized: Ein Lichtband bewegte sich gegen die Flut. Kreise breiteten sich auf dem Wasser aus, bevor der Blitz herunterkam.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47
+    m_Localized: "Die Tiere verstummen. Ich h\xF6rte Schritte \xFCber den Waldweg und sah ein Leuchten in der N\xE4he des Bodens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48
+    m_Localized: "Ein Lichtfaden kreuzte sich \xFCber der Stra\xDFe. Die Lampen verdunkelten sich. Sogar die auf meiner Veranda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49
+    m_Localized: "Lichtstreifen kamen durch die Fensterl\xE4den und gingen auf dieselbe Weise zur\xFCck. Ich habe keinen Motor geh\xF6rt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50
+    m_Localized: 'Sprich mit dem Dorfbewohner. Mit '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51
+    m_Localized: " w\xE4hlst du eine Frage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52
+    m_Localized: "   \u2022   Dreh die Spule und achte auf die Pausen zwischen den Klicks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53
+    m_Localized: "   \u2022   Schalte das Radio ein. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54
+    m_Localized: ' wechselt die Frequenz.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55
+    m_Localized: "Untersuche den Hinweis. Miguel h\xE4lt ihn im Notizbuch fest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56
+    m_Localized: "Visiere den Gegenstand an und dr\xFCcke die angezeigte Taste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57
+    m_Localized: "   \u2022   \xD6ffne das Notizbuch. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58
+    m_Localized: " \xF6ffnet Signale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59
+    m_Localized: "Geh die Stra\xDFe entlang mit "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 60
+    m_Localized: "Bewege die Maus und sieh dir die H\xE4user auf beiden Seiten an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61
+    m_Localized: "   \u2022   Taschenlampe an oder aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62
+    m_Localized: "   \u2022   Lies Miguels Notizen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63
+    m_Localized: "   \u2022   W\xE4hle den Bildausschnitt. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64
+    m_Localized: " l\xF6st aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65
+    m_Localized: "Von hier aus verschmelzen die H\xE4user in das Flussufer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 66
+    m_Localized: Der Wald ist verstummt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67
+    m_Localized: Hat sich das Licht gedreht, oder hat sich das Kanu gedreht?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68
+    m_Localized: "Ich sollte aufschreiben, wo die B\xE4ume sind, bevor ich es vergesse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69
+    m_Localized: "[Esc] Zur\xFCck zum Pier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70
+    m_Localized: DIE ANKUNFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 71
+    m_Localized: STIMMEN DES DORFES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72
+    m_Localized: DAS SIGNAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73
+    m_Localized: "DAS LICHT \xDCBER DEM FLUSS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74
+    m_Localized: VERGESSENE AKTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75
+    m_Localized: DIE STILLE DER KAPELLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76
+    m_Localized: JENSEITS DES DORFES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77
+    m_Localized: DER ABSCHLUSSBERICHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78
+    m_Localized: Epilog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79
+    m_Localized: Der Motor stoppte, bevor wir den Pier erreichten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80
+    m_Localized: "Zwei Schl\xE4ge auf den Rumpf. Ich wartete darauf, dass der Mann am Pier antwortete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81
+    m_Localized: "Jemand hatte eine Nachricht f\xFCr mich im ersten Haus links hinterlassen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82
+    m_Localized: Bento im Netz geschleppt und mit der Hand in der Luft erstarrt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83
+    m_Localized: "\u201CSie wollen wissen, welche Farbe es war. Ich erinnere mich an die Stille.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 84
+    m_Localized: Als ich fragte, aus welcher Richtung das Licht kam, zeigte er ins Landesinnere.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85
+    m_Localized: Raimundo Er nahm seine Hand vom Zifferblatt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86
+    m_Localized: "Die Nadel bewegte sich von selbst \xFCber das Zifferblatt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87
+    m_Localized: "Auf dem R\xFCckweg h\xF6rte ich drei Klopfen durch das Statik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88
+    m_Localized: Das Leuchten erschien zuerst im Wasser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89
+    m_Localized: "Das Licht war weg. Seine Reflexion r\xFCckte immer n\xE4her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90
+    m_Localized: "In der Klinik, die gleichen Initialen auf zwei separaten Bl\xE4ttern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91
+    m_Localized: Ich habe das falsche Datum aufgeschrieben. Es war der Morgen, an dem die Familie um Hilfe bat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 92
+    m_Localized: "Ich hatte immer noch kein Datum f\xFCr die Nacht, die sie beschrieben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 93
+    m_Localized: Luzia schwor, dass sie das Seil gebunden hatte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 94
+    m_Localized: "Drau\xDFen hingen die kleinen Flaggen perfekt still."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 95
+    m_Localized: "Eine Planke gab leicht unter meinem Fu\xDF nach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 96
+    m_Localized: "Der zweite Schritt kam von der gegen\xFCberliegenden Bank."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 97
+    m_Localized: Nur ein einziges Foto schwankte in der Kabine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 98
+    m_Localized: "\u201CSie k\xF6nnen dar\xFCber schreiben. Lassen Sie meinen Namen einfach aus.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 99
+    m_Localized: "Ich schob den Wagen zur\xFCck. Ich habe die Briefe einer nach dem anderen abgedeckt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 100
+    m_Localized: "In der letzten Zeile hinterlie\xDF ich die Frage, von der ich Bel\xE9m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101
+    m_Localized: Was haben wir in dieser Nacht gesehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 102
+    m_Localized: Ich habe die Geschichte abgegeben. Ich behielt das Negativ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 103
+    m_Localized: "Mit dem Kanu hinausfahren und zum Steg zur\xFCckkehren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 104
+    m_Localized: "Ich bin Journalist. Ich bin aus Bel\xE9m gekommen um mit den Zeugen des Lichts zu sprechen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 105
+    m_Localized: "PAR\xC1    /    OKTOBER 1977"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 106
+    m_Localized: MIGUELS NOTIZBUCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107
+    m_Localized: Fiktive Geschichte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108
+    m_Localized: "Ende der Ermittlung\n\nEine Fiktion nach Berichten aus Colares, Par\xE1. Figuren, Dialoge und Dokumente sind erfunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109
+    m_Localized: '  Fortsetzen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110
+    m_Localized: "  \xDCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111
+    m_Localized: "Vorw\xE4rts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112
+    m_Localized: Links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 113
+    m_Localized: "R\xFCckw\xE4rts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114
+    m_Localized: Rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115
+    m_Localized: Rennen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 116
+    m_Localized: Interagieren / reden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 117
+    m_Localized: Taschenlampe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 118
+    m_Localized: Inventar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 119
+    m_Localized: Notizen und Fotos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 120
+    m_Localized: Karte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121
+    m_Localized: Kamera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 122
+    m_Localized: Radio einstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 123
+    m_Localized: Ziel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124
+    m_Localized: "Szene \xFCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125
+    m_Localized: Leistung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126
+    m_Localized: "Zur\xFCck / Pause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127
+    m_Localized: "Best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128
+    m_Localized: Hoch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129
+    m_Localized: Runter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132
+    m_Localized: L Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 133
+    m_Localized: R Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 134
+    m_Localized: Leertaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 135
+    m_Localized: L Ctrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136
+    m_Localized: R Ctrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 137
+    m_Localized: Linksklick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138
+    m_Localized: Maus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 139
+    m_Localized: Standardbelegung wiederhergestellt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140
+    m_Localized: Reservierte Taste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141
+    m_Localized: " ist bereits belegt \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 142
+    m_Localized: Angelschnur aufwickeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143
+    m_Localized: "Handrad der N\xE4hmaschine drehen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144
+    m_Localized: Kaffee mahlen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 145
+    m_Localized: Reibe drehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 146
+    m_Localized: Angeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147
+    m_Localized: "N\xE4hen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 148
+    m_Localized: Kaffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149
+    m_Localized: Mehl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150
+    m_Localized: Schrank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 151
+    m_Localized: "Schublade f\xFCr Besteck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 152
+    m_Localized: Markt-Case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 153
+    m_Localized: Porzellanschalter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 154
+    m_Localized: Leselampe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155
+    m_Localized: 'Truhe von '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 156
+    m_Localized: Andenken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 157
+    m_Localized: Flussufer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 158
+    m_Localized: Waldweg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159
+    m_Localized: "N\xF6rdliches Dorf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 160
+    m_Localized: Zweite Kapelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 161
+    m_Localized: Wach im Wasser auf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 162
+    m_Localized: "Kl\xE4nge auf dem Trail"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 163
+    m_Localized: "Draht \xFCber der Stra\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 164
+    m_Localized: "L\xFCcken in den Shutters"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 165
+    m_Localized: "Die Reflexion scheint sich mit dem Strom zu \xE4ndern. Ich muss diesen Ort mit den Konten der Dorfbewohner vergleichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 166
+    m_Localized: "Die B\xE4ume d\xE4mpfen die Ger\xE4usche des Dorfes. Ich muss die Richtung und das Wetter f\xFCr jede Beobachtung hier aufzeichnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 167
+    m_Localized: "Die Konten aus dem n\xF6rdlichen Dorf unterscheiden sich in kleinen Details. Ich sollte sie vergleichen, bevor ich Schlussfolgerungen ziehen kann."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168
+    m_Localized: Es ist still hier nach der Hektik des Dorfes. Ich schreibe nur das auf, was ich beobachten konnte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 169
+    m_Localized: "Ich beobachtete ein St\xFCck Rinde vom Pier. Der Strom tr\xE4gt die Rinde, aber die Reflexion bewegt sich mit mir. Bevor ich das Lichtband beschreibe, muss ich diese beiden Dinge trennen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 170
+    m_Localized: "Ich hielt am Anfang des Weges an und schabte einmal meinen Schuh. Der Wald hallte ein k\xFCrzeres Ger\xE4usch wider. Den zweiten Schritt konnte ich nicht reproduzieren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 171
+    m_Localized: "Von der Stra\xDFe schneidet ein Dach \xFCber die Reihe von Lampen. Zwei Schritte seitlich und eine Flamme verschwindet. Das erkl\xE4rt nicht den Draht \xFCber den H\xE4usern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 172
+    m_Localized: "Der Abstand zwischen den Lamellen entspricht den Streifen an der Wand. Ich wei\xDF, was dem Blitz seine Form gegeben hat. Ich wei\xDF immer noch nicht, woher es kommt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 173
+    m_Localized: "\xDCberpr\xFCfen Sie den Strom am Ende des Piers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 174
+    m_Localized: "H\xF6ren Sie das Echo am Anfang des Pfades \xF6stlich des Dorfes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 175
+    m_Localized: "Vergleichen Sie die Lampen am Anfang der Stra\xDFe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 176
+    m_Localized: "Kehren Sie zum ersten Haus zur\xFCck und messen Sie die L\xFCcken in den Fensterl\xE4den."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 177
+    m_Localized: "Feldanmerkung \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 178
+    m_Localized: "Aufzeichnung \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 179
+    m_Localized: Kabinen-Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 180
+    m_Localized: Streaming-Protokoll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 181
+    m_Localized: Brief ohne Adressat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 182
+    m_Localized: "12. Oktober 1977. Ein Licht erschien \xFCber den Baumkronen. Die Insekten verstummten f\xFCr einige Augenblicke."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183
+    m_Localized: "Der Fischer zeichnete ungew\xF6hnliche Reflexionen auf dem Wasser auf. Er konnte ihre Quelle nicht identifizieren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 184
+    m_Localized: Wenn ich dieses Licht wiedersehe, werde ich den Ort aufschreiben und nach anderen Zeugen suchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 185
+    m_Localized: "R\xFCckkehr auf sicheren Boden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 186
+    m_Localized: Eingetragene Aufzeichnungen. Beobachten Sie den Himmel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 187
+    m_Localized: 'Ziel: den Pier untersuchen. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188
+    m_Localized: " \u2022 Journal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 189
+    m_Localized: " \u2022 Zeugnis am Pier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190
+    m_Localized: Journal of Miguel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 191
+    m_Localized: "Bewohner berichten von ungew\xF6hnlichen Lichtern \xFCber dem Fluss.\nIch muss beobachten und dokumentieren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 192
+    m_Localized: Ich habe das Dorf erreicht. Ich fange am Pier an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193
+    m_Localized: Angehalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 194
+    m_Localized: Weiterfahren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 195
+    m_Localized: "T\xFCr schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 196
+    m_Localized: "T\xFCr \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197
+    m_Localized: Ablegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 198
+    m_Localized: "Aufheben \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 199
+    m_Localized: Schranklicht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 200
+    m_Localized: Kiste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 201
+    m_Localized: Interagieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 202
+    m_Localized: "Schlie\xDFen \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 203
+    m_Localized: "\xD6ffnen \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 204
+    m_Localized: "Schublade schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205
+    m_Localized: "Schublade \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 206
+    m_Localized: "Schrank schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 207
+    m_Localized: "Schrank \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 208
+    m_Localized: "Ausschalten \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 209
+    m_Localized: "Einschalten \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 210
+    m_Localized: Kamera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211
+    m_Localized: Feldnotizen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 212
+    m_Localized: " \u2022 Schalten Sie die Taschenlampe ein oder aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 213
+    m_Localized: " \u2022 Halten Sie die Kamera bereit. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 214
+    m_Localized: ' zu fotografieren. Fotos im Notebook ()'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 215
+    m_Localized: " \u2022 Dokumente, Erkl\xE4rungen und Vorkommnisse zu konsultieren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 216
+    m_Localized: INVENTAR  |  COLARES 1977
+    m_Metadata:
+      m_Items: []
+  - m_Id: 217
+    m_Localized: "[01] AUSR\xDCSTUNG"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 218
+    m_Localized: '[02] DOKUMENTE'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219
+    m_Localized: "[03] GESPR\xC4CHE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 220
+    m_Localized: "Bereich \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 221
+    m_Localized: "Ausr\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222
+    m_Localized: DOKUMENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223
+    m_Localized: "GESPR\xC4CHE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224
+    m_Localized: Keine Dokumente gesammelt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 225
+    m_Localized: " \u2022 Erfasst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 226
+    m_Localized: " \u2022 Offen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 227
+    m_Localized: "\u2190 \u2192 Bereiche   /   \u2191 \u2193 W\xE4hlen   /   "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 228
+    m_Localized: " / Esc Schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 229
+    m_Localized: "Zwei Adressen kamen mit dem Zimmerschl\xFCssel. Bento liegt am Fluss und die Familien aus dem Norden gingen in die Klinik."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 230
+    m_Localized: An der Werkbank schrieb der Fischer, dass der Motor angehalten habe. In den Notizen in der Box am Pier zeigen zwei Personen in entgegengesetzte Richtungen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231
+    m_Localized: "Das Radio verstummte in einem Haus, spielte aber weiter in der N\xE4he des Ladens. Stimmen die Uhren zu?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 232
+    m_Localized: "Die R\xFCckseite des Fotos sagt \u2018Westen\u2019. Die Kurve auf der Karte erm\xF6glicht es Ihnen, auf den Fluss zur\xFCckzublicken. Ein Fleck gibt dir nicht die Distanz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 233
+    m_Localized: "Ich trennte das Datum des Arzttermins von der Nacht, die die Familie erw\xE4hnte. Die Verwechslung der beiden Daten w\xFCrde die Abfolge der Ereignisse ver\xE4ndern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 234
+    m_Localized: "Der Hausmeister zog eine L\xFCcke zwischen den B\xE4umen. Der Laden verbirgt den Fluss vor der Kapellent\xFCr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 235
+    m_Localized: "Eine Familie h\xF6rte ein Kanu. Die andere Note zeigt auf den Pfad entlang des Stroms. Ich muss h\xF6ren, welche Ger\xE4usche die Kabine erreichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 236
+    m_Localized: "Die Seite in der Kabine hat keine Zeit darauf. F\xFCr meinen Artikel in Bel\xE9m Ich werde den Namen wie gew\xFCnscht zur\xFCckhalten und die Quelle des Lichts unerkl\xE4rt lassen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 237
+    m_Localized: Bericht vorgelegt. Lesen Sie die Schlussfolgerungen im Notizbuch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 238
+    m_Localized: "N\xE4chster vorgeschlagener Besuch \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 239
+    m_Localized: "Einstecken \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 240
+    m_Localized: Verlassenes Haus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 241
+    m_Localized: Vergessene Kapelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 242
+    m_Localized: Beobachtungsposten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 243
+    m_Localized: "Waldh\xFCtte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 244
+    m_Localized: Suchen Sie nach dem Tagebuch und vergleichen Sie die Berichte der Bewohner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 245
+    m_Localized: Suchen Sie die Aufzeichnung und untersuchen Sie Unterschiede zwischen den Zeugnissen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 246
+    m_Localized: Sehen Sie sich das Notizbuch an und vergleichen Sie die angegebenen Zeiten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 247
+    m_Localized: "\xDCberpr\xFCfen Sie das Kabinen-Notebook und Aufzeichnungen in der N\xE4he des Baches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 248
+    m_Localized: "Das Tagebuch erw\xE4hnt Lichter, sagt aber nichts \xFCber ihre Herkunft aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 249
+    m_Localized: Zeugen unterscheiden sich in Farbe und Bewegung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250
+    m_Localized: "Die Aufzeichnungen wurden in verschiedenen N\xE4chten gemacht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 251
+    m_Localized: Die Waldnoten beschreiben Lichter und Reflexionen. Die Ursache bleibt unbekannt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 252
+    m_Localized: '   /   Auf Karte markieren'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 253
+    m_Localized: '   /   Karte ansehen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 254
+    m_Localized: "COLARES  /  KARTE    \u2022    OKT. 1977"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 255
+    m_Localized: "Dorf  /  Hauptstra\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 256
+    m_Localized: Anleger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 257
+    m_Localized: Norddorf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 258
+    m_Localized: "N \u2191"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 259
+    m_Localized: Erfasst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 260
+    m_Localized: Besucht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 261
+    m_Localized: Unerforscht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 262
+    m_Localized: " / Esc   Schlie\xDFen       Skizze ohne Ma\xDFstab    \u2022    Fiktive Berichte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 263
+    m_Localized: Die Ankunft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264
+    m_Localized: Stimmen des Dorfes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 265
+    m_Localized: Das Signal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266
+    m_Localized: "Das Licht \xFCber dem Fluss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 267
+    m_Localized: Vergessene Akten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268
+    m_Localized: Die Stille der Kapelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 269
+    m_Localized: Jenseits des Dorfes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270
+    m_Localized: Der Abschlussbericht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271
+    m_Localized: "Ich kann immer noch sp\xFCren, wie das Boot rockt. Ich hinterlie\xDF eine leere seite f\xFCr den namen der ersten person, die bereit war zu sprechen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272
+    m_Localized: Ich habe das gleiche Licht auf zwei Seiten beschrieben. Bevor ich die Konten zusammenstelle, muss ich wissen, an welchem Flussufer sich jede Person befand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 273
+    m_Localized: Ich habe den Funkausfall mit Bleistift markiert. Wenn sich jemand an die Zeit der Sendung erinnert, kann ich vielleicht die Konten in Ordnung bringen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 274
+    m_Localized: Vom Flussufer scheinen sich sogar die Lichter des Dorfes zu bewegen. Ich werde die Bank neben dem Zeugnis skizzieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 275
+    m_Localized: "Ich faltete die Ecke der Seite um den Fluss. Ich m\xF6chte die Zeiten, die ich notiert habe, mit den Daten auf den Zeitungen aus dem Norden vergleichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 276
+    m_Localized: "Ich brachte eine Kopie des Dokuments in die Kapelle. Von der T\xFCr aus kann ich sehen, welche Teile des Weges f\xFCr die Zeugen sichtbar waren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 277
+    m_Localized: Der Weg geht weiter am letzten Haus vorbei. Ich werde den Punkt markieren, an dem das Dorf aus der Sicht verschwindet, bevor ich weiter gehe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 278
+    m_Localized: "Meine Handschrift auf den ersten Seiten ist \xFCberst\xFCrzt. Im Abschlussbericht werde ich die Quelle jeder Erkl\xE4rung benennen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 279
+    m_Localized: "Wer hat es gesehen und wer hat nur davon geh\xF6rt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 280
+    m_Localized: "Beschreiben die Konten den gleichen Ort oder verschiedene N\xE4chte?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 281
+    m_Localized: "Stimmt eine unabh\xE4ngige Aufzeichnung mit dem Funkausfall \xFCberein?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 282
+    m_Localized: Bewegen sich die Lichter mit dem Strom oder dagegen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 283
+    m_Localized: "Welche Daten auf den Dokumenten stimmen mit dem Zeugnis \xFCberein?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 284
+    m_Localized: "Was konnten die Zeugen in der N\xE4he der Kapelle selbst sehen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 285
+    m_Localized: "Gibt es eine unabh\xE4ngige Aufzeichnung von allem, was jenseits des Dorfes passiert ist?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 286
+    m_Localized: "Welche Schlussfolgerungen st\xFCtzen die Beweise? Welche Fragen bleiben offen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 287
+    m_Localized: Sprich mit den Dorfbewohnern und sammle erste Aussagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 288
+    m_Localized: Vergleichen Sie, was die Dorfbewohner in dieser Nacht sahen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 289
+    m_Localized: Finden Sie heraus, wann das Radio sein Signal verloren hat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 290
+    m_Localized: "Beobachten Sie den Fluss und \xFCberpr\xFCfen Sie das Zeugnis der Menschen am Pier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291
+    m_Localized: Vergleichen Sie die Daten auf den Papieren, die im Norden aufbewahrt werden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292
+    m_Localized: "Finden Sie heraus, was von der Kapellent\xFCr aus sichtbar war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 293
+    m_Localized: "Nehmen Sie den Weg hinter die H\xE4user und \xFCberpr\xFCfen Sie Ihre Notizen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294
+    m_Localized: Sammeln Sie Ihre Quellen und schreiben Sie den Abschlussbericht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 295
+    m_Localized: "Die \xDCberfahrt ist vorbei. Meine Arbeit beginnt mit Menschen, nicht mit Schlagzeilen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 296
+    m_Localized: "Eine Geschichte wird nicht best\xE4tigt, nur weil sie sich wiederholt. Ich muss jede Quelle aufzeichnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 297
+    m_Localized: "Der erste Rekord befindet sich im Notebook. Ich wei\xDF immer noch nicht, ob die Erinnerungen \xFCbereinstimmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 298
+    m_Localized: "Die Gespr\xE4che zeigen wichtige Unterschiede auf. Ich werde diese Unterschiede im Bericht beibehalten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 299
+    m_Localized: "Das Signal verdient Aufmerksamkeit, aber ein Zufall erkl\xE4rt nicht seinen Ursprung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300
+    m_Localized: "Ich muss vergleichen, was ich geh\xF6rt habe mit dem, was ich beobachten konnte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 301
+    m_Localized: Der Fluss sieht ruhig aus. In den Berichten wird etwas anderes beschrieben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 302
+    m_Localized: Ich habe bereits genug Material, um die Dateien in der Nordregion zu durchsuchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 303
+    m_Localized: "Die Dokumente bieten Daten, keine endg\xFCltigen Antworten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 304
+    m_Localized: "Es gibt L\xFCcken zwischen den Aufzeichnungen. Ich werde sie nicht mit Annahmen f\xFCllen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305
+    m_Localized: "Die Kapelle ist ein weiterer Bezugspunkt f\xFCr die Ablagerungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306
+    m_Localized: Die Stille dieses Ortes beweist keine Hypothese.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 307
+    m_Localized: "Die Ermittlungen gehen nun \xFCber die Grenzen des Dorfes hinaus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 308
+    m_Localized: "Jeder neue Datensatz ben\xF6tigt einen Kontext, bevor er in den Bericht gelangt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 309
+    m_Localized: Es ist Zeit, Beobachtungen, Zeugnisse und Interpretationen zu trennen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 310
+    m_Localized: Der Bericht ist fast fertig. Einige Fragen werden offen bleiben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 311
+    m_Localized: "Ich habe den Bericht beendet. Was ich nicht best\xE4tigen konnte, wird als Zweifel aufgezeichnet bleiben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 312
+    m_Localized: Field Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 313
+    m_Localized: 'KAPITEL  '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 314
+    m_Localized: Der Bericht von Miguel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 315
+    m_Localized: 'Eingang '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 316
+    m_Localized: Ich habe die Geschichte abgegeben. Ich habe einige Fragen offen gelassen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 317
+    m_Localized: Lesen Sie den Bericht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318
+    m_Localized: Offenes Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 319
+    m_Localized: Ziel ausblenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 320
+    m_Localized: Ziel anzeigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 321
+    m_Localized: ' von '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 322
+    m_Localized: ' Aufzeichnungen   /   '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 323
+    m_Localized: ' Interviews'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 324
+    m_Localized: Hintergrund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 325
+    m_Localized: Zeugnis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 326
+    m_Localized: Interferenz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 327
+    m_Localized: Bemerkungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328
+    m_Localized: Dokument
+    m_Metadata:
+      m_Items: []
+  - m_Id: 329
+    m_Localized: Zusammenfassung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 330
+    m_Localized: "\xDCberpr\xFCfen Sie den lokalen Kontext."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 331
+    m_Localized: "Berichte von verschiedenen N\xE4chten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332
+    m_Localized: Elektrischer Ausfall oder instabiler Empfang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 333
+    m_Localized: Reflexionen oder Fernbeleuchtung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334
+    m_Localized: "Die Uhrzeiten stimmen \xFCberein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335
+    m_Localized: "Unvollst\xE4ndige Aufzeichnungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 336
+    m_Localized: Unbekannte Lichtquellen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 337
+    m_Localized: "Zu wenige Hinweise f\xFCr einen Schluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338
+    m_Localized: Bericht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 339
+    m_Localized: Theorien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340
+    m_Localized: Dokumente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341
+    m_Localized: "Gespr\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 342
+    m_Localized: Signale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343
+    m_Localized: Vor Ort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 344
+    m_Localized: Fotos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345
+    m_Localized: "  \u2022  Letzte Anmerkung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 346
+    m_Localized: MIGUELS NOTIZBUCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347
+    m_Localized: "COLARES   /   OKTOBER 1977    \u2022    FIKTIVE GESCHICHTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 348
+    m_Localized: Reisetagebuch  /  Beobachtungen und lose Papiere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349
+    m_Localized: "Ich habe noch keine Notizen von den Wegen, dem Flussufer oder den verlassenen H\xE4usern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350
+    m_Localized: "Bento Und ich sah das Licht von verschiedenen Orten. Kehren Sie zur Bank zur\xFCck, wenn sich die Flut dreht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351
+    m_Localized: "Die Notiz in der Kabine erw\xE4hnt Stille. Wer war am Pier wach, als die Insekten aufh\xF6rten zu singen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 352
+    m_Localized: "Anmerkungen von Miguel  \u2022  Fiktion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353
+    m_Localized: Ich habe noch nicht gesehen, was die Dorfbewohner beschrieben haben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 354
+    m_Localized: "Ein Blitz \xFCberquerte das Fenster. Von innen konnte ich die Entfernung nicht beurteilen. Vergleichen Sie dies mit dem, was Celina geh\xF6rt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 355
+    m_Localized: Celina Ich bat mich, dem Wald aus dem Inneren des Hauses zu lauschen. Beobachten Sie das Frontfenster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356
+    m_Localized: "Vom Kanu aus h\xF6rte ich Wasser das Holz schlagen, w\xE4hrend der Wald verstummte. Das Licht verschob sich, als ich mich umdrehte. Ich wei\xDF nicht, wie viel von dieser Bewegung mir geh\xF6rte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357
+    m_Localized: "Bento wies auf ein Kanu am Ende des Piers hin. Ich kann rausgehen und zur\xFCckkehren, bevor ich meinen Artikel beende. ["
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358
+    m_Localized: Querverweise im Notebook von Miguel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 359
+    m_Localized: "\xDCberpr\xFCfen Sie eine andere Quelle \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360
+    m_Localized: 'Das dritte Klopfen   /   Siehe Signale   '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361
+    m_Localized: "N\xE4chster Besuch \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362
+    m_Localized: Ich stelle meinen Koffer im ersten Haus links ab und frage nach dem Fischer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363
+    m_Localized: "Fundort  \u2022  "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364
+    m_Localized: Ich muss noch mit den Bewohnern sprechen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365
+    m_Localized: "Zweite Frage \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 366
+    m_Localized: "Fragen Sie noch einmal \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367
+    m_Localized: "Anmerkungen \u2022 Gehen Sie zur\xFCck zum Pier und \xFCberpr\xFCfen Sie die Richtung des Blitzes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 368
+    m_Localized: "Anmerkungen \u2022 Was tat Celina H\xF6ren Sie, wenn das Fenster aufleuchtet?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369
+    m_Localized: "   Schlie\xDFen     "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 370
+    m_Localized: '   Reiter     '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371
+    m_Localized: Fotos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372
+    m_Localized: "W\xE4hlen     "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 373
+    m_Localized: '   Lesen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 374
+    m_Localized: Scrollen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 375
+    m_Localized: Lassen Sie das Netz dort, Miguel. Die Flut hat sich bereits gewendet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 376
+    m_Localized: "Wer hatte den R\xFCcken zum Dorf?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377
+    m_Localized: "Ich tat es. Der junge Mann konnte die H\xE4user \xFCber meiner Schulter sehen. Als ich sagte, \u201Cdort\u201D Wir zeigten in verschiedene Richtungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 378
+    m_Localized: "Der Kaffee ist noch auf dem Herd. M\xF6chten Sie, dass einige in der Flasche mitnehmen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 379
+    m_Localized: "Kannst du von hier ein Kanu h\xF6ren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 380
+    m_Localized: Legen Sie Ihr Ohr gegen den Post. Mein Junge kannte den Klang des Paddels seines Vaters, bevor das Kanu sogar die Kurve abrundete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 381
+    m_Localized: Die neue Batterie lief schneller aus als die alte. Hast du das schon einmal gesehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 382
+    m_Localized: Wie funktioniert das Radio wieder?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 383
+    m_Localized: "Ich ber\xFChrte die Metallplatte mit meinem Fingernagel. Ich habe einen halben Bolero gefangen. Ich nahm meine Hand weg und die Musik spielte weiter. Vielleicht eine lose Verbindung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384
+    m_Localized: Halten Sie Ihre Stimme unten. Die Menschen beten drinnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 385
+    m_Localized: "Kannst du die Glocke aus dem Laden h\xF6ren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 386
+    m_Localized: "Aus dem Shop, ja. Von der Vorderbank h\xF6rte ich nur das Abkratzen des Seils. Die Glocke selbst war damals still."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387
+    m_Localized: Beobachten Sie Ihren Schritt. Die erste Planke ist rutschig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 388
+    m_Localized: "Wie kommt man von der Lichtung im Dunkeln zur\xFCck?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389
+    m_Localized: "Ich folge dem Klang des Streams. In dieser Nacht konnte ich auf beiden Seiten der Br\xFCcke Wasser h\xF6ren. Ich setzte mich und wartete auf Tageslicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 390
+    m_Localized: Erinnerst du dich, was ich dich gefragt habe?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 391
+    m_Localized: Was ist, wenn jemand die Geschichte erkennt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 392
+    m_Localized: "Den Namen herauszunehmen, reicht nicht aus. Erw\xE4hnen Sie das Fenster, durch das sie geschaut haben, und jeder hier wird wissen, wer es war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 393
+    m_Localized: "Ich schlie\xDFe die Kasse. Gib mir einen Moment..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 394
+    m_Localized: Ist der Strom sowohl im Laden als auch in der Klinik ausgegangen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 395
+    m_Localized: Ich konnte sehen, wie die ganze Klinik von hier aus beleuchtet wurde. Ich kann nicht sagen, ob es ein Licht im Inneren oder eine Reflexion im Glas war.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 396
+    m_Localized: Gehen Sie zwei Schritte mit mir. Schauen Sie sich die Dachlinie an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 397
+    m_Localized: Reicht ein Foto, um die Entfernung zu messen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398
+    m_Localized: "Ich brauche ein zweites Foto von einem anderen Ort. Ohne beides kann ich keinen Fleck in der N\xE4he der Linse von einem Licht \xFCber dem Wald unterscheiden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 399
+    m_Localized: "Neue Note \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 400
+    m_Localized: 'Vermerkte Aussage: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 401
+    m_Localized: Eintrag ansehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 402
+    m_Localized: MIGUELS ARCHIV   /   FIKTIVE DOKUMENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403
+    m_Localized: Am Rande des Notebooks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 404
+    m_Localized: Eine neue Batterie, kalter Kaffee, Flut. Alle drei erinnern sich, was sie taten, aber keine der notizen gibt eine genaue zeit an. Ich kann nicht davon ausgehen, dass es in derselben Nacht war.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 405
+    m_Localized: "Ich habe noch keine Aufzeichnungen gef\xFChrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406
+    m_Localized: Randnotizen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 407
+    m_Localized: "Ein zus\xE4tzliches Klopfen im Radio. Ein Kratzer zwischen zwei Frames auf dem Film. Ich m\xF6chte die Zeiten vergleichen, aber ich habe keine Zeit zum Vergleichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 408
+    m_Localized: " oder Esc    /    Zur\xFCck zur Untersuchung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 409
+    m_Localized: LEISTUNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 410
+    m_Localized: 'Lokale Schatten: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 411
+    m_Localized: ' | Schatten: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 412
+    m_Localized: 'Spitze: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 413
+    m_Localized: " ms | H\xF6he: "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 414
+    m_Localized: 'Speichereinheit: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 415
+    m_Localized: 'Fernlichter: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 416
+    m_Localized: Ein Licht ging an der Bank vorbei. Ich konnte die Entfernung nicht berechnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 417
+    m_Localized: "Ich sah ein Leuchten zwischen den B\xE4umen und h\xF6rte ein lautes Ger\xE4usch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 418
+    m_Localized: "Ein klarer Streifen begleitete die Wasseroberfl\xE4che."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419
+    m_Localized: "Der Blitz hat die Richtung ge\xE4ndert. Ich habe den Bezug zwischen den Herzen verloren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420
+    m_Localized: Das letzte Licht ging aus, bevor ich die Quelle identifizieren konnte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 421
+    m_Localized: 'Miguel: Das sieht nicht aus wie ein Boot.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 422
+    m_Localized: "Miguel: Es gibt ein Licht zwischen den B\xE4umen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 423
+    m_Localized: 'Miguel: Ich muss aufzeichnen, was ich sehe.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 424
+    m_Localized: "Miguel: Das Leuchten ist zur\xFCck, weg von den H\xE4usern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 425
+    m_Localized: "Miguel: Die Berichte erkl\xE4ren immer noch nicht alles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 426
+    m_Localized: 'Keine Fotos eingereicht. Bereiten Sie die Kamera mit '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 427
+    m_Localized: "\u2039  Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 428
+    m_Localized: "Weiter  \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 429
+    m_Localized: Foto nicht lesbar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 430
+    m_Localized: "Foto abgelegt \u2022 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 431
+    m_Localized: ' / Fotos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 432
+    m_Localized: Aufnahme fehlgeschlagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 433
+    m_Localized: " \u2022 aufnehmen     "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 434
+    m_Localized: " \u2022 wegstecken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 435
+    m_Localized: Radio aus   [
+    m_Metadata:
+      m_Items: []
+  - m_Id: 436
+    m_Localized: '] Sender suchen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 437
+    m_Localized: Radio an
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438
+    m_Localized: 'Miguel: Die Lichter flackerten. Ich muss mir die Zeit notieren.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439
+    m_Localized: "Miguel: Eine kurze Einmischung. Haben die Einheimischen das auch geh\xF6rt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 440
+    m_Localized: "Miguel: Die Stille ist zur\xFCck. Ich werde weiter durch die Aufzeichnungen gehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 441
+    m_Localized: "Miguel: Eine weitere Schwingung. Ich habe immer noch keine Erkl\xE4rung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 442
+    m_Localized: 'Miguel: Der Fischer bemerkte, als der Motor anhielt. Jetzt flackern die Lichter des Dorfes.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 443
+    m_Localized: "Miguel: Das klingt wie das Statik, beschrieben von Raimundo. Ich sollte die Zeit im Laden \xFCberpr\xFCfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 444
+    m_Localized: "Miguel: Die Statik ist zur\xFCck. Ich werde fragen Raimundo wenn er diesen Klang erkennt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445
+    m_Localized: "Miguel: Im Pier zeigte jeder auf eine Seite. Alles, was ich jetzt h\xF6re, ist das Wasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446
+    m_Localized: Sogar die Bugs halten die Klappe. Der letzte Schlag kam von hinter mir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 447
+    m_Localized: Fernseher ausschalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 448
+    m_Localized: Fernseher einschalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 449
+    m_Localized: Fehlt ein Zahn auf der Rolle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 450
+    m_Localized: Wie rufst du jemanden von der Bank an?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 451
+    m_Localized: "Kannst du die Menschen auf dem Fluss von hier h\xF6ren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 452
+    m_Localized: "Hast du die Zeit aufgeschrieben? Ich wollte wissen, auf welcher Seite des Kanus du es geh\xF6rt hast."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 453
+    m_Localized: "Ich tippe zweimal mit meinem paddel. Als ich den Blitz am Boden des Kanus sah, h\xF6rte ich drau\xDFen ein drittes Klopfen. Ich hielt nicht einmal das Paddel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454
+    m_Localized: Ich tippe zweimal mit meinem paddel. Meine Rolle zu Hause macht den gleichen Sound. Gestern antwortete ein einziges Klopfen aus der Mitte des Flusses. Mein Kanu war auf trockenem Land.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455
+    m_Localized: "Ich h\xF6rte die zwei Klopfen von Bento Auf dem Fluss. Der dritte kam von unter meinem Boden. Der Becher bewegte sich auf seiner Untertasse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 456
+    m_Localized: "Ich h\xF6re die zwei Klopfen des Paddels, wenn Bento Anrufe. Gestern gab es noch eine viel sp\xE4ter. Ich habe den Bestellschein \xFCberpr\xFCft. Jemand hatte die Zeit gewechselt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 457
+    m_Localized: Das dritte Klopfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 458
+    m_Localized: 'FLUSSUFER    /    '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 459
+    m_Localized: QUERVERWEISE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 460
+    m_Localized: OFFEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 461
+    m_Localized: "Umh\xFCllungspapier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462
+    m_Localized: "Jemand ersetzt \u201Cvor\u201D mit \u201Cnach\u201D. Das Seil war f\xFCr Bento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 463
+    m_Localized: Angelhaspel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 464
+    m_Localized: "Zwei Klicks und die Rolle \xFCberspringt. Der dritte Sound dauert l\xE4nger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 465
+    m_Localized: "Zwei Schl\xE4ge eines Paddels rufen jemanden vom Ufer. Er h\xF6rte ein weiteres Klopfen aus dem Fluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466
+    m_Localized: "Sie h\xF6rte ein drittes Klopfen im Haus nach den beiden Schl\xE4gen von Bento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 467
+    m_Localized: Blick von der Bank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 468
+    m_Localized: "Ein Leuchten kam \xFCber dem Fluss herunter. Ich konnte den Rumpf eines Bootes nicht erkennen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 469
+    m_Localized: in Bleistift   /   Wenn der Klang des Paddels ein Echo war, warum war die Pause so lang? Die Lieferzeit wurde korrigiert. Ich kann nicht beweisen, dass das Licht und der Klang zusammengekommen sind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470
+    m_Localized: '    Vergleich der Aufzeichnungen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471
+    m_Localized: Wer kennt das Signal der Kanufahrer? Vielleicht Bento oder Celina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 472
+    m_Localized: "Jemand hat ein Paket im Haus am Fluss hinterlassen. Ich m\xF6chte die Zeit \xFCberpr\xFCfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 473
+    m_Localized: "Ich m\xF6chte die rolle an einer angelbank drehen und den pausen zwischen den klicks zuh\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474
+    m_Localized: "Fortsetzung der Untersuchung. Nach Einbruch der Dunkelheit schauen Sie \xFCber den Fluss vom Ende des Piers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 475
+    m_Localized: 'In der Marge   /   '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 476
+    m_Localized: "Wenn die Flut sich dreht, schleppe ich den Matapi hoch. Willst du helfen? Halten Sie die Garnelenfalle am Rand. Diese Streifen k\xF6nnen dich schneiden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 477
+    m_Localized: "Ich habe alles fr\xFCh aufgeh\xE4ngt. Wenn es wieder regnet, muss ich alles in der K\xFCche trocknen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478
+    m_Localized: "Unsere Batterien kommen mit dem Boot. Ich habe das letzte Mal aufgeschrieben, als ich beide ge\xE4ndert habe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479
+    m_Localized: "Ich bin gekommen, um die Kapelle zu \xF6ffnen. Ich warte, bis die Schwalben das Fenster verlassen, bevor ich fege."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 480
+    m_Localized: "Ich gehe auf der trockenen Seite herum. Gestern\u2019Der Fu\xDFabdruck ist immer noch voller Wasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 481
+    m_Localized: "Ich f\xFCge zusammen, was jede Familie verlangt hat. Wenn es nicht genug Salz gibt, werden wir es teilen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482
+    m_Localized: "Ich lege das Maniokmehl f\xFCr Dona Celina. Sie wird bald mit ihrer leeren Dose hier sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 483
+    m_Localized: "Ich gehe den gleichen Weg zur\xFCck und messe wieder. Wenn die Messwerte abweichen, markiere ich es mit Bleistift."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 484
+    m_Localized: "Zeit, das Netz zu s\xE4ubern. Bis morgen werden diese Knoten hart wie Stein sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 485
+    m_Localized: Der Kaffee ist fertig. Ich werde das Waschen vor dem Abendtau bringen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 486
+    m_Localized: "Jetzt k\xF6nnen wir die Station abholen Bel\xE9m. Warten Sie, bis diese Pfeife abstirbt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 487
+    m_Localized: "Ich schlie\xDFe die Shutters. Ich lasse die T\xFCr offen, bis alle drau\xDFen sind."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 488
+    m_Localized: "Sehen Sie die h\xF6chste Baumspitze? Wenn die Farbe verblasst, ist es Zeit, umzukehren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 489
+    m_Localized: "Ich werde die Liste weglegen. Wer heute nicht kommen konnte, kann nach dem Abendessen an meine T\xFCr klopfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 490
+    m_Localized: "Wenn Sie die Kette h\xF6ren, die ich den Laden schlie\xDFe. Ich habe noch Pakete zu z\xE4hlen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 491
+    m_Localized: "Dieser Schatten hat bereits meine Marke \xFCberschritten. Morgen fange ich wieder von hier an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 492
+    m_Localized: "Ich bleibe auf trockenem Land. Dort drau\xDFen in der Mitte verlierst du die Anzahl der Lichter auf der Bank."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 493
+    m_Localized: Ich schalte das Frontlicht aus. Klopfen Sie einfach auf das Holz, wenn Sie etwas brauchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 494
+    m_Localized: "Nachts \xE4ndert sich das Statische, wenn ich die Antenne drehe. Ich schreibe nur die Zeit auf, zu der ich die Bahnhofsuhr h\xF6re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 495
+    m_Localized: "Ich lege den Schl\xFCssel weg. Die Lampe, die Sie von hier aus sehen k\xF6nnen, geh\xF6rt zu dem Haus hinter uns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 496
+    m_Localized: Ich werde den Wald um diese Stunde nicht durchqueren. Ein Zweig bricht und mein Verstand erfindet den Rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 497
+    m_Localized: "Das Notebook ist geschlossen. Heute Abend m\xF6chte ich von den Leuten h\xF6ren, die nicht vor den anderen sprechen w\xFCrden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 498
+    m_Localized: "Ich habe fr\xFCh geschlossen. Die Kunden\u2019 Rechnungen sind unter der Keksdose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499
+    m_Localized: Nachts markiere ich nur die Richtung. Ich kann die Entfernung zu einem Lichtpunkt nicht messen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 500
+    m_Localized: "Ich hielt die Linie und wartete. Es war die Stille, die mich zuerst aufblicken lie\xDF."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 501
+    m_Localized: "Ich f\xFChlte, wie das Tuch immer noch in meiner Hand lag. H\xF6r zu... Kein einziges Blatt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 502
+    m_Localized: "Lassen Sie das Zifferblatt in Ruhe. Ich m\xF6chte h\xF6ren, ob das Rauschen auf der gleichen Frequenz zur\xFCckkehrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503
+    m_Localized: "Lassen Sie die T\xFCr etwas l\xE4nger offen. Ich m\xF6chte h\xF6ren, ob sich die Glocke wieder bewegt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 504
+    m_Localized: Beobachten Sie die Spitze dieses Baumes. Wenn es sich auch bewegt, dann spielen unsere Augen Tricks auf uns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 505
+    m_Localized: Eins nach dem anderen, Miguel. Lasst alle auf einmal reden und morgen wird es nur eine Geschichte geben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 506
+    m_Localized: "Ich habe die Bestellung noch nicht einmal abgeschlossen. Hast du drau\xDFen etwas geh\xF6rt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 507
+    m_Localized: Ich werde es von hier aus markieren. Wenn ich mich bewege, verliere ich die Richtung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 508
+    m_Localized: "Die Linie ging slack, Miguel. Ich schaute nach unten und sah Ringe auf dem Wasser auf mich zukommen. Ich h\xF6rte auf zu ziehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 509
+    m_Localized: Aus der Ferne sah es aus wie ein Boot. Wo war der Motor?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 510
+    m_Localized: "Ich trat auf ein trockenes Blatt und blieb stehen. Dieser andere Schritt kam danach. Auf welcher Seite hast du es geh\xF6rt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 511
+    m_Localized: Ich markierte die Richtung dieses Leuchtens. Als ich nach oben schaute, war meine Marke bereits falsch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 512
+    m_Localized: Wo waren die Tiere? Das war es, was mich dazu brachte, auf den Wald zu schauen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513
+    m_Localized: "Meine Flamme sank tief. So auch die von nebenan. Und die Klamotten auf der Linie r\xFChrten sich nie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 514
+    m_Localized: "Ich h\xF6rte eine hohe d\xFCnne Note. Ich griff nach dem Radio, aber es war schon ausgeschaltet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 515
+    m_Localized: "Ich dachte, es w\xE4re die Glocke. Ich schaute zum Turm auf und sah niemanden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 516
+    m_Localized: Der Schatten des Stalls wechselte die Seiten. Das war, als ich die Kasse schloss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 517
+    m_Localized: "Das Licht kam von oben. Ich hatte kaum Zeit, auf die Stra\xDFe zu schauen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 518
+    m_Localized: "Ich konnte Licht durch die Risse von au\xDFen sehen. Als ich anrief, war es wieder dunkel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 519
+    m_Localized: Die Bretter klapperten und ein Radio knisterte. War es meins oder das von nebenan?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 520
+    m_Localized: "Ich habe zweimal einen Fensterschlag geh\xF6rt. Ich konnte nicht sagen, aus welchem Haus es kam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 521
+    m_Localized: Ich habe hier noch Arbeit zu erledigen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 522
+    m_Localized: "Diese Quittung geh\xF6rt mir. Ich habe die Zeit durchgestrichen, weil die Uhr angehalten hat. Diese Batterien waren neu. Daf\xFCr kann ich mich verb\xFCrgen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 523
+    m_Localized: Ich holte das Seil nach Flut. Ich war nicht derjenige, der diese Worte durchgestrichen hat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 524
+    m_Localized: "Ich schrieb die Station auf f\xFCr Raimundo. Die dritte Tasse kam voll zur\xFCck. Niemand blieb f\xFCr Kaffee."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 525
+    m_Localized: "Kannst du mir beibringen, einen Biss zu f\xFChlen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 526
+    m_Localized: Beobachten Sie die Spitze der Stange, Miguel. Nur ein kleines Tap. Was nun?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 527
+    m_Localized: Ich ziehe die Linie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 528
+    m_Localized: Ich warte auf den zweiten Tap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 529
+    m_Localized: "Einfach dort oder du wirst meinen Hut fangen. Manchmal b\xFCrstet ein Blatt die Linie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 530
+    m_Localized: "Das ist es. Der zweite zieht h\xE4rter. Mein Vater hat mir das ohne ein Wort beigebracht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 531
+    m_Localized: Willst du einen weiteren Versuch? Die Rute bewegte sich nur ein wenig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 532
+    m_Localized: Kann ich beim Waschen helfen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 533
+    m_Localized: Halten Sie das andere Ende des Tuchs. Ich verdrehe diesen Weg. Was machst du?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 534
+    m_Localized: Ich drehe den anderen Weg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 535
+    m_Localized: Ich dehne das Tuch aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 536
+    m_Localized: "Einfach so. Schauen Sie, wie viel Wasser noch drin war! Jetzt kann es trocknen, bevor der Tau f\xE4llt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537
+    m_Localized: "Das wird die Naht spalten. Drehen Sie in die andere Richtung. Dieses Tuch war fr\xFCher mein Kleid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 538
+    m_Localized: Es gibt noch ein anderes Becken zu gehen. Sollen wir es noch einmal versuchen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 539
+    m_Localized: Kann ich helfen, das Radio zu stimmen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 540
+    m_Localized: "Genau hier zwischen der Pfeife und dem Statik. Eine schwache Stimme. Was w\xFCrden Sie tun?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 541
+    m_Localized: Drehen Sie das Zifferblatt ein wenig weiter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 542
+    m_Localized: Nimm meine Hand von der Antenne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 543
+    m_Localized: "Du bist an der Station vorbeigegangen. Drehen Sie es nur ein Haar zur\xFCck. H\xF6ren Sie das? Da ist sie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 544
+    m_Localized: Vorbei, seht ihr? In diesem Haus bin ich die Antenne. Halten Sie das aus der Zeitung heraus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 545
+    m_Localized: "Wir haben die Station wieder verloren. Was w\xFCrdest du jetzt anpassen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 546
+    m_Localized: Warum hast du diese Rosenkranzperle beiseite gelegt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 547
+    m_Localized: "Ich suche eine lose Perle. Ich kann es im Dunkeln finden. M\xF6chten Sie wissen, wie?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 548
+    m_Localized: Durch den Sound?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 549
+    m_Localized: Durch den Raum zwischen den Knoten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 550
+    m_Localized: "H\xF6r zu. Die h\xF6lzerne Perle klingt anders. Meine Schwester hat es dort hingestellt, um den zu ersetzen, den ich verloren habe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 551
+    m_Localized: "Genau. Mein Fingernagel passt dorthin, wo der Faden nachgelassen hat. Ich werde den Knoten wieder binden, bevor ich die Kapelle \xF6ffne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 552
+    m_Localized: Erinnerst du dich an die Perle, die ich ersetzt habe? Ich kann es immer noch finden, ohne zu schauen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 553
+    m_Localized: Wie liest man einen Trail?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 554
+    m_Localized: "Schauen Sie sich diesen Zweig an. Das Blatt ist nur auf einer Seite nass. Worauf w\xFCrden Sie am Boden achten?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 555
+    m_Localized: "Ein Fu\xDFabdruck im Schlamm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 556
+    m_Localized: "Ein weiteres umgest\xFCrztes Blatt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 557
+    m_Localized: "Vielleicht im Sand an der Br\xFCcke. Hier w\xE4scht der Regen sogar Viehpfade weg. Ich schaue h\xF6her nach oben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 558
+    m_Localized: "Du lernst. Ein Zweig k\xF6nnte der Wind sein. Eine ganze Reihe ist es wert, verfolgt zu werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559
+    m_Localized: Lassen Sie uns sehen, ob Sie noch wissen, wie man den Wald liest. Was kommt nach diesem Zweig?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 560
+    m_Localized: "Ben\xF6tigen Sie Hilfe bei der Liste?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 561
+    m_Localized: "Zwei Familien baten um Salz. Ein P\xE4ckchen bleibt im Laden. Was soll ich schreiben?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 562
+    m_Localized: "Ein Paket f\xFCr den, der zuerst gefragt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 563
+    m_Localized: "Ein halbes Paket f\xFCr jede Familie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 564
+    m_Localized: "Das habe ich einmal versucht. Ich verbrachte den ganzen Nachmittag mit Nachrichten zwischen den H\xE4usern. Heute werde ich es teilen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 565
+    m_Localized: "Dann schreiben Sie beide Namen auf. Ich m\xF6chte nicht, dass jemand sagt, ich h\xE4tte sie ausgelassen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 566
+    m_Localized: "Sollen wir die Salzbestellung noch einmal \xFCberpr\xFCfen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 567
+    m_Localized: Wie binde ich dieses Paket?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 568
+    m_Localized: "Es geht \xFCber den Fluss mit dem Kanu. Das Papier ist bereits gefaltet. Wo lege ich den String hin?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569
+    m_Localized: "\xDCberqueren Sie es unten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 570
+    m_Localized: Wickeln Sie es zweimal um die Breite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 571
+    m_Localized: "Genau in der Mitte. Jetzt k\xF6nnen Sie es von oben sogar mit nassen H\xE4nden halten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 572
+    m_Localized: "Wenn es rutscht, geht der Kaffee. F\xFChren Sie die Schnur darunter und lassen Sie eine Schleife hier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 573
+    m_Localized: "Ein weiteres Paket f\xFCr das Kanu. Erinnerst du dich an den String?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574
+    m_Localized: "Darf ich den Kompass \xFCberpr\xFCfen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 575
+    m_Localized: Die Nadel bewegt sich weiter. Meine Tasche liegt hier auf dem Boden. Was bewegen wir zuerst?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 576
+    m_Localized: Bewegen Sie die Tasche weg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 577
+    m_Localized: Drehen Sie den Kompass Fall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 578
+    m_Localized: "Es war der eiserne Verschluss. Ich werde diese Lekt\xFCre durchstreichen. Gut, dass du geblieben bist, um zu \xFCberpr\xFCfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 579
+    m_Localized: Der Fall dreht sich, aber der Fehler bleibt. Bewegt nun die Tasche weg. Siehst du, warum ich zweimal messe?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 580
+    m_Localized: "Ich m\xF6chte noch eine Lekt\xFCre, bevor ich etwas aufschreibe. Wo fangen wir an?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 581
+    m_Localized: Vielleicht ein anderes Mal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 582
+    m_Localized: Kannst du dich noch an ein Detail erinnern?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 583
+    m_Localized: Wie geht es hier herum?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 584
+    m_Localized: "Wir sehen uns sp\xE4ter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 585
+    m_Localized: Was hast du gesehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 586
+    m_Localized: "Was m\xFCssen wir noch herausfinden?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 587
+    m_Localized: Ich bin mir nicht sicher. Notieren Sie einfach, was beobachtet wurde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 588
+    m_Localized: "Guten Abend. Was w\xFCrdest du gerne wissen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 589
+    m_Localized: Das ist alles, was ich mich erinnern kann.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 590
+    m_Localized: Schreibe die Konten weiter auf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 591
+    m_Localized: Wenn Sie Salz wollen, kommt es nur am Donnerstag an. Bist du der junge Mann aus der Zeitung?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 592
+    m_Localized: "War der Shop ge\xF6ffnet?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 593
+    m_Localized: "Ich zog die T\xFCr runter. Ich kenne den Klang der Kette auf dem Pier. Das war h\xF6her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 594
+    m_Localized: Wer war bei dir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 595
+    m_Localized: "Niemand. Sp\xE4ter h\xF6rte ich Bento Sie befanden sich immer noch am Flussufer. Er erz\xE4hlte mir von einem Licht. Einen Sound hat er nie erw\xE4hnt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 596
+    m_Localized: "Die Zeit der letzten Lieferung ist in Bleistift auf dem Umschlagpapier. Ich wei\xDF nur nicht, ob meine Uhr richtig war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 597
+    m_Localized: "Halten Sie dieses Ende des Strings. Ich m\xF6chte die Richtung markieren, solange ich sie noch sehen kann."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 598
+    m_Localized: Was messen Sie?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 599
+    m_Localized: Vom Weg aus sah ich einen Punkt zwischen zwei Baumkronen. Drei Schritte und es war weg. Vielleicht war es nur der Winkel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 600
+    m_Localized: Was ist mit dem Kompass?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 601
+    m_Localized: Es ist Eisen im Verschluss an meiner Tasche. Die Nadel setzte sich, als ich die Tasche weg bewegte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 602
+    m_Localized: Beginnen Sie mit der Antwort, Miguel, Und selbst ein Schatten wird zum Beweis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 603
+    m_Localized: "Warst du auf dem Boot von Bel\xE9m? Hilf mir, dieses Netz zu falten, w\xE4hrend wir reden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 604
+    m_Localized: Wie war das Licht?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 605
+    m_Localized: Gab es noch andere Boote?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 606
+    m_Localized: Ich sah ein Kanu vor der Dunkelheit. Ich kann nicht sagen, ob jemand auf dem Fluss war, als das Leuchten erschien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 607
+    m_Localized: "Ich habe \xFCberhaupt keinen Motor geh\xF6rt. Das Licht schien \xFCber dem Wasser stehen zu bleiben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 608
+    m_Localized: Celina ist auch besorgt. Geh und sieh dich an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 609
+    m_Localized: Kaffee, Miguel? Alle anderen sind ins Bett gegangen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610
+    m_Localized: "Wie haben sich die N\xE4chte ver\xE4ndert?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 611
+    m_Localized: Hast du das Licht selbst gesehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 612
+    m_Localized: "Ich sah einen Blitz aus meinem Fenster. Den Rest habe ich von meinen Nachbarn geh\xF6rt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613
+    m_Localized: "Die Leute schlie\xDFen ihre Fenster fr\xFCher. Niemand wei\xDF, was er denken soll."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614
+    m_Localized: "Halten Sie das, was Sie geh\xF6rt haben, getrennt von dem, was Sie selbst gesehen haben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 615
+    m_Localized: "Kommen Sie n\xE4her. H\xF6ren Sie, was passiert, wenn ich das Zifferblatt drehe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 616
+    m_Localized: Wann haben Sie das Signal verloren?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 617
+    m_Localized: Konnte es der Sturm gewesen sein?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 618
+    m_Localized: "Vielleicht. Das Radio war bereits in regnerischen N\xE4chten unzuverl\xE4ssig. Ich konnte die Ursache nicht finden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 619
+    m_Localized: "Die Statik begann ohne Vorwarnung. Dann kam die Sendung zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 620
+    m_Localized: Vergleichen Sie die Zeiten, die Leute Ihnen mit Ihren Aufzeichnungen geben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621
+    m_Localized: "Ich nehme den Kapellenschl\xFCssel zur\xFCck. Gehst du diesen Weg?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 622
+    m_Localized: Was geschah in der Kapelle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 623
+    m_Localized: War noch jemand da?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 624
+    m_Localized: "Es waren Menschen auf der Stra\xDFe. Ich wei\xDF nicht, wer sonst dieses Schweigen bemerkt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 625
+    m_Localized: Ich kann nicht sagen, ob es das Licht oder nur der Sturm war. Ich werde mir keine Antwort ausdenken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 626
+    m_Localized: Vielleicht helfen die alten Dokumente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 627
+    m_Localized: "Wenn Sie den Weg \xFCber die Br\xFCcke vor der Dunkelheit nehmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 628
+    m_Localized: "Was war zwischen den B\xE4umen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 629
+    m_Localized: War es das gleiche Licht, dass Bento Sieht?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 630
+    m_Localized: "Ich kann das nicht mit Sicherheit sagen. Ich war weit weg vom Pier und die B\xE4ume versteckten einen Teil des Leuchtens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 631
+    m_Localized: Ein fernes Leuchten. Ich konnte seine Form nicht erkennen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 632
+    m_Localized: "Was ich sah, kann nicht beweisen, dass es das gleiche Licht war wie das \xFCber dem Fluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 633
+    m_Localized: Geht das alles in die Zeitung? Einige Leute hier haben Angst, ihre Namen zu nennen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 634
+    m_Localized: Welchen Accounts kann ich vertrauen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 635
+    m_Localized: Wie gestalte ich meinen Bericht?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 636
+    m_Localized: "Separate Augenzeugenberichte von Ger\xFCchten und Ihren eigenen Beobachtungen. Schreibe auch deine Zweifel auf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 637
+    m_Localized: "Bento Er spricht \xFCber den Fluss. Ant\xF4nio Gespr\xE4che \xFCber den Wald. Halten Sie diese Konten getrennt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 638
+    m_Localized: Schreiben Sie auf, was Sie noch nicht wissen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 639
+    m_Localized: Ich habe die Lampe ausgeschaltet, um besser zu sehen. Schon damals konnte ich die Reflexion auf dem Wasser sehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 640
+    m_Localized: "Das Fenster war geschlossen. Das Glas h\xE4tte ein Licht wie zwei aussehen lassen k\xF6nnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 641
+    m_Localized: "Ich habe das Radio ausgeschaltet. Jetzt kann ich sogar den Regen auf dem Haus nebenan h\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642
+    m_Localized: "Ich brachte das Buch zur\xFCck in die Kapelle. Schauen Sie sich das Datum und die Handschrift an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 643
+    m_Localized: "Ich konnte die Baumkronen nur von der Br\xFCcke aus sehen. Bento Es war derjenige, der den Fluss sah."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 644
+    m_Localized: "Wenn Sie es ver\xF6ffentlichen, sagen Sie, ich habe es geh\xF6rt. Ich habe es nie gesehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 645
+    m_Localized: "Die Papiere aus dem n\xF6rdlichen Bezirk k\xF6nnen unterschiedliche Zeiten angeben. Ich hatte keine Uhr mit mir in dieser Nacht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 646
+    m_Localized: Ich schleppte ins Netz. Ich konnte nicht sagen, wie lange das Leuchten dauerte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 647
+    m_Localized: "Einige Nachbarn \xE4nderten ihre Geschichten, nachdem sie miteinander gesprochen hatten. Fragen Sie, was jeder zuvor gesehen hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 648
+    m_Localized: "Mein Fenster steht zur Stra\xDFe. Ich kann den Fluss nicht sehen oder die Rechnung best\xE4tigen, die von Bento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 649
+    m_Localized: Wenn es eine Aufzeichnung von Interferenzen gibt, vergleichen Sie sie mit den regnerischen Tagen. Mein Radio war alt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 650
+    m_Localized: "Die Sendung kehrte zur\xFCck, ohne dass ich das Zifferblatt ber\xFChrt hatte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 651
+    m_Localized: "Die Kapellenaufzeichnungen k\xF6nnen nicht alles erkl\xE4ren. Sie k\xF6nnten helfen, das Datum festzulegen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652
+    m_Localized: "Ich erinnere mich an Regen auf dem Dach. Es ist schwer, sich \xFCber den Rest sicher zu sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 653
+    m_Localized: "Weiter entlang des Weges verbergen die B\xE4ume fast den ganzen Himmel. Ich konnte dem Leuchten nicht folgen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 654
+    m_Localized: Ich war auf dem Weg nach Hause. Ich bin dem Blitz nicht gefolgt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 655
+    m_Localized: "Ihr Bericht kann sagen, dass die Konten nicht einverstanden sind. Sie m\xFCssen keine Erkl\xE4rung ohne Beweise w\xE4hlen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 656
+    m_Localized: Schreiben Sie auf, wie gut jeder Zeuge sehen konnte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 657
+    m_Localized: "Komm rein und b\xFCrste den Staub der Reise ab, Miguel. Der Kaffee ist frisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 658
+    m_Localized: "Nach Einbruch der Dunkelheit k\xF6nnen sogar Menschen, die den Weg kennen, eine falsche Wendung nehmen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 659
+    m_Localized: "Ist es auch an deinem Fenster vorbeigegangen? Ich habe nur die Radiostatik geh\xF6rt. Als ich sah, dass es weg war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 660
+    m_Localized: Bleiben Sie einen Moment am vorderen Fenster. Sogar die Zikaden verstummen, bevor das Licht kommt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661
+    m_Localized: "Hast du diesen Streifen auf dem Wasser gesehen? Ich habe es auch gesehen. Von dieser Bank aus kann sogar eine Kanulampe Sie t\xE4uschen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 662
+    m_Localized: "Wenn das Kanu die Lampe an der Bank dreht, scheint sich auch zu bewegen. Hast du bemerkt, dass sich die B\xE4ume verschoben haben?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 663
+    m_Localized: "Es gibt ein Kanu am Ende des Piers gebunden. Nimm es heraus und schaue zur\xFCck auf das Dorf. Distanz kann dich t\xE4uschen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 664
+    m_Localized: "Zuerst h\xF6rte ich Statik. Dann leuchtete das Fenster auf. Es k\xF6nnte das Spiegelbild meiner \xD6llampe gewesen sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 665
+    m_Localized: "Das Licht verschwand hinter den St\xE4mmen. Ich erwartete, mehr in der Lichtung zu sehen, aber ich sah nichts dort."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 666
+    m_Localized: "Bleib, wo du bist. Kannst du sagen, ob es vor den \xC4sten oder hinter ihnen vorbeigeht?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 667
+    m_Localized: Warten Sie einen Moment... Hast du gesehen, dass es sich auch bewegt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 668
+    m_Localized: 'Sprechen mit '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 669
+    m_Localized: "   W\xE4hlen     "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 670
+    m_Localized: "   Best\xE4tigen    "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671
+    m_Localized: "   Zur\xFCck    "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672
+    m_Localized: '   Fortsetzen    '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673
+    m_Localized: Raimundo, Hast du das Spiel gestern erwischt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 674
+    m_Localized: Bis zum ersten Ziel. Dann nichts als statisch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675
+    m_Localized: Dein Kaffee wird kalt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 676
+    m_Localized: "Ich komme, Dona Celina. Ich muss nur die Box schlie\xDFen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 677
+    m_Localized: "Haben Sie auch die alte Br\xFCcke markiert?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 678
+    m_Localized: Ich habe beides markiert. Nur eine passt auf das Papier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 679
+    m_Localized: Der obere Pfad ist jetzt trocken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 680
+    m_Localized: Dann werde ich heute so nach Hause gehen. Vielen Dank.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 681
+    m_Localized: Ist mein Maniok Mehl angekommen, Joana?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 682
+    m_Localized: Ich habe eine Dose beiseite gelegt. Wirst du den leeren mitbringen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 683
+    m_Localized: "Irgendwelche gro\xDFen Batterien in dieser Sendung?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 684
+    m_Localized: Zwei. Ich habe sie hinter der Theke gerettet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 685
+    m_Localized: Nimm den Weg, wo noch Licht ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 686
+    m_Localized: Ich werde mit dir in die Biegung gehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687
+    m_Localized: "Der Regen lie\xDF nach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 688
+    m_Localized: Vorerst. Blick auf den Fluss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689
+    m_Localized: Ist das Boot schon vorbei?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 690
+    m_Localized: Es war immer noch am pier, als ich ging.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 691
+    m_Localized: "Die Quittung f\xFCr Batterien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692
+    m_Localized: "Auf der R\xFCckseite der Bestellung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 693
+    m_Localized: "Kaffee f\xFCr drei"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 694
+    m_Localized: "Heimat von Raimundo   /   Zwei gro\xDFe Batterien und eine Zifferblattlampe. Er zeichnete die Position der Nadel auf den R\xFCcken.\n\n\u201CStatisch \xFCber die gesamte Band. Ich habe die Batterien ersetzt. Mehr statisch.\u201D Die Zeit wurde zweimal gel\xF6scht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 695
+    m_Localized: "Flussuferhaus   /   In Bleistift auf dem Umschlagpapier\n\n\u201CLassen Sie das trockene Seil auf der Veranda. Bento Sie werden es vor der Flut sammeln.\u201D Jemand durchgestrichen \u201Cvor\u201D und schrieb \u201Cnach\u201D. Die Notiz sagt nicht, wer im Kanu ausgegangen ist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 696
+    m_Localized: "Heimat von Celina   /   Neben der Einkaufsliste\n\n\u201CZwei Tassen auf dem Tisch und eine weitere auf der Fensterbank. Der Besucher ging, als das Licht ausging.\u201D In der Ecke sehe ich die gleiche Frequenz wie im Radio von Raimundo. k\xF6nnte Celina Haben Sie den L\xE4rm von zu Hause geh\xF6rt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 697
+    m_Localized: Chapel Hausmeister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 698
+    m_Localized: Links auf dem Weg zur Kapelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 699
+    m_Localized: "Als der Regen aufh\xF6rte, h\xF6rte ich den Schl\xFCssel die Kapellent\xFCr treffen. Der Hausmeister legte das Notizbuch drinnen weg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 700
+    m_Localized: Speicherprotokoll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 701
+    m_Localized: "Der Fischer\u2019s-Schlag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 702
+    m_Localized: "Umh\xFCllungspapier von Joana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 703
+    m_Localized: Wiegeaufzeichnungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 704
+    m_Localized: Fotografisches Kontaktblatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 705
+    m_Localized: Markierung auf dem Zifferblatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 706
+    m_Localized: Kohlenstoffblech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 707
+    m_Localized: "Der W\xE4chter bemerkte ein Licht \xFCber dem Fluss. Er konnte nicht sagen, woher es kam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 708
+    m_Localized: "Der Brief erw\xE4hnt verschiedene Geschichten \xFCber die gleiche Nacht. Keine dieser Konten wurde best\xE4tigt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 709
+    m_Localized: "Der Fischer zog eine Route nach Norden. Miguel Er beschlie\xDFt, sein Konto mit den anderen zu vergleichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710
+    m_Localized: "Zwei S\xE4cke Salz. Ein Netz zur Besserung. Ich schrieb die Zeit entlang der Falte, aber die Tinte lief. Bevor ich das Gesch\xE4ft schloss, bat ich sie, die Schuppen in den Schuppen am Fluss zu legen. \u2014 J."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 711
+    m_Localized: "Undatierte Bleistift-Note. \u201CEine Waagschale blieb drau\xDFen. Seine Kette ist locker, so dass es den Pfosten im Wind trifft.\u201D Miguel Umkreiste das Wort Wind. H\xF6rte der Autor den gleichen Klang wie Joana?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 712
+    m_Localized: "Kabine in der Lichtung   /   In Bleistift auf der R\xFCckseite eines feuchten Blatt Papier\n\n\u201CSchneiden Sie die Kanten nicht ab. Das Licht ist auch zwischen den Bildern sichtbar.\u201D\n\nIch hielt den Filmstreifen bis zum Fenster f\xFCr einen genaueren Blick. Eine Linie kreuzt zwei Rahmen an der Wasserlinie. Der Film splice kommt vor ihnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 713
+    m_Localized: "Klinikumhausung   /   Bleistiftmarkierungen an der Seite des Radios\n\n\u201CDrei Schl\xE4ge. Ich schaltete es aus und wartete. Dann noch ein Klopfen auf das Holz.\u201D\n\nEin Fingernagel zerkratzte das Glas, wo die Nadel anhielt. Raimundo Ich wollte nicht, dass ich es reinige."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714
+    m_Localized: "Klinikschalter   /   Nicht unterzeichnetes Duplikat\n\n\u201CBei _ h\xF6rte der junge Mann im Kanu...\u201D\n\nDie Kopie zeigt immer noch den Namen, den ich auf dem Original abgedeckt habe. Ich faltete das Papier mit der Tinte auf der Innenseite. Nur die Frage wird die Zeitung erreichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715
+    m_Localized: Funktechniker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 716
+    m_Localized: Erstes Haus rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 717
+    m_Localized: "Die Musik schnitt auf halbem Weg durch den Chor. Ich schrieb die Zeit auf und lie\xDF das Papier am Radio im ersten Haus rechts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 718
+    m_Localized: Langfristig wohnhaft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719
+    m_Localized: "Gegen\xFCber dem Haus des Bento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 720
+    m_Localized: "Ich sah den Hof durch mein Fenster erleuchten. Mein Nachbar sagt, es kam aus dem Fluss. Mein Fenster ist nur zur Stra\xDFe gerichtet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721
+    m_Localized: Vertreter der Gemeinschaft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 722
+    m_Localized: Letzte Veranda vor dem Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 723
+    m_Localized: Jede Familie kam zu einer anderen Zeit in die Klinik. Miguel, Wenn Sie die Seite kopieren, lassen Sie bitte die Namen weg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 724
+    m_Localized: Forstleitfaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 725
+    m_Localized: "In der N\xE4he des Waldweges"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 726
+    m_Localized: "Ich \xFCberquerte die Br\xFCcke \xFCber den Bach und sah einen Blitz zwischen den Bl\xE4ttern. Die Person, die die Abk\xFCrzung kennt, lebt im letzten Haus rechts oben im Norden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 727
+    m_Localized: Fischer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 728
+    m_Localized: Bei dem Fluss jenseits des Hauses von Miguel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729
+    m_Localized: "Ich schleppte im Fischernetz, als ich das Leuchten sah. Alles, was ich auf dieser Seite h\xF6ren konnte, war Wasser gegen den Rumpf. Ich habe das Papier im Schuppen gelassen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 730
+    m_Localized: Ladenbesitzer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731
+    m_Localized: "An der Kurve in der Stra\xDFe zum Pier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 732
+    m_Localized: "Ich legte die Waage weg, bevor ich das Klingeln h\xF6rte. Es konnten also nicht die beiden Metallpfannen aneinander geklopft haben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 733
+    m_Localized: Klinikdaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 734
+    m_Localized: Brief aus dem Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 735
+    m_Localized: Chapel Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 736
+    m_Localized: Nachricht der Familie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 737
+    m_Localized: Karte des Ostpfades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 738
+    m_Localized: Aufzeichnungen von der Lichtung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 739
+    m_Localized: Schreiben eines Zeugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 740
+    m_Localized: Berichtsentwurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 741
+    m_Localized: "Das Klinikregister listet Zeiten und Initialen auf. Die Familien kamen an verschiedenen Tagen. Diese Daten sagen uns nichts dar\xFCber, wann sie es gesehen haben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 742
+    m_Localized: "Der Strom ist zum Schlie\xDFzeitpunkt ausgefallen. Ein Nachbar kam, um nach Kerosin zu fragen. Er sagte, das Radio spiele immer noch zu Hause."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 743
+    m_Localized: "Der Hausmeister skizzierte das Leuchten zwischen zwei B\xE4umen. Von der Bank an der T\xFCr verbirgt das Dach des Ladens den Fluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 744
+    m_Localized: "Meine Mutter h\xF6rte das Kanu. Ich habe nur den Wind geh\xF6rt. Ich habe unsere Erinnerungen separat aufgeschrieben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 745
+    m_Localized: "Der Weg geht nach Osten vorbei am Bach und biegt sich in Richtung der Kabine. Es gibt eine Lichtung jenseits der Br\xFCcke."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 746
+    m_Localized: "Ein Streifen des Himmels ist von der Kabinent\xFCr sichtbar. Jemand markierte einen Blitz in Richtung des Flusses, lie\xDF aber die Zeit aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 747
+    m_Localized: "Miguel, Du kannst meine Geschichte ver\xF6ffentlichen. Bitte lass meinen Namen weg. Ich muss immer noch diesen Weg zur\xFCckgehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 748
+    m_Localized: "Entwurf von Miguel. \xDCberpr\xFCfen Sie die Zeiten mit den Dorfbewohnern. Lassen Sie Namen auf Anfrage aus und lassen Sie die Herkunft der Lichter offen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 749
+    m_Localized: "Begr\xFC\xDFungsschreiben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 750
+    m_Localized: Funkprotokoll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 751
+    m_Localized: Notiz aus der Kapelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 752
+    m_Localized: Waldkarte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 753
+    m_Localized: Bild vom Horizont
+    m_Metadata:
+      m_Items: []
+  - m_Id: 754
+    m_Localized: Konto aus dem Pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 755
+    m_Localized: Schlussnoten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 756
+    m_Localized: "Miguel, das vordere Zimmer ist f\xFCr dich. Stell den Koffer auf die Kommode. Wenn du noch vor dem Gezeitenwechsel mit den Leuten reden willst, such Bento am Flussufer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 757
+    m_Localized: "Als ich ins Netz schleppte, konnte ich den Motor nicht mehr h\xF6ren. Ein heller Fleck schwebte \xFCber dem Wasser. Ich lie\xDF meine Notiz auf der Werkbank aus dem Regen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 758
+    m_Localized: "Static ertr\xE4nkte das Ende des Songs. Raimundo Drehen Sie das Zifferblatt zweimal. Zu der Zeit, als die Stimme zur\xFCckkam, schlug die Wohnzimmeruhr die Stunde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759
+    m_Localized: "Jeder, der mit dem Journalisten sprechen m\xF6chte, kann seinen Namen beim Hausmeister hinterlassen. Er h\xE4lt ein Notizbuch auf dem Beistelltisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760
+    m_Localized: "Eine Bleistiftskizze zeigt zwei Biegungen im Waldweg und eine schmale Br\xFCcke. Die Ecke der Seite br\xF6ckelte, wo jemand versuchte, einen Pfeil zu l\xF6schen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 761
+    m_Localized: "Das Wort \u201CWesten\u201D auf dem R\xFCcken. Der helle Fleck k\xF6nnte eine Reflexion in der Linse sein. Ich muss \xFCberpr\xFCfen, wo das Foto gemacht wurde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 762
+    m_Localized: "Ein Mann am Pier zeigt auf das weit entfernte Ufer. Die Frau mit ihm sagt, das Licht kam von hinter den H\xE4usern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763
+    m_Localized: "Ich behalte den ersten Entwurf meines Artikels hier. Bevor ich etwas sende an Bel\xE9m Ich werde in der Klinik anhalten und den Familien aus dem Norden zuh\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 764
+    m_Localized: "Miguels Zimmer \u2022 erstes Haus links\u2014auf der Kommode"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 765
+    m_Localized: "Fischstall \u2022 hintere Bank n\xF6rdlich des Piers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 766
+    m_Localized: "Radiohaus \u2022 Tisch im ersten Haus rechts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767
+    m_Localized: "N\xF6rdliche Kapelle \u2022 In der N\xE4he des Altars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768
+    m_Localized: "Backyard-Workshop \u2022 Hinter dem zweiten Haus links"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 769
+    m_Localized: "Flussuferhaus \u2022 Kommode s\xFCdlich der Waldkreuzung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 770
+    m_Localized: "Fangdock \u2022 Erste Angelkiste an den Seilen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771
+    m_Localized: "Heimat von Miguel \u2022 neben dem Radio im vorderen Raum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 772
+    m_Localized: "Klinik \u2022 Registrierschalter westlich des Shops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 773
+    m_Localized: "N\xF6rdlicher Laden \u2022 Z\xE4hler durch die T\xFCr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 774
+    m_Localized: "N\xF6rdliche Kapelle \u2022 Seitentisch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775
+    m_Localized: "N\xF6rdlicher Bezirk \u2022 erste Veranda links, auf dem Tisch innen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 776
+    m_Localized: "N\xF6rdlicher Bezirk \u2022 letzte Veranda rechts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 777
+    m_Localized: "\xDCber die Creek Bridge \u2022 Tisch in der Waldh\xFCtte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 778
+    m_Localized: "N\xF6rdlicher Bezirk \u2022 zweites Haus rechts, im vorderen Raum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779
+    m_Localized: "Klinik \u2022 au\xDFen auf dem Radiotisch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780
+    m_Localized: Vermessungsassistent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781
+    m_Localized: Nebenan bis Joana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 782
+    m_Localized: "Ich schrieb die Richtung hier am Stra\xDFenrand auf. Ich kann Ihnen die H\xF6he nicht sagen. Wie konnte ich es ausarbeiten, ohne die Entfernung zu kennen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783
+    m_Localized: Neue Ermittlung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 784
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 785
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 786
+    m_Localized: Mitwirkende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 787
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 788
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 789
+    m_Localized: Weiterspielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 790
+    m_Localized: Spiel laden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 791
+    m_Localized: Speichern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 792
+    m_Localized: Spiel gespeichert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 793
+    m_Localized: "Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 794
+    m_Localized: Tastenbelegung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 795
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796
+    m_Localized: "\xDCbernehmen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 797
+    m_Localized: Abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 798
+    m_Localized: Standardwerte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 799
+    m_Localized: "Best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 800
+    m_Localized: "Spielstand \xFCberschreiben?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 801
+    m_Localized: Spiel beenden?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 802
+    m_Localized: "\xDCberfahrt nach Colares"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 803
+    m_Localized: "Miguels Notizbuch wird ge\xF6ffnet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 804
+    m_Localized: Kein Spielstand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 805
+    m_Localized: Grafik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 806
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 807
+    m_Localized: Steuerung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 808
+    m_Localized: Spiel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809
+    m_Localized: Barrierefreiheit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 810
+    m_Localized: Sprache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 811
+    m_Localized: "Sprache ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 812
+    m_Localized: Bildfilter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 813
+    m_Localized: Klare Pixel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 814
+    m_Localized: Nativ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 815
+    m_Localized: Filmkorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 816
+    m_Localized: "PSX-Raster f\xFCr Eckpunkte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 817
+    m_Localized: Vollbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 818
+    m_Localized: "Grafikqualit\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 819
+    m_Localized: Mausempfindlichkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 820
+    m_Localized: Kamerabewegung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 821
+    m_Localized: Freie Erkundung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 822
+    m_Localized: Erkunden ohne automatische Zwischensequenzen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 823
+    m_Localized: "Men\xFCgr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 824
+    m_Localized: "Textgr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 825
+    m_Localized: Kamerabewegung reduzieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 826
+    m_Localized: Erkundungstipps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 827
+    m_Localized: "Einf\xFChrung \xFCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 828
+    m_Localized: "Einf\xFChrung wiederholen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 829
+    m_Localized: "Taste dr\xFCcken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 830
+    m_Localized: Ein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 831
+    m_Localized: Aus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 832
+    m_Localized: "Eine Fiktion nach Berichten aus Colares, Par\xE1. Figuren, Dialoge und Dokumente sind erfunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 833
+    m_Localized: Ein Spiel von
+    m_Metadata:
+      m_Items: []
+  - m_Id: 834
+    m_Localized: Portugiesisches Original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 835
+    m_Localized: Oktober 1977
+    m_Metadata:
+      m_Items: []
+  - m_Id: 836
+    m_Localized: Miguels Notizbuch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 837
+    m_Localized: "Lautst\xE4rkespitzen senken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 838
+    m_Localized: Lichtblitze und Flackern reduzieren
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

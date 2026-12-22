@@ -178,7 +178,39 @@ namespace Colares.EditorTools {
     typeof(StoryEvents1211).GetField("wait",Hidden).SetValue(incident,0f);
    }
   }
+  static void DockCheck(){
+   if(step==1){
+    NightSetup();inv.RestoreMask(0);Time.timeScale=1;
+    typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(weather,1f);
+    visitor.ReturnToArrival();
+    typeof(FoundationPlayer).GetField("pitch",Hidden).SetValue(visitor,0f);
+    actors[2].SendMessage("OpeningErrand");
+    sounds=Object.FindObjectsByType<AudioSource>();
+    Physics.SyncTransforms();
+   }
+   foreach(var a in sounds)if(a&&a.clip&&a.timeSamples>0&&a.isPlaying&&a.spatialBlend>.95f&&Mathf.Abs(a.transform.position.z+71)<.01f)
+    knock=Mathf.Max(knock,Maximum(a));
+   if(step==38){
+    var front=GameObject.Find("Campos e margens");
+    Assert(front&&front.transform.Find("Venda da chegada")&&front.transform.Find("Abrigo da pesca/Rede")&&front.transform.Find("Chuva"),"Conjunto da venda");
+    Shot("arrival162",eye.transform.position,eye.transform.position+Vector3.forward,65);
+    var shed=GameObject.Find("Abrigo da pesca");
+    Assert(shed&&shed.transform.Find("Rede")&&GameObject.Find("Venda da chegada"),"Estruturas de chegada");
+    Assert(!GameObject.Find("Picada0-157-Dossel156-1"),"Bananeira no abrigo");
+    Shot("shop162",new(-1.05f,1.65f,-74.83f),new(-5.38f,1.36f,-71.19f),54);
+    Shot("shed162",new(-.1f,1.61f,-74.31f),new(5.38f,1.36f,-71.19f),51);
+    Debug.Log($"RC162 chegada {visitor.transform.position} Raimundo {actors[2].transform.position} {actors[2].RoutineState} áudio {knock:F6}");
+    KeyPress(Controls159.Binding(Cmd.Forward));
+   }
+   if(step==159){
+    KeyPress();
+    Debug.Log($"RC162 rua {visitor.transform.position} som local {knock:F6}");
+    Assert(visitor.transform.position.z> -64.8f&&knock>0,"Andar até a vila e ouvir a venda");
+    End(0);
+   }
+  }
   static void Valley(){
+   if(Arg("-dock162")){DockCheck();return;}
    if(Arg("-vigilia")){VigilTest();return;}
    if(Arg("-walk161")){Hike();return;}
    if(step==1)NightSetup();

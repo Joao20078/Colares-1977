@@ -19,11 +19,11 @@ public sealed class Phenomena12 : MonoBehaviour {
  public static float RestUntil {get;private set;}
  public static void Rest(float delay){RestUntil=Mathf.Max(RestUntil,Time.time+delay);}
  public static readonly string[] Notes={
-  "Uma luz passou perto da margem. Não consegui calcular a distância.",
-  "Vi um brilho entre as árvores e ouvi um ruído grave.",
-  "Uma faixa clara acompanhou a superfície da água.",
-  "O clarão mudou de direção. Perdi a referência entre as copas.",
-  "A última luz se apagou antes que eu pudesse identificar a origem."};
+  Lex.Key("Phenomena.0"),
+  Lex.Key("Phenomena.1"),
+  Lex.Key("Phenomena.2"),
+  Lex.Key("Phenomena.3"),
+  Lex.Key("Phenomena.4")};
  AtmosphericWeather26 weather;
  int seen;
  
@@ -33,7 +33,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  readonly int[] thresholds={2,5,8,11,14};
  readonly float[] durations={22,26,30,24,32};
  readonly Vector3[] origins={new Vector3(-85,11,-32),new Vector3(35,3.7f,30),new Vector3(-80,12,-32),new Vector3(105,6,22),new Vector3(-20,23,170)};
- readonly string[] thoughts={"Miguel: Aquilo não parece uma embarcação.","Miguel: Há uma luz entre as árvores.","Miguel: Preciso registrar o que estou vendo.","Miguel: O brilho voltou, longe das casas.","Miguel: Os relatos ainda não explicam tudo."};
+ readonly string[] thoughts={Lex.Key("Phenomena.5"),Lex.Key("Phenomena.6"),Lex.Key("Phenomena.7"),Lex.Key("Phenomena.8"),Lex.Key("Phenomena.9")};
  Material halo;
  void OnDestroy(){if(halo)Destroy(halo);}
  void Start(){
@@ -88,7 +88,7 @@ public sealed class Phenomena12 : MonoBehaviour {
   Restore();stage++;running=false;delay=-1;Rest(24);
  }
  }
- void OnGUI(){if(!running||Time.timeScale<=0||Time.time>thoughtUntil||VillageDialogue10.Speaking)return;var style=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,wordWrap=true,fontSize=Mathf.Clamp(Screen.height/42,14,24)};style.normal.textColor=new Color(.9f,.87f,.76f);GUI.Label(new Rect(20,Screen.height*.76f,Screen.width-40,60),thoughts[stage],style);}
+ void OnGUI(){if(!running||Time.timeScale<=0||Time.time>thoughtUntil||VillageDialogue10.Speaking)return;var style=new GUIStyle(Lex.Style(GUI.skin.label)){alignment=TextAnchor.MiddleCenter,wordWrap=true,fontSize=Mathf.Clamp(Screen.height/42,14,24)};style.normal.textColor=new Color(.9f,.87f,.76f);Lex.Label(new Rect(20,Screen.height*.76f,Screen.width-40,60),thoughts[stage],style);}
  void Restore(){Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);SignalStrength=0;Interference=0;if(reflection)reflection.intensity=0;if(spill)spill.intensity=0;if(signalRenderer)signalRenderer.SetPropertyBlock(null);if(apparition){apparition.localScale=baseScale;apparition.gameObject.SetActive(false);}if(glow){glow.intensity=0;glow.color=baseColor;}if(tone)tone.Stop();if(intensities!=null)for(int i=0;i<intensities.Length;i++)if(villageLights[i])villageLights[i].intensity=intensities[i];if(speeds!=null)for(int i=0;i<speeds.Length;i++)if(residents[i])residents[i].speed=speeds[i];}
  public void RecordWindow()=>RecordObservation(32);
  public void RecordObservation(int bit){

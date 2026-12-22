@@ -8,7 +8,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
- static readonly string[] labels={"Geral","Música","Ambiente","Natureza","Efeitos","Fenômenos","Interface"};
+ static readonly string[] labels={Lex.Key("AmbientSound.0"),Lex.Key("AmbientSound.1"),Lex.Key("AmbientSound.2"),Lex.Key("AmbientSound.3"),Lex.Key("AmbientSound.4"),Lex.Key("AmbientSound.5"),Lex.Key("AmbientSound.6")};
  static readonly float[] gains=new float[7];
  static readonly float[] defaults={.85f,.6f,.85f,.9f,.8f,.75f,.8f};
  static bool gentle;
@@ -53,20 +53,11 @@ public sealed class AmbientSound130 : MonoBehaviour {
   }
   return ok;
  }
- public static void Controls(GUIStyle label){
-  bool change=false;
-  for(int i=0;i<gains.Length;i++){
-   GUILayout.BeginHorizontal();
-   GUILayout.Label(labels[i]+"   "+Mathf.RoundToInt(gains[i]*100)+"%",label,GUILayout.Width(235));
-   float value=GUILayout.HorizontalSlider(gains[i],0,1,GUILayout.Width(350));
-   if(value!=gains[i]){gains[i]=value;change=true;}
-   GUILayout.EndHorizontal();
-  }
-  bool soft=GUILayout.Toggle(gentle,"Reduzir picos de efeitos e fenômenos");
-  change|=soft!=gentle;gentle=soft;
-  ReduceFlashes=GUILayout.Toggle(ReduceFlashes,"Reduzir clarões e oscilações");
-  if(GUILayout.Button("Restaurar volumes")){defaults.CopyTo(gains,0);gentle=false;change=true;}
-  if(change)SetMix();
+ internal static string Channel(int i)=>Lex.Show(labels[i]);
+ internal static float Gain(int i,bool reset)=>reset?defaults[i]:gains[i];
+ internal static bool Gentle=>gentle;
+ internal static void Configure(float[] values,bool soft,bool reduce){
+  values.CopyTo(gains,0);gentle=soft;ReduceFlashes=reduce;SetMix();
  }
  static string LevelKey(string prefix,int i)=>prefix+(i==0?"Volume":"Sound."+(Bus)i);
  static void ReadLevels(string prefix){
@@ -449,6 +440,17 @@ public sealed class AmbientSound130 : MonoBehaviour {
  float edge=Mathf.Min(1,Mathf.Min(i,count-1-i)/441f);data[i]*=edge;}
  var clip=AudioClip.Create("RC130_"+kind,count,1,rate,false);clip.SetData(data,0);return clip;
  }
+ float nextLanding;
+ bool marketSide;
+ void LandingSounds(bool busy){
+  if(busy||Time.timeScale<=0||Time.time<nextLanding||indoor||!listener||AnomalyDirector.Hush>.2f)return;
+  var p=listener.position;
+  if(p.z> -58||p.z< -84||Mathf.Abs(p.x)>16)return;
+  marketSide=!marketSide;
+  var cue=marketSide?(weather&&weather.Night?Cue.Creak:Cue.Pot):Cue.Carretilha;
+  Play(cue,Bus.Ambiente,new Vector3(marketSide?-4.35f:4.25f,1.21f,-71),marketSide?.25f:.19f,true,marketSide?.9f:.78f);
+  nextLanding=Time.time+Random.Range(6.5f,11.5f);
+ }
  void Update(){
  if(!river||!forest||!wind)return;
  if(cinema&&cinema.Playing)listener=cinema.Ears;
@@ -463,6 +465,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    if(bed&&bed.isActiveAndEnabled&&bed.loop&&!bed.isPlaying&&bed.clip&&bed.clip.loadState==AudioDataLoadState.Loaded)bed.Play();
  }
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
+ LandingSounds(signal);
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
  // Let the riverside follow the listener along the shore, not across the channel.
  var ear=listener.position;

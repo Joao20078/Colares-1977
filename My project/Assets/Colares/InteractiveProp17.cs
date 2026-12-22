@@ -16,22 +16,22 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   switch(name){
    case "Drawer":kind=Kind.Drawer;break;
    case "Switch":
-    kind=Kind.Switch;label="luz do armário";
+    kind=Kind.Switch;label=Lex.Key("InteractiveProp.2");
     if(!targetLight)targetLight=station.Find("Cabinet lamp")?.GetComponent<Light>();
     break;
-   case "Movable wooden box":kind=Kind.Pickup;label="caixote";break;
+   case "Movable wooden box":kind=Kind.Pickup;label=Lex.Key("InteractiveProp.5");break;
    case "Cabinet hinge":kind=Kind.Door;break;
   }
  }
  public Kind kind;
  public Light targetLight;
- public string label="Interagir";
+ public string label=Lex.Key("InteractiveProp.7");
  public Vector3 travel=new Vector3(0,0,.35f);
  Vector3 rest;Quaternion rotation;bool open;float amount,velocity; string stateKey; public bool IsOpen=>open; public string ActionLabel=>kind switch{
-  Kind.Lid=>(open?"Fechar ":"Abrir ")+label,
-  Kind.Drawer=>open?"Fechar gaveta":"Abrir gaveta",
-  Kind.Door=>open?"Fechar armário":"Abrir armário",
-  Kind.Switch=>(open?"Desligar • ":"Ligar • ")+label,
+  Kind.Lid=>(open?Lex.Key("InteractiveProp.8"):Lex.Key("InteractiveProp.9"))+label,
+  Kind.Drawer=>open?Lex.Key("InteractiveProp.10"):Lex.Key("InteractiveProp.11"),
+  Kind.Door=>open?Lex.Key("InteractiveProp.12"):Lex.Key("InteractiveProp.13"),
+  Kind.Switch=>(open?Lex.Key("InteractiveProp.14"):Lex.Key("InteractiveProp.15"))+label,
   _=>label
  };
  void Awake(){BindCabinet();rest=transform.localPosition;rotation=transform.localRotation;if(kind==Kind.Switch&&targetLight)open=targetLight.enabled;stateKey=BuildKey();if(kind!=Kind.Pickup&&kind!=Kind.Crank&&PlayerPrefs.HasKey(stateKey))open=PlayerPrefs.GetInt(stateKey)!=0;amount=open?1:0;Apply();}

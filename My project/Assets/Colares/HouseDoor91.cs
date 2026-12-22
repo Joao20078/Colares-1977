@@ -70,6 +70,6 @@ public sealed class HouseDoor91:MonoBehaviour {
    AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.42f,true);
   }
  }
- void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw(Label(Cmd.Use),open?"Fechar porta":"Abrir porta");}
+ void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw(Label(Cmd.Use),open?Lex.Key("HouseDoor.1"):Lex.Key("HouseDoor.2"));}
 }
 }

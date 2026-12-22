@@ -50,7 +50,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
  void OnGUI(){
   if(Time.timeScale<=0||!view||!view.enabled)return;
   if(!open){
-   if(InteractionFocus120.Target()==this)RetroPrompt143.Draw(Label(Cmd.Use),"Examinar registro");
+   if(InteractionFocus120.Target()==this)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("OptionalArchive.0"));
    return;
   }
   int depth=GUI.depth;GUI.depth=-7800;
@@ -66,25 +66,25 @@ public sealed class OptionalArchive68:MonoBehaviour {
   RetroPrompt143.Ink(rect,new Color(.043f,.078f,.071f,.976f));
   RetroPrompt143.Ink(new Rect(rect.x,rect.y,5,height),warm);
   GUILayout.BeginArea(new Rect(rect.x+25,rect.y+19,width-50,height-38));
-  GUILayout.Label("ARQUIVO DE MIGUEL    /    REGISTROS FICCIONAIS",tag);
+  Lex.Line(Lex.Key("OptionalArchive.1"),tag);
   GUILayout.Space(16);
   scroll=GUILayout.BeginScrollView(scroll);
   for(int i=0;i<titles.Length;i++){
    if(!Has(i)||selected>=0&&selected!=i)continue;
-   GUILayout.Label(titles[i],title);GUILayout.Space(7);
-   GUILayout.Label(notes[i],ink);GUILayout.Space(22);
+   Lex.Line(titles[i],title);GUILayout.Space(7);
+   Lex.Document(notes[i],ink);GUILayout.Space(22);
   }
   if(Has(8)&&Has(9)&&Has(10)){
-   GUILayout.Label("À margem da caderneta",title);
-   GUILayout.Label("Pilha nova, café frio, maré cheia. Os três lembram o que faziam, mas nenhum dos papéis fixa uma hora. Não posso juntar as três noites numa só.",ink);
+   Lex.Line(Lex.Key("OptionalArchive.2"),title);
+   Lex.Line(Lex.Key("OptionalArchive.3"),ink);
   }
-  if(mask==0)GUILayout.Label("Ainda não guardei nenhum registro.",ink);
+  if(mask==0)Lex.Line(Lex.Key("OptionalArchive.4"),ink);
   if(Has(5)&&Has(6)&&Has(7)){
-   GUILayout.Label("À margem do relato",title);
-   GUILayout.Label("No rádio, uma batida a mais. No filme, um risco entre dois quadros. E eu querendo pôr os dois na mesma hora, sem ter hora nenhuma.",ink);
+   Lex.Line(Lex.Key("OptionalArchive.5"),title);
+   Lex.Line(Lex.Key("OptionalArchive.6"),ink);
   }
   GUILayout.EndScrollView();
-  GUILayout.Space(12);GUILayout.Label(Label(Cmd.Book)+" ou Esc    /    Voltar à investigação",tag);
+  GUILayout.Space(12);Lex.Line(Label(Cmd.Book)+Lex.Key("OptionalArchive.7"),tag);
   GUILayout.EndArea();GUI.depth=depth;
  }
 }

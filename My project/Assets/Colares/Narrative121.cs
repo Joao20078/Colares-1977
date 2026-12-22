@@ -2,29 +2,29 @@ using UnityEngine;
 using static Colares.Controls159;
 namespace Colares {
 public sealed class Narrative121:MonoBehaviour {
- public static readonly string[] Chapters={"A chegada","Vozes da vila","O sinal","A luz sobre o rio","Arquivos esquecidos","O silêncio da capela","Além da vila","O relato final"};
+ public static readonly string[] Chapters={Lex.Key("Narrative.0"),Lex.Key("Narrative.1"),Lex.Key("Narrative.2"),Lex.Key("Narrative.3"),Lex.Key("Narrative.4"),Lex.Key("Narrative.5"),Lex.Key("Narrative.6"),Lex.Key("Narrative.7")};
  public static readonly string[] Reflections={
-  "Ainda sinto o balanço da travessia. Deixei uma página em branco para o nome de quem topar conversar comigo.",
-  "Anotei a mesma luz em duas páginas. Antes de juntá-las, preciso saber em que margem cada pessoa estava.",
-  "Marquei a falha do rádio a lápis. Se alguém lembra a hora da transmissão, talvez eu consiga pôr os relatos em ordem.",
-  "Da beira do rio, a luz da vila também parece andar. Vou desenhar a linha da margem ao lado do depoimento.",
-  "Dobrei a página do rio para encontrá-la depressa. Quero comparar as horas que anotei com as datas dos papéis do norte.",
-  "Levei a cópia do documento até a capela. Da porta consigo ver quais trechos do caminho ficavam à vista das testemunhas.",
-  "A trilha continua depois da última casa. Vou marcar o ponto em que perco a vila de vista antes de seguir.",
-  "De volta às primeiras páginas, reconheço a minha letra apressada. No relato final, cada afirmação vai levar o nome de sua fonte."
+  Lex.Key("Narrative.8"),
+  Lex.Key("Narrative.9"),
+  Lex.Key("Narrative.10"),
+  Lex.Key("Narrative.11"),
+  Lex.Key("Narrative.12"),
+  Lex.Key("Narrative.13"),
+  Lex.Key("Narrative.14"),
+  Lex.Key("Narrative.15")
  };
- public static readonly string[] Questions={"Quem presenciou os acontecimentos e quem apenas ouviu falar?","Os depoimentos descrevem o mesmo lugar ou noites diferentes?","A falha do rádio coincide com algum registro independente?","O movimento das luzes acompanha a correnteza ou contradiz essa hipótese?","Quais datas dos documentos podem ser comparadas com os relatos?","O que foi observado diretamente nas proximidades da capela?","Há registros independentes para as ocorrências fora da vila?","Quais conclusões são sustentadas pelas evidências e quais continuam abertas?"};
+ public static readonly string[] Questions={Lex.Key("Narrative.16"),Lex.Key("Narrative.17"),Lex.Key("Narrative.18"),Lex.Key("Narrative.19"),Lex.Key("Narrative.20"),Lex.Key("Narrative.21"),Lex.Key("Narrative.22"),Lex.Key("Narrative.23")};
  public static readonly string[] Tasks={
-  "Converse com os moradores e reúna os primeiros relatos.",
-  "Compare o que os moradores viram naquela noite.",
-  "Descubra quando o rádio perdeu o sinal.",
-  "Observe o rio e confira os relatos do trapiche.",
-  "Compare as datas dos papéis guardados ao norte.",
-  "Reconstitua o que se via da porta da capela.",
-  "Siga a trilha além das casas e confira suas anotações.",
-  "Reúna as fontes e escreva o relato final."
+  Lex.Key("Narrative.24"),
+  Lex.Key("Narrative.25"),
+  Lex.Key("Narrative.26"),
+  Lex.Key("Narrative.27"),
+  Lex.Key("Narrative.28"),
+  Lex.Key("Narrative.29"),
+  Lex.Key("Narrative.30"),
+  Lex.Key("Narrative.31")
  };
- public static readonly string[] Notes={"A travessia terminou. Meu trabalho começa com as pessoas, não com as manchetes.","Uma versão repetida não se torna uma confirmação. Preciso anotar de onde veio cada relato.","O primeiro registro está no caderno. Ainda não sei se as lembranças coincidem.","As conversas revelam diferenças importantes. Vou manter essas diferenças no relatório.","O sinal merece atenção, mas uma coincidência não explica sua origem.","Preciso comparar o que ouvi com o que pude observar.","O rio parece tranquilo. Os relatos descrevem outra coisa.","Já tenho material suficiente para procurar os arquivos da região norte.","Os documentos oferecem datas, não respostas definitivas.","Há lacunas entre os registros. Não vou preenchê-las com suposições.","A capela é mais um ponto de referência para os depoimentos.","O silêncio deste lugar não prova nenhuma hipótese.","A investigação agora ultrapassa os limites da vila.","Cada novo registro precisa de contexto antes de entrar no relatório.","É hora de separar observações, testemunhos e interpretações.","O relatório está quase pronto. Algumas perguntas continuarão abertas.","Terminei o relatório. O que não pude confirmar permanecerá registrado como dúvida."};
+ public static readonly string[] Notes={Lex.Key("Narrative.32"),Lex.Key("Narrative.33"),Lex.Key("Narrative.34"),Lex.Key("Narrative.35"),Lex.Key("Narrative.36"),Lex.Key("Narrative.37"),Lex.Key("Narrative.38"),Lex.Key("Narrative.39"),Lex.Key("Narrative.40"),Lex.Key("Narrative.41"),Lex.Key("Narrative.42"),Lex.Key("Narrative.43"),Lex.Key("Narrative.44"),Lex.Key("Narrative.45"),Lex.Key("Narrative.46"),Lex.Key("Narrative.47"),Lex.Key("Narrative.48")};
  Investigation11 main;
  Cinematic15 cinematic;
  int chapter=-1,count=-1;
@@ -88,7 +88,7 @@ public sealed class Narrative121:MonoBehaviour {
  }
  static GUIStyle Type(int size,Color ink,Font face=null){
   var style=RetroPrompt143.Style(size,ink);
-  if(face){style.font=face;style.fontStyle=FontStyle.Bold;}
+  if(face&&!Lex.Asian){style.font=face;style.fontStyle=FontStyle.Bold;}
   style.padding=new RectOffset(0,0,0,0);
   style.normal.textColor=style.hover.textColor=style.active.textColor=ink;
   style.alignment=TextAnchor.MiddleLeft;
@@ -100,21 +100,21 @@ public sealed class Narrative121:MonoBehaviour {
   float scale=Mathf.Clamp(Screen.height/825f,.9f,1.34f)*TextScale;
   float left=Mathf.Round(Screen.width*.035f);
   bool entry=note&&!pinned;
-  string cap=complete?"EPÍLOGO":entry?"CADERNO DE CAMPO":"CAPÍTULO  "+(chapter+1).ToString("00");
-  string title=complete?"O relato de Miguel":entry?"Registro "+count.ToString("00"):Chapters[chapter];
-  string body=complete?"Entreguei a matéria. Há perguntas que deixei em aberto.":pinned?main.Lead():
+  string cap=complete?Lex.Key("Cinematic.13"):entry?Lex.Key("Narrative.54"):Lex.Key("Narrative.55")+(chapter+1).ToString("00");
+  string title=complete?Lex.Key("Narrative.56"):entry?Lex.Key("Narrative.57")+count.ToString("00"):Chapters[chapter];
+  string body=complete?Lex.Key("Narrative.58"):pinned?main.Lead():
    entry?(main.Latest>=0?main.Reflection():Notes[Mathf.Clamp(count,0,Notes.Length-1)]):Tasks[chapter];
   string key=Label(entry||complete?Cmd.Book:Cmd.Goal);
-  string action=complete?"Ler o relato":entry?"Abrir caderno":pinned?"Ocultar destino":"Ver destino";
-  if(complete&&pinned){key=Label(Cmd.Goal);action="Ocultar destino";}
+  string action=complete?Lex.Key("Narrative.59"):entry?Lex.Key("Narrative.60"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
+  if(complete&&pinned){key=Label(Cmd.Goal);action=Lex.Key("Narrative.61");}
   var small=Type(Mathf.Max(13,Mathf.RoundToInt(15*scale)),Gold);
   var display=Type(Mathf.RoundToInt((entry?26:34)*scale),Ivory,headline);
   var copy=Type(Mathf.RoundToInt(18*scale),new(.916f,.897f,.791f));
   float max=Mathf.Min(Screen.width-left*2,444*scale);
-  float width=Mathf.Min(max,Mathf.Max(315*scale,Mathf.Max(display.CalcSize(new GUIContent(title)).x,copy.CalcSize(new GUIContent(body)).x)+6));
-  float header=small.lineHeight+3,th=display.CalcHeight(new GUIContent(title),width)+5;
-  float bh=copy.CalcHeight(new GUIContent(body),width)+4;
-  float badge=header+5,kw=Mathf.Max(38*scale,small.CalcSize(new GUIContent(key)).x+16);
+  float width=Mathf.Min(max,Mathf.Max(315*scale,Mathf.Max(display.CalcSize(Lex.Content(title)).x,copy.CalcSize(Lex.Content(body)).x)+6));
+  float header=small.lineHeight+3,th=display.CalcHeight(Lex.Content(title),width)+5;
+  float bh=copy.CalcHeight(Lex.Content(body),width)+4;
+  float badge=header+5,kw=Mathf.Max(38*scale,small.CalcSize(Lex.Content(key)).x+16);
   float info=pinned&&!complete?header+5:0;
   float h=header+th+bh+info+badge+18*scale;
   float y=Mathf.Max(9,Mathf.Round(Screen.height*.835f-h+(Reduced?0:10*(1-fade))));
@@ -128,12 +128,12 @@ public sealed class Narrative121:MonoBehaviour {
   }
   void Text(float x,float top,float w,float height,string value,GUIStyle style){
    GUI.color=new Color(1,1,1,fade);
-   GUI.Label(new Rect(Mathf.Round(x),Mathf.Round(top),w,height),value,style);
+   Lex.Label(new Rect(Mathf.Round(x),Mathf.Round(top),w,height),value,style);
    GUI.color=Color.white;
   }
   // Chapter marks resemble the short graduation lines on Miguel's radio dial.
   Text(left,y,width,header,cap,small);
-  float start=left+small.CalcSize(new GUIContent(cap)).x+15;
+  float start=left+small.CalcSize(Lex.Content(cap)).x+15;
   for(int i=0;i<8;i++){
    bool reached=i<=chapter;
    float mark=i==chapter?header*.67f:header*.33f;
@@ -143,7 +143,7 @@ public sealed class Narrative121:MonoBehaviour {
   Text(left,y,width,th,title,display);y+=th+3*scale;
   Text(left,y,width,bh,body,copy);y+=bh;
   if(info>0){
-   Text(left,y,width,info,count+" de "+main.Length+" registros   /   "+Objectives1201.Interviews+" entrevistas",small);
+   Text(left,y,width,info,count+Lex.Key("Narrative.63")+main.Length+Lex.Key("Narrative.64")+Objectives1201.Interviews+Lex.Key("Narrative.65"),small);
    y+=info;
   }
   y+=10*scale;

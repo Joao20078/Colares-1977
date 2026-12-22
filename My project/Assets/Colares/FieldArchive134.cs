@@ -3,16 +3,16 @@ using static Colares.Controls159;
 namespace Colares {
 [DisallowMultipleComponent]
 public sealed class FieldArchive134 : MonoBehaviour {
- static readonly string[] titles={"Margem do rio","Trilha da mata","Vila do norte","Capela secundária",
-  "Sulco na água","Som da picada","Fio da rua","Frestas da janela"};
- static readonly string[] notes={"O reflexo da luz parece mudar com a corrente. Preciso comparar este ponto com os relatos dos moradores.","A vegetação abafa os sons da vila. As observações feitas aqui devem registrar a direção e as condições do tempo.","Os relatos da vila do norte divergem em pequenos detalhes. Vale comparar os depoimentos antes de tirar conclusões.","O silêncio deste lugar contrasta com a movimentação da vila. Registro apenas o que pude observar.",
-  "Do trapiche, acompanhei um pedaço de casca. A água leva a casca, mas o reflexo caminha comigo. Preciso separar as duas coisas antes de descrever a faixa de luz.",
-  "Parei na entrada da picada e arrastei a sola uma vez. A mata devolveu o ruído mais curto. Não consegui repetir o segundo passo.",
-  "Da rua, a beirada de um telhado corta a linha dos lampiões. Dois passos para o lado e uma das chamas some. Isso não explica o fio acima das casas.",
-  "A distância entre as ripas coincide com a das faixas na parede. Encontrei o que deu forma ao clarão. De onde veio, ainda não sei."};
+ static readonly string[] titles={Lex.Key("FieldArchive.0"),Lex.Key("FieldArchive.1"),Lex.Key("FieldArchive.2"),Lex.Key("FieldArchive.3"),
+  Lex.Key("FieldArchive.4"),Lex.Key("FieldArchive.5"),Lex.Key("FieldArchive.6"),Lex.Key("FieldArchive.7")};
+ static readonly string[] notes={Lex.Key("FieldArchive.8"),Lex.Key("FieldArchive.9"),Lex.Key("FieldArchive.10"),Lex.Key("FieldArchive.11"),
+  Lex.Key("FieldArchive.12"),
+  Lex.Key("FieldArchive.13"),
+  Lex.Key("FieldArchive.14"),
+  Lex.Key("FieldArchive.15")};
  static readonly string[] leads={
-  "Conferir a corrente na ponta do trapiche.","Ouvir o eco na entrada da trilha, a leste da vila.",
-  "Comparar os lampiões do começo da rua.","Voltar à janela da primeira casa e medir as frestas."
+  Lex.Key("FieldArchive.16"),Lex.Key("FieldArchive.17"),
+  Lex.Key("FieldArchive.18"),Lex.Key("FieldArchive.19")
  };
  static readonly int[] witnesses={0,3,2,1};
  readonly Vector3[] sites={new Vector3(-48,0,-25),new Vector3(150,0,18),new Vector3(0,0,145),new Vector3(0,0,177),
@@ -34,7 +34,7 @@ public sealed class FieldArchive134 : MonoBehaviour {
   for(int i=0;i<leads.Length;i++){
    if(!Seen(i,signs)||i==3&&!home)continue;
    bool done=(mask&(1<<(4+i)))!=0;
-   GUILayout.Label(done?"Anotação em Campo • "+titles[4+i]:leads[i],style);
+   Lex.Line(done?Lex.Key("FieldArchive.21")+titles[4+i]:leads[i],style);
   }
  }
  internal void Restore()=>mask=PlayerPrefs.GetInt("colares.fieldarchive134",0);
@@ -68,12 +68,12 @@ public sealed class FieldArchive134 : MonoBehaviour {
    if((interviews&(1<<person))==0)continue;
    foreach(var actor in VillageResident10.ActiveResidents)
     if(Objectives1201.ResidentIndex(actor.residentName)==person)
-     GUILayout.Label(actor.residentName+"  /  “"+actor.testimony+"”",ink);
+     Lex.Line(actor.residentName+"  /  “"+actor.testimony+"”",ink);
   }
  }
  void OnGUI(){
   if(InteractionFocus120.Target()!=this||Notebook107.IsOpen)return;
-  int i=Nearby();if(i>=0)RetroPrompt143.Draw(Label(Cmd.Use),"Registrar observação • "+titles[i]);
+  int i=Nearby();if(i>=0)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("FieldArchive.22")+titles[i]);
  }
 }
 }

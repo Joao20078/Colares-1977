@@ -15,71 +15,71 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  int tideIndex=-1;
  string[] topics;
  static readonly string[] morning={
-  "Quando a maré vira, puxo o matapi. Quer ajudar? Segure pelo aro, que a tala machuca.",
-  "Estendi tudo cedo. Se chover de novo vou secar essa roupa na cozinha.",
-  "A pilha aqui vem de barco. Marquei numa caderneta a última vez que troquei as duas.",
-  "Vim abrir a capela. Antes de varrer, espero as andorinhas saírem da janela.",
-  "Dou a volta pelo lado seco. A pegada de ontem ainda está cheia d’água.",
-  "Estou somando o que cada família pediu. Se faltar sal, a gente divide o que veio.",
-  "Separei a farinha de dona Celina. Daqui a pouco ela passa com a lata vazia.",
-  "Volto pelo mesmo caminho e meço outra vez. Se der diferente, faço o risco a lápis."
+  Lex.Key("VillageDialogue.0"),
+  Lex.Key("VillageDialogue.1"),
+  Lex.Key("VillageDialogue.2"),
+  Lex.Key("VillageDialogue.3"),
+  Lex.Key("VillageDialogue.4"),
+  Lex.Key("VillageDialogue.5"),
+  Lex.Key("VillageDialogue.6"),
+  Lex.Key("VillageDialogue.7")
  };
  static readonly string[] dusk={
-  "É hora de limpar a rede. Se eu deixar pra amanhã, o nó endurece.",
-  "Já tirei o café. Vou recolher o pano antes do sereno.",
-  "É agora que a estação de Belém começa a pegar. Espere o assobio baixar.",
-  "Vou fechar as folhas da janela. Deixo a porta encostada até o último sair.",
-  "Está vendo aquela copa mais alta? Quando ela perde a cor, é hora de voltar.",
-  "Vou guardar a lista. Quem não pôde vir de dia bate lá em casa depois da janta.",
-  "Se escutar a corrente, sou eu fechando a venda. Ainda falta contar os pacotes.",
-  "Essa sombra já atravessou a minha marca. Amanhã recomeço daqui."
+  Lex.Key("VillageDialogue.8"),
+  Lex.Key("VillageDialogue.9"),
+  Lex.Key("VillageDialogue.10"),
+  Lex.Key("VillageDialogue.11"),
+  Lex.Key("VillageDialogue.12"),
+  Lex.Key("VillageDialogue.13"),
+  Lex.Key("VillageDialogue.14"),
+  Lex.Key("VillageDialogue.15")
  };
  static readonly string[] night={
-  "Fico no seco. Lá no meio a gente perde a conta de quantas luzes tem na margem.",
-  "Apago a luz da frente. Se alguém precisar, é só bater na madeira.",
-  "De noite o chiado muda quando viro a antena. Sem o relógio da estação não anoto a hora.",
-  "Guardei a chave. A lamparina que o senhor vê daqui é a da casa de trás.",
-  "Não atravesso a mata a essa hora. Escuto um galho e a cabeça já inventa o resto.",
-  "Caderno fechado. Hoje ainda quero escutar quem não quis falar na frente dos outros.",
-  "Fechei cedo. Deixei a conta dos fregueses debaixo da lata de bolachas.",
-  "À noite marco só a direção. Não dá pra medir distância de um ponto aceso."
+  Lex.Key("VillageDialogue.16"),
+  Lex.Key("VillageDialogue.17"),
+  Lex.Key("VillageDialogue.18"),
+  Lex.Key("VillageDialogue.19"),
+  Lex.Key("VillageDialogue.20"),
+  Lex.Key("VillageDialogue.21"),
+  Lex.Key("VillageDialogue.22"),
+  Lex.Key("VillageDialogue.23")
  };
  static readonly string[] shaken={
-  "Segurei a linha e esperei. Foi o silêncio que me fez olhar primeiro.",
-  "Senti o pano parar na minha mão. Escute... nem uma folha.",
-  "Não gire o botão. Quero ver se o ruído volta na mesma sintonia.",
-  "Deixe a porta aberta mais um pouco. Quero ouvir se o sino mexe de novo.",
-  "Olhe a ponta da árvore. Se ela andar também, é a vista da gente.",
-  "Um de cada vez, seu Miguel. Se todo mundo falar junto, amanhã vira uma história só.",
-  "Nem terminei de embrulhar a encomenda. O senhor ouviu alguma coisa lá fora?",
-  "Vou marcar daqui mesmo. Se eu sair do lugar, perco a direção."
+  Lex.Key("VillageDialogue.24"),
+  Lex.Key("VillageDialogue.25"),
+  Lex.Key("VillageDialogue.26"),
+  Lex.Key("VillageDialogue.27"),
+  Lex.Key("VillageDialogue.28"),
+  Lex.Key("VillageDialogue.29"),
+  Lex.Key("VillageDialogue.30"),
+  Lex.Key("VillageDialogue.31")
  };
  static string LastSound(VillageResident10 actor,int id){
   // First impressions, not proof or an extra step in the investigation.
   return (actor.RecentSignal,id) switch{
-   (28,0)=>"A linha afrouxou, seu Miguel. Olhei pra água e os círculos vinham de lá pra cá. Não puxei mais.",
-   (28,_)=>"Parecia um barco de longe. Mas cadê o motor?",
-   (29,4)=>"Pisei na folha seca e parei. O outro passo veio depois. O senhor ouviu de que lado?",
-   (29,7)=>"Marquei a direção daquele brilho. Quando ergui a vista, a marca já não servia.",
-   (29,_)=>"Estranhei a falta dos bichos. Foi isso que me fez olhar pra mata.",
-   (30,1)=>"Minha chama baixou. A do vizinho também. E a roupa continuou quietinha no varal.",
-   (30,2)=>"Ouvi uma nota fininha. Fui mexer no rádio e ele já estava desligado.",
-   (30,3)=>"Pensei que era o sino. Olhei pra torre e não vi ninguém.",
-   (30,6)=>"A sombra da banca mudou de lado. Nessa hora eu fechei a caixa.",
-   (30,_)=>"Veio uma claridade de cima. Só deu tempo de olhar a rua.",
-   (31,1)=>"Vi as frestas claras lá de fora. Quando fui chamar, já tinha escurecido.",
-   (31,2)=>"Ouvi as tábuas baterem e o rádio deu um estalo. Era o meu ou o da casa ao lado?",
-   (31,_)=>"Ouvi a janela bater duas vezes. Não deu pra saber de qual casa.",
+   (28,0)=>Lex.Key("VillageDialogue.32"),
+   (28,_)=>Lex.Key("VillageDialogue.33"),
+   (29,4)=>Lex.Key("VillageDialogue.34"),
+   (29,7)=>Lex.Key("VillageDialogue.35"),
+   (29,_)=>Lex.Key("VillageDialogue.36"),
+   (30,1)=>Lex.Key("VillageDialogue.37"),
+   (30,2)=>Lex.Key("VillageDialogue.38"),
+   (30,3)=>Lex.Key("VillageDialogue.39"),
+   (30,6)=>Lex.Key("VillageDialogue.40"),
+   (30,_)=>Lex.Key("VillageDialogue.41"),
+   (31,1)=>Lex.Key("VillageDialogue.42"),
+   (31,2)=>Lex.Key("VillageDialogue.43"),
+   (31,_)=>Lex.Key("VillageDialogue.44"),
    _=>null
   };
  }
  static string DayAnswer(VillageResident10 actor,int id){
-  if(id<0||id>=morning.Length)return "Ainda tenho serviço por aqui.";
+  if(id<0||id>=morning.Length)return Lex.Key("VillageDialogue.45");
   if(actor.Unease>.22f)return shaken[id];
   var archive=OptionalArchive68.Current;
-  if(archive&&id==2&&archive.Has(8))return "A conta é minha. Risquei a hora porque o relógio parou. As pilhas eram novas, isso eu garanto.";
-  if(archive&&id==0&&archive.Has(9))return "Fui buscar a corda depois da cheia. Quem riscou o papel não fui eu.";
-  if(archive&&id==1&&archive.Has(10))return "Anotei a estação pro Raimundo. A terceira xícara voltou cheia. Ninguém ficou pro café.";
+  if(archive&&id==2&&archive.Has(8))return Lex.Key("VillageDialogue.46");
+  if(archive&&id==0&&archive.Has(9))return Lex.Key("VillageDialogue.47");
+  if(archive&&id==1&&archive.Has(10))return Lex.Key("VillageDialogue.48");
   return (actor.AfterDark?night:actor.AtDusk?dusk:morning)[id];
  }
  // Small, optional exchanges. Neither a choice nor a replay records an interview.
@@ -91,46 +91,46 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   }
  }
  static readonly TaskTalk[] trade={
-  new("Me ensina a sentir a puxada?", "Repare na ponta da vara, seu Miguel. Deu um toque só. E agora?",
-   "Puxo a linha.","Espero o segundo toque.",
-   "Devagar, senão o senhor pesca é o meu chapéu. Às vezes é folha que bate na linha.",
-   "Isso. O segundo é mais fundo. Foi assim que meu pai me ensinou, sem dizer palavra.",
-   "Quer tentar outra vez? A vara mexeu de leve.",AmbientSound130.Cue.Splash),
-  new("Posso ajudar com a roupa?", "Pegue a outra ponta do pano. Eu torço pra cá. O senhor faz como?",
-   "Torço pro outro lado.","Estico o pano.",
-   "Assim mesmo. Olhe a água que ainda tinha! Agora dá tempo de secar antes do sereno.",
-   "Assim abre a costura. Torça pro outro lado. Esse pano era um vestido meu.",
-   "Olhe que ainda tem outra bacia. Vamos de novo?",AmbientSound130.Cue.Leaves),
-  new("Deixa eu ajudar na sintonia?", "Aqui, entre o assobio e o chiado. A voz vem baixinha. O que o senhor faria?",
-   "Mexeria mais um pouco no botão.","Tiraria a mão da antena.",
-   "Passou da estação. Volte só a largura de um fio de cabelo. Ouviu? Agora pegou.",
-   "Sumiu, viu? Aqui em casa eu é que sirvo de antena. Não bote isso no jornal.",
-   "A estação fugiu de novo. Onde o senhor mexeria agora?",AmbientSound130.Cue.Tuning),
-  new("Por que separou essa conta do terço?", "Estou procurando uma conta solta. No escuro dá pra achar. Quer saber como?",
-   "Pelo barulho?","Pelo espaço entre os nós?",
-   "Escute. Essa de madeira bate diferente. Foi minha irmã que pôs no lugar da que perdi.",
-   "Acertou. Onde o fio cedeu, cabe a unha. Vou refazer o nó antes de abrir a capela.",
-   "Lembra da conta que troquei? Ainda acho sem olhar.",AmbientSound130.Cue.Wood),
-  new("Como se lê uma trilha?", "Olhe este ramo. A folha está molhada de um lado só. O que o senhor procuraria no chão?",
-   "Uma pegada no barro.","Outra folha virada.",
-   "Na areia da ponte, talvez. Aqui a chuva apaga até rastro de boi. Eu olho mais alto.",
-   "Já está pegando o jeito. Um ramo só pode ser vento. Uma fileira vale a caminhada.",
-   "Vamos ver se o senhor ainda lê a mata. O que procuraria depois desse ramo?",AmbientSound130.Cue.Leaves),
-  new("Quer ajuda com a lista?", "Duas famílias pediram sal. Na venda sobrou um pacote. Como anoto isso aqui?",
-   "Um pacote pra quem pediu primeiro.","Meio pacote pra cada casa.",
-   "Já fiz isso uma vez. Passei a tarde levando recado de uma casa à outra. Hoje vou dividir.",
-   "Então escreva os dois nomes. Não quero ouvir depois que deixei alguém de fora.",
-   "Vamos conferir a conta do sal de novo?",AmbientSound130.Cue.Paper),
-  new("Como amarro essa encomenda?", "Vai de canoa até a outra margem. O papel já está dobrado. Onde passo o barbante?",
-   "Cruzo por baixo.","Dou duas voltas na largura.",
-   "Bem no meio. Agora dá pra segurar por cima, até com a mão molhada.",
-   "Se escorregar, lá se vai o café. Passe uma por baixo e deixe uma alça aqui.",
-   "Chegou outra encomenda pra canoa. Lembra do barbante?",AmbientSound130.Cue.Paper),
-  new("Posso conferir a bússola?", "A agulha não para. Minha pasta está no chão, bem aqui. O que mudamos primeiro?",
-   "Afastamos a pasta.","Viramos a caixa da bússola.",
-   "Era o fecho de ferro. Vou riscar essa medida. Ainda bem que o senhor ficou pra conferir.",
-   "A caixa gira, o desvio fica. Agora afaste a pasta. Viu por que eu meço duas vezes?",
-   "Quero repetir a leitura antes de anotar. Por onde a gente começa?",AmbientSound130.Cue.Switch)
+  new(Lex.Key("VillageDialogue.49"), Lex.Key("VillageDialogue.50"),
+   Lex.Key("VillageDialogue.51"),Lex.Key("VillageDialogue.52"),
+   Lex.Key("VillageDialogue.53"),
+   Lex.Key("VillageDialogue.54"),
+   Lex.Key("VillageDialogue.55"),AmbientSound130.Cue.Splash),
+  new(Lex.Key("VillageDialogue.56"), Lex.Key("VillageDialogue.57"),
+   Lex.Key("VillageDialogue.58"),Lex.Key("VillageDialogue.59"),
+   Lex.Key("VillageDialogue.60"),
+   Lex.Key("VillageDialogue.61"),
+   Lex.Key("VillageDialogue.62"),AmbientSound130.Cue.Leaves),
+  new(Lex.Key("VillageDialogue.63"), Lex.Key("VillageDialogue.64"),
+   Lex.Key("VillageDialogue.65"),Lex.Key("VillageDialogue.66"),
+   Lex.Key("VillageDialogue.67"),
+   Lex.Key("VillageDialogue.68"),
+   Lex.Key("VillageDialogue.69"),AmbientSound130.Cue.Tuning),
+  new(Lex.Key("VillageDialogue.70"), Lex.Key("VillageDialogue.71"),
+   Lex.Key("VillageDialogue.72"),Lex.Key("VillageDialogue.73"),
+   Lex.Key("VillageDialogue.74"),
+   Lex.Key("VillageDialogue.75"),
+   Lex.Key("VillageDialogue.76"),AmbientSound130.Cue.Wood),
+  new(Lex.Key("VillageDialogue.77"), Lex.Key("VillageDialogue.78"),
+   Lex.Key("VillageDialogue.79"),Lex.Key("VillageDialogue.80"),
+   Lex.Key("VillageDialogue.81"),
+   Lex.Key("VillageDialogue.82"),
+   Lex.Key("VillageDialogue.83"),AmbientSound130.Cue.Leaves),
+  new(Lex.Key("VillageDialogue.84"), Lex.Key("VillageDialogue.85"),
+   Lex.Key("VillageDialogue.86"),Lex.Key("VillageDialogue.87"),
+   Lex.Key("VillageDialogue.88"),
+   Lex.Key("VillageDialogue.89"),
+   Lex.Key("VillageDialogue.90"),AmbientSound130.Cue.Paper),
+  new(Lex.Key("VillageDialogue.91"), Lex.Key("VillageDialogue.92"),
+   Lex.Key("VillageDialogue.93"),Lex.Key("VillageDialogue.94"),
+   Lex.Key("VillageDialogue.95"),
+   Lex.Key("VillageDialogue.96"),
+   Lex.Key("VillageDialogue.97"),AmbientSound130.Cue.Paper),
+  new(Lex.Key("VillageDialogue.98"), Lex.Key("VillageDialogue.99"),
+   Lex.Key("VillageDialogue.100"),Lex.Key("VillageDialogue.101"),
+   Lex.Key("VillageDialogue.102"),
+   Lex.Key("VillageDialogue.103"),
+   Lex.Key("VillageDialogue.104"),AmbientSound130.Cue.Switch)
  };
  static bool showing;
  public static bool Showing(VillageResident10 actor)=>showing&&actor&&Speaking==actor;
@@ -143,7 +143,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   showing=trying=true;
   normalVisits=visitedTopics;
   offer=Speaking.SharedWork?job.again:job.offer;
-  topics=new[]{job.a,job.b,"Deixo para outra hora."};
+  topics=new[]{job.a,job.b,Lex.Key("VillageDialogue.105")};
   choice=0;choosing=true;visitedTopics=0;
   soundAt=Time.time+.54f;
  }
@@ -161,7 +161,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   extraQuestion=residentId>=0&&residentId<notes.Length&&
    (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
    (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
-  var prompts=new System.Collections.Generic.List<string>(7){question,followup,"Pode me contar mais um detalhe?"};
+  var prompts=new System.Collections.Generic.List<string>(7){question,followup,Lex.Key("VillageDialogue.106")};
   if(extraQuestion)prompts.Add(notes[residentId].prompt);
   string tide=TideCase160.Question(residentId);
   tideIndex=tide==null?-1:prompts.Count;
@@ -170,8 +170,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    if(TideCase160.Heard(residentId))visitedTopics|=1<<tideIndex;
   }
   if(residentId>=0&&residentId<trade.Length)prompts.Add(trade[residentId].ask);
-  prompts.Add("Como está o movimento por aqui?");
-  prompts.Add("Até logo.");
+  prompts.Add(Lex.Key("VillageDialogue.107"));
+  prompts.Add(Lex.Key("VillageDialogue.108"));
   topics=prompts.ToArray();
   if(extraQuestion&&Objectives1201.Annotated(residentId))visitedTopics|=1<<3;
   choosing=true;
@@ -199,78 +199,78 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  public static int ClosedFrame {get;private set;}=-1;
  void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=showing=trying=false;}
  void OnDisable(){Close();}
- string question="O que você viu?",followup,followupAnswer;
+ string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
  heard=null;showing=trying=recordTide=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
- followup="O que ainda não sabemos?";followupAnswer="Não tenho certeza. Registre apenas o que foi observado.";
+ followup=Lex.Key("VillageDialogue.110");followupAnswer=Lex.Key("VillageDialogue.111");
  var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=PlayerPrefs.GetInt(key,0)>0;visitedTopics=0;
- string intro="Boa noite. O que deseja saber?",detail="É tudo o que consigo lembrar.",later="Continue anotando os relatos.";
- question="O que você viu?";
+ string intro=Lex.Key("VillageDialogue.112"),detail=Lex.Key("VillageDialogue.113"),later=Lex.Key("VillageDialogue.114");
+ question=Lex.Key("VillageDialogue.109");
  switch(n.residentName){
  case "Joana Sales":
-  intro="Se é pelo sal, só chega quinta. O senhor é o moço do jornal?";
-  question="A venda estava aberta?";
-  detail="Eu estava baixando a porta. Conheço o barulho da corrente do cais. Aquilo era mais fino.";
-  followup="Quem estava com a senhora?";
-  followupAnswer="Ninguém. Ouvi depois que Bento ainda estava na beira. Mas ele me falou de luz, não de barulho.";
-  later="Tem a hora da última entrega anotada a lápis no embrulho. Só não sei se meu relógio estava certo.";break;
+  intro=Lex.Key("VillageDialogue.116");
+  question=Lex.Key("VillageDialogue.117");
+  detail=Lex.Key("VillageDialogue.118");
+  followup=Lex.Key("VillageDialogue.119");
+  followupAnswer=Lex.Key("VillageDialogue.120");
+  later=Lex.Key("VillageDialogue.121");break;
  case "Nilo Pires":
-  intro="Segure aqui a ponta do barbante. Quero marcar a direção sem depender da memória.";
-  question="O que está medindo?";
-  detail="Do caminho dava pra ver um ponto entre duas copas. Dei três passos e sumiu. Pode ter sido só o ângulo.";
-  followup="E a bússola?";
-  followupAnswer="O fecho da minha pasta tem ferro. Quando tirei a pasta de perto, a agulha sossegou.";
-  later="Se a gente começar pela resposta, seu Miguel, até sombra vira prova.";break;
- case "Seu Bento":intro="Veio no barco de Belém? Me ajude a dobrar essa rede enquanto a gente conversa.";question="Como era a luz?";followup="Havia outras embarcações?";followupAnswer="Vi uma canoa antes de escurecer, mas não sei se havia alguém no rio quando o brilho apareceu.";detail="Não ouvi motor nenhum. A luz parecia parar sobre a água.";later="Celina também anda preocupada. Procure por ela.";break;
- case "Dona Celina":intro="Aceita um café, seu Miguel? O pessoal já se recolheu.";question="O que mudou nas noites?";followup="Você viu a luz pessoalmente?";followupAnswer="Da minha janela vi um clarão. O restante ouvi dos vizinhos.";detail="As pessoas fecham as janelas mais cedo. Ninguém sabe o que pensar.";later="Não confunda o que ouviu com o que conseguiu observar.";break;
- case "Raimundo":intro="Chegue mais perto. Escute o que acontece quando eu giro o botão.";question="Quando perdeu o sinal?";followup="Pode ter sido a tempestade?";followupAnswer="Pode. O aparelho já falhava em noites de chuva. Não consegui verificar a causa.";detail="A estática começou de repente. Depois a transmissão voltou.";later="Compare os horários dos relatos com os seus registros.";break;
- case "Luzia":intro="Vou levar a chave da capela de volta. O senhor vai por ali?";question="O que aconteceu na capela?";followup="Alguém mais estava lá?";followupAnswer="Havia gente na rua, mas não sei quem percebeu o mesmo silêncio.";detail="Não sei se foi a luz ou apenas a tempestade. Não quero inventar uma resposta.";later="Talvez os documentos antigos ajudem.";break;
- case "Antonio":case "Antônio":intro="Se for seguir a trilha, passe a ponte antes de escurecer.";question="O que havia entre as árvores?";followup="Era a mesma luz que Bento viu?";followupAnswer="Não posso afirmar. Eu estava longe do cais e as árvores escondiam parte do brilho.";detail="Foi um brilho distante. Não consegui distinguir sua forma.";later="O que vi não prova que era a mesma luz do rio.";break;
- case "Francisca":intro="Vai levar isso tudo pro jornal? Tem gente aqui com medo de dar o nome.";question="Em quais relatos posso confiar?";followup="Como devo organizar o relatório?";followupAnswer="Separe testemunhos diretos, rumores e suas próprias observações. Deixe as dúvidas registradas.";detail="Bento fala do rio, Antônio da floresta. Não trate os dois relatos como se fossem iguais.";later="Escreva também aquilo que ainda não sabe.";break;
+  intro=Lex.Key("VillageDialogue.123");
+  question=Lex.Key("VillageDialogue.124");
+  detail=Lex.Key("VillageDialogue.125");
+  followup=Lex.Key("VillageDialogue.126");
+  followupAnswer=Lex.Key("VillageDialogue.127");
+  later=Lex.Key("VillageDialogue.128");break;
+ case "Seu Bento":intro=Lex.Key("VillageDialogue.130");question=Lex.Key("VillageDialogue.131");followup=Lex.Key("VillageDialogue.132");followupAnswer=Lex.Key("VillageDialogue.133");detail=Lex.Key("VillageDialogue.134");later=Lex.Key("VillageDialogue.135");break;
+ case "Dona Celina":intro=Lex.Key("VillageDialogue.137");question=Lex.Key("VillageDialogue.138");followup=Lex.Key("VillageDialogue.139");followupAnswer=Lex.Key("VillageDialogue.140");detail=Lex.Key("VillageDialogue.141");later=Lex.Key("VillageDialogue.142");break;
+ case "Raimundo":intro=Lex.Key("VillageDialogue.144");question=Lex.Key("VillageDialogue.145");followup=Lex.Key("VillageDialogue.146");followupAnswer=Lex.Key("VillageDialogue.147");detail=Lex.Key("VillageDialogue.148");later=Lex.Key("VillageDialogue.149");break;
+ case "Luzia":intro=Lex.Key("VillageDialogue.151");question=Lex.Key("VillageDialogue.152");followup=Lex.Key("VillageDialogue.153");followupAnswer=Lex.Key("VillageDialogue.154");detail=Lex.Key("VillageDialogue.155");later=Lex.Key("VillageDialogue.156");break;
+ case "Antonio":case "Antônio":intro=Lex.Key("VillageDialogue.159");question=Lex.Key("VillageDialogue.160");followup=Lex.Key("VillageDialogue.161");followupAnswer=Lex.Key("VillageDialogue.162");detail=Lex.Key("VillageDialogue.163");later=Lex.Key("VillageDialogue.164");break;
+ case "Francisca":intro=Lex.Key("VillageDialogue.166");question=Lex.Key("VillageDialogue.167");followup=Lex.Key("VillageDialogue.168");followupAnswer=Lex.Key("VillageDialogue.169");detail=Lex.Key("VillageDialogue.170");later=Lex.Key("VillageDialogue.171");break;
  }
  if(progress>=8){
   int id=Objectives1201.ResidentIndex(n.residentName);
-  string[] after={"Apaguei a lamparina pra enxergar melhor. Mesmo assim, vi o reflexo na água.",
-   "A janela estava fechada. Pode ter sido o vidro que fez a luz parecer duas.",
-   "Deixei o rádio desligado. Agora escuto até a chuva na casa do vizinho.",
-   "Levei o livro de volta à capela. Olhe a data e a letra de quem escreveu.",
-   "Lá da ponte eu só via as copas. Quem viu o rio foi o Bento.",
-   "Se for publicar, escreva que fui eu quem ouviu. Ver, eu não vi."};
+  string[] after={Lex.Key("VillageDialogue.172"),
+   Lex.Key("VillageDialogue.173"),
+   Lex.Key("VillageDialogue.174"),
+   Lex.Key("VillageDialogue.175"),
+   Lex.Key("VillageDialogue.176"),
+   Lex.Key("VillageDialogue.177")};
   if(id>=0&&id<after.Length)later=after[id];
  }
  contextAnswer=later;
  switch(n.residentName){
- case "Seu Bento":contextAnswer=progress>=8?"Os papéis do distrito norte podem ter horários diferentes dos meus. Eu não tinha relógio comigo naquela noite.":"Eu estava recolhendo a rede. Não consegui medir quanto tempo durou o brilho.";break;
- case "Dona Celina":contextAnswer=progress>=8?"Alguns vizinhos mudaram a história depois de conversar entre si. Pergunte o que cada um viu antes disso.":"Minha janela dá para a rua, não para o rio. Não posso confirmar o relato de Bento.";break;
- case "Raimundo":contextAnswer=progress>=8?"Se os registros mencionam interferência, compare com os dias de chuva. Meu aparelho não era novo.":"A transmissão voltou sem que eu mexesse no seletor.";break;
- case "Luzia":contextAnswer=progress>=8?"Os documentos da capela não explicam tudo. Talvez ajudem a estabelecer a data.":"Eu me lembro da chuva no telhado. O restante é difícil precisar.";break;
- case "Antonio":case "Antônio":contextAnswer=progress>=8?"Na trilha mais distante, a copa das árvores esconde quase todo o céu. Não pude acompanhar a direção do brilho.":"Eu estava voltando para casa. Não fui atrás do clarão.";break;
- case "Francisca":contextAnswer=progress>=8?"Seu relatório pode reconhecer que há relatos incompatíveis. Não precisa escolher uma explicação sem provas.":"Anote também as condições de visibilidade de cada testemunha.";break;
+ case "Seu Bento":contextAnswer=progress>=8?Lex.Key("VillageDialogue.178"):Lex.Key("VillageDialogue.179");break;
+ case "Dona Celina":contextAnswer=progress>=8?Lex.Key("VillageDialogue.180"):Lex.Key("VillageDialogue.181");break;
+ case "Raimundo":contextAnswer=progress>=8?Lex.Key("VillageDialogue.182"):Lex.Key("VillageDialogue.183");break;
+ case "Luzia":contextAnswer=progress>=8?Lex.Key("VillageDialogue.184"):Lex.Key("VillageDialogue.185");break;
+ case "Antonio":case "Antônio":contextAnswer=progress>=8?Lex.Key("VillageDialogue.186"):Lex.Key("VillageDialogue.187");break;
+ case "Francisca":contextAnswer=progress>=8?Lex.Key("VillageDialogue.188"):Lex.Key("VillageDialogue.189");break;
  }
- if(progress<2&&n.residentName=="Dona Celina")intro="Tire a poeira da viagem, seu Miguel. O café acabou de coar.";
- if(progress>3&&Objectives1201.ResidentIndex(n.residentName)==4)intro="Depois que escurece, até quem conhece o caminho erra a volta.";
+ if(progress<2&&n.residentName=="Dona Celina")intro=Lex.Key("VillageDialogue.190");
+ if(progress>3&&Objectives1201.ResidentIndex(n.residentName)==4)intro=Lex.Key("VillageDialogue.191");
  book=inv;
  if(returningVisit&&residentId>=0&&residentId<Objectives1201.Margins.Length)
   intro=Objectives1201.Margins[residentId].greeting;
  if(n.residentName=="Dona Celina"){
   bool window=(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0;
-  detail=window?"Passou pela sua janela também? Pois eu só ouvi o chiado do rádio. Quando olhei, já tinha passado.":"Fique junto da janela da frente um instante. Antes da luz, até a cigarra se cala.";
+  detail=window?Lex.Key("VillageDialogue.192"):Lex.Key("VillageDialogue.193");
  }else if(n.residentName=="Seu Bento"&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
-  detail="O senhor viu o risco na água? Eu vi também. Mas daqui da beira, até lamparina de canoa engana.";
+  detail=Lex.Key("VillageDialogue.194");
  int witnessed=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
  if(n.residentName=="Seu Bento")
-  contextAnswer=(witnessed&64)!=0?"Quando a canoa vira, a lamparina da beira também parece correr. O senhor reparou se as árvores mudaram de lugar?":"Lá na ponta do trapiche tem uma canoa amarrada. Dê uma volta e olhe a vila de lá. A distância engana.";
+  contextAnswer=(witnessed&64)!=0?Lex.Key("VillageDialogue.195"):Lex.Key("VillageDialogue.196");
  if(n.residentName=="Raimundo"&&(witnessed&32)!=0)
-  contextAnswer="O chiado veio primeiro. Depois vi o vidro claro, mas pode ter sido reflexo da minha lamparina.";
+  contextAnswer=Lex.Key("VillageDialogue.197");
  if(n.residentName=="Luzia"&&(witnessed&10)!=0)
-  contextAnswer="A luz sumia atrás dos troncos. Na clareira eu esperava ver mais, mas ali não vi nada.";
+  contextAnswer=Lex.Key("VillageDialogue.198");
  if(n.Unease>.42f)intro=LastSound(n,residentId)??shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
  else if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
-  "Fique onde está. Daí o senhor vê se ele passa por trás ou pela frente dos galhos?":
-  "Espere um pouco... O senhor também viu aquilo mudar de lugar?";
+  Lex.Key("VillageDialogue.199"):
+  Lex.Key("VillageDialogue.200");
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 
@@ -338,11 +338,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
     var caption=RetroPrompt143.Style(Mathf.Clamp(Screen.height/45,14,22),new Color(.96f,.89f,.71f));
     caption.alignment=TextAnchor.MiddleCenter;caption.wordWrap=true;
     float w=Mathf.Min(650,Screen.width*.84f);
-    float captionHeight=caption.CalcHeight(new GUIContent(heard),w-18)+12;
+    float captionHeight=caption.CalcHeight(Lex.Content(heard),w-18)+12;
     var r=new Rect((Screen.width-w)*.5f,Screen.height*.77f-captionHeight,w,captionHeight);
-    RetroPrompt143.Ink(r,new(.023f,.041f,.037f,.84f));GUI.Label(r,heard,caption);
+    RetroPrompt143.Ink(r,new(.023f,.041f,.037f,.84f));Lex.Label(r,heard,caption);
    }
-   if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw(Label(Cmd.Use),"Conversar com "+nearest.residentName);
+   if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("VillageDialogue.201")+nearest.residentName);
    return;
   }
   if(lines==null||lines.Length==0)return;
@@ -354,7 +354,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   var small=RetroPrompt143.Style(Mathf.RoundToInt(size*.8f),amber);small.alignment=TextAnchor.MiddleLeft;
   string text=trying?offer:mainLines[0];
   if(!choosing)text=lines[Mathf.Clamp(page,0,lines.Length-1)];
-  float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(new GUIContent(body),width-48)+8);
+  float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(Lex.Content(body),width-48)+8);
   float h=Measure(text),rows=0;
   float header=size+12,foot=size+10;
   int top=0,end=choosing?topics.Length:0;
@@ -371,24 +371,24 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   float y=Mathf.Max(4,Screen.height*.93f-height);
   RetroPrompt143.Ink(new Rect(x,y,width,height),new(.025f,.045f,.043f,.94f));
   RetroPrompt143.Ink(new Rect(x,y,3,height),new(.71f,.47f,.24f));
-  GUI.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
+  Lex.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
   if(choosing&&(top>0||end<topics.Length)){
    var info=(choice+1)+" / "+topics.Length;
-   GUI.Label(new Rect(x+width-87,y,77,header),info,small);
+   Lex.Label(new Rect(x+width-87,y,77,header),info,small);
   }
   y+=header;
-  GUI.Label(new Rect(x+16,y,width-32,h),text,st);
+  Lex.Label(new Rect(x+16,y,width-32,h),text,st);
   y+=h+4;
   if(choosing)for(int j=top;j<end;j++){
    bool current=j==choice,read=(visitedTopics&(1<<j))!=0;
    float rh=Measure(topics[j]);
    if(current)RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
    st.normal.textColor=current?amber:read?faded:paper;
-   GUI.Label(new Rect(x+17,y,21,rh),current?">":read?"·":"",st);
-   GUI.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
+   Lex.Label(new Rect(x+17,y,21,rh),current?">":read?"·":"",st);
+   Lex.Label(new Rect(x+37,y,width-48,rh),topics[j],st);
    y+=rh+2;
   }
-  GUI.Label(new Rect(x+16,y,width-32,foot),choosing?Label(Cmd.Up)+" "+Label(Cmd.Down)+"   Escolher     "+Label(Cmd.Use)+"   Confirmar     "+Label(Cmd.Close)+"   Sair":Label(Cmd.Use)+"   Continuar     "+Label(Cmd.Close)+"   Sair",small);
+  Lex.Label(new Rect(x+16,y,width-32,foot),choosing?Label(Cmd.Up)+" "+Label(Cmd.Down)+Lex.Key("VillageDialogue.202")+Label(Cmd.Use)+Lex.Key("VillageDialogue.203")+Label(Cmd.Close)+Lex.Key("VillageDialogue.204"):Label(Cmd.Use)+Lex.Key("VillageDialogue.205")+Label(Cmd.Close)+Lex.Key("VillageDialogue.204"),small);
   GUI.depth=depth;
  }
 }

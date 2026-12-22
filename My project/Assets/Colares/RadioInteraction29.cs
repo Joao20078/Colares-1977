@@ -24,6 +24,6 @@ public sealed class RadioInteraction29:MonoBehaviour {
  }
  RadioBroadcast29[] radios;
  void Start(){radios=FindObjectsByType<RadioBroadcast29>(FindObjectsSortMode.None);}
- void OnGUI(){if(InteractionFocus120.Target()==this&&nearby)RetroPrompt143.Draw(Label(Cmd.Use),nearby.Powered?"Desligar rádio   ["+Label(Cmd.Tune)+"] Sintonizar":"Ligar rádio");}
+ void OnGUI(){if(InteractionFocus120.Target()==this&&nearby)RetroPrompt143.Draw(Label(Cmd.Use),nearby.Powered?Lex.Key("RadioInteraction.0")+Label(Cmd.Tune)+Lex.Key("RadioInteraction.1"):Lex.Key("RadioInteraction.2"));}
 }
 }

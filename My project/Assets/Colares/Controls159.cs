@@ -10,12 +10,12 @@ namespace Colares {
  // independent of generated Input System GUIDs and the campaign save.
  public static class Controls159 {
   static readonly (string title,Key key)[] defaults={
-   ("Avançar",Key.W),("Esquerda",Key.A),("Recuar",Key.S),("Direita",Key.D),
-   ("Correr para a frente",Key.LeftShift),("Interagir / conversar",Key.E),("Lanterna",Key.F),
-   ("Inventário",Key.I),("Caderno e fotos",Key.Tab),("Mapa de locais",Key.M),("Câmera",Key.P),
-   ("Sintonizar rádio",Key.T),("Objetivo",Key.F7),("Avançar cena",Key.Space),("Desempenho",Key.F10),
-   ("Voltar / pausa",Key.Escape),("Confirmar",Key.Enter),("Acima",Key.UpArrow),("Abaixo",Key.DownArrow),
-   ("Anterior",Key.LeftArrow),("Seguinte",Key.RightArrow)
+   (Lex.Key("Controls.0"),Key.W),(Lex.Key("Controls.1"),Key.A),(Lex.Key("Controls.2"),Key.S),(Lex.Key("Controls.3"),Key.D),
+   (Lex.Key("Controls.4"),Key.LeftShift),(Lex.Key("Controls.5"),Key.E),(Lex.Key("Controls.6"),Key.F),
+   (Lex.Key("Controls.7"),Key.I),(Lex.Key("Controls.8"),Key.Tab),(Lex.Key("Controls.9"),Key.M),(Lex.Key("Controls.10"),Key.P),
+   (Lex.Key("Controls.11"),Key.T),(Lex.Key("Controls.12"),Key.F7),(Lex.Key("Controls.13"),Key.Space),(Lex.Key("Controls.14"),Key.F10),
+   (Lex.Key("Controls.15"),Key.Escape),(Lex.Key("Controls.16"),Key.Enter),(Lex.Key("Controls.17"),Key.UpArrow),(Lex.Key("Controls.18"),Key.DownArrow),
+   (Lex.Key("Controls.19"),Key.LeftArrow),(Lex.Key("Controls.20"),Key.RightArrow)
   };
   public const int Editable=(int)Cmd.Close;
   const string Prefix="Colares.Binding.";
@@ -37,8 +37,8 @@ namespace Colares {
   static string PathFor(Key key)=>"<Keyboard>/"+(Keyboard.current?[key]?.name??key.ToString());
   public static string Title(Cmd cmd)=>defaults[(int)cmd].title;
   static string Format(Key k)=>k switch {
-   Key.LeftShift=>"Shift esq.", Key.RightShift=>"Shift dir.",Key.Space=>"Espaço", Key.Escape=>"Esc",
-   Key.LeftCtrl=>"Ctrl esq.",Key.RightCtrl=>"Ctrl dir.",Key.UpArrow=>"↑",Key.DownArrow=>"↓",Key.LeftArrow=>"←",Key.RightArrow=>"→",
+   Key.LeftShift=>Lex.Key("Controls.21"), Key.RightShift=>Lex.Key("Controls.22"),Key.Space=>Lex.Key("Controls.23"), Key.Escape=>"Esc",
+   Key.LeftCtrl=>Lex.Key("Controls.25"),Key.RightCtrl=>Lex.Key("Controls.26"),Key.UpArrow=>"↑",Key.DownArrow=>"↓",Key.LeftArrow=>"←",Key.RightArrow=>"→",
    _=>Keyboard.current?[k]?.displayName?.ToUpperInvariant()??k.ToString()
   };
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -60,7 +60,7 @@ namespace Colares {
    }
    actions[(int)Cmd.Shutter]=map.AddAction("Shutter",InputActionType.Button,"<Mouse>/leftButton");
    actions[(int)Cmd.Look]=map.AddAction("Look",InputActionType.Value,"<Mouse>/delta");
-   labels[(int)Cmd.Shutter]="Clique esquerdo";labels[(int)Cmd.Look]="Mouse";
+   labels[(int)Cmd.Shutter]=Lex.Key("Controls.30");labels[(int)Cmd.Look]=Lex.Key("Controls.31");
    for(int i=0;i<keys.Length;i++){
     if(!valid)keys[i]=defaults[i].key;
     if(keys[i]!=defaults[i].key)actions[i].ApplyBindingOverride(0,PathFor(keys[i]));
@@ -92,9 +92,25 @@ namespace Colares {
    Listening=(int)cmd;Feedback="";muted=Time.frameCount;
   }
   public static void Cancel(){Listening=-1;Feedback="";}
+  static bool staging;
+  internal static void Stage(){staging=true;}
+  internal static void Commit(bool save){
+   if(!staging)return;
+   staging=false;
+   if(save)for(int i=0;i<Editable;i++)PlayerPrefs.SetInt(Prefix+(Cmd)i,(int)keys[i]);
+   Reload();muted=Time.frameCount;
+  }
   public static void Reset(){
+   if(staging){
+    for(int i=0;i<Editable;i++){
+     keys[i]=defaults[i].key;
+     labels[i]=Format(keys[i]);
+     actions[i].RemoveBindingOverride(0);
+    }
+    muted=Time.frameCount;Feedback=Lex.T("Controls.32");return;
+   }
    for(int i=0;i<Editable;i++)PlayerPrefs.DeleteKey(Prefix+(Cmd)i);
-   PlayerPrefs.Save();Reload();muted=Time.frameCount;Feedback="Controles padrão restaurados.";
+   PlayerPrefs.Save();Reload();muted=Time.frameCount;Feedback=Lex.T("Controls.32");
   }
   // Raw events are used only to choose a new binding. No gameplay action sees that press.
   public static void Listen(){
@@ -105,14 +121,13 @@ namespace Colares {
    foreach(var button in kb.allKeys){
     if(!button.wasPressedThisFrame)continue;
     Key k=button.keyCode;
-    if(!Allowed(k)){Feedback="Tecla reservada pelo sistema.";return;}
+    if(!Allowed(k)){Feedback=Lex.T("Controls.33");return;}
     int owner=Array.IndexOf(keys,k);
-    if(!Available((Cmd)Listening,k)){Feedback=Format(k)+" já está em uso • "+defaults[owner].title;return;}
+    if(!Available((Cmd)Listening,k)){Feedback=Format(k)+Lex.T("Controls.34")+defaults[owner].title;return;}
     int i=Listening;
     actions[i].ApplyBindingOverride(0,PathFor(k));
     keys[i]=k;labels[i]=Format(k);
-    PlayerPrefs.SetInt(Prefix+(Cmd)i,(int)k);
-    PlayerPrefs.Save();
+    if(!staging){PlayerPrefs.SetInt(Prefix+(Cmd)i,(int)k);PlayerPrefs.Save();}
     Cancel();Feedback=defaults[i].title+"   /   "+labels[i];
     return;
    }

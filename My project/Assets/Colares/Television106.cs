@@ -42,7 +42,7 @@ return target!=null;}
   if(any)Sweep(strength);
  }
  }
- void OnGUI(){if(InteractionFocus120.Target()==this&&target!=null)RetroPrompt143.Draw(Label(Cmd.Use),target.on?"Desligar televisão":"Ligar televisão");}
+ void OnGUI(){if(InteractionFocus120.Target()==this&&target!=null)RetroPrompt143.Draw(Label(Cmd.Use),target.on?Lex.Key("Television.4"):Lex.Key("Television.5"));}
  void OnDestroy(){foreach(var s in sets){if(s.screen)s.screen.sharedMaterial=s.original;if(s.audio)Destroy(s.audio);if(s.display)Destroy(s.display);}if(noise)Destroy(noise);if(hiss)Destroy(hiss);}
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<Television106>())new GameObject("RC106 Television interaction").AddComponent<Television106>();}
 }

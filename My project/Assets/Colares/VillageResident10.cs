@@ -39,15 +39,15 @@ public sealed class VillageResident10 : MonoBehaviour {
   var next=first==this?other:this;
   bool again=first.previousPartner==next.personality&&first.meetings%2==1;
   (first.streetLine,next.streetLine)=(first.personality,next.personality,again) switch{
-   (1,2,false)=>("Raimundo, pegou o jogo ontem?","Até o primeiro gol. Depois foi só chiado."),
-   (1,2,true)=>("O café vai esfriar, vizinho.","Já vou, dona Celina. Só falta fechar a caixa."),
-   (4,7,false)=>("Você marcou a ponte velha também?","Marquei as duas. Só uma deu no papel."),
-   (4,7,true)=>("O caminho de cima já secou.","Então hoje eu volto por lá. Obrigado."),
-   (1,6,_)=>("Chegou minha farinha, Joana?","Separei uma lata. A senhora traz a vazia?"),
-   (2,6,_)=>("Veio pilha grande nessa remessa?","Duas. Guardei atrás do balcão."),
-   _ when AtDusk=>("Vai por onde ainda tem luz.","Vou junto até a curva."),
-   _ when again=>("A chuva deu uma trégua.","Por enquanto. Olhe pro lado do rio."),
-   _=>("O barco já passou?","Quando saí, ainda estava no cais.")
+   (1,2,false)=>(Lex.Key("VillageResident.17"),Lex.Key("VillageResident.18")),
+   (1,2,true)=>(Lex.Key("VillageResident.19"),Lex.Key("VillageResident.20")),
+   (4,7,false)=>(Lex.Key("VillageResident.21"),Lex.Key("VillageResident.22")),
+   (4,7,true)=>(Lex.Key("VillageResident.23"),Lex.Key("VillageResident.24")),
+   (1,6,_)=>(Lex.Key("VillageResident.25"),Lex.Key("VillageResident.26")),
+   (2,6,_)=>(Lex.Key("VillageResident.27"),Lex.Key("VillageResident.28")),
+   _ when AtDusk=>(Lex.Key("VillageResident.29"),Lex.Key("VillageResident.30")),
+   _ when again=>(Lex.Key("VillageResident.31"),Lex.Key("VillageResident.32")),
+   _=>(Lex.Key("VillageResident.33"),Lex.Key("VillageResident.34"))
   };
   first.previousPartner=next.personality;first.meetings++;
   meeting=other.meeting=false;
@@ -191,6 +191,17 @@ public sealed class VillageResident10 : MonoBehaviour {
  }
  if(personality==5){activity="Sentada";wait=14;}
  if(personality==0){activity="Pescando";wait=19;}routineSpeed=new[]{.78f,.85f,.96f,.80f,1.10f,.92f,.93f,1.04f}[personality]*Random.Range(.94f,1.06f);if(Physics.Raycast(origin+Vector3.up*2,Vector3.down,out RaycastHit hit,4f,~0,QueryTriggerInteraction.Ignore))groundOffset=Mathf.Clamp(origin.y-hit.point.y,0,.2f);}
+ // A short stop at the fish stand. His usual route still starts at the radio house.
+ internal void OpeningErrand(){
+  if(personality!=2||!GameObject.Find("Campos e margens/Abrigo da pesca"))return;
+  Vector3 p=new(2.37f,.86f,-68.21f);
+  if(!Physics.Raycast(p,Vector3.down,out var floor,1.3f,~0,QueryTriggerInteraction.Ignore)||floor.normal.y<.85f)return;
+  p.y=floor.point.y+groundOffset;
+  if(Physics.CheckCapsule(p+Vector3.up*.32f,p+Vector3.up*1.49f,.28f,~0,QueryTriggerInteraction.Ignore))return;
+  transform.SetPositionAndRotation(p,Quaternion.Euler(0,151,0));
+  lastPosition=p;hasRoutineTarget=false;
+  wait=24;activityClock=0;activity=Jobs[2];
+ }
  public bool AtSeat=>personality==5&&Vector3.ProjectOnPlane(transform.position-origin,Vector3.up).sqrMagnitude<.0324f;
  void SelectActivity(bool night){
   activityClock=0;

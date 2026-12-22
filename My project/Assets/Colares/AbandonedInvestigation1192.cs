@@ -4,8 +4,8 @@ namespace Colares {
 public class AbandonedInvestigation1192:MonoBehaviour {
  public Transform[] documents;
  public Light[] glows;
- readonly string[] titles={"Diário da residência","Registro da capela","Caderno de observação"};
- readonly string[] notes={"Outubro de 1977. Os moradores comentam sobre claridades no horizonte. A origem permanece desconhecida.","Durante a noite, testemunhas relataram uma luz distante. Os relatos divergem quanto à cor e ao movimento.","As observações foram anotadas em noites diferentes. Precisamos comparar os horários e ouvir outras testemunhas."};
+ readonly string[] titles={Lex.Key("AbandonedInvestigation.0"),Lex.Key("AbandonedInvestigation.1"),Lex.Key("AbandonedInvestigation.2")};
+ readonly string[] notes={Lex.Key("AbandonedInvestigation.3"),Lex.Key("AbandonedInvestigation.4"),Lex.Key("AbandonedInvestigation.5")};
  int mask; float pulse; int active=-1;
  const string Key="Colares.Abandoned1192";
  void Start()=>Restore();
@@ -22,7 +22,7 @@ public class AbandonedInvestigation1192:MonoBehaviour {
    Notebook107.ReadField(titles[i]);
 if(active>=0&&active<glows.Length&&glows[active])glows[active].enabled=false;active=i;pulse=8;}}
  void OnGUI(){
-  if(InteractionFocus120.Target()==this&&!Notebook107.IsOpen)RetroPrompt143.Draw(Label(Cmd.Use),"Examinar documento");
+  if(InteractionFocus120.Target()==this&&!Notebook107.IsOpen)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("AbandonedInvestigation.6"));
  }
  internal void DrawNotes(GUIStyle title,GUIStyle ink){
   for(int i=0;i<titles.Length;i++)if((mask&(1<<i))!=0)Notebook107.FieldEntry(titles[i],notes[i],title,ink);
