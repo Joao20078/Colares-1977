@@ -6,20 +6,20 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 
 ## Cobertura observada
 
-905 entradas por idioma. O agrupamento abaixo conta chaves de tabela e inclui algumas descrições internas e alternativas de apresentação. Não mede a porcentagem de texto humano revisado. O código resolve as chaves dos scripts e os textos existentes da cena. Os originais em português continuam disponíveis na inspeção do caderno. Os letreiros VENDA e PESCA permanecem em português. Os nomes dos atores e locais identificam as mesmas pessoas e lugares. Algumas línguas usam transliteração.
+921 entradas por idioma. O agrupamento abaixo conta chaves de tabela e inclui algumas descrições internas e alternativas de apresentação. Não mede a porcentagem de texto humano revisado. O código resolve as chaves dos scripts e os textos existentes da cena. Os originais em português continuam disponíveis na inspeção do caderno. Os letreiros VENDA e PESCA permanecem em português. Os nomes dos atores e locais identificam as mesmas pessoas e lugares. Algumas línguas usam transliteração.
 
 | Idioma | Células preenchidas | Iguais ao PT após aparar espaços | Redação ou ajuste direto e derivados | Ainda sem revisão integral |
 |---|---:|---:|---:|---:|
-| pt-BR | 905 | — | original | base |
-| en | 905 | 3 | 757 | sim |
-| es | 905 | 55 | 353 | sim |
-| fr | 905 | 5 | 351 | sim |
-| de | 905 | 3 | 351 | sim |
-| it | 905 | 7 | 351 | sim |
-| ru | 905 | 1 | 351 | sim |
-| zh-Hans | 905 | 1 | 353 | sim |
-| ja | 905 | 1 | 353 | sim |
-| ko | 905 | 1 | 421 | sim |
+| pt-BR | 921 | — | original | base |
+| en | 921 | 3 | 773 | sim |
+| es | 921 | 55 | 369 | sim |
+| fr | 921 | 5 | 367 | sim |
+| de | 921 | 3 | 367 | sim |
+| it | 921 | 7 | 367 | sim |
+| ru | 921 | 1 | 367 | sim |
+| zh-Hans | 921 | 1 | 370 | sim |
+| ja | 921 | 1 | 369 | sim |
+| ko | 921 | 1 | 439 | sim |
 
 [Matriz de revisão por chave](Review.tsv). “Ajuste” identifica textos redigidos ou ajustados diretamente, inclusive títulos e atalhos derivados. “Assistida” sinaliza rascunho de tradução automática. “=pt” pede inspeção da coincidência, que inclui termos válidos em mais de um idioma, como Interface. Todas as traduções ainda precisam de revisão por falantes dos respectivos idiomas. Nenhuma foi homologada para publicação.
 
@@ -42,7 +42,7 @@ Use o comando **Colares → Idiomas → Importar Colares.tsv** no Editor depois 
 | Inventory | 19 | 9 |
 | Investigation | 11 | 1 |
 | Locations | 23 | 15 |
-| Menu | 59 | 59 |
+| Menu | 75 | 75 |
 | Narrative | 61 | 23 |
 | Notebook | 51 | 24 |
 | Objectives | 26 | 0 |

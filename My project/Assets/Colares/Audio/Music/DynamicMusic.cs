@@ -8,14 +8,14 @@ namespace Colares
         public enum Track
         {
             Silence, Menu, Arrival, Day, Suspense, Incident, Lights,
-            Investigation, Night, Climax, Ending, Wharf, Room, Canopy, Crossing
+            Investigation, Night, Climax, Ending, Wharf, Room, Canopy, Crossing, Credits
         }
 
         public static readonly string[] Titles = {
             "Silêncio", "Colares, 1977", "Às Margens do Rio", "A Vila",
             "Além das Árvores", "Frequência Desconhecida", "Luzes no Horizonte",
             "A Ilha em Silêncio", "O Rio à Noite", "O Mistério de Colares", "O Que Vimos Naquela Noite",
-            "Linha de maré", "Retrato na cristaleira", "Sob a copa fechada", "Dois remos no escuro"
+            "Linha de maré", "Retrato na cristaleira", "Sob a copa fechada", "Dois remos no escuro", "Depois da última página"
         };
 
         const float Level = .28f;
@@ -24,6 +24,7 @@ namespace Colares
         readonly Track[] assigned = new Track[2];
         readonly float[] weights = new float[2];
         Menu16 menu;
+        int lastCue=-1;
         Cinematic15 film;
         Investigation11 journal;
         AtmosphericWeather26 weather;
@@ -116,6 +117,23 @@ namespace Colares
 
         void LateUpdate()
         {
+            if (menu && menu.ShowingCredits && clips[(int)Track.Credits])
+            {
+                if (menu.EndingRoll) ended = true;
+                Mix(Track.Credits, false, menu.ReadingNotices, false, Mathf.Min(.1f, Time.unscaledDeltaTime));
+                if (!menu.ReadingNotices && lastCue != menu.MusicCue)
+                {
+                    for (int i=0; i<decks.Length; i++)
+                    {
+                        var source = decks[i];
+                        if (assigned[i]!=Track.Credits || source.clip.loadState!=AudioDataLoadState.Loaded) continue;
+                        if (!source.isPlaying) source.Play();
+                        source.time = Mathf.Min(menu.CreditPosition, source.clip.length-.05f);
+                        lastCue=menu.MusicCue;
+                    }
+                }
+                return;
+            }
             bool main = menu && menu.InTitle;
             bool paused = !main && Time.timeScale <= 0;
             bool speaking = VillageDialogue10.Speaking;
@@ -222,7 +240,7 @@ namespace Colares
                 var source = decks[slot];
                 source.Stop();
                 source.clip = clips[(int)target];
-                source.loop = target != Track.Arrival && target != Track.Ending;
+                source.loop = target != Track.Arrival && target != Track.Ending && target != Track.Credits;
                 source.volume = 0;
                 source.Play();
                 assigned[slot] = target;
@@ -231,7 +249,7 @@ namespace Colares
             for (int i = 0; i < 2; i++)
             {
                 var source = decks[i];
-                float seconds = target == Track.Lights || target == Track.Incident ? 1.1f :
+                float seconds = target == Track.Credits ? .92f : target == Track.Lights || target == Track.Incident ? 1.1f :
                     target == Track.Silence ? 1.85f : target == Track.Investigation ? 2.15f : 2.6f;
                 weights[i] = Mathf.MoveTowards(weights[i], i == desired ? 1 : 0, dt / seconds);
                 if (i != desired && weights[i] == 0 && assigned[i] != Track.Silence)

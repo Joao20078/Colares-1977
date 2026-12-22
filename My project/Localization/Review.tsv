@@ -67,7 +67,7 @@ Cinematic.0	original	assistida	assistida	assistida	assistida	assistida	assistida
 Cinematic.1	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
 Cinematic.2	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
 Cinematic.3	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
-Cinematic.4	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
+Cinematic.4	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	ajuste
 Cinematic.5	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 Cinematic.6	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 Cinematic.7	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
@@ -406,7 +406,7 @@ OptionalArchive.3	original	ajuste	assistida	assistida	assistida	assistida	assist
 OptionalArchive.4	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
 OptionalArchive.5	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 OptionalArchive.6	original	ajuste	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
-OptionalArchive.7	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
+OptionalArchive.7	original	assistida	assistida	assistida	assistida	assistida	assistida	ajuste	assistida	ajuste
 Performance.6	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
 Performance.10	original	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida	assistida
 Performance.13	original	assistida	assistida =pt	assistida	assistida	assistida	assistida	assistida	assistida	assistida
@@ -904,3 +904,19 @@ Vigia.7	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 Menu.toggleRun	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 Menu.contrast	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
 Menu.restoreOne	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.direction	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.development	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.art	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.writing	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.soundtrack	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.creditTheme	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.score	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.tools	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.notices	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.production	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.fiction	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.padWalk	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.padLook	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.padSpeed	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.invertPad	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste
+Menu.padHelp	original	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste	ajuste

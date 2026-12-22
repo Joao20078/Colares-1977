@@ -7,12 +7,14 @@ namespace Colares {
   readonly float[] mix=new float[7];
   bool toggleRun,contrast,soft,flash,hints,reduced,editing,splash=true;
   int quality,lesson,priorLanguage,editedBack;
-  float size,elapsed;
-  int Rows=>tab switch{0=>5,1=>7,2=>3,3=>5,4=>6,_=>10};
+  float size,elapsed,padSpeed;
+  bool invertPad;
+  int Rows=>tab switch{0=>5,1=>7,2=>5,3=>5,4=>6,_=>10};
   void Go(int target,int row=0){
    page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
   void ReadOptions(bool reset){
+   padSpeed=reset?150:PadSpeed;invertPad=!reset&&Inverted;
    sensitivity=reset?.12f:PlayerPrefs.GetFloat("Colares.Sensitivity",.12f);
    motion=reset?.35f:PlayerPrefs.GetFloat("Colares.CameraMotion",.35f);
    snap=reset||PlayerPrefs.GetInt("Colares.Snap",1)>0;
@@ -37,7 +39,7 @@ namespace Colares {
    editing=false;Go(returnPage,editedBack);
   }
   void Accept(){
-   Controls159.Commit(true);
+   GamepadOptions(padSpeed,invertPad);Controls159.Commit(true);
    Accessibility(size,reduced);Comfort(toggleRun,contrast);
    AmbientSound130.Configure(mix,soft,flash);
    if(lesson==1)Arrival159.Skip();if(lesson==2)Arrival159.Restart();
@@ -65,6 +67,8 @@ namespace Colares {
      if(row==0)sensitivity=Slide(sensitivity,.03f,.4f,.01f);
      if(row==1)motion=Slide(motion);
      if(row==2)Go(5);
+     if(row==3)padSpeed=Slide(padSpeed,45,270,15);
+     if(row==4)invertPad=!invertPad;
      break;
     case 3:
      if(row==0)free=!free;
@@ -100,7 +104,7 @@ namespace Colares {
       case 0:ChooseSlot(1);break;
       case 1:ChooseSlot(2);break;
       case 2:OpenOptions(false);break;
-      case 3:Go(4);break;
+      case 3:creditTime=0;noticePage=-1;MusicCue++;returnPage=1;Go(4);break;
       case 4:Ask(2);break;
      }
      break;
@@ -124,8 +128,8 @@ namespace Colares {
      break;
     case 4:Go(1,3);break;
     case 5:
-     if(selection<Editable)Controls159.Begin((Cmd)selection);
-     else if(selection==15)Controls159.Reset();
+     if(selection<Editable){if(!Pad)Controls159.Begin((Cmd)selection);}
+     else if(selection==15){if(!Pad)Controls159.Reset();}
      else Go(3,2);
      break;
     case 6:Lex.Select(selection,true);Go(1);break;
@@ -148,15 +152,25 @@ namespace Colares {
     if(Time.unscaledTime>=startAt){int action=pending;pending=0;if(action==1)NewGame();else Load();}
     return;
    }
+   if(page==4){
+    if(ReadingNotices){
+     if(Tap(Cmd.Close)||Tap(Cmd.Book))NoticeKey(0);
+     else if(Tap(Cmd.Next)||Tap(Cmd.Down))NoticeKey(1);
+     else if(Tap(Cmd.Previous)||Tap(Cmd.Up))NoticeKey(-1);
+     else if(Tap(Cmd.Shutter))Pointer();
+    }else if(Tap(Cmd.Book))OpenNotices();
+    else if(AdvanceRoll())Go(1,3);
+    else if(Tap(Cmd.Shutter)){if(Card==4)Go(1,3);else Pointer();}
+    return;
+   }
    if(Listening>=0){Listen();return;}
-   if(page==5&&selection>=0&&selection<Editable&&Keyboard.current?.deleteKey.wasPressedThisFrame==true){
+   if(!Pad&&page==5&&selection>=0&&selection<Editable&&Keyboard.current?.deleteKey.wasPressedThisFrame==true){
     Controls159.RestoreOne(selection);return;
    }
    if(Tap(Cmd.Close)){
     if(confirmation!=0){confirmation=0;selection=priorRow;}
     else if(page==2)Resume();
     else if(page==3)Discard();
-    else if(page==4)Go(1,3);
     else if(page==5)Go(3,2);
     else if(page==6){selection=Lex.Language;Submit();}
     else if(page==7)Go(returnPage,editedBack);
@@ -184,7 +198,7 @@ namespace Colares {
     int count=page==1?5:page==2?7:page==7?4:1;
     selection=(selection+count+v)%count;
    }
-   if(Tap(Cmd.Confirm)){Submit();return;}
+   if(Tap(Cmd.Confirm)){Submit();Consume();return;}
    if(v==0&&h==0)Pointer();
   }
  }

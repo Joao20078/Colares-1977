@@ -12,6 +12,9 @@ RATE = 32000
 # Each line is 8 measures. The main motif goes up a fifth then closes by a semitone.
 # File id, name, bpm, bass note, changes, melody, instrument, amount of wash.
 SCORE = [
+ # Five dissolves over a descending minor ninth. A second voice never resolves the last question.
+ (15, "Depois da última página", 56, 38, [0,3,5,0,-2,3,5,0],
+  " . 19 . . 18 15 . . | 12 . . 10 . . 7 . | . 19 . . 22 . 24 . | 18 . . 15 14 . . . | . . 7 . 13 . 12 . | . 15 19 . . 18 . . | 10 . . 12 . 7 . . | 0 . . . . . . . ", "nylon", .81),
  # One-shot cues follow the edits in Cinematic15. Sustains and tape tails
  # decay before the return to gameplay. Leave a short handle for crossfades.
  (2, "Às Margens do Rio", 82, 38, [0,0,3,5,5,-2,0,0],
@@ -39,7 +42,7 @@ SCORE = [
 def render(spec, directory):
     code,title,bpm,root,changes,phrase,voice,depth = spec
     step = 30/bpm
-    once = code in (2,10)
+    once = code in (2,10,15)
     total = round(RATE*64*step)
     left,right = array('f',[0])*total,array('f',[0])*total
     rng=Random(197700+code)
@@ -94,6 +97,14 @@ def render(spec, directory):
                 for k in (0,3,8,11):
                     note(pos+k,root+(7 if k%2 else 0),3,.17,.26 if k%2 else -.26,'pulse')
             note(pos+3,root+changes[2*m]+19,12,.118,(-1)**m*.58,"glass")
+        if code==15:
+            # The last typewriter strokes give way to the interval first heard at the pier.
+            note(pos+.5,root+(31,29,25,24)[m],11,.092,(-1)**m*.42,"glass")
+            note(pos+4,root+(15,17,13,12)[m],12,.074,.31,"tape")
+            for j in range(2 if m<3 else 1):
+                note(pos+2.5+6*j,root+changes[2*m+j]+7,5,.15,-.38,"tine")
+            if m<3:
+                note(pos+11.5,root-5,3,.091,.25,"hollow")
         if code==10:
             note(pos+4,root+(19,18,13,12)[m],14,.122,(-1)**m*.65,"glass")
             if m==2:note(pos+6,root+13,14,.082,-.2,"tape")

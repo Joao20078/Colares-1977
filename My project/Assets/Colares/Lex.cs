@@ -53,10 +53,11 @@ namespace Colares {
    rendered.Clear();
    if(save){PlayerPrefs.SetString(Pref,Codes[Language]);PlayerPrefs.Save();}
   }
+  internal static void DeviceChanged()=>rendered.Clear();
   public static string T(string id){
    string text=current?current.GetEntry(id)?.LocalizedValue:null;
    if(string.IsNullOrWhiteSpace(text))text=original?original.GetEntry(id)?.LocalizedValue:null;
-   return text??id;
+   return text!=null&&text.Contains("{back}")?text.Replace("{back}",Controls159.Label(Cmd.Close)):text??id;
   }
   // Deferred references keep static dialogue, notebook and cinematic arrays independent
   // of startup order. Resolve after composition, before measuring or drawing text.

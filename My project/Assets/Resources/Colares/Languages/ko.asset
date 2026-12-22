@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: "[Esc] \uD30C\uC774\uD130\uB85C \uB3CC\uC544\uAC00\uAE30"
+    m_Localized: "[{back}] \uC120\uCC29\uC7A5\uC73C\uB85C \uB3CC\uC544\uAC00\uAE30"
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: "MIGUEL\uC758 \uC218\uCCA9"
+    m_Localized: "\uBBF8\uAC8C\uC6B0 \uC544\uC6B0\uBA54\uC774\uB2E4\uC758 \uC218\uCCA9"
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: " / Esc \uB2EB\uAE30"
+    m_Localized: " / {back} \uB2EB\uAE30"
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   \uB2EB\uAE30       \uC57D\uB3C4    \u2022    \uD5C8\uAD6C\uC758 \uC99D\uC5B8"
+    m_Localized: " / {back}   \uB2EB\uAE30       \uC57D\uB3C4    \u2022    \uD5C8\uAD6C\uC758 \uC99D\uC5B8"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " \uB610\uB294 Esc    /    \uC5F0\uAD6C\uC5D0 \uB2E4\uC2DC"
+    m_Localized: " \uB610\uB294 {back}    /    \uC870\uC0AC\uB85C \uB3CC\uC544\uAC00\uAE30"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3223,11 +3223,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 802
-    m_Localized: "Colares\uB85C \uC774\uB3D9 \uC911"
+    m_Localized: "\uCF5C\uB77C\uB808\uC2A4\uB85C \uC774\uB3D9 \uC911"
     m_Metadata:
       m_Items: []
   - m_Id: 803
-    m_Localized: "Miguel\uC758 \uC218\uCCA9\uC744 \uC5EC\uB294 \uC911"
+    m_Localized: "\uBBF8\uAC8C\uC6B0\uC758 \uC218\uCCA9\uC744 \uC5EC\uB294 \uC911"
     m_Metadata:
       m_Items: []
   - m_Id: 804
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: "Del   \uC120\uD0DD\uD55C \uD0A4 \uCD08\uAE30\uD654"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: "\uAE30\uD68D \uBC0F \uAC10\uB3C5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: "\uAC1C\uBC1C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: "\uBBF8\uC220 \uC81C\uC791"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: "\uAC01\uBCF8 \uBC0F \uAC8C\uC784 \uB514\uC790\uC778"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: "\uC624\uB9AC\uC9C0\uB110 \uC0AC\uC6B4\uB4DC\uD2B8\uB799"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: "\uC5D4\uB529 \uD14C\uB9C8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: "\uC74C\uC545 \uC81C\uC791"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: "\uC81C\uC791 \uB3C4\uAD6C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: "\uC678\uBD80 \uC81C\uC791\uC790 \uBC0F \uB77C\uC774\uC120\uC2A4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: "Sombra Games \uC81C\uC791."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "\uCF5C\uB77C\uB808\uC2A4\uC5D0\uC11C \uC77C\uC5B4\uB09C \uC77C\uACFC \uD504\uB77C\uD22C \uC791\uC804(Opera\xE7\xE3o Prato)\uC5D0\uC11C \uC601\uAC10\uC744 \uC5BB\uC740 \uD5C8\uAD6C\uC758 \uC774\uC57C\uAE30\uC785\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: "\uC67C\uCABD \uC2A4\uD2F1\uC73C\uB85C \uAC78\uC73C\uC138\uC694."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: "\uC624\uB978\uCABD \uC2A4\uD2F1\uC73C\uB85C \uB458\uB7EC\uBCF4\uC138\uC694."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "\uC624\uB978\uCABD \uC2A4\uD2F1 \uC18D\uB3C4(\xB0/\uCD08)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: "\uC2A4\uD2F1 \uC0C1\uD558 \uBC18\uC804"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: "\uCEE8\uD2B8\uB864\uB7EC \uBC84\uD2BC\uC740 \uACE0\uC815\uC785\uB2C8\uB2E4. \uD0A4\uB97C \uBCC0\uACBD\uD558\uB824\uBA74 \uD0A4\uBCF4\uB4DC\uB97C \uC0AC\uC6A9\uD558\uC138\uC694."
     m_Metadata:
       m_Items: []
   references:

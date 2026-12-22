@@ -21,6 +21,40 @@ namespace Colares {
   const string Prefix="Colares.Binding.";
   static InputActionMap map;
   static InputAction[] actions;
+  static InputAction walkStick,viewStick;
+  static Gamepad pad;
+  static bool sony;
+  public static bool Pad=>pad!=null&&pad.added;
+  public static string PadMenu=>sony?"Options":"Menu";
+  public static float PadSpeed {get;private set;}
+  public static bool Inverted {get;private set;}
+  static readonly string[] padPaths={
+   null,null,null,null,"leftStickPress","buttonSouth","buttonWest","buttonNorth","select","leftShoulder",
+   "rightShoulder","dpad/right","dpad/up","leftTrigger","rightStickPress","buttonEast","buttonSouth",
+   "dpad/up","dpad/down","dpad/left","dpad/right","rightTrigger"
+  };
+  static readonly string[] xbox={"LS ↑","LS ←","LS ↓","LS →","LS","A","X","Y","View","LB","RB","→","↑","LT","RS","B","A","↑","↓","←","→","RT","RS"};
+  static readonly string[] playstation={"L ↑","L ←","L ↓","L →","L3","×","□","△","Share","L1","R1","→","↑","L2","R3","○","×","↑","↓","←","→","R2","R"};
+  static void Device(InputAction.CallbackContext ctx){
+   var next=ctx.control.device as Gamepad;
+   if(next==pad)return;
+   if((ctx.action==viewStick||ctx.action==walkStick||ctx.action==actions[(int)Cmd.Look])&&
+      ctx.ReadValue<Vector2>().sqrMagnitude<(next==null?.25f:.04f))return;
+   pad=next;
+   sony=Pad&&(pad is UnityEngine.InputSystem.DualShock.DualShockGamepad||
+    pad.layout.StartsWith("DualSense")||pad.layout.StartsWith("DualShock"));
+   Lex.DeviceChanged();
+  }
+  static void OnDevice(InputDevice device,InputDeviceChange state){
+   if(device==pad&&(state==InputDeviceChange.Disconnected||state==InputDeviceChange.Removed||state==InputDeviceChange.Disabled)){
+    pad=null;Lex.DeviceChanged();
+   }
+  }
+  internal static void GamepadOptions(float speed,bool invert){
+   PadSpeed=Mathf.Clamp(speed,45,270);Inverted=invert;
+   PlayerPrefs.SetFloat("Colares.PadSpeed",PadSpeed);PlayerPrefs.SetInt("Colares.InvertPad",invert?1:0);
+  }
+  internal static void Consume()=>muted=Time.frameCount;
   static Key[] keys;
   static string[] labels;
   static int muted=-1;
@@ -87,6 +121,15 @@ namespace Colares {
     if(keys[i]!=defaults[i].key)actions[i].ApplyBindingOverride(0,PathFor(keys[i]));
     labels[i]=Format(keys[i]);
    }
+   PadSpeed=Mathf.Clamp(PlayerPrefs.GetFloat("Colares.PadSpeed",150),45,270);
+   Inverted=PlayerPrefs.GetInt("Colares.InvertPad")==1;
+   walkStick=map.AddAction("WalkStick",InputActionType.Value,"<Gamepad>/leftStick");
+   viewStick=map.AddAction("ViewStick",InputActionType.Value,"<Gamepad>/rightStick");
+   for(int i=0;i<padPaths.Length;i++)if(padPaths[i]!=null)actions[i].AddBinding("<Gamepad>/"+padPaths[i]);
+   actions[(int)Cmd.Close].AddBinding("<Gamepad>/start");
+   for(int i=0;i<4;i++)actions[(int)Cmd.Up+i].AddBinding("<Gamepad>/leftStick/"+padPaths[(int)Cmd.Up+i].Substring(5));
+   foreach(var action in map.actions)action.performed+=Device;
+   InputSystem.onDeviceChange-=OnDevice;InputSystem.onDeviceChange+=OnDevice;
    map.Enable();
   }
   static bool Allowed(Key key){
@@ -98,7 +141,16 @@ namespace Colares {
    foreach(var button in kb.allKeys)if(button.keyCode==key)return true;
    return false;
   }
-  public static string Label(Cmd id)=>labels[(int)id];
+  public static string Label(Cmd id)=>Pad?(sony?playstation:xbox)[(int)id]:labels[(int)id];
+  public static Vector2 Movement=>!Live?Vector2.zero:Vector2.ClampMagnitude(walkStick.ReadValue<Vector2>()+
+   new Vector2((Held(Cmd.Right)?1:0)-(Held(Cmd.Left)?1:0),(Held(Cmd.Forward)?1:0)-(Held(Cmd.Back)?1:0)),1);
+  public static Vector2 Aim(float sensitivity){
+   if(!Live)return Vector2.zero;
+   Vector2 stick=viewStick.ReadValue<Vector2>();
+   stick*=stick.magnitude*PadSpeed*Mathf.Min(.075f,Time.deltaTime);
+   if(Inverted)stick.y=-stick.y;
+   return Look*sensitivity+stick;
+  }
   public static Key Binding(Cmd id)=>keys[(int)id];
   static bool Live=>Listening<0&&muted!=Time.frameCount;
   public static bool Tap(Cmd id)=>Live&&actions[(int)id].WasPressedThisFrame();
@@ -137,6 +189,7 @@ namespace Colares {
   public static void Listen(){
    if(Listening<0||muted==Time.frameCount)return;
    muted=Time.frameCount;
+   if(actions[(int)Cmd.Close].WasPressedThisFrame()){Cancel();return;}
    var kb=Keyboard.current;if(kb==null)return;
    if(kb.escapeKey.wasPressedThisFrame){Cancel();return;}
    foreach(var button in kb.allKeys){

@@ -52,7 +52,9 @@ public sealed class Cinematic15 : MonoBehaviour {
  float duration=14; bool prologue; float prologueTime;
  readonly string[] chapterNames={Lex.Key("Cinematic.5"),Lex.Key("Cinematic.6"),Lex.Key("Cinematic.7"),Lex.Key("Cinematic.8"),Lex.Key("Cinematic.9"),Lex.Key("Cinematic.10"),Lex.Key("Cinematic.11"),Lex.Key("Cinematic.12"),Lex.Key("Cinematic.13")};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
+ Menu16 titles;
  void Start(){
+ titles=FindAnyObjectByType<Menu16>();
  if(!gameplay){var player=FindFirstObjectByType<FoundationPlayer>();if(player)gameplay=player.GetComponentInChildren<Camera>();}
  if(!gameplay){enabled=false;return;}
  reporter=gameplay.GetComponentInParent<FoundationPlayer>();
@@ -69,6 +71,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0)return;
+ if(playing&&titles&&titles.EndingRoll){if(titles.AdvanceRoll())Finish();return;}
  canBoard=!playing&&InteractionFocus120.Target()==this;
  if(canBoard&&Tap(Cmd.Use)){Arrival159.Done(Lesson.Use);Begin(9);return;}
  if(!playing){
@@ -113,6 +116,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   Crossing(elapsed/duration);return;
  }
+ if(sequence==8&&elapsed>=duration&&titles&&titles.isActiveAndEnabled){titles.OpenRoll();return;}
  if(elapsed>=duration||Tap(Cmd.Skip)){Finish();return;}
  EditShot();
  }
@@ -408,6 +412,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Finish(){
  if(!playing)return;
+ if(titles)titles.EndRoll();
  if(sequence==8&&investigation&&investigation.Total==16)Narrative121.FileCopy(lead);
  editingCopy=false;
  Campaign163.Request();ClosedFrame=Time.frameCount;playing=false;prologue=false;ClearStage();
@@ -485,6 +490,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  void OnDestroy(){if(masthead)Destroy(masthead);}
  void OnDisable(){Finish();}
  void OnGUI(){
+ if(titles&&titles.EndingRoll)return;
   if(Time.timeScale<=0)return;
   if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("Cinematic.41"));return;}
   int depth=GUI.depth;GUI.depth=-9000;
@@ -516,7 +522,10 @@ public sealed class Cinematic15 : MonoBehaviour {
    Lex.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
    Lex.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),Lex.Key("Cinematic.47"),detail);
    Ink(.082f*w,.64f*h,.232f*w,2,brass);
-   Lex.Label(new Rect(.08f*w,.646f*h,.86f*w,bar),Lex.Key("Cinematic.48"),detail);
+   var notice=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/43),15,28),paper);
+ notice.alignment=TextAnchor.MiddleLeft;notice.wordWrap=true;
+ Ink(.067f*w,.663f*h,.86f*w,.172f*h,new Color(.01f,.019f,.016f,.79f));
+ Lex.Label(new Rect(.082f*w,.669f*h,.82f*w,.16f*h),Lex.Key("Menu.inspired"),notice);
    Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
    Lex.Label(new Rect(.042f*w,0,.71f*w,bar),Lex.Key("Cinematic.49"),detail);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
@@ -538,11 +547,23 @@ public sealed class Cinematic15 : MonoBehaviour {
    GUI.color=old;
    Matte(Mathf.Clamp01((localTime-.78f)*4.55f));
   }else{
-   if(elapsed<3.56f){
-    GUI.color=new Color(1,1,1,Mathf.Clamp01((3.56f-elapsed)*2));
-    var title=sequence==8?Lex.Key("Cinematic.13"):(sequence+1).ToString("00")+"    /    "+chapterNames[sequence];
-    Lex.Label(new Rect(w*.042f,0,w*.84f,bar),title,detail);
-   }
+ if(elapsed<3.56f){
+  float opacity=Mathf.SmoothStep(0,1,(3.56f-elapsed)*1.6f);
+  GUI.color=new Color(1,1,1,opacity);
+  var title=sequence==8?Lex.Key("Cinematic.13"):chapterNames[sequence];
+  float x=w*.059f,y=h*.62f;
+  float reveal=Reduced?1:Mathf.SmoothStep(0,1,elapsed/1.22f);
+  var heading=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/21),22,74),paper);
+  if(!masthead)masthead=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},70);
+  if(!Lex.Asian)heading.font=masthead;
+  heading.alignment=TextAnchor.MiddleLeft;
+  float labelWidth=Mathf.Min(.745f*w,heading.CalcSize(Lex.Content(title)).x);
+  float cardWidth=Mathf.Clamp(labelWidth+2*x,.35f*w,.86f*w);
+  Ink(0,y-.018f*h,cardWidth,.215f*h,new Color(.009f,.019f,.016f,.83f));
+  Lex.Label(new Rect(x,y,w*.7f,.062f*h),(sequence<8?(sequence+1).ToString("00")+"    /    ":"")+Lex.Key("Cinematic.48"),detail);
+  Ink(x,y+h*.068f,w*.22f*reveal,2,brass);
+  Lex.Label(new Rect(x,y+.073f*h,w*.745f,h*.117f),title,heading);
+ }
    GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12)));
    if(beat>=0)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
    Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));

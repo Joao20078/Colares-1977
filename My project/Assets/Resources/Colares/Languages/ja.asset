@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: "[Esc] \u685F\u6A4B\u306B\u623B\u308B"
+    m_Localized: "[{back}] \u685F\u6A4B\u306B\u623B\u308B"
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: "MIGUEL \u306E\u624B\u5E33"
+    m_Localized: "\u30DF\u30B2\u30EB\u30FB\u30A2\u30EB\u30E1\u30A4\u30C0\u306E\u624B\u5E33"
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: " / Esc \u9589\u3058\u308B"
+    m_Localized: " / {back} \u9589\u3058\u308B"
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   \u9589\u3058\u308B       \u7565\u56F3    \u2022    \u67B6\u7A7A\u306E\u8A3C\u8A00"
+    m_Localized: " / {back}   \u9589\u3058\u308B       \u7565\u56F3    \u2022    \u67B6\u7A7A\u306E\u8A3C\u8A00"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " \u307E\u305F\u306F Esc    /    \u8ABF\u67FB\u306B\u623B\u308B"
+    m_Localized: " \u307E\u305F\u306F {back}    /    \u8ABF\u67FB\u306B\u623B\u308B"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3223,11 +3223,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 802
-    m_Localized: "Colares \u3078\u6E21\u822A\u4E2D"
+    m_Localized: "\u30B3\u30E9\u30EC\u30B9\u3078\u6E21\u822A\u4E2D"
     m_Metadata:
       m_Items: []
   - m_Id: 803
-    m_Localized: "Miguel \u306E\u624B\u5E33\u3092\u958B\u3044\u3066\u3044\u307E\u3059"
+    m_Localized: "\u30DF\u30B2\u30EB\u306E\u624B\u5E33\u3092\u958B\u3044\u3066\u3044\u307E\u3059"
     m_Metadata:
       m_Items: []
   - m_Id: 804
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: "Delete   \u9078\u629E\u4E2D\u306E\u30AD\u30FC\u3092\u521D\u671F\u5316"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: "\u539F\u6848\u30FB\u76E3\u7763"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: "\u958B\u767A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: "\u7F8E\u8853\u5236\u4F5C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: "\u811A\u672C\u30FB\u30B2\u30FC\u30E0\u30C7\u30B6\u30A4\u30F3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: "\u30AA\u30EA\u30B8\u30CA\u30EB\u97F3\u697D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: "\u30A8\u30F3\u30C7\u30A3\u30F3\u30B0\u30C6\u30FC\u30DE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: "\u97F3\u697D\u5236\u4F5C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: "\u4F7F\u7528\u30C4\u30FC\u30EB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: "\u7B2C\u4E09\u8005\u306E\u8457\u4F5C\u7269\u3068\u30E9\u30A4\u30BB\u30F3\u30B9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: "\u5236\u4F5C\u3000Sombra Games"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "\u30B3\u30E9\u30EC\u30B9\u3067\u306E\u51FA\u6765\u4E8B\u3068\u30D7\u30E9\u30C8\u4F5C\u6226\uFF08Opera\xE7\xE3o Prato\uFF09\u306B\u7740\u60F3\u3092\u5F97\u305F\u30D5\u30A3\u30AF\u30B7\u30E7\u30F3\u3067\u3059\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: "\u5DE6\u30B9\u30C6\u30A3\u30C3\u30AF\u3067\u6B69\u304F\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: "\u53F3\u30B9\u30C6\u30A3\u30C3\u30AF\u3067\u898B\u56DE\u3059\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "\u53F3\u30B9\u30C6\u30A3\u30C3\u30AF\u306E\u901F\u5EA6\uFF08\u5EA6/\u79D2\uFF09"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: "\u30B9\u30C6\u30A3\u30C3\u30AF\u306E\u4E0A\u4E0B\u3092\u53CD\u8EE2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: "\u30B2\u30FC\u30E0\u30D1\u30C3\u30C9\u306E\u64CD\u4F5C\u306F\u56FA\u5B9A\u3067\u3059\u3002\u30AD\u30FC\u306E\u5909\u66F4\u306B\u306F\u30AD\u30FC\u30DC\u30FC\u30C9\u3092\u4F7F\u7528\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
     m_Metadata:
       m_Items: []
   references:

@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: '[Esc] Regresa al muelle'
+    m_Localized: '[{back}] Regresa al muelle'
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: CUADERNO DE MIGUEL
+    m_Localized: CUADERNO DE MIGUEL ALMEIDA
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: ' / Esc Cerrar'
+    m_Localized: ' / {back} Cerrar'
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   Cerrar       Croquis sin escala    \u2022    Relatos ficticios"
+    m_Localized: " / {back}   Cerrar       Croquis sin escala    \u2022    Relatos ficticios"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " o Esc    /    Volver a la investigaci\xF3n"
+    m_Localized: " o {back}    /    Volver a la investigaci\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: Supr   Restablecer tecla seleccionada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: "Creaci\xF3n y direcci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: Desarrollo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: "Producci\xF3n art\xEDstica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: "Guion y dise\xF1o de juego"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: Banda sonora original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: "Tema de los cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: "Producci\xF3n musical"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: Herramientas utilizadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: "Cr\xE9ditos y licencias de terceros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: "Una producci\xF3n de Sombra Games."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "Narraci\xF3n ficticia inspirada en los sucesos de Colares y la Opera\xE7\xE3o Prato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: Usa el stick izquierdo para caminar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: Mira a tu alrededor con el stick derecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "Velocidad del stick derecho (\xB0/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: Invertir eje vertical del mando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: "Mando con asignaci\xF3n fija. Usa el teclado para reasignar teclas."
     m_Metadata:
       m_Items: []
   references:

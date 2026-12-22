@@ -16,6 +16,7 @@ namespace Colares.EditorTools {
    if(Arg("-immersion"))path=FilmFolder;
    if(Arg("-slots163")||Arg("-open163"))path="QA/Screenshots/Checkpoints/";
    if(Arg("-coast165")||Arg("-tour165"))path="QA/Screenshots/Diretor/"+(Arg("-prior165")?"Before/":"After/");
+   if(Arg("-finish166")||id=="epilogo")path="QA/Screenshots/Acabamento/"+(Arg("-prior166")?"Before/":"After/");
    if(Arg("-story164"))path="QA/Screenshots/Relato/"+(Arg("-houses164")?"Casas/":Arg("-tide164")?"Mare/":"After/");
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
@@ -99,6 +100,11 @@ namespace Colares.EditorTools {
    if(Arg("-coast165")||Arg("-tour165")){
     var trial=Horizon165(menu);
     while(trial.MoveNext())yield return trial.Current;
+    yield break;
+   }
+   if(Arg("-finish166")){
+    var reel=Finish166(menu);
+    while(reel.MoveNext())yield return reel.Current;
     yield break;
    }
    if(Arg("-story164")){

@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: "[Esc] \u56DE\u5230\u7801\u5934"
+    m_Localized: "[{back}] \u56DE\u5230\u7801\u5934"
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: "MIGUEL \u7684\u7B14\u8BB0\u672C"
+    m_Localized: "\u7C73\u683C\u5C14\xB7\u963F\u5C14\u6885\u8FBE\u7684\u7B14\u8BB0\u672C"
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: " / Esc \u5173\u95ED"
+    m_Localized: " / {back} \u5173\u95ED"
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   \u5173\u95ED       \u793A\u610F\u56FE    \u2022    \u865A\u6784\u8BC1\u8BCD"
+    m_Localized: " / {back}   \u5173\u95ED       \u793A\u610F\u56FE    \u2022    \u865A\u6784\u8BC1\u8BCD"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " \u6216\u8005\u8BF4 Esc    /    \u56DE\u53BB\u8C03\u67E5\u5427"
+    m_Localized: " \u6216 {back}    /    \u8FD4\u56DE\u8C03\u67E5"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3223,11 +3223,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 802
-    m_Localized: "\u524D\u5F80 Colares"
+    m_Localized: "\u6E21\u6CB3\u524D\u5F80\u79D1\u62C9\u96F7\u65AF"
     m_Metadata:
       m_Items: []
   - m_Id: 803
-    m_Localized: "\u6B63\u5728\u6253\u5F00 Miguel \u7684\u7B14\u8BB0\u672C"
+    m_Localized: "\u6B63\u5728\u6253\u5F00\u7C73\u683C\u5C14\u7684\u7B14\u8BB0\u672C"
     m_Metadata:
       m_Items: []
   - m_Id: 804
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: "Del   \u91CD\u7F6E\u9009\u4E2D\u7684\u6309\u952E"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: "\u521B\u610F\u4E0E\u5BFC\u6F14"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: "\u5F00\u53D1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: "\u7F8E\u672F\u5236\u4F5C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: "\u5267\u672C\u4E0E\u6E38\u620F\u8BBE\u8BA1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: "\u539F\u521B\u97F3\u4E50"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: "\u7247\u5C3E\u66F2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: "\u97F3\u4E50\u5236\u4F5C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: "\u5236\u4F5C\u5DE5\u5177"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: "\u7B2C\u4E09\u65B9\u9E23\u8C22\u4E0E\u8BB8\u53EF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: "\u7531 Sombra Games \u5236\u4F5C\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "\u672C\u6545\u4E8B\u7EAF\u5C5E\u865A\u6784\uFF0C\u7075\u611F\u6765\u81EA\u5DF4\u897F\u79D1\u62C9\u96F7\u65AF\u53D1\u751F\u7684\u4E8B\u4EF6\u548C Opera\xE7\xE3o Prato \u884C\u52A8\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: "\u63A8\u52A8\u5DE6\u6447\u6746\u884C\u8D70\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: "\u7528\u53F3\u6447\u6746\u89C2\u5BDF\u56DB\u5468\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "\u53F3\u6447\u6746\u901F\u5EA6\uFF08\u5EA6/\u79D2\uFF09"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: "\u53CD\u8F6C\u624B\u67C4\u7EB5\u8F74"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: "\u624B\u67C4\u6309\u952E\u56FA\u5B9A\u3002\u8BF7\u4F7F\u7528\u952E\u76D8\u66F4\u6539\u952E\u4F4D\u3002"
     m_Metadata:
       m_Items: []
   references:

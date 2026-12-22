@@ -75,8 +75,8 @@ namespace Colares {
    }
    if(hint!=null||target)return;
    if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
-   else if(Needs(Lesson.Walk))Show(Lesson.Walk,Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
-   else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key("Arrival.10"));
+   else if(Needs(Lesson.Walk))Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
+   else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
    else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
     Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.12"));

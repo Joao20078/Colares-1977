@@ -16,6 +16,11 @@ namespace Colares.EditorTools {
    Campaign163.TestRoot=Path.GetFullPath("QA/SlotTests/"+Guid.NewGuid().ToString("N"));
    string series=Path.GetFullPath("QA/SlotTests/editions165.txt");
    bool reopening=Arg("-return165");
+   if(reopening&&Arg("-prefs166")){
+    string prefs=File.ReadAllText("QA/SlotTests/pad166.txt");
+    Assert(prefs==PadSpeed+" "+Inverted,"Preferências após reabertura");
+    Debug.Log("RC166 preferências restauradas "+prefs);
+   }
    if(Arg("-tour165")){
     Directory.CreateDirectory(Path.GetDirectoryName(series));
     if(reopening)Campaign163.TestRoot=Path.Combine(Path.GetDirectoryName(series),Guid.ParseExact(File.ReadAllText(series),"N").ToString("N"));
@@ -335,7 +340,19 @@ namespace Colares.EditorTools {
       Assert(Read<int>(film,"lead")== (edition+1)%2&&!Read<bool>(film,"editingCopy"),"Manchete "+edition);
       for(int t=0;t<160&&Read<float>(film,"elapsed")<Read<float>(film,"duration")*.32f;t++)yield return 1;
       Assert(film.Playing,"Prova da edição");Frame("final-"+edition);yield return 3;
-      for(int t=0;t<320&&film.Playing;t++)yield return 1;
+      var song=Object.FindAnyObjectByType<DynamicMusic>();
+      bool heard=false,photographed=false;float last=0;
+      for(int t=0;t<1500&&film.Playing;t++){
+       if(song&&song.Current==DynamicMusic.Track.Credits){
+        if(!heard)Assert(!Campaign163.Slot(slot).completed,"Checkpoint antecipado");
+        heard=true;last=Mathf.Max(last,Read<float>(menu,"creditTime"));
+        if(edition==1&&last>29&&!photographed){photographed=true;Frame("epilogo");}
+        if(edition==6&&last>2){yield return K.Space;break;}
+       }
+       yield return 1;
+      }
+      Assert(heard&&last>(edition==6?1:33)&&!film.Playing,"Créditos após epílogo "+edition+" "+last);
+      Debug.Log($"RC166 epílogo {edition} cartelas {last:F2}s");
      }else if(edition==1){
       for(int t=0;t<410&&film.Playing;t++)yield return 1;
      }else yield return K.Escape;

@@ -80,7 +80,7 @@ namespace Colares.EditorTools {
       for(int f=0;f<180&&film.Playing&&Read<float>(film,"elapsed")<shot.Item2*duration;f++)yield return 1;
       Assert(film.Playing,"Duração do epílogo");Frame(shot.Item1);yield return 3;
      }
-     for(int f=0;f<300&&film.Playing;f++)yield return 1;
+     for(int f=0;f<1500&&film.Playing;f++)yield return 1;
     }else yield return K.Escape;
     yield return 17;
    }

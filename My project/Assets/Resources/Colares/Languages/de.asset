@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: "[Esc] Zur\xFCck zum Pier"
+    m_Localized: "[{back}] Zur\xFCck zum Pier"
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: MIGUELS NOTIZBUCH
+    m_Localized: MIGUEL ALMEIDAS NOTIZBUCH
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: " / Esc Schlie\xDFen"
+    m_Localized: " / {back} Schlie\xDFen"
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   Schlie\xDFen       Skizze ohne Ma\xDFstab    \u2022    Fiktive Berichte"
+    m_Localized: " / {back}   Schlie\xDFen       Skizze ohne Ma\xDFstab    \u2022    Fiktive Berichte"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " oder Esc    /    Zur\xFCck zur Untersuchung"
+    m_Localized: " oder {back}    /    Zur\xFCck zur Untersuchung"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: "Entf   Gew\xE4hlte Taste zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: Idee und Regie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: Entwicklung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: "K\xFCnstlerische Gestaltung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: Drehbuch und Spieldesign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: Originalmusik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: Abspannmusik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: Musikproduktion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: Verwendete Werkzeuge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: Mitwirkende und Lizenzen Dritter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: Eine Produktion von Sombra Games.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "Eine fiktive Geschichte, inspiriert von den Ereignissen in Colares und der Opera\xE7\xE3o Prato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: Bewege den linken Stick zum Gehen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: Sieh dich mit dem rechten Stick um.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "Rechter Stick (\xB0/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: Vertikale Stickachse umkehren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: Feste Controllerbelegung. Tasten mit der Tastatur neu belegen.
     m_Metadata:
       m_Items: []
   references:

@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: '[Esc] Return to the pier'
+    m_Localized: '[{back}] Return to the pier'
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: "MIGUEL\u2019S NOTEBOOK"
+    m_Localized: "MIGUEL ALMEIDA\u2019S NOTEBOOK"
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: ' / Esc Close'
+    m_Localized: ' / {back} Close'
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1065,7 +1065,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   Close       Sketch not to scale    \u2022    Fictional accounts"
+    m_Localized: " / {back}   Close       Sketch not to scale    \u2022    Fictional accounts"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1649,7 +1649,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: ' or Esc    /    Back to the investigation'
+    m_Localized: ' or {back}    /    Back to the investigation'
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3638,6 +3638,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: Del   Reset selected key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: Created and directed by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: Development
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: Art production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: Writing and game design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: Original soundtrack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: End credits theme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: Music production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: Tools used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: Third-party credits and licenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: A Sombra Games production.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "A fictional story inspired by the events in Colares and Opera\xE7\xE3o Prato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: Move the left stick to walk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: Look around with the right stick.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "Right stick speed (\xB0/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: Invert vertical stick axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: Fixed controller layout. Use the keyboard to rebind keys.
     m_Metadata:
       m_Items: []
   references:

@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: '[Esc] Ritorno al molo'
+    m_Localized: '[{back}] Ritorno al molo'
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: TACCUINO DI MIGUEL
+    m_Localized: TACCUINO DI MIGUEL ALMEIDA
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: ' / Esc Chiudi'
+    m_Localized: ' / {back} Chiudi'
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1065,7 +1065,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   Chiudi       Schizzo fuori scala    \u2022    Racconti di fantasia"
+    m_Localized: " / {back}   Chiudi       Schizzo fuori scala    \u2022    Racconti di fantasia"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1649,7 +1649,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: ' o Esc    /    Torna all''indagine'
+    m_Localized: ' o {back}    /    Torna all''indagine'
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3638,6 +3638,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: Canc   Ripristina il tasto selezionato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: Creazione e regia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: Sviluppo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: Produzione artistica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: Sceneggiatura e game design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: Colonna sonora originale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: Tema dei titoli di coda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: Produzione musicale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: Strumenti utilizzati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: Riconoscimenti e licenze di terzi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: Una produzione Sombra Games.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "Una storia di fantasia ispirata agli eventi di Colares e all\u2019Opera\xE7\xE3o Prato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: Usa la levetta sinistra per camminare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: Guardati intorno con la levetta destra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "Velocit\xE0 levetta destra (\xB0/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: Inverti asse verticale del controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: Comandi del controller fissi. Usa la tastiera per riassegnare i tasti.
     m_Metadata:
       m_Items: []
   references:

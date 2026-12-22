@@ -291,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69
-    m_Localized: "[Esc] Retour \xE0 la jet\xE9e"
+    m_Localized: "[{back}] Retour \xE0 la jet\xE9e"
     m_Metadata:
       m_Items: []
   - m_Id: 70
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 106
-    m_Localized: CARNET DE MIGUEL
+    m_Localized: CARNET DE MIGUEL ALMEIDA
     m_Metadata:
       m_Items: []
   - m_Id: 107
@@ -927,7 +927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 228
-    m_Localized: ' / Esc Fermer'
+    m_Localized: ' / {back} Fermer'
     m_Metadata:
       m_Items: []
   - m_Id: 229
@@ -1063,7 +1063,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 262
-    m_Localized: " / Esc   Fermer       Croquis sans \xE9chelle    \u2022    R\xE9cits fictifs"
+    m_Localized: " / {back}   Fermer       Croquis sans \xE9chelle    \u2022    R\xE9cits fictifs"
     m_Metadata:
       m_Items: []
   - m_Id: 263
@@ -1647,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 408
-    m_Localized: " ou Esc    /    Retour \xE0 l'enqu\xEAte"
+    m_Localized: " ou {back}    /    Retour \xE0 l'enqu\xEAte"
     m_Metadata:
       m_Items: []
   - m_Id: 409
@@ -3636,6 +3636,70 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 905
     m_Localized: "Suppr   R\xE9tablir la touche s\xE9lectionn\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 906
+    m_Localized: "Cr\xE9ation et r\xE9alisation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Localized: "D\xE9veloppement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Localized: Production artistique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Localized: "Sc\xE9nario et conception du jeu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Localized: Bande originale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Localized: "Th\xE8me du g\xE9n\xE9rique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Localized: Production musicale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Localized: "Outils utilis\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Localized: "Cr\xE9dits et licences de tiers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Localized: Une production Sombra Games.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Localized: "R\xE9cit fictif inspir\xE9 des \xE9v\xE9nements de Colares et de l\u2019Opera\xE7\xE3o Prato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Localized: Utilisez le stick gauche pour marcher.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Localized: Regardez autour de vous avec le stick droit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Localized: "Vitesse du stick droit (\xB0/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Localized: "Inverser l\u2019axe vertical de la manette"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Localized: "Commandes de manette fixes. Utilisez le clavier pour r\xE9affecter les touches."
     m_Metadata:
       m_Items: []
   references:

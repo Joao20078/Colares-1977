@@ -11,6 +11,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  public bool analog=true;
  [Range(0,1)] public float analogStrength=.15f;
  Phenomena12 phenomena;
+ Menu16 menu;
  float signal;
  Camera current,presenter, normalCamera; bool savedPost, savedHDR;
  void RestoreNormal(){if(normalCamera){normalCamera.GetUniversalAdditionalCameraData().renderPostProcessing=savedPost;normalCamera.allowHDR=savedHDR;}normalCamera=null;}
@@ -28,10 +29,11 @@ public sealed class RetroDisplay36 : MonoBehaviour {
   colorLevels=mode==0?64:128;
   analogStrength=Mathf.Clamp01(PlayerPrefs.GetFloat("Colares.Grain",.15f));
  }
- void Start(){SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
+ void Start(){menu=FindFirstObjectByType<Menu16>();SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));phenomena=FindFirstObjectByType<Phenomena12>();if(retroShader)material=new Material(retroShader);}
  void Update(){
  float desired=analog&&phenomena?Mathf.Clamp01(Phenomena12.Disturbance):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
- if(Time.timeScale<=0){ReleaseCamera();NormalMode();return;}
+ // The epilogue keeps the cinematic clock running. IMGUI must not cover the credit canvas.
+ if(Time.timeScale<=0||menu&&menu.EndingRoll){ReleaseCamera();NormalMode();return;}
  if(Notebook107.IsOpen||OptionalArchive68.IsOpen||VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if(!retro||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
  EnsurePresenter();
@@ -46,7 +48,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  // stay behind the HUD even on events where it does not draw anything.
  void OnGUI(){
  GUI.depth=10000;
- if(!retro||!target||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
+ if(!retro||!target||menu&&menu.EndingRoll||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength:0);material.SetFloat("_Signal",analog?signal:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
  void OnDisable(){Shader.SetGlobalFloat("_ColaresSnap",0);ReleaseCamera();RestoreNormal();}
  void OnDestroy(){if(presenter)Destroy(presenter.gameObject);if(material)Destroy(material);}
 }

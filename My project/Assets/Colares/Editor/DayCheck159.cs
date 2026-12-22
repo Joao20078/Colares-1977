@@ -18,6 +18,7 @@ namespace Colares.EditorTools {
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
+   if(Arg("-icons166"))Icon166();
    if(Arg("-import162"))Atlas162.Import();
    if(Arg("-mesh165"))Village151.Bake165();
    if(Arg("-bakePort"))Village151.BakeLanding();

@@ -43,11 +43,13 @@ public sealed partial class Menu16 : MonoBehaviour {
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
  display=FindFirstObjectByType<RetroDisplay36>();
  fullscreen=PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)!=0;
+ if(!Application.isEditor&&Screen.fullScreen!=fullscreen)Screen.fullScreen=fullscreen;
  AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
  }
  void ReleaseBackdrop(){if(backdrop){backdrop.enabled=false;backdrop.targetTexture=null;Destroy(backdrop.gameObject);backdrop=null;}if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);backdropTexture=null;}}
- void UpdateBackdrop(){bool main=InTitle;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(960,540,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
+ void UpdateBackdrop(){bool main=InTitle||ShowingCredits||pending!=0;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(960,540,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
  menuClock+=Time.unscaledDeltaTime;
+ if(ShowingCredits||pending!=0){ReelCamera();return;}
  float t=Reduced?0:menuClock*.105f;
  backdrop.transform.position=new Vector3(-1.52f+.45f*Mathf.Sin(t),1.69f+.045f*Mathf.Cos(t),-78.65f+.63f*Mathf.Sin(t*.72f));
  backdrop.transform.LookAt(new Vector3(-6.5f,2.14f,-63+Mathf.Sin(t*.83f)));
@@ -61,8 +63,8 @@ public sealed partial class Menu16 : MonoBehaviour {
    Go(2);Pause();
   }
  }
- void LateUpdate(){CheckpointTick();if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(paused){Present();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
- void Begin(int action){pending=action;startAt=Time.unscaledTime+.65f;confirmation=0;}
+ void LateUpdate(){CheckpointTick();if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(EndingRoll)Present();else if(paused){Present();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
+ void Begin(int action){pending=action;travelDuration=action==1?1.45f:1.18f;startAt=Time.unscaledTime+travelDuration;confirmation=0;}
  void Save(){if(Campaign163.Active>=0)WriteSlot(Campaign163.Active,false);}
  void NewGame()=>RestoreSlot(true);
  void Load()=>RestoreSlot(false);

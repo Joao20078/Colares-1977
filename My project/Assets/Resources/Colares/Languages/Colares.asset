@@ -3635,6 +3635,70 @@ MonoBehaviour:
     m_Key: Menu.restoreOne
     m_Metadata:
       m_Items: []
+  - m_Id: 906
+    m_Key: Menu.direction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 907
+    m_Key: Menu.development
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908
+    m_Key: Menu.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 909
+    m_Key: Menu.writing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910
+    m_Key: Menu.soundtrack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 911
+    m_Key: Menu.creditTheme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 912
+    m_Key: Menu.score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913
+    m_Key: Menu.tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 914
+    m_Key: Menu.notices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 915
+    m_Key: Menu.production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 916
+    m_Key: Menu.fiction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917
+    m_Key: Menu.padWalk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 918
+    m_Key: Menu.padLook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 919
+    m_Key: Menu.padSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 920
+    m_Key: Menu.invertPad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921
+    m_Key: Menu.padHelp
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -270,14 +270,14 @@ namespace Colares {
    if(!externalMenu&&Tap(Cmd.Close)){paused=!paused;Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked;Cursor.visible=paused;}
    if(paused)return;
    if(!investigation&&Tap(Cmd.Book))diary=!diary;
-   Vector2 d=Controls159.Look*sensitivity;
+   Vector2 d=Controls159.Aim(sensitivity);
    transform.Rotate(0,d.x,0);
    pitch=Mathf.Clamp(pitch-d.y,-85,85);
    if(view!=null)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
-   Vector2 input=new Vector2((Held(Cmd.Right)?1:0)-(Held(Cmd.Left)?1:0),(Held(Cmd.Forward)?1:0)-(Held(Cmd.Back)?1:0));
+   Vector2 input=Controls159.Movement;
    bool aiming=photoArchive&&photoArchive.Aiming;if(!ToggleRun||aiming||exhausted)runLatched=false;
    else if(Tap(Cmd.Run))runLatched=!runLatched;
-   bool wantsRun=(ToggleRun?runLatched:Held(Cmd.Run))&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
+   bool wantsRun=(ToggleRun?runLatched:Held(Cmd.Run))&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y)*pace;
    velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
    strideBlend=Mathf.MoveTowards(strideBlend,motion,Time.deltaTime*5);gait=Mathf.Repeat(gait+Time.deltaTime*velocity.magnitude*3,Mathf.PI*2);breathPhase=Mathf.Repeat(breathPhase+Time.deltaTime*Mathf.Lerp(1.5f,2.8f,sprintBlend),Mathf.PI*2);

@@ -82,6 +82,7 @@ namespace Colares {
   }
   void Hit(Rect r,int row,int kind=0)=>targets.Add((r,row,kind));
   void Pointer(){
+   if(Pad){drag=-1;return;}
    var mouse=Mouse.current;if(mouse==null||unit<=0)return;
    var pos=mouse.position.ReadValue();
    bool click=Tap(Cmd.Shutter);
@@ -92,6 +93,8 @@ namespace Colares {
     var (box,row,kind)=targets[i];
     if(drag>=0?kind!=2||row!=drag:!box.Contains(pos))continue;
     if(kind==1){if(click)SwitchTab(row);return;}
+    if(kind==4){if(click)OpenNotices();return;}
+    if(kind==5){if(click)NoticeKey(row);return;}
     selection=row;
     if(kind==2){
      if(click)drag=row;
@@ -116,13 +119,8 @@ namespace Colares {
     float opacity=Mathf.SmoothStep(0,1,elapsed/.69f)*Mathf.SmoothStep(0,1,(3-elapsed)/.63f);
     float h=height*(Reduced?.60f:.585f+.023f*elapsed/3);
     Logo((height-h)*.5f,h,opacity);
-   }else if(pending!=0){
-    Paint(new(0,0,width,height),coal);
-    Type(new(0,height*.44f,width,48),M(pending==1?"cross":"opening"),29,cream,Middle,true);
-    Paint(new(width*.5f-121,height*.56f,242,2),dim);
-    Paint(new(width*.5f-121,height*.56f,242*Mathf.Clamp01(1-(startAt-Time.unscaledTime)/.65f),2),gold);
-   }else{
-    if(InTitle&&backdropTexture){
+    }else{
+    if((InTitle||ShowingCredits||pending!=0)&&backdropTexture){
      if(nightPrint){
       var lamp=backdrop.WorldToViewportPoint(VillageSet159.ShopLamp);
       var road=backdrop.WorldToViewportPoint(new Vector3(0,1.7f,34));
@@ -135,9 +133,10 @@ namespace Colares {
     }
     Paint(new(0,0,width,height),new(.013f,.027f,.037f,InTitle?(nightPrint?.055f:.67f):.62f));
     Paint(new(0,0,width,height),Color.white,shade);
-    if(confirmation!=0)Dialog();
+    if(pending!=0)Travel();
+    else if(ShowingCredits)Credits();
+    else if(confirmation!=0)Dialog();
     else if(page==1||page==2)Home();
-    else if(page==4)Credits();
     else if(page==6)Pick();
     else if(page==7)SlotsPanel();
     else Settings();
@@ -183,13 +182,6 @@ namespace Colares {
    Action(new(x+60,y+151,262,51),M("yes"),0);
    Action(new(x+342,y+151,262,51),M("cancel"),1);
   }
-  void Credits(){
-   Paint(new(0,0,width,height),Color.black);
-   Logo(height*.072f,height*.33f);
-   Type(new(0,height*.407f,width,46),M("studio")+"  Sombra Games",23,gold,Middle);
-   Type(new(width*.15f,height*.49f,width*.70f,height*.24f),M("inspired"),23,cream,Middle);
-   Action(new(width*.5f-103,height*.825f,206,46),M("back"),0);
-  }
   void Languages(float x,float y,float w,float h,bool first){
    for(int i=0;i<10;i++){
     Rect r=new(x+(i/5)*(w*.5f+5),y+i%5*h,w*.5f-10,h-6);
@@ -197,7 +189,7 @@ namespace Colares {
     if(i==Lex.Language)Paint(new(r.x,r.y,4,r.height),gold);
     Type(r,Lex.Names[i],21,selection==i?gold:cream,Middle,false,i);Hit(r,i);
    }
-   if(first)Type(new(x,y+5*h+6,w,38),"↵   "+M("yes"),18,ash,Middle);
+   if(first)Type(new(x,y+5*h+6,w,38),Label(Cmd.Confirm)+"   "+M("yes"),18,ash,Middle);
   }
   void Settings(){
    float w=Mathf.Min(width*.886f,1190),h=Mathf.Min(height*.91f,668);
@@ -214,11 +206,14 @@ namespace Colares {
      if(i<Editable){
       Type(new(r.x+12,r.y,r.width*.69f,r.height),Title((Cmd)i),17,cream);
       Type(new(r.x+r.width*.71f,r.y,r.width*.26f,r.height),Listening==i?"...":Label((Cmd)i),17,gold,Right);
+     }else if(Pad){
+      Type(new(r.x+12,r.y,r.width*.69f,r.height),M("pause"),17,cream);
+      Type(new(r.x+r.width*.71f,r.y,r.width*.26f,r.height),PadMenu,17,gold,Right);
      }else Type(r,M("reset"),17,gold,Middle);
     }
-    Type(new(x,y+h-127,w,45),Listening>=0?M("listen")+"   "+Feedback:string.IsNullOrEmpty(Feedback)?M("restoreOne"):Feedback,17,gold);
+    Type(new(x,y+h-127,w,45),Listening>=0?M("listen")+"   "+Feedback:Pad?M("padHelp"):string.IsNullOrEmpty(Feedback)?M("restoreOne"):Feedback,17,gold);
     Action(new(x+w-207,y+h-68,207,43),M("back"),16);
-    Type(new(x,y+h-66,w-225,39),Label(Cmd.Look)+"     /     "+Label(Cmd.Shutter)+"   "+Title(Cmd.Camera)+"      Esc   "+M("back"),15,ash);
+    Type(new(x,y+h-66,w-225,39),Label(Cmd.Look)+"     /     "+Label(Cmd.Shutter)+"   "+Title(Cmd.Camera)+"      "+Label(Cmd.Close)+"   "+M("back"),15,ash);
     return;
    }
    float tw=w/6;
@@ -266,7 +261,9 @@ namespace Colares {
     case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);break;
     case 2:
      Range(0,M("sensitivity"),sensitivity,.03f,.4f,true);Range(1,M("motion"),motion);
-     Option(2,"keys","›");break;
+     Option(2,"keys","›");
+     Range(3,M("padSpeed"),padSpeed,45,270,true);
+     Toggle(4,"invertPad",invertPad);break;
     case 3:
      Toggle(0,"free",free);Range(1,M("scale"),scale,.80f,1.30f);
      Toggle(2,"hints",hints);Option(3,"skip",lesson==1?M("on"):"›");
