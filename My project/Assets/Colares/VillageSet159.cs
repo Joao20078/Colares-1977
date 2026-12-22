@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Colares {
  public sealed class VillageSet159:ScriptableObject {
+  internal static Vector3 ShopLamp {get;private set;}
   public Mesh[] clothes,tables;
   public Mesh frame,glass,record;
   public Mesh sprig,package,compass;
@@ -57,7 +58,9 @@ namespace Colares {
      var roof=new GameObject("Roof").transform;
      roof.SetParent(stall,false);roof.localPosition=Vector3.up*2.53f;
      roof.gameObject.AddComponent<BoxCollider>().size=shop?new(4.76f,.32f,3.92f):new(4.43f,.29f,2.72f);
-     lamp(stall.TransformPoint(shop?1.65f:-1.48f,1.80f,shop?-1.75f:-.94f),.79f,true);
+     var hook=stall.TransformPoint(shop?1.65f:-1.48f,1.80f,shop?-1.75f:-.94f);
+     if(shop)ShopLamp=hook;
+     lamp(hook,.79f,true);
      if(bank)foreach(Transform herb in bank.transform){
       if(herb.name!="Folhagem de margem")continue;
       var point=stall.InverseTransformPoint(herb.position);

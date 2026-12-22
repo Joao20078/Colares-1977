@@ -27,8 +27,10 @@ public sealed partial class Menu16 : MonoBehaviour {
  int confirmation,pending;
  float startAt,saveUntil;
  Cinematic15 cinema;
+ Material nightPrint;
  Camera backdrop; RenderTexture backdropTexture; float menuClock;
  void OnDestroy(){Campaign163.Close();ReleaseBackdrop();if(tick)Destroy(tick);if(screen)Destroy(screen.gameObject);
+  if(nightPrint)Destroy(nightPrint);
   if(shade)Destroy(shade);if(serif)Destroy(serif);}
  void Awake(){
  cinema=FindAnyObjectByType<Cinematic15>();

@@ -24,6 +24,8 @@ namespace Colares {
   static readonly string[] tabs={"video","audio","control","game","access","language"};
   static string M(string key)=>Lex.T("Menu."+key);
   void InitScreen(){
+   var stock=Resources.Load<Shader>("Colares/Noite164");
+   if(stock&&stock.isSupported)nightPrint=new Material(stock);
    var root=new GameObject("Sombra Games",typeof(RectTransform),typeof(Canvas));
    screen=root.GetComponent<Canvas>();screen.renderMode=RenderMode.ScreenSpaceOverlay;screen.sortingOrder=300;
    var group=new GameObject("Colares 1977",typeof(RectTransform),typeof(CanvasGroup));
@@ -56,6 +58,8 @@ namespace Colares {
   }
   void Paint(Rect r,Color color,Texture texture=null){
    var img=Part<RawImage>(r,color);
+   // RawImages are pooled across pages, including studio artwork and settings.
+   img.material=texture&&texture==backdropTexture?nightPrint:null;
    img.texture=texture?texture:Texture2D.whiteTexture;
    img.uvRect=new Rect(0,0,1,1);
   }
@@ -119,11 +123,17 @@ namespace Colares {
     Paint(new(width*.5f-121,height*.56f,242*Mathf.Clamp01(1-(startAt-Time.unscaledTime)/.65f),2),gold);
    }else{
     if(InTitle&&backdropTexture){
+     if(nightPrint){
+      var lamp=backdrop.WorldToViewportPoint(VillageSet159.ShopLamp);
+      var road=backdrop.WorldToViewportPoint(new Vector3(0,1.7f,34));
+      nightPrint.SetVector("_Pier",new Vector4(lamp.x,lamp.y,road.x,road.y));
+      nightPrint.SetFloat("_Clock",Reduced||AmbientSound130.ReduceFlashes?0:menuClock);
+     }
      Paint(new(0,0,width,height),Color.white,backdropTexture);
      float a=width/height*9/16;
      pool[used-1].GetComponent<RawImage>().uvRect=a>=1?new(0,.5f-.5f/a,1,1/a):new(.5f-a*.5f,0,a,1);
     }
-    Paint(new(0,0,width,height),new(.018f,.052f,.047f,InTitle?.12f:.62f));
+    Paint(new(0,0,width,height),new(.013f,.027f,.037f,InTitle?(nightPrint?.055f:.67f):.62f));
     Paint(new(0,0,width,height),Color.white,shade);
     if(confirmation!=0)Dialog();
     else if(page==1||page==2)Home();
@@ -155,7 +165,7 @@ namespace Colares {
     Hit(rect,i);
     if(i==1){
      int n=saved?Campaign163.Slot(index).evidence.Length:0;
-     string title=Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
+     string title=n==16?S("end"):Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
      Type(new(x+2,rect.yMax-5,520,26),saved?title+"     /     "+n+" / 16":M("nosave"),15,ash);
     }
    }
