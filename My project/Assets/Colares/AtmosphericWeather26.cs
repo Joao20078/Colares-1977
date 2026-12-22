@@ -9,6 +9,11 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  float forestMist;
  public float windStrength; float weatherTarget,nextWeather; bool initialized; float originalMoon,originalFogStart,originalFogEnd; UnityEngine.Rendering.AmbientMode oldAmbientMode; Color oldSky,oldEquator,oldGround; float oldAmbientIntensity; FogMode oldFogMode; Color oldFogColor; float oldFogDensity; float riverMist,quiet,quietUntil,nextQuiet=35; Phenomena12 signal; Investigation11 investigation; StoryExpansion19 expansion;
  Color nightLight;
+ internal float Clock=>localTime;
+ internal void RestoreClock(float time){
+  localTime=Mathf.Clamp01(time);periodSet=Menu16.FreeExploration;
+  if(periodSet)Daylight=Sun(localTime);
+ }
  bool periodSet;
  Cinematic15 cinema;
  Light[] entries;

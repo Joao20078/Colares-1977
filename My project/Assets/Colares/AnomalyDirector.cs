@@ -129,8 +129,8 @@ namespace Colares
         public void ResetSession(bool clear){
             Cancel();tension=0;previous=-1;wait=44;wasDark=false;
             for(int i=0;i<last.Length;i++)last[i]=-999;
-            if(clear)PlayerPrefs.DeleteKey(Key);
-            seen=PlayerPrefs.GetInt(Key,0);
+            if(clear)Campaign163.DeleteKey(Key);
+            seen=Campaign163.GetInt(Key,0);
         }
         void OnDisable(){Cancel();}
         void OnDestroy(){if(slats)Destroy(slats);if(bloom)Destroy(bloom);if(instance==this)instance=null;}
@@ -163,13 +163,13 @@ namespace Colares
             int i=n-24;
             if(!eye||i<0||i>=sites.Length)return false;
             if(!Menu16.FreeExploration&&!evidence.Has(documents[i])&&
-                (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<sources[i]))==0)return false;
+                (Campaign163.GetInt("Colares.Interviews1201",0)&(1<<sources[i]))==0)return false;
             var delta=sites[i]-eye.transform.position;
             return delta.sqrMagnitude<24*24&&Vector3.Dot(eye.transform.forward,delta.normalized)>.52f;
         }
         void SaveSighting(){
             if(!observed||(seen&(1<<id))!=0)return;
-            seen|=1<<id;PlayerPrefs.SetInt(Key,seen);PlayerPrefs.Save();
+            seen|=1<<id;Campaign163.SetInt(Key,seen);PlayerPrefs.Save();
         }
         int Choose(Area place,int progress,float dark,float rain){
             int pick=-1;
@@ -177,7 +177,7 @@ namespace Colares
             for(int n=0;n<Catalog.Length;n++){
                 var e=Catalog[n];
                 if(e.place!=place||progress<e.threshold||n==previous||Time.time-last[n]<180)continue;
-                if(Landmark(n)&&!InReach(n))continue;
+                if(Landmark(n)&&(!InReach(n)||(!Menu16.FreeExploration&&(seen&(1<<n))!=0)))continue;
                 if(n>=NightStart){
                     if(dark<.8f||!eye)continue;
                     // Keep the apparition off dry land and the moving slats in a real interior.
@@ -229,7 +229,7 @@ namespace Colares
             wasDark=dark>=.8f;
             float rain=weather?weather.intensity:0;
             int total=evidence.Total;
-            if(!Menu16.FreeExploration&&(total>=16||total==0&&PlayerPrefs.GetInt("Colares.Interviews1201",0)==0))return;
+            if(!Menu16.FreeExploration&&(total>=16||total==0&&Campaign163.GetInt("Colares.Interviews1201",0)==0))return;
             tension=Mathf.MoveTowards(tension,.18f+.38f*dark+.3f*(total/16f)+rain*.14f,Time.deltaTime*.009f);
             wait-=Time.deltaTime;
             if(wait>0||Time.time<nextProbe)return;

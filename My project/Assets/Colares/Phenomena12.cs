@@ -38,7 +38,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  void OnDestroy(){if(halo)Destroy(halo);}
  void Start(){
  if(!GetComponent<AnomalyDirector>())gameObject.AddComponent<AnomalyDirector>();
- RestUntil=0;weather=FindAnyObjectByType<AtmosphericWeather26>();seen=PlayerPrefs.GetInt(SeenKey,0);
+ RestUntil=0;weather=FindAnyObjectByType<AtmosphericWeather26>();seen=Campaign163.GetInt(SeenKey,0);
  while(stage<thresholds.Length&&(seen&(1<<stage))!=0)stage++;
  AmbientSound130.Route(tone,AmbientSound130.Bus.Fenomenos);Interference=0;cinematic=FindFirstObjectByType<Cinematic15>();expansion=FindFirstObjectByType<StoryExpansion19>();if(apparition){baseScale=apparition.localScale;apparition.gameObject.SetActive(false);}if(glow)baseColor=glow.color;if(apparition){signalRenderer=apparition.GetComponentInChildren<Renderer>(true);signalBlock=new MaterialPropertyBlock();
  var shader=Resources.Load<Shader>("ColaresHalo");
@@ -84,7 +84,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  for(int i=0;i<speeds.Length;i++)if(residents[i])residents[i].speed=speeds[i]*(1-envelope);
  if(f>=1){
   seen|=1<<stage;
-  PlayerPrefs.SetInt(SeenKey,seen);PlayerPrefs.Save();
+  Campaign163.SetInt(SeenKey,seen);PlayerPrefs.Save();
   Restore();stage++;running=false;delay=-1;Rest(24);
  }
  }
@@ -92,9 +92,16 @@ public sealed class Phenomena12 : MonoBehaviour {
  void Restore(){Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);SignalStrength=0;Interference=0;if(reflection)reflection.intensity=0;if(spill)spill.intensity=0;if(signalRenderer)signalRenderer.SetPropertyBlock(null);if(apparition){apparition.localScale=baseScale;apparition.gameObject.SetActive(false);}if(glow){glow.intensity=0;glow.color=baseColor;}if(tone)tone.Stop();if(intensities!=null)for(int i=0;i<intensities.Length;i++)if(villageLights[i])villageLights[i].intensity=intensities[i];if(speeds!=null)for(int i=0;i<speeds.Length;i++)if(residents[i])residents[i].speed=speeds[i];}
  public void RecordWindow()=>RecordObservation(32);
  public void RecordObservation(int bit){
-  seen|=bit;PlayerPrefs.SetInt(SeenKey,seen);PlayerPrefs.Save();
+  seen|=bit;Campaign163.SetInt(SeenKey,seen);PlayerPrefs.Save();
  }
- public void ResetStory(){GetComponent<AnomalyDirector>()?.ResetSession(true);if(running)Restore();running=false;delay=-1;stage=0;thoughtUntil=0;seen=0;RestUntil=0;PlayerPrefs.DeleteKey(SeenKey);}
+ internal void RestoreEvents(){
+  GetComponent<AnomalyDirector>()?.ResetSession(false);
+  if(running)Restore();
+  running=false;delay=-1;stage=0;thoughtUntil=0;RestUntil=Time.time+5;
+  seen=Campaign163.GetInt(SeenKey);
+  while(stage<thresholds.Length&&(seen&(1<<stage))!=0)stage++;
+ }
+ public void ResetStory(){GetComponent<AnomalyDirector>()?.ResetSession(true);if(running)Restore();running=false;delay=-1;stage=0;thoughtUntil=0;seen=0;RestUntil=0;Campaign163.DeleteKey(SeenKey);}
  void OnDisable(){if(running){Restore();running=false;delay=-1;}}
 }
 }

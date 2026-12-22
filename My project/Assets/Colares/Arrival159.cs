@@ -16,22 +16,23 @@ namespace Colares {
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
   static void Init(){
    distance=turn=0;
-   learned=PlayerPrefs.GetInt(Progress,0);
+   learned=Campaign163.GetInt(Progress,0);
    Hints=PlayerPrefs.GetInt(Enabled,1)!=0;
   }
+  internal static void ReloadProgress(){Init();revision++;}
   public static void EnableHints(bool on){
    Hints=on;PlayerPrefs.SetInt(Enabled,on?1:0);PlayerPrefs.Save();revision++;
   }
   public static void Restart(bool replay=true){
-   distance=turn=0;learned=0;revision++;PlayerPrefs.SetInt(Progress,0);
+   distance=turn=0;learned=0;revision++;Campaign163.SetInt(Progress,0);
    if(replay)EnableHints(true);
   }
-  public static void Skip(){learned=All;PlayerPrefs.SetInt(Progress,All);PlayerPrefs.Save();revision++;}
+  public static void Skip(){learned=All;Campaign163.SetInt(Progress,All);PlayerPrefs.Save();revision++;}
   static bool Needs(Lesson id)=>(learned&(1<<(int)id))==0;
   internal static void Done(Lesson id){
    if(!Hints||!Needs(id))return;
    learned|=1<<(int)id;
-   PlayerPrefs.SetInt(Progress,learned);PlayerPrefs.Save();
+   Campaign163.SetInt(Progress,learned);PlayerPrefs.Save();
   }
   internal static void Motion(float meters,float degrees){
    if(!Hints||Skipped)return;
@@ -77,7 +78,7 @@ namespace Colares {
    else if(Needs(Lesson.Walk))Show(Lesson.Walk,Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
    else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key("Arrival.10"));
    else if(Needs(Lesson.Light)&&sky&&sky.Evening)Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));
-   else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||PlayerPrefs.GetInt("Colares.Interviews1201",0)!=0))
+   else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
     Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.12"));
    else if(Needs(Lesson.Photo)&&(story.Total>0||Phenomena12.Disturbance>.1f||!Needs(Lesson.Record)))
     Show(Lesson.Photo,Label(Cmd.Camera)+Lex.Key("Arrival.13")+Label(Cmd.Shutter)+Lex.Key("Arrival.14"));

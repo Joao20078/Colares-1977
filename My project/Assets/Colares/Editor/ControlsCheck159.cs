@@ -14,6 +14,7 @@ namespace Colares.EditorTools {
   static void Frame(string id){
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
    if(Arg("-immersion"))path=FilmFolder;
+   if(Arg("-slots163")||Arg("-open163"))path="QA/Screenshots/Checkpoints/";
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    Directory.CreateDirectory(path);
@@ -93,6 +94,11 @@ namespace Colares.EditorTools {
     if(i!=j)pairs++;
    }
    Debug.Log("RC159 conflitos rejeitados "+pairs);
+   if(Arg("-slots163")||Arg("-open163")){
+    var check=Slots163(menu,Arg("-open163"));
+    while(check.MoveNext())yield return check.Current;
+    yield break;
+   }
    if(Arg("-atlas")){
     var trial=International(menu);
     while(trial.MoveNext())yield return trial.Current;
@@ -109,6 +115,8 @@ namespace Colares.EditorTools {
    yield return 8;Frame("02-ajustes");yield return 4;
    yield return K.Escape;yield return 3;
    yield return K.UpArrow;yield return K.UpArrow;yield return K.Enter;
+   yield return K.Enter;
+   if(Read<int>(menu,"confirmation")!=0){yield return K.LeftArrow;yield return K.Enter;}
    for(int i=0;i<60&&!film.Playing;i++)yield return 3;
    Assert(film.Playing&&inv.Total==0,"Nova investigação e introdução");
    if(Arg("-immersion")){
@@ -129,7 +137,7 @@ namespace Colares.EditorTools {
    Verify((visitor.transform.position-startPos).magnitude>.68f&&Read<float>(visitor,"stamina")<1,"Andar e correr");
    Frame("04-olhar");yield return 4;
    InputSystem.QueueDeltaStateEvent(mouse.delta,new Vector2(124,0));yield return 4;
-   Verify((PlayerPrefs.GetInt("Colares.Arrival")&3)==3,"Movimento e mouse");
+   Verify((Campaign163.GetInt("Colares.Arrival")&3)==3,"Movimento e mouse");
    foreach(var k in new[]{K.A,K.S,K.D}){
     Vector3 origin=visitor.transform.position;
     yield return k;yield return 6;
@@ -209,15 +217,29 @@ namespace Colares.EditorTools {
    yield return K.Q;Verify(VillageDialogue10.Speaking==actor,"Conversa remapeada");
    yield return K.Q;Frame("12-perguntas");yield return 5;
    yield return K.DownArrow;yield return K.UpArrow;yield return K.Q;yield return K.Q;
-   Verify((PlayerPrefs.GetInt("Colares.Interviews1201",0)&1)!=0,"Depoimento anotado");
+   Verify((Campaign163.GetInt("Colares.Interviews1201",0)&1)!=0,"Depoimento anotado");
    yield return K.Escape;
-   Controls159.Reset();yield return 4;
+   Controls159.Reset();
+   // Inspection freezes both locomotion and the capsule to line up the shot.
+   // No save is legal there. Return to live movement before checking the queue.
+   Assert(Campaign163.Pending,"Salvar só após devolver o controle");
+   var motor=visitor.GetComponent<CharacterController>();
+   motor.enabled=true;visitor.enabled=true;
+   for(int i=0;i<120&&Campaign163.Pending;i++)yield return 1;
+   Verify(Campaign163.Slot(Campaign163.Active)?.journal.Any(e=>e.key=="Colares.Interviews1201"&&(e.value&1)!=0)==true,"Checkpoint de conversa em jogo");
    Verify(Binding(Cmd.Use)==K.E,"Restaurar E");
+   visitor.enabled=false;
    var first=inv.Item(0);
    Verify(Inspect(first,inv),"Visada do documento");
    yield return 14;Frame("13-pista");yield return 4;
    yield return K.E;Verify(inv.Total==1&&inv.Has(0),"Registro com E");
-   yield return 38;Frame("14-caderno");yield return 4;
+   Assert(Campaign163.Pending,"Aguardar apoio na carta");
+   motor.enabled=true;visitor.enabled=true;
+   yield return 38;
+   for(int i=0;i<90&&Campaign163.Pending;i++)yield return 1;
+   visitor.enabled=false;motor.enabled=false;
+   Verify(Campaign163.Slot(Campaign163.Active)?.evidence.Contains("arrival.letter")==true,"Checkpoint da carta por identificador");
+   Frame("14-caderno");yield return 4;
    yield return K.Tab;Verify(Notebook107.IsOpen,"Caderno Tab");
    yield return K.E;
    Verify(Read<int>(Object.FindAnyObjectByType<Notebook107>(),"selected")==0,"Ler com E no caderno");
@@ -229,7 +251,7 @@ namespace Colares.EditorTools {
    Frame("18-visor");yield return 4;
    InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
    InputSystem.QueueStateEvent(mouse,new MouseState());yield return 9;
-   Verify((PlayerPrefs.GetInt("Colares.Arrival")&64)!=0,"Fotografia gravada");
+   Verify((Campaign163.GetInt("Colares.Arrival")&64)!=0,"Fotografia gravada");
    yield return K.Escape;Verify(!PhotoArchive45.UsingCamera&&Time.timeScale>0,"Esc do visor sem pausa");
    yield return K.Tab;yield return K.LeftArrow;yield return K.LeftArrow;yield return K.LeftArrow;
    var album=Object.FindAnyObjectByType<PhotoArchive45>();
@@ -252,7 +274,7 @@ namespace Colares.EditorTools {
    var location=new Vector3(-48,0,-25);
    Position(location,location+Vector3.up*4+Vector3.forward*8);
    yield return 4;yield return K.E;
-   Verify(FieldArchive134.IsOpen&&(PlayerPrefs.GetInt("colares.fieldarchive134")&1)!=0,"Anotação de campo");
+   Verify(FieldArchive134.IsOpen&&(Campaign163.GetInt("colares.fieldarchive134")&1)!=0,"Anotação de campo");
    Frame("20-campo");yield return 5;yield return K.Escape;
    var props=Object.FindObjectsByType<InteractiveProp17>();
    foreach(var kind in new[]{InteractiveProp17.Kind.Drawer, InteractiveProp17.Kind.Pickup, InteractiveProp17.Kind.Switch}){
@@ -353,22 +375,22 @@ namespace Colares.EditorTools {
    var field=Object.FindAnyObjectByType<FieldArchive134>();
    var facade=GameObject.Find("Village homes/Casa 1").transform;
    var returns=new Vector3[]{new(-65,.2f,-32),new(31,0,0),new(2.45f,0,-58.6f),facade.TransformPoint(.05f,.79f,-1.65f)};
-   var prev=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
+   var prev=Campaign163.GetInt(AnomalyDirector.Key,0);
    for(int i=0;i<4;i++){
     var pos=returns[i];
     Position(pos,pos+Vector3.up*8+Vector3.forward);
     yield return 4;
     Verify(InteractionFocus120.Target()!=field,"Sem retorno antecipado "+i);
     // Seed only the sighting mask. These checks exercise the return, not the original phenomenon.
-    PlayerPrefs.SetInt(AnomalyDirector.Key,prev|(1<<(28+i)));
+    Campaign163.SetInt(AnomalyDirector.Key,prev|(1<<(28+i)));
     yield return 4;
     if(i==0){yield return K.Tab;yield return K.RightArrow;yield return K.RightArrow;
      Frame("22-sinais");yield return 4;yield return K.Escape;yield return 4;}
     yield return K.E;
-    Verify(FieldArchive134.IsOpen&&(PlayerPrefs.GetInt("colares.fieldarchive134")&(1<<(4+i)))!=0,"Retorno "+i+" pelo caderno");
+    Verify(FieldArchive134.IsOpen&&(Campaign163.GetInt("colares.fieldarchive134")&(1<<(4+i)))!=0,"Retorno "+i+" pelo caderno");
     if(i==0){Frame("23-retorno");yield return 4;}
     if(FieldArchive134.IsOpen)yield return K.Escape;
-    PlayerPrefs.SetInt(AnomalyDirector.Key,prev);
+    Campaign163.SetInt(AnomalyDirector.Key,prev);
    }
    Arrival159.Restart();
    KeyPress(K.W);yield return 2;KeyPress();
@@ -381,7 +403,7 @@ namespace Colares.EditorTools {
    InputSystem.QueueDeltaStateEvent(mouse.delta,new Vector2(120,0));yield return 43;
    Frame("24-lanterna");yield return 5;
    yield return K.F;
-   Verify((PlayerPrefs.GetInt("Colares.Arrival")&128)!=0,"Lição da lanterna");
+   Verify((Campaign163.GetInt("Colares.Arrival")&128)!=0,"Lição da lanterna");
    Arrival159.Skip();Verify(Arrival159.Skipped,"Pular tutorial");
    Arrival159.EnableHints(false);Controls159.Reload();Verify(!Arrival159.Hints,"Desativar");
    Arrival159.Restart();Verify(Arrival159.Hints&&!Arrival159.Skipped,"Revisitar");

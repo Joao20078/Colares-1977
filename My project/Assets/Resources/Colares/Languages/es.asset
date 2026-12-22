@@ -3370,6 +3370,66 @@ MonoBehaviour:
     m_Localized: Reducir destellos y parpadeos
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: Puerto de llegada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: Partidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: Espacio libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Partida anterior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: En curso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Tiempo de juego    \u2022    Pistas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Informe entregado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: Espera a un momento seguro para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: "Guardado autom\xE1tico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: No se pudo acceder a la partida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: Copia recuperada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: "Archivo da\xF1ado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: Partida anterior importada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: "Requiere una versi\xF3n posterior."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: "\xBFSobrescribir esta partida?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

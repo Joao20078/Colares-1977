@@ -1,5 +1,13 @@
 # Próxima atualização
 
+## RC163.0 — Próximas verificações
+
+1. Jogar a campanha em ordem livre e confirmar o retorno em travessias, interiores e eventos da floresta. Usar dados de QA e preservar Campaigns e Photographs juntos.
+2. Medir gravação com muitas fotos, simular falta de espaço e interrupção da escrita em ambiente isolado. Verificar um perfil antigo representativo.
+3. Revisar a matriz de traduções por idioma e conferir menus e caderno em outras dimensões de Game View.
+
+[Registro da última rodada](My%20project/QA/RC1630.md)
+
 ## RC161.0 — Próximas verificações
 
 1. Fazer uma campanha contínua com coleta manual em ordem livre, incluindo a vigília e a volta ao menu pelo epílogo. Repetir a partir de uma cópia de save anterior.

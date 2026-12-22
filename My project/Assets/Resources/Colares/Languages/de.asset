@@ -3370,6 +3370,66 @@ MonoBehaviour:
     m_Localized: Lichtblitze und Flackern reduzieren
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: Anlegestelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: "Spielst\xE4nde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: Freier Platz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Alter Spielstand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: Aktiv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Spielzeit    \u2022    Hinweise"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Bericht abgegeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: Bitte in einem sicheren Moment speichern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: Automatisch gespeichert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: "Spielstand nicht verf\xFCgbar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: Sicherung geladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: "Datei besch\xE4digt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: Alter Spielstand importiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: Neuere Version erforderlich.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: "Diesen Spielstand \xFCberschreiben?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

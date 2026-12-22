@@ -837,3 +837,18 @@ Menu.date	Outubro de 1977	October 1977	Octubre de 1977	Octobre 1977	Oktober 1977
 Menu.journal	Caderno de Miguel	Miguel’s notebook	Cuaderno de Miguel	Carnet de Miguel	Miguels Notizbuch	Taccuino di Miguel	Блокнот Miguel	Miguel 的笔记本	Miguel の手帳	Miguel의 수첩
 Menu.sound	Reduzir picos de volume	Reduce loud sounds	Reducir picos de volumen	Atténuer les sons forts	Lautstärkespitzen senken	Riduci picchi di volume	Снизить громкие звуки	减弱高音量	大きな音を抑える	큰 소리 줄이기
 Menu.flash	Reduzir clarões e oscilações	Reduce flashes and flicker	Reducir destellos y parpadeos	Réduire les éclairs et le scintillement	Lichtblitze und Flackern reduzieren	Riduci lampi e sfarfallio	Снизить вспышки и мерцание	减少闪光和闪烁	閃光とちらつきを抑える	섬광과 깜박임 줄이기
+Save.port	Porto de chegada	Landing	Puerto de llegada	Débarcadère	Anlegestelle	Approdo	Место высадки	抵达码头	船着き場	선착장
+Save.campaigns	Partidas	Campaigns	Partidas	Parties	Spielstände	Partite	Кампании	存档	セーブデータ	저장 파일
+Save.empty	Espaço livre	Empty slot	Espacio libre	Emplacement libre	Freier Platz	Spazio libero	Пустая ячейка	空存档	空きスロット	빈 슬롯
+Save.legacy	Partida anterior	Legacy save	Partida anterior	Ancienne sauvegarde	Alter Spielstand	Vecchio salvataggio	Старое сохранение	旧版存档	旧バージョン	이전 저장 파일
+Save.active	Em jogo	Active	En curso	En cours	Aktiv	In corso	Текущая	当前	プレイ中	진행 중
+Save.legend	Tempo de jogo    •    Evidências	Play time    •    Evidence	Tiempo de juego    •    Pistas	Temps de jeu    •    Indices	Spielzeit    •    Hinweise	Tempo di gioco    •    Indizi	Время в игре    •    Улики	游戏时间    •    线索	プレイ時間    •    証拠	플레이 시간    •    단서
+Save.end	Relato entregue	Report filed	Informe entregado	Article remis	Bericht abgegeben	Articolo consegnato	Статья сдана	报道已提交	記事提出済み	기사 제출 완료
+Save.unsafe	Aguarde um momento seguro para salvar.	Wait for a safe moment to save.	Espera a un momento seguro para guardar.	Attendez un moment sûr pour sauvegarder.	Bitte in einem sicheren Moment speichern.	Attendi un momento sicuro per salvare.	Дождитесь безопасного момента.	请在安全时保存。	安全な状態で保存してください。	안전할 때 저장하세요.
+Save.auto	Progresso salvo	Autosaved	Guardado automático	Sauvegarde auto	Automatisch gespeichert	Salvataggio automatico	Автосохранение	已自动保存	オートセーブ完了	자동 저장 완료
+Save.failed	Não foi possível acessar a partida.	Could not access this save.	No se pudo acceder a la partida.	Sauvegarde inaccessible.	Spielstand nicht verfügbar.	Salvataggio non disponibile.	Ошибка доступа к сохранению.	无法访问存档。	セーブデータにアクセスできません。	저장 파일에 접근할 수 없습니다.
+Save.recovered	Cópia recuperada	Backup restored	Copia recuperada	Copie restaurée	Sicherung geladen	Copia recuperata	Копия восстановлена	已恢复备份	バックアップを復元	백업 복구 완료
+Save.damaged	Arquivo danificado	Damaged save	Archivo dañado	Fichier endommagé	Datei beschädigt	File danneggiato	Файл повреждён	存档已损坏	データ破損	손상된 파일
+Save.migrated	Partida anterior importada	Old save imported	Partida anterior importada	Ancienne partie importée	Alter Spielstand importiert	Vecchio salvataggio importato	Сохранение импортировано	已导入旧存档	旧データを読み込みました	이전 파일 가져옴
+Save.future	Requer uma versão mais recente.	Requires a newer version.	Requiere una versión posterior.	Version plus récente requise.	Neuere Version erforderlich.	Richiede una versione più recente.	Требуется новая версия.	需要更新的版本。	新しいバージョンが必要です。	최신 버전이 필요합니다.
+Save.overwrite	Substituir a partida neste espaço?	Overwrite the save in this slot?	¿Sobrescribir esta partida?	Remplacer cette sauvegarde ?	Diesen Spielstand überschreiben?	Sovrascrivere questo salvataggio?	Заменить это сохранение?	覆盖此存档？	このセーブデータを上書きしますか？	이 저장 파일을 덮어쓸까요?

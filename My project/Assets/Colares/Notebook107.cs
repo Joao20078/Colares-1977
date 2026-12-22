@@ -143,20 +143,20 @@ public sealed class Notebook107:MonoBehaviour {
    if(photos)photos.DrawAlbum(ink,h-245-(TextPt(16)-16)*6);
   }else if(tab==Field){
    Lex.Line(Lex.Key("Notebook.24"),heading);
-   if((PlayerPrefs.GetInt("colares.fieldarchive134",0)|PlayerPrefs.GetInt("Colares.Forest1174",0)|PlayerPrefs.GetInt("Colares.Abandoned1192",0))==0)
+   if((Campaign163.GetInt("colares.fieldarchive134",0)|Campaign163.GetInt("Colares.Forest1174",0)|Campaign163.GetInt("Colares.Abandoned1192",0))==0)
     Lex.Line(Lex.Key("Notebook.25"),ink);
    if(field)field.DrawNotes(heading,ink);
    if(forest)forest.DrawNotes(heading,ink);
    if(abandoned)abandoned.DrawNotes(heading,ink);
-   if((PlayerPrefs.GetInt("colares.fieldarchive134",0)&1)!=0&&Objectives1201.Annotated(0))
+   if((Campaign163.GetInt("colares.fieldarchive134",0)&1)!=0&&Objectives1201.Annotated(0))
     Lex.Line(Lex.Key("Notebook.26"),ink);
-   if((PlayerPrefs.GetInt("Colares.Forest1174",0)&1)!=0&&investigation.Has(1))
+   if((Campaign163.GetInt("Colares.Forest1174",0)&1)!=0&&investigation.Has(1))
     Lex.Line(Lex.Key("Notebook.27"),ink);
   }else if(tab==4){
    TideCase160.Draw(heading,ink,small);
    Lex.Line(Lex.Key("Notebook.28"),ink);
-   int seen=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
-   int entries=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
+   int seen=Campaign163.GetInt(Phenomena12.SeenKey,0);
+   int entries=Campaign163.GetInt(AnomalyDirector.Key,0);
    if(field)field.Leads(entries,small);
    for(int i=0;i<AnomalyDirector.Catalog.Length;i++)
     if((entries&(1<<i))!=0)Lex.Line("— "+AnomalyDirector.Catalog[i].note,ink);
@@ -164,11 +164,11 @@ public sealed class Notebook107:MonoBehaviour {
    for(int i=0;i<Phenomena12.Notes.Length;i++)
     if((seen&(1<<i))!=0)Lex.Line(Phenomena12.Notes[i],ink);
    if((seen&32)!=0)Lex.Line(Lex.Key("Notebook.30"),ink);
-   else if((PlayerPrefs.GetInt("Colares.Interviews1201",0)&2)!=0)
+   else if((Campaign163.GetInt("Colares.Interviews1201",0)&2)!=0)
     Lex.Line(Lex.Key("Notebook.31"),ink);
    GUILayout.Space(14);
    if((seen&64)!=0)Lex.Line(Lex.Key("Notebook.32"),ink);
-   else if(investigation.Has(1)||(PlayerPrefs.GetInt("Colares.Interviews1201",0)&1)!=0)
+   else if(investigation.Has(1)||(Campaign163.GetInt("Colares.Interviews1201",0)&1)!=0)
     Lex.Line(Lex.Key("Notebook.33")+Label(Cmd.Use)+"]",ink);
    Lex.Line(Lex.Key("Investigation.10")+investigation.Lead(),ink);
    GUILayout.Space(14);
@@ -204,7 +204,7 @@ public sealed class Notebook107:MonoBehaviour {
     if(selected==entry)Lex.Document(archive.notes[i],ink);
    }
   }else if(tab==3){
-   int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+   int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
    if(interviews==0)Lex.Line(Lex.Key("Notebook.41"),ink);
    foreach(var person in VillageResident10.ActiveResidents){
     int id=Objectives1201.ResidentIndex(person.residentName);
@@ -217,13 +217,13 @@ public sealed class Notebook107:MonoBehaviour {
      if(Objectives1201.Annotated(id)){
       Lex.Line(Lex.Key("Notebook.42")+edge.prompt,small);
       Lex.Line("“"+edge.answer+"”",ink);
-     }else if(edge.Available(investigation,PlayerPrefs.GetInt(AnomalyDirector.Key,0))){
+     }else if(edge.Available(investigation,Campaign163.GetInt(AnomalyDirector.Key,0))){
       Lex.Line(Lex.Key("Notebook.43")+edge.prompt,small);
      }
     }
-    if(id==0&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
+    if(id==0&&(Campaign163.GetInt(Phenomena12.SeenKey,0)&1)!=0)
      Lex.Line(Lex.Key("Notebook.44"),ink);
-    if(id==1&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0)
+    if(id==1&&(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)!=0)
      Lex.Line(Lex.Key("Notebook.45"),ink);
     GUILayout.Space(10);
    }

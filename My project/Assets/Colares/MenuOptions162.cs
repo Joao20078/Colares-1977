@@ -85,14 +85,16 @@ namespace Colares {
     int action=confirmation;confirmation=0;
     bool accept=selection==0;selection=priorRow;
     if(!accept)return;
-    if(action==1)Begin(1);else {if(page==2)Save();Application.Quit();}
+    if(action==1)Begin(1);
+    else if(action==3)ManualSave();
+    else {if(page==2&&Safe()&&!WriteSlot(Campaign163.Active,false))return;Application.Quit();}
     return;
    }
    switch(page){
     case 1:
      switch(selection){
-      case 0:if(PlayerPrefs.HasKey("Colares.Progress"))Ask(1);else Begin(1);break;
-      case 1:if(PlayerPrefs.HasKey("Colares.Progress"))Begin(2);break;
+      case 0:ChooseSlot(1);break;
+      case 1:ChooseSlot(2);break;
       case 2:OpenOptions(false);break;
       case 3:Go(4);break;
       case 4:Ask(2);break;
@@ -101,11 +103,11 @@ namespace Colares {
     case 2:
      switch(selection){
       case 0:Resume();break;
-      case 1:if(PlayerPrefs.HasKey("Colares.Progress"))Begin(2);break;
-      case 2:Save();break;
+      case 1:ChooseSlot(2);break;
+      case 2:ChooseSlot(3);break;
       case 3:OpenOptions(false);break;
       case 4:OpenOptions(true);break;
-      case 5:Save();Go(1);break;
+      case 5:if(WriteSlot(Campaign163.Active,false)){Campaign163.Close();Go(1);}break;
       case 6:Ask(2);break;
      }
      break;
@@ -123,6 +125,7 @@ namespace Colares {
      else Go(3,2);
      break;
     case 6:Lex.Select(selection,true);Go(1);break;
+    case 7:PickSlot();break;
    }
   }
   int priorRow;
@@ -149,6 +152,7 @@ namespace Colares {
     else if(page==4)Go(1,3);
     else if(page==5)Go(3,2);
     else if(page==6){selection=Lex.Language;Submit();}
+    else if(page==7)Go(returnPage,editedBack);
     return;
    }
    int v=Tap(Cmd.Down)?1:Tap(Cmd.Up)?-1:0;
@@ -170,7 +174,7 @@ namespace Colares {
     if(v!=0)selection=(selection+v+10)%10;
     if(h!=0)selection=(selection+5)%10;
    }else{
-    int count=page==1?5:page==2?7:1;
+    int count=page==1?5:page==2?7:page==7?4:1;
     selection=(selection+count+v)%count;
    }
    if(Tap(Cmd.Confirm)){Submit();return;}

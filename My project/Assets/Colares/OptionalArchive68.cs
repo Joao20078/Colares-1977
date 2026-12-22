@@ -14,7 +14,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
    if(documents[i] && (hit==documents[i] || hit.IsChildOf(documents[i])))return i;
   return -1;
  }
- void Start(){mask=PlayerPrefs.GetInt("Colares.Archive68",0);view=Camera.main;main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();}
+ void Start(){mask=Campaign163.GetInt("Colares.Archive68",0);view=Camera.main;main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();}
  void Update(){
   if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking||
      VillageDialogue10.ClosedFrame==Time.frameCount||(main&&main.JournalOpen)||(extra&&extra.JournalOpen))return;
@@ -35,7 +35,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
   if(!Has(id))AmbientSound130.Play(id==6?AmbientSound130.Cue.Switch:AmbientSound130.Cue.Paper,
    AmbientSound130.Bus.Efeitos,hit.point,.42f,true,1);
   mask|=1<<id;
-  PlayerPrefs.SetInt("Colares.Archive68",mask);
+  Campaign163.SetInt("Colares.Archive68",mask);
   PlayerPrefs.Save();
   Arrival159.Done(Lesson.Record);
  ShowRecord(id);
@@ -46,6 +46,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
   IsOpen=open=true;
  }
  void OnDisable(){if(Current==this)Current=null;IsOpen=false;open=false;}
+ internal void RestoreArchive(){ResetArchive();selected=-1;mask=Campaign163.GetInt("Colares.Archive68");}
  public void ResetArchive(){mask=0;open=false;IsOpen=false;}
  void OnGUI(){
   if(Time.timeScale<=0||!view||!view.enabled)return;

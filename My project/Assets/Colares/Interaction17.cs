@@ -55,7 +55,7 @@ public sealed class Interaction17 : MonoBehaviour {
  for(int i=0;i<count;i++){var hit=holdHits[i];if(!hit.collider||hit.rigidbody==held||hit.collider.GetComponentInParent<FoundationPlayer>())continue;distance=Mathf.Min(distance,Mathf.Max(.25f,hit.distance-.18f));}
  Vector3 target=origin+direction*distance;held.linearVelocity=Vector3.ClampMagnitude((target-held.worldCenterOfMass)*8,4);held.angularVelocity*=Mathf.Exp(-Time.fixedDeltaTime*8);
  }}
- void Release(){if(held){held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
+ void Release(){if(held){Campaign163.Request();held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
  void OnDisable(){Release();}
  void OnDestroy(){if(click)Destroy(click);}
  void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?Lex.Key("Interaction.4"):focus.kind==InteractiveProp17.Kind.Pickup?Lex.Key("Interaction.5")+focus.label:focus.ActionLabel);}

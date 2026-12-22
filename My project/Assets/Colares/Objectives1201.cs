@@ -42,10 +42,10 @@ public sealed class Objectives1201:MonoBehaviour {
    Lex.Key("Objectives.30"),
    Lex.Key("Objectives.31"))
  };
- internal static bool Annotated(int id)=>(PlayerPrefs.GetInt(FollowUpKey,0)&(1<<id))!=0;
+ internal static bool Annotated(int id)=>(Campaign163.GetInt(FollowUpKey,0)&(1<<id))!=0;
  internal static void Annotate(int id){
   if(id<0||id>=Margins.Length||Annotated(id))return;
-  PlayerPrefs.SetInt(FollowUpKey,PlayerPrefs.GetInt(FollowUpKey,0)|(1<<id));
+  Campaign163.SetInt(FollowUpKey,Campaign163.GetInt(FollowUpKey,0)|(1<<id));
   PlayerPrefs.Save();
   if(instance)instance.Notify(Lex.Key("Objectives.32")+Names[id]);
  }
@@ -53,13 +53,16 @@ public sealed class Objectives1201:MonoBehaviour {
  int mask;float noticeUntil;string notice;bool visible;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<Objectives1201>())new GameObject("RC1201 Objectives").AddComponent<Objectives1201>();}
- void Awake(){instance=this;mask=PlayerPrefs.GetInt(Key,0);}
+ void Awake(){instance=this;mask=Campaign163.GetInt(Key,0);}
  void OnDestroy(){if(instance==this)instance=null;}
+ internal static void RestoreLog(){
+  if(instance){instance.mask=Campaign163.GetInt(Key);instance.visible=false;instance.noticeUntil=0;}
+ }
  public static void ResetLog(){
   foreach(var actor in VillageResident10.ActiveResidents)if(actor)actor.SharedWork=false;
-  PlayerPrefs.DeleteKey(Key);PlayerPrefs.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.visible=false;instance.noticeUntil=0;}}
+  Campaign163.DeleteKey(Key);Campaign163.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.visible=false;instance.noticeUntil=0;}}
  public static int ResidentIndex(string name)=>System.Array.IndexOf(Names,name=="Antônio"?"Antonio":name);
- public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=PlayerPrefs.GetInt(Key,0),next=old|(1<<i);if(next==old)return;PlayerPrefs.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify(Lex.Key("Objectives.34")+name);}}
+ public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=Campaign163.GetInt(Key,0),next=old|(1<<i);if(next==old)return;Campaign163.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify(Lex.Key("Objectives.34")+name);}}
  internal static void DismissNotice(){if(instance)instance.noticeUntil=0;}
  void Notify(string s){notice=s;noticeUntil=Time.unscaledTime+4;}
  int Count(){int n=0;for(int i=0;i<Names.Length;i++)if((mask&(1<<i))!=0)n++;return n;}

@@ -37,11 +37,11 @@ public sealed class FieldArchive134 : MonoBehaviour {
    Lex.Line(done?Lex.Key("FieldArchive.21")+titles[4+i]:leads[i],style);
   }
  }
- internal void Restore()=>mask=PlayerPrefs.GetInt("colares.fieldarchive134",0);
+ internal void Restore()=>mask=Campaign163.GetInt("colares.fieldarchive134",0);
  internal int Nearby(){
   if(!player)return -1;
   int near=-1;float best=5;
-  int signs=PlayerPrefs.GetInt(AnomalyDirector.Key,0);
+  int signs=Campaign163.GetInt(AnomalyDirector.Key,0);
   for(int i=0;i<sites.Length;i++){
    if((mask&(1<<i))!=0)continue;
    if(i>=4&&(AnomalyDirector.Active||!Seen(i-4,signs)))continue;
@@ -55,11 +55,11 @@ public sealed class FieldArchive134 : MonoBehaviour {
  void Update(){
   if(!Tap(Cmd.Use)||InteractionFocus120.Target()!=this)return;
   int i=Nearby();if(i<0)return;
-  mask|=1<<i;PlayerPrefs.SetInt("colares.fieldarchive134",mask);PlayerPrefs.Save();
+  mask|=1<<i;Campaign163.SetInt("colares.fieldarchive134",mask);PlayerPrefs.Save();
   Notebook107.ReadField(titles[i]);
  }
  internal void DrawNotes(GUIStyle title,GUIStyle ink){
-  int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+  int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
   for(int pass=0;pass<2;pass++)for(int i=0;i<sites.Length;i++){
    if((mask&(1<<i))==0||Notebook107.Latest(titles[i])!=(pass==0))continue;
    Notebook107.FieldEntry(titles[i],notes[i],title,ink);

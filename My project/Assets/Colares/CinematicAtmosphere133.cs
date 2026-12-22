@@ -33,6 +33,11 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   return false;
  }
  readonly System.Collections.Generic.List<Transform> homes=new();
+ internal void ResetForLoad(){
+  EndReel();RiverPass(1);
+  if(glow)Finish();
+  window=false;nextEvent=Time.time+55;nextWindow=Time.time+6;
+ }
  void Finish(){
   Strength=0;active=false;Visible=false;glow.intensity=0;if(orb)orb.enabled=false;
   nextEvent=Time.time+Random.Range(78,125);nextWindow=Time.time+(window?125:35);
@@ -125,10 +130,10 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   if(Time.time<Phenomena12.RestUntil||Time.time<nextWindow)return;
   nextWindow=Time.time+.65f;
   int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
-  int interviews=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+  int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
   bool eligible=Menu16.FreeExploration||progress>=2||interviews!=0;
   if(!eligible)return;
-  window=(Menu16.FreeExploration||(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());
+  window=(Menu16.FreeExploration||(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());
   if(!window){
    if(Time.time<nextEvent||Physics.Raycast(player.position+Vector3.up*.5f,Vector3.up,4,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))return;
    stage=progress>=6?1:0;

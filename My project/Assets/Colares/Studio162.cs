@@ -129,6 +129,7 @@ namespace Colares {
     else if(page==1||page==2)Home();
     else if(page==4)Credits();
     else if(page==6)Pick();
+    else if(page==7)SlotsPanel();
     else Settings();
     if(!Reduced&&transition>.001f)Paint(new(0,0,width,height),new(0,0,0,.44f*transition));
    }
@@ -140,7 +141,8 @@ namespace Colares {
    Type(new(x,y,550,32),"PARÁ    /    "+M("date").ToUpperInvariant(),16,gold);
    Type(new(x-5,y+24,580,109),home?"COLARES":M("pause"),home?91:72,cream,Left,true,home?0:-1);
    float top=height*(home?.349f:.298f),h=Mathf.Min(home?57:50,height*(home?.092f:.081f));
-   bool saved=PlayerPrefs.HasKey("Colares.Progress");
+   int index=Campaign163.Latest;
+   bool saved=index>=0;
    var items=home?homeKeys:pauseKeys;
    float RowY(int row)=>top+row*h+(row>1?24:0);
    if(cursor<0||Reduced||transition>.92f)cursor=RowY(selection);
@@ -152,12 +154,12 @@ namespace Colares {
     Type(new(x+(on?9:0),rect.y,427,h),M(items[i]),on?29:24,i==1&&!saved?ash:on?gold:cream,Left,on);
     Hit(rect,i);
     if(i==1){
-     int n=PlayerPrefs.GetInt("Colares.Progress",0)+PlayerPrefs.GetInt("Colares.Expansion19",0);
+     int n=saved?Campaign163.Slot(index).evidence.Length:0;
      string title=Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
      Type(new(x+2,rect.yMax-5,520,26),saved?title+"     /     "+n+" / 16":M("nosave"),15,ash);
     }
    }
-   Type(new(x,height-67,470,31),saveUntil>Time.unscaledTime?M("saved"):free?M("free"):M("journal"),16,ash);
+   Type(new(x,height-67,470,31),toastUntil>Time.unscaledTime?S(toast):saveUntil>Time.unscaledTime?M("saved"):free?M("free"):M("journal"),16,ash);
    Type(new(width-338,height-67,265,31),"S O M B R A    G A M E S",15,cream,Right);
   }
   void Action(Rect r,string name,int id){
@@ -167,7 +169,7 @@ namespace Colares {
   void Dialog(){
    float x=(width-665)*.5f,y=height*.5f-121;
    Paint(new(x,y,665,242),coal);
-   Type(new(x+28,y+23,609,101),M(confirmation==1?"replace":"leave"),30,cream,Middle,true);
+   Type(new(x+28,y+23,609,101),confirmation==3?S("overwrite"):M(confirmation==1?"replace":"leave"),30,cream,Middle,true);
    Action(new(x+60,y+151,262,51),M("yes"),0);
    Action(new(x+342,y+151,262,51),M("cancel"),1);
   }

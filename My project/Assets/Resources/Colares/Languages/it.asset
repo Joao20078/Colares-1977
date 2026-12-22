@@ -3372,6 +3372,66 @@ MonoBehaviour:
     m_Localized: Riduci lampi e sfarfallio
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: Approdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: Partite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: Spazio libero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Vecchio salvataggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: In corso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Tempo di gioco    \u2022    Indizi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Articolo consegnato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: Attendi un momento sicuro per salvare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: Salvataggio automatico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: Salvataggio non disponibile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: Copia recuperata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: File danneggiato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: Vecchio salvataggio importato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: "Richiede una versione pi\xF9 recente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: Sovrascrivere questo salvataggio?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

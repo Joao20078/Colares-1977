@@ -159,8 +159,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   showing=trying=false;
   var notes=Objectives1201.Margins;
   extraQuestion=residentId>=0&&residentId<notes.Length&&
-   (PlayerPrefs.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
-   (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,PlayerPrefs.GetInt(AnomalyDirector.Key,0)));
+   (Campaign163.GetInt("Colares.Interviews1201",0)&(1<<residentId))!=0&&
+   (Objectives1201.Annotated(residentId)||notes[residentId].Available(book,Campaign163.GetInt(AnomalyDirector.Key,0)));
   var prompts=new System.Collections.Generic.List<string>(7){question,followup,Lex.Key("VillageDialogue.106")};
   if(extraQuestion)prompts.Add(notes[residentId].prompt);
   string tide=TideCase160.Question(residentId);
@@ -184,6 +184,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    Demonstrate();return;
   }
   visitedTopics|=1<<index;choosing=false;
+  if(!trying&&index<3&&residentId>=0)Campaign163.SetInt("Topics."+residentId,visitedTopics&7);
   secondTopic=index!=0;recordMargin=extraQuestion&&index==3;
   if(index==tideIndex){
    recordTide=true;lines=new[]{TideCase160.Reply(residentId)};page=0;return;
@@ -197,7 +198,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  bool choosing;
  int choice;
  public static int ClosedFrame {get;private set;}=-1;
- void Close(){if(Speaking)ClosedFrame=Time.frameCount;Speaking=null;lines=null;choosing=showing=trying=false;}
+ void Close(){if(Speaking){ClosedFrame=Time.frameCount;Campaign163.Request();}Speaking=null;lines=null;choosing=showing=trying=false;}
  void OnDisable(){Close();}
  string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
@@ -206,7 +207,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
  followup=Lex.Key("VillageDialogue.110");followupAnswer=Lex.Key("VillageDialogue.111");
- var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=PlayerPrefs.GetInt(key,0)>0;visitedTopics=0;
+ var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=Campaign163.GetInt(key,0)>0;visitedTopics=Campaign163.GetInt("Topics."+residentId,0)&7;
  string intro=Lex.Key("VillageDialogue.112"),detail=Lex.Key("VillageDialogue.113"),later=Lex.Key("VillageDialogue.114");
  question=Lex.Key("VillageDialogue.109");
  switch(n.residentName){
@@ -256,11 +257,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(returningVisit&&residentId>=0&&residentId<Objectives1201.Margins.Length)
   intro=Objectives1201.Margins[residentId].greeting;
  if(n.residentName=="Dona Celina"){
-  bool window=(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&32)!=0;
+  bool window=(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)!=0;
   detail=window?Lex.Key("VillageDialogue.192"):Lex.Key("VillageDialogue.193");
- }else if(n.residentName=="Seu Bento"&&(PlayerPrefs.GetInt(Phenomena12.SeenKey,0)&1)!=0)
+ }else if(n.residentName=="Seu Bento"&&(Campaign163.GetInt(Phenomena12.SeenKey,0)&1)!=0)
   detail=Lex.Key("VillageDialogue.194");
- int witnessed=PlayerPrefs.GetInt(Phenomena12.SeenKey,0);
+ int witnessed=Campaign163.GetInt(Phenomena12.SeenKey,0);
  if(n.residentName=="Seu Bento")
   contextAnswer=(witnessed&64)!=0?Lex.Key("VillageDialogue.195"):Lex.Key("VillageDialogue.196");
  if(n.residentName=="Raimundo"&&(witnessed&32)!=0)
@@ -308,7 +309,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  bool AdvancePage(){
   if(!secondTopic&&page==1&&Speaking){
    Objectives1201.Record(Speaking.residentName);
-   PlayerPrefs.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
+   Campaign163.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
   }
   if(recordTide&&Speaking){TideCase160.Interview(residentId);recordTide=false;}
   if(recordMargin&&Speaking){Objectives1201.Annotate(residentId);recordMargin=false;}

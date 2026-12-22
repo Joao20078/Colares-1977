@@ -77,6 +77,12 @@ namespace Colares.EditorTools {
    for(int i=0;i<6;i++){
     Assert(Read<int>(menu,"tab")==i,"Aba "+i);
     InspectType(menu,category[i]);Frame(category[i]);yield return 4;
+    Controls159.Accessibility(1.4f,false);
+    for(int j=0;j<10;j++){
+     Lex.Select(j);yield return 2;
+     InspectType(menu,category[i]+"/"+Lex.Codes[j]);
+    }
+    Controls159.Accessibility(1,false);Lex.Select(0);
     if(i<5)yield return K.RightArrow;
    }
    yield return K.DownArrow;yield return K.DownArrow;yield return K.Enter;yield return 5;
@@ -92,6 +98,8 @@ namespace Colares.EditorTools {
    yield return K.DownArrow;yield return K.Enter;yield return 7;
    Frame("confirm");yield return 5;yield return K.Escape;
    yield return K.DownArrow;yield return K.Enter;
+   yield return K.Enter;
+   if(Read<int>(menu,"confirmation")!=0){yield return K.LeftArrow;yield return K.Enter;}
    Frame("loading");yield return 4;
    for(int i=0;i<130&&!film.Playing;i++)yield return 0;
    Assert(film.Playing,"Nova partida");
@@ -99,6 +107,7 @@ namespace Colares.EditorTools {
    Assert(!film.Playing&&visitor.enabled,"Controle de Miguel");
    Debug.Log("RC162 chegada "+visitor.transform.position+" olho "+InteractionFocus120.View().transform.position);
    Frame("arrival");yield return 5;
+   Debug.Log($"RC163 arrival active={Campaign163.Active} pending={Campaign163.Pending} grounded={visitor.GetComponent<CharacterController>().isGrounded} data={Campaign163.Slot(Campaign163.Active)?.chapter}");
    yield return K.Escape;yield return 15;Frame("pause");yield return 4;
    for(int i=0;i<3;i++)yield return K.DownArrow;
    yield return K.Enter;yield return K.LeftArrow;

@@ -9,7 +9,7 @@ public class AbandonedInvestigation1192:MonoBehaviour {
  int mask; float pulse; int active=-1;
  const string Key="Colares.Abandoned1192";
  void Start()=>Restore();
- internal void Restore(){pulse=0;active=-1;mask=PlayerPrefs.GetInt(Key,0);for(int i=0;i<documents.Length;i++)if(documents[i])documents[i].gameObject.SetActive((mask&(1<<i))==0);foreach(var l in glows)if(l)l.enabled=false;}
+ internal void Restore(){pulse=0;active=-1;mask=Campaign163.GetInt(Key,0);for(int i=0;i<documents.Length;i++)if(documents[i])documents[i].gameObject.SetActive((mask&(1<<i))==0);foreach(var l in glows)if(l)l.enabled=false;}
  internal int Nearby(){var cam=InteractionFocus120.View();if(!cam)return -1;for(int i=0;i<documents.Length&&i<3;i++){var d=documents[i];if(!d||!d.gameObject.activeInHierarchy)continue;var delta=d.position-cam.transform.position;if(delta.magnitude<2.5f&&Vector3.Dot(cam.transform.forward,delta.normalized)>.65f){if(!Physics.Linecast(cam.transform.position,d.position,out RaycastHit hit)||hit.transform==d)return i;}}return -1;}
  void Update(){
   if(Time.timeScale<=0)return;
@@ -17,7 +17,7 @@ public class AbandonedInvestigation1192:MonoBehaviour {
   if(pulse>0){pulse=Mathf.Max(0,pulse-Time.deltaTime);if(active>=0&&active<glows.Length&&glows[active]){glows[active].enabled=pulse>0;glows[active].intensity=2*Mathf.Sin(Mathf.PI*pulse/8);}}
   if(Tap(Cmd.Use)&&InteractionFocus120.Target()==this){
    int i=Nearby();if(i<0)return;
-   mask|=1<<i;PlayerPrefs.SetInt(Key,mask);PlayerPrefs.Save();
+   mask|=1<<i;Campaign163.SetInt(Key,mask);PlayerPrefs.Save();
    documents[i].gameObject.SetActive(false);
    Notebook107.ReadField(titles[i]);
 if(active>=0&&active<glows.Length&&glows[active])glows[active].enabled=false;active=i;pulse=8;}}

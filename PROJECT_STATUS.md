@@ -1,5 +1,11 @@
 # Estado
 
+## RC163.0 — Campanhas e checkpoints
+
+A cena permanece Colares_RC149 no Unity 6000.6.11f1 com URP. Há três partidas, salvamento manual e automático, migração do perfil antigo e recuperação por cópia. O Play Mode gravou e releu os oito capítulos e o desfecho em dois processos do Editor. O roteiro final de interação passou nas 76 verificações.
+
+[Salvamento e testes](My%20project/QA/RC1630.md) · [Apresentação, idiomas e chegada](My%20project/QA/RC1620.md) · [Revisão das traduções](My%20project/Localization/README.md)
+
 ## RC161.0 — Final Immersion Overhaul
 
 A cena continua sendo Colares_RC149, no Unity 6000.6.11f1. A apresentação do capítulo fica à esquerda. A tecla de objetivo alterna entre consulta do destino e tela livre. A rua agora segue do trapiche ao largo, passando pelo pouso de palha. A vigília noturna se aproxima de Miguel a partir dos lampiões mais distantes.

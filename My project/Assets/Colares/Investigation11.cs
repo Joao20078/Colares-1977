@@ -79,6 +79,7 @@ namespace Colares
 
         public void LoadDocuments(string prefix = "Colares.")
         {
+            if(Campaign163.Active>=0&&prefix=="Colares."){var data=Campaign163.Slot(Campaign163.Active);RestoreMask(data==null?0:Campaign163.EvidenceMask(data));return;}
             int village = Mathf.Clamp(PlayerPrefs.GetInt(prefix+"Progress"), 0, evidence.Length);
             int district = Mathf.Clamp(PlayerPrefs.GetInt(prefix+"Expansion19"), 0, Length-evidence.Length);
             int legacy = ((1 << village)-1) | (((1 << district)-1) << evidence.Length);
@@ -104,6 +105,7 @@ namespace Colares
 
         public void SaveDocuments(string prefix = "Colares.")
         {
+            if(Campaign163.Active>=0&&prefix=="Colares."){Campaign163.Request();return;}
             PlayerPrefs.SetInt(prefix+SaveKey, found);
             PlayerPrefs.SetInt(prefix+"Progress", collected);
             PlayerPrefs.SetInt(prefix+"Expansion19", expansion ? expansion.progress : 0);
@@ -113,6 +115,7 @@ namespace Colares
         {
             if (id < 0 || id >= Length || Has(id) || !Item(id)) return false;
             Latest = id;
+            Campaign163.Request();
             found |= 1 << id;
             if (id < evidence.Length) collected++;
             else expansion.progress++;

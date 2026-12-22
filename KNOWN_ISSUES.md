@@ -1,5 +1,12 @@
 # Problemas conhecidos
 
+## RC163.0 — Limites da validação
+
+- O perfil antigo sem máscara conserva apenas contagens. A migração infere a sequência e não conhece o tempo anterior. Uma cópia recuperada pode estar um checkpoint atrás. As fotos exigem a pasta Photographs.
+- O ensaio entre processos usou perfis isolados e coleta automatizada. Ainda faltam percurso manual integral, falha física de disco, verificação de todas as combinações de objetos e medição de desempenho no PC alvo.
+- A tradução assistida exige revisão humana, em especial nos diálogos e documentos. As quatro dimensões de tela foram verificadas no painel de vídeo. O teste das demais páginas usou a Game View de QA.
+- Ao mover imóveis, verificar a identidade dos objetos vinculados à posição. Há avisos de uso de APIs obsoletas.
+
 ## RC161.0 — Cobertura de validação
 
 A caminhada até o largo cobre o eixo da rua. Faltam os atalhos laterais e percursos com uma partida antiga. Os ensaios dos capítulos restauram estados de progresso. As imagens da Game View usam a resolução da janela de QA. A família da fonte de título depende das fontes instaladas no Windows. Desempenho em 1080p ainda sem medição.

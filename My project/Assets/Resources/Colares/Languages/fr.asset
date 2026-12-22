@@ -3370,6 +3370,66 @@ MonoBehaviour:
     m_Localized: "R\xE9duire les \xE9clairs et le scintillement"
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: "D\xE9barcad\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: Parties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: Emplacement libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Ancienne sauvegarde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: En cours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Temps de jeu    \u2022    Indices"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Article remis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: "Attendez un moment s\xFBr pour sauvegarder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: Sauvegarde auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: Sauvegarde inaccessible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: "Copie restaur\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: "Fichier endommag\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: "Ancienne partie import\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: "Version plus r\xE9cente requise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: Remplacer cette sauvegarde ?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

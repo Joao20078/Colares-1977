@@ -34,7 +34,19 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   Kind.Switch=>(open?Lex.Key("InteractiveProp.14"):Lex.Key("InteractiveProp.15"))+label,
   _=>label
  };
- void Awake(){BindCabinet();rest=transform.localPosition;rotation=transform.localRotation;if(kind==Kind.Switch&&targetLight)open=targetLight.enabled;stateKey=BuildKey();if(kind!=Kind.Pickup&&kind!=Kind.Crank&&PlayerPrefs.HasKey(stateKey))open=PlayerPrefs.GetInt(stateKey)!=0;amount=open?1:0;Apply();}
+ // The RC17 furniture layout has one of each control per cabinet. Keep its
+ // original path only for importing PlayerPrefs, independent of sibling order now.
+ internal string PersistId=>kind==Kind.Lid?"chest."+houseId:
+  transform.parent&&transform.parent.name=="RC17 interactive cabinet"?
+   Menu16.WorldId("cabinet."+kind,transform.parent):stateKey;
+ bool initial;
+ internal int Initial(bool legacy)=>legacy?PlayerPrefs.GetInt(stateKey,initial?1:0):initial?1:0;
+ internal void RestoreState(int code){
+  open=code!=0;amount=open?1:0;velocity=remaining=0;
+  if(kind==Kind.Crank)transform.localRotation=rotation;
+  Apply();
+ }
+ void Awake(){BindCabinet();rest=transform.localPosition;rotation=transform.localRotation;if(kind==Kind.Switch&&targetLight)open=targetLight.enabled;stateKey=BuildKey();initial=open;if(kind!=Kind.Pickup&&kind!=Kind.Crank&&PlayerPrefs.HasKey(stateKey))open=PlayerPrefs.GetInt(stateKey)!=0;amount=open?1:0;Apply();}
  string BuildKey(){
   if(kind==Kind.Lid&&houseId!=null)return "Colares.Arca."+gameObject.scene.name+"."+houseId;
   string path="";for(Transform t=transform;t;t=t.parent)path="/"+t.name+"["+t.GetSiblingIndex()+"]"+path;return "Colares.Prop139."+gameObject.scene.name+path;}
@@ -55,7 +67,7 @@ public sealed class InteractiveProp17 : MonoBehaviour {
    AmbientSound130.Play(crankSound,AmbientSound130.Bus.Efeitos,transform.position,.56f,true);
    return;
   }
-  open=!open;PlayerPrefs.SetInt(stateKey,open?1:0);PlayerPrefs.Save();
+  open=!open;if(Campaign163.Active>=0)Campaign163.Request();else{PlayerPrefs.SetInt(stateKey,open?1:0);PlayerPrefs.Save();}
   if(kind==Kind.Lid){
    AmbientSound130.Play(open?AmbientSound130.Cue.Creak:AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.48f,true);
    return;

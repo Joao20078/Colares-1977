@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC163.0 — Continuidade da campanha
+
+O fluxo de chegada, o menu e o caderno compartilham as tabelas de idioma. As três partidas possuem registros independentes. A cobertura atual inclui encerramento, reabertura do Editor e recuperação da cópia. As próximas verificações incluem campanha manual prolongada, revisão de traduções e medição do tempo de gravação com um álbum extenso.
+
 ## RC161.0 — Final Immersion Overhaul
 
 A apresentação dos capítulos, o arco do rio e o caminho entre a margem e o largo passaram pela mesma revisão. A próxima rodada de QA deve observar como o jogador encontra os locais sem manter o destino fixado. Manter as imagens de referência e a cena original para comparação.

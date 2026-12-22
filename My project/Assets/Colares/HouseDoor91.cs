@@ -10,6 +10,11 @@ public sealed class HouseDoor91:MonoBehaviour {
  Collider blocker;
  readonly Collider[] overlaps=new Collider[16];
 
+ internal int SavedState=>(open?1001:0)+Mathf.RoundToInt(amount*1000);
+ internal void RestoreDoor(int code){
+  open=code>=1001;amount=Mathf.Clamp01((code%1001)*.001f);velocity=0;blocker=null;
+  transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
+ }
  void Start(){
   rest=transform.localRotation;
   var leaf=transform.Find("Door");
@@ -50,7 +55,7 @@ public sealed class HouseDoor91:MonoBehaviour {
   if(Time.timeScale<=0)return;
 
   if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
-   open=!open;Arrival159.Done(Lesson.Use);
+   open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
    AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.26f,true,.87f);
   }

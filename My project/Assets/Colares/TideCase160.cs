@@ -6,13 +6,13 @@ namespace Colares {
  public static class TideCase160 {
   const string Key="Colares.Mare160";
   const int Reel=1, Bento=2, Celina=4, Paper=8, River=16, Compared=32;
-  static int Notes=>PlayerPrefs.GetInt(Key,0);
+  static int Notes=>Campaign163.GetInt(Key,0);
   static bool Has(int mask,int bit)=>(mask&bit)!=0;
   static int Evidence {
    get {
     int result=Notes;
     if(OptionalArchive68.Current&&OptionalArchive68.Current.Has(9))result|=Paper;
-    if((PlayerPrefs.GetInt(AnomalyDirector.Key,0)&(1<<28))!=0)result|=River;
+    if((Campaign163.GetInt(AnomalyDirector.Key,0)&(1<<28))!=0)result|=River;
     return result;
    }
   }
@@ -25,9 +25,9 @@ namespace Colares {
   static void Write(int bit){
    int m=Notes;
    if(Has(m,bit))return;
-   PlayerPrefs.SetInt(Key,m|bit);PlayerPrefs.Save();
+   Campaign163.SetInt(Key,m|bit);PlayerPrefs.Save();
   }
-  internal static void Clear()=>PlayerPrefs.DeleteKey(Key);
+  internal static void Clear()=>Campaign163.DeleteKey(Key);
   internal static void Wind(){Write(Reel);Arrival159.Done(Lesson.Record);}
   internal static void Compare(){
    if(!CanCompare)return;

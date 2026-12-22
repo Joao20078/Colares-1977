@@ -3367,6 +3367,66 @@ MonoBehaviour:
     m_Key: Menu.flash
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Key: Save.port
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Key: Save.campaigns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Key: Save.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Key: Save.legacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Key: Save.active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Key: Save.legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Key: Save.end
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Key: Save.unsafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Key: Save.auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Key: Save.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Key: Save.recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Key: Save.damaged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Key: Save.migrated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Key: Save.future
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Key: Save.overwrite
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

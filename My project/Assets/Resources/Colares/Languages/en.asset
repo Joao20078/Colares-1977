@@ -3372,6 +3372,66 @@ MonoBehaviour:
     m_Localized: Reduce flashes and flicker
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: Landing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: Campaigns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: Empty slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Legacy save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: Active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Play time    \u2022    Evidence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Report filed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: Wait for a safe moment to save.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: Autosaved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: Could not access this save.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: Backup restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: Damaged save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: Old save imported
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: Requires a newer version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: Overwrite the save in this slot?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

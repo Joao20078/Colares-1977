@@ -105,7 +105,55 @@ namespace Colares {
    m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",AmazonPalette.SignalEmission*3);signal.GetComponent<Renderer>().material=m;}
    signal.SetActive(false);
   }
-  public void SaveCheckpoint()=>WriteCheckpoint("Colares.Checkpoint");
+  public void SaveCheckpoint(){
+   if(Campaign163.Active>=0)Campaign163.Request();else WriteCheckpoint("Colares.Checkpoint");
+  }
+  internal bool CanCheckpoint=>isActiveAndEnabled&&controller&&controller.enabled&&controller.isGrounded&&
+   view&&view.enabled&&float.IsFinite(transform.position.sqrMagnitude)&&Time.unscaledTime>=islandRecoveryUntil;
+  internal void CaptureLocation(Campaign163.Record save){
+   save.scene=gameObject.scene.name;save.position=transform.position;save.location=Campaign163.Region(save.position);
+   save.yaw=transform.eulerAngles.y;save.pitch=pitch;save.flashlight=torch&&torch.enabled;
+  }
+  internal bool RestoreLocation(Campaign163.Record save){
+   bool legacy=save!=null&&gameObject.scene.name=="Colares_RC149"&&
+    save.scene is "Colares_RC1472" or "Colares_RC148" or "Colares_RC1481" or "Colares_RC1482" or "Colares_RC1483";
+   bool same=save!=null&&(save.scene==gameObject.scene.name||legacy);
+   float yaw=same&&float.IsFinite(save.yaw)?save.yaw:arrivalRotation.eulerAngles.y;
+   var facing=Quaternion.Euler(0,yaw,0);
+   bool Place(Vector3 point){
+    if(!float.IsFinite(point.sqrMagnitude)||point.y< -2||point.y>10||Mathf.Abs(point.x)>340||Mathf.Abs(point.z)>320)return false;
+    if(!Physics.Raycast(point+Vector3.up*.36f,Vector3.down,out var ground,.96f,~0,QueryTriggerInteraction.Ignore)||
+       ground.normal.y<.67f||ground.rigidbody||ground.collider.GetComponentInParent<VillageResident10>())return false;
+    // A saved foot can sit slightly below a newly imported floor. Never jump to a roof.
+    point.y=ground.point.y+controller.height*.5f-controller.center.y+.038f;
+    var center=point+facing*controller.center;
+    float radius=controller.radius;
+    float half=Mathf.Max(0,controller.height*.5f-radius);
+    if(Physics.CheckCapsule(center-Vector3.up*half,center+Vector3.up*half,radius,~0,QueryTriggerInteraction.Ignore))return false;
+    transform.SetPositionAndRotation(point,facing);
+    islandSafePosition=point;islandSafeValid=true;
+    return true;
+   }
+   bool enabledBefore=controller.enabled;
+   controller.enabled=false;Physics.SyncTransforms();
+   try{
+    bool ok=same&&Place(save.position);
+    for(int i=0;same&&!ok&&i<16;i++){
+     var delta=Quaternion.Euler(0,i*45,0)*Vector3.forward*(i<8?.63f:1.28f);
+     ok=Place(save.position+delta);
+    }
+    if(!ok){
+     facing=arrivalRotation;
+     for(int i=0;i<18&&!ok;i++)ok=Place(arrival+Vector3.forward*(i*.71f));
+    }
+    if(!ok)return false;
+    vertical=0;velocity=Vector3.zero;islandRecoveryUntil=0;
+    pitch=same&&float.IsFinite(save.pitch)?Mathf.Clamp(save.pitch,-85,85):0;
+    if(view)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
+    if(torch)torch.enabled=save==null||save.flashlight;
+    return true;
+   }finally{controller.enabled=enabledBefore;}
+  }
   void WriteCheckpoint(string prefix){if(!controller||!controller.isGrounded||!view)return;var p=transform.position;PlayerPrefs.SetString(prefix+"Scene",SceneManager.GetActiveScene().name);PlayerPrefs.SetFloat(prefix+"X",p.x);PlayerPrefs.SetFloat(prefix+"Y",p.y);PlayerPrefs.SetFloat(prefix+"Z",p.z);PlayerPrefs.SetFloat(prefix+"Yaw",transform.eulerAngles.y);PlayerPrefs.SetFloat(prefix+"Pitch",pitch);PlayerPrefs.SetInt(prefix+"Torch",torch&&torch.enabled?1:0);PlayerPrefs.Save();}
   public void RestoreCheckpoint()=>ReadCheckpoint("Colares.Checkpoint");
   void ReadCheckpoint(string prefix){

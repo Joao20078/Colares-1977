@@ -63,6 +63,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  listener=gameplay.GetComponent<AudioListener>(); expansion=FindFirstObjectByType<StoryExpansion19>(); cinematicListener=o.AddComponent<AudioListener>();cinematicListener.enabled=false;
 
  }
+ internal int NextFilm=>next;
+ internal void RestoreFilms(int cursor){Finish();next=Mathf.Clamp(cursor,0,thresholds.Length);initialized=true;nextTrip=0;}
  public void ResetStory(){Finish();next=0;initialized=false;}
  void Update(){
  if(!cinematic)return;
@@ -357,7 +359,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  SetStage();
  }
  void Finish(){
- if(!playing)return;ClosedFrame=Time.frameCount;playing=false;prologue=false;ClearStage();
+ if(!playing)return;Campaign163.Request();ClosedFrame=Time.frameCount;playing=false;prologue=false;ClearStage();
  if(sequence==9){
   if(boat)boat.Dock();
   if(atmosphere)atmosphere.RiverPass(1);

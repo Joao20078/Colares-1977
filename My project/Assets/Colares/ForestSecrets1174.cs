@@ -7,7 +7,7 @@ public class ForestSecrets1174:MonoBehaviour {
  readonly string[] notes={Lex.Key("ForestSecrets.3"),Lex.Key("ForestSecrets.4"),Lex.Key("ForestSecrets.5")};
  int mask;float encounter;bool triggered;
  void Start()=>Restore();
- internal void Restore(){encounter=0;triggered=false;mask=PlayerPrefs.GetInt("Colares.Forest1174",0);for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive((mask&(1<<i))==0);if(distantLight)distantLight.enabled=false;}
+ internal void Restore(){encounter=0;triggered=false;mask=Campaign163.GetInt("Colares.Forest1174",0);for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive((mask&(1<<i))==0);if(distantLight)distantLight.enabled=false;}
  internal int Nearby(){
   var cam=InteractionFocus120.View();if(!cam)return -1;
   for(int i=0;i<clues.Length&&i<titles.Length;i++){
@@ -24,7 +24,7 @@ public class ForestSecrets1174:MonoBehaviour {
   var cam=InteractionFocus120.View();if(!cam)return;
   if(Tap(Cmd.Use)&&InteractionFocus120.Target()==this){
    int i=Nearby();if(i<0)return;
-   mask|=1<<i;PlayerPrefs.SetInt("Colares.Forest1174",mask);PlayerPrefs.Save();
+   mask|=1<<i;Campaign163.SetInt("Colares.Forest1174",mask);PlayerPrefs.Save();
    clues[i].gameObject.SetActive(false);
    Notebook107.ReadField(titles[i]);
   }

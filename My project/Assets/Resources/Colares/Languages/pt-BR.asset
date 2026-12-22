@@ -3372,6 +3372,66 @@ MonoBehaviour:
     m_Localized: "Reduzir clar\xF5es e oscila\xE7\xF5es"
     m_Metadata:
       m_Items: []
+  - m_Id: 839
+    m_Localized: Porto de chegada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 840
+    m_Localized: Partidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 841
+    m_Localized: "Espa\xE7o livre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 842
+    m_Localized: Partida anterior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 843
+    m_Localized: Em jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 844
+    m_Localized: "Tempo de jogo    \u2022    Evid\xEAncias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 845
+    m_Localized: Relato entregue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 846
+    m_Localized: Aguarde um momento seguro para salvar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 847
+    m_Localized: Progresso salvo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 848
+    m_Localized: "N\xE3o foi poss\xEDvel acessar a partida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 849
+    m_Localized: "C\xF3pia recuperada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 850
+    m_Localized: Arquivo danificado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 851
+    m_Localized: Partida anterior importada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 852
+    m_Localized: "Requer uma vers\xE3o mais recente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 853
+    m_Localized: "Substituir a partida neste espa\xE7o?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

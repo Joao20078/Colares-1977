@@ -7,10 +7,16 @@ public sealed class Television106:MonoBehaviour {
  readonly List<Set> sets=new List<Set>();Texture2D noise;AudioClip hiss;float next;Set target;
  readonly Color32[] pixels=new Color32[64*48];
  readonly System.Random snow=new System.Random(153);
+ internal void SaveSets(List<Campaign163.Item> items){
+  foreach(var s in sets)if(s.on)items.Add(new Campaign163.Item{id=Menu16.WorldId("tv",s.root),state=1});
+ }
+ internal void RestoreSets(Dictionary<string,Campaign163.Item> saved){
+  foreach(var s in sets)if(s.on!=saved.ContainsKey(Menu16.WorldId("tv",s.root)))Toggle(s);
+ }
  public int Count=>sets.Count;
  public void Switch(int index){Toggle(sets[index]);}
  static void Toggle(Set s){
-  s.on=!s.on;s.screen.sharedMaterial=s.on?s.display:s.original;
+  Campaign163.Request();s.on=!s.on;s.screen.sharedMaterial=s.on?s.display:s.original;
   if(s.on)s.audio.Play();else s.audio.Stop();
  }
  void Sweep(float strength){

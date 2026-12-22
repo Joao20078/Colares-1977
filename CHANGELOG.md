@@ -1,5 +1,17 @@
 # Changelog
 
+## RC163.0 — Campanhas e checkpoints
+
+- JSON v2 por campanha, verificação de integridade, gravação atômica, cópia recuperável e leitura de PlayerPrefs anteriores.
+- Evidências por ID, diário, entrevistas, fotos por partida, horário, equipamento, eventos, estado de objetos e posição verificada antes da retomada.
+- Seletor na pausa e no menu principal, confirmação, resumo de progresso e aviso discreto em dez idiomas. Teste de reabertura e corrupção em dados isolados.
+
+## RC162.0 — Sombra Games, idiomas e chegada
+
+- Abertura com a marca oficial, novo menu sobre a vila, seis áreas de configuração, confirmação, pausa e créditos.
+- Unity Localization com seletor no primeiro acesso, preferência persistente, alternativa em português e dez tabelas. A RC163 amplia de 838 para 853 chaves.
+- Venda de madeira e abrigo de pescadores na chegada, caminho, vegetação de margem, som local e atividade de Raimundo.
+
 ## RC161.0 — Final Immersion Overhaul
 
 - Ficha lateral de capítulo e caderno com título, oito marcas de progresso, tecla configurável e destino sob demanda. O tempo de leitura fica suspenso enquanto a câmera está ocupada.

@@ -1,0 +1,265 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using UnityEngine;
+
+namespace Colares {
+ // Preferences still own controls, display, language and audio. Narrative writes are
+ // staged here until the player and the world are both in a recoverable state.
+ public static class Campaign163 {
+  public const int Version=2, Slots=3;
+  [Serializable] public sealed class Entry {
+   public string key;
+   public int value;
+  }
+  [Serializable] public sealed class Item {
+   public string id;
+   public int state;
+   public Vector3 position;
+   public Quaternion rotation;
+  }
+  [Serializable] public sealed class Record {
+   public int version=Version,slot,chapter,nextFilm;
+   public string id,utc,scene,location,objective,checksum="";
+   public double seconds;
+   public Vector3 position;
+   public float yaw,pitch,clock;
+   public bool flashlight=true,exploration,completed;
+   public string[] evidence,documents,inventory,photos;
+   public Entry[] journal;
+   public Item[] objects;
+  }
+  // These IDs are permanent. The mask is only a runtime adapter to RC150.
+  public static readonly string[] Evidence={
+   "arrival.letter","fisher.note","radio.log","chapel.note","forest.map","horizon.print","pier.account","article.initial",
+   "clinic.register","shop.letter","chapel.book","family.note","trail.east","clearing.log","witness.letter","article.draft"
+  };
+  static readonly string[] Archive={"watch","accounts","route","salt","scale","negative","switch","copy","batteries","parcel","cups"};
+  static readonly string[] Field={"bank","path","north","chapel","wake","echo","wire","shutters"};
+  static readonly string[] Forest={"cabin.book","stream.entry","unsigned.letter"};
+  static readonly string[] Ruins={"ruins.diary","ruins.chapel","ruins.post"};
+  static readonly string[] Residents={"Seu Bento","Dona Celina","Raimundo","Luzia","Antônio","Francisca","Joana Sales","Nilo Pires"};
+  static readonly string[] LegacyKeys={"Colares.Arrival","Colares.Interviews1201","Colares.Margens157",
+   "Colares.Locations1213","Colares.StoryEvents1211",AnomalyDirector.Key,Phenomena12.SeenKey,"Colares.Mare160"};
+  static readonly (string key,string[] ids)[] Groups={
+   ("Colares.Archive68",Archive),("colares.fieldarchive134",Field),("Colares.Forest1174",Forest),("Colares.Abandoned1192",Ruins)
+  };
+  static readonly Dictionary<string,int> flags=new();
+  static readonly List<string> photos=new();
+  static readonly Record[] slots=new Record[Slots];
+  static readonly bool[] recovered=new bool[Slots],damaged=new bool[Slots],future=new bool[Slots];
+  static string campaign;
+  public static int Active {get;private set;}=-1;
+  public static bool Pending {get;private set;}
+  public static double Seconds;
+  public static bool Migrated {get;private set;}
+  public static bool NeedsImport=>Active==0&&Migrated;
+#if UNITY_EDITOR
+  public static string TestRoot {private get;set;}
+  public static string Root=>Application.productName=="ControlsQA159"&&TestRoot!=null?TestRoot:Path.Combine(Application.persistentDataPath,"Campaigns");
+#else
+  public static string Root=>Path.Combine(Application.persistentDataPath,"Campaigns");
+#endif
+  public static string Album=>Path.Combine(Application.persistentDataPath,"Photographs");
+  public static string FileFor(int slot){
+   if(slot<0||slot>=Slots)throw new ArgumentOutOfRangeException(nameof(slot));
+   return Path.Combine(Root,"campaign-"+(slot+1)+".json");
+  }
+  public static Record Slot(int index)=>slots[index];
+  public static bool Recovered(int index)=>recovered[index];
+  public static bool Damaged(int index)=>damaged[index];
+  public static bool Protected(int index)=>future[index];
+  public static int Latest {
+   get{
+    int best=-1;
+    for(int i=0;i<Slots;i++)if(slots[i]!=null&&(best<0||string.CompareOrdinal(slots[i].utc,slots[best].utc)>0))best=i;
+    return best;
+   }
+  }
+  public static int GetInt(string key,int fallback=0)=>Active<0?PlayerPrefs.GetInt(key,fallback):
+   flags.TryGetValue(key,out int value)?value:fallback;
+  public static void SetInt(string key,int value){
+   if(Active<0){PlayerPrefs.SetInt(key,value);return;}
+   if(!flags.TryGetValue(key,out int before)||before!=value){flags[key]=value;Request();}
+  }
+  public static void DeleteKey(string key){
+   if(Active<0)PlayerPrefs.DeleteKey(key);
+   else if(flags.Remove(key))Request();
+  }
+  public static void Request(){if(Active>=0)Pending=true;}
+  public static void AddPhoto(string file){
+   if(Active<0)return;
+   photos.Add(Path.GetFileName(file));Request();
+  }
+  public static IEnumerable<string> Photos(){
+   if(!Directory.Exists(Album))return Array.Empty<string>();
+   if(Active<0)return LegacyPhotos();
+   return photos.Select(n=>Path.Combine(Album,n)).Where(File.Exists);
+  }
+  static string[] LegacyPhotos()=>Directory.GetFiles(Album,"*.png").Where(p=>!Path.GetFileName(p).StartsWith("c-",StringComparison.Ordinal)).ToArray();
+  public static string PhotoName=>Active>=0?"c-"+campaign+"-"+DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fffffff"):DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
+  static bool SafeName(string name)=>!string.IsNullOrEmpty(name)&&name.Length<192&&
+   name.IndexOfAny(Path.GetInvalidFileNameChars())<0&&name==Path.GetFileName(name)&&name.EndsWith(".png",StringComparison.OrdinalIgnoreCase);
+  static string[] Expand(string[] ids,int bits)=>ids.Where((id,i)=>(bits&(1<<i))!=0).ToArray();
+  static int Mask(string[] ids,string[] owned){
+   int bits=0;
+   foreach(string id in owned){int i=Array.IndexOf(ids,id);if(i>=0)bits|=1<<i;}
+   return bits;
+  }
+  public static int EvidenceMask(Record data)=>Mask(Evidence,data.evidence);
+  static int Goal(int mask){
+   for(int i=0;i<16;i++)if((mask&(1<<i))==0)return i;
+   return -1;
+  }
+  static Record Snapshot(int slot,int mask,int lead){
+   int count=Expand(Evidence,mask).Length;
+   return new Record{
+    slot=slot+1,id=campaign,seconds=Seconds,utc=DateTime.UtcNow.ToString("O"),
+    chapter=Narrative121.Chapter(count,0)+1,completed=count==16,
+    objective=lead>=0&&lead<Evidence.Length?Evidence[lead]:"article.delivered",
+    inventory=new[]{"flashlight","camera","field-notebook"},
+    evidence=Expand(Evidence,mask),documents=Groups.SelectMany(g=>Expand(g.ids,GetInt(g.key))).ToArray(),
+    photos=photos.ToArray(),objects=Array.Empty<Item>(),
+    journal=flags.Where(p=>!Groups.Any(g=>g.key==p.Key)).OrderBy(p=>p.Key,StringComparer.Ordinal)
+     .Select(p=>new Entry{key=p.Key,value=p.Value}).ToArray()
+   };
+  }
+  // Capture the old, global profile once. Never clear it, including photographs.
+  static Record Legacy(){
+   int a=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Progress"),0,8);
+   int b=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Expansion19"),0,8);
+   int mask=PlayerPrefs.GetInt("Colares.Documents150",((1<<a)-1)|(((1<<b)-1)<<8))&0xffff;
+   campaign=Guid.NewGuid().ToString("N");
+   foreach(string k in LegacyKeys)flags[k]=PlayerPrefs.GetInt(k);
+   foreach(string name in Residents){
+    string key="Colares.Dialogue1212."+name;
+    flags[key]=PlayerPrefs.GetInt(key,name=="Antônio"?PlayerPrefs.GetInt("Colares.Dialogue1212.Antonio"):0);
+    if(name=="Antônio")flags["Colares.Dialogue1212.Antonio"]=flags[key];
+   }
+   const string prefix="Colares.Checkpoint";
+   if(Directory.Exists(Album))photos.AddRange(LegacyPhotos().Select(Path.GetFileName).Where(SafeName));
+   var d=Snapshot(0,mask,Goal(mask));
+   d.utc="";d.scene=PlayerPrefs.GetString(prefix+"Scene","");
+   d.position=new Vector3(PlayerPrefs.GetFloat(prefix+"X"),PlayerPrefs.GetFloat(prefix+"Y"),PlayerPrefs.GetFloat(prefix+"Z"));
+   d.yaw=PlayerPrefs.GetFloat(prefix+"Yaw");d.pitch=PlayerPrefs.GetFloat(prefix+"Pitch");
+   d.flashlight=PlayerPrefs.GetInt(prefix+"Torch",1)>0;d.exploration=Menu16.FreeExploration;
+   d.location=Region(d.position);d.nextFilm=Mathf.Min(9,d.evidence.Length/2+1);
+   return d;
+  }
+  public static void Close(){
+   Active=-1;Pending=false;flags.Clear();photos.Clear();Seconds=0;campaign=null;
+  }
+  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+  static void Reset(){
+   Close();
+#if UNITY_EDITOR
+   // The Play Mode tests use a different company, product and storage root.
+   TestRoot=Application.productName=="ControlsQA159"?Path.GetFullPath("QA/SessionSaves"):null;
+#endif
+  }
+  public static void Scan(){
+   Close();Migrated=false;
+   for(int i=0;i<Slots;i++){
+    var file=FileFor(i);
+    recovered[i]=damaged[i]=future[i]=false;
+    slots[i]=Read(file,i);
+    if(slots[i]!=null||future[i])continue;
+    bool exists=File.Exists(file)||File.Exists(file+".bak")||File.Exists(file+".tmp");
+    slots[i]=Read(file+".bak",i)??Read(file+".tmp",i);
+    if(slots[i]!=null)recovered[i]=true;
+    else if(exists)damaged[i]=true;
+    else if(i==0&&(PlayerPrefs.HasKey("Colares.Progress")||PlayerPrefs.HasKey("Colares.Documents150")||PlayerPrefs.HasKey("Colares.Expansion19"))){
+     try{slots[i]=Legacy();Migrated=true;}catch(Exception e){Debug.LogWarning(e.Message);damaged[i]=true;}
+     finally{Close();}
+    }
+   }
+  }
+  public static void Open(int index,bool fresh){
+   var d=fresh?null:slots[index];
+   if(future[index]||(!fresh&&d==null))throw new InvalidOperationException("Campaign unavailable");
+   Close();Active=index;
+   campaign=d?.id??Guid.NewGuid().ToString("N");
+   if(d==null){if(index==0)Migrated=false;return;}
+   Seconds=d.seconds;photos.AddRange(d.photos);
+   foreach(var pair in d.journal)flags[pair.key]=pair.value;
+   foreach(var group in Groups)flags[group.key]=Mask(group.ids,d.documents);
+   Pending=NeedsImport||recovered[index];
+  }
+  public static string Region(Vector3 p){
+   if(p.x< -53)return "Locations.16";
+   if(p.x>195)return "Locations.3";
+   if(p.x>34)return "FieldArchive.1";
+   if(p.z>115)return "Locations.18";
+   if(p.z>65)return "FieldArchive.2";
+   if(p.z< -66)return "Save.port";
+   return "Locations.15";
+  }
+  // Hash the bytes we actually wrote. JsonUtility can round a double differently
+  // when parsing and serializing the same play-time value a second time.
+  const string Placeholder="00000000000000000000000000000000000000000000";
+  static string Digest(string json){
+   using var hash=SHA256.Create();
+   return Convert.ToBase64String(hash.ComputeHash(Encoding.UTF8.GetBytes(json)));
+  }
+  static bool Intact(string json,string checksum){
+   if(checksum==null||checksum.Length!=Placeholder.Length)return false;
+   int at=json.IndexOf(checksum,StringComparison.Ordinal);
+   return at>=0&&string.Equals(Digest(json.Remove(at,checksum.Length).Insert(at,Placeholder)),checksum,StringComparison.Ordinal);
+  }
+  static Record Read(string path,int index){
+   if(!File.Exists(path))return null;
+   try{
+    if(new FileInfo(path).Length>8*1024*1024)throw new InvalidDataException();
+    var json=File.ReadAllText(path,Encoding.UTF8);
+    var d=JsonUtility.FromJson<Record>(json);
+    if(d!=null&&d.version>Version){future[index]=true;return null;}
+    if(d==null||d.version!=Version||d.slot!=index+1||!Guid.TryParseExact(d.id,"N",out _)||
+       d.evidence==null||d.documents==null||d.journal==null||d.photos==null||d.objects==null||d.inventory==null||
+       !float.IsFinite(d.position.sqrMagnitude)||!float.IsFinite(d.yaw)||!float.IsFinite(d.pitch)||!float.IsFinite(d.clock)||
+       d.chapter<1||d.chapter>8||d.nextFilm<0||d.nextFilm>9||d.seconds<0||!double.IsFinite(d.seconds)||
+       !DateTime.TryParse(d.utc,out _)||d.photos.Any(n=>!SafeName(n))||d.journal.Any(e=>e==null||string.IsNullOrEmpty(e.key))||
+       d.evidence.Distinct().Count()!=d.evidence.Length||d.evidence.Except(Evidence).Any()||
+       d.documents.Except(Groups.SelectMany(g=>g.ids)).Any()||d.objects.Any(o=>o==null||string.IsNullOrEmpty(o.id))||
+       d.chapter!=Narrative121.Chapter(d.evidence.Length,0)+1||d.completed!=(d.evidence.Length==16)||
+       !Intact(json,d.checksum))throw new InvalidDataException();
+    return d;
+   }catch(Exception e){Debug.LogWarning($"Colares {Path.GetFileName(path)} / {e.GetType().Name}");return null;}
+  }
+  public static bool Store(int index,Investigation11 book,Action<Record> capture){
+   if(Active<0||future[index]||book.Length!=Evidence.Length)return false;
+   try{
+    int mask=0;
+    for(int i=0;i<Evidence.Length;i++)if(book.Has(i))mask|=1<<i;
+    var data=Snapshot(index,mask,book.Suggestion());
+    capture(data);
+    data.checksum=Placeholder;
+    string json=JsonUtility.ToJson(data,true);
+    int start=json.IndexOf(Placeholder,StringComparison.Ordinal);
+    data.checksum=Digest(json);
+    json=json.Remove(start,Placeholder.Length).Insert(start,data.checksum);
+    Directory.CreateDirectory(Root);
+    string file=FileFor(index),tmp=file+".tmp",backup=file+".bak";
+    var bytes=Encoding.UTF8.GetBytes(json);
+    using(var stream=new FileStream(tmp,FileMode.Create,FileAccess.Write,FileShare.None)){
+     stream.Write(bytes,0,bytes.Length);stream.Flush(true);
+    }
+    if(Read(tmp,index)==null)throw new InvalidDataException();
+    // Never rotate a corrupt primary over a known-good backup.
+    if(File.Exists(file)){
+     bool healthy=Read(file,index)!=null;
+     if(future[index])return false;
+     File.Replace(tmp,file,healthy?backup:null);
+    }else File.Move(tmp,file);
+    if(!File.Exists(backup))File.Copy(file,backup);
+    slots[index]=data;recovered[index]=damaged[index]=false;
+    Active=index;Pending=false;if(index==0)Migrated=false;
+    return true;
+   }catch(Exception e){
+    Debug.LogWarning("Colares / "+e.GetType().Name+" / "+e.Message);return false;
+   }
+  }
+ }
+}

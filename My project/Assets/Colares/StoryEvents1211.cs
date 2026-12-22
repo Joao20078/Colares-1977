@@ -29,7 +29,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
  Light lamp;float baseline,elapsed,wait=5;int stage=-1,mask;AudioSource source;AudioClip clip;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){Active=false;if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<StoryEvents1211>())new GameObject("RC1211 Story events").AddComponent<StoryEvents1211>();}
- void Start(){main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();phenomena=FindFirstObjectByType<Phenomena12>();cinematic=FindFirstObjectByType<Cinematic15>();player=FindFirstObjectByType<FoundationPlayer>();mask=PlayerPrefs.GetInt(Key,0);source=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(source,AmbientSound130.Bus.Fenomenos);source.playOnAwake=false;source.volume=.12f;source.spatialBlend=0;var samples=new float[22050*2];var rng=new System.Random(1977);for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=((float)rng.NextDouble()*2-1)*Mathf.Sin(t*Mathf.PI/2)*(.2f+.15f*Mathf.Sin(t*37));}clip=AudioClip.Create("Brief interference",samples.Length,1,22050,false);clip.SetData(samples,0);}
+ void Start(){main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();phenomena=FindFirstObjectByType<Phenomena12>();cinematic=FindFirstObjectByType<Cinematic15>();player=FindFirstObjectByType<FoundationPlayer>();mask=Campaign163.GetInt(Key,0);source=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(source,AmbientSound130.Bus.Fenomenos);source.playOnAwake=false;source.volume=.12f;source.spatialBlend=0;var samples=new float[22050*2];var rng=new System.Random(1977);for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=((float)rng.NextDouble()*2-1)*Mathf.Sin(t*Mathf.PI/2)*(.2f+.15f*Mathf.Sin(t*37));}clip=AudioClip.Create("Brief interference",samples.Length,1,22050,false);clip.SetData(samples,0);}
  bool Busy()=>Time.timeScale<=0||!InteractionFocus120.View()||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||(cinematic&&cinematic.Playing)||(phenomena&&phenomena.SignalActive);
  void Update(){if(!main||!player)return;if(main.Length>0&&main.Total>=main.Length){if(Active)Finish(false);return;}if(Busy()){if(Active)Finish(false);return;}if(Active){float old=elapsed;elapsed+=Time.deltaTime;if(Vigil)Pulse(old);if(lamp)lamp.intensity=baseline*Mathf.Lerp(AmbientSound130.ReduceFlashes?.86f:.35f,1,Mathf.PerlinNoise(elapsed*7,stage));if(elapsed>=6)Finish(true);return;}if(Time.time<Phenomena12.RestUntil||CinematicAtmosphere133.Visible)return;int progress=main.collected+(extra?extra.progress:0);int candidate=-1;for(int i=0;i<thresholds.Length;i++)if(progress>=thresholds[i]&&(mask&(1<<i))==0){candidate=i;break;}if(candidate<0)return;wait-=Time.deltaTime;if(wait>0)return;Begin(candidate);
  }
@@ -43,14 +43,15 @@ public sealed class StoryEvents1211:MonoBehaviour {
  if(stage==2)AmbientSound130.Play(AmbientSound130.Cue.Splash,AmbientSound130.Bus.Ambiente,player.transform.position+Vector3.left*7,.37f,true);
  if(stage==3)AmbientSound130.Play(AmbientSound130.Cue.Grass,AmbientSound130.Bus.Natureza,player.transform.position+player.transform.right*5,.34f,true);
  }
+ internal void RestoreEvents(){ResetStory();mask=Campaign163.GetInt(Key);}
  public void ResetStory(){Finish(false);mask=0;wait=5;}
  void Finish(bool complete){
   if(Vigil){Vigil=false;Stillness=0;Shader.SetGlobalVector("_ColaresVigil",Vector4.zero);}
-  if(lamp)lamp.intensity=baseline;lamp=null;if(source){source.Stop();source.volume=.12f;}if(complete&&stage>=0){Phenomena12.Rest(18);mask|=1<<stage;PlayerPrefs.SetInt(Key,mask);PlayerPrefs.Save();}Active=false;stage=-1;wait=12;}
+  if(lamp)lamp.intensity=baseline;lamp=null;if(source){source.Stop();source.volume=.12f;}if(complete&&stage>=0){Phenomena12.Rest(18);mask|=1<<stage;Campaign163.SetInt(Key,mask);PlayerPrefs.Save();}Active=false;stage=-1;wait=12;}
  void OnDisable(){Finish(false);}
  void OnDestroy(){if(clip)Destroy(clip);}
  string Observation(){
-  int heard=PlayerPrefs.GetInt("Colares.Interviews1201",0);
+  int heard=Campaign163.GetInt("Colares.Interviews1201",0);
   if(stage==0&&main.Has(1))return Lex.Key("StoryEvents.5");
   if(stage==1&&main.Has(2))return (heard&4)!=0?Lex.Key("StoryEvents.6"):Lex.Key("StoryEvents.7");
   if(stage==2&&main.Has(6))return Lex.Key("StoryEvents.8");

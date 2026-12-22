@@ -1,0 +1,266 @@
+view163
+RC162 tabela pt-BR = 853
+RC162 tabela en = 853
+RC162 tabela es = 853
+RC162 tabela fr = 853
+RC162 tabela de = 853
+RC162 tabela it = 853
+RC162 tabela ru = 853
+RC162 tabela zh-Hans = 853
+RC162 tabela ja = 853
+RC162 tabela ko = 853
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC162 tabela pt-BR = 853
+RC162 tabela en = 853
+RC162 tabela es = 853
+RC162 tabela fr = 853
+RC162 tabela de = 853
+RC162 tabela it = 853
+RC162 tabela ru = 853
+RC162 tabela zh-Hans = 853
+RC162 tabela ja = 853
+RC162 tabela ko = 853
+RC162 first OK
+RC162 mouse, cancelar e padrões OK
+RC159 OK Prévia do idioma
+RC159 OK Cancelar idioma
+Colares campaign-2.json.tmp / InvalidDataException
+RC162 chegada (0.00, 0.10, -75.00) olho (0.00, 1.75, -75.00)
+RC163 arrival active=1 pending=True grounded=True data=
+RC162 idioma na partida, caderno, troca e retorno OK
+RC159 saída 0
+
+roundC163
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 19168, rodada 8a1d8e83f1d24fe882bdebc7685d5060, reabertura=False
+RC163 legado OK máscaras e contadores
+RC163 gravação 1 máscara=0000 cursor=1 objetos=102
+RC163 gravação 2 máscara=0081 cursor=2 objetos=102
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=102
+RC163 gravação 4 máscara=02C7 cursor=4 objetos=102
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=102
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=102
+RC163 gravação 7 máscara=87FF cursor=7 objetos=102
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=102
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=102
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+
+openC163
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 13032, rodada 8a1d8e83f1d24fe882bdebc7685d5060, reabertura=True
+Colares campaign-3.json / ArgumentException
+Colares campaign-3.json / ArgumentException
+RC163 leitura 1 máscara=0000 posição=(0.00, 0.10, -73.40) cena seguinte=1
+RC163 leitura 2 máscara=0081 posição=(0.00, 0.10, -73.40) cena seguinte=2
+RC163 leitura 3 máscara=00C3 posição=(0.00, 0.10, -73.40) cena seguinte=3
+RC163 leitura 4 máscara=02C7 posição=(0.00, 0.10, -73.40) cena seguinte=4
+RC163 leitura 5 máscara=02F7 posição=(0.00, 0.10, -73.40) cena seguinte=5
+RC163 leitura 6 máscara=83F7 posição=(0.00, 0.10, -73.40) cena seguinte=6
+RC163 leitura 7 máscara=87FF posição=(0.00, 0.10, -73.40) cena seguinte=7
+RC163 leitura 8 máscara=9FFF posição=(0.00, 0.10, -73.40) cena seguinte=8
+RC163 leitura 9 máscara=FFFF posição=(0.00, 0.10, -73.40) cena seguinte=9
+Colares campaign-1.json / InvalidDataException
+Colares campaign-2.json / InvalidDataException
+Colares campaign-2.json.bak / InvalidDataException
+RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK
+RC159 saída 0
+
+regB163
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 OK Configurações por setas e Enter
+RC159 OK Avançar introdução
+RC159 OK Andar e correr
+RC159 OK Movimento e mouse
+RC159 OK Movimento A
+RC159 OK Movimento S
+RC159 OK Movimento D
+RC159 remapeamentos aceitos e restaurados 15
+RC159 OK Recusar F em Interagir
+RC159 OK Vincular Q
+RC159 OK Cancelar captura sem sair da página
+RC159 OK Desativar dicas pelo menu
+RC159 OK Pular pelo menu
+RC159 OK Reiniciar pelo menu
+RC159 OK Persistência de tecla e acessibilidade
+RC159 OK Voltar com balanço desativado
+RC159 OK Lanterna F
+RC159 OK Objetivo F7
+RC159 OK Desempenho F10
+RC159 OK Inventário I
+RC159 OK Exclusão de painéis
+RC159 OK Mapa M
+RC159 OK Foco de conversa Seu Bento (Colares.VillageResident10)
+RC159 OK Tecla anterior livre
+RC159 OK Conversa remapeada
+RC159 OK Depoimento anotado
+RC159 OK Checkpoint de conversa em jogo
+RC159 OK Restaurar E
+RC159 OK Visada do documento
+RC159 OK Registro com E
+RC159 OK Checkpoint da carta por identificador
+RC159 OK Caderno Tab
+RC159 OK Ler com E no caderno
+RC159 OK Visor P
+RC159 OK Fotografia gravada
+RC159 OK Esc do visor sem pausa
+RC159 OK Prévia do arquivo PNG
+RC159 OK Porta com E
+RC159 OK Anotação de campo
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Alcance Drawer 13/13
+RC159 OK Pegar objeto
+RC159 OK Soltar objeto
+RC159 OK Alcance Pickup 1/13
+RC159 OK Ação em Switch
+RC159 OK Alcance Switch 1/13
+RC159 OK Rádio com E
+RC159 OK Sintonia com T
+RC159 OK Televisão com E
+RC159 OK Papel opcional com E
+RC159 OK Documento Forest document 0
+RC159 OK Documento Optional investigation document 0
+RC159 OK Travessia de canoa com E
+RC159 OK Sem retorno antecipado 0
+RC159 OK Retorno 0 pelo caderno
+RC159 OK Sem retorno antecipado 1
+RC159 OK Retorno 1 pelo caderno
+RC159 OK Sem retorno antecipado 2
+RC159 OK Retorno 2 pelo caderno
+RC159 OK Sem retorno antecipado 3
+RC159 OK Retorno 3 pelo caderno
+RC159 OK Lição da lanterna
+RC159 OK Pular tutorial
+RC159 OK Desativar
+RC159 OK Revisitar
+RC159 fim do percurso, falhas=0
+RC159 saída 0
+
+homes162
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 mecanismos=13 movidos=1FFF ouvidos=1FFF
+RC159 pares por E=65 falhas=0 investigação=0
+RC159 entradas a pé 13/13
+RC159 saída 0
+
+live162
+RC162 tabela pt-BR = 838
+RC162 tabela en = 838
+RC162 tabela es = 838
+RC162 tabela fr = 838
+RC162 tabela de = 838
+RC162 tabela it = 838
+RC162 tabela ru = 838
+RC162 tabela zh-Hans = 838
+RC162 tabela ja = 838
+RC162 tabela ko = 838
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC162 chegada (0.00, 0.14, -75.00) Raimundo (2.37, 0.08, -68.21) Verificando o rádio áudio 0,093243
+RC162 rua (0.00, 0.14, -60.19) som local 0,093243
+RC159 saída 0
+
+regC163
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC159 OK Configurações por setas e Enter
+RC159 OK Avançar introdução
+RC159 OK Andar e correr
+RC159 OK Movimento e mouse
+RC159 OK Movimento A
+RC159 OK Movimento S
+RC159 OK Movimento D
+RC159 remapeamentos aceitos e restaurados 15
+RC159 OK Recusar F em Interagir
+RC159 OK Vincular Q
+RC159 OK Cancelar captura sem sair da página
+RC159 OK Desativar dicas pelo menu
+RC159 OK Pular pelo menu
+RC159 OK Reiniciar pelo menu
+RC159 OK Persistência de tecla e acessibilidade
+RC159 OK Voltar com balanço desativado
+RC159 OK Lanterna F
+RC159 OK Objetivo F7
+RC159 OK Desempenho F10
+RC159 OK Inventário I
+RC159 OK Exclusão de painéis
+RC159 OK Mapa M
+RC159 OK Foco de conversa Seu Bento (Colares.VillageResident10)
+RC159 OK Tecla anterior livre
+RC159 OK Conversa remapeada
+RC159 OK Depoimento anotado
+RC159 OK Checkpoint de conversa em jogo
+RC159 OK Restaurar E
+RC159 OK Visada do documento
+RC159 OK Registro com E
+RC159 OK Checkpoint da carta por identificador
+RC159 OK Caderno Tab
+RC159 OK Ler com E no caderno
+RC159 OK Visor P
+RC159 OK Fotografia gravada
+RC159 OK Esc do visor sem pausa
+RC159 OK Prévia do arquivo PNG
+RC159 OK Porta com E
+RC159 OK Anotação de campo
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Ação em Drawer
+RC159 OK Alcance Drawer 13/13
+RC159 OK Pegar objeto
+RC159 OK Soltar objeto
+RC159 OK Alcance Pickup 1/13
+RC159 OK Ação em Switch
+RC159 OK Alcance Switch 1/13
+RC159 OK Rádio com E
+RC159 OK Sintonia com T
+RC159 OK Televisão com E
+RC159 OK Papel opcional com E
+RC159 OK Documento Forest document 0
+RC159 OK Documento Optional investigation document 0
+RC159 OK Travessia de canoa com E
+RC159 OK Sem retorno antecipado 0
+RC159 OK Retorno 0 pelo caderno
+RC159 OK Sem retorno antecipado 1
+RC159 OK Retorno 1 pelo caderno
+RC159 OK Sem retorno antecipado 2
+RC159 OK Retorno 2 pelo caderno
+RC159 OK Sem retorno antecipado 3
+RC159 OK Retorno 3 pelo caderno
+RC159 OK Lição da lanterna
+RC159 OK Pular tutorial
+RC159 OK Desativar
+RC159 OK Revisitar
+RC159 fim do percurso, falhas=0
+RC159 saída 0
