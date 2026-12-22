@@ -21,6 +21,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  float localTime,entryCheck;
  Quaternion initialDirection;
  VillageSet159.Houses village;
+ Parish171.Grove parish;
  NightAir159 air;
  float shelter,night;
  static readonly Vector3 MoonBearing=new Vector3(-.9f,.266f,.48f).normalized;
@@ -50,6 +51,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
   var model=Resources.Load<VillageSet159>("Colares/Quintais159");
   if(model)village=new VillageSet159.Houses(model,street.transform,FindAnyObjectByType<OptionalArchive68>());
   else Debug.LogError("Modelos de vila ausentes.");
+  var kit=Resources.Load<Parish171>("Colares/Ramal171");
+  if(kit)parish=kit.Install(model);
  }
  var lights=new System.Collections.Generic.List<Light>();
  foreach(var lamp in FindObjectsByType<Light>()){
@@ -87,6 +90,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
 
  // Denser humid air underneath the canopy. Smooth transitions at the edge of the clearing.
  float canopy=cam&&!indoors?Mathf.SmoothStep(0,1,Mathf.InverseLerp(23,70,cam.transform.position.x)):0;
+ float north=cam&&parish!=null?Parish171.Influence(cam.transform.position):0;
+ canopy=Mathf.Max(canopy,north*(1-shelter*.8f));
  forestMist=Mathf.MoveTowards(forestMist,canopy,dt*.3f);
  float mist=Mathf.Clamp01(intensity*.65f+riverMist*.34f+progress*.10f+forestMist*.42f+
      (signal?signal.SignalStrength*.12f:0));
@@ -98,6 +103,13 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  var humid=Color.Lerp(new Color(.069f,.15f,.163f),new Color(.482f,.612f,.519f),Daylight);
  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,humid,forestMist*.66f);
  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new(.102f,.188f,.229f),bank*riverMist*.6f);
+ if(north>0){
+  float air=north*(1-shelter*.81f);
+  RenderSettings.fogStartDistance=Mathf.Lerp(RenderSettings.fogStartDistance,Mathf.Lerp(5,14,Daylight),air);
+  RenderSettings.fogEndDistance=Mathf.Lerp(RenderSettings.fogEndDistance,Mathf.Lerp(46,78,Daylight)-intensity*11,air);
+  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,Color.Lerp(new Color(.054f,.106f,.135f),new Color(.38f,.55f,.472f),Daylight),air*.65f);
+  if(moon)moon.intensity*=1-air*.165f;
+ }
  if(lightning){if(intensity>.78f&&!AnomalyDirector.Active&&!StoryEvents1211.Active&&elapsed>=nextFlash){flashEnd=elapsed+.22f;nextFlash=elapsed+Random.Range(12f,28f);}lightning.intensity=elapsed<flashEnd?Mathf.Sin(Mathf.Clamp01((flashEnd-elapsed)/.22f)*Mathf.PI)*(AmbientSound130.ReduceFlashes?.18f:1.8f):0;}
  }
  public void ApplyPeriod(float day){
@@ -145,7 +157,8 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    }
   }
  }
- void OnDestroy(){air?.Dispose();village?.Dispose();}
+ void LateUpdate(){parish?.Draw(cam);}
+ void OnDestroy(){air?.Dispose();village?.Dispose();parish?.Dispose();}
  void OnDisable(){
  air?.Show(false);
  Shader.SetGlobalVector(NightShader,Vector4.zero);

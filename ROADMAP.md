@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC171.0 — Região após a capela
+
+O ramal passou pela primeira rodada de reconstrução e validação automatizada. As [25 comparações](My%20project/QA/Screenshots/BeyondTheChapel/Comparison/) registram a mudança das trilhas, dos interiores e das fachadas. A próxima rodada deve cobrir retorno de salvamentos antigos, exploração livre e desempenho prolongado.
+
 ## RC170.0 — Investigação e interiores
 
 As quatro famílias de marcenaria, as impressões de época, os cinco pisos sonoros e o caderno de sete abas chegaram ao Play Mode. A próxima rodada deve medir a travessia da vila em 1080p, inclusive com chuva e iluminação noturna, e revisar as páginas em escala de acessibilidade. [Roteiro e limites](My%20project/QA/RC1700.md).

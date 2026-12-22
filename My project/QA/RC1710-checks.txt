@@ -1,0 +1,164 @@
+Colares — 1977 | RC171.0 | Registros selecionados do Editor
+Cena Colares_RC149.unity | SHA-256 4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58
+
+RC170.0 · referência anterior
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC171 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC171 local 1583 objetos, 3 prédios
+RC170 perfil 02-entrada frames=72 FPS=119.91 mediana=8.30 p95=9.08 ms pico=0.050834
+RC170 perfil 04-cruzamento frames=72 FPS=119.09 mediana=8.20 p95=10.31 ms pico=0.083500
+RC170 perfil 11-casa-dentro frames=72 FPS=115.79 mediana=8.48 p95=10.23 ms pico=0.082309
+RC159 saída 0
+
+Iterações · correções no gerador e na janela de medição de áudio
+InvalidDataException: Lona156
+RC171 lote 0 tábuas=33028 objetos=6462 colisores=27
+RC171 lote 1 tábuas=25068 objetos=17256 colisores=39
+RC171 lote 2 tábuas=34592 objetos=12702 colisores=28
+RC171 áudio canopy pico=0,000000 espacial=1,00 volume=0,0431
+RC159 FALHOU Saída espacial de canopy
+RC159 saída 1
+
+RC171.0 · Play Mode com o recurso final
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC171 copas=523 troncos sólidos=296 sub-bosque=1804
+RC171 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC171 local 1997 objetos, 3 prédios
+RC159 captura 01-capela 1216x624
+RC159 captura 02-entrada 1216x624
+RC170 perfil 02-entrada frames=72 FPS=117.37 mediana=8.33 p95=9.98 ms pico=0.052380
+RC159 captura 03-ramal 1216x624
+RC159 captura 04-cruzamento 1216x624
+RC170 perfil 04-cruzamento frames=72 FPS=112.19 mediana=8.82 p95=10.63 ms pico=0.071423
+RC159 captura 05-caminho 1216x624
+RC159 captura 06-copas 1216x624
+RC159 captura 07-curva 1216x624
+RC159 captura 08-fim 1216x624
+RC159 captura 09-oeste 1216x624
+RC159 captura 10-vista 1216x624
+RC159 captura 11-casa-frente 1216x624
+RC159 captura 11-casa-lateral 1216x624
+RC159 captura 11-casa-varanda 1216x624
+RC159 captura 11-casa-dentro 1216x624
+RC170 perfil 11-casa-dentro frames=72 FPS=99.57 mediana=9.86 p95=12.39 ms pico=0.078698
+RC159 captura 11-casa-bancada 1216x624
+RC159 captura 12-armazem-frente 1216x624
+RC159 captura 12-armazem-lateral 1216x624
+RC159 captura 12-armazem-varanda 1216x624
+RC159 captura 12-armazem-dentro 1216x624
+RC159 captura 12-armazem-bancada 1216x624
+RC159 captura 13-pesca-frente 1216x624
+RC159 captura 13-pesca-lateral 1216x624
+RC159 captura 13-pesca-varanda 1216x624
+RC159 captura 13-pesca-dentro 1216x624
+RC159 captura 13-pesca-bancada 1216x624
+RC159 OK Materiais e shaders do ramal no dispositivo ativo
+RC171 controlador raio=0,32 degrau=0,30 centro=(0.00, 0.90, 0.00) altura=1,8
+RC159 OK Relevo em 9483 pontos, falhas 0
+RC159 OK Visada frontal Residencia isolada A
+RC159 OK Apoio do arquivo 0
+RC159 captura 16-oficio-0 1216x624
+RC159 OK Visada frontal Armazem abandonado
+RC159 OK Apoio do arquivo 1
+RC159 captura 16-oficio-1 1216x624
+RC159 OK Visada frontal Residencia isolada B
+RC159 OK Apoio do arquivo 2
+RC159 captura 16-oficio-2 1216x624
+RC159 OK Percurso 0.1
+RC159 OK Percurso 0.2
+RC159 OK Percurso 0.3
+RC159 OK Percurso 0.4
+RC159 OK Percurso 0.5
+RC159 OK Percurso 0.6
+RC159 OK Percurso 0.7
+RC159 OK Percurso 0.8
+RC159 OK Percurso 0.9
+RC159 OK Percurso 0.10
+RC159 OK Percurso 0.11
+RC159 OK Percurso 0.12
+RC159 OK Percurso 0.13
+RC159 OK Percurso 1.1
+RC159 OK Percurso 1.2
+RC159 OK Percurso 1.3
+RC159 OK Percurso 1.4
+RC159 OK Percurso 1.5
+RC159 OK Alpendre Residencia isolada A
+RC159 OK Foco da porta Residencia isolada A
+RC159 OK Abrir com E Residencia isolada A
+RC159 OK Percurso Entrada Residencia isolada A
+RC159 OK Abrigo de chuva Residencia isolada A
+RC159 OK Foco Carta sem destinatário
+RC159 OK Ler Carta sem destinatário
+RC159 captura 14-arquivo-1 1216x624
+RC159 OK Fechar documento 1
+RC159 OK Percurso Retorno Residencia isolada A
+RC159 OK Saída para a trilha Residencia isolada A
+RC159 OK Percurso 2.1
+RC159 OK Percurso 2.2
+RC159 OK Percurso 2.3
+RC159 OK Percurso 2.4
+RC159 OK Percurso 2.5
+RC159 OK Alpendre Armazem abandonado
+RC159 OK Foco da porta Armazem abandonado
+RC159 OK Abrir com E Armazem abandonado
+RC159 OK Percurso Entrada Armazem abandonado
+RC159 OK Abrigo de chuva Armazem abandonado
+RC159 OK Foco Registro do armazém
+RC159 OK Ler Registro do armazém
+RC159 captura 14-arquivo-0 1216x624
+RC159 OK Fechar documento 0
+RC159 OK Percurso Retorno Armazem abandonado
+RC159 OK Saída para a trilha Armazem abandonado
+RC159 OK Percurso 3.1
+RC159 OK Percurso 3.2
+RC159 OK Percurso 3.3
+RC159 OK Percurso 3.4
+RC159 OK Percurso 3.5
+RC159 OK Alpendre Residencia isolada B
+RC159 OK Foco da porta Residencia isolada B
+RC159 OK Abrir com E Residencia isolada B
+RC159 OK Percurso Entrada Residencia isolada B
+RC159 OK Abrigo de chuva Residencia isolada B
+RC159 OK Foco Anotação do pescador
+RC159 OK Ler Anotação do pescador
+RC159 captura 14-arquivo-2 1216x624
+RC159 OK Fechar documento 2
+RC159 OK Percurso Retorno Residencia isolada B
+RC159 OK Saída para a trilha Residencia isolada B
+RC171 percurso de cápsula 213,9 m
+RC159 OK IDs 0–2 no slot de QA
+RC159 captura 15-chuva-04-cruzamento 1216x624
+RC171 áudio wind pico=0,011901 espacial=0,79 volume=0,1596
+RC159 OK Saída espacial de wind
+RC171 áudio canopy pico=0,000012 espacial=1,00 volume=0,0061
+RC159 OK Saída espacial de canopy
+RC171 áudio forest pico=0,002178 espacial=1,00 volume=0,0950
+RC159 OK Saída espacial de forest
+RC171 áudio rainLayer pico=0,006576 espacial=0,88 volume=0,0971
+RC159 OK Saída espacial de rainLayer
+RC159 captura 15-chuva-11-casa-frente 1216x624
+RC159 captura 15-chuva-12-armazem-frente 1216x624
+RC159 captura 15-chuva-13-pesca-frente 1216x624
+RC171 medição 1920x1080 com câmera 853x480
+RC159 OK Travessia a 1080p dia
+RC171 FullHD noite=False frames=1243 t=10.70s FPS=116.20 mediana=8.37 p95=10.23 p99=11.91 máx=19.28 ms acima16.67=2
+RC159 OK Travessia a 1080p chuva noturna
+RC171 FullHD noite=True frames=1230 t=10.72s FPS=114.70 mediana=8.47 p95=10.62 p99=12.36 máx=19.62 ms acima16.67=3
+RC171 fim
+RC159 saída 0
+
+Compilação no projeto principal · Atlas162.Check
+*** Tundra build success (20.25 seconds), 11 items updated, 1112 evaluated
+RC162 tabela pt-BR = 949
+RC162 tabela en = 949
+RC162 tabela es = 949
+RC162 tabela fr = 949
+RC162 tabela de = 949
+RC162 tabela it = 949
+RC162 tabela ru = 949
+RC162 tabela zh-Hans = 949
+RC162 tabela ja = 949
+RC162 tabela ko = 949
+Exiting batchmode successfully now!
+391 linhas distintas de avisos C# no log principal. Nenhuma atribuída aos novos scripts 171.

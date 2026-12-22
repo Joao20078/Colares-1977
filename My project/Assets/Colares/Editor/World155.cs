@@ -56,6 +56,13 @@ namespace Colares.EditorTools
     }
     Pair(x,y,z);Pair(y,z,x);Pair(z,x,y);
    }
+   public Mesh LocalMesh(string title){
+    var mesh=new Mesh{name=title};
+    if(v.Count>=65535)mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+    mesh.SetVertices(v);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);
+    mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
+    return mesh;
+   }
    public Mesh Model(string title)=>Save(title,v,uv,triangles);
    public Transform Mount(Transform root,string id,Material surface){
     if(!surface||Count==0)throw new InvalidDataException(id);

@@ -1,5 +1,11 @@
 # Changelog
 
+## RC171.0 — Beyond the Chapel
+
+- Substituição em tempo de jogo das três construções provisórias de RC57 por uma residência com escaninhos de correspondência, uma casa de pesca elevada e um armazém com área de carga. Os documentos de RC68 mantêm posições e identificadores.
+- Terreno com caminhos curvos, poças, raízes, serapilheira e transição arborizada para os limites. Quatro silhuetas de árvores, vegetação baixa, vento, neblina e sons posicionais.
+- A cobertura e os móveis acompanham o uso de cada espaço. As entradas têm portas articuladas e áreas livres para manobra. Os testes do Editor cobrem visibilidade, colisões, leitura, chuva e duas travessias com saída em 1080p.
+
 ## RC170.0 — Beta Polish 02
 
 - Unifica o alcance e a oclusão das pistas. Corrige o apoio do jornal, das fichas da capela e da mata e a sobreposição no posto.

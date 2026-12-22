@@ -26,10 +26,14 @@ namespace Colares.EditorTools {
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();
    try{Reconstruction150.Audit();}
-   catch(System.Exception e) when(ControlsSession&&Arg("-polish170")){
+   catch(System.Exception e) when(ControlsSession&&(Arg("-polish170")||Arg("-chapel171"))){
     Debug.LogException(e);EditorApplication.Exit(1);return;
    }
-   if(ControlsSession&&(Arg("-correct169")||Arg("-polish170")))Application.runInBackground=true;
+   if(ControlsSession&&(Arg("-chapel171")||Arg("-correct169")||Arg("-polish170")))Application.runInBackground=true;
+   if(Arg("-bake171")&&Arg("-chapel171")&&ControlsSession){
+    try{Village151.Bake171();}
+    catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);return;}
+   }
    if((Arg("-acervo170")||Arg("-marcenaria170"))&&ControlsSession){
     try{
      if(Arg("-marcenaria170"))Village151.ReviewJoinery170();else Village151.Bake170();

@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC171.0 — Próximas verificações
+
+1. Reabrir cópias de checkpoints da RC170 em cada lote e verificar a recuperação de posição junto a portas e móveis.
+2. Percorrer cercas e margens manualmente em exploração livre, conferir a escuta em fones e cruzar a região durante os eventos de campanha.
+3. Medir uma sessão prolongada com chuva e vários níveis de qualidade. Usar as [medições do ramal](My%20project/QA/RC1710.md) como referência.
+
 ## RC170.0 — Continuidade da Beta
 
 Começar por uma travessia sem teletransporte do cais à ponte, alternando noite e chuva. Conferir a mixagem por piso, as aproximações por controle, o caderno com texto ampliado e a reabertura de um save anterior em outro processo. Comparar com o [ensaio da RC170](My%20project/QA/RC1700.md). Manter os testes de modos de vídeo da RC169 na fila do próximo executável autorizado.

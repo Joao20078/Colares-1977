@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC171.0 — Limites da validação regional
+
+O teste percorreu o eixo do ramal e suas três derivações por roteiro. A grade de terreno não substitui um percurso manual pelas laterais das cercas e margens. Ainda falta reabrir um checkpoint da RC170 gravado dentro de cada construção. A saída do teste foi 1920 × 1080 com câmera PSX interna de 853 × 480. Cinco dos 2.473 quadros das travessias excederam 16,67 ms. Persistem avisos de compilação em scripts existentes. Não houve geração de executável.
+
 ## RC170.0 — Limites verificados
 
 A rua marcou 59,10 FPS e a sala 103,56 FPS em amostras curtas no Editor a 1216 × 624. A meta em 1080p continua aberta. A classificação de terreno compartilhado usa também a posição e o clima. Falta conferir as transições de timbre em percurso contínuo. A auditoria de saves usou arquivos temporários e reabertura no mesmo processo. Há 391 avisos C# distintos na compilação principal, sem erros. [Detalhes](My%20project/QA/RC1700.md).

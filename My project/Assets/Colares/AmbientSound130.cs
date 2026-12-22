@@ -476,6 +476,30 @@ public sealed class AmbientSound130 : MonoBehaviour {
   Play(cue,Bus.Ambiente,new Vector3(marketSide?-4.35f:4.25f,1.21f,-71),marketSide?.25f:.19f,true,marketSide?.9f:.78f);
   nextLanding=Time.time+Random.Range(6.5f,11.5f);
  }
+ float nextRustle,cover;
+ int treetop;
+ // Reuse the existing beds, bus levels, one-shot pool and indoor low-pass filters.
+ void NorthBank(Vector3 ear,float gain,float evening,float gust,float rain,float fade){
+  cover=Mathf.Lerp(cover,Parish171.Influence(ear),fade);
+  if(cover<.001f&&wind.spatialBlend==0)return;
+  if(cover<.001f)cover=0;
+  wind.spatialBlend=.79f*cover;rainLayer.spatialBlend=.88f*cover;
+  wind.maxDistance=40;rainLayer.maxDistance=29;
+  float bend=8*Mathf.Sin(drift*.86f);
+  wind.transform.position=ear+new Vector3(-9,7,bend);
+  rainLayer.transform.position=ear+new Vector3(6,4,-3.8f-bend*.26f);
+  forest.transform.position=Vector3.Lerp(forest.transform.position,ear+new Vector3(-13,1,-9),cover);
+  canopy.transform.position=Vector3.Lerp(canopy.transform.position,ear+new Vector3(9,8,13),cover);
+  insects.transform.position=Vector3.Lerp(insects.transform.position,ear+new Vector3(-5,-1,6),cover);
+  if(gain<.027f||Time.timeScale<=0||indoor||cover<.33f||Time.time<nextRustle||
+     AnomalyDirector.Hush>.14f||VillageDialogue10.Speaking||cinema&&cinema.Playing)return;
+  float angle=treetop++*2.39996f;
+  bool drops=rain>.24f&&treetop%3!=0;
+  Vector3 p=ear+new Vector3(Mathf.Cos(angle)*8,drops?3:6,Mathf.Sin(angle)*8);
+  var cue=drops?Cue.Drip:treetop%2==0?Cue.Leaves:evening>.59f?Cue.Frog:Cue.CanopyReply;
+  Play(cue,Bus.Natureza,p,(drops?.31f:.38f*gust)*gain*cover*Phenomena12.Wildlife,true,.81f+.21f*Mathf.PerlinNoise(1,treetop*.6f));
+  nextRustle=Time.time+(drops?1.1f:3.8f)+Mathf.Abs(Mathf.Cos(angle))*3.1f;
+ }
  void Update(){
   Headroom();
  if(!river||!forest||!wind)return;
@@ -515,7 +539,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
     new Vector3(ear.x+6f+Mathf.Sin(drift*.5f)*3,.7f,ear.z+3.8f),green);
  river.volume=Mathf.Lerp(river.volume,(.21f+.088f*water+.044f*evening*water)*inside*quiet,k);
  forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*(1-.29f*evening)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,(.26f+.2f*(weather?weather.windStrength:.5f))*(1-.18f*evening)*inside*quiet*gust,k);
- float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
+ float rain=weather?Mathf.Clamp01(weather.intensity):0;
+ NorthBank(ear,quiet*inside,evening,gust,rain,k);
+ rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
  void OnDisable(){
   if(trim<1&&current==this){trim=1;SetMix();}

@@ -1,5 +1,11 @@
 # Estado
 
+## RC171.0 — Beyond the Chapel
+
+O ramal da capela secundária recebeu duas casas de madeira, um armazém mobiliado, quatro rotas de terra e mata mais fechada. O Play Mode verificou os três acessos, a leitura dos documentos originais, os abrigos e o áudio espacial. A compilação no Unity 6000.6.11f1 terminou sem erros. Os ensaios usaram um perfil de QA separado e preservaram a cena original.
+
+[Relatório e medições](My%20project/QA/RC1710.md) · [Comparações](My%20project/QA/Screenshots/BeyondTheChapel/Comparison/)
+
 ## RC170.0 — Beta Polish 02
 
 A revisão local sobre `370f219` integra a inspeção das evidências, o caderno e o croqui, as paradas na vila, a marcenaria das treze casas e os novos passos. O ensaio no Editor passou nas 110 verificações. A cena original, os IDs de campanha e a trilha foram mantidos. A Beta 1 continua sendo o executável de referência. [Relatório, medições e imagens](My%20project/QA/RC1700.md).
