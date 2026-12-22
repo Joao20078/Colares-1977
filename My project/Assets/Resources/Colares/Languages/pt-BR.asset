@@ -3564,6 +3564,82 @@ MonoBehaviour:
     m_Localized: "A medi\xE7\xE3o \xE0 beira da estrada indica uma dire\xE7\xE3o. Sem a dist\xE2ncia, n\xE3o se pode calcular a altura da luz."
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: "Os aros subiram. A \xE1gua continuou mexendo l\xE1 embaixo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: "Tr\xEAs remadas. O rastro voltou contra a corrente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: "Na mata, dois fios de luz costuraram a escurid\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: "Parei para escutar. Tr\xEAs brasas come\xE7aram a rodar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: Sobre a rua, a luz vergou feito rede carregada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: "O sino bateu duas vezes. Um clar\xE3o passou por cima de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: "Uma linha de mar\xE9 subiu dentro da casa. O piso estava seco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: As faixas na parede giraram junto com o chiado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: "Desde aquela noite amarro a canoa com dois n\xF3s. Um s\xF3 me tira o sono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: "Ainda passo caf\xE9 pra dois. Naquela noite ningu\xE9m quis ficar s\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: "Marquei o ponto no bot\xE3o do r\xE1dio, seu Miguel. Nunca mais peguei aquele som."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: "Fiquei com a chave da capela no bolso at\xE9 clarear. Vai que algu\xE9m batesse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: "No outro dia refiz a trilha. S\xF3 achei a marca da minha bota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: Escute bem, Miguel. Se for escrever daquela noite, deixe meu nome de fora.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: Anotei a hora no caderno das vendas. Bem entre o sal e o querosene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "O barbante ainda aponta pra l\xE1. Hoje eu j\xE1 jurava que era pro outro lado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Alternar corrida com um toque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: "Alto contraste nas intera\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: Del   Restaurar a tecla selecionada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

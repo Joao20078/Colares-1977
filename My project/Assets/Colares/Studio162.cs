@@ -216,7 +216,7 @@ namespace Colares {
       Type(new(r.x+r.width*.71f,r.y,r.width*.26f,r.height),Listening==i?"...":Label((Cmd)i),17,gold,Right);
      }else Type(r,M("reset"),17,gold,Middle);
     }
-    Type(new(x,y+h-127,w,45),Listening>=0?M("listen")+"   "+Feedback:Feedback,17,gold);
+    Type(new(x,y+h-127,w,45),Listening>=0?M("listen")+"   "+Feedback:string.IsNullOrEmpty(Feedback)?M("restoreOne"):Feedback,17,gold);
     Action(new(x+w-207,y+h-68,207,43),M("back"),16);
     Type(new(x,y+h-66,w-225,39),Label(Cmd.Look)+"     /     "+Label(Cmd.Shutter)+"   "+Title(Cmd.Camera)+"      Esc   "+M("back"),15,ash);
     return;
@@ -274,7 +274,7 @@ namespace Colares {
      Type(new(x+15,top+rh*5,w-30,y+h-84-top-5*rh),M("freehint"),16,ash);break;
     case 4:
      Range(0,M("size"),size,1,1.4f);Toggle(1,"reduce",reduced);
-     Toggle(2,"sound",soft);Toggle(3,"flash",flash);break;
+     Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);break;
     case 5:Languages(x,top,w,(h-230)/5,false);break;
    }
    float bottom=y+h-67;

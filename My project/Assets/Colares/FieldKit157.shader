@@ -4,6 +4,7 @@ Shader "Colares/Equipamento157"
  {
   _BaseMap("Acabamento",2D)="white"{}
   _BaseColor("Tinta",Color)=(1,1,1,1)
+  [HideInInspector] _VertexPaint("Pigmento",Float)=0
   _Polish("Reflexo",Range(0,1))=0.2
  }
  SubShader
@@ -23,14 +24,20 @@ Shader "Colares/Equipamento157"
    CBUFFER_START(UnityPerMaterial)
     half4 _BaseColor;
     float _Polish;
+    float _VertexPaint;
    CBUFFER_END
-   struct Input { float4 vertex:POSITION; float3 normal:NORMAL; float2 uv:TEXCOORD0; };
-   struct Varyings { float4 pos:SV_POSITION; half3 light:TEXCOORD0; float2 uv:TEXCOORD1; half glint:TEXCOORD2; };
+   struct Input { float4 vertex:POSITION; float3 normal:NORMAL; float2 uv:TEXCOORD0; half4 tint:COLOR; };
+   struct Varyings { float4 pos:SV_POSITION; half3 light:TEXCOORD0; float2 uv:TEXCOORD1; half glint:TEXCOORD2; half3 tint:COLOR; };
    Varyings Vert(Input v)
    {
     Varyings o;
     o.pos=TransformObjectToHClip(v.vertex.xyz);
     o.uv=v.uv;
+    half3 paint=v.tint.rgb;
+    #ifndef UNITY_COLORSPACE_GAMMA
+     paint=SRGBToLinear(paint);
+    #endif
+    o.tint=lerp(half3(1,1,1),paint,_VertexPaint);
     // The short-range player spotlight must not illuminate its own body.
     half3 n=TransformObjectToWorldNormal(v.normal);
     half3 nv=TransformWorldToViewDir(n);
@@ -44,7 +51,7 @@ Shader "Colares/Equipamento157"
    half4 Frag(Varyings i):SV_Target
    {
     half3 paint=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb*_BaseColor.rgb;
-    return half4(paint*i.light+i.glint*half3(.67,.58,.42),1);
+    return half4(paint*i.tint*i.light+i.glint*half3(.67,.58,.42),1);
    }
    ENDHLSL
   }

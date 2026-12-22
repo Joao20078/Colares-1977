@@ -3559,6 +3559,82 @@ MonoBehaviour:
     m_Key: Press.fact7
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Key: AnomalyDirector.32
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Key: AnomalyDirector.33
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Key: AnomalyDirector.34
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Key: AnomalyDirector.35
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Key: AnomalyDirector.36
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Key: AnomalyDirector.37
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Key: AnomalyDirector.38
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Key: AnomalyDirector.39
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Key: Vigia.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Key: Vigia.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Key: Vigia.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Key: Vigia.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Key: Vigia.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Key: Vigia.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Key: Vigia.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Key: Vigia.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Key: Menu.toggleRun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Key: Menu.contrast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Key: Menu.restoreOne
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

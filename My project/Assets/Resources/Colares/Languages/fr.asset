@@ -3562,6 +3562,82 @@ MonoBehaviour:
     m_Localized: "La mesure au bord du chemin indique une direction. Sans la distance, la hauteur de la lumi\xE8re reste impossible \xE0 calculer."
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: "Les anneaux sont mont\xE9s. L\u2019eau remuait encore en bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: "Trois coups de rame. Le sillage est remont\xE9 \xE0 contre-courant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: "Dans la for\xEAt, deux fils de lumi\xE8re ont recousu la nuit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: "Je me suis arr\xEAt\xE9 pour \xE9couter. Trois braises se sont mises \xE0 tourner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: "La lumi\xE8re ployait au-dessus de la rue comme un filet plein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: "Deux coups de cloche. Une lueur est pass\xE9e au-dessus de moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: "La ligne de mar\xE9e montait dans la maison. Le sol \xE9tait sec."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: "Les bandes sur le mur ont tourn\xE9 au rythme des parasites."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: "Depuis cette nuit-l\xE0, j\u2019attache le canot avec deux n\u0153uds. Avec un seul, je ne dors pas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: "Je fais encore du caf\xE9 pour deux. Cette nuit-l\xE0, personne ne voulait rester seul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: "J\u2019ai marqu\xE9 le cadran, Miguel. Je n\u2019ai jamais retrouv\xE9 ce son."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: "J\u2019ai gard\xE9 la cl\xE9 de la chapelle jusqu\u2019\xE0 l\u2019aube. Au cas o\xF9 quelqu\u2019un frapperait."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: "Le lendemain, j\u2019ai refait le sentier. Rien que mes traces de bottes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: "\xC9coutez, Miguel. Si vous racontez cette nuit-l\xE0, ne donnez pas mon nom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: "J\u2019ai not\xE9 l\u2019heure dans le livre des ventes. Entre le sel et le p\xE9trole."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "La ficelle pointe toujours par l\xE0. Aujourd\u2019hui, j\u2019aurais jur\xE9 le contraire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Course par bascule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: "Interactions \xE0 contraste \xE9lev\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: "Suppr   R\xE9tablir la touche s\xE9lectionn\xE9e"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

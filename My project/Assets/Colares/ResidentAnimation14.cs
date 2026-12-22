@@ -408,6 +408,20 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  }else if(tool)Hands(dt,activity,idle);
  float breath=Mathf.Sin(Time.time*(1.5f+individual*.4f)+individual*6);
  if(torso){Pose(torso,torsoRest,posture+breath*1.1f+blend*2+startStopLean+talkBlend*Mathf.Sin(gesturePhase)*1.8f-2*lift,wave*4.6f*stride*blend,wave*2.1f*blend+turnSigned*3+weight*1.8f);torso.localPosition=torsoPosition+Vector3.down*.412f*Mathf.SmoothStep(0,1,seatBlend)+Vector3.up*(breath*.003f+(fitted?-(.012f+.037f*wave*wave)*blend:Mathf.Abs(wave)*.012f*stride*blend));}
+ if(resident&&lift>.001f&&leftElbow&&rightElbow){
+  // Shield eyes, draw the cloth in, listen at one ear, or point along the river.
+  var (arm,elbow,bend,roll)=localId switch{
+   0=>(75f,22f,8f,-10f),1=>(16f,78f,32f,8f),2=>(54f,94f,4f,16f),
+   3=>(27f,81f,24f,-7f),4=>(79f,47f,-7f,-12f),5=>(14f,59f,16f,3f),
+   6=>(39f,76f,8f,12f),_=>(64f,24f,6f,-3f)
+  };
+  bool leftSide=localId is 0 or 1 or 4 or 7;
+  int sign=leftSide?1:-1;
+  float pause=Mathf.SmoothStep(0,1,lift);
+  var hand=leftSide?resident.leftArm:resident.rightArm;
+  if(hand)hand.localRotation*=Quaternion.Euler(-arm*pause,0,roll*sign*pause);
+  (leftSide?leftElbow:rightElbow).localRotation*=Quaternion.Euler(-elbow*pause,bend*sign*pause,0);
+ }
  if(skirt&&leftKnee&&rightKnee)Drape(Mathf.SmoothStep(0,1,seatBlend));
  if(torso&&resident&&resident.Recounting)torso.localRotation*=Quaternion.Euler(0,10*resident.Glance*resident.Reach,0);
  if(head){var cam=InteractionFocus120.View();Quaternion target=headRest*Quaternion.Euler(-5*lift+Mathf.Sin(idlePhase*.7f)*2*idle+Mathf.Sin(gesturePhase*.65f)*2.5f*talkBlend,Mathf.Sin(idlePhase*.5f)*9*idle,weight*2);

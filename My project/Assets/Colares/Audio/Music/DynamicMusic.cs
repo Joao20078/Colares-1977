@@ -188,6 +188,8 @@ namespace Colares
         void Mix(Track target, bool talking, bool paused, bool important, float dt)
         {
             float attenuation = paused ? 0 : talking ? .19f : important ? .45f : 1;
+            if (!paused && AnomalyDirector.Active)
+                attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
             duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 3.2f : .65f));
             if (paused && duck <= 0)
             {
@@ -250,8 +252,12 @@ namespace Colares
 
         void ApplyLevels()
         {
-            for (int i = 0; i < 2; i++)
-                decks[i].volume = Level * duck * Mathf.Sin(Mathf.SmoothStep(0, 1, weights[i]) * Mathf.PI * .5f);
+            // Normalise power during interrupted fades. Preserve the fade to silence.
+            float Envelope(int i) => Mathf.Sin(Mathf.SmoothStep(0, 1, weights[i]) * Mathf.PI * .5f);
+            float a = Envelope(0), b = Envelope(1);
+            float gain = Level * duck / Mathf.Max(1, Mathf.Sqrt(a * a + b * b));
+            decks[0].volume = a * gain;
+            decks[1].volume = b * gain;
         }
 
         void OnDisable()

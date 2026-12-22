@@ -117,6 +117,16 @@ public sealed class VillageResident10 : MonoBehaviour {
  }
 
  float takeNotice,holdBreath;
+ // Local recollection is independent of Miguel's field notes and the interview bit.
+ static readonly float[] noticeDelay={.22f,.64f,.18f,1.14f,.39f,.86f,.34f,1.56f};
+ static readonly float[] listenFor={1.7f,2.4f,.9f,3.6f,1.5f,2.8f,1.1f,1.9f};
+ string memoryKey;
+ public int Remembered=>memoryKey==null?-1:Campaign163.GetInt(memoryKey)-1;
+ internal void ResetAttention(){
+  memoryKey="Colares.Vigia165."+Objectives1201.ResidentIndex(residentName);
+  heardAtNight=-1;wasSignal=OnAlert=false;takeNotice=holdBreath=stillUntil=unease=0;
+  SharedWork=Campaign163.GetInt("Colares.Oficio165."+Objectives1201.ResidentIndex(residentName))>0;
+ }
  // A fisherman watches the river, a radio operator follows static, and a neighbour can
  // notice the other people looking up. Stagger both the interruption and the return.
  void Listen(){
@@ -130,11 +140,20 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool vigil=StoryEvents1211.Vigil&&StoryEvents1211.Stillness>.4f&&(StoryEvents1211.Attention-transform.position).sqrMagnitude<33*33;
   bool stimulus=vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
   if(stimulus){
-   if(!wasSignal)takeNotice=Time.time+.14f+Mathf.Repeat(personality*.58f,1.26f);
+   if(!wasSignal){
+    bool familiar=AnomalyDirector.Active&&Remembered==AnomalyDirector.Current;
+    bool local=nearby&&((personality==0&&AnomalyDirector.Catalog[AnomalyDirector.Current].place==AnomalyDirector.Area.Bank)||
+     (personality==2&&AnomalyDirector.Noise>.15f)||personality==4&&AnomalyDirector.Catalog[AnomalyDirector.Current].place==AnomalyDirector.Area.Forest);
+    takeNotice=Time.time+noticeDelay[personality]*(familiar?.46f:local?.66f:1);
+   }
    if(Time.time>=takeNotice){
-    heardAtNight=!campaign&&AnomalyDirector.Current>=AnomalyDirector.NightStart?AnomalyDirector.Current:-1;
+    if(!campaign&&!vigil&&nearby&&AnomalyDirector.Current>=AnomalyDirector.NightStart){
+     int signal=AnomalyDirector.Current;
+     if(heardAtNight!=signal&&Campaign163.Active>=0)Campaign163.SetInt(memoryKey,signal+1);
+     heardAtNight=signal;
+    }
     AlertPoint=vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
-    holdBreath=Time.time+.32f+.18f*personality;
+    holdBreath=Time.time+listenFor[personality];
    }
   }
   wasSignal=stimulus;
@@ -184,7 +203,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  internal static readonly System.Collections.Generic.List<VillageResident10> ActiveResidents = new System.Collections.Generic.List<VillageResident10>();
  void OnEnable(){ActiveResidents.Add(this);}
  void OnDisable(){LeaveConversation();ActiveResidents.Remove(this);}
- void Start(){animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
+ void Start(){ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
  // Let the first visit read like a workday, including the wait before the first route.
  if(personality>0&&(!weather||weather.Daylight>=.26f)){
   activity=Jobs[personality];wait=Random.Range(4f,8f);

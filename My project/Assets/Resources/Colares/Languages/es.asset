@@ -3562,6 +3562,82 @@ MonoBehaviour:
     m_Localized: "La medici\xF3n junto al camino indica una direcci\xF3n. Sin la distancia no se puede calcular la altura de la luz."
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: "Los aros subieron. El agua segu\xEDa movi\xE9ndose abajo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: "Tres remadas. La estela volvi\xF3 r\xEDo arriba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: En el monte, dos hilos de luz cosieron la oscuridad.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: "Par\xE9 a escuchar. Tres brasas empezaron a girar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: "Sobre la calle, la luz cedi\xF3 como una red cargada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: "Dos campanadas. Un resplandor pas\xF3 sobre m\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: "La marea subi\xF3 dentro de la casa. El suelo estaba seco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: "Las franjas en la pared giraron al son de la est\xE1tica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: Desde esa noche ato la canoa con dos nudos. Con uno no duermo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: "A\xFAn hago caf\xE9 para dos. Esa noche nadie quiso estar solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: "Marqu\xE9 el dial, don Miguel. Nunca volv\xED a captar ese sonido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: "Guard\xE9 la llave de la capilla hasta el alba. Por si alguien llamaba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: "Al otro d\xEDa recorr\xED el sendero. Solo vi las huellas de mis botas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: Mire, Miguel. Si escribe sobre esa noche, omita mi nombre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: "Anot\xE9 la hora en el libro de ventas. Entre la sal y el queroseno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "El hilo a\xFAn apunta all\xED. Hoy habr\xEDa jurado que era al rev\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Alternar carrera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: Interacciones de alto contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: Supr   Restablecer tecla seleccionada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

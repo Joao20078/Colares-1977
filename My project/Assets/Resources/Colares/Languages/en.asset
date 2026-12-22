@@ -3564,6 +3564,82 @@ MonoBehaviour:
     m_Localized: A roadside measurement gives a direction. Without the distance the height of the light cannot be calculated.
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: The rings rose. The water still stirred below.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: Three strokes. The wake ran back upstream.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: In the forest two strands of light stitched the dark shut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: I stopped to listen. Three embers began to circle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: Over the street the light sagged like a heavy net.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: Two strokes of a bell. A glow passed overhead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: A tide mark rose inside the house. The floor was dry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: The stripes on the wall turned with the static.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: Since that night I tie the canoe with two knots. One keeps me up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: I still make coffee for two. Nobody wanted to be alone that night.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: I marked the dial, Miguel. Never picked up that sound again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: I kept the chapel key in my pocket till dawn. In case anyone knocked.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: Next day I walked the trail again. Found only my own boot prints.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: Listen, Miguel. If you write about that night, leave my name out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: I wrote the time in the sales book. Right between salt and kerosene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "The string still points that way. Today I\u2019d have sworn it was the other way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Toggle sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: High contrast interactions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: Del   Reset selected key
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

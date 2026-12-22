@@ -83,6 +83,7 @@ namespace Colares {
    Campaign163.Open(chosen,fresh);
    free=FreeExploration=data?.exploration??(PlayerPrefs.GetInt("Colares.FreeExploration",0)!=0);
    investigation.RestoreMask(data==null?0:Campaign163.EvidenceMask(data));
+   foreach(var resident in FindObjectsByType<VillageResident10>())resident.ResetAttention();
    if(fresh){
     Arrival159.Restart(false);
     foreach(var resident in FindObjectsByType<VillageResident10>())if(resident.residentName=="Raimundo")resident.OpeningErrand();

@@ -118,6 +118,56 @@ namespace Colares {
       light.color=new Color(1,.56f,.217f);light.shadows=LightShadows.None;
      }
      Landing(region,set,Lamp);
+     // The trail used to run off a perfectly straight, empty plane at Z 280.
+     var north=GameObject.Find("Northern extension terrain");
+     if(north){
+      foreach(var piece in Resources.LoadAll<Mesh>("Reportagem165"))
+       if(piece.name=="Mangue"||piece.name=="Taboa")parts[piece.name]=piece;
+      if(parts.ContainsKey("Mangue")&&parts.ContainsKey("Taboa")){
+       var marsh=new System.Random(19771209);
+       float Jitter()=>2*(float)marsh.NextDouble()-1;
+       void Habitat(Vector3 p,bool tree,float size,bool barrier=false){
+        var obj=Plant(tree?"Mangue":"Taboa",p,158*Jitter(),size);
+        if(tree&&barrier){
+         obj.gameObject.layer=0;
+         var trunk=obj.gameObject.AddComponent<CapsuleCollider>();
+         trunk.center=new(.084f,1,0);trunk.radius=.41f;trunk.height=2.55f;
+        }
+       }
+       for(int i=-16;i<=16;i++){
+        float x=i*3.24f;
+        float z=278.33f+1.2f*Mathf.Sin(i*.72f)+.71f*Jitter();
+        bool tree=i!=0&&i%4!=0;
+        if(tree)Habitat(new(x,-.095f,z),true,1.04f+.35f*Jitter(),true);
+        Habitat(new(x+Jitter(),-.08f,z-1),false,1.12f+.32f*Jitter());
+        Habitat(new(x+1.41f,-.11f,z+1),false,1.36f+.52f*Jitter());
+        if(i%5==1||i%5==-1)Plant("Várzea",new Vector3(x,-.11f,z-.8f),x*21,1.35f);
+       }
+       // Old net racks and bait baskets flank the last open stretch of path.
+       for(int side=-1;side<=1;side+=2){
+        for(int i=0;i<10;i++){
+         float z=250+i*2.73f;
+         float x=side*(4.94f+1.95f*Jitter());
+         if(i%3==0)Plant("Várzea",new Vector3(x,-.105f,z),z*13,1.1f+.25f*Jitter());
+         Habitat(new(side*(2.33f+.48f*Jitter()),-.086f,z),false,.96f+.31f*Jitter());
+         Plant("Samambaia",new Vector3(x*.69f,-.08f,z+1),x*35,.83f);
+        }
+       }
+       Plant("Pescaria",new Vector3(-1.81f,.067f,274.46f),-32,.94f);
+       for(int i=-2;i<2;i++){
+        var rack=Plant("Cordame",new Vector3(i*2.75f,0,276.95f),0);
+        rack.gameObject.layer=0;
+        var fence=rack.gameObject.AddComponent<BoxCollider>();fence.center=new(1.375f,.54f,0);fence.size=new(2.75f,1.29f,.19f);
+       }
+       for(int i=0;i<23;i++){
+        float z=100+i*7.45f;
+        float x=-54+.49f*Jitter();
+        if(i%4!=1)Habitat(new(x,-.16f,z),true,1.02f+.32f*Jitter(),true);
+        Habitat(new(x+.84f,-.09f,z+1.3f),false,1.28f);
+        Habitat(new(x-.16f,-.14f,z-1.61f),false,1.15f);
+       }
+      }
+     }
      var road=GameObject.Find("RC03 Amazon village");
      if(road){
       var block=road.transform.Find("Chapel");

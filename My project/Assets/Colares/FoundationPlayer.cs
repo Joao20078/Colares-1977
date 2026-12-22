@@ -23,8 +23,9 @@ namespace Colares {
   float clearance,loopPhase,loopVelocity,wallDistance=4;
   Transform heldVisual,cameraVisual;Light torch;
   internal Light HandLight=>torch;
- float equip,photoEquip;Vector2 sway; float reach,reachVelocity; Transform reachVisual; float equipVelocity,photoVelocity;
- float sprintBlend,landingDip,shutterKick; float strideBlend,breathPhase,torchProbeTime; readonly RaycastHit[] torchHits=new RaycastHit[24]; float torchTarget=18; bool previousGrounded=true,previousCapture; Vector3 torchRest;
+ float equip,photoEquip;Vector2 sway; float reach;int actionFrame=-1; Transform reachVisual; float equipVelocity,photoVelocity;
+ bool runLatched;
+  float sprintBlend,landingDip,shutterKick; float strideBlend,breathPhase,torchProbeTime; readonly RaycastHit[] torchHits=new RaycastHit[24]; float torchTarget=18; bool previousGrounded=true; Vector3 torchRest;
  readonly System.Collections.Generic.List<Material> equipmentMaterials=new System.Collections.Generic.List<Material>();
  Investigation11 investigation; StoryExpansion19 expansion; Menu16 menu; PhotoArchive45 photoArchive; Phenomena12 phenomena;
   Material EquipmentMaterial(Shader shader,Color color){var m=new Material(shader){color=color};equipmentMaterials.Add(m);return m;}
@@ -37,16 +38,44 @@ namespace Colares {
   Part(heldVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(.05f,-.12f,-.12f),new Vector3(.12f,.17f,.12f),sleeve,90);BuildHand(heldVisual,new Vector3(0,-.025f,0),1,skin);
   Part(heldVisual,"Torch barrel",PrimitiveType.Cylinder,new Vector3(0,.035f,.05f),new Vector3(.075f,.11f,.075f),body,90);Part(heldVisual,"Torch bezel",PrimitiveType.Cylinder,new Vector3(0,.035f,.17f),new Vector3(.115f,.035f,.115f),metal,90);Part(heldVisual,"Lens",PrimitiveType.Cylinder,new Vector3(0,.035f,.208f),new Vector3(.09f,.006f,.09f),glass,90);
   }
-  cameraVisual=new GameObject("RC53 Film camera").transform;cameraVisual.SetParent(view.transform,false);cameraVisual.localPosition=new Vector3(0,-.65f,.45f);
-  Part(cameraVisual,"Camera body",PrimitiveType.Cube,Vector3.zero,new Vector3(.24f,.15f,.09f),body);Part(cameraVisual,"Top plate",PrimitiveType.Cube,new Vector3(0,.075f,0),new Vector3(.24f,.035f,.09f),metal);Part(cameraVisual,"Lens barrel",PrimitiveType.Cylinder,new Vector3(0,0,.08f),new Vector3(.11f,.045f,.11f),body,90);Part(cameraVisual,"Lens glass",PrimitiveType.Cylinder,new Vector3(0,0,.13f),new Vector3(.085f,.005f,.085f),glass,90);Part(cameraVisual,"Shutter",PrimitiveType.Cylinder,new Vector3(.08f,.10f,0),new Vector3(.03f,.008f,.03f),metal);
-  for(int s=-1;s<=1;s+=2){BuildHand(cameraVisual,new Vector3(s*.13f,-.045f,-.015f),s,skin);Part(cameraVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(s*.14f,-.12f,-.12f),new Vector3(.10f,.14f,.10f),sleeve,90);}
-  cameraVisual.gameObject.SetActive(false);reachVisual=new GameObject("RC1204 Interaction hand").transform;reachVisual.SetParent(view.transform,false);BuildHand(reachVisual,Vector3.zero,1,skin);Part(reachVisual,"Sleeve",PrimitiveType.Capsule,new Vector3(.02f,-.04f,-.17f),new Vector3(.11f,.19f,.11f),sleeve,90);reachVisual.gameObject.SetActive(false);}
+  BuildReporterKit();
+  }
+  Transform advanceLever,fingers,etching;
+  internal static bool Reaching {get;private set;}
+  void BuildReporterKit(){
+   var models=Resources.LoadAll<Mesh>("Reportagem165");
+   var field=Shader.Find("Colares/Equipamento157");
+   if(!field||models.Length!=7){Debug.LogError("Colares / Reportagem165");return;}
+   var material=EquipmentMaterial(field,Color.white);
+   material.SetFloat("_VertexPaint",1);material.SetFloat("_Polish",.042f);
+   Transform Mount(string label,Transform parent,Vector3 at=default){
+    var mesh=System.Array.Find(models,m=>m.name==label);
+    var go=new GameObject(label);
+    go.transform.SetParent(parent,false);go.transform.localPosition=at;
+    go.AddComponent<MeshFilter>().sharedMesh=mesh;
+    var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;
+    renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+    return go.transform;
+   }
+   cameraVisual=Mount("Reportagem165",view.transform);
+   advanceLever=Mount("Avanço",cameraVisual,new(.076f,.084f,.003f));
+   reachVisual=Mount("Pulso",view.transform);
+   fingers=Mount("Falanges",reachVisual,new(0,.004f,.058f));
+   if(fieldLamp)etching=Mount("Gravação",fieldLamp);
+   reachVisual.gameObject.SetActive(false);cameraVisual.gameObject.SetActive(false);
+  }
   void BuildHand(Transform root,Vector3 p,int side,Material skin){Part(root,"Palm",PrimitiveType.Sphere,p,new Vector3(.085f,.065f,.115f),skin);for(int i=0;i<4;i++){var q=p+new Vector3((i-1.5f)*.019f,-.008f,.055f);Part(root,"Finger "+i,PrimitiveType.Capsule,q,new Vector3(.018f,.035f-(i==3?.006f:0),.018f),skin,75);Part(root,"Finger tip "+i,PrimitiveType.Sphere,q+new Vector3(0,.013f,.025f),new Vector3(.018f,.022f,.025f),skin);}Part(root,"Thumb",PrimitiveType.Capsule,p+new Vector3(side*.043f,.018f,.008f),new Vector3(.026f,.042f,.026f),skin,35);}
   void Part(Transform root,string n,PrimitiveType type,Vector3 p,Vector3 s,Material m,float angle=0){var o=GameObject.CreatePrimitive(type);o.name=n;o.transform.SetParent(root,false);o.transform.localPosition=p;o.transform.localScale=s;o.transform.localRotation=Quaternion.Euler(angle,0,0);var col=o.GetComponent<Collider>();col.enabled=false;Destroy(col);var rr=o.GetComponent<Renderer>();rr.sharedMaterial=m;rr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
   Texture2D reflector;
   static readonly int Beam=Shader.PropertyToID("_ColaresBeam");
   static readonly int BeamTarget=Shader.PropertyToID("_BeamTarget");
   void LateUpdate(){
+   // Capture runs at end of frame, after both Update methods regardless of script order.
+   if(photoArchive&&photoArchive.Capturing){
+    if(cameraVisual)cameraVisual.gameObject.SetActive(false);
+    if(heldVisual)heldVisual.gameObject.SetActive(false);
+    if(reachVisual)reachVisual.gameObject.SetActive(false);
+   }
    if(!torch||!torch.isActiveAndEnabled||!heldVisual||!heldVisual.gameObject.activeInHierarchy||!view||!view.isActiveAndEnabled){
     Shader.SetGlobalVector(Beam,Vector4.zero);return;
    }
@@ -74,8 +103,8 @@ namespace Colares {
    lens.SetPixels32(pixels);lens.Apply(false,false);
    return lens;
   }
-  void OnDestroy(){if(reflector)Destroy(reflector);foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual&&!fieldLamp)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);if(reachVisual)Destroy(reachVisual.gameObject);}
-  void OnDisable(){Shader.SetGlobalVector(Beam,Vector4.zero);if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);if(reachVisual)reachVisual.gameObject.SetActive(false);}
+  void OnDestroy(){if(etching)Destroy(etching.gameObject);if(reflector)Destroy(reflector);foreach(var m in equipmentMaterials)if(m)Destroy(m);if(heldVisual&&!fieldLamp)Destroy(heldVisual.gameObject);if(cameraVisual)Destroy(cameraVisual.gameObject);if(reachVisual)Destroy(reachVisual.gameObject);}
+  void OnDisable(){Reaching=false;runLatched=false;Shader.SetGlobalVector(Beam,Vector4.zero);if(view)view.transform.localPosition=viewRest;if(heldVisual)heldVisual.gameObject.SetActive(false);if(cameraVisual)cameraVisual.gameObject.SetActive(false);if(reachVisual)reachVisual.gameObject.SetActive(false);}
   Vector3 arrival;
   Quaternion arrivalRotation;
   public void ReturnToArrival(){
@@ -109,21 +138,15 @@ namespace Colares {
    if(Campaign163.Active>=0)Campaign163.Request();else WriteCheckpoint("Colares.Checkpoint");
   }
   internal bool CanCheckpoint=>isActiveAndEnabled&&controller&&controller.enabled&&controller.isGrounded&&
-   view&&view.enabled&&float.IsFinite(transform.position.sqrMagnitude)&&Time.unscaledTime>=islandRecoveryUntil;
+   view&&view.enabled&&transform.position.y> -1.5f&&float.IsFinite(transform.position.sqrMagnitude)&&Time.unscaledTime>=islandRecoveryUntil;
   internal void CaptureLocation(Campaign163.Record save){
    save.scene=gameObject.scene.name;save.position=transform.position;save.location=Campaign163.Region(save.position);
    save.yaw=transform.eulerAngles.y;save.pitch=pitch;save.flashlight=torch&&torch.enabled;
   }
-  internal bool RestoreLocation(Campaign163.Record save){
-   bool legacy=save!=null&&gameObject.scene.name=="Colares_RC149"&&
-    save.scene is "Colares_RC1472" or "Colares_RC148" or "Colares_RC1481" or "Colares_RC1482" or "Colares_RC1483";
-   bool same=save!=null&&(save.scene==gameObject.scene.name||legacy);
-   float yaw=same&&float.IsFinite(save.yaw)?save.yaw:arrivalRotation.eulerAngles.y;
-   var facing=Quaternion.Euler(0,yaw,0);
-   bool Place(Vector3 point){
+  bool TryFoot(Vector3 point,Quaternion facing){
     if(!float.IsFinite(point.sqrMagnitude)||point.y< -2||point.y>10||Mathf.Abs(point.x)>340||Mathf.Abs(point.z)>320)return false;
     if(!Physics.Raycast(point+Vector3.up*.36f,Vector3.down,out var ground,.96f,~0,QueryTriggerInteraction.Ignore)||
-       ground.normal.y<.67f||ground.rigidbody||ground.collider.GetComponentInParent<VillageResident10>())return false;
+       Submerged(ground)||ground.normal.y<.67f||ground.rigidbody||ground.collider.GetComponentInParent<VillageResident10>())return false;
     // A saved foot can sit slightly below a newly imported floor. Never jump to a roof.
     point.y=ground.point.y+controller.height*.5f-controller.center.y+.038f;
     var center=point+facing*controller.center;
@@ -134,6 +157,58 @@ namespace Colares {
     islandSafePosition=point;islandSafeValid=true;
     return true;
    }
+  static bool Submerged(RaycastHit hit){
+   if(!hit.collider||hit.point.y>-.12f)return false;
+   return hit.collider.name is "River" or "Creek bed" or "Horizon ground";
+  }
+  bool Footing(Vector3 point){
+   if(!Physics.Raycast(point+Vector3.up*.31f,Vector3.down,out var hit,1.32f,~0,QueryTriggerInteraction.Ignore))return false;
+   return !Submerged(hit);
+  }
+  void GuardShore(){
+   if(!controller.isGrounded||velocity.sqrMagnitude<.001f)return;
+   var foot=controller.bounds.center-Vector3.up*controller.bounds.extents.y;
+   // Stay clear of unsupported edges. Slide along the bank instead of stopping on a diagonal.
+   float reach=controller.radius*.58f+velocity.magnitude*Time.deltaTime;
+   if(Footing(foot+velocity.normalized*reach))return;
+   bool alongX=Mathf.Abs(velocity.x)>.001f&&Footing(foot+Vector3.right*(Mathf.Sign(velocity.x)*reach));
+   bool alongZ=Mathf.Abs(velocity.z)>.001f&&Footing(foot+Vector3.forward*(Mathf.Sign(velocity.z)*reach));
+   if(alongX&&(!alongZ||Mathf.Abs(velocity.x)>Mathf.Abs(velocity.z)))velocity.z=0;
+   else if(alongZ)velocity.x=0;
+   else velocity=Vector3.zero;
+  }
+  void KeepAnchor(){
+   bool drowning=false;
+   if(controller.isGrounded&&Time.time>=islandSafeAt){
+    islandSafeAt=Time.time+.24f;
+    Vector3 foot=controller.bounds.center-Vector3.up*controller.bounds.extents.y;
+    if(Physics.Raycast(foot+Vector3.up*.15f,Vector3.down,out var hit,.65f,~0,QueryTriggerInteraction.Ignore)){
+     drowning=Submerged(hit);
+     if(!drowning&&hit.normal.y>.69f&&!hit.rigidbody&&!hit.collider.GetComponentInParent<VillageResident10>()){
+      islandSafePosition=transform.position;islandSafeValid=true;
+     }
+    }
+   }
+   if(!drowning&&transform.position.y>=-1.82f)return;
+   controller.enabled=false;
+   try{
+    Quaternion facing=transform.rotation;
+    bool placed=islandSafeValid&&TryFoot(islandSafePosition,facing);
+    for(int i=0;!placed&&i<8&&islandSafeValid;i++)
+     placed=TryFoot(islandSafePosition+Quaternion.Euler(0,45*i,0)*Vector3.forward*.88f,facing);
+    for(int i=0;!placed&&i<18;i++)placed=TryFoot(arrival+Vector3.forward*(i*.71f),arrivalRotation);
+    if(!placed)transform.SetPositionAndRotation(arrival+Vector3.up*.12f,arrivalRotation);
+    vertical=0;velocity=Vector3.zero;runLatched=false;
+    islandSafeAt=0;islandRecoveryUntil=Time.unscaledTime+1.7f;
+   }finally{controller.enabled=true;}
+  }
+  internal bool RestoreLocation(Campaign163.Record save){
+   bool legacy=save!=null&&gameObject.scene.name=="Colares_RC149"&&
+    save.scene is "Colares_RC1472" or "Colares_RC148" or "Colares_RC1481" or "Colares_RC1482" or "Colares_RC1483";
+   bool same=save!=null&&(save.scene==gameObject.scene.name||legacy);
+   float yaw=same&&float.IsFinite(save.yaw)?save.yaw:arrivalRotation.eulerAngles.y;
+   var facing=Quaternion.Euler(0,yaw,0);
+   bool Place(Vector3 point)=>TryFoot(point,facing);
    bool enabledBefore=controller.enabled;
    controller.enabled=false;Physics.SyncTransforms();
    try{
@@ -183,9 +258,9 @@ namespace Colares {
    }finally{controller.enabled=true;}
   }
   void Update(){
-   if(Time.timeScale<=0)return;
+   if(Time.timeScale<=0){runLatched=false;return;}
    if(VillageDialogue10.Speaking&&torch)torch.intensity=Mathf.Min(torch.intensity,1.5f);
-   if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;return;}
+   if(FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||VillageDialogue10.Speaking||(investigation&&investigation.JournalOpen)||(expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount){velocity=Vector3.zero;runLatched=false;return;}
    if(torch&&Tap(Cmd.Torch)){
     torch.enabled=!torch.enabled;Arrival159.Done(Lesson.Light);
     AmbientSound130.Play(AmbientSound130.Cue.Switch,AmbientSound130.Bus.Efeitos);
@@ -200,21 +275,44 @@ namespace Colares {
    pitch=Mathf.Clamp(pitch-d.y,-85,85);
    if(view!=null)view.transform.localRotation=Quaternion.Euler(pitch,0,0);
    Vector2 input=new Vector2((Held(Cmd.Right)?1:0)-(Held(Cmd.Left)?1:0),(Held(Cmd.Forward)?1:0)-(Held(Cmd.Back)?1:0));
-   bool aiming=photoArchive&&photoArchive.Aiming;bool wantsRun=Held(Cmd.Run)&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
+   bool aiming=photoArchive&&photoArchive.Aiming;if(!ToggleRun||aiming||exhausted)runLatched=false;
+   else if(Tap(Cmd.Run))runLatched=!runLatched;
+   bool wantsRun=(ToggleRun?runLatched:Held(Cmd.Run))&&input.y>0&&!aiming;bool running=wantsRun&&!exhausted&&stamina>0&&controller.isGrounded;float frame=Time.deltaTime;if(running){stamina=Mathf.Max(0,stamina-frame/12f);recoveryDelay=1.2f;if(stamina<=0)exhausted=true;}else{recoveryDelay=Mathf.Max(0,recoveryDelay-frame);if(recoveryDelay<=0)stamina=Mathf.Min(1,stamina+frame/9f);if(exhausted&&stamina>=.35f)exhausted=false;}float pace=running?runSpeed:walkSpeed;if(aiming)pace*=.55f;Vector3 move=(transform.right*input.x+transform.forward*input.y).normalized*pace;
    velocity=Vector3.MoveTowards(velocity,move,acceleration*Time.deltaTime);
    float motion=controller.isGrounded?Mathf.Clamp01(velocity.magnitude/Mathf.Max(.1f,walkSpeed)):0;
    strideBlend=Mathf.MoveTowards(strideBlend,motion,Time.deltaTime*5);gait=Mathf.Repeat(gait+Time.deltaTime*velocity.magnitude*3,Mathf.PI*2);breathPhase=Mathf.Repeat(breathPhase+Time.deltaTime*Mathf.Lerp(1.5f,2.8f,sprintBlend),Mathf.PI*2);
    float dt=Time.deltaTime;bool grounded=controller.isGrounded;
-   if(grounded&&!previousGrounded)landingDip=Mathf.Clamp(-vertical*.009f,0,.075f);
+   if(Reduced)landingDip=0;
+   else if(grounded&&!previousGrounded)landingDip=Mathf.Clamp(-vertical*.009f,0,.075f);
    previousGrounded=grounded;landingDip=Mathf.MoveTowards(landingDip,0,dt*.24f);
-   sprintBlend=Mathf.MoveTowards(sprintBlend,running?1:0,dt*4);
-   bool capture=photoArchive&&photoArchive.Capturing;if(capture&&!previousCapture)shutterKick=.035f;previousCapture=capture;shutterKick=Mathf.MoveTowards(shutterKick,0,dt*.18f);
+   sprintBlend=Mathf.MoveTowards(sprintBlend,running&&!Reduced?1:0,dt*4);
+   float shot=photoArchive?Time.time-photoArchive.LastShutter:10;
+   shutterKick=Reduced?0:.019f*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.21f));
+   if(advanceLever){
+    float wind=Mathf.SmoothStep(0,1,(shot-.12f)/.18f)-Mathf.SmoothStep(0,1,(shot-.35f)/.22f);
+    advanceLever.localRotation=Quaternion.Euler(0,-71*wind,0);
+   }
    if(view){var offset=new Vector3(Mathf.Sin(gait)*.018f*strideBlend,Mathf.Sin(gait*2)*.025f*strideBlend+Mathf.Sin(breathPhase)*.004f,0);view.transform.localPosition=Vector3.Lerp(view.transform.localPosition,viewRest+(offset-Vector3.up*landingDip)*cameraMotion,1-Mathf.Exp(-dt*12));}
    bool takingPhoto=photoArchive&&photoArchive.Aiming;
    equip=Mathf.SmoothDamp(equip,torch&&torch.enabled&&!takingPhoto?1:0,ref equipVelocity,.15f);
    photoEquip=Mathf.SmoothDamp(photoEquip,takingPhoto?1:0,ref photoVelocity,.18f);
-   if(!takingPhoto&&InteractionFeedback1203.LastActionFrame>=Time.frameCount-1&&InteractionFeedback1203.LastActionFrame>=0)reach=1;reach=Mathf.MoveTowards(reach,0,dt*2.1f);float gesture=Mathf.Sin(reach*Mathf.PI);if(reachVisual){reachVisual.gameObject.SetActive(gesture>.02f&&!takingPhoto);reachVisual.localPosition=new Vector3(.20f-gesture*.10f,-.48f+gesture*.26f,.40f+gesture*.19f);reachVisual.localRotation=Quaternion.Euler(-gesture*18,0,-gesture*12);}
-   sway=Vector2.Lerp(sway,Vector2.ClampMagnitude(d*.012f,.035f),1-Mathf.Exp(-dt*9));
+   int activeFrame=InteractionFeedback1203.LastActionFrame;
+   if(!takingPhoto&&activeFrame!=actionFrame&&activeFrame>=Time.frameCount-1){
+    actionFrame=activeFrame;reach=1;
+   }
+   reach=Mathf.MoveTowards(reach,0,dt*1.72f);
+   float gesture=Mathf.SmoothStep(0,1,(1-reach)*2.7f)*Mathf.SmoothStep(0,1,reach*2.45f);
+   if(reachVisual){
+    Reaching=gesture>.025f&&!takingPhoto;
+    reachVisual.gameObject.SetActive(Reaching);
+    float room=Mathf.InverseLerp(.35f,.91f,wallDistance);
+    reachVisual.localPosition=new Vector3(-.195f+.086f*gesture,-.39f+.251f*gesture,.305f+.115f*gesture)*Mathf.Lerp(.69f,1,room);
+    reachVisual.localRotation=Quaternion.Euler(-22-gesture*19,26-12*gesture,8-gesture*17);
+    float grip=Mathf.SmoothStep(0,1,(.55f-reach)*5);
+    fingers.localRotation=Quaternion.Euler(18*(1-gesture)+grip*38,0,0);
+   }
+   if(Reduced)motion=0;
+   sway=Reduced?Vector2.zero:Vector2.Lerp(sway,Vector2.ClampMagnitude(d*.012f,.035f),1-Mathf.Exp(-dt*9));
    float raise=Mathf.SmoothStep(0,1,equip),photoRaise=Mathf.SmoothStep(0,1,photoEquip);float bob=Mathf.Cos(gait*2)*.014f*strideBlend*(1+sprintBlend*.6f)*cameraMotion;float breath=Mathf.Sin(breathPhase)*.006f*cameraMotion;
    if(fieldLamp){
     fieldLamp.gameObject.SetActive(equip>.01f);
@@ -224,7 +322,7 @@ namespace Colares {
      clearance=Mathf.MoveTowards(clearance,retreat,dt*7);
      float low=1-raise;
      var grip=new Vector3(.208f+Mathf.Sin(gait)*.009f*motion-sway.x*.44f,
-       -.15f+breath+bob-sway.y*.52f-landingDip-sprintBlend*.047f-gesture*.164f-low*.51f,.437f);
+       -.136f+breath+bob-sway.y*.52f-landingDip-sprintBlend*.047f-gesture*.057f-low*.51f,.437f);
      grip+=new Vector3(-.024f,.011f,-.099f)*clearance;
      fieldLamp.localPosition=grip;
      fieldLamp.localRotation=Quaternion.Euler(-8+sway.y*58+sprintBlend*13+low*22-clearance*11,
@@ -236,7 +334,11 @@ namespace Colares {
      if(lampLoop)lampLoop.localRotation=Quaternion.Euler(-12,7,-16+loopPhase);
     }
    }else if(heldVisual){heldVisual.gameObject.SetActive(equip>.01f);heldVisual.localPosition=new Vector3(.23f+Mathf.Sin(gait)*.012f*motion-sway.x,Mathf.Lerp(-.65f,-.23f,raise)+bob+breath-sway.y-landingDip-sprintBlend*.055f-gesture*.12f,.48f);heldVisual.localRotation=Quaternion.Euler(sway.y*100+sprintBlend*9+(1-raise)*18,sway.x*100,Mathf.Sin(gait)*2*motion);}
-   if(cameraVisual){cameraVisual.gameObject.SetActive(photoEquip>.01f);cameraVisual.localPosition=new Vector3(-sway.x*.4f,Mathf.Lerp(-.65f,-.22f,photoRaise)-sway.y*.4f+bob*.25f-landingDip*.4f,.45f-shutterKick);cameraVisual.localRotation=Quaternion.Euler(-shutterKick*100,sway.x*25,(1-photoRaise)*5);}
+   if(cameraVisual){
+    cameraVisual.gameObject.SetActive(photoEquip>.01f);
+    cameraVisual.localPosition=new Vector3(.025f-sway.x*.4f,Mathf.Lerp(-.62f,-.19f,photoRaise)-sway.y*.4f+bob*.22f-landingDip*.4f,.475f-shutterKick);
+    cameraVisual.localRotation=Quaternion.Euler(7-shutterKick*124,-6+sway.x*25,(1-photoRaise)*9-2);
+   }
    if(torch && view && torch.enabled){
     if(Time.time >= torchProbeTime){
      torchProbeTime = Time.time + .05f;
@@ -267,11 +369,11 @@ namespace Colares {
    if(controller.isGrounded && vertical<0)vertical=-2;
    vertical+=Physics.gravity.y*Time.deltaTime;
    var previousPosition=transform.position;
+   GuardShore();
    controller.Move((velocity+Vector3.up*vertical)*Time.deltaTime);
    var walked=transform.position-previousPosition;walked.y=0;
    Arrival159.Motion(input.sqrMagnitude>0?walked.magnitude:0,d.magnitude);
-   if(controller.isGrounded&&Time.time>=islandSafeAt){islandSafeAt=Time.time+.25f;var foot=controller.bounds.center-Vector3.up*(controller.bounds.extents.y-.15f);if(Physics.Raycast(foot,Vector3.down,out var safeHit,.65f,~0,QueryTriggerInteraction.Ignore)&&safeHit.normal.y>.65f){islandSafePosition=transform.position;islandSafeValid=true;}}
-   if(islandSafeValid&&!controller.isGrounded&&transform.position.y<islandSafePosition.y-4f){controller.enabled=false;transform.position=islandSafePosition+Vector3.up*.12f;controller.enabled=true;vertical=0;velocity=Vector3.zero;islandRecoveryUntil=Time.unscaledTime+3f;}
+   KeepAnchor();
    elapsed+=Time.deltaTime;
    if(!phenomena&&elapsed>20){signal.SetActive(true);signal.transform.position=new Vector3(-43+Mathf.Sin(elapsed*.25f)*8,12+Mathf.Sin(elapsed*.6f)*2,18);}
    if(!investigation && Tap(Cmd.Use) && Vector3.Distance(transform.position,new Vector3(-48,0,-32))<7)found=true;

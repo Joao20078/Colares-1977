@@ -16,9 +16,27 @@ public sealed class AmbientSound130 : MonoBehaviour {
  // Reserve one source for the tool in Miguel's hands. A burst of wind,
  // birds or radio static must not exhaust the player's mechanical feedback.
  const int sharedVoices=8;
- readonly AudioSource[] voices=new AudioSource[sharedVoices+2];
+ readonly AudioSource[] voices=new AudioSource[sharedVoices+3];
  readonly AudioClip[] library=new AudioClip[System.Enum.GetValues(typeof(Cue)).Length];
- readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+2];
+ readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+3];
+ readonly float[] meter=new float[512];
+ float nextMeter,trim=1;
+ // Short bursts share headroom. Never lift a quiet passage or rewrite a slider.
+ void Headroom(){
+  if(!mixer||Time.unscaledTime<nextMeter)return;
+  nextMeter=Time.unscaledTime+.05f;
+  float peak=0;
+  for(int ch=0;ch<2;ch++){
+   AudioListener.GetOutputData(meter,ch);
+   for(int i=0;i<meter.Length;i++)peak=Mathf.Max(peak,Mathf.Abs(meter[i]));
+   if(AudioSettings.speakerMode==AudioSpeakerMode.Mono)break;
+  }
+  float desired=peak>.78f?Mathf.Max(.48f,trim*.76f/peak):peak<.61f?1:trim;
+  float amount=Mathf.MoveTowards(trim,desired,desired<trim?.23f:.012f);
+  if(Mathf.Abs(trim-amount)<.0001f)return;
+  trim=amount;
+  mixer.SetFloat("Master",gains[0]>.0001f?20*Mathf.Log10(gains[0]*trim):-80);
+ }
  float nextOcclusion;
 
  AudioReverbZone room;
@@ -47,7 +65,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   bool ok=mixer;
   if(!mixer)return false;
   for(int i=0;i<gains.Length;i++){
-   float gain=gains[i];
+   float gain=gains[i]*(i==0&&current?current.trim:1);
    if(gentle&&(i==4||i==5))gain*=.48f;
    ok&=mixer.SetFloat(((Bus)i).ToString(),gain>.0001f?20*Mathf.Log10(gain):-80);
   }
@@ -187,13 +205,20 @@ public sealed class AmbientSound130 : MonoBehaviour {
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
   // Keep the delayed reply in sync with the second reflection, even during heavy rain.
-  int channel=cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
+  int channel=bus==Bus.Interface?sharedVoices+2:cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
   int end=channel<0?sharedVoices:channel+1;
   for(int i=channel<0?0:channel;i<end;i++){
    var s=current.voices[i];
    if(!s||channel<0&&s.isPlaying)continue;
    if(channel>=0)s.Stop();
-   s.clip=current.library[(int)cue];s.volume=gain;
+   int occupied=0;
+   if(channel<0)for(int j=0;j<sharedVoices;j++)if(current.voices[j].isPlaying)occupied++;
+   float layer=bus switch{
+    Bus.Interface=>.8f,Bus.Fenomenos=>.92f,Bus.Natureza=>.84f,Bus.Ambiente=>.9f,_=>1
+   };
+   s.clip=current.library[(int)cue];
+   s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.18f*occupied));
+   s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank?56:128;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
    s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);
    var wall=current.obstructions[i];
@@ -219,7 +244,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    }else library[i]=Synthesize((Cue)i);
   }
   for(int i=0;i<voices.Length;i++){
-   var g=new GameObject(i>sharedVoices?"Resposta da margem":i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
+   var g=new GameObject(i==sharedVoices+2?"Teclas":i>sharedVoices?"Resposta da margem":i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
    var s=voices[i]=g.AddComponent<AudioSource>();
    if(i>=sharedVoices)s.priority=56;
    obstructions[i]=g.AddComponent<AudioLowPassFilter>();
@@ -452,6 +477,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   nextLanding=Time.time+Random.Range(6.5f,11.5f);
  }
  void Update(){
+  Headroom();
  if(!river||!forest||!wind)return;
  if(cinema&&cinema.Playing)listener=cinema.Ears;
  else if(!listener||!listener.gameObject.activeInHierarchy||!listener.TryGetComponent<Camera>(out var eye)||!eye.enabled){
@@ -467,6 +493,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  LandingSounds(signal);
  float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
+  quiet*=VillageDialogue10.Speaking?.62f:Mathf.Lerp(1,.72f,AnomalyDirector.Noise);
+  if(AnomalyDirector.Current==35)quiet*=1-Mathf.SmoothStep(0,.94f,AnomalyDirector.Hush);
  // Let the riverside follow the listener along the shore, not across the channel.
  var ear=listener.position;
  float evening=weather?Mathf.SmoothStep(0,1,1-weather.Daylight):.5f;
@@ -489,6 +517,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  float rain=weather?Mathf.Clamp01(weather.intensity):0;rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
  void OnDisable(){
+  if(trim<1&&current==this){trim=1;SetMix();}
   queuedAnswer=false;previousSignal=-1;signaturePaused=false;
   if(signature)signature.Stop();
   if(room)room.enabled=false;

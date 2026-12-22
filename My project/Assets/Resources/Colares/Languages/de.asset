@@ -3562,6 +3562,82 @@ MonoBehaviour:
     m_Localized: "Die Messung am Weg ergibt eine Richtung. Ohne Entfernung l\xE4sst sich die H\xF6he des Lichts nicht berechnen."
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: Die Ringe stiegen auf. Unten bewegte sich das Wasser noch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: "Drei Ruderschl\xE4ge. Die Spur lief stromaufw\xE4rts zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: "Im Wald n\xE4hten zwei Lichtf\xE4den die Dunkelheit zu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: Ich blieb stehen und lauschte. Drei Funken zogen Kreise.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: "\xDCber der Stra\xDFe hing das Licht wie ein volles Netz durch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: "Zwei Glockenschl\xE4ge. Ein Leuchten zog \xFCber mich hinweg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: Im Haus stieg eine Flutlinie. Der Boden war trocken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: Mit dem Rauschen drehten sich die Streifen an der Wand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: "Seit der Nacht vert\xE4ue ich das Kanu mit zwei Knoten. Bei nur einem liege ich wach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: "Ich koche immer noch Kaffee f\xFCr zwei. In der Nacht wollte niemand allein sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: Ich habe die Stelle am Radio markiert, Miguel. Den Ton bekam ich nie wieder rein.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: "Bis zum Morgen behielt ich den Kapellenschl\xFCssel. Falls jemand klopfte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: Tags darauf ging ich den Pfad noch mal ab. Nur meine eigenen Stiefelspuren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: "Miguel, wenn Sie \xFCber die Nacht schreiben, lassen Sie meinen Namen weg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: Die Uhrzeit steht im Kassenbuch. Zwischen Salz und Petroleum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "Die Schnur zeigt noch dorthin. Heute h\xE4tte ich aufs Gegenteil geschworen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Sprint umschalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: Hoher Kontrast bei Aktionen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: "Entf   Gew\xE4hlte Taste zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

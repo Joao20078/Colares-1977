@@ -92,7 +92,7 @@ public sealed class Narrative121:MonoBehaviour {
   if(headline)Destroy(headline);
  }
  bool ClearView()=>main&&Time.timeScale>0&&!(cinematic&&cinematic.Playing)&&!StoryEvents1211.Active&&
-  !VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!InteractionFocus120.Blocked()&&InteractionFocus120.View();
+  !VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!FoundationPlayer.Reaching&&!InteractionFocus120.Blocked()&&InteractionFocus120.View();
  internal void RestorePage(){chapter=count=-1;pinned=false;note=false;remaining=0;}
  void LateUpdate(){
   // The same card is temporarily shown on arrival and pinned by the objective action.

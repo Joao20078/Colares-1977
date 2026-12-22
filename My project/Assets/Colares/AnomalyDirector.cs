@@ -5,7 +5,7 @@ namespace Colares
 {
     // Optional fictional encounters. Campaign lights, crossings and window scenes keep priority.
     [DisallowMultipleComponent]
-    public sealed class AnomalyDirector : MonoBehaviour
+    public sealed partial class AnomalyDirector : MonoBehaviour
     {
         public const string Key="Colares.Ilha156";
         public enum Area { Village, Bank, Forest, Home }
@@ -53,7 +53,15 @@ namespace Colares
             new(Area.Bank,4,17,Cue.Undertow,Lex.Key("AnomalyDirector.28")),
             new(Area.Forest,4,14,Cue.AnsweringSteps,Lex.Key("AnomalyDirector.29")),
             new(Area.Village,4,18,Cue.Filament,Lex.Key("AnomalyDirector.30")),
-            new(Area.Home,4,13,Cue.Shutters,Lex.Key("AnomalyDirector.31"))
+            new(Area.Home,4,13,Cue.Shutters,Lex.Key("AnomalyDirector.31")),
+            new(Area.Bank,5,18,Cue.Corrente,Lex.Key("AnomalyDirector.32")),
+            new(Area.Bank,7,15,Cue.Paddle,Lex.Key("AnomalyDirector.33")),
+            new(Area.Forest,5,16,Cue.CanopyReply,Lex.Key("AnomalyDirector.34")),
+            new(Area.Forest,7,18,Cue.Brejo,Lex.Key("AnomalyDirector.35")),
+            new(Area.Village,5,17,Cue.Fio,Lex.Key("AnomalyDirector.36")),
+            new(Area.Village,7,14,Cue.Bell,Lex.Key("AnomalyDirector.37")),
+            new(Area.Home,5,16,Cue.Drip,Lex.Key("AnomalyDirector.38")),
+            new(Area.Home,7,13,Cue.Tuning,Lex.Key("AnomalyDirector.39"))
         };
 
         public static bool Active=>instance&&instance.id>=0;
@@ -101,6 +109,10 @@ namespace Colares
                     return 1-gain*.97f*Mathf.Clamp01(1-Mathf.Abs(p.x-front)*.152f)*Mathf.Clamp01(a.hush*2)*
                      (1-Mathf.InverseLerp(8,30,Mathf.Abs(p.z-a.from.z)));
                 case 16:return 1-gain*a.noise*.73f*Mathf.Clamp01(1-distance/28);
+                case 36:case 37:case 38:case 39:
+                    float radius=a.id==37?Mathf.Lerp(22,1,a.elapsed/Catalog[37].seconds):0;
+                    float fade=1-Mathf.InverseLerp(2, a.id>=38?9:17,Mathf.Abs(distance-radius));
+                    return 1-gain*fade*a.hush;
                 case 30:case 31:
                     float near=1-Mathf.InverseLerp(5,a.id==30?27:12,distance);
                     return 1-gain*.91f*near*a.hush;
@@ -129,11 +141,12 @@ namespace Colares
         public void ResetSession(bool clear){
             Cancel();tension=0;previous=-1;wait=44;wasDark=false;
             for(int i=0;i<last.Length;i++)last[i]=-999;
-            if(clear)Campaign163.DeleteKey(Key);
+            if(clear){Campaign163.DeleteKey(Key);Campaign163.DeleteKey(SecondPage);}
+            extra=Campaign163.GetInt(SecondPage);
             seen=Campaign163.GetInt(Key,0);
         }
         void OnDisable(){Cancel();}
-        void OnDestroy(){if(slats)Destroy(slats);if(bloom)Destroy(bloom);if(instance==this)instance=null;}
+        void OnDestroy(){if(traces)Destroy(traces);if(ink)Destroy(ink);if(slats)Destroy(slats);if(bloom)Destroy(bloom);if(instance==this)instance=null;}
         void Cancel(){
             if(id<0)return;
             if(id>=NightStart){
@@ -143,8 +156,9 @@ namespace Colares
                 Shader.SetGlobalVector("_Batel",Vector4.zero);
                 if(spill){spill.cookie=null;spill.type=LightType.Point;spill.range=10;}
             }
-            if(id<6||id==26||id==28)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
-            if(id==9)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
+            if(tracing)tracing.enabled=false;
+            if(id<6||id==26||id==28||id==32||id==33)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
+            if(id==9||id==34||id==35)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
             foreach(var r in sparks)if(r)r.enabled=false;
             if(spill)spill.enabled=false;
             id=-1;hush=noise=retreat=0;visibleNow=false;
@@ -168,7 +182,12 @@ namespace Colares
             return delta.sqrMagnitude<24*24&&Vector3.Dot(eye.transform.forward,delta.normalized)>.52f;
         }
         void SaveSighting(){
-            if(!observed||(seen&(1<<id))!=0)return;
+            if(!observed||Known(id))return;
+            if(id>=32){
+                extra|=1<<(id-32);
+                Campaign163.SetInt(SecondPage,extra);
+                return;
+            }
             seen|=1<<id;Campaign163.SetInt(Key,seen);PlayerPrefs.Save();
         }
         int Choose(Area place,int progress,float dark,float rain){
@@ -181,15 +200,19 @@ namespace Colares
                 if(n>=NightStart){
                     if(dark<.8f||!eye)continue;
                     // Keep the apparition off dry land and the moving slats in a real interior.
-                    if(n==28&&(eye.transform.position.x> -51||eye.transform.forward.x>-.35f))continue;
-                    if(n==31&&(!weather||!weather.indoors))continue;
-                    if(n!=31&&weather&&weather.indoors)continue;
+                    if((n==28||n==32||n==33)&&(eye.transform.position.x> -51||eye.transform.forward.x>-.35f))continue;
+                    if(e.place==Area.Home&&(!weather||!weather.indoors))continue;
+                    if(e.place!=Area.Home&&weather&&weather.indoors)continue;
                 }
                 if((n==12||n==14||n==16||n==19||n==23)&&dark<.39f)continue;
                 if((n==4||n==5||n==11||n==17||n==22)&&dark<.25f)continue;
                 if(n==8&&rain>.6f)continue;
                 float score=UnityEngine.Random.value+.5f*tension*e.threshold/9f;
-                if((seen&(1<<n))==0)score+=Landmark(n)?2:n>=NightStart?1.53f:.65f;
+                if(n>=32){
+                    if(rain>.48f&&(n==32||n==38))score+=.4f;
+                    if((n==34||n==37)&&reporter&&reporter.HandLight&&reporter.HandLight.enabled)score+=.28f;
+                }
+                if(!Known(n))score+=Landmark(n)?2:n>=NightStart?1.53f:.65f;
                 if(n>=NightStart)score+=.22f;
                 if(n==28&&TideCase160.AwaitingTide)score+=1.4f;
                 if(n==6||n==16||n==20)score+=.52f*rain;
@@ -202,14 +225,14 @@ namespace Colares
             var cam=InteractionFocus120.View();
             if(!cam||movie&&movie.Playing||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||
                CinematicAtmosphere133.Visible||story.SignalActive||StoryEvents1211.Active){
-                if(id>=0){SaveSighting();Cancel();wait=25;}
+                if(id>=0){SaveSighting();last[id]=Time.time;Cancel();wait=25;}
                 return;
             }
             if(id>=0){
                 // Leaving the room or walking out of the area breaks the illusion.
                 if(id>=NightStart&&((cam.transform.position-from).sqrMagnitude>32*32||
-                    (id==31&&weather&&!weather.indoors&&elapsed>.5f))){
-                    SaveSighting();Cancel();wait=34;return;
+                    (Catalog[id].place==Area.Home&&weather&&!weather.indoors&&elapsed>.5f))){
+                    SaveSighting();last[id]=Time.time;Cancel();wait=34;return;
                 }
                 float old=elapsed;elapsed+=Time.deltaTime;
                 if(elapsed>=Catalog[id].seconds){
@@ -218,6 +241,11 @@ namespace Colares
                     wait=UnityEngine.Random.Range(54f,102f)-tension*25;tension*=.39f;return;
                 }
                 Paint(elapsed/Catalog[id].seconds);
+                if(id>=32){
+                    var beats=score[id-32];
+                    for(int beat=0;beat<3;beat++)if(old<beats[beat]&&elapsed>=beats[beat])Echo(beat+1);
+                    return;
+                }
                 if(old<2.7f&&elapsed>=2.7f)Echo(1);
                 if(old<5.4f&&elapsed>=5.4f)Echo(2);
                 if(id>=NightStart&&old<9.4f&&elapsed>=9.4f)Echo(3);
@@ -235,7 +263,7 @@ namespace Colares
             if(wait>0||Time.time<nextProbe)return;
             nextProbe=Time.time+6;
             eye=cam;
-            int selected=Choose(Locate(cam.transform.position),Menu16.FreeExploration?16:total,dark,rain);
+            int selected=Choose(weather&&weather.indoors?Area.Home:Locate(cam.transform.position),Menu16.FreeExploration?16:total,dark,rain);
             if(selected>=0)Begin(selected,cam);
         }
 
@@ -253,7 +281,12 @@ namespace Colares
                 center.x=Mathf.Min(-72,center.x);
                 center.y=-.18f;
             }
-            if(id==31){
+            if(index>=32){
+                center=from+forward*(id<34?19:id<36?7:id<38?12:2);
+                if(id<34){center.x=Mathf.Min(-73,center.x);center.y=-.15f;}
+                watcher=from;still=0;
+            }
+            if(id==31||id==39){
                 if(!slats)slats=Slats();
                 spill.type=LightType.Spot;spill.range=8.4f;
                 spill.spotAngle=81;spill.innerSpotAngle=68;spill.cookie=slats;
@@ -263,6 +296,7 @@ namespace Colares
             Echo(0);Paint(0);
         }
         void Echo(int n){
+            if(id>=32){EchoBank(n);return;}
             if(id<24&&n!=0&&id!=14&&id!=16&&id!=3&&id!=6&&id!=10&&id!=13&&id!=18&&id!=20&&id!=21&&id!=23)return;
             var offset=right*(n%2==0?1:-1);
             Vector3 p=from+forward*5+offset*4;
@@ -323,6 +357,24 @@ namespace Colares
             Shader.SetGlobalVector(Shaft,new Vector4(at.x,at.y,at.z,level*(AmbientSound130.ReduceFlashes?.32f:1)));
             Shader.SetGlobalVector(Spread,new Vector4(width,height,lean,0));
         }
+        readonly RaycastHit[] sightLine=new RaycastHit[24];
+        bool ClearSight(Vector3 target){
+            var ray=target-eye.transform.position;
+            float range=ray.magnitude;
+            if(range<.01f)return false;
+            int n=Physics.RaycastNonAlloc(eye.transform.position,ray/range,sightLine,range,~0,QueryTriggerInteraction.Ignore);
+            if(n==sightLine.Length)return false;
+            for(int j=0;j<n;j++){
+                var hit=sightLine[j].collider;
+                // Safety volumes across the river stop movement but are optically empty.
+                if(hit is BoxCollider&&hit.name is "Map boundary" or "North side boundary" or
+                    "Northern boundary" or "Side boundary" or "Forest boundary" or "Creek safety boundary" or
+                    "East boundary" or "Eastern boundary")continue;
+                if(hit is CharacterController&&reporter&&hit.transform==reporter.transform)continue;
+                return false;
+            }
+            return true;
+        }
         void Flare(int i,Vector3 p,float size,float visibility,Color color){
             var r=sparks[i];r.enabled=visibility>.012f;
             r.transform.position=p;r.transform.localScale=Vector3.one*size;
@@ -332,8 +384,8 @@ namespace Colares
             if(!r.enabled)return;
             visibleNow=true;
             var v=eye.WorldToViewportPoint(p);
-            if(v.z>0&&v.x>.02f&&v.x<.98f&&v.y>.02f&&v.y<.98f&&
-               !Physics.Linecast(eye.transform.position,p,~0,QueryTriggerInteraction.Ignore))observed=true;
+            if(!observed&&v.z>0&&v.x>.02f&&v.x<.98f&&v.y>.02f&&v.y<.98f&&
+               ClearSight(p))observed=true;
         }
         void Paint(float u){
             float arc=Mathf.Sin(Mathf.PI*u),rise=Mathf.SmoothStep(0,1,u);
@@ -347,6 +399,7 @@ namespace Colares
             var cold=new Color(.57f,.91f,1);var amber=new Color(1,.63f,.27f);
             var mint=new Color(.21f,1,.58f);
             float drift=rise*2-1;
+            if(id>=32){DrawEncounter(u,amp,rise,cold,amber,mint);return;}
             bool visual=true;
             switch(id){
                 case 0:Flare(0,center+Vector3.forward*(drift*11)+Vector3.down*1.34f,.45f,amp,cold);break;

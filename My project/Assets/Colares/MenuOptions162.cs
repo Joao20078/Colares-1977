@@ -5,10 +5,10 @@ using static Colares.Controls159;
 namespace Colares {
  public sealed partial class Menu16 {
   readonly float[] mix=new float[7];
-  bool soft,flash,hints,reduced,editing,splash=true;
+  bool toggleRun,contrast,soft,flash,hints,reduced,editing,splash=true;
   int quality,lesson,priorLanguage,editedBack;
   float size,elapsed;
-  int Rows=>tab switch{0=>5,1=>7,2=>3,3=>5,4=>4,_=>10};
+  int Rows=>tab switch{0=>5,1=>7,2=>3,3=>5,4=>6,_=>10};
   void Go(int target,int row=0){
    page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
@@ -23,6 +23,7 @@ namespace Colares {
    quality=reset?QualitySettings.names.Length-1:QualitySettings.GetQualityLevel();
    for(int i=0;i<mix.Length;i++)mix[i]=AmbientSound130.Gain(i,reset);
    size=reset?1:TextScale;free=!reset&&FreeExploration;
+   toggleRun=!reset&&ToggleRun;contrast=!reset&&Contrast;
    soft=!reset&&AmbientSound130.Gentle;flash=!reset&&AmbientSound130.ReduceFlashes;
    hints=reset||Arrival159.Hints;reduced=!reset&&Reduced;lesson=0;
   }
@@ -37,7 +38,7 @@ namespace Colares {
   }
   void Accept(){
    Controls159.Commit(true);
-   Accessibility(size,reduced);
+   Accessibility(size,reduced);Comfort(toggleRun,contrast);
    AmbientSound130.Configure(mix,soft,flash);
    if(lesson==1)Arrival159.Skip();if(lesson==2)Arrival159.Restart();
    Arrival159.EnableHints(hints);
@@ -75,7 +76,10 @@ namespace Colares {
      if(row==0)size=Slide(size,1,1.4f,.1f);
      if(row==1)reduced=!reduced;
      if(row==2)soft=!soft;
-     if(row==3)flash=!flash;break;
+     if(row==3)flash=!flash;
+     if(row==4)toggleRun=!toggleRun;
+     if(row==5)contrast=!contrast;
+     break;
     case 5:Lex.Select(row);break;
    }
   }
@@ -145,6 +149,9 @@ namespace Colares {
     return;
    }
    if(Listening>=0){Listen();return;}
+   if(page==5&&selection>=0&&selection<Editable&&Keyboard.current?.deleteKey.wasPressedThisFrame==true){
+    Controls159.RestoreOne(selection);return;
+   }
    if(Tap(Cmd.Close)){
     if(confirmation!=0){confirmation=0;selection=priorRow;}
     else if(page==2)Resume();

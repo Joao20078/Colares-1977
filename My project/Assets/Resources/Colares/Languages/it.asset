@@ -3564,6 +3564,82 @@ MonoBehaviour:
     m_Localized: "La misura sul ciglio della strada indica una direzione. Senza la distanza non si pu\xF2 calcolare l\u2019altezza della luce."
     m_Metadata:
       m_Items: []
+  - m_Id: 887
+    m_Localized: "Gli anelli sono saliti. Sotto, l\u2019acqua si muoveva ancora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 888
+    m_Localized: "Tre colpi di remo. La scia \xE8 risalita controcorrente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 889
+    m_Localized: Nel bosco due fili di luce hanno ricucito il buio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 890
+    m_Localized: Mi sono fermato ad ascoltare. Tre braci si sono messe a girare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 891
+    m_Localized: "Sulla strada la luce si \xE8 piegata come una rete piena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 892
+    m_Localized: "Due rintocchi. Un chiarore mi \xE8 passato sopra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 893
+    m_Localized: La linea della marea saliva in casa. Il pavimento era asciutto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 894
+    m_Localized: Le strisce sul muro ruotavano al ritmo del fruscio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 895
+    m_Localized: Da quella notte lego la canoa con due nodi. Con uno solo non dormo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 896
+    m_Localized: "Faccio ancora il caff\xE8 per due. Quella notte nessuno voleva stare solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 897
+    m_Localized: "Ho segnato la manopola, Miguel. Non ho pi\xF9 captato quel suono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 898
+    m_Localized: "Ho tenuto la chiave della cappella fino all\u2019alba. Se qualcuno avesse bussato\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 899
+    m_Localized: Il giorno dopo ho rifatto il sentiero. Solo le impronte dei miei stivali.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 900
+    m_Localized: Senta, Miguel. Se scrive di quella notte, non faccia il mio nome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 901
+    m_Localized: "Ho segnato l\u2019ora nel registro. Tra il sale e il cherosene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 902
+    m_Localized: "Lo spago punta ancora l\xEC. Oggi avrei giurato che fosse dall\u2019altra parte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 903
+    m_Localized: Attiva corsa con un tocco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904
+    m_Localized: Interazioni ad alto contrasto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 905
+    m_Localized: Canc   Ripristina il tasto selezionato
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

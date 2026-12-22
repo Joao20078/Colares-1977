@@ -76,6 +76,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  }
  static string DayAnswer(VillageResident10 actor,int id){
   if(id<0||id>=morning.Length)return Lex.Key("VillageDialogue.45");
+  if(actor.Remembered>=AnomalyDirector.NightStart)return Lex.Key("Vigia."+id);
   if(actor.Unease>.22f)return shaken[id];
   var archive=OptionalArchive68.Current;
   if(archive&&id==2&&archive.Has(8))return Lex.Key("VillageDialogue.46");
@@ -153,6 +154,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(index==2){Questions();return;}
   var job=trade[residentId];
   Speaking.SharedWork=true;
+  if(Campaign163.Active>=0)Campaign163.SetInt("Colares.Oficio165."+residentId,1);
   lines=new[]{index==0?job.first:job.second};
   page=0;choosing=false;secondTopic=true;recordMargin=false;
  }
@@ -281,7 +283,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  if(n.residentName=="Luzia"&&(witnessed&10)!=0)
   contextAnswer=Lex.Key("VillageDialogue.198");
  if(Narrative121.Filed&&residentId==5)intro=Lex.Key("Copy.return");
- if(n.Unease>.42f)intro=LastSound(n,residentId)??shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
+ if(n.Remembered>=AnomalyDirector.NightStart&&residentId>=0&&residentId<8&&
+     !Narrative121.Filed&&(returningVisit||n.Unease>.42f)){
+   intro=LastSound(n,residentId)??Lex.Key("Vigia."+residentId);
+  }else if(n.Unease>.42f)intro=LastSound(n,residentId)??shaken[Mathf.Clamp(residentId,0,shaken.Length-1)];
  else if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
   Lex.Key("VillageDialogue.199"):
   Lex.Key("VillageDialogue.200");
@@ -355,7 +360,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
     float w=Mathf.Min(650,Screen.width*.84f);
     float captionHeight=caption.CalcHeight(Lex.Content(heard),w-18)+12;
     var r=new Rect((Screen.width-w)*.5f,Screen.height*.77f-captionHeight,w,captionHeight);
-    RetroPrompt143.Ink(r,new(.023f,.041f,.037f,.84f));Lex.Label(r,heard,caption);
+    RetroPrompt143.Ink(r,Contrast?Color.black:new(.023f,.041f,.037f,.84f));Lex.Label(r,heard,caption);
    }
    if(nearest&&!InteractionFocus120.Blocked())RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("VillageDialogue.201")+nearest.residentName);
    return;
@@ -384,7 +389,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   }
   float height=header+h+rows+foot+8;
   float y=Mathf.Max(4,Screen.height*.93f-height);
-  RetroPrompt143.Ink(new Rect(x,y,width,height),new(.025f,.045f,.043f,.94f));
+  RetroPrompt143.Ink(new Rect(x,y,width,height),Contrast?Color.black:new(.025f,.045f,.043f,.94f));
   RetroPrompt143.Ink(new Rect(x,y,3,height),new(.71f,.47f,.24f));
   Lex.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
   if(choosing&&(top>0||end<topics.Length)){

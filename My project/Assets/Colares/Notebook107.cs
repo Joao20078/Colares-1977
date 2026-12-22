@@ -164,10 +164,11 @@ public sealed class Notebook107:MonoBehaviour {
    Lex.Line(Lex.Key("Notebook.28"),ink);
    int seen=Campaign163.GetInt(Phenomena12.SeenKey,0);
    int entries=Campaign163.GetInt(AnomalyDirector.Key,0);
-   if(field)field.Leads(entries,small);
+   int second=Campaign163.GetInt(AnomalyDirector.SecondPage);
+    if(field)field.Leads(entries,small);
    for(int i=0;i<AnomalyDirector.Catalog.Length;i++)
-    if((entries&(1<<i))!=0)Lex.Line("— "+AnomalyDirector.Catalog[i].note,ink);
-   if(entries==0&&seen==0)Lex.Line(Lex.Key("Notebook.29"),ink);
+    if(AnomalyDirector.Recorded(i,entries,second))Lex.Line("— "+AnomalyDirector.Catalog[i].note,ink);
+   if(entries==0&&second==0&&seen==0)Lex.Line(Lex.Key("Notebook.29"),ink);
    for(int i=0;i<Phenomena12.Notes.Length;i++)
     if((seen&(1<<i))!=0)Lex.Line(Phenomena12.Notes[i],ink);
    if((seen&32)!=0)Lex.Line(Lex.Key("Notebook.30"),ink);

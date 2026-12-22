@@ -28,6 +28,25 @@ namespace Colares {
   public static string Feedback {get;private set;}="";
   public static int TextPt(int size)=>Mathf.RoundToInt(size*TextScale);
   public static float TextScale {get;private set;}=1;
+  public static bool ToggleRun {get;private set;}
+  public static bool Contrast {get;private set;}
+  internal static void Comfort(bool toggleRun,bool contrast){
+   ToggleRun=toggleRun;Contrast=contrast;
+   PlayerPrefs.SetInt("Colares.ToggleRun",toggleRun?1:0);
+   PlayerPrefs.SetInt("Colares.Contrast",contrast?1:0);
+  }
+  internal static void RestoreOne(int i){
+   if(!staging||i<0||i>=Editable)return;
+   Key key=defaults[i].key;
+   if(!Available((Cmd)i,key)){
+    int owner=Array.IndexOf(keys,key);
+    Feedback=owner>=0?Format(key)+Lex.T("Controls.34")+defaults[owner].title:Lex.T("Controls.33");
+    return;
+   }
+   actions[i].ApplyBindingOverride(0,PathFor(key));
+   keys[i]=key;labels[i]=Format(key);Feedback=defaults[i].title+"   /   "+labels[i];
+   muted=Time.frameCount;
+  }
   public static bool Reduced {get;private set;}
   public static void Accessibility(float size,bool reduced){
    TextScale=Mathf.Clamp(size,1,1.4f);Reduced=reduced;
@@ -46,6 +65,8 @@ namespace Colares {
    map?.Dispose();
    muted=-1;Cancel();
    TextScale=Mathf.Clamp(PlayerPrefs.GetFloat("Colares.TextSize",1),1,1.4f);
+   ToggleRun=PlayerPrefs.GetInt("Colares.ToggleRun")==1;
+   Contrast=PlayerPrefs.GetInt("Colares.Contrast")==1;
    Reduced=PlayerPrefs.GetInt("Colares.Reduced",0)==1;
    map=new InputActionMap("Colares");
    actions=new InputAction[(int)Cmd.Look+1];
