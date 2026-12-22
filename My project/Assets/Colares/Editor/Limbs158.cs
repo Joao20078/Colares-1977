@@ -5,12 +5,12 @@ namespace Colares.EditorTools {
   // Dimensions are in metres, relative to the RC14 shoulder, elbow, hip and knee pivots.
   static Color Dye158(Color c,float k)=>new Color(c.r*k,c.g*k,c.b*k);
   static Color Twill158(int id)=>C158(id switch {
-   0=>"#475C67",1=>"#92493C",2=>"#594837",3=>"#435F66",4=>"#494F39",_=>"#613936"
+   0=>"#475C67",1=>"#92493C",2=>"#594837",3=>"#435F66",4=>"#494F39",6=>"#683C35",7=>"#404A39",_=>"#613936"
   });
 
   static void Limbs158(VillageResident10 actor,int id){
    var spine=actor.transform.Find("Spine");
-   bool skirt=(id&1)!=0;
+   bool skirt=(id is 1 or 3 or 5 or 6);
    var denim=Twill158(id);
    var hide=C158(id==4?"#4D3725":"#57372C");
    var thread=Trim158(id);
@@ -76,7 +76,7 @@ namespace Colares.EditorTools {
    Color shirt=Shirt158(id),skin=Skin158(id),binding=Trim158(id);
    float length=id switch{0=>.188f,1=>.169f,2=>.244f,3=>.222f,4=>.237f,_=>.199f};
    bool puff=id==1||id==3;
-   float r=(id&1)==1?.049f:id==2?.055f:.059f;
+   float r=(id is 1 or 3 or 5 or 6)?.049f:id==2?.055f:.059f;
    float billow=puff?.081f:r+.011f;
    // Bare upper arm tucks inside the cloth. Rounded end overlaps the forearm as it turns.
    arm.Loft(skin,8,new(-.324f,.028f,.024f,-.007f),new(-.303f,r*.83f,r*.92f,-.004f),
@@ -119,7 +119,7 @@ namespace Colares.EditorTools {
      fore.Rod(C158("#2E2D27"),new(-.045f,-.193f,0),new(-.045f,-.186f,.007f),.0017f,.001f,4);
     }
    }
-   Hand158(fore,skin,side,id==0&&side>0,(id&1)==1?.91f:1);
+   Hand158(fore,skin,side,id==0&&side>0,(id is 1 or 3 or 5 or 6)?.91f:1);
    fore.Mount(elbow,"Pulso158-"+suffix);
   }
   static void Hand158(CastMesh m,Color skin,int side,bool fishing,float scale){
@@ -217,8 +217,8 @@ namespace Colares.EditorTools {
   static void Shoes158(CastMesh m,int id,Color skin){
    var leather=C158(id switch {0=>"#7A5031",1=>"#87482D",2=>"#55382D",3=>"#975B3E",4=>"#373A31",_=>"#54342E"});
    var welt=Dye158(leather,1.23f);var rubber=C158("#292321");
-   bool sandal=id==0||id==1;
-   float foot=(id&1)==1?.94f:1f;
+   bool sandal=id==0||id==1||id==6;
+   float foot=(id is 1 or 3 or 5 or 6)?.94f:1f;
    m.Loft(rubber,12,new(-.445f,.061f*foot,.126f*foot,.057f),new(-.436f,.066f*foot,.136f*foot,.057f),
     new(-.421f,.066f*foot,.135f*foot,.057f));
    m.Loft(welt,12,new(-.422f,.066f*foot,.135f*foot,.057f),new(-.411f,.064f*foot,.131f*foot,.057f));
@@ -246,7 +246,7 @@ namespace Colares.EditorTools {
      m.Loft(leather,10,new(-.359f,.055f,.072f,.012f),new(-.299f,.058f,.064f,-.006f),
       new(-.23f,.083f,.093f,-.004f),new(-.192f,.085f,.099f,-.008f));
      m.Loft(welt,10,new(-.212f,.089f,.103f,-.008f),new(-.191f,.089f,.104f,-.008f));
-    }else if(id==2){
+    }else if(id==2||id==7){
      for(int j=0;j<3;j++){
       Vector3 p=new(0,-.345f-.008f*j,.084f+.014f*j);
       m.Rod(welt,p-Vector3.right*.034f,p+Vector3.right*.034f,.003f,.003f,5);

@@ -920,3 +920,26 @@ Menu.padLook	Olhe em volta com o analógico direito.	Look around with the right 
 Menu.padSpeed	Velocidade do analógico direito (°/s)	Right stick speed (°/s)	Velocidad del stick derecho (°/s)	Vitesse du stick droit (°/s)	Rechter Stick (°/s)	Velocità levetta destra (°/s)	Скорость правого стика (°/с)	右摇杆速度（度/秒）	右スティックの速度（度/秒）	오른쪽 스틱 속도(°/초)
 Menu.invertPad	Inverter eixo vertical do controle	Invert vertical stick axis	Invertir eje vertical del mando	Inverser l’axe vertical de la manette	Vertikale Stickachse umkehren	Inverti asse verticale del controller	Инверсия стика по вертикали	反转手柄纵轴	スティックの上下を反転	스틱 상하 반전
 Menu.padHelp	Comandos fixos do controle. Use o teclado para remapear teclas.	Fixed controller layout. Use the keyboard to rebind keys.	Mando con asignación fija. Usa el teclado para reasignar teclas.	Commandes de manette fixes. Utilisez le clavier pour réaffecter les touches.	Feste Controllerbelegung. Tasten mit der Tastatur neu belegen.	Comandi del controller fissi. Usa la tastiera per riassegnare i tasti.	Схема геймпада фиксирована. Для переназначения клавиш используйте клавиатуру.	手柄按键固定。请使用键盘更改键位。	ゲームパッドの操作は固定です。キーの変更にはキーボードを使用してください。	컨트롤러 버튼은 고정입니다. 키를 변경하려면 키보드를 사용하세요.
+Menu.pixels	Resolução	Resolution	Resolución	Résolution	Auflösung	Risoluzione	Разрешение	分辨率	解像度	해상도
+Menu.window	Modo de exibição	Display mode	Modo de pantalla	Mode d’affichage	Anzeigemodus	Modalità schermo	Режим экрана	显示模式	画面モード	화면 모드
+Menu.framed	Janela	Windowed	Ventana	Fenêtré	Fenster	Finestra	В окне	窗口	ウィンドウ	창 모드
+Menu.borderless	Janela sem bordas	Borderless window	Ventana sin bordes	Fenêtre sans bordure	Randloses Fenster	Finestra senza bordi	Окно без рамки	无边框窗口	ボーダーレス	테두리 없는 창
+Menu.refresh	Frequência de atualização	Refresh rate	Frecuencia de actualización	Fréquence de rafraîchissement	Bildwiederholrate	Frequenza di aggiornamento	Частота обновления	刷新率	リフレッシュレート	새로 고침 빈도
+Menu.desktop	Usar a do sistema	System default	La del sistema	Par défaut du système	Systemvorgabe	Predefinita di sistema	Системная	跟随系统	システム既定	시스템 기본값
+Menu.cap	Limite de FPS	Frame rate limit	Límite de FPS	Limite d’images par seconde	FPS-Limit	Limite FPS	Ограничение FPS	帧率上限	フレームレート上限	최대 프레임 속도
+Menu.unlimited	Sem limite	Unlimited	Sin límite	Illimité	Unbegrenzt	Illimitato	Без ограничений	无限制	無制限	제한 없음
+Menu.vsync	Sincronização vertical	Vertical sync	Sincronización vertical	Synchronisation verticale	Vertikale Synchronisation	Sincronizzazione verticale	Вертикальная синхронизация	垂直同步	垂直同期	수직 동기화
+Menu.strength	Intensidade do filtro PSX	PSX filter strength	Intensidad del filtro PSX	Intensité du filtre PSX	PSX-Filterstärke	Intensità filtro PSX	Интенсивность фильтра PSX	PSX 滤镜强度	PSXフィルター強度	PSX 필터 강도
+Menu.render	Escala de renderização	Render scale	Escala de renderizado	Échelle de rendu	Renderskalierung	Scala di rendering	Масштаб рендеринга	渲染比例	レンダー解像度	렌더링 배율
+Menu.keep	Manter esta configuração de tela?	Keep these display settings?	¿Conservar estos ajustes de pantalla?	Conserver ces paramètres d’affichage ?	Diese Anzeigeeinstellungen beibehalten?	Mantenere queste impostazioni dello schermo?	Сохранить настройки экрана?	保留这些显示设置吗？	この画面設定を維持しますか？	이 화면 설정을 유지할까요?
+Menu.revert	Restaurar a tela anterior em	Restoring previous display in	Se restaurará la pantalla anterior en	Retour à l’affichage précédent dans	Zurück zur vorherigen Anzeige in	Ripristino dello schermo tra	До возврата настроек	恢复原有设置倒计时	元の画面設定に戻るまで	이전 화면으로 복원하기까지
+Menu.photoHelp	Ajuda de enquadramento	Framing assistance	Ayuda de encuadre	Aide au cadrage	Hilfe beim Fotografieren	Aiuto inquadratura	Помощь с кадрированием	取景辅助	撮影ガイド	촬영 가이드
+Photo.task	Foto de campo opcional	Optional field photo	Foto de campo opcional	Photo de terrain facultative	Optionales Belegfoto	Foto sul campo facoltativa	Дополнительный снимок	可选现场照片	任意の現地写真	선택 현장 사진
+Photo.approach	Aproxime-se	Move closer	Acércate	Rapprochez-vous	Näher herangehen	Avvicinati	Подойдите ближе	靠近一点	近づいてください	더 가까이 가세요
+Photo.frame	Ajuste o enquadramento	Adjust the framing	Ajusta el encuadre	Ajustez le cadrage	Bildausschnitt anpassen	Regola l’inquadratura	Измените ракурс	调整构图	構図を調整してください	구도를 조정하세요
+Photo.ready	Em foco	In focus	En foco	Au point	Im Fokus	A fuoco	В фокусе	已对焦	ピントが合っています	초점 맞음
+Photo.stored	Foto anexada ao caderno	Photo added to notebook	Foto añadida al cuaderno	Photo ajoutée au carnet	Foto im Notizbuch abgelegt	Foto aggiunta al taccuino	Снимок в блокноте	照片已加入笔记本	手帳に写真を追加しました	수첩에 사진이 추가되었습니다
+Photo.0	Peixe no varal de salga	Fish on the drying rack	Pescado en el secadero	Poisson sur le séchoir	Fisch am Trockengestell	Pesce sullo stenditoio	Рыба на сушилке	晾晒架上的鱼	干し台の魚	건조대의 생선
+Photo.1	Fita nas taquaras	Ribbon on the bamboo	Cinta en el bambú	Ruban sur le bambou	Band am Bambus	Nastro sul bambù	Лента на бамбуке	竹竿上的布带	竹のリボン	대나무에 묶인 리본
+Photo.2	Balança da feira	Market scales	Balanza del mercado	Balance du marché	Marktwaage	Bilancia del mercato	Весы на рынке	市场的秤	市場のはかり	시장의 저울
+Photo.3	Pedidos junto às flores	Prayers by the flowers	Peticiones junto a las flores	Prières près des fleurs	Bitten bei den Blumen	Preghiere accanto ai fiori	Записки у цветов	花旁的祈愿条	花のそばの祈願札	꽃 옆의 기도문

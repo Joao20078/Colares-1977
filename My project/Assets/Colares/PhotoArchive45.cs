@@ -10,6 +10,75 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  bool aiming,album,busy;int selected;
  readonly List<string> files=new List<string>();
  Texture2D preview;
+ public static bool Guides=>PlayerPrefs.GetInt("Colares.PhotoHelp",1)!=0;
+ // Each field observation offers a companion photograph. The campaign still
+ // advances through the original 16 documents, in any order.
+ const string Plates="Colares.Plates169";
+ static readonly Transform[] sites=new Transform[4];
+ static readonly Vector3[] anchors=new Vector3[4];
+ internal static void Subject(int index,Transform site,Vector3 anchor){
+  sites[index]=site;anchors[index]=anchor;
+ }
+ static string SubjectName(int i)=>Lex.T("Photo."+i);
+ internal static string Caption(int i){
+  if((Campaign163.GetInt(Plates)&(1<<i))!=0)return Lex.T("Photo.stored")+"  ·  "+SubjectName(i);
+  return Guides?Label(Cmd.Camera)+"   "+Lex.T("Photo.task")+"  ·  "+SubjectName(i):null;
+ }
+ int subject=-1;
+ Vector3 focus;
+ enum Exposure { None, Far, Adjust, Ready }
+ Exposure framing;
+ void Meter(){
+  subject=-1;framing=Exposure.None;
+  if(!view||!view.isActiveAndEnabled||Time.timeScale<=0||Campaign163.Active<0||
+     VillageDialogue10.Speaking||Notebook107.IsOpen||Inventory1202.IsOpen||Locations1213.IsOpen||FieldArchive134.IsOpen||OptionalArchive68.IsOpen)return;
+  int open=Campaign163.GetInt("colares.fieldarchive134")&~Campaign163.GetInt(Plates)&15;
+  if(open==0)return;
+  var origin=view.transform.position;
+  for(int i=0;i<sites.Length;i++){
+   if((open&(1<<i))==0||!sites[i]||!sites[i].gameObject.activeInHierarchy)continue;
+   var at=sites[i].TransformPoint(anchors[i]);var delta=at-origin;
+   float distance=delta.magnitude;
+   if(distance>16||distance<.001f)continue;
+   if(InteractionFocus120.Sight(origin,delta/distance,out var block,distance-.025f)&&
+      !block.collider.transform.IsChildOf(sites[i]))continue;
+   var point=view.WorldToViewportPoint(at);
+   subject=i;focus=point;
+   bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.16f&&Mathf.Abs(point.y-.5f)<=.14f;
+   framing=distance>6.4f?Exposure.Far:distance<1.35f||!centered?Exposure.Adjust:Exposure.Ready;
+   return;
+  }
+ }
+ void Guide(){
+  if(!Guides||subject<0||busy||framing==Exposure.None)return;
+  float w=Screen.width,h=Screen.height;
+  bool visible=focus.z>0&&focus.x>.03f&&focus.x<.97f&&focus.y>.08f&&focus.y<.91f;
+  if(!aiming&&(!visible||framing==Exposure.Far||InteractionFocus120.Blocked()))return;
+  bool ready=framing==Exposure.Ready&&aiming;
+  var color=ready?new Color(.61f,1,.73f):new Color(1,.8f,.48f);
+  var ink=new Color(.014f,.032f,.027f,.93f);
+  if(visible){
+   float x=focus.x*w,y=(1-focus.y)*h;
+   float r=Mathf.Clamp(h/22,26,49);
+   for(int sx=-1;sx<=1;sx+=2)for(int sy=-1;sy<=1;sy+=2){
+    var p=new Vector2(x+r*sx,y+r*sy);
+    void Stroke(Rect line){
+     RetroPrompt143.Ink(new(line.x-1,line.y-1,line.width+2,line.height+2),ink);
+     RetroPrompt143.Ink(line,color);
+    }
+    Stroke(new(p.x-(sx>0?9:0),p.y,10,2));
+    Stroke(new(p.x,p.y-(sy>0?9:0),2,10));
+   }
+  }
+  string cue=!aiming?Label(Cmd.Camera):Lex.T(ready?"Photo.ready":framing==Exposure.Far?"Photo.approach":"Photo.frame");
+  var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/52),14,22)),color);
+  style.alignment=TextAnchor.MiddleCenter;
+  string label=SubjectName(subject)+"    /    "+cue;
+  float length=Mathf.Min(w*.77f,style.CalcSize(Lex.Content(label)).x+28);
+  float height=style.CalcHeight(Lex.Content(label),length-12)+9;
+  var rect=new Rect((w-length)*.5f,h*.79f-height,length,height);
+  RetroPrompt143.Ink(rect,ink);Lex.Label(rect,label,style);
+ }
  public bool AlbumOpen=>album;
  public bool Aiming=>aiming;
  public bool Capturing=>busy;
@@ -33,7 +102,9 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   GUILayout.BeginHorizontal();
   if(Lex.Button(Lex.Key("PhotoArchive.3"),GUILayout.Width(110)))Flip(-1);
   GUILayout.FlexibleSpace();
-  Lex.Line((selected+1)+" / "+files.Count+"   •   "+Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1],ink);
+  string title=Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1];
+  if(title.StartsWith("field",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(5),out int index)&&index>=0&&index<4)title=SubjectName(index);
+  Lex.Line((selected+1)+" / "+files.Count+"   •   "+title,ink);
   GUILayout.FlexibleSpace();
   if(Lex.Button(Lex.Key("PhotoArchive.4"),GUILayout.Width(110)))Flip(1);
   GUILayout.EndHorizontal();
@@ -41,18 +112,26 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   else Lex.Line(Lex.Key("PhotoArchive.5"),ink);
  }
  void Update(){
-  if(album)return;
+  Meter();if(album)return;
   if(Time.timeScale<=0||!view||!view.enabled||VillageDialogue10.Speaking){aiming=UsingCamera=false;return;}
   if(aiming&&(Tap(Cmd.Close)||Tap(Cmd.Camera))){
    ClosedFrame=Time.frameCount;aiming=UsingCamera=false;return;
   }
   if(!aiming&&Tap(Cmd.Camera)&&!InteractionFocus120.Blocked())aiming=UsingCamera=true;
-  if(aiming&&!busy&&Tap(Cmd.Shutter))StartCoroutine(Capture());
+  if(aiming&&!busy&&Tap(Cmd.Shutter))StartCoroutine(Capture(framing==Exposure.Ready?subject:-1));
  }
- IEnumerator Capture(){busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+".png");File.WriteAllBytes(file,image.EncodeToPNG());Campaign163.AddPhoto(file);message=Lex.Key("PhotoArchive.8")+Label(Cmd.Book)+Lex.Key("PhotoArchive.9");Arrival159.Done(Lesson.Photo);}catch(System.Exception e){message=Lex.Key("PhotoArchive.10");Debug.LogWarning(e.Message);}finally{RenderTexture.active=previous;if(image)Destroy(image);busy=false;}notice=Time.time+3;}
+ IEnumerator Capture(int plate){busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(plate<0?"":"-field"+plate)+".png");
+ File.WriteAllBytes(file,image.EncodeToPNG());
+ Campaign163.AddPhoto(file);
+ if(plate>=0){
+  Campaign163.SetInt(Plates,Campaign163.GetInt(Plates)|(1<<plate));
+  message=Lex.T("Photo.stored")+"  ·  "+SubjectName(plate);subject=-1;
+ }else message=Lex.Key("PhotoArchive.8")+Label(Cmd.Book)+Lex.Key("PhotoArchive.9");
+ Arrival159.Done(Lesson.Photo);}catch(System.Exception e){message=Lex.Key("PhotoArchive.10");Debug.LogWarning(e.Message);}finally{RenderTexture.active=previous;if(image)Destroy(image);busy=false;}notice=Time.time+3;}
  void OnGUI(){if(Time.timeScale<=0||!view||!view.enabled)return;int depth=GUI.depth;GUI.depth=-200;
  if(aiming&&!busy)Viewfinder();
- if(!InteractionFocus120.Blocked()&&!VillageDialogue10.Speaking&&Time.time<notice)Lex.Label(new Rect(20,Screen.height-80,Screen.width-40,30),message);GUI.depth=depth;}
+ Guide();
+ if(!busy&&(aiming||!InteractionFocus120.Blocked())&&!VillageDialogue10.Speaking&&Time.time<notice)Lex.Label(new Rect(20,Screen.height-80,Screen.width-40,30),message);GUI.depth=depth;}
  void Viewfinder(){
   float w=Screen.width,h=Screen.height;
   var ivory=new Color(.986f,.91f,.73f);

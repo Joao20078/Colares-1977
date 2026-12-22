@@ -1,5 +1,11 @@
 # Estado
 
+## RC169.0 — Revisão após a Beta 1
+
+Correções no projeto Unity a partir de `109d826`. O menu usa a resolução da tela para os textos, as treze casas têm acessos protegidos e Joana e Nilo usam o mesmo sistema de animação facial e corporal dos demais moradores. Quatro observações do caderno permitem anexar fotos opcionais. O executável anterior permanece na RC168.0.
+
+[Resultados e limites](My%20project/QA/RC1690.md) · [Menu](My%20project/QA/Screenshots/Corretiva169/Comparison/menu.png) · [Moradores](My%20project/QA/Screenshots/Corretiva169/Comparison/retratos.png) · [Fotografia](My%20project/QA/Screenshots/Corretiva169/Comparison/fotografia.png)
+
 ## Beta 1 — RC168.0
 
 A primeira Beta de teste para Windows x64 está em `My project/Builds/Beta1-RC1680`. A chegada, o checkpoint e a retomada após reabrir o jogo passaram no executável. [Pacote, testes e limitações](My%20project/QA/Beta1.md).

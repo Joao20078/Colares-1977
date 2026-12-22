@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC169.0 — Continuidade dos testes
+
+Retomar pela [matriz de validação](My%20project/QA/RC1690.md). No próximo teste autorizado em Windows, alternar janela, sem bordas e tela cheia exclusiva. Deixar uma mudança expirar, confirmar outra, reabrir e verificar persistência. Conferir o retorno dos moradores à noite, a interação com as portas da rua e a restauração do álbum após fechar o jogo. Preservar a Beta 1.
+
 ## Beta 1 — Próxima sessão de teste
 
 1. Conferir movimento, câmera, lanterna e pausa com dispositivos físicos no Windows.

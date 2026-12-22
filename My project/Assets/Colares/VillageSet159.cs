@@ -80,6 +80,10 @@ namespace Colares {
     Solid(market,new(0,2.29f,0),new(2.98f,.346f,1.51f));
     lamp(market.TransformPoint(-1.045f,1.74f,.46f),.59f,true);
     var chapel=Site("Pedidos",new(-3.35f,-.05f,174.58f),159,new(0,.81f,.045f),new(.94f,1.74f,.58f));
+    PhotoArchive45.Subject(0,fish,new(-.133f,1.4f,.092f));
+    PhotoArchive45.Subject(1,ribbon,Vector3.down*.98f);
+    PhotoArchive45.Subject(2,market,new(.8f,1.29f,.24f));
+    PhotoArchive45.Subject(3,chapel,new(-.146f,.876f,.234f));
     lamp(chapel.TransformPoint(.006f,1.314f,.312f),.46f,true);
     Site("Cheia",new(188.52f,-.05f,10.61f),251,new(-.186f,.96f,.02f),new(.895f,2.07f,.481f));
     var cabin=Site("Revelação",new(231,.012f,35.35f),173,new(0,.393f,.079f),new(1.65f,.91f,.72f));
@@ -178,6 +182,7 @@ namespace Colares {
    readonly List<Transform> palms=new();
    readonly List<Quaternion> leaning=new();
    public Houses(VillageSet159 set,Transform street,OptionalArchive68 book){
+    var accesses=Doorstep169.Gardens(street);
     int layer=LayerMask.NameToLayer("Detalhes da vila");
     MeshRenderer Place(Transform parent,string label,Mesh shape,Vector3 p,Material mat){
      var obj=new GameObject(label);
@@ -346,6 +351,7 @@ namespace Colares {
          hit.normal.y<.75f||hit.point.y>.35f)return;
       float size=k*(.84f+.36f*(float)dice.NextDouble());
       float yaw=360*(float)dice.NextDouble();
+      if(Doorstep169.Any(accesses,hit.point,(tall?1.76f:1.31f)*size))return;
       if(tall)Plant("Várzea",hit.point,yaw,size);
       Plant(slot++%3==0?"Helicônia":"Samambaia",hit.point,yaw,size*.94f);
      }
@@ -416,6 +422,7 @@ namespace Colares {
      if(!room||!home.name.StartsWith("Casa ")||!int.TryParse(home.name.Substring(5),out int id))continue;
      int kind=id==2||id==6||id==12?0:id==3||id%3==1?1:2;
      int side=home.Find("RC82 Period props/1970s bicycle")||id==2?-1:id%2==0?1:-1;
+     Tailor169.Porch(home,id,side);
      Place(home,"Varanda em uso",set.tables[kind],new Vector3(1.97f*side,.788f,kind==0?-4.43f:-4.14f),set.paint);
      var chain=new Vector3(-1.21f*side,2.305f,-4.539f);
      // Reuse the porch light and its existing shadow budget. The old glass is a solid cube.

@@ -3699,6 +3699,98 @@ MonoBehaviour:
     m_Key: Menu.padHelp
     m_Metadata:
       m_Items: []
+  - m_Id: 922
+    m_Key: Menu.pixels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923
+    m_Key: Menu.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 924
+    m_Key: Menu.framed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925
+    m_Key: Menu.borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926
+    m_Key: Menu.refresh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 927
+    m_Key: Menu.desktop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 928
+    m_Key: Menu.cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929
+    m_Key: Menu.unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930
+    m_Key: Menu.vsync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 931
+    m_Key: Menu.strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 932
+    m_Key: Menu.render
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933
+    m_Key: Menu.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934
+    m_Key: Menu.revert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 935
+    m_Key: Menu.photoHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936
+    m_Key: Photo.task
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937
+    m_Key: Photo.approach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938
+    m_Key: Photo.frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939
+    m_Key: Photo.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 940
+    m_Key: Photo.stored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941
+    m_Key: Photo.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942
+    m_Key: Photo.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943
+    m_Key: Photo.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 944
+    m_Key: Photo.3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

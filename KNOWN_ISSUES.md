@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC169.0 — Limites do teste
+
+O Editor mantém a tela física do Windows. A matriz de resoluções usa renderização do menu em superfícies do tamanho anunciado pelo monitor. Ainda falta conferir a mudança física de modo, frequências alternativas e cadência de quadros no player. O monitor de QA só anunciou 144 Hz. O teste de circulação começa em cada endereço e cobre a passagem frontal. Faltam retornos noturnos com o jogador parado na soleira e verificação prolongada dos trajetos. A RC169.0 não gerou executável.
+
 ## Beta 1 — Validação no Windows
 
 - Confirmar F e Esc com teclado físico. A automação de janela não produziu resposta visível. Na dica de movimento em 720p o D ficou sozinho na segunda linha.

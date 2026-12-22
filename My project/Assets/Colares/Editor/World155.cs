@@ -523,7 +523,7 @@ namespace Colares.EditorTools
     p=hit.point;
     foreach(var h in buildings){
      var d=h.InverseTransformPoint(p);
-     if(Mathf.Abs(d.x)<3.94f&&d.z<3.43f&&d.z> -5.31f||Mathf.Abs(d.x)<1.45f&&d.z<0&&d.z> -11.8f)return false;
+     if(Mathf.Abs(d.x)<3.94f&&d.z<3.43f&&d.z> -5.31f||Doorstep169.Reserved(h,p,1.52f))return false;
     }
     foreach(var door in refs)if((door.transform.position-p).sqrMagnitude<8)return false;
     return true;

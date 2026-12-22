@@ -12,8 +12,8 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  float lastSeat;
  LineRenderer fishingLine;
  void OnDestroy(){if(cloth)Destroy(cloth);}
- // The six fitted bodies have an ankle axis and skin weights across each elbow and knee.
- // Historical meshes and the other residents continue to use the original rig.
+ // The fitted bodies have an ankle axis and skin weights across each elbow and knee.
+ // Historical meshes in previous scenes continue to use the original rig.
  Transform eyelight,brows,lowerLip,ankleL,ankleR,tool;
  float toolBlend;
  Quaternion savedL,savedR,savedElbowL,savedElbowR;
@@ -36,7 +36,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
     }
    }
   }
-  if(localId<0||localId>=6)return;
+  if(localId<0||localId>=8)return;
   eyelight=head.Find("Olhar158-"+localId);
   brows=head.Find("Expressao158-"+localId);
   lowerLip=head.Find("Labio158-"+localId);
@@ -44,7 +44,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   fitted=eyelight&&brows&&lowerLip&&ankleL&&ankleR&&leftElbow&&rightElbow&&resident.leftArm&&resident.rightArm;
   if(!fitted)return;
   if(!tool)tool=torso.Find("Oficio158-"+localId);
-  stepLength=localId switch{0=>.396f,1=>.367f,2=>.471f,3=>.427f,4=>.511f,_=>.395f};
+  stepLength=localId switch{0=>.396f,1=>.367f,2=>.471f,3=>.427f,4=>.511f,6=>.406f,7=>.465f,_=>.395f};
   savedL=la;savedR=ra;savedElbowL=le;savedElbowR=re;
   blinkTime=.7f+localId*.37f;
  }
@@ -229,6 +229,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  static Quaternion Rest(Transform t){return t?t.localRotation:Quaternion.identity;}
  void Start(){
  previous=transform.position;previousFacing=transform.rotation;if(!resident)resident=GetComponent<VillageResident10>();
+ if(resident)Tailor169.Fit(this,Objectives1201.ResidentIndex(resident.residentName));
  if(torso)skirt=torso.Find("Saia de algodão");
  if(head)lids=System.Array.FindAll(head.GetComponentsInChildren<Transform>(),t=>t.name=="Upper eyelid");
  if(resident&&resident.leftLeg&&resident.rightLeg){

@@ -25,6 +25,15 @@ namespace Colares.EditorTools
             foreach (var village in scene.GetRootGameObjects())
             foreach (var room in village.GetComponentsInChildren<Transform>(true))
             {
+                // These move as a unit with their trunks / road edge when an approach needs clearance.
+                if (room.name is "Açaizeiro" or "Folhagem de margem" or "Weathered roadside post" or "Post cap" ||
+                    room.parent && room.parent.name == "Picada da rua")
+                {
+                    var flags = GameObjectUtility.GetStaticEditorFlags(room.gameObject);
+                    if ((flags & StaticEditorFlags.BatchingStatic) != 0)
+                        GameObjectUtility.SetStaticEditorFlags(room.gameObject, flags & ~StaticEditorFlags.BatchingStatic);
+                    continue;
+                }
                 if (room.name != "RC06 Interior" || !room.parent || !room.parent.name.StartsWith("Casa ")) continue;
                 foreach (Transform item in room)
                 {

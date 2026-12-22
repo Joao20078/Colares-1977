@@ -784,6 +784,7 @@ namespace Colares.EditorTools {
 
   // Alternating scallops in the verge and irregular patches of split banana leaves.
   static void ForestPath157(Transform root){
+   var homes=GameObject.Find("Village homes").transform.Cast<Transform>().ToArray();
    var humus=Finish156("Humus155");
    var frond=Finish156("Dossel156-1");var under=Finish156("Dossel156-3");
    var clay=Grain("Terracota157",new(.695f,.529f,.318f),new(.264f,.178f,.11f),3);
@@ -806,6 +807,7 @@ namespace Colares.EditorTools {
         Mathf.Abs(Mathf.Repeat(start+t+65+6.75f,13.5f)-6.75f)<1.8f))continue;
       if(Physics.CheckSphere(patch.position+p+Vector3.up*.62f,.48f,~0,QueryTriggerInteraction.Ignore))continue;
       float size=road?N(.46f,1.03f):N(.6f,1.49f);
+      if(road&&homes.Any(h=>Doorstep169.Reserved(h,patch.position+p,size*2.43f)))continue;
       var heart=p+new Vector3(N(-.16f,.16f),size*N(.53f,1.8f),N(-.16f,.16f));
       stem.Rod(p,heart,.116f*size,.062f*size,7);
       for(int l=0;l<9;l++){

@@ -3704,6 +3704,98 @@ MonoBehaviour:
     m_Localized: Fixed controller layout. Use the keyboard to rebind keys.
     m_Metadata:
       m_Items: []
+  - m_Id: 922
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923
+    m_Localized: Display mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 924
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925
+    m_Localized: Borderless window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926
+    m_Localized: Refresh rate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 927
+    m_Localized: System default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 928
+    m_Localized: Frame rate limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929
+    m_Localized: Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930
+    m_Localized: Vertical sync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 931
+    m_Localized: PSX filter strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 932
+    m_Localized: Render scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933
+    m_Localized: Keep these display settings?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934
+    m_Localized: Restoring previous display in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 935
+    m_Localized: Framing assistance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936
+    m_Localized: Optional field photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937
+    m_Localized: Move closer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938
+    m_Localized: Adjust the framing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939
+    m_Localized: In focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 940
+    m_Localized: Photo added to notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941
+    m_Localized: Fish on the drying rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942
+    m_Localized: Ribbon on the bamboo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943
+    m_Localized: Market scales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 944
+    m_Localized: Prayers by the flowers
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -22,7 +22,9 @@ namespace Colares.EditorTools {
     c.targetTexture=rt;surface.renderMode=RenderMode.ScreenSpaceCamera;surface.worldCamera=c;surface.planeDistance=1;
     menu.SendMessage("Present");Canvas.ForceUpdateCanvases();c.Render();
     RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,w,h),0,0);pixels.Apply();
-    File.WriteAllBytes("QA/Screenshots/Global/After/"+name+w+".png",pixels.EncodeToPNG());
+    string path=Arg("-correct169")?"QA/Screenshots/Corretiva169/Modos/":"QA/Screenshots/Global/After/";
+    Directory.CreateDirectory(path);
+    File.WriteAllBytes(path+name+w+"x"+h+".png",pixels.EncodeToPNG());
     InspectType(menu,name+w);
    }finally{
     surface.worldCamera=null;surface.renderMode=RenderMode.ScreenSpaceOverlay;

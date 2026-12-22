@@ -1,5 +1,14 @@
 # Changelog
 
+## RC169.0 — Nitidez, vídeo, moradias e fotografia
+
+- Rasterização do texto em pixels inteiros e importação da marca nas proporções originais. A câmera da vila continua independente.
+- Seletores de resolução, janela, frequência e FPS. VSync, qualidade, intensidade PSX, escala da cena, granulação e encaixe de vértices. A troca de tela requer confirmação em até 15 segundos.
+- Acessos em coordenadas locais, proteção dos plantios futuros e ajuste dos conjuntos de vegetação já presentes.
+- Novas malhas articuladas para Joana Sales e Nilo Pires. Marcenaria de portas, peitoris, beirais, mesas e cercas, com tecidos nas varandas.
+- Quatro tarefas fotográficas opcionais. O registro fica associado à campanha e a ajuda pode ser desligada em Jogabilidade.
+- 23 novas chaves em cada idioma. Validação em Play Mode e imagens em `QA/Screenshots/Corretiva169`.
+
 ## Beta 1 — Windows x64
 
 - Corrigida a colisão de encostos que impedia iniciar uma campanha no executável. Os móveis reposicionados ficam separados da geometria estática na cópia da cena da build.

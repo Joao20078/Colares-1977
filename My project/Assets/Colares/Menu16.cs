@@ -9,7 +9,6 @@ public sealed partial class Menu16 : MonoBehaviour {
  int page=1,returnPage=1;
  float scale=1,grain;
  bool snap;
- bool fullscreen;
  int filter;
  RetroDisplay36 display;
  public static bool FreeExploration {get;private set;}
@@ -42,12 +41,18 @@ public sealed partial class Menu16 : MonoBehaviour {
  scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
  display=FindFirstObjectByType<RetroDisplay36>();
- fullscreen=PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)!=0;
- if(!Application.isEditor&&Screen.fullScreen!=fullscreen)Screen.fullScreen=fullscreen;
- AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);Pause();
+ AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);StartVideo();Pause();
  }
  void ReleaseBackdrop(){if(backdrop){backdrop.enabled=false;backdrop.targetTexture=null;Destroy(backdrop.gameObject);backdrop=null;}if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);backdropTexture=null;}}
- void UpdateBackdrop(){bool main=InTitle||ShowingCredits||pending!=0;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdropTexture=new RenderTexture(960,540,24);backdropTexture.filterMode=FilterMode.Point;backdrop.targetTexture=backdropTexture;backdrop.enabled=true;}
+ void UpdateBackdrop(){bool main=InTitle||ShowingCredits||pending!=0;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdrop.allowMSAA=false;backdrop.allowHDR=false;}
+ // The PSX village is the only low-resolution layer. Keep a 16:9 negative for the title crop.
+ int h=Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(Screen.height,Screen.width*9f/16)*.75f),540,900);
+ if(!backdropTexture||backdropTexture.height!=h){
+  backdrop.targetTexture=null;
+  if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);}
+  backdropTexture=new RenderTexture(Mathf.RoundToInt(h*16f/9),h,24){filterMode=FilterMode.Point};
+  backdrop.targetTexture=backdropTexture;backdrop.enabled=true;
+ }
  menuClock+=Time.unscaledDeltaTime;
  if(ShowingCredits||pending!=0){ReelCamera();return;}
  float t=Reduced?0:menuClock*.105f;
@@ -72,9 +77,9 @@ public sealed partial class Menu16 : MonoBehaviour {
  FreeExploration=free;
  PlayerPrefs.SetInt("Colares.FreeExploration",free?1:0);
   PlayerPrefs.SetFloat("Colares.Grain",grain);PlayerPrefs.SetInt("Colares.Snap",snap?1:0);
-  if(display)display.SetFilter(filter);
+  StoreVideo();if(display)display.SetFilter(filter);
   PlayerPrefs.SetInt("Colares.Filter",filter);
-  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}AmbientSound130.Store();Screen.fullScreen=fullscreen;PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.SetInt("Colares.Fullscreen",fullscreen?1:0);PlayerPrefs.Save();}
- void OnDisable(){if(editing)Discard();Cancel();ReleaseBackdrop();Resume();}
+  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}AmbientSound130.Store();PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.Save();}
+ void OnDisable(){RevertDisplay();if(editing)Discard();Cancel();ReleaseBackdrop();Resume();}
 }
 }

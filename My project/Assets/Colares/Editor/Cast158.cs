@@ -34,8 +34,8 @@ namespace Colares.EditorTools {
    var eyes=new CastMesh();var brow=new CastMesh();var jaw=new CastMesh();
    var skin=Skin158(id);
    var dark=C158("#301E1A");
-   var hair=C158(new[]{"#504238","#736054","#36241E","#372221","#241A16","#503831"}[id]);
-   bool woman=(id&1)!=0;
+   var hair=C158(new[]{"#504238","#736054","#36241E","#372221","#241A16","#503831","#251715","#3D2A20"}[id]);
+   bool woman=id is 1 or 3 or 5 or 6;
    bool elder=id==0||id==1||id==5;
    for(int i=0;i<shape.tri.Length;i+=3){
     int a=shape.tri[i],b=shape.tri[i+1],c=shape.tri[i+2];
@@ -44,9 +44,9 @@ namespace Colares.EditorTools {
     face.Face(shape.v[a],shape.v[b],shape.v[c],shape.c[a],shape.c[b],shape.c[c],Shade(a),Shade(b),Shade(c));
    }
    float width=id switch{0=>.021f,1=>.019f,2=>.0205f,3=>.021f,4=>.02f,_=>.0205f};
-   float openness=id switch{0=>.0061f,1=>.0064f,2=>.007f,3=>.0092f,4=>.0067f,_=>.0076f};
+   float openness=id switch{0=>.0061f,1=>.0064f,2=>.007f,3=>.0092f,6=>.0075f,7=>.0057f,4=>.0067f,_=>.0076f};
    float tilt=id switch{0=>-.0023f,1=>-.002f,2=>0,3=>.0026f,4=>.0012f,_=>.0006f};
-   var iris=C158(new[]{"#61341E","#805332","#4B301F","#693D22","#482D1D","#684432"}[id]);
+   var iris=C158(new[]{"#61341E","#805332","#4B301F","#693D22","#482D1D","#684432","#532B1E","#503B2B"}[id]);
    for(int s=-1;s<=1;s+=2){
     var ear=new Vector3(s*.101f,-.001f,-.001f);
     face.Ball(skin,ear,new(.04f,elder?.075f:.064f,.044f),9,6);
@@ -117,7 +117,7 @@ namespace Colares.EditorTools {
     }
    }
    float span=id==1?.029f:id==4?.038f:.033f;
-   float smile=id switch{0=>-.002f,1=>.0048f,2=>-.001f,3=>.0027f,4=>.0015f,_=>-.0032f};
+   float smile=id switch{0=>-.002f,1=>.0048f,2=>-.001f,3=>.0027f,6=>.0032f,7=>-.002f,4=>.0015f,_=>-.0032f};
    Color tint=Color.Lerp(skin,C158("#7C302B"),woman?.53f:.25f);
    Vector3 Lip(int n,int row){
     float u=n/6f-1;
@@ -227,6 +227,7 @@ namespace Colares.EditorTools {
    skin.SetNormals(normals);skin.SetColors(colors);skin.SetUVs(0,uv);
    skin.bindposes=bones.Select(t=>t.worldToLocalMatrix*root.localToWorldMatrix).ToArray();
    skin.boneWeights=weights.ToArray();skin.RecalculateBounds();
+   if(workshop169){Save158(skin);return;}
    var node=new GameObject(label);node.transform.SetParent(root,false);
    var body=node.AddComponent<SkinnedMeshRenderer>();
    body.bones=bones;body.rootBone=root;body.quality=SkinQuality.Bone2;

@@ -1,11 +1,11 @@
 Shader "Colares/Retro36" {
-Properties { _MainTex("Image",2D)="white"{} _Levels("Levels",Float)=31 _Dither("Dither",Float)=1 _Analog("Analog",Float)=0 _Signal("Signal",Float)=0 _Clock("Clock",Float)=0 }
+Properties { _Strength("Strength",Float)=1  _MainTex("Image",2D)="white"{} _Levels("Levels",Float)=31 _Dither("Dither",Float)=1 _Analog("Analog",Float)=0 _Signal("Signal",Float)=0 _Clock("Clock",Float)=0 }
 SubShader { Tags {"RenderType"="Opaque"} Pass { ZTest Always ZWrite Off Cull Off
 CGPROGRAM
 #pragma vertex vert_img
 #pragma fragment frag
 #include "UnityCG.cginc"
-sampler2D _MainTex; float4 _MainTex_TexelSize; float _Levels,_Dither,_Analog,_Signal,_Clock;
+sampler2D _MainTex; float4 _MainTex_TexelSize; float _Strength,_Levels,_Dither,_Analog,_Signal,_Clock;
 float noise(float2 p){return frac(sin(dot(p,float2(12.9898,78.233)))*43758.5453); }
 fixed4 frag(v2f_img i):SV_Target {
 float2 p=floor(i.uv*abs(_MainTex_TexelSize.zw));
@@ -29,7 +29,7 @@ c*=1-.045*_Analog*fmod(p.y,2);
 float2 edge=i.uv*2-1;c*=1-.12*_Analog*dot(edge,edge);
 float luma=dot(c,float3(.299,.587,.114));
 float amount=_Dither*lerp(.45,1,smoothstep(.015,.18,luma))*(1-.38*smoothstep(.72,.97,luma));
-c=floor(saturate(c+((d+.5)/16-.5)*amount/_Levels)*_Levels+.5)/_Levels;
+c=lerp(c,floor(saturate(c+((d+.5)/16-.5)*amount/_Levels)*_Levels+.5)/_Levels,_Strength);
 return float4(c,1);
 }
 ENDCG

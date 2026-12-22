@@ -9,7 +9,7 @@ namespace Colares {
   int quality,lesson,priorLanguage,editedBack;
   float size,elapsed,padSpeed;
   bool invertPad;
-  int Rows=>tab switch{0=>5,1=>7,2=>5,3=>5,4=>6,_=>10};
+  int Rows=>tab switch{0=>11,1=>7,2=>5,3=>6,4=>6,_=>10};
   void Go(int target,int row=0){
    page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
@@ -21,7 +21,7 @@ namespace Colares {
    grain=reset?.15f:PlayerPrefs.GetFloat("Colares.Grain",.15f);
    scale=reset?1:PlayerPrefs.GetFloat("Colares.Scale",1);
    filter=reset?0:Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
-   fullscreen=reset||PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)!=0;
+   ReadVideo(reset);
    quality=reset?QualitySettings.names.Length-1:QualitySettings.GetQualityLevel();
    for(int i=0;i<mix.Length;i++)mix[i]=AmbientSound130.Gain(i,reset);
    size=reset?1:TextScale;free=!reset&&FreeExploration;
@@ -31,11 +31,11 @@ namespace Colares {
   }
   void OpenOptions(bool keys){
    returnPage=page;editedBack=selection;priorLanguage=Lex.Language;
-   ReadOptions(false);Controls159.Stage();editing=true;tab=keys?2:0;
+   ReadOptions(false);original=proposed;Controls159.Stage();editing=true;tab=keys?2:0;
    Go(keys?5:3,keys?0:-1);
   }
   void Discard(){
-   Controls159.Commit(false);Lex.Select(priorLanguage);ReadOptions(false);
+   RevertDisplay();Controls159.Commit(false);Lex.Select(priorLanguage);ReadOptions(false);
    editing=false;Go(returnPage,editedBack);
   }
   void Accept(){
@@ -56,11 +56,10 @@ namespace Colares {
     Mathf.Clamp(at>=0?Mathf.Lerp(min,max,at):value+delta*step,min,max);
    switch(tab){
     case 0:
-     if(row==0)filter=(filter+3+delta)%3;
-     if(row==1)grain=Slide(grain);
-     if(row==2)snap=!snap;
-     if(row==3)fullscreen=!fullscreen;
-     if(row==4)quality=(quality+QualitySettings.names.Length+delta)%QualitySettings.names.Length;
+     if(row==7)strength=Slide(strength);
+     else if(row==8)worldScale=Slide(worldScale,.5f,1.5f);
+     else if(row==9)grain=Slide(grain);
+     else CycleOutput(row,delta);
      break;
     case 1:mix[row]=Slide(mix[row]);break;
     case 2:
@@ -74,6 +73,7 @@ namespace Colares {
      if(row==0)free=!free;
      if(row==1)scale=Slide(scale,.8f,1.3f);
      if(row==2)hints=!hints;
+     if(row==5)assist=!assist;
      if(row==3||row==4){lesson=row-2;hints=row==4;}
      break;
     case 4:
@@ -92,6 +92,11 @@ namespace Colares {
    if(confirmation!=0){
     int action=confirmation;confirmation=0;
     bool accept=selection==0;selection=priorRow;
+    if(action==DisplayTrial){
+     if(accept&&Time.realtimeSinceStartupAsDouble<revertAt){preview=false;Accept();}
+     else RevertDisplay();
+     return;
+    }
     if(!accept)return;
     if(action==1)Begin(1);
     else if(action==3)ManualSave();
@@ -122,7 +127,7 @@ namespace Colares {
     case 3:
      if(selection<0)selection=0;
      else if(selection<Rows)Adjust(selection,delta);
-     else if(selection==Rows)Accept();
+     else if(selection==Rows){if(!TryDisplay())Accept();}
      else if(selection==Rows+1)Discard();
      else{ReadOptions(true);Controls159.Reset();Lex.Select(Lex.Detect(Application.systemLanguage));}
      break;
@@ -143,6 +148,7 @@ namespace Colares {
    if(Lex.First)Go(6,Lex.Language);else Go(1);
   }
   void Navigate(){
+   if(preview&&(Time.realtimeSinceStartupAsDouble>=revertAt||Tap(Cmd.Close))){RevertDisplay();return;}
    if(splash){
     elapsed+=Mathf.Min(.09f,Time.unscaledDeltaTime);
     if(elapsed>=3||Tap(Cmd.Close)||Tap(Cmd.Skip)||Tap(Cmd.Confirm)||Tap(Cmd.Shutter))EndSplash();

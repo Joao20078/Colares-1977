@@ -26,6 +26,11 @@ namespace Colares.EditorTools {
    if(Arg("-bakeEstuary"))Village151.BakeEstuary();
    if(Arg("-bakeRooms"))Village151.BakeRooms159();
    Reconstruction150.Audit();
+   if(ControlsSession&&Arg("-correct169"))Application.runInBackground=true;
+   if(Arg("-atelier169")&&ControlsSession){
+    try{Village151.Bake169();}
+    catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);return;}
+   }
    Directory.CreateDirectory(Folder);
    SessionState.SetBool(Key,true);
    EditorApplication.EnterPlaymode();

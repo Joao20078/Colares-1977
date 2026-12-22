@@ -1,5 +1,11 @@
 # Roadmap
 
+## RC169.0 — Revisão pós-teste
+
+- [x] Legibilidade do menu, opções de vídeo com reversão e assistência fotográfica configurável.
+- [x] Teste das 13 entradas desde a rua, oito moradores e quatro observações fotográficas no Editor.
+- [ ] Conferir modo exclusivo, janela, sem bordas, frequências e desempenho no Windows quando houver autorização para a próxima build.
+
 ## Beta 1 — Testes em PC
 
 Primeira entrega local x64 com início e retomada validados. O próximo marco é percorrer a campanha completa no executável e medir os tempos de quadro em 1080p.

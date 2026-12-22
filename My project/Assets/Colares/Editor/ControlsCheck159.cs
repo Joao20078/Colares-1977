@@ -22,6 +22,7 @@ namespace Colares.EditorTools {
    if(Arg("-story164"))path="QA/Screenshots/Relato/"+(Arg("-houses164")?"Casas/":Arg("-tide164")?"Mare/":"After/");
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
+   if(Arg("-correct169"))path="QA/Screenshots/Corretiva169/"+(Arg("-prior169")?"Before/":"After/");
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");
@@ -99,6 +100,10 @@ namespace Colares.EditorTools {
     if(i!=j)pairs++;
    }
    Debug.Log("RC159 conflitos rejeitados "+pairs);
+   if(Arg("-correct169")){
+    var checks=Check169(menu);while(checks.MoveNext())yield return checks.Current;
+    yield break;
+   }
    if(Arg("-campaign168")){
     var run=Report168(menu);
     while(run.MoveNext())yield return run.Current;

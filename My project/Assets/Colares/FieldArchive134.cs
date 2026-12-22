@@ -63,7 +63,11 @@ public sealed class FieldArchive134 : MonoBehaviour {
   for(int pass=0;pass<2;pass++)for(int i=0;i<sites.Length;i++){
    if((mask&(1<<i))==0||Notebook107.Latest(titles[i])!=(pass==0))continue;
    Notebook107.FieldEntry(titles[i],notes[i],title,ink);
-   if(i<4)continue;
+   if(i<4){
+    var caption=PhotoArchive45.Caption(i);
+    if(caption!=null)Lex.Line(caption,ink);
+    continue;
+   }
    int person=witnesses[i-4];
    if((interviews&(1<<person))==0)continue;
    foreach(var actor in VillageResident10.ActiveResidents)

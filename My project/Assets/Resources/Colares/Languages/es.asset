@@ -3702,6 +3702,98 @@ MonoBehaviour:
     m_Localized: "Mando con asignaci\xF3n fija. Usa el teclado para reasignar teclas."
     m_Metadata:
       m_Items: []
+  - m_Id: 922
+    m_Localized: "Resoluci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923
+    m_Localized: Modo de pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 924
+    m_Localized: Ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925
+    m_Localized: Ventana sin bordes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926
+    m_Localized: "Frecuencia de actualizaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 927
+    m_Localized: La del sistema
+    m_Metadata:
+      m_Items: []
+  - m_Id: 928
+    m_Localized: "L\xEDmite de FPS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929
+    m_Localized: "Sin l\xEDmite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930
+    m_Localized: "Sincronizaci\xF3n vertical"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 931
+    m_Localized: Intensidad del filtro PSX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 932
+    m_Localized: Escala de renderizado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933
+    m_Localized: "\xBFConservar estos ajustes de pantalla?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934
+    m_Localized: "Se restaurar\xE1 la pantalla anterior en"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 935
+    m_Localized: Ayuda de encuadre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936
+    m_Localized: Foto de campo opcional
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937
+    m_Localized: "Ac\xE9rcate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938
+    m_Localized: Ajusta el encuadre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939
+    m_Localized: En foco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 940
+    m_Localized: "Foto a\xF1adida al cuaderno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941
+    m_Localized: Pescado en el secadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942
+    m_Localized: "Cinta en el bamb\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943
+    m_Localized: Balanza del mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 944
+    m_Localized: Peticiones junto a las flores
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -4,10 +4,10 @@ namespace Colares.EditorTools {
  public static partial class Village151 {
   // The sleeve cutter and bodice share these dyes. Colours are in sRGB, like the atlas.
   static Color Shirt158(int id) => C158(id switch {
-   0=>"#C89063", 1=>"#668665", 2=>"#506D82", 3=>"#C57161", 4=>"#96814D", _=>"#903F42"
+   0=>"#C89063", 1=>"#668665", 2=>"#506D82", 3=>"#C57161", 4=>"#96814D",6=>"#316B72",7=>"#BC995D", _=>"#903F42"
   });
   static Color Trim158(int id) => C158(id switch {
-   0=>"#614C35", 1=>"#E7C78D", 2=>"#94ACB1", 3=>"#F0CD94", 4=>"#594937", _=>"#DBB57C"
+   0=>"#614C35", 1=>"#E7C78D", 2=>"#94ACB1", 3=>"#F0CD94", 4=>"#594937",6=>"#F5CD84",7=>"#554933", _=>"#DBB57C"
   });
 
   // Props are tied to the palms by ResidentAnimation14, independent of the shirt skin.
@@ -74,15 +74,15 @@ namespace Colares.EditorTools {
   // Tailor in Spine space. The same sections that describe the silhouette are
   // sampled by the pockets and seams, so they stay on the cloth as its cut changes.
   static void Costume158(VillageResident10 actor,int id){
-   if(id<0||id>5)return;
+   if(id<0||id>7)return;
    var m=new CastMesh();
    Color dye=Shirt158(id),edge=Trim158(id),skin=Skin158(id);
    Color cotton=C158("#E4C99A"),brass=C158("#D3A059"),hide=C158("#603D2E");
    Color thread=C158("#422E28"),ivory=C158("#F8DEAD");
-   bool blouse=id==1||id==3||id==5;
+   bool blouse=id is 1 or 3 or 5 or 6;
    float waist=blouse?.158f:.171f;
    float fullness=id switch {0=>.025f,1=>.018f,2=>.004f,3=>-.006f,4=>.001f,_=>.012f};
-   float chest=id switch {0=>.205f,1=>.187f,2=>.191f,3=>.173f,4=>.197f,_=>.184f};
+   float chest=id switch {0=>.205f,1=>.187f,2=>.191f,3=>.173f,4=>.197f,6=>.192f,7=>.202f,_=>.184f};
    float back=blouse?.116f:.124f;
    // y, width radius, front depth, back depth
    Vector4[] sections={
@@ -353,6 +353,41 @@ namespace Colares.EditorTools {
      m.Box(edge,p+new Vector3(0,.027f,.036f),new(.123f,.056f,.024f));
      m.Ball(brass,p+new Vector3(0,.016f,.051f),new(.015f,.015f,.009f),6,3);
      Neckerchief(C158("#415846"),-1);
+     break;
+    }
+    case 6:{
+     // Joana's ochre work apron, gathered waist and a hand-stitched wheat border.
+     var bib=C158("#CE9659");
+     for(int k=0;k<10;k++){
+      float y=.033f+k*.033f,a=.119f+.024f*Mathf.Cos(.17f*k);
+      Panel(bib,-a,a,y,y+.033f,.012f,8);
+      for(int side=-1;side<=1;side+=2)
+       m.Rod(edge,Fit(side*a,y,.017f),Fit(side*a,y+.033f,.017f),.0035f,-1,4);
+     }
+     for(int s=-1;s<=1;s+=2){
+      for(int j=0;j<5;j++){
+       float x=.097f+j*.006f,y=.363f+j*.028f;
+       m.Quad(bib,Fit(s*x,y,.014f),Fit(s*(x+.029f),y,.014f),
+        Fit(s*(x+.035f),y+.028f,.014f),Fit(s*(x+.006f),y+.028f,.014f));
+      }
+      Stud(.108f*s,.338f,.018f,brass);
+     }
+     Pocket(.061f,.186f,.022f,Dye158(bib,.78f));
+     for(int j=-4;j<=4;j++)Stitch(j*.026f,.302f,.011f,cotton,.021f);
+     break;
+    }
+    case 7:{
+     // Nilo keeps a graphite pencil under the flap and a leather sling over his shoulder.
+     Placket(.423f,edge,cotton);Collar(dye,.409f);
+     Pocket(-.092f,.318f,.006f,dye);Pocket(.092f,.318f,.006f,dye);
+     BackStrap(hide,-1,-.13f,.021f,.022f);
+     for(int j=0;j<11;j++){
+      Vector3 P(int n,float x)=>Fit(-.124f+.023f*n+x,.46f-.037f*n,.035f);
+      m.Quad(hide,P(j,-.019f),P(j,.019f),P(j+1,.019f),P(j+1,-.019f));
+      m.Rod(edge,P(j,.013f),P(j+1,.013f),.002f,-1,4);
+     }
+     m.Rod(C158("#92392E"),Fit(.078f,.309f,.021f),Fit(.082f,.393f,.019f),.006f);
+     m.Rod(brass,Fit(.082f,.383f,.02f),Fit(.082f,.397f,.02f),.0067f);
      break;
     }
     case 5:{

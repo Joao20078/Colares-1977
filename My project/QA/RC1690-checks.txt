@@ -1,0 +1,228 @@
+Oficina de modelos · exportação conferida na rodada anterior
+
+RC169 oficina Saia158-6 1344, Beiral-1 3690, Pano-1 1824, Penteado158-6 10176, Expressao158-6 84, Labio158-6 66, Olhar158-6 2664, Olhar158-7 2664, Rosto158-6 7308, Corpo158-6 14793, Expressao158-7 84, Labio158-7 66, Peitoril-2 552, Mesa-2 2184, Mesa-1 2184, Mourões-0 4464, Mesa-0 2184, Rosto158-7 7056, Corpo158-7 15552, Mourões-2 4464, Folha-1 3780, Beiral-2 3690, Pano-2 1824, Peitoril-1 552, Mourões-1 4464, Folha-2 3876, Penteado158-7 6480, Beiral-0 3690, Pano-0 1824, Peitoril-0 552, Folha-0 3396
+
+Amostra das rotinas e articulações na primeira travessia longa
+
+RC169 NPC Antonio atividade=Voltando deslocamento=4,60
+RC169 braço Antonio delta=29,91
+RC169 NPC Dona Celina atividade=Voltando deslocamento=2,62
+RC169 braço Dona Celina delta=24,67
+RC169 NPC Francisca atividade=Voltando deslocamento=2,48
+RC169 braço Francisca delta=25,60
+RC169 NPC Joana Sales atividade=Descansando deslocamento=0,14
+RC169 braço Joana Sales delta=32,38
+RC169 NPC Luzia atividade=Descansando deslocamento=0,14
+RC169 braço Luzia delta=18,90
+RC169 NPC Nilo Pires atividade=Voltando deslocamento=5,16
+RC169 braço Nilo Pires delta=46,11
+RC169 NPC Raimundo atividade=Caminhando deslocamento=6,11
+RC169 braço Raimundo delta=26,21
+RC169 NPC Seu Bento atividade=Voltando deslocamento=3,42
+RC169 braço Seu Bento delta=58,34
+
+Referência 109d826
+
+*** Tundra build success (19.30 seconds), 5 items updated, 1112 evaluated
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC169 GameView=1216x624, NVIDIA GeForce RTX 3050, monitor 1920 x 1080 @ 144Hz, modos=640 x 480 @ 144Hz / 720 x 480 @ 144Hz / 720 x 576 @ 144Hz / 800 x 600 @ 144Hz / 1024 x 768 @ 144Hz / 1152 x 864 @ 144Hz / 1176 x 664 @ 144Hz / 1280 x 720 @ 144Hz / 1280 x 768 @ 144Hz / 1280 x 800 @ 144Hz / 1280 x 960 @ 144Hz / 1280 x 1024 @ 144Hz / 1360 x 768 @ 144Hz / 1366 x 768 @ 144Hz / 1440 x 900 @ 144Hz / 1440 x 1080 @ 144Hz / 1600 x 900 @ 144Hz / 1600 x 1024 @ 144Hz / 1680 x 1050 @ 144Hz / 1920 x 1080 @ 144Hz
+RC159 captura menu 1216x624
+RC159 captura video 1216x624
+RC169 tela 0,8666667 fundo 960 logo 2048 qualidade 0
+RC159 captura visor 1216x624
+RC159 captura Casa-0 1216x624
+RC169 Casa-0 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-1 1216x624
+RC169 Casa-1 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-10 1216x624
+RC169 Casa-10 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-11 1216x624
+RC169 Casa-11 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-12 1216x624
+RC169 Casa-12 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-13 1216x624
+RC169 Casa-13 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-2 1216x624
+RC169 Casa-2 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-3 1216x624
+RC169 Casa-3 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-5 1216x624
+RC169 Casa-5 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-6 1216x624
+RC169 Casa-6 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-7 1216x624
+RC169 Casa-7 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-8 1216x624
+RC169 Casa-8 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-9 1216x624
+RC169 Casa-9 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 travessias=13/13
+RC169 NPC Antonio atividade=Conferindo o caminho deslocamento=7,28
+RC159 captura morador-0 1216x624
+RC169 NPC Dona Celina atividade=Cuidando da varanda deslocamento=6,31
+RC159 captura morador-1 1216x624
+RC169 NPC Francisca atividade=Voltando deslocamento=13,18
+RC159 captura morador-2 1216x624
+RC169 NPC Joana Sales atividade=Separando encomendas deslocamento=3,43
+RC159 captura morador-3 1216x624
+RC169 NPC Luzia atividade=Voltando deslocamento=2,04
+RC159 captura morador-4 1216x624
+RC169 NPC Nilo Pires atividade=Conferindo a bússola deslocamento=7,32
+RC159 captura morador-5 1216x624
+RC169 NPC Raimundo atividade=Voltando deslocamento=5,86
+RC159 captura morador-6 1216x624
+RC169 NPC Seu Bento atividade=Pescando deslocamento=4,86
+RC159 captura morador-7 1216x624
+RC169 fim
+RC159 saída 0
+
+Revisão RC169.0
+
+*** Tundra build success (17.13 seconds), 9 items updated, 1112 evaluated
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC159 conflitos rejeitados 300
+RC169 GameView=1216x624, NVIDIA GeForce RTX 3050, monitor 1920 x 1080 @ 144Hz, modos=640 x 480 @ 144Hz / 720 x 480 @ 144Hz / 720 x 576 @ 144Hz / 800 x 600 @ 144Hz / 1024 x 768 @ 144Hz / 1152 x 864 @ 144Hz / 1176 x 664 @ 144Hz / 1280 x 720 @ 144Hz / 1280 x 768 @ 144Hz / 1280 x 800 @ 144Hz / 1280 x 960 @ 144Hz / 1280 x 1024 @ 144Hz / 1360 x 768 @ 144Hz / 1366 x 768 @ 144Hz / 1440 x 900 @ 144Hz / 1440 x 1080 @ 144Hz / 1600 x 900 @ 144Hz / 1600 x 1024 @ 144Hz / 1680 x 1050 @ 144Hz / 1920 x 1080 @ 144Hz
+RC159 captura estudio 1216x624
+RC159 captura menu 1216x624
+RC159 captura video 1216x624
+RC162 tabela pt-BR = 944
+RC162 tabela en = 944
+RC162 tabela es = 944
+RC162 tabela fr = 944
+RC162 tabela de = 944
+RC162 tabela it = 944
+RC162 tabela ru = 944
+RC162 tabela zh-Hans = 944
+RC162 tabela ja = 944
+RC162 tabela ko = 944
+RC169 vídeo 20 resoluções e dez idiomas
+RC159 captura confirmar 1216x624
+RC169 reversão em 15,07 segundos
+RC169 manter e cancelar por teclado
+RC159 OK Limite de quadros
+RC159 OK Troca de qualidade
+RC159 OK Escala e intensidade
+RC159 captura assistencia 1216x624
+RC159 OK VSync e assistência desativada
+RC159 OK Reler preferências
+RC169 tela 1 fundo 960 logo 1672 qualidade 0
+RC159 captura visor 1216x624
+RC169 faixas de acesso com vértices de folhas=0, bases=0, portas trabalhadas=13
+RC159 OK Faixas das casas
+RC159 captura Casa-0 1216x624
+RC159 captura entrada-Casa-0 1216x624
+RC169 Casa-0 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-1 1216x624
+RC159 captura entrada-Casa-1 1216x624
+RC159 captura mesa 1216x624
+RC169 Casa-1 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-10 1216x624
+RC169 Casa-10 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-11 1216x624
+RC169 Casa-11 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-12 1216x624
+RC169 Casa-12 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-13 1216x624
+RC169 Casa-13 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-2 1216x624
+RC159 captura entrada-Casa-2 1216x624
+RC169 Casa-2 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-3 1216x624
+RC169 Casa-3 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-5 1216x624
+RC169 Casa-5 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-6 1216x624
+RC169 Casa-6 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-7 1216x624
+RC169 Casa-7 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-8 1216x624
+RC169 Casa-8 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC159 captura Casa-9 1216x624
+RC169 Casa-9 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 travessias=13/13
+RC169 NPC Antonio atividade=Aguardando a chuva deslocamento=0,14
+RC169 braço Antonio delta=5,48
+RC159 captura morador-0 1216x624
+RC159 OK Pivôs de Antonio
+RC159 captura rosto-0 1216x624
+RC169 NPC Dona Celina atividade=Aguardando a chuva deslocamento=0,15
+RC169 braço Dona Celina delta=9,88
+RC159 captura morador-1 1216x624
+RC159 OK Pivôs de Dona Celina
+RC159 captura rosto-1 1216x624
+RC169 NPC Francisca atividade=Retornando ao ponto inicial deslocamento=0,73
+RC169 braço Francisca delta=20,08
+RC159 captura morador-2 1216x624
+RC159 OK Pivôs de Francisca
+RC159 captura rosto-2 1216x624
+RC169 NPC Joana Sales atividade=Aguardando a chuva deslocamento=0,14
+RC169 braço Joana Sales delta=8,17
+RC159 captura morador-3 1216x624
+RC159 OK Pivôs de Joana Sales
+RC159 captura rosto-3 1216x624
+RC169 NPC Luzia atividade=Aguardando a chuva deslocamento=0,14
+RC169 braço Luzia delta=16,99
+RC159 captura morador-4 1216x624
+RC159 OK Pivôs de Luzia
+RC159 captura rosto-4 1216x624
+RC169 NPC Nilo Pires atividade=Aguardando a chuva deslocamento=0,15
+RC169 braço Nilo Pires delta=11,75
+RC159 captura morador-5 1216x624
+RC159 OK Pivôs de Nilo Pires
+RC159 captura rosto-5 1216x624
+RC169 NPC Raimundo atividade=Aguardando a chuva deslocamento=4,63
+RC169 braço Raimundo delta=7,95
+RC159 captura morador-6 1216x624
+RC159 OK Pivôs de Raimundo
+RC159 captura rosto-6 1216x624
+RC169 NPC Seu Bento atividade=Aguardando a chuva deslocamento=0,14
+RC169 braço Seu Bento delta=36,05
+RC159 captura morador-7 1216x624
+RC159 OK Pivôs de Seu Bento
+RC159 captura rosto-7 1216x624
+RC159 captura campo 1216x624
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Indicador através do barracão
+RC159 captura distancia 1216x624
+RC159 OK Distância do registro
+RC159 captura enquadramento 1216x624
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 captura sem-guia 1216x624
+RC159 captura foto-0 1216x624
+RC159 OK Em foco 0
+RC159 captura registrada 1216x624
+RC159 OK Registro e remoção 0
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 captura foto-1 1216x624
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 captura foto-2 1216x624
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC159 captura foto-3 1216x624
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 5 máscara 0 → 15
+RC159 captura album 1216x624
+RC159 OK Caderno fotográfico
+RC169 fim
+RC159 saída 0
+
+Projeto principal · Atlas162.Check
+RC162 tabela pt-BR = 944
+RC162 tabela en = 944
+RC162 tabela es = 944
+RC162 tabela fr = 944
+RC162 tabela de = 944
+RC162 tabela it = 944
+RC162 tabela ru = 944
+RC162 tabela zh-Hans = 944
+RC162 tabela ja = 944
+RC162 tabela ko = 944

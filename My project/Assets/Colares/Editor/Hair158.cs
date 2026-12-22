@@ -5,8 +5,8 @@ namespace Colares.EditorTools {
   static void Hair158(VillageResident10 actor,int id){
    var head=actor.transform.Find("Spine/Head joint");
    var m=new CastMesh();
-   Color hair=C158(new[]{"#5C5244","#958B78","#38261F","#352522","#281D18","#63504B"}[id]);
-   Color glint=C158(new[]{"#B3AA94","#CFC6B3","#704833","#754337","#5A3B2C","#C0AA92"}[id]);
+   Color hair=C158(new[]{"#5C5244","#958B78","#38261F","#352522","#281D18","#63504B","#311D1B","#42322C"}[id]);
+   Color glint=C158(new[]{"#B3AA94","#CFC6B3","#704833","#754337","#5A3B2C","#C0AA92","#754336","#886048"}[id]);
    Color metal=C158("#DCA663");
    Color Shade(Color c,float factor)=>new(Mathf.Clamp01(c.r*factor),Mathf.Clamp01(c.g*factor),Mathf.Clamp01(c.b*factor));
    void Rod(Color c,Vector3 a,Vector3 b,float width)=>m.Rod(c,a,b,width,-1,5);
@@ -271,6 +271,28 @@ namespace Colares.EditorTools {
     case 2:CombedPart();Moustache(false);Spectacles(false);break;
     case 3:KnottedBraid();Earrings(false);break;
     case 4:StrawHat(true);break;
+    case 6:
+     SweptBun(true);Earrings(false);
+     // Folded headscarf, tied above the left temple.
+     var band=C158("#B44D34");
+     Vector3 Wrap(int n,float height){
+      float a=n*Mathf.PI/10;
+      return new(.125f*Mathf.Sin(a),height+.034f*Mathf.Cos(a),.128f*Mathf.Cos(a)-.012f);
+     }
+     for(int n=0;n<20;n++){
+      m.Quad(band,Wrap(n,.036f),Wrap(n+1,.036f),Wrap(n+1,.078f),Wrap(n,.078f));
+      Rod(metal,Wrap(n,.066f),Wrap(n+1,.066f),.0026f);
+     }
+     m.Ball(band,new(-.1f,.095f,.078f),new(.064f,.048f,.046f));
+     Lock(band,new(-.1f,.089f,.08f),new(-.165f,.157f,.04f),new(-.157f,.112f,.019f),.029f);
+     break;
+    case 7:
+     CombedPart();Spectacles(true);
+     for(int side=-1;side<=1;side+=2){
+      Lock(hair,new(.092f*side,.086f,.03f),new(.125f*side,.039f,.053f),new(.099f*side,-.028f,.041f),.016f);
+      Lock(glint,new(.086f*side,.081f,.048f),new(.119f*side,.06f,.065f),new(.111f*side,.019f,.049f),.005f);
+     }
+     break;
     case 5:SweptBun(false);Earrings(false);Spectacles(true);break;
    }
    m.Mount(head,"Penteado158-"+id);

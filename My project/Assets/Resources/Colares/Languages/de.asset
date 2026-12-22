@@ -3702,6 +3702,98 @@ MonoBehaviour:
     m_Localized: Feste Controllerbelegung. Tasten mit der Tastatur neu belegen.
     m_Metadata:
       m_Items: []
+  - m_Id: 922
+    m_Localized: "Aufl\xF6sung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923
+    m_Localized: Anzeigemodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 924
+    m_Localized: Fenster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925
+    m_Localized: Randloses Fenster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 926
+    m_Localized: Bildwiederholrate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 927
+    m_Localized: Systemvorgabe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 928
+    m_Localized: FPS-Limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929
+    m_Localized: Unbegrenzt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 930
+    m_Localized: Vertikale Synchronisation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 931
+    m_Localized: "PSX-Filterst\xE4rke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 932
+    m_Localized: Renderskalierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 933
+    m_Localized: Diese Anzeigeeinstellungen beibehalten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934
+    m_Localized: "Zur\xFCck zur vorherigen Anzeige in"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 935
+    m_Localized: Hilfe beim Fotografieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936
+    m_Localized: Optionales Belegfoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 937
+    m_Localized: "N\xE4her herangehen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938
+    m_Localized: Bildausschnitt anpassen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 939
+    m_Localized: Im Fokus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 940
+    m_Localized: Foto im Notizbuch abgelegt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 941
+    m_Localized: Fisch am Trockengestell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942
+    m_Localized: Band am Bambus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 943
+    m_Localized: Marktwaage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 944
+    m_Localized: Bitten bei den Blumen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

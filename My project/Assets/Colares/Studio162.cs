@@ -27,7 +27,7 @@ namespace Colares {
    var stock=Resources.Load<Shader>("Colares/Noite164");
    if(stock&&stock.isSupported)nightPrint=new Material(stock);
    var root=new GameObject("Sombra Games",typeof(RectTransform),typeof(Canvas));
-   screen=root.GetComponent<Canvas>();screen.renderMode=RenderMode.ScreenSpaceOverlay;screen.sortingOrder=300;
+   screen=root.GetComponent<Canvas>();screen.renderMode=RenderMode.ScreenSpaceOverlay;screen.sortingOrder=300;screen.pixelPerfect=true;
    var group=new GameObject("Colares 1977",typeof(RectTransform),typeof(CanvasGroup));
    sheet=group.GetComponent<CanvasGroup>();plane=(RectTransform)group.transform;
    plane.SetParent(root.transform,false);plane.anchorMin=plane.anchorMax=plane.pivot=Vector2.up;
@@ -54,7 +54,11 @@ namespace Colares {
    var g=(T)pool[used++];
    if(!g.enabled)g.enabled=true;
    g.color=color;var tr=g.rectTransform;
-   tr.anchoredPosition=new Vector2(r.x,-r.y);tr.sizeDelta=r.size;return g;
+   // Rasterize dynamic fonts at the physical size. Snap both edges so a
+   // fractional user scale cannot interpolate a label between two pixels.
+   float x=Mathf.Round(r.x*unit),y=Mathf.Round(r.y*unit);
+   tr.anchoredPosition=new Vector2(x,-y);
+   tr.sizeDelta=new Vector2(Mathf.Round(r.xMax*unit)-x,Mathf.Round(r.yMax*unit)-y);return g;
   }
   void Paint(Rect r,Color color,Texture texture=null){
    var img=Part<RawImage>(r,color);
@@ -72,7 +76,8 @@ namespace Colares {
    txt.horizontalOverflow=HorizontalWrapMode.Wrap;txt.verticalOverflow=VerticalWrapMode.Truncate;
    txt.resizeTextForBestFit=true;
    int size=display?pt:Mathf.RoundToInt(pt*Mathf.Clamp(TextScale,1,1.32f));
-   txt.fontSize=size;txt.resizeTextMinSize=Mathf.Min(14,size);txt.resizeTextMaxSize=size;
+   size=Mathf.Max(1,Mathf.RoundToInt(size*unit));
+   txt.fontSize=size;txt.resizeTextMinSize=Mathf.Min(Mathf.Max(1,Mathf.RoundToInt(13*unit)),size);txt.resizeTextMaxSize=size;
    txt.text=Lex.Show(words);
   }
   void Logo(float y,float height,float opacity=1){
@@ -109,9 +114,9 @@ namespace Colares {
    var surface=screen.worldCamera?screen.worldCamera.targetTexture:null;
    float pixels=surface?surface.width:Screen.width,lines=surface?surface.height:Screen.height;
    unit=Mathf.Min(pixels/1280f,lines/720f)*Mathf.Clamp(scale,.80f,1.3f);
-   screen.scaleFactor=unit;
+   unit=Mathf.Max(.01f,unit);screen.scaleFactor=1;
    width=pixels/unit;height=lines/unit;
-   plane.sizeDelta=new Vector2(width,height);
+   plane.sizeDelta=new Vector2(pixels,lines);
    targets.Clear();used=0;
    sheet.alpha=1;
    if(splash){
@@ -135,6 +140,7 @@ namespace Colares {
     Paint(new(0,0,width,height),Color.white,shade);
     if(pending!=0)Travel();
     else if(ShowingCredits)Credits();
+     else if(preview)OutputDialog();
     else if(confirmation!=0)Dialog();
     else if(page==1||page==2)Home();
     else if(page==6)Pick();
@@ -255,9 +261,16 @@ namespace Colares {
    void Toggle(int i,string key,bool on)=>Option(i,key,null,true,on);
    switch(tab){
     case 0:
-     Option(0,"look","‹     "+(filter==0?"PSX Original 1977":M(filter==1?"clean":"native"))+"     ›");
-     Range(1,M("grain"),grain);Toggle(2,"snap",snap);Toggle(3,"full",fullscreen);
-     Option(4,"quality","‹     "+QualitySettings.names[quality]+"     ›");break;
+     string Arrows(string value)=>"‹     "+value+"     ›";
+     Option(0,"pixels",Arrows(proposed.Pixels));
+     Option(1,"window",Arrows(proposed.ModeName));
+     Option(2,"refresh",proposed.Exclusive?Arrows(proposed.Frequency):proposed.Frequency);
+     Option(3,"cap",Arrows(sync?"VSync":fps==-1?M("unlimited"):fps+" FPS"));
+     Toggle(4,"vsync",sync);
+     Option(5,"quality",Arrows(QualitySettings.names[quality]));
+     Option(6,"look",Arrows(filter==0?"PSX Original 1977":M(filter==1?"clean":"native")));
+     Range(7,M("strength"),strength);Range(8,M("render"),worldScale,.5f,1.5f);
+     Range(9,M("grain"),grain);Toggle(10,"snap",snap);break;
     case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);break;
     case 2:
      Range(0,M("sensitivity"),sensitivity,.03f,.4f,true);Range(1,M("motion"),motion);
@@ -268,7 +281,10 @@ namespace Colares {
      Toggle(0,"free",free);Range(1,M("scale"),scale,.80f,1.30f);
      Toggle(2,"hints",hints);Option(3,"skip",lesson==1?M("on"):"›");
      Option(4,"restart",lesson==2?M("on"):"›");
-     Type(new(x+15,top+rh*5,w-30,y+h-84-top-5*rh),M("freehint"),16,ash);break;
+     Toggle(5,"photoHelp",assist);
+     if(selection<=0||selection==5)
+      Type(new(x+15,top+rh*6,w-30,y+h-84-top-6*rh),selection==5?Lex.T("Photo.task")+"   ·   "+Label(Cmd.Camera):M("freehint"),16,ash);
+     break;
     case 4:
      Range(0,M("size"),size,1,1.4f);Toggle(1,"reduce",reduced);
      Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);break;

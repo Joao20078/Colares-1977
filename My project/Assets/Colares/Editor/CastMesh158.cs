@@ -11,18 +11,20 @@ namespace Colares.EditorTools {
    return c;
   }
   static Color Skin158(int id)=>C158(id switch{
-   0=>"#985E42",1=>"#BE825E",2=>"#AC7050",3=>"#CD8F69",4=>"#875239",_=>"#AA664E"
+   0=>"#985E42",1=>"#BE825E",2=>"#AC7050",3=>"#CD8F69",4=>"#875239",6=>"#91583D",7=>"#B47751",_=>"#AA664E"
   });
   static Material cotton158;
   // Edit the persistent Mesh directly. CopySerialized can retain the old native
   // vertex streams while replacing the submesh index count and bind poses.
   static Mesh Prepare158(string label,bool save){
+   if(workshop169)return new Mesh{name=label};
    var m=save?AssetDatabase.LoadAssetAtPath<Mesh>(Folder+label+".asset"):null;
    if(m)m.Clear(false);
    else m=new Mesh{name=label};
    return m;
   }
   static Mesh Save158(Mesh mesh){
+   if(workshop169)return Store169(mesh);
    if(!EditorUtility.IsPersistent(mesh))AssetDatabase.CreateAsset(mesh,Folder+mesh.name+".asset");
    EditorUtility.SetDirty(mesh);
    return mesh;
