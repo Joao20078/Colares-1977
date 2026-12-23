@@ -40,7 +40,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   var style=RetroPrompt143.Style(Mathf.Clamp(Screen.height/38,15,24),new Color(.95f,.9f,.78f));
   style.alignment=TextAnchor.MiddleCenter;
   string caption=u<.23f?Lex.Key("Cinematic.0"):u<.38f?Lex.Key("Cinematic.1"):u<.65f?"":u<.82f?Lex.Key("Cinematic.2"):Lex.Key("Cinematic.3");
-  if(caption.Length>0){
+  if(caption.Length>0&&View176.Active.subtitles){
    RetroPrompt143.Ink(new Rect(0,Screen.height*.8f,Screen.width,Screen.height*.1f),new Color(.02f,.03f,.02f,.8f));
    Lex.Label(new Rect(8,Screen.height*.8f,Screen.width-16,Screen.height*.1f),caption,style);
   }
@@ -632,7 +632,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   bool arriving=sequence==0&&!prologue&&beat==2;
   float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;
   float bars=bar*(1-handoff);
-  Ink(0,0,w,bars,black);Ink(0,h-bars,w,bars,black);
+  Ink(0,0,w,bars,black);Ink(0,h-bars,w,bars,new Color(0,0,0,View176.Active.subtitleBg));
   var old=GUI.color;
   if(prologue){
    float u=Mathf.Clamp01(prologueTime/IntroSeconds);
@@ -649,7 +649,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  notice.alignment=TextAnchor.MiddleLeft;notice.wordWrap=true;
  Ink(.067f*w,.663f*h,.86f*w,.172f*h,new Color(.01f,.019f,.016f,.79f));
  Lex.Label(new Rect(.082f*w,.669f*h,.82f*w,.16f*h),Lex.Key("Menu.inspired"),notice);
-   Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
+   if(View176.Active.subtitles)Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
    Lex.Label(new Rect(.042f*w,0,.71f*w,bar),Lex.Key("Cinematic.49"),detail);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(sequence==8&&beat==24&&elapsed>=DeskAt){
@@ -688,7 +688,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   Lex.Label(new Rect(x,y+.073f*h,w*.745f,h*.117f),title,heading);
  }
    GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12))*(1-handoff));
-   if(beat>=0)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
+   if(beat>=0&&View176.Active.subtitles)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
    if(!arriving)Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
   }
   GUI.color=old;

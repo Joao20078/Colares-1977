@@ -17,7 +17,7 @@ public sealed class Locations1213:MonoBehaviour {
  int Completed()=> (Campaign163.GetInt("Colares.Abandoned1192",0)&7)|((Campaign163.GetInt("Colares.Forest1174",0)&1)<<3);
  void Close(){IsOpen=false;ClosedFrame=Time.frameCount;}
  void OnDisable(){if(IsOpen)Close();}
- void Update(){if(!player)return;if(IsOpen){if(Time.timeScale<=0||(Tap(Cmd.Map)||Tap(Cmd.Close)))Close();return;}if(InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;if(Tap(Cmd.Map)){IsOpen=true;return;}int complete=Completed();for(int i=0;i<4;i++){if(!Available(i))continue;if((complete&(1<<i))!=0&&(previous&(1<<i))==0){notice=Names[i]+Lex.Key("Locations.12");until=Time.unscaledTime+3;}if(Vector3.Distance(player.transform.position,Centers[i])<12&&(seen&(1<<i))==0){seen|=1<<i;Campaign163.SetInt("Colares.Locations1213",seen);PlayerPrefs.Save();notice=Names[i]+Lex.Key("Locations.13");until=Time.unscaledTime+3;}}previous=complete;}
+ void Update(){if(!player)return;if(IsOpen){NavigateChart();if(Time.timeScale<=0||(Tap(Cmd.Map)||Tap(Cmd.Close)))Close();return;}if(InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;if(Tap(Cmd.Map)){ResetChart();IsOpen=true;return;}int complete=Completed();for(int i=0;i<4;i++){if(!Available(i))continue;if((complete&(1<<i))!=0&&(previous&(1<<i))==0){notice=Names[i]+Lex.Key("Locations.12");until=Time.unscaledTime+3;}if(Vector3.Distance(player.transform.position,Centers[i])<12&&(seen&(1<<i))==0){seen|=1<<i;Campaign163.SetInt("Colares.Locations1213",seen);PlayerPrefs.Save();notice=Names[i]+Lex.Key("Locations.13");until=Time.unscaledTime+3;}}previous=complete;}
  internal void RestoreVisits(){ResetVisits();seen=Campaign163.GetInt("Colares.Locations1213");previous=Completed();}
  internal void ResetVisits(){seen=previous=0;until=0;}
  void OnGUI(){
@@ -36,120 +36,127 @@ public sealed class Locations1213:MonoBehaviour {
  internal static string District(Vector3 p){
   return Lex.Key(Campaign163.Region(p));
  }
+ float enlargement=1;
+ Vector2 pan;
+ static Vector2 Grid(Vector3 world)=>new(539+world.x*(world.x<0?4.5f:3.8f),664-world.z*2.15f);
+ internal void ResetChart(){pan=Vector2.zero;enlargement=1;entries=false;}
+ void Magnify(float next,Vector2 pivot){
+  var center=new Vector2(800,460);
+  next=Mathf.Clamp(next,1,3);
+  pan=pivot-center-(pivot-center-pan)*(next/enlargement);
+  enlargement=next;LimitPan();
+ }
+ void LimitPan(){
+  pan.x=Mathf.Clamp(pan.x,-800*(enlargement-1),800*(enlargement-1));
+  pan.y=Mathf.Clamp(pan.y,-460*(enlargement-1),460*(enlargement-1));
+ }
+ internal void NavigateChart(){
+  if(Tap(Cmd.Tune))entries=!entries;
+  if(Tap(Cmd.Use)){
+   if(enlargement>2.5f)ResetChart();
+   else{
+    enlargement+=1;
+    pan=(new Vector2(800,460)-Grid(player.transform.position))*enlargement;LimitPan();
+   }
+  }
+  Vector2 axis=Movement;
+  if(axis.sqrMagnitude<.01f)axis=new Vector2((Held(Cmd.Next)?1:0)-(Held(Cmd.Previous)?1:0),(Held(Cmd.Up)?1:0)-(Held(Cmd.Down)?1:0));
+  pan+=new Vector2(-axis.x,axis.y)*Time.unscaledDeltaTime*653;
+  LimitPan();
+ }
  internal void DrawMap(){
   int depth=GUI.depth;GUI.depth=-8100;
-  var matrix=GUI.matrix;
-  float scale=Mathf.Min(1.35f,Mathf.Min(Screen.width/1120f,Screen.height/602f));
-  GUI.matrix=Matrix4x4.Translate(new Vector3(Mathf.Floor((Screen.width-1120*scale)/2),Mathf.Floor((Screen.height-602*scale)/2),0));
-  Color ink=new(.125f,.145f,.092f),rust=new(.476f,.168f,.084f),water=new(.209f,.397f,.408f);
-  void Box(float x,float y,float w,float h,Color color)=>RetroPrompt143.Ink(new Rect(Mathf.Round(x*scale),Mathf.Round(y*scale),Mathf.Max(1,w*scale),Mathf.Max(1,h*scale)),color);
-  void Text(float x,float y,float w,float h,string name,int pt,Color color,bool bold=false){
-   var type=new GUIStyle(Lex.Style(GUI.skin.label)){alignment=TextAnchor.MiddleLeft,wordWrap=true,
-    fontSize=Mathf.Max(11,Mathf.RoundToInt(scale*TextPt(pt))),fontStyle=bold?FontStyle.Bold:FontStyle.Normal};
-   type.normal.textColor=type.hover.textColor=color;
-   while(type.fontSize>11&&type.CalcHeight(Lex.Content(name),w*scale)>h*scale)type.fontSize--;
-   Lex.Label(new(Mathf.Round(x*scale),Mathf.Round(y*scale),w*scale,h*scale),name,type);
+  float scale=Mathf.Min((Screen.width-30)/1600f,(Screen.height-32)/920f);
+  Rect paper=new((Screen.width-1600*scale)/2,(Screen.height-920*scale)/2,1600*scale,920*scale);
+  var ink=Folio176.Coal;var rust=new Color(.51f,.13f,.071f);
+  Rect R(float x,float y,float w,float h)=>new(x*scale,y*scale,w*scale,h*scale);
+  void Box(float x,float y,float w,float h,Color c)=>RetroPrompt143.Ink(R(x,y,w,h),c);
+  void Text(float x,float y,float w,float h,string label,int size,bool middle=false){
+   var pen=new GUIStyle(GUI.skin.label){alignment=middle?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,
+    font=Folio176.Type,fontSize=Mathf.Max(12,TextPt(Mathf.RoundToInt(size*scale))),fontStyle=FontStyle.Bold,wordWrap=true};
+   pen.normal.textColor=pen.hover.textColor=ink;
+   var content=Lex.Content(label);
+   while(pen.fontSize>11&&pen.CalcHeight(content,w*scale)>h*scale)pen.fontSize--;
+   GUI.Label(R(x,y,w,h),content,pen);
   }
-  void Stroke(Vector2 a,Vector2 b,float size,Color color){
-   var m=GUI.matrix;
-   GUI.matrix=m*Matrix4x4.TRS(a*scale,Quaternion.Euler(0,0,Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg),Vector3.one);
-   Box(0,-size*.5f,(b-a).magnitude+.66f,size,color);GUI.matrix=m;
+  void Paper(float x,float y,float w,float h){
+   Box(x+3,y+4,w,h,new Color(.068f,.043f,.017f,.59f));
+   Folio176.Paper(R(x,y,w,h));
   }
-  Box(-400,-400,2000,1400,new Color(.014f,.025f,.021f,.73f));
-  Box(13,12,1094,578,new Color(.079f,.162f,.139f));
-  Box(21,21,1078,560,new Color(.885f,.815f,.669f));
-  if(Press170.Library)for(int i=0;i<2;i++)GUI.DrawTexture(new Rect((22+i*538)*scale,21*scale,538*scale,558*scale),Press170.Library.page);
-  Box(558,21,4,558,new Color(.371f,.236f,.139f,.51f));
-  Text(45,31,487,51,Lex.Key("Locations.14"),20,ink,true);Box(48,86,487,2,rust);
-  for(int j=0;j<17;j++)Box(46,111+24*j,490,1,new Color(.2f,.22f,.17f,.124f));
-  // Compress the upper road so the three lots past the chapel stay inside the paper.
-  Vector2 Point(Vector3 p)=>new(204+p.x*1.3f,p.z<=70?398-p.z*1.45f:296.5f-(p.z-70)*.884f);
-  Vector2 River(int j)=>new(83+11*Mathf.Sin(j*.391f)+.056f*j,98+10*j);
-  for(int j=0;j<42;j++){
-   Stroke(River(j),River(j+1),27,water);
-   if(j%3==0)Stroke(River(j)+Vector2.right*5,River(j+1)+Vector2.right*5,1,new Color(.686f,.759f,.712f));
+  RetroPrompt143.Ink(new Rect(0,0,Screen.width,Screen.height),new(.023f,.018f,.013f,.86f));
+  GUI.BeginGroup(paper);
+  var e=Event.current;
+  if(e.type==EventType.ScrollWheel){Magnify(enlargement-e.delta.y*.14f,e.mousePosition/scale);e.Use();}
+  if(e.type==EventType.MouseDrag&&e.button==0){pan+=e.delta/scale;LimitPan();e.Use();}
+  Vector2 P(Vector3 p)=>(Grid(p)-new Vector2(800,460))*enlargement+new Vector2(800,460)+pan;
+  Vector2 top=P(Vector3.zero)-new Vector2(539,664)*enlargement;
+  if(Folio176.Map)GUI.DrawTexture(R(top.x,top.y,1600*enlargement,920*enlargement),Folio176.Map);
+  void Tag(Vector3 world,string label,float dx,float dy,float w=170){
+   Vector2 p=P(world);if(p.x<0||p.x>1600||p.y<0||p.y>920)return;
+   float x=Mathf.Clamp(p.x+dx,12,1584-w),y=Mathf.Clamp(p.y+dy,10,855);
+   Paper(x,y,w,47);Text(x+6,y,w-12,46,label,25,true);
   }
-  void Trail(Vector2 a,Vector2 b){
-   Stroke(a,b,6,new Color(.545f,.313f,.171f,.55f));Stroke(a,b,2,ink);
+  Tag(new(-60,0,-32),Lex.Key("Locations.16"),-147,-42,122);
+  Tag(new(0,0,-47),Lex.T("Chart.village"),79,0,129);
+  Tag(new(0,0,183),Lex.Key("Locations.1"),-222,-66,196);
+  Tag(new(0,0,112),Lex.T("Desk.store"),94,-32,243);
+  Tag(new(154,0,0),Lex.T("Chart.woods"),-105,-97,203);
+  Tag(new(24,0,265),Lex.Key("Locations.18"),44,-6,261);
+  int done=Completed();
+  for(int i=0;i<4;i++)if(Available(i)&&((done|seen)&(1<<i))!=0){
+   var p=P(Centers[i]);
+   Box(p.x-8,p.y-8,16,16,(done&(1<<i))!=0?Folio176.Olive:rust);
   }
-  Trail(new(84,447),new(203,447));Trail(new(204,500),new(204,211));
-  foreach(int side in new[]{-1,1}){
-   Vector2 bend=new(204+side*17,200);
-   Trail(new(204,211),bend);Trail(bend,new(204,184));
-   for(int row=0;row<4;row++){
-    float y=216+9*row,x=204+side*18;
-    Stroke(new(204,y),new(x,y),1,ink);
-    Box(x-3,y-1,6,4,ink);
-    Stroke(new(x-4,y),new(x,y-4),1,ink);Stroke(new(x,y-4),new(x+4,y),1,ink);
-   }
+  if(story)for(int i=0;i<story.Length;i++)if(story.Has(i)&&story.Item(i)){
+   var p=P(story.Item(i).position);Box(p.x-7,p.y-7,14,14,ink);Box(p.x-4,p.y-4,8,8,Folio176.Tea);
   }
-  Trail(new(204,184),new(204,116));
-  Trail(new(204,398),new(391,398));Trail(new(391,398),new(457,386));Trail(new(457,386),new(513,353));
-  void House(float x,float y,bool shop=false){
-   var color=shop?rust:ink;
-   Box(x-6,y-2,12,8,color);
-   Stroke(new(x-8,y-1),new(x,y-8),2,color);Stroke(new(x,y-8),new(x+8,y-1),2,color);
-   Box(x-1,y+1,3,5,new Color(.87f,.789f,.616f));
-  }
-  for(int i=0;i<7;i++){
-   House(185,494-15*i);
-   if(i!=2)House(222,494-15*i);
-  }
-  House(223,465,true);House(221,256,true);
-  Box(183,248,5,17,rust);Box(177,254,17,5,rust);
-  House(204,198,true);Box(202,177,4,13,rust);Box(198,181,12,3,rust);
-  foreach(var house in Parish171.Centers){
-   var p=Point(house);
-   Trail(new(204,p.y+6),p);House(p.x,p.y);
-  }
-  Text(273,116,244,40,Lex.Key("Locations.18"),16,ink,true);
-  Text(273,169,244,40,Lex.Key("FieldArchive.3"),15,rust,true);
-  Text(273,231,251,48,Lex.Key("Desk.clinic")+"   /   "+Lex.Key("Desk.store"),16,rust);
-  Text(273,284,243,39,Lex.Key("FieldArchive.1"),15,ink,true);
-  Text(239,453,259,33,Lex.Key("Desk.store"),16,rust);
-  Text(240,483,276,42,Lex.Key("Locations.15"),16,ink,true);
-  Text(102,409,77,33,Lex.Key("Locations.16"),16,rust,true);
-  Text(115,107,67,42,Lex.Key("Locations.19"),18,ink,true);
-  for(int i=0;i<10;i++){
-   float x=241+i*26,y=337-i*1.86f+Mathf.Sin(i*4.3f)*7;
-   Stroke(new(x+3,y),new(x,y+21),2,ink);
-   for(int side=-1;side<=1;side+=2){
-    Stroke(new(x+3,y),new(x+3+side*6,y-4),2,ink);
-    Stroke(new(x+3+side*6,y-4),new(x+3+side*11,y-1),2,ink);
-    Stroke(new(x+3,y),new(x+3+side*9,y+6),2,ink);
-   }
-  }
-  int done=Completed(),line=0;
-  int lead=story&&Objectives1201.Pinned?story.Destination():-1;
-  Text(588,31,472,49,Lex.Key("Notebook.22"),20,ink,true);Box(589,86,477,2,rust);
+  int lead=story&&(View176.Active.goals||Objectives1201.Pinned)?story.Destination():-1;
   if(lead>=0&&story.Item(lead)){
-   var pos=Point(story.Item(lead).position);
-   Vector2 Ring(int i){
-    float a=i*.282f;
-    return pos+new Vector2(Mathf.Cos(a)*21,Mathf.Sin(a)*14)*(1+.074f*Mathf.Cos(a*3));
+   var p=P(story.Item(lead).position);
+   for(int i=0;i<53;i++){
+    float a=i*.12f;Box(p.x+24*Mathf.Cos(a)-2,p.y+19*Mathf.Sin(a)-2,5,5,rust);
    }
-   for(int i=0;i<24;i++)Stroke(Ring(i),Ring(i+1),2,rust);
-   Text(588,91,471,44,story.Title(lead),16,rust,true);
   }
-  for(int i=0;i<4;i++){
-   if(!Available(i)||((done|seen)&(1<<i))==0)continue;
-   var pos=Point(Centers[i]);
-   bool collected=(done&(1<<i))!=0;
-   string id=(i+1).ToString("00");
-   if(i<3)Stroke(new(204,pos.y),pos,1,ink);
-   Box(pos.x-12,pos.y-12,26,24,collected?water:rust);
-   Text(pos.x-9,pos.y-12,23,24,id,13,Color.white,true);
-   float y=139+line++*96;
-   Text(588,y,469,31,id+"   "+Names[i],16,rust,true);
-   string state=Lex.Key(collected?"Locations.20":"Locations.21");
-   Text(588,y+28,472,66,state+"   •   "+(collected?Findings[i]:Tasks[i]),15,ink);
+  void Arrow(Vector2 p,float yaw,Color c){
+   var saved=GUI.matrix;GUIUtility.RotateAroundPivot(yaw,p*scale);
+   for(int k=-1;k<=1;k+=2)for(int j=0;j<14;j++)
+    Box(p.x+j*k-2,p.y-17+j*2,5,23-j*1.25f,c);
+   GUI.matrix=saved;
   }
-  if(line==0){
-   Text(588,149,458,82,Lex.T("Desk.sketch"),18,ink);
-   if(story)Text(588,246,458,130,story.Reflection(),16,rust);
+  Paper(24,25,453,117);
+  Text(50,30,408,54,Lex.T("Chart.title"),39);Box(50,87,389,2,ink);
+  Text(51,88,401,44,"Colares, Pará  —  1977",24);
+  Paper(1494,27,77,125);Text(1494,29,77,49,"N",34,true);Arrow(new(1532,101),0,ink);
+  Paper(1238,501,330,376);Text(1260,516,286,46,Lex.T("Chart.legend"),29);Box(1258,566,286,2,ink);
+  for(int i=0;i<6;i++){
+   float y=595+i*46;
+   Text(1314,y-21,231,44,Lex.T("Chart."+(i switch{0=>"you",1=>"trail",2=>"house",3=>"river",4=>"target",_=>"found"})),22);
+   if(i==0)Arrow(new(1282,y),0,rust);
+   if(i==1)for(int k=0;k<4;k++)Box(1265+10*k,y,6,3,ink);
+   if(i==2){Box(1265,y-11,35,21,Folio176.Wood);Box(1277,y-5,10,16,Folio176.Tea);}
+   if(i==3)for(int k=0;k<16;k++)Box(1264+2*k,y+4*Mathf.Cos(k*.62f),4,4,new(.19f,.32f,.33f));
+   if(i==4)for(int k=0;k<25;k++)Box(1281+15*Mathf.Cos(k*.26f),y+11*Mathf.Sin(k*.26f),4,4,rust);
+   if(i==5){Box(1275,y-6,14,14,ink);Box(1278,y-3,8,8,Folio176.Tea);}
   }
-  Text(45,528,478,48,Label(Cmd.Map)+Lex.Key("Locations.23"),14,ink);
-  GUI.matrix=matrix;GUI.depth=depth;
+  Paper(28,856,860,53);
+  Text(43,856,828,51,Label(Cmd.Map)+"  /  "+Label(Cmd.Close)+"    ·    "+Label(Cmd.Use)+"   "+Lex.T("Chart.zoom")+"  "+Mathf.RoundToInt(enlargement*100)+"%    ·    "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right),22);
+  if(lead>=0){Paper(935,27,503,70);Text(950,31,470,61,Lex.T("Chart.target")+"   ·   "+story.Title(lead),22);}
+  // Keep the original findings and tasks available beneath the key on demand.
+  if((done|seen)!=0){
+   Paper(923,856,292,53);Text(936,856,267,51,Label(Cmd.Tune)+"   "+Lex.Key("Notebook.18"),21);
+   if(entries){
+    Paper(623,161,575,654);int row=0;
+    for(int i=0;i<4;i++)if(Available(i)&&((done|seen)&(1<<i))!=0){
+     bool found=(done&(1<<i))!=0;float y=184+row++*149;
+     Text(653,y,516,46,Names[i],25);
+     Text(653,y+47,516,97,Lex.Key(found?"Locations.20":"Locations.21")+"   ·   "+(found?Findings[i]:Tasks[i]),20);
+    }
+   }
+  }
+  var at=P(player.transform.position);var f=player.transform.forward;
+  Arrow(at,Mathf.Atan2(f.x*(player.transform.position.x<0?4.5f:3.8f),f.z*2.15f)*Mathf.Rad2Deg,rust);
+  GUI.EndGroup();GUI.depth=depth;
  }
+ bool entries;
 }
 }

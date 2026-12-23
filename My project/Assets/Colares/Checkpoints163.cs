@@ -76,6 +76,79 @@ namespace Colares {
    FindAnyObjectByType<Television106>()?.RestoreSets(items);
    Physics.SyncTransforms();
   }
+  // Save artwork is optional and completely separate from the JSON and backup.
+  // A slot id and exact timestamp prevent a recovered save showing a later image.
+  readonly Texture2D[] negatives=new Texture2D[3];
+  readonly string[] stamps=new string[3];
+  Texture2D pausedScene;
+  static string Stamp(Data data)=>data.id+"|"+data.utc;
+  static string Contact(int i)=>Campaign163.FileFor(i)+".preview";
+  void DropAlbum(){
+   if(pausedScene)Destroy(pausedScene);
+   foreach(var t in negatives)if(t)Destroy(t);
+  }
+  void ReadContacts(){
+   for(int i=0;i<3;i++){
+    var data=Campaign163.Slot(i);
+    string stamp=data==null?null:Stamp(data);
+    if(stamps[i]==stamp)continue;
+    stamps[i]=stamp;
+    if(negatives[i])Destroy(negatives[i]);
+    negatives[i]=null;
+    if(stamp==null||!System.IO.File.Exists(Contact(i)))continue;
+    try{
+     using var input=new System.IO.BinaryReader(System.IO.File.OpenRead(Contact(i)));
+     if(input.BaseStream.Length>524288||input.ReadString()!=stamp)continue;
+     var image=new Texture2D(2,2,TextureFormat.RGB24,false);
+     negatives[i]=image;
+     if(!image.LoadImage(input.ReadBytes((int)(input.BaseStream.Length-input.BaseStream.Position)),true)){
+      Destroy(image);negatives[i]=null;
+     }
+    }catch(System.Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
+   }
+  }
+  bool PrintView(bool atFrameEnd=false){
+   if(!gameplay||!gameplay.isActiveAndEnabled)return false;
+   var frame=gameplay.targetTexture;
+   if(frame&&!frame.IsCreated())return false;
+   if(!frame&&paused)return false;
+   var saved=RenderTexture.active;
+   var small=RenderTexture.GetTemporary(288,162,0);
+   try{
+    if(!frame){
+     // Native mode has no intermediate render texture. Read only on an
+     // end-of-frame save, never from the back buffer in Update.
+     if(!atFrameEnd)return false;
+     var display=RenderTexture.GetTemporary(Screen.width,Screen.height,0);
+     try{ScreenCapture.CaptureScreenshotIntoRenderTexture(display);Graphics.Blit(display,small);}
+     finally{RenderTexture.ReleaseTemporary(display);}
+    }else Graphics.Blit(frame,small);
+    RenderTexture.active=small;
+    if(!pausedScene)pausedScene=new Texture2D(288,162,TextureFormat.RGB24,false);
+    pausedScene.ReadPixels(new Rect(0,0,288,162),0,0,false);pausedScene.Apply(false);return true;
+   }finally{RenderTexture.active=saved;RenderTexture.ReleaseTemporary(small);}
+  }
+  bool hasPrint;
+  System.Collections.IEnumerator ExposeContact(int index,string expected){
+   // The first valid checkpoint can precede the first rendered gameplay frame.
+   yield return new WaitForEndOfFrame();
+   var record=Campaign163.Slot(index);
+   if(!paused&&record!=null&&Stamp(record)==expected&&Safe())SaveContact(index);
+  }
+  void SaveContact(int index){
+   try{
+    var record=Campaign163.Slot(index);
+    if(record==null||!(paused?hasPrint:PrintView(true)))return;
+    string file=Contact(index);
+    var bytes=pausedScene.EncodeToJPG(87);
+    using(var output=new System.IO.BinaryWriter(System.IO.File.Create(file+".tmp"))){
+     output.Write(Stamp(record));output.Write(bytes);
+    }
+    if(System.IO.File.Exists(file))System.IO.File.Replace(file+".tmp",file,null);
+    else System.IO.File.Move(file+".tmp",file);
+    stamps[index]=null;
+   }catch(System.Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
+  }
   void RestoreSlot(bool fresh){
    Resolve();
    var data=fresh?null:Campaign163.Slot(chosen);
@@ -124,6 +197,8 @@ namespace Colares {
   bool WriteSlot(int index,bool automatic){
    if(!Safe()){if(!automatic)Notice("unsafe");return false;}
    if(!Campaign163.Store(index,investigation,Capture)){Notice("failed");return false;}
+   if(paused)SaveContact(index);
+   else StartCoroutine(ExposeContact(index,Stamp(Campaign163.Slot(index))));
    if(automatic){
     if(toastUntil<=Time.unscaledTime)Notice("auto",1.35f);
    }else{saveUntil=Time.unscaledTime+2.5f;toastUntil=0;}
@@ -155,6 +230,7 @@ namespace Colares {
    GUI.depth=before;
   }
   void ChooseSlot(int action){
+   ReadContacts();
    if(page==2&&(action==3&&!Safe()||hands&&hands.Carrying||album&&album.Capturing)){Notice("unsafe");return;}
    toastUntil=0;slotAction=action;returnPage=page;editedBack=selection;
    int row=Campaign163.Latest;
@@ -175,9 +251,39 @@ namespace Colares {
    else Begin(1);
   }
   void ManualSave(){if(WriteSlot(chosen,false))Go(2,2);}
+  // Browsing past chapters never changes the save or seeks the campaign clock.
+  int recap=-1;
+  int Reached=>selection>=0&&selection<3?Campaign163.Slot(selection)?.chapter??0:0;
+  void Review(int chapter){
+   if(chapter>=Reached)return;
+   recap=chapter;
+   AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Interface,default,.21f);
+  }
+  void RecapPanel(float x,float y,float w,float h){
+   Paint(new(x,y,w,h),coal);Edge(new(x+7,y+7,w-14,h-14),Folio176.Amber);
+   Type(new(x+34,y+16,w-72,53),M("journal"),30,cream,Left,true);
+   float line=(h-144)/8,left=w*.405f;
+   for(int i=0;i<8;i++){
+    var r=new Rect(x+33,y+76+i*line,left-36,line-3);
+    bool open=i<Reached;
+    Paint(r,i==recap?lit:dim);
+    Type(new(r.x+11,r.y,35,r.height),(i+1).ToString("00"),17,i==recap?gold:ash);
+    Type(new(r.x+52,r.y,r.width-61,r.height),open?Narrative121.Chapters[i]:"—",19,open?cream:ash);
+    if(open)Hit(r,i,7);
+   }
+   var paper=new Rect(x+left+23,y+74,w-left-57,h-143);
+   Paint(paper,Color.white,Folio176.Page);
+   Type(new(paper.x+25,paper.y+18,paper.width-55,51),Lex.T("Narrative.55")+(recap+1).ToString("00"),23,Folio176.Wood,Left,true);
+   Paint(new(paper.x+25,paper.y+75,paper.width-50,2),Folio176.Olive);
+   Type(new(paper.x+25,paper.y+86,paper.width-50,paper.height-106),Lex.Show(Narrative121.Reflections[recap])+"\n\n"+Lex.Show(Narrative121.Questions[recap]),21,Folio176.Coal,TextAnchor.UpperLeft);
+   var back=new Rect(x+w-211,y+h-58,178,39);
+   Edge(back,ash);Type(back,M("back"),19,cream,Middle);Hit(back,-1,7);
+  }
   void SlotsPanel(){
    float w=Mathf.Min(1030,width*.86f),h=Mathf.Min(614,height*.91f),x=(width-w)/2,y=(height-h)/2;
-   Paint(new(x,y,w,h),coal);
+   if(recap>=0&&recap<Reached){RecapPanel(x,y,w,h);return;}
+   Paint(new(x,y,w,h),coal);Edge(new(x+7,y+7,w-14,h-14),Folio176.Amber);
+   Paint(new(x+30,y+64,w-60,1),Folio176.Tea);
    Type(new(x+32,y+8,w*.59f,63),M(slotAction==1?"new":slotAction==2?"load":"save"),30,cream,Left,true);
    Type(new(x+w*.64f,y+8,w*.32f,63),S("campaigns"),18,gold,Right);
    float step=(h-157)/3;
@@ -185,13 +291,20 @@ namespace Colares {
     var d=Campaign163.Slot(i);
     var box=new Rect(x+29,y+73+i*step,w-58,step-9);
     bool hot=i==selection;
-    Paint(box,hot?lit:dim);Hit(box,i);
+    Paint(box,hot?new Color(.247f,.18f,.109f,.97f):dim);Hit(box,i);
     if(hot)Paint(new(box.x,box.y,4,box.height),gold);
     float col=box.x+100,line=box.height*.5f;
     Type(new(box.x+6,box.y,84,box.height),(i+1).ToString("00"),33,hot?gold:ash,Middle,true,0);
     if(d==null){
      Type(new(col,box.y,box.width-145,box.height),S(Campaign163.Protected(i)?"future":Campaign163.Damaged(i)?"damaged":"empty"),21,ash);
      continue;
+    }
+    if(negatives[i]){
+     float thumb=Mathf.Min(box.width*.195f,(box.height-24)*16/9);
+     float ht=thumb*9/16;
+     var frame=new Rect(col,box.center.y-ht/2,thumb,ht);
+     Paint(new(frame.x-4,frame.y-4,frame.width+8,frame.height+8),Folio176.Tea);
+     Paint(frame,Color.white,negatives[i]);col+=thumb+22;
     }
     string chapter=d.chapter+"    /    "+(d.completed?S("end"):Lex.Show(Narrative121.Chapters[d.chapter-1]));
     string place=Lex.T(d.location);
@@ -200,7 +313,7 @@ namespace Colares {
     string duration=$"{(long)(d.seconds/3600):00}:{(int)(d.seconds/60%60):00}:{(int)(d.seconds%60):00}";
     if(Campaign163.Recovered(i))place+="   •   "+S("recovered");
     if(i==Campaign163.Active)chapter+="   •   "+S("active");
-    float content=box.width-130;
+    float content=box.xMax-col-25;
     Type(new(col,box.y+7,content*.69f,line-6),chapter,23,hot?gold:cream,Left,true);
     Type(new(col,box.y+line,content*.69f,line-7),place,17,ash);
     Type(new(col+.69f*content,box.y+5,content*.31f,line-5),date,16,ash,Right);
@@ -208,7 +321,12 @@ namespace Colares {
     Paint(new(col,box.yMax-5,content,2),lit);
     Paint(new(col,box.yMax-5,content*d.evidence.Length/16f,2),gold);
    }
-   Type(new(x+33,y+h-69,w*.635f,44),Time.unscaledTime<toastUntil?S(toast):S("legend"),16,ash);
+   Type(new(x+33,y+h-69,w*.32f,44),Time.unscaledTime<toastUntil?S(toast):S("legend"),16,ash);
+   if(Reached>0){
+    var read=new Rect(x+w*.365f,y+h-69,w*.335f,44);
+    Edge(read,ash);Type(read,Controls159.Label(Cmd.Book)+"    "+M("journal"),18,cream,Middle);
+    Hit(read,Reached-1,7);
+   }
    Action(new(x+w-240,y+h-69,209,44),M("back"),3);
   }
  }

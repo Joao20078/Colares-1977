@@ -1,0 +1,205 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem;
+using K=UnityEngine.InputSystem.Key;
+
+namespace Colares.EditorTools {
+ public static partial class DayCheck159 {
+  static string InterfaceFolder=>"QA/Screenshots/Remastered/"+(Arg("-scout176")?"Scout/":Arg("-old176")?"Before/":Arg("-draft176")?"Draft/":Arg("-proof176")?"Proof/":"After/");
+  static IEnumerator Interface176(Menu16 menu){
+   Assert(ControlsSession&&Application.productName=="ControlsQA159","Perfil isolado");
+   Campaign163.TestRoot=Path.GetFullPath("QA/SlotTests/"+System.Guid.NewGuid().ToString("N"));
+   Campaign163.Scan();Lex.Select(0,true);
+   Time.captureDeltaTime=1f/30;
+   if(Read<bool>(menu,"splash"))yield return K.Space;
+   if(Read<int>(menu,"page")==6)yield return K.Enter;
+   if(Arg("-scout176")){
+    yield return 23;
+    var camera=Read<Camera>(menu,"backdrop");
+    var options=new (Vector3 at,Vector3 point)[]{
+     (new(-77,2.6f,-40),new(-57,2,-30)),(new(-74,2.2f,-23),new(-60,1.8f,-34)),
+     (new(-69,1.7f,-41),new(-55,1.5f,-30)),(new(-67,1.6f,-39),new(-55,1.6f,-29)),
+     (new(-62,1.78f,-32),new(-43,1.84f,-31)),(new(-55,1.83f,-33),new(-47,1.75f,-20)),
+     (new(-52,1.57f,-44),new(-51,2,-21)),(new(-50,1.76f,-17),new(-52,1.8f,-34)),
+     (new(-45,1.65f,-36),new(-54,1.46f,-30)),(new(-48,1.9f,-33),new(-43,1.6f,-16)),
+     (new(-63,4.7f,-53),new(-47,1.3f,-19)),(new(-52,1.93f,-27),new(-65,1.39f,-31))};
+    int ix=0;
+    foreach(var item in options){
+     void Pose(Camera c){if(c==camera){c.transform.position=item.at;c.transform.LookAt(item.point);}}
+     void Bind(UnityEngine.Rendering.ScriptableRenderContext context,Camera c)=>Pose(c);
+     UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering+=Bind;
+     try{yield return 8;Frame("porto-"+ix++);yield return 4;}
+     finally{UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering-=Bind;}
+    }
+    foreach(Transform home in GameObject.Find("Village homes").transform)Debug.Log($"RC176 casa {home.name} {home.position:F2}");
+    foreach(var c in Parish171.Centers)Debug.Log($"RC176 ramal {c:F2}");
+    yield break;
+   }
+   yield return 65;Frame("inicio");yield return 5;
+   if(!Arg("-old176")){
+    for(int lang=1;lang<10;lang++){
+     Lex.Select(lang);yield return 3;InspectType(menu,Lex.Codes[lang]);
+     if(lang==4||lang>=7){Frame("inicio-"+Lex.Codes[lang]);yield return 4;}
+    }
+    Lex.Select(0,true);
+   }
+   yield return K.DownArrow;yield return K.DownArrow;yield return K.Enter;yield return 16;
+   Assert(Read<int>(menu,"page")==3,"Configurações");
+   for(int i=0;i<6;i++){
+    Assert(Read<int>(menu,"tab")==i,"Categoria "+i);
+    Frame(category[i]);yield return 5;
+    if(!Arg("-old176")){
+     for(int j=0;j<10;j++){
+      Lex.Select(j);Controls159.Accessibility(1.4f,false);yield return 3;
+      InspectType(menu,category[i]+"/"+Lex.Codes[j]);
+     }
+     Controls159.Accessibility(1,false);Lex.Select(0);yield return 4;
+    }
+    if(i<5)yield return K.RightArrow;
+   }
+   yield return K.RightArrow;yield return 7;
+   if(!Arg("-old176"))foreach(var res in new[]{new Vector2Int(1280,720),new(1920,1080),new(2560,1440),new(3840,2160),new(3440,1440)}){
+    PanelSize(menu,res.x,res.y,"config-");yield return 2;
+   }
+   if(!Arg("-old176")){
+    menu.SendMessage("VideoLeaf",1);yield return 6;Frame("video-2");yield return 5;
+    var slider=Read<System.Collections.Generic.List<(Rect,int,int)>>(menu,"targets").Single(x=>x.Item2==9&&x.Item3==2).Item1;
+    var pos=new Vector2(slider.x+slider.width*.72f,slider.center.y)*Read<float>(menu,"unit");
+    pos.y=Screen.height-pos.y;
+    float prior=Read<float>(menu,"grain");
+    for(int attempt=0;attempt<3;attempt++){
+     mouse.MakeCurrent();
+     InputSystem.QueueStateEvent(mouse,new MouseState{position=pos});yield return 2;
+     InputSystem.QueueStateEvent(mouse,new MouseState{position=pos}.WithButton(MouseButton.Left));yield return 2;
+     InputSystem.QueueStateEvent(mouse,new MouseState{position=pos});yield return 3;
+     Debug.Log($"RC176 mouse esperado={pos} obtido={Mouse.current.position.ReadValue()} grão={Read<float>(menu,"grain")}");
+     if(Mathf.Abs(Read<float>(menu,"grain")-.72f)<.03f)break;
+    }
+    Assert(Mathf.Abs(Read<float>(menu,"grain")-.72f)<.03f,"Grão por mouse");
+    yield return K.Escape;yield return 3;
+    Assert(Mathf.Abs(Read<float>(menu,"grain")-prior)<.001f,"Cancelar ajuste");
+    yield return K.Enter;yield return 9;
+    var original=Read<object>(menu,"draft");
+    yield return K.DownArrow;yield return K.DownArrow;yield return K.RightArrow;
+    typeof(Menu16).GetField("selection",Hidden).SetValue(menu,16);
+    yield return K.Enter;yield return 4;
+    Assert(Read<bool>(menu,"preview"),"Confirmação de vídeo");
+    double deadline=Read<double>(menu,"revertAt");
+    Assert(deadline-Time.realtimeSinceStartupAsDouble>11&&deadline-Time.realtimeSinceStartupAsDouble<=15,"Janela de 15 segundos");
+    Frame("reverter");yield return 5;
+    while(Time.realtimeSinceStartupAsDouble<deadline)yield return 1;
+    yield return 4;Assert(!Read<bool>(menu,"preview")&&Read<int>(menu,"confirmation")==0,"Reversão automática");
+    Debug.Log("RC176 confirmação de vídeo revertida pelo relógio");
+    var change=typeof(Menu16).GetMethod("Adjust",Hidden);
+    var eyeCamera=menu.gameplay;
+    change.Invoke(menu,new object[]{11,0,.4f});
+    change.Invoke(menu,new object[]{14,0,.75f});
+    menu.SendMessage("Accept");
+    Assert(eyeCamera,"Câmera de exploração");
+    Assert(Mathf.Abs(eyeCamera.fieldOfView-68)<.1f&&Mathf.Abs(eyeCamera.farClipPlane-235)<.1f&&PlayerPrefs.HasKey("Colares.Print176"),"Campo visual, horizonte e preferências");
+    Debug.Log("RC176 aplicação de FOV e distância");yield return 6;
+    yield return K.Enter;yield return 5;
+    typeof(Menu16).GetField("draft",Hidden).SetValue(menu,original);menu.SendMessage("Accept");yield return 4;
+    yield return K.Enter;yield return 6;
+    yield return K.RightArrow;yield return K.RightArrow;yield return K.DownArrow;yield return K.DownArrow;yield return K.DownArrow;
+    yield return K.Enter;yield return 15;
+    Assert(Read<int>(menu,"page")==5,"Página de teclas");Frame("teclas");yield return 5;
+    yield return K.Escape;
+   }
+   yield return K.Escape;yield return K.DownArrow;yield return K.Enter;yield return 65;
+   Frame("creditos");yield return 4;yield return K.Escape;yield return 6;
+   yield return K.DownArrow;yield return K.Enter;yield return 12;Frame("confirmar");yield return 4;yield return K.Escape;
+   yield return K.DownArrow;yield return K.Enter;yield return 16;
+   Frame("vazios");yield return 4;yield return K.Enter;yield return 3;Frame("carregamento");yield return 5;
+   for(int i=0;i<130&&!film.Playing;i++)yield return 1;
+   Assert(film.Playing,"Nova partida");yield return K.Space;yield return 12;
+   if(film.Playing)film.SendMessage("Finish");
+   yield return 46;eye=InteractionFocus120.View();
+   Assert(!film.Playing&&visitor.enabled&&eye,"Retorno ao jogo");
+   typeof(Cinematic15).GetField("next",Hidden).SetValue(film,9);Phenomena12.Rest(600);
+   Frame("chegada");yield return 8;yield return K.Escape;yield return 15;Frame("pausa");yield return 4;
+   yield return K.DownArrow;yield return K.Enter;yield return 14;Frame("slots");yield return 4;
+   if(!Arg("-old176")){
+    yield return K.Tab;yield return 4;yield return K.DownArrow;yield return 5;
+    Assert(Read<int>(menu,"recap")==0,"Capítulos não alcançados indisponíveis");
+    Frame("capitulos");yield return 4;yield return K.Escape;yield return 5;
+    Assert(Read<int>(menu,"page")==7&&Read<int>(menu,"recap")==-1,"Voltar ao slot");
+   }
+   yield return K.Escape;yield return 4;
+   if(!Arg("-old176")){
+    var print=Read<Texture2D[]>(menu,"negatives")[0];
+    Assert(print&&print.width==288&&print.height==162,"Miniatura carregada");
+    using(var reader=new BinaryReader(File.OpenRead(Campaign163.FileFor(0)+".preview"))){
+     reader.ReadString();
+     var sample=new Texture2D(2,2);
+     Assert(sample.LoadImage(reader.ReadBytes(524288)),"Miniatura decodificada");
+     int colors=sample.GetPixels32().Select(c=>c.g).Distinct().Count();
+     Object.Destroy(sample);
+     Debug.Log("RC176 miniatura níveis de verde "+colors);
+     Assert(colors>8,"Imagem do cenário sem variação");
+    }
+    for(int i=0;i<3;i++)yield return K.UpArrow;
+    yield return K.Enter;yield return 16;
+    Assert(Notebook107.IsOpen&&Time.timeScale==0,"Caderno durante pausa");Frame("caderno-pausa");yield return 5;
+    yield return K.Escape;yield return 5;
+    Assert(Read<int>(menu,"page")==2&&Time.timeScale==0,"Fechar caderno na pausa");
+    yield return K.DownArrow;yield return K.Enter;yield return 10;
+    Assert(Notebook107.IsOpen&&Time.timeScale==0,"Mapa durante pausa");Frame("mapa-pausa");yield return 5;
+    yield return K.Escape;yield return K.Escape;yield return 6;
+   }
+   yield return K.Escape;yield return 12;
+   Assert(Time.timeScale>0,"Retomar sem travar");
+   yield return K.P;yield return 24;Frame("visor");yield return 5;
+   InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+   InputSystem.QueueStateEvent(mouse,new MouseState());yield return 16;
+   if(PhotoArchive45.UsingCamera)yield return K.P;yield return 18;
+   var book=Object.FindAnyObjectByType<Notebook107>();
+   var story=Object.FindAnyObjectByType<Investigation11>();
+   story.RestoreMask(91);yield return 5;yield return K.Tab;yield return 15;
+   Assert(Notebook107.IsOpen,"Caderno");
+   for(int i=0;i<7;i++){
+    book.SendMessage("Section",i);yield return 13;
+    Frame("aba-"+i);yield return 5;
+    if(i==2){
+     book.SendMessage("Choose",(object)0);yield return 14;Frame("carta");yield return 5;
+     yield return K.E;yield return 7;Frame("lupa");yield return 4;
+     if(!Arg("-old176")){
+      yield return K.P;yield return 6;Frame("leitura");yield return 4;
+      Controls159.Accessibility(1.4f,false);Lex.Select(4);yield return 7;
+      Frame("caderno-de");yield return 4;Lex.Select(0);Controls159.Accessibility(1,false);yield return K.P;
+     }
+    }
+   }
+   yield return K.M;yield return 10;Frame("mapa");yield return 5;
+   if(!Arg("-old176")){
+    yield return K.E;yield return 6;Frame("mapa-zoom");yield return 4;
+    var chart=Object.FindAnyObjectByType<Locations1213>();
+    var prior=Read<Vector2>(chart,"pan");
+    KeyPress(K.D);yield return 12;KeyPress();yield return 4;
+    Assert(Read<float>(chart,"enlargement")==2&&Vector2.Distance(prior,Read<Vector2>(chart,"pan"))>3,"Zoom e navegação no mapa");
+   }
+   yield return K.Escape;yield return 4;
+   yield return K.Escape;yield return 12;
+   Assert(!Notebook107.IsOpen&&Time.timeScale>0,"Sair do mapa e do caderno");
+   var actor=Object.FindObjectsByType<VillageResident10>().First(p=>p.residentName=="Seu Bento");
+   var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+   var t=actor.transform;
+   Position(t.position+t.forward*1.79f+Vector3.up*.08f,t.position+Vector3.up*1.43f);
+   visitor.GetComponent<CharacterController>().enabled=true;Physics.SyncTransforms();yield return 5;
+   talk.SendMessage("Open",actor);
+   yield return 4;Frame("fala");yield return 3;
+   if(!Arg("-old176")){
+    yield return K.E;yield return 3;Assert(Read<bool>(talk,"printed"),"Completar fala com E");
+   }
+   yield return 52;Frame("conversa");yield return 5;
+   yield return K.E;yield return 38;Frame("escolha");yield return 6;yield return K.Escape;yield return 7;
+   var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();sky.enabled=false;
+   typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(sky,.01f);
+   Position(new(0,.07f,-74),new(-7,1.65f,-62));yield return K.F;yield return 50;Frame("noite");yield return 7;
+   Debug.Log("RC176 fim de percurso");
+  }
+ }
+}

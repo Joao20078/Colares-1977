@@ -4156,6 +4156,102 @@ MonoBehaviour:
     m_Localized: Ho cercato a tavola i volti del ritratto.
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Localized: Campo visivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: "Luminosit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: Ombre locali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: Distanza visiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: Distorsione analogica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: Voci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: Inverti asse Y del mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: Sottotitoli delle scene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: Sfondo dei sottotitoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: Avvisi obiettivi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: "Riprendi l\u2019indagine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: MAPPA DI COLARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: La tua posizione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: Sentiero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: Edificio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Fiume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Legenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Foresta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Villaggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Destinazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Ingrandisci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Lettura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: Esaminato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Resoconti recenti
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

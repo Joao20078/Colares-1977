@@ -4154,6 +4154,102 @@ MonoBehaviour:
     m_Localized: "J\u2019ai cherch\xE9 \xE0 table les visages du portrait."
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Localized: Champ de vision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: "Luminosit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: Ombres locales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: Distance de vue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: Distorsion analogique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: Voix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: Inverser la souris en Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: "Sous-titres des sc\xE8nes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: Fond des sous-titres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: "Rappels d\u2019objectifs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: "Reprendre l\u2019enqu\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: PLAN DE COLARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: Votre position
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: Sentier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: "B\xE2timent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Fleuve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: "L\xE9gende"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: "For\xEAt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Destination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Lecture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: "Examin\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: "R\xE9cits r\xE9cents"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

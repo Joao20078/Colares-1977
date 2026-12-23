@@ -4156,6 +4156,102 @@ MonoBehaviour:
     m_Localized: Procurei na mesa quem aparecia no retrato.
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Localized: "Campo de vis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: Brilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: Sombras locais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: "Dist\xE2ncia de vis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: "Distor\xE7\xE3o anal\xF3gica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: "Vocaliza\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: Inverter eixo Y do mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: Legendas das cenas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: Fundo das legendas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: "Objetivos autom\xE1ticos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: "Continuar investiga\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: MAPA DE COLARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: "Sua posi\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: Trilha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: "Constru\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Rio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Legenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Floresta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Vila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Destino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Ampliar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Leitura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: Investigado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Relatos recentes
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

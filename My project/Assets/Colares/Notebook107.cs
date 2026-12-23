@@ -19,14 +19,28 @@ public sealed class Notebook107:MonoBehaviour {
  void IndexRows(){
   rows.Clear();cursor=0;
   if(tab==2){
-   for(int i=0;i<investigation.Length;i++)if(investigation.Has(i))rows.Add(i);
+   for(int chapter=0;chapter<8;chapter++)for(int side=0;side<2;side++){
+    int id=investigation.PairMember(chapter,side);
+    if(investigation.Has(id))rows.Add(id);
+   }
    var archive=OptionalArchive68.Current;
    if(archive)for(int i=0;i<archive.documents.Length;i++)if(archive.Has(i))rows.Add(investigation.Length+i);
   }
   if(tab==0&&Narrative121.Filed)rows.Add(8);
   if(tab<2)for(int i=0;i<8;i++)if((mask&(1<<i))!=0)rows.Add(i);
  }
+ const string Marked="Colares.Read176";
+ int Chapter(int id){
+  for(int i=0;i<8;i++)if(investigation.PairMember(i,0)==id||investigation.PairMember(i,1)==id)return i+1;
+  return 0;
+ }
+ bool reading;
+ internal float PrintZoom=>zoom;
  void Choose(int id){
+  if(tab==2&&id>=0&&id<16){
+   int marked=Campaign163.GetInt(Marked);
+   if((marked&(1<<id))==0){Campaign163.SetInt(Marked,marked|(1<<id));Campaign163.Request();}
+  }
   cursor=rows.IndexOf(id);
   selected=selected==id?-1:id;
   reveal=true;Turn();
@@ -41,18 +55,20 @@ public sealed class Notebook107:MonoBehaviour {
   if(investigation&&!GetComponent<Arrival159>())gameObject.AddComponent<Arrival159>();
  }
  void Update(){
-  if(!investigation||Time.timeScale<=0||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(cinematic&&cinematic.Playing)||Inventory1202.IsOpen||Locations1213.IsOpen){Close();return;}
+  if(!investigation||Time.timeScale<=0&&!Menu16.Desk||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(cinematic&&cinematic.Playing)||Inventory1202.IsOpen||Locations1213.IsOpen){Close();return;}
   if(!open){
    if(Tap(Cmd.Book)&&!InteractionFocus120.Blocked()&&InteractionFocus120.View())Open(Narrative121.Filed?0:2);
    return;
   }
   if(entered==Time.frameCount)return;
   if(sketch){
+   if(map)map.NavigateChart();
    if(Tap(Cmd.Book)||Tap(Cmd.Map)||Tap(Cmd.Close))sketch=false;
    return;
   }
-  if(map&&Tap(Cmd.Map)){sketch=true;return;}
+  if(map&&Tap(Cmd.Map)){sketch=true;map.ResetChart();return;}
   if(Tap(Cmd.Book)||Tap(Cmd.Close)){Close();return;}
+  if(tab==2&&entry>=0&&Tap(Cmd.Camera)){reading=!reading;scroll=Vector2.zero;return;}
   if(Tap(Cmd.Tune))Rotate();
   if(tab==Field&&loose.Count>0&&Tap(Cmd.Confirm)){
    fieldIndex=(fieldIndex+1)%loose.Count;Turn();return;
@@ -65,7 +81,7 @@ public sealed class Notebook107:MonoBehaviour {
    TideCase160.Compare();scroll.y=0;return;
   }
   if(tab==Photos&&photos&&Tap(Cmd.Camera)){photos.Compare();return;}
-  if(tab==Photos&&photos&&step!=0)photos.Flip(step);
+  if(tab==Photos&&photos&&step!=0){photos.Flip(step);Turn();}
   else if((entry==8&&tab==0||selected==entry)&&((step>0&&scroll.y+.5f<copyOverflow)||(step<0&&scroll.y>0))){
    // Finish reading the long edition with the same keys used for the list.
    scroll.y=Mathf.Clamp(scroll.y+step*94,0,copyOverflow);
@@ -92,6 +108,12 @@ public sealed class Notebook107:MonoBehaviour {
   mask=0;for(int i=0;i<8;i++)if(investigation.Total>=i*2)mask|=1<<i;
   Section(section);
   Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+ }
+ internal static bool FromPause(bool showMap){
+  if(!instance||instance.open||!instance.investigation)return false;
+  instance.Open(2);instance.sketch=showMap;
+  if(showMap&&instance.map)instance.map.ResetChart();
+  return true;
  }
  int entered=-1;
  internal static bool InspectArchive(int id){
@@ -121,7 +143,7 @@ public sealed class Notebook107:MonoBehaviour {
  }
  void OnDisable(){Close();}
  static readonly Color soot=new(.112f,.124f,.101f),umber=new(.432f,.143f,.081f),
-  tea=new(.93f,.855f,.676f),pine=new(.088f,.219f,.209f),straw=new(.798f,.642f,.368f);
+  tea=new(.93f,.855f,.676f),pine=Folio176.Olive,straw=new(.798f,.642f,.368f);
  float turnAt,openAt,zoom=1,angle;
  Vector2 browse,pan;
  Locations1213 map;
@@ -138,7 +160,7 @@ public sealed class Notebook107:MonoBehaviour {
  }
  void Turn(){
   turnAt=Time.unscaledTime;
-  scroll=Vector2.zero;zoom=1;angle=0;pan=Vector2.zero;
+  reading=false;scroll=Vector2.zero;zoom=1;angle=0;pan=Vector2.zero;
   AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Interface,default,.21f);
  }
  string NameOf(int index){
@@ -149,7 +171,7 @@ public sealed class Notebook107:MonoBehaviour {
   var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;
  }
  static GUIStyle Pen(int pt,Color c,TextAnchor anchor=TextAnchor.MiddleLeft,bool strong=false){
-  var style=new GUIStyle(Lex.Style(GUI.skin.label)){
+  var style=new GUIStyle(Lex.Style(GUI.skin.label)){font=Folio176.Type,
    fontSize=pt,alignment=anchor,fontStyle=strong?FontStyle.Bold:FontStyle.Normal,
    wordWrap=true,padding=new RectOffset(1,1,1,1),margin=new RectOffset(0,0,2,4)
   };
@@ -158,11 +180,12 @@ public sealed class Notebook107:MonoBehaviour {
  }
  static bool TabButton(Rect r,string label,bool chosen=false,bool warm=false){
   bool hover=r.Contains(Event.current.mousePosition);
-  var bg=chosen?umber:hover?new Color(.186f,.302f,.246f):warm?new Color(.281f,.19f,.124f):pine;
-  Fill(new Rect(r.x+2,r.y,r.width-4,r.height),bg);
-  Fill(new Rect(r.x,r.y+3,r.width,r.height-5),bg);
-  if(chosen||hover)Fill(new Rect(r.x+6,r.yMax-4,r.width-12,1),straw);
-  var style=Pen(TextPt(15),tea,TextAnchor.MiddleCenter,true);
+  var bg=chosen?Folio176.Tea:hover?new Color(.95f,.86f,.68f):warm?new Color(.72f,.583f,.389f):new Color(.76f,.639f,.433f);
+  Fill(new Rect(r.x+1,r.y+3,r.width,r.height),new Color(.11f,.06f,.02f,.56f));
+  Fill(new Rect(r.x+3,r.y,r.width-6,r.height),bg);
+  Fill(new Rect(r.x,r.y+3,r.width,r.height-6),bg);
+  if(chosen||hover)Fill(new Rect(r.x+10,r.yMax-4,r.width-20,chosen?3:1),umber);
+  var style=Pen(TextPt(16),soot,TextAnchor.MiddleCenter,true);
   var text=Lex.Show(label);
   while(style.fontSize>11&&style.CalcHeight(new GUIContent(text),r.width-6)>r.height-4)style.fontSize--;
   GUI.Label(new Rect(r.x+3,r.y+1,r.width-6,r.height-3),text,style);
@@ -173,28 +196,16 @@ public sealed class Notebook107:MonoBehaviour {
   return TabButton(r,label,false,true);
  }
  static void Leaf(Rect r,bool left){
-  var press=Press170.Library;
-  Fill(new Rect(r.x+1,r.y+5,r.width,r.height),new Color(.44f,.286f,.175f));
-  Fill(new Rect(r.x,r.y+3,r.width,r.height),new Color(.737f,.616f,.429f));
-  if(press&&press.page)GUI.DrawTexture(r,press.page);
-  else Fill(r,tea);
-  for(float y=r.y+52;y<r.yMax-12;y+=26)Fill(new(r.x+8,y,r.width-16,1),new Color(.14f,.29f,.35f,.123f));
-  Fill(new(r.x+(left?22:25),r.y+6,1,r.height-12),new Color(.56f,.21f,.083f,.36f));
-  for(int i=0;i<12;i++)Fill(new(left?r.xMax-2*i-2:r.x+i*2,r.y,2,r.height),
-   new Color(.18f,.071f,.036f,(12-i)*.019f));
+  for(int i=4;i>0;i--)Fill(new Rect(r.x+(left?-i:i),r.y+i*1.8f,r.width,r.height),i%2==0?Folio176.Wood:Folio176.Tea);
+  Folio176.Paper(r,left);
+  for(int j=0;j<12;j++)Fill(new(left?r.xMax-3*j-3:r.x+j*3,r.y+4,3,r.height-8),
+   new Color(.18f,.071f,.036f,(12-j)*.016f));
  }
  static void Bind(float seam,float y,float h){
-  Fill(new Rect(seam-1,y,3,h),new Color(.24f,.115f,.048f));
-  int n=Mathf.Max(4,(int)(h/45));
-  for(int j=0;j<n;j++){
-   float v=y+Mathf.Round((j+.5f)*h/n);
-   foreach(int s in new[]{-1,1}){
-    Fill(new Rect(seam+s*11-4,v-4,8,9),new Color(.48f,.32f,.175f));
-    Fill(new Rect(seam+s*11-3,v-3,6,7),soot);
-   }
-   Fill(new Rect(seam-11,v-2,23,5),soot);
-   Fill(new Rect(seam-11,v-1,23,3),new Color(.614f,.411f,.197f));
-   Fill(new Rect(seam-7,v-1,14,1),tea);
+  Fill(new Rect(seam-2,y,4,h),new Color(.26f,.124f,.058f));
+  for(float v=y+12;v<y+h-7;v+=27){
+   Fill(new Rect(seam-3,v,6,4),soot);
+   Fill(new Rect(seam-1,v+1,2,16),new Color(.67f,.48f,.25f));
   }
  }
  void Index(Rect r){
@@ -202,6 +213,7 @@ public sealed class Notebook107:MonoBehaviour {
   var clip=new Rect(0,0,r.width,r.height);
   var pen=Pen(TextPt(16),soot);
   float total=0;
+  int readMask=Campaign163.GetInt(Marked);
   var spans=new float[rows.Count];
   for(int i=0;i<rows.Count;i++){
    spans[i]=Mathf.Max(37,Mathf.Ceil(pen.CalcHeight(Lex.Content(NameOf(rows[i])),r.width-57)+9));
@@ -217,10 +229,12 @@ public sealed class Notebook107:MonoBehaviour {
   for(int i=0;i<rows.Count;i++){
    var row=new Rect(0,at,r.width-7,spans[i]-2);at+=spans[i];
    var hot=i==cursor;
-   if(hot)Fill(row,pine);
+   if(hot)Fill(row,new Color(.308f,.213f,.126f,.89f));
+   if(tab==2&&rows[i]<16&&(readMask&(1<<rows[i]))==0)
+    Fill(new Rect(row.xMax-6,row.y+4,5,row.height-8),hot?straw:umber);
    else if(row.Contains(Event.current.mousePosition))Fill(row,new Color(.56f,.334f,.1f,.21f));
    Fill(new Rect(1,row.yMax,row.width-2,1),new Color(.254f,.142f,.053f,.22f));
-   GUI.Label(new Rect(6,row.y,29,row.height),(i+1).ToString("00"),Pen(TextPt(13),hot?straw:umber,TextAnchor.MiddleCenter,true));
+   GUI.Label(new Rect(6,row.y,29,row.height),(tab==2&&rows[i]<16?Chapter(rows[i]):i+1).ToString("00"),Pen(TextPt(13),hot?straw:umber,TextAnchor.MiddleCenter,true));
    Lex.Label(new Rect(43,row.y,row.width-51,row.height),NameOf(rows[i]),hot?Pen(TextPt(16),tea):pen);
    if(GUI.Button(row,GUIContent.none,GUIStyle.none)){Choose(rows[i]);GUIUtility.ExitGUI();}
   }
@@ -259,6 +273,7 @@ public sealed class Notebook107:MonoBehaviour {
   var img=new Rect(p.x-height*ratio/2,p.y-height/2,height*ratio,height);
   Fill(new(img.x+3,img.y+5,img.width,img.height),new Color(.094f,.043f,.016f,.48f));
   GUI.DrawTexture(img,art);
+  if(zoom<=1)Folio176.Pin(img);
   GUI.matrix=old;GUI.EndGroup();
   float w=(box.width-5)/2;
   if(TabButton(new(box.x,box.yMax-33,w,32),Label(Cmd.Use)+"  "+Lex.T("Desk.zoom")+"  "+Mathf.RoundToInt(100*zoom)+"%"))Zoom();
@@ -270,7 +285,7 @@ public sealed class Notebook107:MonoBehaviour {
   GUILayout.BeginVertical(GUILayout.Width(r.width-10));
   float h=r.height;
   if(tab==Photos){
-   if(photos)photos.DrawAlbum(ink,h-82-(TextPt(16)-16)*6);
+   if(photos)photos.DrawAlbum(ink,h-82-(TextPt(16)-16)*6,zoom);
   }else if(tab==Field){
    Lex.Line(Lex.Key("Notebook.24"),heading);
    if((Campaign163.GetInt("colares.fieldarchive134",0)|Campaign163.GetInt("Colares.Forest1174",0)|Campaign163.GetInt("Colares.Abandoned1192",0))==0)
@@ -390,7 +405,7 @@ public sealed class Notebook107:MonoBehaviour {
   if(sketch&&map){map.DrawMap();return;}
   var depth=GUI.depth;GUI.depth=-8000;
   var saved=GUI.color;GUI.color=Color.white;
-  float w=Mathf.Min(1172,Screen.width-54),h=Mathf.Min(744,Screen.height-95);
+  float w=Mathf.Min(Mathf.Min(1550,Screen.height*1.59f),Screen.width-104),h=Mathf.Min(916,Screen.height-124);
   float x=Mathf.Floor((Screen.width-w)*.5f),y=Mathf.Floor((Screen.height-h)*.5f)+13;
   float show=Reduced?1:Mathf.SmoothStep(0,1,(Time.unscaledTime-openAt)*5.3f);
   float flip=Reduced?1:Mathf.SmoothStep(0,1,(Time.unscaledTime-turnAt)*5);
@@ -399,32 +414,44 @@ public sealed class Notebook107:MonoBehaviour {
   if(split){h-=16;y+=16;}
   Fill(new Rect(0,0,Screen.width,Screen.height),new Color(.016f,.024f,.021f,.69f));
   Fill(new(x-10,y-13,w+26,h+31),new Color(.024f,.015f,.013f,.78f));
-  Fill(new(x-13,y-10,w+26,h+25),new Color(.08f,.157f,.139f));
+  if(Folio176.Cover)GUI.DrawTexture(new Rect(x-41,y-54,w+82,h+98),Folio176.Cover);
+  Fill(new(x+w+34,y+h*.44f,51,h*.119f),Folio176.Wood);
+  Fill(new(x+w+39,y+h*.45f,42,2),new Color(.63f,.44f,.251f));
   Fill(new(x-8,y-5,w+16,h+15),new Color(.339f,.195f,.108f));
-  float seam=x+Mathf.Round(w*.389f);
+  float seam=x+Mathf.Round(w*.46f);
   Leaf(new(x,y,seam-x,h),true);Leaf(new(seam,y,x+w-seam,h),false);
   Bind(seam,y,h);
   for(int i=0;i<7;i++){
    int count=split?i<4?4:3:7;
    float a=Mathf.Floor(w/count);
    int row=split&&i<4?2:1;float ht=split?27:35;
-   if(TabButton(new Rect(x+(split&&i>=4?i-4:i)*a,y-ht*row+(i==tab?0:4),a-3,ht+(i==tab?4:-4)),tabsText[i],i==tab)){
+   if(TabButton(new Rect(x+(split&&i>=4?i-4:i)*a+4,y-ht*row+(i==tab?0:4),a-7,ht+(i==tab?4:-4)),tabsText[i],i==tab)){
     Section(i);GUIUtility.ExitGUI();
    }
   }
   var ink=Pen(TextPt(17),soot);var small=Pen(TextPt(14),umber);
-  var heading=Pen(TextPt(20),pine,TextAnchor.MiddleLeft,true);
+  var heading=Pen(TextPt(21),soot,TextAnchor.MiddleLeft,true);
+  var script=Pen(TextPt(17),Folio176.Wood);script.font=Folio176.Script;
   var left=new Rect(x+32,y+12,seam-x-57,h-25);
   var right=new Rect(seam+36,y+12,w+x-seam-60,h-25);
   Lex.Label(new(left.x,left.y,left.width,34),Lex.Key("Notebook.22"),heading);
-  Lex.Label(new(left.x,left.y+37,left.width,48),Lex.Key("Notebook.23"),small);
+  Lex.Label(new(left.x,left.y+35,left.width,48),Lex.Key("Notebook.23"),small);
   Fill(new(left.x,left.y+87,left.width,2),umber);
   var area=new Rect(left.x,left.y+99,left.width,left.height-144);
   var body=new Rect(right.x,right.y+55,right.width,right.height-103);
-  Lex.Label(new(right.x,right.y,right.width-78,49),entry>=0?NameOf(entry):tabsText[tab],heading);
-  Lex.Label(new(right.xMax-74,right.y,74,43),investigation.Total.ToString("00")+" / "+investigation.Length,Pen(TextPt(16),umber,TextAnchor.MiddleRight,true));
+  Lex.Label(new(right.x,right.y,right.width-108,49),entry>=0?NameOf(entry):tabsText[tab],heading);
+  string leaf=rows.Count>0?(cursor+1).ToString("00")+" / "+rows.Count.ToString("00"):(tab+1).ToString("00")+" / 07";
+  Lex.Label(new(right.xMax-106,right.y,106,47),leaf,Pen(TextPt(16),umber,TextAnchor.MiddleRight,true));
   Fill(new(right.x,right.y+50,right.width,2),pine);
-  if(rows.Count>0)Index(area);
+  if(rows.Count>0){
+   if(tab==2&&entry>=0){
+    var ps=Pen(TextPt(14),umber,TextAnchor.MiddleLeft,true);
+    string legend=(entry<16?Lex.Key("Narrative.55")+Chapter(entry).ToString("00")+"    ·    ":"")+Label(Cmd.Camera)+"  "+Lex.T("Chart.read");
+    Lex.Label(new(area.x,area.y,area.width,33),legend,ps);
+    area.y+=36;area.height-=36;
+   }
+   Index(area);
+  }
   else if(tab==Field&&loose.Count>0){
    int id=loose[fieldIndex];
    if(TabButton(new(area.x,area.y,33,34),"<")){fieldIndex=(fieldIndex+loose.Count-1)%loose.Count;Turn();}
@@ -439,19 +466,26 @@ public sealed class Notebook107:MonoBehaviour {
     float used=area.height*.62f+8;area.y+=used;area.height-=used;
    }
    if(tab==Photos&&investigation.Has(5))Lex.Label(area,investigation.Text(5),ink);
-   else Lex.Label(area,investigation.Reflection(),ink);
+   else Lex.Label(area,investigation.Reflection(),script);
   }
-  if(TabButton(new(left.x,left.yMax-33,left.width,33),Label(Cmd.Map)+"   /   "+Lex.T("Controls.9"),false,true)&&map)sketch=true;
-  if(tab==2&&entry>=0&&Picture(entry)){
+  if(TabButton(new(left.x,left.yMax-33,left.width,33),Label(Cmd.Map)+"   /   "+Lex.T("Controls.9"),false,true)&&map){map.ResetChart();sketch=true;}
+  if(!reading&&tab==2&&entry>=0&&Picture(entry)){
    float art=Mathf.Clamp(body.height*(selected==entry?.61f:.49f),92,312);
    Inspect(new(body.x,body.y+3,body.width,art),Picture(entry));
    body.y+=art+8;body.height-=art+8;
   }
+  if(reading)ink.fontSize=TextPt(21);
   Notes(body,ink,heading,small);
   Fill(new(right.x,right.yMax-44,right.width,1),umber);
   Lex.Label(new(right.x,right.yMax-42,right.width,43),Label(Cmd.Close)+Lex.Key("Notebook.46")+Label(Cmd.Previous)+" "+Label(Cmd.Next)+Lex.Key("Notebook.47")+
    Label(Cmd.Up)+" "+Label(Cmd.Down)+"   "+(tab==Photos?Lex.Key("Notebook.48"):rows.Count>0?Lex.Key("Notebook.49")+Label(Cmd.Confirm)+Lex.Key("Notebook.50"):Lex.Key("Notebook.51")),small);
-  if(flip<1)Fill(new(seam+2,y,(1-flip)*right.width*.23f,h),new Color(.332f,.185f,.081f,.19f*(1-flip)));
+  if(flip<1){
+   float curl=Mathf.Sin(flip*Mathf.PI);
+   float edge=seam+(1-flip)*(x+w-seam);
+   Fill(new(edge-19*curl,y,31*curl,h),new Color(.23f,.122f,.057f,.18f*curl));
+   Fill(new(edge-6*curl,y,8*curl,h),new Color(1,.905f,.685f,.74f*curl));
+  }
+  if(show<1&&Folio176.Cover)GUI.DrawTexture(new(x-25,y-9,(w+52)*(1-show),h+34),Folio176.Cover);
   GUI.color=saved;GUI.depth=depth;
  }
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Install(){if(FindAnyObjectByType<FoundationPlayer>()&&!FindAnyObjectByType<Notebook107>())new GameObject("RC107 Field notebook").AddComponent<Notebook107>();}

@@ -47,18 +47,18 @@ namespace Colares {
   void Travel(){
    float u=Mathf.Clamp01(1-(startAt-Time.unscaledTime)/travelDuration);
    var slot=pending==1?null:Campaign163.Slot(chosen);
-   float x=.084f*width,y=.54f*height,w=.81f*width;
-   Paint(new(0,0,width,height),new(.012f,.034f,.034f,.38f));
-   Paint(new(0,0,width,height*.09f),Color.black);
-   Paint(new(0,height*.91f,width,height*.09f),Color.black);
+   float x=.066f*width,y=height*.545f,w=Mathf.Min(width*.59f,678);
+   Paint(new(0,0,width,height),new(.029f,.022f,.015f,.53f));
+   Paint(new(x-8,y-19,w+24,205),Color.white,Folio176.Page);
    string place=slot==null?"COLARES   /   PARÁ":Lex.T(slot.location);
-   Type(new(x,y-33,w,35),place.ToUpperInvariant(),18,gold);
-   Type(new(x-2,y,w,72),M(pending==1?"cross":"opening"),44,cream,Left,true);
-   Paint(new(x,y+83,w*.52f,1),new(.92f,.74f,.48f,.53f));
-   Paint(new(x+w*.48f*(Reduced?0:u),y+82,w*.04f,3),gold);
+   Type(new(x+25,y,w-55,37),place.ToUpperInvariant(),18,Folio176.Wood);
+   Paint(new(x+26,y+40,w-59,2),Folio176.Wood);
+   Type(new(x+21,y+43,w-48,64),M(pending==1?"cross":"opening"),34,Folio176.Coal,Left,true);
    string chapter=slot==null?Narrative121.Chapters[0]:slot.completed?S("end"):Narrative121.Chapters[slot.chapter-1];
-   Type(new(x,y+93,w,46),chapter,23,cream);
-   Paint(new(0,0,width,height),new(0,0,0,Mathf.SmoothStep(0,1,(u-.74f)/.26f)));
+   Type(new(x+24,y+108,w-85,42),chapter,21,Folio176.Coal);
+   Paint(new(x+w-51,y-27,37,75),Color.white,Folio176.Clip);
+   // Slot retrieval is synchronous. The fade is a cut, never a progress bar.
+   Paint(new(0,0,width,height),new(0,0,0,Mathf.SmoothStep(0,1,(u-.6f)*2.5f)));
   }
   // The player also has the complete, unpaginated copy in StreamingAssets.
   void OpenNotices(){

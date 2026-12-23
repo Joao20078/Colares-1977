@@ -87,7 +87,7 @@ public sealed class CanoeMotion25:MonoBehaviour {
   var eye=transform.position+Vector3.up*(.94f+motion*.022f*Mathf.Sin(Time.time*2))-facing*Vector3.forward*.75f;
   var look=Vector3.Lerp(facing*Vector3.forward,new Vector3(.24f,0,1),Mathf.SmoothStep(0,1,Mathf.Clamp01((u-.27f)*5))*Mathf.SmoothStep(0,1,Mathf.Clamp01((.8f-u)*6)));
   view.transform.SetPositionAndRotation(eye,Quaternion.LookRotation(look.normalized-Vector3.up*.095f));
-  view.fieldOfView=67;
+  view.fieldOfView=View176.Active.fov;
   if(u>=stroke){
    bool right=Mathf.RoundToInt(stroke*15)%2==0;
    AmbientSound130.Play(right?AmbientSound130.Cue.Splash:AmbientSound130.Cue.Wake,AmbientSound130.Bus.Ambiente,point+facing*Vector3.right*(right?1:-1),.35f,true);

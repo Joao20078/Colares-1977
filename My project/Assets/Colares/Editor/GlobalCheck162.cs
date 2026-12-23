@@ -24,6 +24,7 @@ namespace Colares.EditorTools {
     RenderTexture.active=rt;pixels.ReadPixels(new Rect(0,0,w,h),0,0);pixels.Apply();
     string path=Arg("-correct169")?"QA/Screenshots/Corretiva169/Modos/":"QA/Screenshots/Global/After/";
     Directory.CreateDirectory(path);
+    if(Arg("-ui176"))path=InterfaceFolder;
     File.WriteAllBytes(path+name+w+"x"+h+".png",pixels.EncodeToPNG());
     InspectType(menu,name+w);
    }finally{
@@ -64,7 +65,8 @@ namespace Colares.EditorTools {
    yield return K.DownArrow;yield return K.DownArrow;yield return K.Enter;yield return 16;
    Assert(Read<int>(menu,"page")==3,"Configurações");
    float initial=Read<float>(menu,"grain");
-   var slider=Read<List<(Rect,int,int)>>(menu,"targets").Single(t=>t.Item2==1&&t.Item3==2).Item1;
+   menu.SendMessage("VideoLeaf",1);yield return 4;
+   var slider=Read<List<(Rect,int,int)>>(menu,"targets").Single(t=>t.Item2==9&&t.Item3==2).Item1;
    var pos=new Vector2(slider.x+.72f*slider.width,slider.center.y)*Read<float>(menu,"unit");
    pos.y=Screen.height-pos.y;
    InputSystem.QueueStateEvent(mouse,new MouseState{position=pos}.WithButton(MouseButton.Left));yield return 3;

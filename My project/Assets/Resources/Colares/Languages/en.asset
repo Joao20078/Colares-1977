@@ -4156,6 +4156,102 @@ MonoBehaviour:
     m_Localized: I looked around the table for the faces in the portrait.
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Localized: Field of view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: Brightness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: Local shadows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: View distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: Analogue distortion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: Vocal sounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: Invert mouse Y axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: Cinematic subtitles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: Subtitle background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: Objective pop-ups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: Continue investigation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: MAP OF COLARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: Your position
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: Trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: Building
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: River
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Destination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: Investigated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Recent accounts
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

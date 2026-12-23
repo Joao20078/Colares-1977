@@ -23,6 +23,13 @@ Shader "Colares/Porto ao anoitecer"
                 o.uv = uv;
                 return o;
             }
+            float rain(float2 uv,float t,float n){
+                float2 p=float2((uv.x+.039*uv.y)*n,(uv.y+t*.71)*9);
+                float column=floor(p.x);
+                p.y+=frac(sin(column*3.71)*629.1)*31;
+                float a=frac(sin(column*22.47+floor(p.y)*17.13)*429.9);
+                return (1-smoothstep(.03,.24,abs(frac(p.x)-.5)))*smoothstep(.83,.99,a)*(1-frac(p.y));
+            }
             float halo(float2 p, float falloff) { return exp2(-dot(p,p)*falloff); }
             half4 frag(Varyings i) : SV_Target
             {
@@ -40,7 +47,7 @@ Shader "Colares/Porto ao anoitecer"
                 // A narrow bank of moving mist behind the stalls.
                 float wind=sin(road.x*21+t*.41)+.4*sin(road.x*44-t*.33);
                 float vapour=halo(float2(road.x*.25,road.y+.011*wind),108);
-                float3 dusk=raw*float3(.19,.22,.23)+y*float3(.019,.083,.138);
+                float3 dusk=raw*float3(.31,.298,.253)+y*float3(.019,.083,.138);
                 dusk=lerp(dusk,float3(.092,.17,.208)+float3(.18,.265,.32)*saturate(y*2.6-1.38),sky);
                 dusk+=float3(.054,.09,.096)*vapour*smoothstep(.18,.8,y);
                 // The light moves behind leaf silhouettes. No flashes or hard cuts.
@@ -53,10 +60,18 @@ Shader "Colares/Porto ao anoitecer"
                 dusk+=amber*wick*(raw*(halo(lamp,21)*.76+halo(lamp,86)*.32)
                     +halo(lamp,129)*.11+halo(lamp,2320)*.49+halo(lamp,38000)*1.39);
                 dusk+=amber*raw*halo(road+float2(.06,.25),15)*.24;
+                // Reflected lantern streaks taper into the river below the pier.
+                float stripe=sin(uv.y*451+t*2.4+sin(uv.y*143+t));
+                float2 rf=lamp+float2(.021*stripe,.235);
+                float river=smoothstep(.07,.31,-lamp.y)*smoothstep(.86,.93,1-abs(uv.x-.61));
+                dusk+=amber*river*halo(float2(rf.x,rf.y*.21),114)*(.095+.071*stripe);
+                float grey=dot(dusk,float3(.27,.6,.13));
+                dusk=lerp(dusk,grey*float3(1.19,1.01,.88),.48)+float3(.031,.018,.011);
+                dusk+=.092*rain(uv,t,301)+.065*rain(uv,t*1.31,178);
                 float2 border=(uv-float2(.61,.52))*float2(1.13,1.58);
                 dusk*=saturate(1.09-dot(border,border));
                 float grain=frac(52.982*frac(dot(floor(uv*float2(960,540)),float2(.06711056,.00583715))));
-                dusk=saturate(floor(dusk*49+grain)/49);
+                dusk=saturate(floor(dusk*55+grain*1.29)/55);
                 #ifndef UNITY_COLORSPACE_GAMMA
                     dusk*=dusk;
                 #endif

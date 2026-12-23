@@ -4151,6 +4151,102 @@ MonoBehaviour:
     m_Key: Home.table
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Key: Menu.fov
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Key: Menu.bright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Key: Menu.shadows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Key: Menu.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Key: Menu.warp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Key: Menu.murmur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Key: Menu.invert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Key: Menu.captions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Key: Menu.matte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Key: Menu.goals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Key: Menu.resumeCase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Key: Chart.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Key: Chart.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Key: Chart.trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Key: Chart.house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Key: Chart.river
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Key: Chart.legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Key: Chart.woods
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Key: Chart.village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Key: Chart.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Key: Chart.zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Key: Chart.read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Key: Chart.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Key: Chart.seen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

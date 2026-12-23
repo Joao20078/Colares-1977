@@ -13,6 +13,12 @@ public static class RetroPrompt143 {
   Lex.Label(new Rect(x,y,b,box),key,k);
   s.alignment=TextAnchor.MiddleLeft;Lex.Label(new Rect(x+b+12,y,w,box),action,s);return;
  }
- Ink(new Rect(x,y,b,h),new Color(.45f,.45f,.43f,.92f));Ink(new Rect(x+2,y+2,b-4,h-4),new Color(.19f,.19f,.18f,.95f));Lex.Label(new Rect(x,y,b,h),key,k);Lex.Label(new Rect(x+b+9,y,Screen.width-x-b-16,h*2),action,s);}
+ float line=Mathf.Min(Screen.width-x-b-37,s.CalcSize(Lex.Content(action)).x+15);
+ float rows=Mathf.Max(h,s.CalcHeight(Lex.Content(action),line)+6);
+ y=Mathf.Min(y,Screen.height-rows-15);
+ Ink(new Rect(x-6,y-4,b+line+25,rows+8),new Color(.086f,.069f,.044f,.92f));
+ Ink(new Rect(x,y,b,rows),Folio176.Tea);k.normal.textColor=Folio176.Coal;
+ s.normal.textColor=new(.985f,.92f,.81f);s.alignment=TextAnchor.MiddleLeft;
+ Lex.Label(new Rect(x,y,b,rows),key,k);Lex.Label(new Rect(x+b+10,y,line,rows),action,s);}
 }
 }

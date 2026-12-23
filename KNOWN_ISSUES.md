@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC176.0 — Limites de validação da interface
+
+As cinco resoluções são renderizações do Canvas no Editor. A troca física do monitor exige validação em outra etapa. A consulta de capítulos é retrospectiva e só exibe capítulos alcançados. Slots antigos, recuperados ou sem imagem válida podem exibir apenas texto. Ver [RC1760](My%20project/QA/RC1760.md).
+
 ## RC175.0 — Limites de validação
 
 O trecho de chuva noturna teve um quadro de 82,04 ms no Editor. Falta isolar a causa no Profiler. A campanha automatizada com posicionamento assistido cobriu uma rota de publicação. Restam as alternativas, o exame manual das demais famílias em todos os idiomas e a escuta em diferentes dispositivos. O relatório discrimina os testes de navegação, os estados simulados e os avisos de compilação.

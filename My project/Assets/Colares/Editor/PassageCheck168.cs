@@ -130,6 +130,7 @@ namespace Colares.EditorTools {
    string marker=Path.Combine(folder,Arg("-horror173")?(Arg("-before173")?"before173.txt":detour?"detour173.txt":"story173.txt"):detour?"detour168.txt":"passage168.txt");
    if(Arg("-director174"))marker=Path.Combine(folder,Arg("-before174")?"prior174.txt":detour?"other174.txt":"normal174.txt");
    if(Arg("-living175"))marker=Path.Combine(folder,"story175.txt");
+   if(Arg("-uiCampaign176"))marker=Path.Combine(folder,"story176.txt");
    if(Arg("-legacy174"))marker=Path.Combine(folder,"prior174.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");

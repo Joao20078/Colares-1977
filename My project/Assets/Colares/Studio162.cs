@@ -16,11 +16,11 @@ namespace Colares {
   int used,drag=-1;
   float width,height,unit,cursor=-1;
   Vector2 lastPointer;
-  static readonly Color cream=new(.99f,.934f,.791f),gold=new(1,.69f,.319f),ash=new(.736f,.773f,.71f),
-   coal=new(.025f,.048f,.047f,.98f),lit=new(.158f,.211f,.178f),dim=new(.057f,.086f,.083f);
+  static readonly Color cream=new Color32(241,220,183,255),gold=new Color32(239,177,78,255),
+   ash=new Color32(197,178,146,255),coal=new Color32(26,23,18,250),lit=Folio176.Wood,dim=new Color32(40,34,26,243);
   const TextAnchor Left=TextAnchor.MiddleLeft,Middle=TextAnchor.MiddleCenter,Right=TextAnchor.MiddleRight;
   static readonly string[] homeKeys={"new","continue","settings","credits","exit"};
-  static readonly string[] pauseKeys={"resume","load","save","settings","keys","main","exit"};
+  static readonly string[] pauseKeys={"resumeCase","load","save","settings","keys","main","exit","journal","chart"};
   static readonly string[] tabs={"video","audio","control","game","access","language"};
   static string M(string key)=>Lex.T("Menu."+key);
   void InitScreen(){
@@ -34,7 +34,7 @@ namespace Colares {
    serif=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},84);
    mark=Resources.Load<Texture2D>("Colares/SombraGames");
    shade=new Texture2D(256,1,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
-   for(int i=0;i<256;i++)shade.SetPixel(i,0,new Color(.007f,.027f,.028f,.97f-.95f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.11f,.81f,i/255f))));
+   for(int i=0;i<256;i++)shade.SetPixel(i,0,new Color(.049f,.037f,.024f,.99f-.985f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.105f,.52f,i/255f))));
    shade.Apply(false,true);
   }
   // Retain the Canvas and recycle its graphics. Hit testing uses the same logical
@@ -58,7 +58,7 @@ namespace Colares {
    // fractional user scale cannot interpolate a label between two pixels.
    float x=Mathf.Round(r.x*unit),y=Mathf.Round(r.y*unit);
    tr.anchoredPosition=new Vector2(x,-y);
-   tr.sizeDelta=new Vector2(Mathf.Round(r.xMax*unit)-x,Mathf.Round(r.yMax*unit)-y);return g;
+   tr.sizeDelta=new Vector2(Mathf.Max(1,Mathf.Round(r.xMax*unit)-x),Mathf.Max(1,Mathf.Round(r.yMax*unit)-y));return g;
   }
   void Paint(Rect r,Color color,Texture texture=null){
    var img=Part<RawImage>(r,color);
@@ -97,6 +97,8 @@ namespace Colares {
    for(int i=targets.Count-1;i>=0;i--){
     var (box,row,kind)=targets[i];
     if(drag>=0?kind!=2||row!=drag:!box.Contains(pos))continue;
+    if(kind==7){if(click)Review(row);return;}
+    if(kind==6){if(click)VideoLeaf(row);return;}
     if(kind==1){if(click)SwitchTab(row);return;}
     if(kind==4){if(click)OpenNotices();return;}
     if(kind==5){if(click)NoticeKey(row);return;}
@@ -104,7 +106,7 @@ namespace Colares {
     if(kind==2){
      if(click)drag=row;
      if(drag==row)Adjust(row,0,Mathf.InverseLerp(box.x,box.xMax,pos.x));
-    }else if(click)Submit(kind==3&&pos.x<box.xMax-140?-1:1);
+    }else if(click)Submit(kind==3&&pos.x<box.center.x?-1:1);
     return;
    }
   }
@@ -127,8 +129,8 @@ namespace Colares {
     }else{
     if((InTitle||ShowingCredits||pending!=0)&&backdropTexture){
      if(nightPrint){
-      var lamp=backdrop.WorldToViewportPoint(VillageSet159.ShopLamp);
-      var road=backdrop.WorldToViewportPoint(new Vector3(0,1.7f,34));
+      var lamp=backdrop.WorldToViewportPoint(page==4||pending!=0?VillageSet159.ShopLamp:new Vector3(-57.4f,2.1f,-32));
+      var road=backdrop.WorldToViewportPoint(new Vector3(-52,1.7f,-22));
       nightPrint.SetVector("_Pier",new Vector4(lamp.x,lamp.y,road.x,road.y));
       nightPrint.SetFloat("_Clock",Reduced||AmbientSound130.ReduceFlashes?0:menuClock);
      }
@@ -137,7 +139,7 @@ namespace Colares {
      pool[used-1].GetComponent<RawImage>().uvRect=a>=1?new(0,.5f-.5f/a,1,1/a):new(.5f-a*.5f,0,a,1);
     }
     Paint(new(0,0,width,height),new(.013f,.027f,.037f,InTitle?(nightPrint?.055f:.67f):.62f));
-    Paint(new(0,0,width,height),Color.white,shade);
+    Paint(new(0,0,width*(page==3||page==5?1.73f:1),height),Color.white,shade);
     if(pending!=0)Travel();
     else if(ShowingCredits)Credits();
      else if(preview)OutputDialog();
@@ -152,38 +154,51 @@ namespace Colares {
   }
   void Home(){
    bool home=page==1;
-   float x=width*.074f,y=height*.087f;
-   Type(new(x,y,550,32),"PARÁ    /    "+M("date").ToUpperInvariant(),16,gold);
-   Type(new(x-5,y+24,580,109),home?"COLARES":M("pause"),home?91:72,cream,Left,true,home?0:-1);
-   float top=height*(home?.349f:.298f),h=Mathf.Min(home?57:50,height*(home?.092f:.081f));
+   float x=Mathf.Min(width*.048f,height*.11f),k=height/720f;
+   var label=new Rect(x,height*.032f,425*k,39*k);
+   Type(label,"S O M B R A    G A M E S",Mathf.RoundToInt(18*k),cream,Left,true,0);
+   if(home&&Folio176.Head)
+    Paint(new(x,height*.155f,393*k,199*k),Color.white,Folio176.Head);
+   else Type(new(x,height*.103f,width*.62f,height*.125f),home?"COLARES  —  1977":M("pause"),Mathf.RoundToInt(59*k),cream,Left,true);
    int index=Campaign163.Latest;
    bool saved=index>=0;
    var items=home?homeKeys:pauseKeys;
-   float RowY(int row)=>top+row*h+(row>1?24:0);
+   float top=home?height*.506f:height*.257f,h=(home?51:48)*k;
+   float RowY(int row)=>top+row*h+(row>1&&home&&saved?16*k:0);
    if(cursor<0||Reduced||transition>.92f)cursor=RowY(selection);
-   cursor=Mathf.Lerp(cursor,RowY(selection),1-Mathf.Exp(-Time.unscaledDeltaTime*21));
-   Paint(new(x-18,cursor+h*.5f-3,7,7),gold);
+   cursor=Mathf.Lerp(cursor,RowY(selection),1-Mathf.Exp(-Time.unscaledDeltaTime*20));
+   Paint(new(x,cursor+h*.12f,5*k,h*.76f),gold);
    for(int i=0;i<items.Length;i++){
-    var rect=new Rect(x,RowY(i),433,h);
+    var rect=new Rect(x,RowY(i),Mathf.Min(493*k,width*.54f),h);
     bool on=selection==i;
-    Type(new(x+(on?9:0),rect.y,427,h),M(items[i]),on?29:24,i==1&&!saved?ash:on?gold:cream,Left,on);
+    var name=items[i]=="chart"?Lex.T("Controls.9"):M(items[i]);
+    var text=new Rect(x+21*k,rect.y,rect.width-21*k,h);
+    Type(text,name,Mathf.RoundToInt(k*(home?27:24)),i==1&&!saved?ash:on?new Color(1,.911f,.748f):cream,Left,true);
+    ((Text)pool[used-1]).fontStyle=on?FontStyle.Bold:FontStyle.Normal;
     Hit(rect,i);
-    if(i==1){
-     int n=saved?Campaign163.Slot(index).evidence.Length:0;
+    if(home&&i==1&&saved){
+     int n=Campaign163.Slot(index).evidence.Length;
      string title=n==16?S("end"):Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
-     Type(new(x+2,rect.yMax-5,520,26),saved?title+"     /     "+n+" / 16":M("nosave"),15,ash);
+     Type(new(x+22*k,rect.yMax-5*k,470*k,21*k),title+"    ·    "+n+" / 16",Mathf.RoundToInt(15*k),ash);
     }
    }
-   Type(new(x,height-67,470,31),toastUntil>Time.unscaledTime?S(toast):saveUntil>Time.unscaledTime?M("saved"):free?M("free"):M("journal"),16,ash);
-   Type(new(width-338,height-67,265,31),"S O M B R A    G A M E S",15,cream,Right);
+   string status=toastUntil>Time.unscaledTime?S(toast):saveUntil>Time.unscaledTime?M("saved"):free?M("free"):"";
+   if(status.Length>0)Type(new(x,height-54*k,535*k,33*k),status,16,ash);
+   if(mark){
+    float mh=height*.118f,mw=mark.width*mh/mark.height;
+    Paint(new Rect(width-mw-13*k,height-mh-13*k,mw,mh),new Color(1,1,1,.84f),mark);
+   }
   }
   void Action(Rect r,string name,int id){
    bool hot=selection==id;
-   Paint(r,hot?gold:lit);Type(r,name,17,hot?coal:cream,Middle);Hit(r,id);
+   bool apply=page==3&&id==Rows&&confirmation==0;
+   Paint(r,hot||apply?new Color(.33f,.194f,.064f,.94f):new Color(.104f,.087f,.068f,.92f));
+   Edge(r,hot||apply?gold:ash,hot?2:1);
+   Type(new(r.x+8,r.y,r.width-16,r.height),name,20,hot?gold:cream,Middle);Hit(r,id);
   }
   void Dialog(){
    float x=(width-665)*.5f,y=height*.5f-121;
-   Paint(new(x,y,665,242),coal);
+   Paint(new(x,y,665,242),coal);Edge(new(x+7,y+7,651,228),Folio176.Amber);
    Type(new(x+28,y+23,609,101),confirmation==3?S("overwrite"):M(confirmation==1?"replace":"leave"),30,cream,Middle,true);
    Action(new(x+60,y+151,262,51),M("yes"),0);
    Action(new(x+342,y+151,262,51),M("cancel"),1);
@@ -200,10 +215,13 @@ namespace Colares {
   void Settings(){
    float w=Mathf.Min(width*.886f,1190),h=Mathf.Min(height*.91f,668);
    float x=(width-w)/2,y=(height-h)/2;
-   Paint(new(x,y,w,h),coal);x+=35;w-=70;
+   if(page!=5)Paint(new(0,0,width*.70f,height),new Color(.056f,.043f,.029f,.51f));
+   else Paint(new(x,y,w,h),coal);
+   if(page!=5){w=Mathf.Min(width*.614f,840);x=width*.046f;h=height*.925f;y=height*.0375f;}
+   else{x+=35;w-=70;}
    bool keys=page==5;
-   Type(new(x,y+11,w*.7f,56),M(keys?"keys":"settings"),32,cream,Left,true);
-   Type(new(x+w*.72f,y+18,w*.28f,42),"COLARES   /   1977",16,ash,Right);
+   Type(new(x,y+1,w*.93f,57),M(keys?"keys":"settings").ToUpperInvariant(),keys?33:41,cream,Left,true);
+   if(keys)Type(new(x+w*.72f,y+18,w*.28f,42),"COLARES   /   1977",16,ash,Right);
    if(keys){
     float sh=(h-208)/8;
     for(int i=0;i<16;i++){
@@ -223,60 +241,74 @@ namespace Colares {
     return;
    }
    float tw=w/6;
+   Paint(new(x,y+65,w,1),ash);
    for(int i=0;i<6;i++){
-    var r=new Rect(x+i*tw,y+72,tw-4,43);
+    var r=new Rect(x+i*tw,y+68,tw,48);
     bool on=tab==i;
-    Paint(r,on&&selection<0?gold:on?lit:dim);
-    Type(r,M(tabs[i]),17,on&&selection<0?coal:on?gold:cream,Middle);Hit(r,i,1);
+    if(on)Paint(new(r.x,r.yMax-4,r.width,4),gold);
+    Type(new(r.x+5,r.y,r.width-10,r.height-3),M(tabs[i]).ToUpperInvariant(),18,on?gold:cream,Middle,true);
+    ((Text)pool[used-1]).fontStyle=FontStyle.Normal;
+    Hit(r,i,1);
    }
-   float rh=Mathf.Min((h-(tab==3?269:227))/Rows,64),top=y+136;
+   if(tab==0&&selection>=0&&selection<16)videoStart=selection<8?0:8;
+   int from=tab==0?videoStart:0;
+   float rh=Mathf.Min((h-(tab==0?254:tab==3?265:222))/(tab==0?8:Rows),62),top=y+141;
    Rect Row(int i,string title){
-    var r=new Rect(x,top+i*rh,w,rh-3);
-    if(selection==i)Paint(r,lit);
-    Type(new(x+15,r.y,w*.49f,r.height),title,19,selection==i?gold:cream);
+    var r=new Rect(x,top+(i-from)*rh,w,rh);
+    Paint(r,selection==i?new(.29f,.229f,.158f,.79f):new(.091f,.076f,.062f,.73f));
+    Paint(new(x,r.yMax-1,w,1),new Color(.79f,.68f,.52f,.38f));
+    Type(new(x+15,r.y,w*.465f,r.height),title,20,selection==i?gold:cream);
     Hit(r,i);return r;
    }
-   void Range(int i,string text,float current,float min=0,float max=1,bool decimalValue=false){
+   bool Shown(int i)=>tab!=0||i>=from&&i<from+8;
+   void Range(int i,string text,float current,float min=0,float max=1,bool decimalValue=false,string unitName=null){
+    if(!Shown(i))return;
     var r=Row(i,text);
-    var a=new Rect(x+w*.547f,r.y,w*.319f,r.height);
+    var a=new Rect(x+w*.504f,r.y,w*.336f,r.height);
     float t=Mathf.InverseLerp(min,max,current);
-    Paint(new(a.x,a.center.y-2,a.width,4),new(.23f,.285f,.248f));
-    Paint(new(a.x,a.center.y-2,t*a.width,4),gold);
-    Paint(new(a.x+t*a.width-4,a.center.y-9,8,18),cream);
-    Type(new(x+w*.868f,r.y,w*.115f,r.height),decimalValue?current.ToString("F2"):Mathf.RoundToInt(current*100)+"%",18,cream,Right);
+    Paint(new(a.x,a.center.y-2,a.width,5),new(.386f,.333f,.25f));
+    Paint(new(a.x,a.center.y-2,t*a.width,5),Folio176.Tea);
+    Paint(new(a.x+t*a.width-5,a.center.y-9,11,18),cream);
+    string label=unitName!=null?Mathf.RoundToInt(current)+unitName:decimalValue?current.ToString("F2"):Mathf.RoundToInt(current*100)+"%";
+    Type(new(x+w*.85f,r.y,w*.13f,r.height),label,18,cream,Right);
     Hit(a,i,2);
    }
    void Option(int i,string text,string value,bool toggle=false,bool on=false){
+    if(!Shown(i))return;
     var r=Row(i,M(text));
-    if(toggle){
-     Type(new(r.xMax-196,r.y,136,r.height),M(on?"on":"off"),18,on?gold:ash,Right);
-     Paint(new(r.xMax-41,r.center.y-10,20,20),on?gold:ash);
-     Paint(new(r.xMax-38,r.center.y-7,14,14),coal);
-     if(on)Paint(new(r.xMax-35,r.center.y-4,8,8),gold);
-    }else{
-     Type(new(r.xMax-w*.44f,r.y,w*.418f,r.height),value,19,gold,Right);
-     Hit(new(r.xMax-w*.44f,r.y,w*.44f,r.height),i,3);
+    var a=new Rect(x+w*.529f,r.y,w*.462f,r.height);
+    if(toggle)value=M(on?"on":"off");
+    if(tab==0&&i==2&&!proposed.Exclusive){
+     Type(a,value,19,ash,Middle);return;
     }
+    Type(new(a.x+26,a.y,a.width-52,a.height),value,20,cream,Middle);
+    Type(new(a.x,a.y,24,a.height),"‹",28,ash,Middle,true,0);
+    Type(new(a.xMax-24,a.y,24,a.height),"›",28,ash,Middle,true,0);
+    Hit(a,i,3);
    }
    void Toggle(int i,string key,bool on)=>Option(i,key,null,true,on);
    switch(tab){
     case 0:
-     string Arrows(string value)=>"‹     "+value+"     ›";
-     Option(0,"pixels",Arrows(proposed.Pixels));
-     Option(1,"window",Arrows(proposed.ModeName));
-     Option(2,"refresh",proposed.Exclusive?Arrows(proposed.Frequency):proposed.Frequency);
-     Option(3,"cap",Arrows(sync?"VSync":fps==-1?M("unlimited"):fps+" FPS"));
+     Option(0,"pixels",proposed.Pixels);
+     Option(1,"window",proposed.ModeName);
+     Option(2,"refresh",proposed.Frequency);
+     Option(3,"cap",sync?"VSync":fps==-1?M("unlimited"):fps+" FPS");
      Toggle(4,"vsync",sync);
-     Option(5,"quality",Arrows(QualitySettings.names[quality]));
-     Option(6,"look",Arrows(filter==0?"PSX Original 1977":M(filter==1?"clean":"native")));
+     Option(5,"quality",QualitySettings.names[quality]);
+     Option(6,"look",filter==0?"PSX Original 1977":M(filter==1?"clean":"native"));
      Range(7,M("strength"),strength);Range(8,M("render"),worldScale,.5f,1.5f);
-     Range(9,M("grain"),grain);Toggle(10,"snap",snap);break;
-    case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);break;
+     Range(9,M("grain"),grain);Toggle(10,"snap",snap);
+     Range(11,M("fov"),draft.fov,50,95,false,"°");Range(12,M("bright"),draft.brightness,.6f,1.4f);
+     Option(13,"shadows",draft.shadows==0?M("off"):new[]{"","I","II","III"}[draft.shadows]);
+     Range(14,M("distance"),draft.distance,100,280,false," m");Range(15,M("warp"),draft.warp);
+     var pageButton=new Rect(x+w-150,top+rh*8+1,150,32);
+     Type(pageButton,from==0?"1 / 2     ›":"‹     2 / 2",17,cream,Right);Hit(pageButton,from==0?1:-1,6);break;
+    case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);Range(7,M("murmur"),draft.voices);Toggle(8,"sound",soft);break;
     case 2:
      Range(0,M("sensitivity"),sensitivity,.03f,.4f,true);Range(1,M("motion"),motion);
      Option(2,"keys","›");
      Range(3,M("padSpeed"),padSpeed,45,270,true);
-     Toggle(4,"invertPad",invertPad);break;
+     Toggle(4,"invertPad",invertPad);Toggle(5,"invert",draft.invert);break;
     case 3:
      Toggle(0,"free",free);Range(1,M("scale"),scale,.80f,1.30f);
      Toggle(2,"hints",hints);Option(3,"skip",lesson==1?M("on"):"›");
@@ -287,13 +319,13 @@ namespace Colares {
      break;
     case 4:
      Range(0,M("size"),size,1,1.4f);Toggle(1,"reduce",reduced);
-     Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);break;
+     Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);Toggle(6,"captions",draft.subtitles);Range(7,M("matte"),draft.subtitleBg);Toggle(8,"goals",draft.goals);break;
     case 5:Languages(x,top,w,(h-230)/5,false);break;
    }
-   float bottom=y+h-67;
-   Action(new(x,bottom,w*.285f,43),M("reset"),Rows+2);
-   Action(new(x+w*.538f,bottom,w*.213f,43),M("cancel"),Rows+1);
-   Action(new(x+w*.765f,bottom,w*.235f,43),M("apply"),Rows);
+   float bottom=y+h-52;w=width-2*x;
+   Action(new(x,bottom,w*.25f,46),M("reset"),Rows+2);
+   Action(new(x+w*.637f,bottom,w*.17f,46),M("back"),Rows+1);
+   Action(new(x+w*.83f,bottom,w*.17f,46),M("apply"),Rows);
   }
   void Pick(){
    float w=Mathf.Min(816,width*.82f),h=Mathf.Min(62,height*.092f),y=height*.5f-h*2.5f;

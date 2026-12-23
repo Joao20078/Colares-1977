@@ -149,7 +149,9 @@ namespace Colares {
    Vector2 stick=viewStick.ReadValue<Vector2>();
    stick*=stick.magnitude*PadSpeed*Mathf.Min(.075f,Time.deltaTime);
    if(Inverted)stick.y=-stick.y;
-   return Look*sensitivity+stick;
+   var mouseDelta=Look*sensitivity;
+   if(View176.Active.invert)mouseDelta.y=-mouseDelta.y;
+   return mouseDelta+stick;
   }
   public static Key Binding(Cmd id)=>keys[(int)id];
   static bool Live=>Listening<0&&muted!=Time.frameCount;

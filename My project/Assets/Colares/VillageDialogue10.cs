@@ -269,7 +269,19 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  void OnDisable(){Close();}
  string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
+ float lineAt;
+ bool printed;
+ void StartLine(){
+  lineAt=Time.unscaledTime;
+  printed=false;
+ }
+ float Reveal(string line){
+  if(printed||Reduced||string.IsNullOrEmpty(line))return 1;
+  float duration=Mathf.Clamp(line.Length/(Lex.Asian?33f:64f),.25f,1.65f);
+  return Mathf.Clamp01((Time.unscaledTime-lineAt)/duration);
+ }
  void Open(VillageResident10 n){
+  StartLine();
  instance=this;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
  heard=null;showing=trying=recordTide=recordProof=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
@@ -378,11 +390,13 @@ public sealed class VillageDialogue10 : MonoBehaviour {
 
   if(Tap(Cmd.Up)||Tap(Cmd.Down))
    choice=(choice+(Tap(Cmd.Up)?topics.Length-1:1))%topics.Length;
-  if(Tap(Cmd.Use)||Tap(Cmd.Confirm)){int chosen=choice;SelectTopic(chosen);Acknowledge(chosen);}
+  if(Tap(Cmd.Use)||Tap(Cmd.Confirm)){int chosen=choice;SelectTopic(chosen);StartLine();Acknowledge(chosen);}
   return;
  }
  if((Tap(Cmd.Use)||Tap(Cmd.Confirm))){
+  if(Reveal(Lex.Show(lines[page]))<1){printed=true;return;}
   if(page==0&&!secondTopic||AdvancePage()){page=0;Questions();}
+  else{StartLine();Acknowledge(page);}
  }
  return;
  }
@@ -436,9 +450,9 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   }
   if(lines==null||lines.Length==0)return;
   int depth=GUI.depth;GUI.depth=-32000;
-  int size=TextPt(Mathf.Clamp(Screen.height/41,13,23));
+  int size=TextPt(Mathf.Clamp(Screen.height/40,16,29));
   Color paper=new(.96f,.92f,.81f),amber=new(1,.77f,.37f),faded=new(.67f,.68f,.6f);
-  float width=Mathf.Min(780,Screen.width*.87f),x=(Screen.width-width)*.5f;
+  float width=Mathf.Min(Mathf.Max(745,Screen.height*1.12f),Screen.width*.84f),x=(Screen.width-width)*.5f;
   var st=RetroPrompt143.Style(size,paper);st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
   var small=RetroPrompt143.Style(Mathf.RoundToInt(size*.8f),amber);small.alignment=TextAnchor.MiddleLeft;
   string text=askingHull?Lex.Key("Hull.ask"):trying?offer:mainLines[0];
@@ -458,20 +472,34 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   }
   float height=header+h+rows+foot+8;
   float y=Mathf.Max(4,Screen.height*.93f-height);
-  RetroPrompt143.Ink(new Rect(x,y,width,height),Contrast?Color.black:new(.025f,.045f,.043f,.94f));
-  RetroPrompt143.Ink(new Rect(x,y,3,height),new(.71f,.47f,.24f));
+  RetroPrompt143.Ink(new Rect(x,y,width,height),Contrast?Color.black:new(.082f,.064f,.049f,.95f));
+  RetroPrompt143.Ink(new Rect(x,y,width,1),Folio176.Amber);
+  RetroPrompt143.Ink(new Rect(x+14,y+header-2,width-28,1),new Color(.82f,.67f,.38f,.34f));
+  small.font=Folio176.Type;small.fontSize=Mathf.Max(14,small.fontSize);
   Lex.Label(new Rect(x+16,y,width-32,header),Speaking.residentName.ToUpperInvariant(),small);
   if(choosing&&(top>0||end<topics.Length)){
    var info=(choice+1)+" / "+topics.Length;
    Lex.Label(new Rect(x+width-87,y,77,header),info,small);
   }
   y+=header;
-  Lex.Label(new Rect(x+16,y,width-32,h),text,st);
+  string line=Lex.Show(text);
+  float shown=choosing?1:Reveal(line);
+  var space=new Rect(x+16,y,width-32,h);
+  if(shown<1){
+   int cut=Mathf.Clamp(Mathf.FloorToInt(shown*line.Length),0,line.Length-1);
+   if(cut>0&&char.IsLowSurrogate(line[cut]))cut--;
+   st.richText=true;
+   GUI.Label(space,line.Insert(cut,"<color=#00000000>")+"</color>",st);
+   st.richText=false;
+  }else GUI.Label(space,line,st);
   y+=h+4;
   if(choosing)for(int j=top;j<end;j++){
    bool current=j==choice,read=!askingHull&&(visitedTopics&(1<<j))!=0;
    float rh=Measure(topics[j]);
-   if(current)RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
+   if(current){
+    RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
+    RetroPrompt143.Ink(new Rect(x+9,y,4,rh),amber);
+   }
    st.normal.textColor=current?amber:read?faded:paper;
    Lex.Label(new Rect(x+17,y,21,rh),current?">":read?"·":"",st);
    Lex.Label(new Rect(x+37,y,width-48,rh),topics[j],st);

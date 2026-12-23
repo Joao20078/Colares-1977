@@ -8,6 +8,7 @@ namespace Colares.EditorTools {
   // question list as well as the separately persisted choice.
   static IEnumerator Reply174(int choice){
    var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+   yield return 52;
    yield return K.E;yield return 7;
    Assert(Read<bool>(talk,"askingHull"),"Pergunta do barqueiro");
    if(choice==2){yield return K.DownArrow;yield return 4;}
@@ -27,7 +28,7 @@ namespace Colares.EditorTools {
    int picked=Campaign163.GetInt("Colares.Hull174");
    Debug.Log($"RC174 resposta Bento={picked} jogador={visitor.enabled} hora={Time.time:F2}");
    Assert(picked==choice&&!Read<bool>(talk,"choosing"),"Opção de resposta");
-   Frame("lembranca");yield return 5;yield return K.E;yield return 6;
+   Frame("lembranca");yield return 52;yield return K.E;yield return 6;
    Assert(Read<bool>(talk,"choosing")&&!Read<bool>(talk,"askingHull"),"Voltar aos assuntos");
   }
   static IEnumerator SecondBank174(){
@@ -44,7 +45,7 @@ namespace Colares.EditorTools {
    }
    Assert(InteractionFocus120.Target()==actor,"Foco em Dona Celina");
    yield return K.E;yield return 7;
-   Assert(VillageDialogue10.Speaking==actor,"Conversa com Celina");
+   Assert(VillageDialogue10.Speaking==actor,"Conversa com Celina");yield return 52;
    yield return K.E;yield return 7;
    int bank=Read<int>(talk,"bankIndex");
    Assert(bank>=3,"Assunto adicional");

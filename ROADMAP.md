@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC176.0 — Experiência de investigação
+
+Validar em hardware de jogo os modos físicos de vídeo e a leitura à distância com controle. Acompanhar a localização de títulos longos e conferir os limites do desenho do mapa em rotas alternativas.
+
 ## RC175.0 — Vila e investigação
 
 As lembranças familiares são opcionais e respeitam a prioridade da fotografia de investigação. Manter os IDs antigos e a saída livre das casas em revisões futuras. Priorizar o acompanhamento da chuva no Profiler e uma partida contínua com o outro desfecho.

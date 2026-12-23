@@ -235,7 +235,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
     Bus.Interface=>.8f,Bus.Fenomenos=>.92f,Bus.Natureza=>.84f,Bus.Ambiente=>.9f,_=>1
    };
    s.clip=current.library[(int)cue];
-   s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.23f*occupied));
+   s.volume=Mathf.Clamp01((throat?View176.Active.voices:1)*gain*layer/Mathf.Sqrt(1+.23f*occupied));
    s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank||throat?56:128;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
    s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);

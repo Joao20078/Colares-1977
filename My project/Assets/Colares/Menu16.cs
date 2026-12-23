@@ -28,7 +28,7 @@ public sealed partial class Menu16 : MonoBehaviour {
  Cinematic15 cinema;
  Material nightPrint;
  Camera backdrop; RenderTexture backdropTexture; float menuClock;
- void OnDestroy(){Campaign163.Close();ReleaseBackdrop();if(tick)Destroy(tick);if(screen)Destroy(screen.gameObject);
+ void OnDestroy(){DropAlbum();Campaign163.Close();ReleaseBackdrop();if(tick)Destroy(tick);if(screen)Destroy(screen.gameObject);
   if(nightPrint)Destroy(nightPrint);
   if(shade)Destroy(shade);if(serif)Destroy(serif);}
  void Awake(){
@@ -41,7 +41,9 @@ public sealed partial class Menu16 : MonoBehaviour {
  scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
  display=FindFirstObjectByType<RetroDisplay36>();
- AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);StartVideo();Pause();
+ AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);StartVideo();
+ if(gameplay){gameplay.fieldOfView=View176.Active.fov;gameplay.farClipPlane=View176.Active.distance;}
+ Pause();
  }
  void ReleaseBackdrop(){if(backdrop){backdrop.enabled=false;backdrop.targetTexture=null;Destroy(backdrop.gameObject);backdrop=null;}if(backdropTexture){backdropTexture.Release();Destroy(backdropTexture);backdropTexture=null;}}
  void UpdateBackdrop(){bool main=InTitle||ShowingCredits||pending!=0;if(!main){ReleaseBackdrop();return;}if(!backdrop){var obj=new GameObject("RC55 Menu camera");backdrop=obj.AddComponent<Camera>();backdrop.enabled=false;backdrop.cullingMask=gameplay?gameplay.cullingMask:~0;backdrop.clearFlags=CameraClearFlags.Skybox;backdrop.backgroundColor=new Color(.025f,.04f,.06f);backdrop.fieldOfView=52;backdrop.farClipPlane=180;backdrop.allowMSAA=false;backdrop.allowHDR=false;}
@@ -56,20 +58,29 @@ public sealed partial class Menu16 : MonoBehaviour {
  menuClock+=Time.unscaledDeltaTime;
  if(ShowingCredits||pending!=0){ReelCamera();return;}
  float t=Reduced?0:menuClock*.105f;
- backdrop.transform.position=new Vector3(-1.52f+.45f*Mathf.Sin(t),1.69f+.045f*Mathf.Cos(t),-78.65f+.63f*Mathf.Sin(t*.72f));
- backdrop.transform.LookAt(new Vector3(-6.5f,2.14f,-63+Mathf.Sin(t*.83f)));
+ backdrop.transform.position=new Vector3(-68.3f+.31f*Mathf.Sin(t),1.87f+.042f*Mathf.Cos(t),-39+.48f*Mathf.Sin(t*.72f));
+ backdrop.transform.LookAt(new Vector3(-59.4f,1.56f,-26.5f+.32f*Mathf.Sin(t*.83f)));
  }
  void Pause(){if(paused)return;AmbientSound130.Play(AmbientSound130.Cue.Pause,AmbientSound130.Bus.Interface);paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
  void Resume(){if(!paused)return;var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}paused=false;page=0;splash=false;if(screen)screen.enabled=false;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
  void Update(){
+  if(page==8){
+   if(!Notebook107.IsOpen){Desk=false;Go(2,editedBack);Consume();}
+   return;
+  }
   if(page!=0){Navigate();return;}
   if(Tap(Cmd.Close)){
    if(PhotoArchive45.UsingCamera||PhotoArchive45.ClosedFrame==Time.frameCount||(cinema&&cinema.Playing)||Cinematic15.ClosedFrame==Time.frameCount||OptionalArchive68.ClosedFrame==Time.frameCount||FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||VillageDialogue10.ClosedFrame==Time.frameCount|| (investigation&&investigation.JournalOpen)||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return;
-   Go(2);Pause();
+   hasPrint=PrintView();Go(2);Pause();
   }
  }
- void LateUpdate(){CheckpointTick();if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(EndingRoll)Present();else if(paused){Present();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
- void Begin(int action){pending=action;travelDuration=action==1?1.45f:1.18f;startAt=Time.unscaledTime+travelDuration;confirmation=0;}
+ void LateUpdate(){CheckpointTick();if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(EndingRoll)Present();else if(paused&&page!=8){Present();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
+ void Begin(int action){pending=action;travelDuration=Reduced?.14f:.44f;startAt=Time.unscaledTime+travelDuration;confirmation=0;}
+ internal static bool Desk {get;private set;}
+ void OpenDesk(bool sketch){
+  if(!Notebook107.FromPause(sketch))return;
+  editedBack=selection;Desk=true;Go(8);screen.enabled=false;Consume();
+ }
  void Save(){if(Campaign163.Active>=0)WriteSlot(Campaign163.Active,false);}
  void NewGame()=>RestoreSlot(true);
  void Load()=>RestoreSlot(false);
@@ -80,6 +91,6 @@ public sealed partial class Menu16 : MonoBehaviour {
   StoreVideo();if(display)display.SetFilter(filter);
   PlayerPrefs.SetInt("Colares.Filter",filter);
   PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}AmbientSound130.Store();PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.Save();}
- void OnDisable(){RevertDisplay();if(editing)Discard();Cancel();ReleaseBackdrop();Resume();}
+ void OnDisable(){Desk=false;RevertDisplay();if(editing)Discard();Cancel();ReleaseBackdrop();Resume();}
 }
 }

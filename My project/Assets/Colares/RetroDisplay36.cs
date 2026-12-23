@@ -37,7 +37,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  float desired=analog&&phenomena?Mathf.Clamp01(Phenomena12.Disturbance):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
  // The epilogue keeps the cinematic clock running. IMGUI must not cover the credit canvas.
  if(Time.timeScale<=0||menu&&menu.EndingRoll){ReleaseCamera();NormalMode();return;}
- if(Notebook107.IsOpen||OptionalArchive68.IsOpen||VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if((!retro&&Mathf.Approximately(renderFactor,1))||!material){ReleaseCamera();NormalMode();return;}
+ if(Notebook107.IsOpen||OptionalArchive68.IsOpen||VillageDialogue10.Speaking){ReleaseCamera();NormalMode();return;}if((!retro&&Mathf.Approximately(renderFactor,1)&&Mathf.Approximately(View176.Active.brightness,1))||!material){ReleaseCamera();NormalMode();return;}
  RestoreNormal();
  EnsurePresenter();
  var cam=Camera.main;if(!cam||!cam.isActiveAndEnabled){if(current&&current.isActiveAndEnabled)cam=current;else {ReleaseCamera();foreach(var c in Camera.allCameras)if(c!=presenter&&c.isActiveAndEnabled&&c.cameraType==CameraType.Game&&c.targetTexture==null){cam=c;break;}}}
@@ -53,7 +53,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  // stay behind the HUD even on events where it does not draw anything.
  void OnGUI(){
  GUI.depth=10000;
- if(!target||menu&&menu.EndingRoll||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material&&retro){material.SetFloat("_Strength",intensity);material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength*intensity:0);material.SetFloat("_Signal",analog?signal*intensity:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
+ if(!target||menu&&menu.EndingRoll||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Exposure176",View176.Active.brightness);material.SetFloat("_Warp176",analog?View176.Active.warp*intensity:0);material.SetFloat("_Strength",retro?intensity:0);material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength*intensity:0);material.SetFloat("_Signal",analog?signal*intensity:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
  void OnDisable(){Shader.SetGlobalFloat("_ColaresSnap",0);ReleaseCamera();RestoreNormal();}
  void OnDestroy(){if(presenter)Destroy(presenter.gameObject);if(material)Destroy(material);}
 }

@@ -4154,6 +4154,102 @@ MonoBehaviour:
     m_Localized: Am Tisch suchte ich die Gesichter vom Foto.
     m_Metadata:
       m_Items: []
+  - m_Id: 1035
+    m_Localized: Sichtfeld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: Helligkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: Lokale Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: Sichtweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: Analoge Verzerrung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: Stimmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: Mausachse Y umkehren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: Szenenuntertitel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: Untertitelhintergrund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: Zielhinweise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: Ermittlung fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: KARTE VON COLARES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: Dein Standort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: Pfad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: "Geb\xE4ude"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Fluss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Legende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Wald
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Dorf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Ziel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Lesen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: Untersucht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Letzte Berichte
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

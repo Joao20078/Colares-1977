@@ -77,6 +77,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   float length=Mathf.Min(w*.77f,style.CalcSize(Lex.Content(label)).x+28);
   float height=style.CalcHeight(Lex.Content(label),length-12)+9;
   var rect=new Rect((w-length)*.5f,h*.79f-height,length,height);
+  if(aiming)RetroPrompt143.Ink(new(rect.x-2,rect.y-2,rect.width+4,rect.height+4),ready?new(.51f,.64f,.325f):Folio176.Amber);
   RetroPrompt143.Ink(rect,ink);Lex.Label(rect,label,style);
  }
  public bool AlbumOpen=>album;
@@ -139,7 +140,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   0=>"Home.depart",1 or 7 or 9=>"Home.thread",2 or 6 or 12=>"Home.net",
   8 or 11=>"Home.empty",_=>"Home.table"
  });
- internal void DrawAlbum(GUIStyle ink,float height){
+ internal void DrawAlbum(GUIStyle ink,float height,float zoom=1){
   if(Prints==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
   GUILayout.BeginHorizontal();
   if(Notebook107.Stamp(Lex.Key("PhotoArchive.3"),101))Flip(-1);
@@ -163,7 +164,14 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   var print=attached?story.horizonPrint:preview;
   if(print){
    var r=GUILayoutUtility.GetRect(100,Mathf.Max(119,height-(attached||house>=0?45:0)-(Prints>=2?56:0)),GUILayout.ExpandWidth(true));
-   if(!comparing)DevelopCard(print,r);
+   if(!comparing){
+    GUI.BeginGroup(r);
+    float z=Mathf.Max(1,zoom);
+    var enlarged=new Rect(r.width*(1-z)*.5f,r.height*(1-z)*.5f,r.width*z,r.height*z);
+    DevelopCard(print,enlarged);
+    if(z==1)Folio176.Pin(new Rect(0,5,r.width-9,r.height));
+    GUI.EndGroup();
+   }
    else{
     r.width*=.5f;DevelopCard(print,r);r.x+=r.width;
     DevelopCard(partner==files.Count?story.horizonPrint:other,r);
@@ -208,23 +216,29 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    RetroPrompt143.Ink(new Rect(x-1,y-1,length+2,width+2),black);
    RetroPrompt143.Ink(new Rect(x,y,length,width),ivory);
   }
-  float half=Mathf.Min(w*.38f,h*.695f);
+  // The frame surrounds the optical axis. Only the existing mission meter
+  // can turn it green, and only while the corresponding shot is still due.
+  if(Guides&&subject>=0&&framing==Exposure.Ready)ivory=new Color(.77f,.88f,.62f);
+  float half=Mathf.Min(w*.256f,h*.398f);
   for(int s=-1;s<=1;s+=2){
    float side=w/2+s*half;
    for(int k=0;k<2;k++){
-    float edge=h*(k==0?.14f:.815f);
+    float edge=h*(k==0?.272f:.728f);
     Rule(side-(s>0?32:0)*unit,edge,32*unit,stroke);
     Rule(side,edge-(k>0?22:0)*unit,stroke,22*unit);
    }
-   Rule(w/2+s*20*unit,h/2-8*unit,stroke,16*unit);
-   Rule(w/2+(s>0?4:-14)*unit,h/2,10*unit,stroke);
+
   }
   var style=RetroPrompt143.Style(TextPt(Mathf.RoundToInt(15*unit)),ivory);
   style.alignment=TextAnchor.MiddleCenter;
   string hint=Label(Cmd.Shutter)+Lex.Key("PhotoArchive.11")+Label(Cmd.Camera)+Lex.Key("PhotoArchive.12");
   float width=Mathf.Min(half*1.7f,style.CalcSize(Lex.Content(hint)).x+28);
   float height=style.CalcHeight(Lex.Content(hint),width-16)+12;
-  var zone=new Rect((w-width)*.5f,h*.13f-height,width,height);
+  if(Guides&&subject>=0){
+   hint=Lex.T("Photo.task");width=Mathf.Min(w*.61f,style.CalcSize(Lex.Content(hint)).x+36);
+   height=style.CalcHeight(Lex.Content(hint),width-15)+12;
+  }
+  var zone=new Rect(18,17,width,height);
   RetroPrompt143.Ink(zone,black);Lex.Label(zone,hint,style);
   float closing=1-Mathf.Clamp01((Time.time-LastShutter)/.16f);
   if(closing>0&&!Reduced&&!AmbientSound130.ReduceFlashes)

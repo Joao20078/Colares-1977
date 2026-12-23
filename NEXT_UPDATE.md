@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC176.0 — Próxima verificação
+
+Repetir a revisão dos documentos opcionais e da tipografia em telas pequenas, com escalas de acessibilidade altas. Conferir janelas exclusivas, restauração do vídeo, HDR e controles físicos em laboratório. Usar [as comparações da RC176.0](My%20project/QA/RC1760.md) como referência.
+
 ## RC175.0 — Próxima verificação
 
 Repetir a estrada oeste sob chuva com marcadores do Profiler e investigar os quadros acima de 16,67 ms. Em outro slot, comparar os depoimentos de Celina e Bento, visitar as casas no fim da investigação e rever as legendas das fotografias em telas menores. Base, medições e arquivos em [RC1750](My%20project/QA/RC1750.md).

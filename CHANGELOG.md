@@ -1,5 +1,9 @@
 # Changelog
 
+## RC176.0 — UI & UX Remastered
+
+Redesenho das telas de título, opções, pausa, carregamento, partidas, diálogos e visor. Arte original do letreiro, couro, papel, clipe e cartografia. O caderno agrupa evidências pelo capítulo e oferece leitura ampliada. A carta acompanha posição, rumo e objetivo. Vinte e quatro novas chaves em dez idiomas. O arquivo de imagem opcional de cada slot é independente do JSON.
+
 ## RC175.0 — Living World & Final Immersion
 
 - Arte original em papel sépia, objetos de família, mosquiteiros recolhidos, varandas de trabalho e sinais de ausência que acompanham a investigação.

@@ -1033,3 +1033,27 @@ Home.thread	A roupa de domingo ficou no prego.	Sunday clothes still hang on the 
 Home.net	As boias estão secas. Quando saíram pela última vez?	The floats are dry. When did they last go out?	Las boyas están secas. ¿Cuándo salieron por última vez?	Les flotteurs sont secs. À quand la dernière sortie ?	Trockene Schwimmer. Wann fuhren sie zuletzt hinaus?	I galleggianti sono asciutti. Quando sono usciti l’ultima volta?	Поплавки сухие. Когда здесь в последний раз рыбачили?	浮子都干了。他们上次出船是什么时候？	浮きは乾いている。最後に舟を出したのはいつだろう。	찌가 말랐다. 마지막으로 배를 띄운 건 언제일까?
 Home.empty	Levaram a roupa. Esqueceram os rostos.	They took their clothes and left the faces behind.	Se llevaron la ropa y olvidaron los rostros.	Ils ont emporté les habits et oublié les visages.	Die Kleidung nahmen sie mit. Die Gesichter blieben.	Hanno preso i vestiti e dimenticato i volti.	Одежду забрали. Лица забыли.	衣服带走了，面孔却留了下来。	服は持ち去られ、顔だけが残された。	옷은 챙기고 얼굴은 두고 갔다.
 Home.table	Procurei na mesa quem aparecia no retrato.	I looked around the table for the faces in the portrait.	Busqué en la mesa los rostros del retrato.	J’ai cherché à table les visages du portrait.	Am Tisch suchte ich die Gesichter vom Foto.	Ho cercato a tavola i volti del ritratto.	Я искал за столом лица со снимка.	我在桌边寻找照片上的面孔。	食卓に写真の面影を探した。	식탁에서 사진 속 얼굴들을 찾았다.
+Menu.fov	Campo de visão	Field of view	Campo de visión	Champ de vision	Sichtfeld	Campo visivo	Поле зрения	视野	視野角	시야각
+Menu.bright	Brilho	Brightness	Brillo	Luminosité	Helligkeit	Luminosità	Яркость	亮度	明るさ	밝기
+Menu.shadows	Sombras locais	Local shadows	Sombras locales	Ombres locales	Lokale Schatten	Ombre locali	Локальные тени	局部阴影	局所的な影	로컬 그림자
+Menu.distance	Distância de visão	View distance	Distancia de visión	Distance de vue	Sichtweite	Distanza visiva	Дальность обзора	视距	描画距離	가시 거리
+Menu.warp	Distorção analógica	Analogue distortion	Distorsión analógica	Distorsion analogique	Analoge Verzerrung	Distorsione analogica	Аналоговые искажения	模拟失真	アナログ歪み	아날로그 왜곡
+Menu.murmur	Vocalizações	Vocal sounds	Vocalizaciones	Voix	Stimmen	Voci	Голоса	人声	人の声	목소리
+Menu.invert	Inverter eixo Y do mouse	Invert mouse Y axis	Invertir eje Y del ratón	Inverser la souris en Y	Mausachse Y umkehren	Inverti asse Y del mouse	Инверсия мыши по Y	反转鼠标 Y 轴	マウスの上下反転	마우스 Y축 반전
+Menu.captions	Legendas das cenas	Cinematic subtitles	Subtítulos de escenas	Sous-titres des scènes	Szenenuntertitel	Sottotitoli delle scene	Субтитры сцен	过场字幕	シーンの字幕	영상 자막
+Menu.matte	Fundo das legendas	Subtitle background	Fondo de subtítulos	Fond des sous-titres	Untertitelhintergrund	Sfondo dei sottotitoli	Фон субтитров	字幕背景	字幕の背景	자막 배경
+Menu.goals	Objetivos automáticos	Objective pop-ups	Avisos de objetivos	Rappels d’objectifs	Zielhinweise	Avvisi obiettivi	Подсказки о целях	目标提示	目標の通知	목표 알림
+Menu.resumeCase	Continuar investigação	Continue investigation	Continuar investigación	Reprendre l’enquête	Ermittlung fortsetzen	Riprendi l’indagine	Продолжить расследование	继续调查	調査を続ける	조사 계속
+Chart.title	MAPA DE COLARES	MAP OF COLARES	MAPA DE COLARES	PLAN DE COLARES	KARTE VON COLARES	MAPPA DI COLARES	КАРТА КОЛАРИСА	科拉雷斯地图	コラレスの地図	콜라레스 지도
+Chart.you	Sua posição	Your position	Tu posición	Votre position	Dein Standort	La tua posizione	Вы здесь	你的位置	現在地	현재 위치
+Chart.trail	Trilha	Trail	Sendero	Sentier	Pfad	Sentiero	Тропа	小径	小道	오솔길
+Chart.house	Construção	Building	Edificio	Bâtiment	Gebäude	Edificio	Здание	建筑	建物	건물
+Chart.river	Rio	River	Río	Fleuve	Fluss	Fiume	Река	河流	川	강
+Chart.legend	Legenda	Key	Leyenda	Légende	Legende	Legenda	Условные знаки	图例	凡例	범례
+Chart.woods	Floresta	Forest	Bosque	Forêt	Wald	Foresta	Лес	森林	森林	숲
+Chart.village	Vila	Village	Pueblo	Village	Dorf	Villaggio	Деревня	村落	村	마을
+Chart.target	Destino	Destination	Destino	Destination	Ziel	Destinazione	Цель	目的地	目的地	목적지
+Chart.zoom	Ampliar	Zoom	Ampliar	Zoom	Zoom	Ingrandisci	Масштаб	缩放	拡大	확대
+Chart.read	Leitura	Read	Leer	Lecture	Lesen	Lettura	Чтение	阅读	読む	읽기
+Chart.found	Investigado	Investigated	Investigado	Examiné	Untersucht	Esaminato	Изучено	已调查	調査済み	조사 완료
+Chart.seen	Relatos recentes	Recent accounts	Relatos recientes	Récits récents	Letzte Berichte	Resoconti recenti	Последние рассказы	最近的证词	最近の証言	최근 증언

@@ -143,6 +143,7 @@ public sealed class Narrative121:MonoBehaviour {
   return style;
  }
  void OnGUI(){
+  if(!pinned&&!View176.Active.goals)return;
   if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading||StoryEvents1211.InField))||!ClearView())return;
   float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
   float scale=Mathf.Clamp(Screen.height/825f,.9f,1.34f)*TextScale;
@@ -167,7 +168,7 @@ public sealed class Narrative121:MonoBehaviour {
   float h=header+th+bh+info+badge+18*scale;
   float y=Mathf.Max(9,Mathf.Round(Screen.height*.835f-h+(Reduced?0:10*(1-fade))));
   var old=GUI.color;
-  GUI.color=new Color(.029f,.066f,.062f,fade);
+  GUI.color=new Color(.068f,.052f,.032f,fade);
   GUI.DrawTexture(new Rect(0,y-h*.19f,(left+width)*1.18f,h*1.31f),Wash());
   GUI.color=Color.white;
   void Mark(float x,float top,float w,float height,Color color){
