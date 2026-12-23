@@ -190,6 +190,12 @@ namespace Colares
             // Leave a hole in the score when the natural chorus drops out.
             if (!main && !paused && scene < 0 && !light && !study && AnomalyDirector.Hush > .85f)
                 target = Track.Silence;
+            if (scene < 0 && !paused && !main && StoryEvents1211.InField)
+            {
+                target = StoryEvents1211.FieldQuiet > .68f ? Track.Silence :
+                    StoryEvents1211.FieldNoise > .12f ? Track.Incident :
+                    light ? Track.Lights : Track.Investigation;
+            }
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
@@ -211,7 +217,7 @@ namespace Colares
         void Mix(Track target, bool talking, bool paused, bool important, float dt)
         {
             float attenuation = paused ? 0 : talking ? .19f : important ? .45f : 1;
-            if (!paused && AnomalyDirector.Active)
+            if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
             duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 3.2f : .65f));
             if (paused && duck <= 0)

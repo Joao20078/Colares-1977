@@ -1,0 +1,169 @@
+
+using System.Collections;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using K=UnityEngine.InputSystem.Key;
+namespace Colares.EditorTools {
+ public static partial class DayCheck159 {
+  // A single poll may precede the first DSP buffer. Read a full block
+  // of the isolated source during the gesture rather than inspecting a clip reference.
+  static IEnumerator Breath173(VillageResident10 actor){
+   var sound=Object.FindObjectsByType<AudioSource>().Single(a=>a.name=="Respiração");
+   var pcm=new float[512];float peak=0;int samples=0;
+   KeyPress(K.E);yield return 1;KeyPress();
+   for(int frame=0;frame<30;frame++){
+    if(sound.isPlaying&&sound.clip&&sound.clip.name=="Breath"){
+     samples=Mathf.Max(samples,sound.timeSamples);
+     sound.GetOutputData(pcm,0);
+     for(int j=0;j<pcm.Length;j++)peak=Mathf.Max(peak,Mathf.Abs(pcm[j]));
+     if(peak>.000001f&&samples>0)break;
+    }
+    yield return 1;
+   }
+   Debug.Log($"RC173 respiração {actor.residentName} conversa={VillageDialogue10.Speaking==actor} pico={peak:F7} amostras={samples} espacial={sound.spatialBlend}");
+   Assert(VillageDialogue10.Speaking==actor&&samples>0&&peak>.000001f&&sound.spatialBlend>.9f,"Saída espacial da respiração");
+  }
+  static IEnumerator CheckVisit173(){
+   var bento=Object.FindObjectsByType<VillageResident10>().Single(r=>r.residentName=="Seu Bento");
+   var motor=visitor.GetComponent<CharacterController>();
+   for(int turn=0;turn<8;turn++){
+    var at=bento.transform.position;
+    Position(at+Quaternion.Euler(0,45*turn,0)*Vector3.right*1.91f+Vector3.up*.08f,at+Vector3.up*1.37f);
+    motor.enabled=true;Physics.SyncTransforms();yield return 4;
+    if(InteractionFocus120.Target()==bento)break;
+   }
+   Assert(InteractionFocus120.Target()==bento,"Visita a Bento");
+   var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
+   yield return 6;Frame("bento");yield return 6;yield return K.Escape;yield return 10;
+   Assert(!VillageDialogue10.Speaking&&motor.enabled&&visitor.enabled,"Fechar conversa com Esc");
+  }
+  static IEnumerator Field173(int id){
+   var story=Object.FindAnyObjectByType<StoryEvents1211>();
+   var motor=visitor.GetComponent<CharacterController>();
+   int Task()=>Read<int>(story,"task");
+   bool Done()=>(StoryEvents1211.Recorded&(1<<id))!=0;
+   void Face(Vector3 p,Vector3 look){
+    Position(p,look);motor.enabled=true;Physics.SyncTransforms();
+   }
+   void Trace(string note)=>Debug.Log($"RC173 {id+1} {note} tarefa={Task()} foco={Read<float>(story,"focus")} pos={visitor.transform.position} sinal={Read<Vector3>(story,"signalAt")} film={film.Playing} active={StoryEvents1211.Active} anomalia={AnomalyDirector.Current} mira={PhotoArchive45.UsingCamera} notas={StoryEvents1211.Recorded}");
+   IEnumerator District(int n,Vector3 p,Vector3 gaze){
+    Face(p,gaze);yield return 8;
+    Time.captureDeltaTime=.12f;
+    for(int i=0;i<1600&&Read<int>(story,"encounter")!=n;i++){
+     if(i%180==0){
+      var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();
+      Debug.Log($"RC173 aguarda evento {n} interior={sky.indoors} noite={sky.Night} história={StoryEvents1211.Active} espera={Read<float>(story,"restAt")-Time.time:F1} câmera={CinematicAtmosphere133.Visible}");
+     }
+     yield return 1;
+    }
+    bool happened=Read<int>(story,"encounter")==n;
+    for(int f=0;f<85&&Read<float>(story,"clock")<(n==2?2.68f:2.83f);f++)yield return 1;
+    Debug.Log($"RC173 evento {n} ocorrido={happened} em={visitor.transform.position} silêncio={AnomalyDirector.Hush} memória={Campaign163.GetInt("Colares.Encounters173")}");
+    Frame("distrito-"+n);yield return 6;
+    for(int i=0;i<60&&Read<int>(story,"encounter")>=0;i++)yield return 1;
+    Assert(happened,"Evento regional "+n);
+    Time.captureDeltaTime=1f/30;
+   }
+   yield return 5;Trace("início");
+   if(id==0){
+    yield return K.T;yield return 9;
+    Face(visitor.transform.position,inv.Item(7).position+Vector3.up*.41f);
+    yield return 17;Frame("escuta");yield return 38;Trace("escuta");
+    yield return K.Tab;yield return 5;yield return K.LeftArrow;yield return 13;
+    Frame("hipoteses");yield return 5;yield return K.Escape;yield return 8;
+    var route=District(0,new(0,.12f,43),new(0,6,59));
+    while(route.MoveNext())yield return route.Current;
+   }else if(id==1){
+    var bento=Object.FindObjectsByType<VillageResident10>().Single(r=>r.residentName=="Seu Bento");
+    var at=bento.transform.position;Debug.Log("RC173 Bento "+at);
+    float dir=at.x< -59?1:-1;
+    Face(at+new Vector3(-2.25f*dir,.12f,.21f),at+Vector3.up*1.36f);
+    yield return 7;yield return K.T;yield return 9;Trace("cais");
+    Time.captureDeltaTime=1f/18;
+    for(int i=0;i<456&&!Done()&&Task()==1;i++){
+     var distance=Vector3.Distance(bento.transform.position,visitor.transform.position);
+     if(distance>3.1f)KeyPress(K.W);else KeyPress();
+     if(i==20)Frame("acompanhar");
+     yield return 1;
+    }
+    KeyPress();Time.captureDeltaTime=1f/30;yield return 6;
+    Debug.Log($"RC173 guia até {bento.transform.position} atividade={bento.RoutineState}");Trace("fim do cais");
+    Frame("passos");yield return 5;
+    var there=bento.transform.position;
+    Face(there-new Vector3(dir*1.92f,-.08f,0),there+Vector3.up*1.4f);
+    yield return 5;
+    Assert(InteractionFocus120.Target()==bento,"Bento está ao alcance no cais");
+    {
+     var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
+     Debug.Log($"RC173 fala Bento={VillageDialogue10.Speaking==bento} nota={Campaign163.GetInt("Colares.FieldWitness173")}");
+     Assert(VillageDialogue10.Speaking==bento&&Campaign163.GetInt("Colares.FieldWitness173")==1,"Bento reage à descoberta");
+     Frame("testemunho");yield return 6;yield return K.Escape;yield return 8;
+     Assert(!VillageDialogue10.Speaking&&motor.enabled&&visitor.enabled,"Retomar após ouvir Bento");
+    }
+   }else if(id==2){
+    foreach(var radio in Object.FindObjectsByType<RadioBroadcast29>().OrderBy(x=>Vector3.Distance(x.transform.position,visitor.transform.position))){
+     var point=radio.transform.position;
+     for(int i=0;i<12;i++){
+      var pose=point+Quaternion.Euler(0,30*i,0)*Vector3.forward*1.33f;
+      if(!Physics.Raycast(pose+Vector3.up*.27f,Vector3.down,out var floor,2,~0,QueryTriggerInteraction.Ignore))continue;
+      Face(floor.point,point+Vector3.up*.09f);yield return 4;
+      if(InteractionFocus120.Target() is not RadioInteraction29)continue;
+      if(!radio.Powered){yield return K.E;yield return 6;}
+      if(!radio.Powered)continue;
+      yield return K.T;yield return 10;
+      if(Task()==2)break;
+     }
+     if(Task()==2)break;
+    }
+    yield return 26;Trace("estação");Frame("sintonia");yield return 61;
+   }else if(id==3){
+    Face(new(-64,.69f,-32),new(-80,2.7f,-24));yield return 10;yield return K.P;
+    yield return 23;Trace("visor");
+    for(int i=0;i<156&&!Read<bool>(story,"shotReady");i++)yield return 1;
+    var ray=Read<Vector3>(story,"signalAt")-eye.transform.position;
+    foreach(var h in Physics.RaycastAll(eye.transform.position,ray.normalized,ray.magnitude,~0,QueryTriggerInteraction.Ignore)){
+     var c=h.collider;var r=c.GetComponent<Renderer>();
+     Debug.Log($"RC173 visada {c.name} distância={h.distance:F2} render={r&&r.enabled}");
+    }
+    Assert(Read<bool>(story,"shotReady"),"Luz visível na objetiva");
+    Frame("luz-rio");yield return 7;Trace("disparo");
+    InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+    InputSystem.QueueStateEvent(mouse,new MouseState());yield return 16;
+    if(PhotoArchive45.UsingCamera)yield return K.P;
+    yield return 12;Frame("filme-rio");yield return 5;
+    var route=District(1,new(0,.14f,135),new(0,2,150));
+    while(route.MoveNext())yield return route.Current;
+   }else if(id==4){
+    yield return K.Tab;yield return 8;
+    for(int k=0;k<4;k++){yield return K.RightArrow;yield return 5;}
+    yield return 8;Frame("album");yield return 5;yield return K.P;yield return 9;
+    Frame("contato");yield return 5;yield return K.Escape;yield return 9;
+   }else if(id==5){
+    Face(new(0,.15f,174),new(-.54f,5.34f,179.41f));yield return 7;yield return K.T;
+    yield return 73;Trace("eco");Frame("eco");yield return 4;yield return K.T;yield return 10;
+   }else if(id==6){
+    Face(new(.18f,.1f,196.4f),new(0,1.53f,209));yield return 9;yield return K.T;yield return 42;
+    Trace("atalho");Frame("ramal");yield return 6;
+    KeyPress(K.W);
+    for(int i=0;i<202&&visitor.transform.position.z<212&&!Done();i++){if(i==76)Frame("seguir");yield return 1;}
+    KeyPress();yield return 8;Trace("fim da trilha");
+    var route=District(2,new(113,.15f,0),new(128,2,0));
+    while(route.MoveNext())yield return route.Current;
+   }else{
+    var paper=Read<Transform>(film,"hangingPrint");
+    Debug.Log("RC173 ampliação "+(paper?paper.position.ToString():"sem foto"));
+    if(paper){
+     Face(new(237.55f,.35f,35.4f),paper.position);yield return 11;
+     if(!torch.enabled){yield return K.F;yield return 31;}
+     KeyPress(K.T);yield return 31;Trace("foto com luz");Frame("ampliacao");yield return 30;KeyPress();yield return 11;
+     Frame("negativo");yield return 6;
+    }
+   }
+   Trace("fim");
+   Assert(Done(),"Atividade do capítulo "+(id+1));
+   yield return 8;
+  }
+ }
+}

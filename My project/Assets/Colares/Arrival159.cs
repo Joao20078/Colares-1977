@@ -103,7 +103,7 @@ namespace Colares {
    hint=text;
   }
   void OnGUI(){
-   if(hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
+   if(StoryEvents1211.FieldReading||hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
    var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Screen.height/46,14,21)),new Color(.99f,.91f,.73f));
    style.alignment=TextAnchor.MiddleLeft;
    float w=Mathf.Min(Screen.width*.56f,style.CalcSize(Lex.Content(hint)).x+33);

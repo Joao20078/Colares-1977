@@ -1,7 +1,7 @@
 using UnityEngine;
 using Cue=Colares.AmbientSound130.Cue;
 namespace Colares {
-public sealed class StoryEvents1211:MonoBehaviour {
+public sealed partial class StoryEvents1211:MonoBehaviour {
  public static bool Active {get;private set;}
  // The last disturbance approaches in depth. It never turns off Miguel's flashlight.
  static Vector3 origin;
@@ -30,7 +30,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
  Light lamp;float baseline,elapsed,wait=5;int stage=-1,mask;AudioSource source;AudioClip clip;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){Active=false;Passage=-1;Exposure=0;Stillness=0;if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<StoryEvents1211>())new GameObject("RC1211 Story events").AddComponent<StoryEvents1211>();}
- void Start(){main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();phenomena=FindFirstObjectByType<Phenomena12>();cinematic=FindFirstObjectByType<Cinematic15>();player=FindFirstObjectByType<FoundationPlayer>();mask=Campaign163.GetInt(Key,0);source=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(source,AmbientSound130.Bus.Fenomenos);source.playOnAwake=false;source.volume=.12f;source.spatialBlend=0;var samples=new float[22050*2];var rng=new System.Random(1977);for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=((float)rng.NextDouble()*2-1)*Mathf.Sin(t*Mathf.PI/2)*(.2f+.15f*Mathf.Sin(t*37));}clip=AudioClip.Create("Brief interference",samples.Length,1,22050,false);clip.SetData(samples,0);}
+ void Start(){InitField();main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();phenomena=FindFirstObjectByType<Phenomena12>();cinematic=FindFirstObjectByType<Cinematic15>();player=FindFirstObjectByType<FoundationPlayer>();mask=Campaign163.GetInt(Key,0);source=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(source,AmbientSound130.Bus.Fenomenos);source.playOnAwake=false;source.volume=.12f;source.spatialBlend=0;var samples=new float[22050*2];var rng=new System.Random(1977);for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=((float)rng.NextDouble()*2-1)*Mathf.Sin(t*Mathf.PI/2)*(.2f+.15f*Mathf.Sin(t*37));}clip=AudioClip.Create("Brief interference",samples.Length,1,22050,false);clip.SetData(samples,0);}
  bool Busy()=>Time.timeScale<=0||!InteractionFocus120.View()||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||(cinematic&&cinematic.Playing)||(phenomena&&phenomena.SignalActive);
  // The first paper in each chapter leaves a brief impression where it was lying.
  // Read from the evidence mask, so loose routes and mid-chapter reloads also work.
@@ -125,6 +125,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
  void Update(){
   if(!main||!player||Time.timeScale<=0)return;
   int count=main.Total;
+  if(FieldUpdate(count))return;
   if(InPassage){
    if(Busy()||count!=Passage*2+1||Menu16.FreeExploration){Finish(false);return;}
    elapsed+=Time.deltaTime;PaintAnswer(Time.deltaTime);
@@ -157,13 +158,13 @@ public sealed class StoryEvents1211:MonoBehaviour {
  if(stage==3)AmbientSound130.Play(AmbientSound130.Cue.Grass,AmbientSound130.Bus.Natureza,player.transform.position+player.transform.right*5,.34f,true);
  }
  internal void RestoreEvents(){ResetStory();mask=Campaign163.GetInt(Key);}
- public void ResetStory(){Finish(false);waitingFor=-1;mask=0;wait=5;}
+ public void ResetStory(){ResetField();Finish(false);waitingFor=-1;mask=0;wait=5;}
  void Finish(bool complete){
   EndPassage();
   if(Vigil){Vigil=false;Stillness=0;Shader.SetGlobalVector("_ColaresVigil",Vector4.zero);}
   if(lamp)lamp.intensity=baseline;lamp=null;if(source){source.Stop();source.volume=.12f;}if(complete&&stage>=0){Phenomena12.Rest(18);mask|=1<<stage;Campaign163.SetInt(Key,mask);PlayerPrefs.Save();}Active=false;stage=-1;wait=12;}
- void OnDisable(){Finish(false);}
- void OnDestroy(){if(reflection)Destroy(reflection);if(clip)Destroy(clip);}
+ void OnDisable(){ResetField();Finish(false);}
+ void OnDestroy(){DisposeField();if(reflection)Destroy(reflection);if(clip)Destroy(clip);}
  string Observation(){
   int heard=Campaign163.GetInt("Colares.Interviews1201",0);
   if(stage==0&&main.Has(1))return Lex.Key("StoryEvents.5");
@@ -173,6 +174,7 @@ public sealed class StoryEvents1211:MonoBehaviour {
   return lines[stage];
  }
  void OnGUI(){
+  FieldHud();
   if(!Active||InPassage||stage<0||Busy()||Vigil&&elapsed<3.57f)return;
   var style=RetroPrompt143.Style(Controls159.TextPt(Mathf.Clamp(Screen.height/42,15,22)),new Color(.97f,.9f,.75f));
   style.alignment=TextAnchor.MiddleCenter;

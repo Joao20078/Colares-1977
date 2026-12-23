@@ -1,5 +1,11 @@
 # Roadmap
 
+## RC173.0 — Campanha e investigação
+
+As oito atividades e os três acontecimentos de região já têm cobertura automatizada. Priorizar uma rodada com jogadores que desconhecem as soluções. Registrar quais pistas descobriram sem abrir Hipóteses e em quais trechos a localização do som ou a leitura do ambiente ainda confundiu a investigação.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1730.md)
+
 ## RC172.0 — Integração da região norte
 
 As duas laterais da capela, os lotes afastados e a travessia do igarapé entraram na regressão do mundo. Manter como referência os [31 pares de imagens e os pontos de bloqueio](My%20project/QA/Screenshots/WorldConsistency/Comparison/). A próxima rodada de desempenho deve cobrir o cais e a rua de casas durante as trocas de clima.

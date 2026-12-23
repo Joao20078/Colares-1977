@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC173.0 — Limites dos testes de campo
+
+O teste da campanha posiciona o jogador perto das evidências e usa entradas virtuais. Os testes de travessia usam rotas separadas. Faltam uma exploração aberta com controle físico, revisão linguística e visual dos dez idiomas e uma sessão longa para medir travamentos e uso de memória. A comparação de imagens é feita pelo jogador. O caderno reconhece a abertura de um par de fotografias, sem classificar o conteúdo da imagem.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1730.md)
+
 ## RC172.0 — Alcance da validação
 
 Os trajetos de QA cobrem os eixos principais e as ramificações, com trechos específicos de navegação e desempenho. Permanecem sem cobertura a exploração manual livre por toda a borda, um salvamento antigo do usuário e uma campanha completa de oito capítulos nesta revisão. Os tempos do Editor variam por região e por quadro. A meta de 60 FPS constantes não está comprovada para todo o mapa. [Medições por trecho](My%20project/QA/RC1720.md#desempenho).

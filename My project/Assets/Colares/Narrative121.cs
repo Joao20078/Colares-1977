@@ -139,7 +139,7 @@ public sealed class Narrative121:MonoBehaviour {
   return style;
  }
  void OnGUI(){
-  if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&remaining<=0)||!ClearView())return;
+  if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading||StoryEvents1211.InField))||!ClearView())return;
   float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
   float scale=Mathf.Clamp(Screen.height/825f,.9f,1.34f)*TextScale;
   float left=Mathf.Round(Screen.width*.035f);

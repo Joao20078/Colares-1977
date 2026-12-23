@@ -3814,6 +3814,174 @@ MonoBehaviour:
     m_Localized: "J\u2019ai rep\xE9r\xE9 les maisons, le quai et l\u2019\xE9picerie. Je noterai les autres lieux en chemin."
     m_Metadata:
       m_Items: []
+  - m_Id: 950
+    m_Localized: Note de terrain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951
+    m_Localized: "Piste \xE0 v\xE9rifier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952
+    m_Localized: "\xC9couter les coups dans la chambre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 953
+    m_Localized: Trouver Seu Bento sur le quai.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954
+    m_Localized: "Allumer une radio, changer de station et \xE9couter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955
+    m_Localized: Photographier le fleuve au bout du quai.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956
+    m_Localized: "Comparer deux clich\xE9s dans Photos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 957
+    m_Localized: "R\xE9pondre \xE0 l\u2019\xE9cho devant la chapelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 958
+    m_Localized: "Suivre la piste derri\xE8re la chapelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959
+    m_Localized: "\xC9clairer la photo suspendue dans la cabane de la clairi\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 960
+    m_Localized: "Deux coups pr\xE8s du dernier feuillet. Qui m\u2019a pr\xE9c\xE9d\xE9 ici ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 961
+    m_Localized: "Bento s\u2019est arr\xEAt\xE9. Le bois a gard\xE9 le rythme de ses pas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962
+    m_Localized: "J\u2019ai chang\xE9 de station. Le sifflement a perc\xE9 les voix."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963
+    m_Localized: "La lumi\xE8re est sur le film. O\xF9 \xE9tait la barque ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 964
+    m_Localized: "C\xF4te \xE0 c\xF4te, il manque un indice. Qui a not\xE9 l\u2019heure des clich\xE9s ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 965
+    m_Localized: "J\u2019ai r\xE9pondu \xE0 la cloche. Le premier son venait de derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 966
+    m_Localized: "La lueur me devan\xE7ait. Puis des pas ont r\xE9sonn\xE9 derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967
+    m_Localized: "L\u2019ampoule a gr\xE9sill\xE9 pr\xE8s du papier. Je d\xE9crirai ce que j\u2019ai vu. La cause reste inconnue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968
+    m_Localized: "\xC9couter les coups"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969
+    m_Localized: Suivre Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 970
+    m_Localized: Observer le fleuve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971
+    m_Localized: Frapper le fil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 972
+    m_Localized: Explorer la piste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 973
+    m_Localized: "\xC9clairer la photo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 974
+    m_Localized: Regardez vers le bruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975
+    m_Localized: Suivez Seu Bento sur le quai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 976
+    m_Localized: "Suivez la lumi\xE8re sur la piste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 977
+    m_Localized: "R\xE9pondre \xE0 l\u2019\xE9cho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 978
+    m_Localized: Maintenir pour examiner la photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 979
+    m_Localized: Comparer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980
+    m_Localized: Une photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981
+    m_Localized: "Je me suis arr\xEAt\xE9, moi. Le quai a continu\xE9 \xE0 marcher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982
+    m_Localized: "Deux coups ? Personne ne frappe de l\u2019int\xE9rieur de cette chambre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 983
+    m_Localized: "Le sifflement a pr\xE9c\xE9d\xE9 les voix. \xC7a, je m\u2019en souviens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984
+    m_Localized: "J\u2019ai entendu de l\u2019int\xE9rieur. La cloche ne bougeait pas, Miguel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985
+    m_Localized: "J\u2019y suis pass\xE9 de jour. J\u2019ai aussi entendu quelqu\u2019un revenir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986
+    m_Localized: "Au dispensaire, je note l\u2019heure d\u2019arriv\xE9e. Pas celle de la peur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 987
+    m_Localized: Retourner la feuille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988
+    m_Localized: "Au dos, le gardien a not\xE9 ce qui restait au d\xE9p\xF4t. Deux sacs de sel et un plateau de balance encore mouill\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989
+    m_Localized: "\xAB Joana, range la cha\xEEne. Si le plateau cogne encore, ouvre la fen\xEAtre. D\u2019ici je vois ta lampe. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 990
+    m_Localized: "Sur la carte du p\xEAcheur, la fen\xEAtre est \xE0 l\u2019est de la pirogue. Le trait de crayon pointe \xE0 l\u2019oppos\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991
+    m_Localized: "La cha\xEEne explique le bruit. La fen\xEAtre explique une lumi\xE8re. J\u2019ignore encore ce que le p\xEAcheur a vu sur l\u2019autre rive."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

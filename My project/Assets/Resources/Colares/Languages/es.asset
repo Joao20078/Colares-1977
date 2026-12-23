@@ -3814,6 +3814,174 @@ MonoBehaviour:
     m_Localized: "Marqu\xE9 las casas, el muelle y la tienda. Anotar\xE9 los dem\xE1s lugares cuando los visite."
     m_Metadata:
       m_Items: []
+  - m_Id: 950
+    m_Localized: Nota de campo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951
+    m_Localized: Indicio por verificar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952
+    m_Localized: Escuchar los golpes en el cuarto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 953
+    m_Localized: Buscar a Seu Bento en el muelle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954
+    m_Localized: Encender una radio, cambiar de emisora y escuchar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955
+    m_Localized: "Fotografiar el r\xEDo desde la punta del muelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956
+    m_Localized: "Juntar dos im\xE1genes en Fotos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 957
+    m_Localized: Responder al eco frente a la capilla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 958
+    m_Localized: Seguir el sendero tras la capilla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959
+    m_Localized: "Iluminar la foto colgada en la caba\xF1a del claro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 960
+    m_Localized: "Dos golpes junto a la \xFAltima hoja. \xBFQui\xE9n estuvo aqu\xED antes?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 961
+    m_Localized: "Bento se par\xF3. Las tablas siguieron el ritmo de sus pasos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962
+    m_Localized: "Cambi\xE9 de emisora. El silbido atraves\xF3 las voces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963
+    m_Localized: "La luz sali\xF3 en la foto. \xBFD\xF3nde estaba el barco?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 964
+    m_Localized: "Juntas, a\xFAn falta un dato. \xBFQui\xE9n anot\xF3 la hora de cada foto?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 965
+    m_Localized: "Respond\xED a la campana. El primer sonido vino de atr\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 966
+    m_Localized: "La luz me llevaba ventaja. Luego o\xED pasos detr\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967
+    m_Localized: "La bombilla sise\xF3 junto al papel. Contar\xE9 lo visto. La causa queda abierta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968
+    m_Localized: Escuchar los golpes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969
+    m_Localized: Ir con Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 970
+    m_Localized: "Observar el r\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971
+    m_Localized: Tocar el alambre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 972
+    m_Localized: "Explorar el desv\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 973
+    m_Localized: Iluminar la foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 974
+    m_Localized: Mira hacia el sonido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975
+    m_Localized: Sigue a Seu Bento por el muelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 976
+    m_Localized: Sigue la luz por el camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 977
+    m_Localized: Responder al eco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 978
+    m_Localized: "Mant\xE9n para examinar la foto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 979
+    m_Localized: Comparar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980
+    m_Localized: Una foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981
+    m_Localized: "Yo par\xE9 primero, joven. El muelle sigui\xF3 andando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982
+    m_Localized: "\xBFDos golpes? En ese cuarto nadie llama desde dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 983
+    m_Localized: El silbido vino antes que las voces. Eso lo recuerdo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984
+    m_Localized: "Lo o\xED desde dentro. La campana estaba quieta, Miguel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985
+    m_Localized: "Pas\xE9 por ah\xED de d\xEDa. Tambi\xE9n o\xED a alguien volver."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986
+    m_Localized: "Anoto la hora de llegada al puesto. La del susto no la s\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 987
+    m_Localized: Dar vuelta a la hoja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988
+    m_Localized: "El guardia anot\xF3 al dorso lo que qued\xF3 en el almac\xE9n. Dos sacos de sal y un platillo de balanza a\xFAn mojado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989
+    m_Localized: "\xABJoana, guarda la cadena. Si el platillo golpea de nuevo, abre la ventana. Desde aqu\xED veo tu l\xE1mpara\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 990
+    m_Localized: "En el mapa del pescador, la ventana queda al este de la canoa. La marca de l\xE1piz se\xF1ala el lado opuesto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991
+    m_Localized: "La cadena explica el ruido. La ventana explica una luz. A\xFAn no s\xE9 qu\xE9 vio el pescador en la otra orilla."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

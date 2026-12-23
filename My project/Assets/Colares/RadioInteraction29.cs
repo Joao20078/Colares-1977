@@ -20,7 +20,7 @@ public sealed class RadioInteraction29:MonoBehaviour {
  void Update(){
   if(InteractionFocus120.Target()!=this||!nearby)return;
   if(Tap(Cmd.Use)){nearby.Toggle();Arrival159.Done(Lesson.Use);}
-  else if(Tap(Cmd.Tune))nearby.Next();
+  else if(Tap(Cmd.Tune)&&nearby.Powered){nearby.Next();StoryEvents1211.Tuned(nearby);}
  }
  RadioBroadcast29[] radios;
  void Start(){radios=FindObjectsByType<RadioBroadcast29>(FindObjectsSortMode.None);}

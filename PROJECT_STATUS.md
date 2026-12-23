@@ -1,5 +1,13 @@
 # Estado
 
+## RC173.0 — Gameplay & Horror Overhaul
+
+Miguel agora investiga sons, acompanha Seu Bento, sintoniza um rádio, fotografa um clarão, compara imagens, responde ao eco, segue uma luz pelo ramal e examina a foto da cabana. São oito atividades opcionais integradas ao caderno. Os 16 identificadores da campanha e o formato de salvamento v2 permanecem válidos.
+
+No Unity 6000.6.11f1, a campanha com as atividades chegou à escolha da manchete, créditos e retorno. A reabertura recuperou as oito notas, os três acontecimentos de região e uma fotografia. O ensaio de campo verificou as portas e os versos dos documentos nas três casas depois da capela. A travessia usa o terreno já corrigido na RC172.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1730.md)
+
 ## RC172.0 — Beta Polish 04 · World Consistency
 
 O acesso ao ramal atrás da capela secundária foi corrigido. A trilha tem uma superfície contínua, duas passagens em torno do largo e saídas para a residência abandonada, o oratório e a estação de observação. O Play Mode verificou os dois sentidos da travessia, a restauração na varanda, o igarapé e a investigação. O projeto continua na cena Colares_RC149. Não houve geração de executável.

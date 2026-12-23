@@ -3814,6 +3814,174 @@ MonoBehaviour:
     m_Localized: "Die H\xE4user, der Anleger und der Laden sind eingezeichnet. Weitere Orte trage ich unterwegs ein."
     m_Metadata:
       m_Items: []
+  - m_Id: 950
+    m_Localized: Feldnotiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951
+    m_Localized: Offene Spur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952
+    m_Localized: Im Zimmer auf das Klopfen achten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 953
+    m_Localized: Seu Bento am Steg suchen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954
+    m_Localized: "Radio einschalten, Sender wechseln und zuh\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955
+    m_Localized: Am Ende des Stegs den Fluss fotografieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956
+    m_Localized: "Zwei Abz\xFCge unter Fotos vergleichen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 957
+    m_Localized: Vor der Kapelle das Echo erwidern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 958
+    m_Localized: Dem Pfad hinter der Kapelle folgen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959
+    m_Localized: "Das Bild in der H\xFCtte auf der Lichtung anleuchten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 960
+    m_Localized: Zweimal Klopfen beim letzten Blatt. Wer war vor mir hier?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 961
+    m_Localized: Bento blieb stehen. Die Planken klopften im Takt weiter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962
+    m_Localized: Sender gewechselt. Der Pfeifton durchdrang die Stimmen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963
+    m_Localized: Das Licht ist auf dem Film. Wo war das Boot?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 964
+    m_Localized: Ein Hinweis fehlt. Wer hat die Uhrzeit der Aufnahmen notiert?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 965
+    m_Localized: Ich antwortete der Glocke. Der erste Ton kam von hinten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 966
+    m_Localized: "Das Licht wich vor mir zur\xFCck. Dann Schritte hinter mir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967
+    m_Localized: Die Lampe zischte am Papier. Ich schildere, was ich sah. Die Ursache bleibt offen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968
+    m_Localized: "Auf Klopfen h\xF6ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969
+    m_Localized: Seu Bento begleiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 970
+    m_Localized: Fluss beobachten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971
+    m_Localized: Draht antippen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 972
+    m_Localized: Abzweig erkunden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 973
+    m_Localized: Foto beleuchten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 974
+    m_Localized: Zur Schallquelle blicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975
+    m_Localized: Seu Bento am Steg folgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 976
+    m_Localized: Dem Licht am Pfad folgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 977
+    m_Localized: Dem Echo antworten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 978
+    m_Localized: "Halten, um das Bild zu pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 979
+    m_Localized: Vergleichen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980
+    m_Localized: Einzelbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981
+    m_Localized: Ich blieb stehen, Junge. Der Steg lief weiter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982
+    m_Localized: Zweimal? In dem Zimmer klopft niemand von innen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 983
+    m_Localized: "Erst kam der Pfiff, dann die Stimmen. Das wei\xDF ich noch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984
+    m_Localized: "Ich h\xF6rte es drinnen. Die Glocke stand still, Miguel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985
+    m_Localized: "Ich war tags\xFCber dort. Auch ich h\xF6rte jemanden zur\xFCckgehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986
+    m_Localized: "Ich notiere die Ankunft in der Station. Wann der Schreck war, wei\xDF ich nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 987
+    m_Localized: Blatt umdrehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988
+    m_Localized: "Der W\xE4chter notierte hinten, was im Lager blieb. Zwei S\xE4cke Salz und eine noch nasse Waagschale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989
+    m_Localized: "\u201EJoana, leg die Kette weg. Wenn die Schale wieder klopft, \xF6ffne das Fenster. Ich sehe von hier deine Lampe.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 990
+    m_Localized: "Auf der Karte des Fischers liegt das Fenster \xF6stlich vom Kanu. Der Bleistiftstrich zeigt zur anderen Seite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991
+    m_Localized: "Die Kette erkl\xE4rt das Ger\xE4usch. Das Fenster erkl\xE4rt ein Licht. Was der Fischer am anderen Ufer sah, wei\xDF ich noch immer nicht."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

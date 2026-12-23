@@ -3816,6 +3816,174 @@ MonoBehaviour:
     m_Localized: "Marquei a rua das casas, o cais e a venda. Vou anotar os outros lugares quando passar por l\xE1."
     m_Metadata:
       m_Items: []
+  - m_Id: 950
+    m_Localized: Nota de campo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951
+    m_Localized: Pista a conferir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952
+    m_Localized: No quarto, escutar as batidas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 953
+    m_Localized: Procurar Seu Bento no cais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954
+    m_Localized: "Ligar um r\xE1dio, mudar a esta\xE7\xE3o e escutar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955
+    m_Localized: Na ponta do cais, fotografar o rio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956
+    m_Localized: Juntar duas imagens na aba Fotos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 957
+    m_Localized: Na frente da capela, responder ao eco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 958
+    m_Localized: "Seguir a trilha por tr\xE1s da capela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959
+    m_Localized: Examinar com a lanterna a foto pendurada na cabana da clareira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 960
+    m_Localized: "Dois toques junto \xE0 \xFAltima folha. Quem estava aqui antes de mim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 961
+    m_Localized: Bento parou. A madeira continuou a bater no ritmo dos passos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962
+    m_Localized: "Mudei de esta\xE7\xE3o. O assobio atravessou a fala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963
+    m_Localized: A luz saiu na foto. Onde estava o barco?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 964
+    m_Localized: Lado a lado, ainda falta uma coisa. Quem marcou a hora de cada foto?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 965
+    m_Localized: "Respondi ao sino. O primeiro som veio de tr\xE1s de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 966
+    m_Localized: "No ramal, a luz recuava comigo. Depois ouvi os passos l\xE1 atr\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967
+    m_Localized: "A l\xE2mpada chiou diante do papel. Escrevo o que vi. A causa fica em aberto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968
+    m_Localized: Escutar as batidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969
+    m_Localized: Ir com Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 970
+    m_Localized: Observar o rio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971
+    m_Localized: Tocar o arame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 972
+    m_Localized: Investigar o ramal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 973
+    m_Localized: Iluminar a fotografia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 974
+    m_Localized: Olhe para a origem do som
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975
+    m_Localized: Acompanhe Seu Bento pelo cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 976
+    m_Localized: Siga a luz pela trilha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 977
+    m_Localized: Responder ao eco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 978
+    m_Localized: Segure para examinar a foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 979
+    m_Localized: Comparar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980
+    m_Localized: Uma foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981
+    m_Localized: "Eu parei primeiro, mo\xE7o. O cais \xE9 que foi andando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982
+    m_Localized: "Dois toques? Naquele quarto ningu\xE9m bate por dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 983
+    m_Localized: O assobio veio antes da fala. Disso eu me lembro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984
+    m_Localized: "Ouvi l\xE1 de dentro. O sino estava quieto, Miguel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985
+    m_Localized: "Passei por aquele ramal de dia. Tamb\xE9m ouvi algu\xE9m voltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986
+    m_Localized: "No posto eu anoto a hora da chegada. A do susto, n\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 987
+    m_Localized: Virar a folha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988
+    m_Localized: "O vigia anotou no verso o que ficou no dep\xF3sito. Duas sacas de sal e um prato de balan\xE7a, ainda molhado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989
+    m_Localized: "\xABJoana, guarde a corrente. Se o prato bater de novo, abra a janela. Daqui eu vejo a sua lamparina.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 990
+    m_Localized: "No mapa do pescador, a janela fica a leste da canoa. O risco a l\xE1pis aponta para o outro lado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991
+    m_Localized: A corrente explica o barulho. A janela explica uma luz. Continuo sem saber o que o pescador viu na outra margem.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

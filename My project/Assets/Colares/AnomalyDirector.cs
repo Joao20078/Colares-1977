@@ -66,8 +66,8 @@ namespace Colares
 
         public static bool Active=>instance&&instance.id>=0;
         public static bool Witness=>Active&&instance.visibleNow&&instance.id!=9;
-        public static float Hush=>Active?instance.hush:0;
-        public static float Noise=>Active?instance.noise:0;
+        public static float Hush=>Active?instance.hush:StoryEvents1211.FieldQuiet;
+        public static float Noise=>Active?instance.noise:StoryEvents1211.FieldNoise;
         public static Vector3 Point=>Active?instance.focus:Vector3.zero;
         public static int Current=>Active?instance.id:-1;
         internal const int NightStart=28;
@@ -97,7 +97,7 @@ namespace Colares
         Vector3 focus,center,forward,right,from;
 
         public static float Lamp(Vector3 p){
-            if(!Active)return 1;
+            if(!Active)return StoryEvents1211.FieldLamp(p);
             var a=instance;
             float distance=Vector3.Distance(a.from,p);
             float gain=AmbientSound130.ReduceFlashes?.28f:1;
@@ -224,7 +224,7 @@ namespace Colares
             if(!story||!evidence||Time.timeScale<=0)return;
             var cam=InteractionFocus120.View();
             if(!cam||movie&&movie.Playing||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||
-               CinematicAtmosphere133.Visible||story.SignalActive||StoryEvents1211.Active){
+               CinematicAtmosphere133.Visible||story.SignalActive||StoryEvents1211.Active||StoryEvents1211.InField){
                 if(id>=0){SaveSighting();last[id]=Time.time;Cancel();wait=25;}
                 return;
             }

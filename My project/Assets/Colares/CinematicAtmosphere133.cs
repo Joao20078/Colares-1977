@@ -78,6 +78,12 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
    }
   }
  }
+ internal void Countercurrent(Vector3 at,float strength){
+  if(!inReel)return;
+  float amount=strength*(AmbientSound130.ReduceFlashes?.22f:.91f);
+  Shader.SetGlobalVector("_NightShaft",new Vector4(at.x,at.y,at.z,amount));
+  Shader.SetGlobalVector("_Batel",new Vector4(at.x,at.z,.16f+strength*2,amount));
+ }
  internal void Afterglow(Vector3 at,float t){
   inReel=true;
   float opacity=Mathf.SmoothStep(0,1,t*4)*Mathf.SmoothStep(0,1,(1-t)*3);
@@ -119,7 +125,7 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
  void Update(){
   if(crossing||inReel)return;
   if(!player||!glow||Time.timeScale==0)return;
-  if(!InteractionFocus120.View()||InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||VillageDialogue10.Speaking){
+  if(!InteractionFocus120.View()||InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||StoryEvents1211.InField||VillageDialogue10.Speaking){
    if(active)Finish();
    return;
   }

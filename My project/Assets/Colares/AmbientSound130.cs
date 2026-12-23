@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel, Breath }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -15,10 +15,10 @@ public sealed class AmbientSound130 : MonoBehaviour {
  public static bool ReduceFlashes {get;private set;}
  // Reserve one source for the tool in Miguel's hands. A burst of wind,
  // birds or radio static must not exhaust the player's mechanical feedback.
- const int sharedVoices=8;
- readonly AudioSource[] voices=new AudioSource[sharedVoices+3];
+ const int sharedVoices=8, breathChannel=sharedVoices+3;
+ readonly AudioSource[] voices=new AudioSource[breathChannel+1];
  readonly AudioClip[] library=new AudioClip[System.Enum.GetValues(typeof(Cue)).Length];
- readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[sharedVoices+3];
+ readonly AudioLowPassFilter[] obstructions=new AudioLowPassFilter[breathChannel+1];
  readonly float[] meter=new float[512];
  float nextMeter,trim=1;
  // Short bursts share headroom. Never lift a quiet passage or rewrite a slider.
@@ -92,7 +92,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static AudioClip Synthesize(Cue cue){
   const int rate=22050;
   float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f,2.4f,4.8f,5.3f,.58f,2.6f,1.8f,2.5f,3.9f,1.28f,2.15f,3.22f,2.46f,5.9f,2.7f,6.4f,3.7f};
-  var data=new float[Mathf.RoundToInt(rate*lengths[(int)cue])];
+  var data=new float[Mathf.RoundToInt(rate*(cue==Cue.Breath?.53f:lengths[(int)cue]))];
   var rng=new System.Random(1977+(int)cue);
   float a=0,b=0;
   for(int i=0;i<data.Length;i++){
@@ -139,6 +139,13 @@ public sealed class AmbientSound130 : MonoBehaviour {
      if(age>=0)v=weight*(Mathf.Exp(-age*15)*(Ring(103)+1.8f*a)+
        .49f*(n-b)*Mathf.Exp(-age*7)+.54f*a*Mathf.Exp(-Mathf.Abs(age-.16f)*17));
      break;
+    }
+    case Cue.Breath:{
+     // A closed-mouth intake before the answer, never recorded speech.
+     float air=(a-.82f*b)*(.17f+.22f*Ring(438));
+     float pitch=w*(133-21*u)+.21f*Ring(7);
+     float throat=Mathf.Sin(pitch)+.39f*Mathf.Sin(pitch*2)+.19f*Mathf.Sin(pitch*4);
+     v=(air*3.4f+throat*.22f*Mathf.SmoothStep(1,0,u*1.7f))*Mathf.Sin(Mathf.PI*u);break;
     }
     case Cue.Filament:{
      float bend=u*u*(3-2*u);
@@ -205,7 +212,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
   // Keep the delayed reply in sync with the second reflection, even during heavy rain.
-  int channel=bus==Bus.Interface?sharedVoices+2:cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
+  int channel=cue==Cue.Breath?breathChannel:bus==Bus.Interface?sharedVoices+2:cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
   int end=channel<0?sharedVoices:channel+1;
   for(int i=channel<0?0:channel;i<end;i++){
    var s=current.voices[i];
@@ -218,7 +225,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    };
    s.clip=current.library[(int)cue];
    s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.18f*occupied));
-   s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank?56:128;
+   s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank||cue==Cue.Breath?56:128;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
    s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);
    var wall=current.obstructions[i];
@@ -231,7 +238,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
   cinema=FindAnyObjectByType<Cinematic15>();
   if(!SetMix())Debug.LogError("Parâmetros do mixer indisponíveis");
   for(int i=0;i<library.Length;i++){
-   if(i>=(int)Cue.Assobio){
+   if(i==(int)Cue.Breath)library[i]=Synthesize(Cue.Breath);
+   else if(i>=(int)Cue.Assobio){
     var clip=Resources.Load<AudioClip>("Estuario/"+(Cue)i);
     if(clip&&clip.loadState!=AudioDataLoadState.Failed)library[i]=clip;
     else {
@@ -244,7 +252,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    }else library[i]=Synthesize((Cue)i);
   }
   for(int i=0;i<voices.Length;i++){
-   var g=new GameObject(i==sharedVoices+2?"Teclas":i>sharedVoices?"Resposta da margem":i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
+   var g=new GameObject(i==breathChannel?"Respiração":i==sharedVoices+2?"Teclas":i>sharedVoices?"Resposta da margem":i==sharedVoices?"Mecanismo da bancada":"Voz ambiental "+i);g.transform.SetParent(transform,false);
    var s=voices[i]=g.AddComponent<AudioSource>();
    if(i>=sharedVoices)s.priority=56;
    obstructions[i]=g.AddComponent<AudioLowPassFilter>();
@@ -567,6 +575,6 @@ public sealed class AmbientSound130 : MonoBehaviour {
   foreach(var voice in voices)if(voice)voice.Stop();
   if(beds!=null)foreach(var bed in beds)if(bed)bed.Stop();
  }
- void OnDestroy(){if(current==this)current=null;for(int i=0;i<(int)Cue.Assobio;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
+ void OnDestroy(){if(library[(int)Cue.Breath])Destroy(library[(int)Cue.Breath]);if(current==this)current=null;for(int i=0;i<(int)Cue.Assobio;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }
 }

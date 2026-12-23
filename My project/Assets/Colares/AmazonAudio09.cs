@@ -139,6 +139,14 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   if(under&&choice==2)feet.PlayOneShot(under,gain*.24f);
   if(wetBlend>.42f&&floor==MaterialUnderfoot.Timber&&shelter<.18f)
    feet.PlayOneShot(soles[(int)MaterialUnderfoot.Wet*Variants+choice],gain*.33f*wetBlend);
+  // A second resonator beneath the deck, only on selected contacts.
+  if(floor==MaterialUnderfoot.Timber&&side>0&&choice==0){
+   bool pier=at.x< -47&&Mathf.Abs(at.z+32)<5;
+   AmbientSound130.Play(pier?AmbientSound130.Cue.Costado:AmbientSound130.Cue.Creak,
+    AmbientSound130.Bus.Efeitos,at-Vector3.up*.24f,master*(pier?.23f:.14f),true,1.06f-.22f*pace);
+  }
+  if((floor==MaterialUnderfoot.Mud||floor==MaterialUnderfoot.Wet)&&pace>.44f&&choice==2)
+   AmbientSound130.Play(AmbientSound130.Cue.Drip,AmbientSound130.Bus.Efeitos,at,master*.17f,true,1.49f);
   if(floor==MaterialUnderfoot.Grass&&choice==1)
    AmbientSound130.Play(AmbientSound130.Cue.Leaves,AmbientSound130.Bus.Efeitos,at,.115f,true,1.26f);
   contacts++;lastFloor=floor;lastVariant=choice;
@@ -172,6 +180,13 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.65f;
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
+  // Rain takes on a low wooden resonance under the pier shelter and a
+  // shorter metallic decay in the radio room. Keep the loop phase continuous.
+  var pos=player.position;
+  bool byPier=pos.x< -44&&Mathf.Abs(pos.z+32)<6;
+  bool byRadio=Mathf.Abs(pos.x-13)<5&&Mathf.Abs(pos.z+66)<5;
+  roofRain.pitch=Mathf.MoveTowards(roofRain.pitch,byPier?.72f:byRadio?1.32f:1,Time.deltaTime*.72f);
+  roofRain.panStereo=Mathf.Lerp(roofRain.panStereo,Mathf.Sin(pos.z*.73f)*shelter*.14f,Time.deltaTime*3);
   // Keep the sound beside the listener as Miguel follows the riverbank.
   water.transform.position=new Vector3(-55,0,Mathf.Clamp(player.position.z,-88,276));
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}

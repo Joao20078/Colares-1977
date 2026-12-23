@@ -1,0 +1,106 @@
+
+using UnityEngine;
+using Cue=Colares.AmbientSound130.Cue;
+namespace Colares {
+public sealed partial class StoryEvents1211 {
+ // Flock, shutters, crossing. One opportunity per district per campaign, no
+ // spawning inside a house. Never compete with a staged event or a reading.
+ Mesh wings;
+ Material feathers;
+ MeshRenderer flock;
+ readonly Vector3[] birds=new Vector3[9*7];
+ Vector3 forward,side;
+ void ConsiderBeat(int count,Vector3 p){
+  checkAt=Time.time+1.1f;
+  if(sky&&sky.indoors||count>=16)return;
+  bool dark=sky&&(sky.Night||sky.Evening);
+  int which=!dark&&count>=1&&Mathf.Abs(p.x)<6&&p.z>19&&p.z<85?0:
+   dark&&count>=6&&Mathf.Abs(p.x)<10&&p.z>96&&p.z<168?1:
+   count>=10&&p.x>72&&p.x<222&&Mathf.Abs(p.z)<14?2:-1;
+  if(which<0)return;
+  int seen=Campaign163.GetInt(Encounters);
+  if((seen&(1<<which))!=0)return;
+  forward=Vector3.ProjectOnPlane(lens.transform.forward,Vector3.up).normalized;
+  if(forward.sqrMagnitude<.8f)return;
+  if(which!=1&&!PrepareFlock())return;
+  side=Vector3.Cross(Vector3.up,forward);
+  encounter=which;startAt=p;clock=0;
+  signalAt=p+forward*13-side*5+Vector3.up*2;
+  Campaign163.SetInt(Encounters,seen|1<<which);
+  Chime(which==0?Cue.Bark:which==1?Cue.Switch:Cue.Copa,signalAt,.49f,.83f);
+ }
+ void AmbientBeat(Vector3 p){
+  float prev=clock;clock+=Time.deltaTime;
+  float t=clock;
+  float length=encounter==0?6.2f:encounter==1?7.2f:5.6f;
+  if(t>length||GroundDistance(startAt,p)>25){
+   StopField();Phenomena12.Rest(23);restAt=Time.time+Random.Range(46,79);return;
+  }
+  quiet=Mathf.SmoothStep(0,.94f,t/1.38f)*Mathf.SmoothStep(0,1,(length-t)/1.67f);
+  if(encounter==1){
+   staticLevel=.82f*quiet;
+   if(prev<1.46f&&t>=1.46f)Chime(Cue.Veneziana,startAt+side*8+forward*5,.51f,1.13f);
+   if(prev<3.18f&&t>=3.18f)Chime(Cue.Shutters,startAt-side*9,.43f,.86f);
+   if(prev<5.46f&&t>=5.46f)Chime(Cue.Wick,startAt+side*5,.36f,.89f);
+   return;
+  }
+  bool day=encounter==0;
+  if(prev<1.14f&&t>=1.14f)Chime(day?Cue.Leaves:Cue.AnsweringSteps,signalAt,.57f,.81f);
+  if(day&&prev<2.02f&&t>=2.02f)Chime(Cue.CanopyReply,startAt+forward*12+side*3+Vector3.up*6,.45f,1.18f);
+  if(t<1.04f)return;
+  float u=Mathf.Clamp01((t-1.04f)/(length-1.04f));
+  signalAt=startAt+forward*(day?14+u*6:17-u*4)+side*Mathf.Lerp(-10,16,u)
+   +Vector3.up*(day?3.2f+u*11:1.64f+Mathf.Sin(u*3)*1.25f);
+  if(!day&&lights){
+   // Backlight lags the silhouette and sinks into the leaves on the far side.
+   painting=true;
+   float halo=Mathf.SmoothStep(0,1,(u-.17f)*6)*Mathf.SmoothStep(0,1,(.83f-u)*4);
+   lights.ReelLight(signalAt+forward*1.92f-side*.43f+Vector3.up*.17f,halo*.94f,true,false);
+  }
+  Flight(signalAt,u,t,day);
+ }
+ bool PrepareFlock(){
+  if(flock)return true;
+  var shader=Shader.Find("Universal Render Pipeline/Unlit");
+  if(!shader||!shader.isSupported)return false;
+  var root=new GameObject("Revoada");
+  root.transform.SetParent(transform,false);
+  var filter=root.AddComponent<MeshFilter>();
+  flock=root.AddComponent<MeshRenderer>();flock.enabled=false;
+  flock.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+  feathers=new Material(shader);
+  feathers.SetColor("_BaseColor",new Color(.067f,.074f,.065f));
+  feathers.SetFloat("_Cull",0);
+  flock.sharedMaterial=feathers;
+  wings=new Mesh{name="Asas sobre a rua"};wings.MarkDynamic();
+  wings.vertices=birds;
+  var faces=new int[birds.Length/7*15];
+  int[] bird={0,1,2,0,2,3,0,4,1,0,5,4,0,6,1};
+  for(int i=0;i<faces.Length;i++)faces[i]=7*(i/15)+bird[i%15];
+  wings.triangles=faces;filter.sharedMesh=wings;
+  return true;
+ }
+ void Flight(Vector3 at,float u,float t,bool day){
+  flock.transform.position=at;
+  float visibility=Mathf.SmoothStep(0,1,Mathf.Min(u,1-u)*7);
+  for(int j=0;j<9;j++){
+   float beat=t*(day?13+.36f*j:4.1f)+1.72f*j;
+   float size=(day?.73f+.07f*(j%4):j==0?2.36f:0)*visibility;
+   Vector3 p=(day?side*(-j*.52f)+forward*(2.4f*Mathf.Sin(27*j))+Vector3.up*(Mathf.Sin(j*4)*1.08f-j*.17f):Vector3.zero);
+   int k=j*7;
+   var flap=Vector3.up*(size*Mathf.Sin(beat));
+   var bank=(day?.68f+.34f*Mathf.Sin(j*1.33f+t):.42f);
+   var across=(forward*Mathf.Cos(bank)+side*Mathf.Sin(bank))*size;
+   var path=(side*Mathf.Cos(bank)-forward*Mathf.Sin(bank))*size;
+   birds[k]=p+path*.18f;
+   birds[k+1]=p-path*.24f;
+   birds[k+2]=p+across*.37f+flap*.13f;
+   birds[k+3]=p+across*.69f+flap*.42f-path*.17f;
+   birds[k+4]=p-across*.37f+flap*.13f;
+   birds[k+5]=p-across*.69f+flap*.42f-path*.17f;
+   birds[k+6]=p+Vector3.up*size*.087f;
+  }
+  wings.vertices=birds;wings.RecalculateBounds();flock.enabled=true;
+ }
+}
+}

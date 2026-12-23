@@ -138,7 +138,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  public static bool Showing(VillageResident10 actor)=>showing&&actor&&Speaking==actor;
  bool trying;
  string offer;
- float soundAt;
+ float soundAt,nextBreath;
  int normalVisits;
  void Demonstrate(){
   var job=trade[residentId];
@@ -290,6 +290,17 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  else if(AnomalyDirector.Active&&AnomalyDirector.Witness)intro=n.residentName=="Nilo Pires"?
   Lex.Key("VillageDialogue.199"):
   Lex.Key("VillageDialogue.200");
+ if(!Narrative121.Filed&&residentId>=0&&residentId<6){
+  if(StoryEvents1211.Found(StoryEvents1211.Link(residentId))&&!StoryEvents1211.Heard(residentId)){
+   intro=Lex.Key("Trail.voice"+residentId);
+   StoryEvents1211.HeardLine(residentId);
+  }
+ }
+ if(Time.time>=nextBreath){
+  nextBreath=Time.time+18;
+  AmbientSound130.Play(AmbientSound130.Cue.Breath,AmbientSound130.Bus.Ambiente,n.transform.position+Vector3.up*1.45f,.24f,true,
+   residentId==1||residentId==3||residentId==5?1.32f:.86f+.044f*residentId);
+ }
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 

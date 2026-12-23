@@ -138,7 +138,8 @@ public sealed class VillageResident10 : MonoBehaviour {
    AnomalyDirector.Hush>(personality==1||personality==5?.55f:.88f));
   bool passing=nearby&&AnomalyDirector.Current==14&&AnomalyDirector.Hush>.1f;
   bool vigil=StoryEvents1211.Vigil&&StoryEvents1211.Stillness>.4f&&(StoryEvents1211.Attention-transform.position).sqrMagnitude<33*33;
-  bool stimulus=vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
+  bool startled=StoryEvents1211.Alarm(transform.position);
+  bool stimulus=startled||vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
   if(stimulus){
    if(!wasSignal){
     bool familiar=AnomalyDirector.Active&&Remembered==AnomalyDirector.Current;
@@ -152,7 +153,7 @@ public sealed class VillageResident10 : MonoBehaviour {
      if(heardAtNight!=signal&&Campaign163.Active>=0)Campaign163.SetInt(memoryKey,signal+1);
      heardAtNight=signal;
     }
-    AlertPoint=vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
+    AlertPoint=startled?StoryEvents1211.FieldPoint:vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
     holdBreath=Time.time+listenFor[personality];
    }
   }
@@ -200,6 +201,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   else if(night)candidate=origin+Vector3.ClampMagnitude(axis,personality==0?3.2f:2.8f);
   else if(personality>=6)candidate=destination;
   else if(personality!=0)candidate=origin+axis*Random.Range(.65f,1f)+Vector3.Cross(Vector3.up,axis.normalized)*Random.Range(-.68f,.68f);
+  if(night&&!porch&&personality<6&&StoryEvents1211.Found(StoryEvents1211.Link(personality))){
+   // After the visit, leave the middle of the street to listen from shelter.
+   candidate=origin+Vector3.ClampMagnitude(axis,personality==0?1.62f:1.15f);
+  }
   if(!Grounded(candidate,out var ground)){
    candidate=destination;meeting=market=false;
   }else candidate=ground.point+Vector3.up*groundOffset;
@@ -257,6 +262,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool speaking=VillageDialogue10.Speaking==this;float distance=cam?Vector3.Distance(cam.transform.position,transform.position):float.PositiveInfinity;bool near=speaking||distance<1.5f;if(!attentive&&distance<3.2f&&cam){var direction=cam.transform.position-transform.position;direction.y=0;if(direction.sqrMagnitude>.01f&&Clear(direction.normalized,Mathf.Max(.1f,distance-.65f))){attentive=true;attentionUntil=Time.time+2.5f+personality*.25f;}}if(distance>4.2f)attentive=false;bool noticing=attentive&&Time.time<attentionUntil;
   Listen();
   bool signal=OnAlert;
+  bool leading=StoryEvents1211.Guiding(this);
   bool night=AfterDark;
   bool rain=weather&&weather.intensity>.7f;
   bool evening=weather&&weather.Evening;
@@ -268,10 +274,19 @@ public sealed class VillageResident10 : MonoBehaviour {
   // Passers-by can overhear a pair. Talking directly always takes precedence.
   if(InCompany)noticing=false;
   bool busy=near||noticing||signal||rain||StoryEvents1211.Active||unease>.4f||night;
-  if(busy)LeaveConversation();
+  if(busy||leading)LeaveConversation();
+  if(leading&&!speaking&&!signal){
+   // Let Bento choose his way along the pier with the ordinary avoidance and footing tests.
+   var goal=StoryEvents1211.PierGoal;
+   if(distance>6||Vector3.ProjectOnPlane(goal-transform.position,Vector3.up).sqrMagnitude<.16f){
+    RoutineState="Esperando Miguel";Pose(0);return;
+   }
+   rain=returning=noticing=near=false;busy=true;wait=0;
+   hasRoutineTarget=true;routineTarget=goal;routineSpeed=1;
+  }
   if(StoryEvents1211.Active&&!near&&!signal){RoutineState="Atento ao ambiente";Pose(0);return;}
   if(!busy&&TalkToNeighbor())return;
-  if(!signal&&!near&&!noticing&&Time.time<stillUntil){
+  if(!leading&&!signal&&!near&&!noticing&&Time.time<stillUntil){
    RoutineState="Escutando a rua";Pose(0);return;
   }
   if(signal&&!speaking){
@@ -302,7 +317,7 @@ public sealed class VillageResident10 : MonoBehaviour {
    var toWork=point-transform.position;
    if(toWork.sqrMagnitude>.02f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(toWork),Time.deltaTime*4);
   }else if(!near&&!noticing&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if((near||noticing)&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
-  RoutineState=rain?"Retornando ao ponto inicial":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
+  RoutineState=leading?"Mostrando o cais":rain?"Retornando ao ponto inicial":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
   // A long pause at the door is followed by a short return, including on long campaign nights.
   if(night&&returning&&hasReachedDoor)RoutineState="Olhando a rua";
   if(!returning&&!rain&&!hasRoutineTarget)ChooseRoutine(night);

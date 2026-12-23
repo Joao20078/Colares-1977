@@ -1,0 +1,294 @@
+
+using UnityEngine;
+using static Colares.Controls159;
+using Cue=Colares.AmbientSound130.Cue;
+
+namespace Colares {
+// Each bit describes a conclusion Miguel can defend. Unfinished experiments are
+// deliberately repeatable. Neither a timer nor a reference to a scene object is saved.
+public sealed partial class StoryEvents1211 {
+ const string Findings="Colares.Field173";
+ const string Encounters="Colares.Encounters173";
+ static StoryEvents1211 field;
+ CinematicAtmosphere133 lights;
+ AtmosphericWeather26 sky;
+ VillageResident10 guide;
+ RadioBroadcast29 receiver;
+ Camera lens;
+ int task=-1,notice=-1,encounter=-1;
+ float clock,focus,noticeUntil,quiet,staticLevel,restAt,checkAt;
+ Vector3 startAt,signalAt,meeting;
+ bool painting,echo,shotReady;
+ string prompt;
+ float meter,nextPlate;
+ public static int Recorded=>Campaign163.GetInt(Findings);
+ internal static bool Found(int index)=>index>=0&&index<8&&(Recorded&(1<<index))!=0;
+ internal static bool FieldReading=>field&&(field.prompt!=null||field.noticeUntil>Time.time);
+ internal static bool InField=>field&&(field.task>=0||field.encounter>=0);
+ internal static float FieldQuiet=>field?field.quiet:0;
+ internal static float FieldNoise=>field?field.staticLevel:0;
+ internal static Vector3 FieldPoint=>field?field.signalAt:default;
+ internal static float FieldLamp(Vector3 p){
+  if(Cinematic15.StreetCut>0)return 1-Cinematic15.StreetCut*(1-Mathf.InverseLerp(15,27,Mathf.Abs(p.z-114)));
+  if(!field||field.encounter!=1)return 1;
+  float d=Vector3.Distance(p,field.startAt);
+  float delay=field.clock-d*.057f;
+  return 1-(AmbientSound130.ReduceFlashes?.24f:.97f)*Mathf.SmoothStep(0,1,delay/.67f)
+   *Mathf.SmoothStep(0,1,(4.9f-delay)/1.33f)*(1-Mathf.InverseLerp(19,33,d));
+ }
+ internal static bool Alarm(Vector3 p)=>field&&field.quiet>.48f&&
+   (field.encounter>=0||field.task==5||field.task==2)&&(p-field.startAt).sqrMagnitude<690;
+ internal static bool Guiding(VillageResident10 actor)=>field&&field.task==1&&field.guide==actor;
+ internal static Vector3 PierGoal=>field.meeting;
+ const string Witnesses="Colares.FieldWitness173";
+ internal static int Link(int resident)=>resident switch{0=>1,1=>0,2=>2,3=>5,4=>6,5=>4,_=>-1};
+ internal static bool Heard(int resident)=>resident>=0&&resident<6&&(Campaign163.GetInt(Witnesses)&(1<<resident))!=0;
+ internal static void HeardLine(int resident){
+  if(Campaign163.Active>=0&&resident>=0&&resident<6)Campaign163.SetInt(Witnesses,Campaign163.GetInt(Witnesses)|1<<resident);
+ }
+ internal static void FieldNotes(int index,GUIStyle ink,GUIStyle caption){
+  bool done=Found(index);
+  GUILayout.Space(8);
+  Lex.Line(Lex.Key(done?"Trail.note":"Trail.lead"),caption);
+  Lex.Line(Lex.Key((done?"Trail.result":"Trail.where")+index),ink);
+  if(done){
+   for(int i=0;i<6;i++){
+    if(Link(i)!=index||!Heard(i))continue;
+    foreach(var actor in VillageResident10.ActiveResidents){
+     if(!actor||Objectives1201.ResidentIndex(actor.residentName)!=i)continue;
+     Lex.Line(actor.residentName,caption);
+     Lex.Line("“"+Lex.Key("Trail.voice"+i)+"”",ink);
+     if(index==2||index==5)Lex.Line(Lex.Key("Copy.note"),caption);
+     break;
+    }
+   }
+  }
+  GUILayout.Space(13);
+ }
+ void InitField(){
+  field=this;lights=FindAnyObjectByType<CinematicAtmosphere133>();
+  sky=FindAnyObjectByType<AtmosphericWeather26>();ResetField();
+ }
+ void ResetField(){
+  StopField();nextPlate=0;notice=-1;noticeUntil=0;restAt=Time.time+29;checkAt=restAt;
+ }
+ void DisposeField(){
+  if(field==this)field=null;
+  if(wings)Destroy(wings);
+  if(feathers)Destroy(feathers);
+ }
+ void StopField(){
+  if(painting&&lights&&(!cinematic||!cinematic.Playing))lights.EndReel();
+  if(flock)flock.enabled=false;
+  painting=shotReady=echo=false;quiet=staticLevel=focus=clock=meter=0;
+  task=encounter=-1;guide=null;receiver=null;prompt=null;
+ }
+ void BeginField(int index,Vector3 p){
+  StopField();task=index;startAt=p;signalAt=p;
+  if(index==0)signalAt=main.Item(7).position+Vector3.up*.41f;
+ }
+ void Record(int index){
+  if(Found(index)||Menu16.FreeExploration||Campaign163.Active<0)return;
+  Campaign163.SetInt(Findings,Recorded|1<<index);
+  if(task==index)StopField();
+  notice=index;noticeUntil=Time.time+4;
+  Phenomena12.Rest(19);restAt=Time.time+19;
+  AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.22f);
+ }
+ internal static void Compared(){
+  if(field&&field.main&&field.main.Total>=8)field.Record(4);
+ }
+ // The file has to reach disk before the river sighting counts.
+ internal static bool Framed=>field&&field.task==3&&field.shotReady;
+ internal static void Exposed(){if(field&&field.task==3)field.Record(3);}
+ internal static void Tuned(RadioBroadcast29 radio){
+  if(!field||!field.CanStart(2)||!radio||!radio.Powered)return;
+  field.BeginField(2,field.player.transform.position);
+  field.receiver=radio;field.signalAt=radio.transform.position;
+  field.Chime(Cue.Tuning,field.signalAt,.32f,.74f);
+ }
+ bool CanStart(int n)=>main&&player&&Campaign163.Active>=0&&!Menu16.FreeExploration&&
+  main.Total>=n*2&&!Found(n)&&!InField&&!Active&&!Busy()&&!AnomalyDirector.Active&&!CinematicAtmosphere133.Visible;
+ static float GroundDistance(Vector3 a,Vector3 b){
+  float x=a.x-b.x,z=a.z-b.z;return Mathf.Sqrt(x*x+z*z);
+ }
+ void Suggest(int n,Cmd key=Cmd.Tune)=>prompt=Label(key)+"   "+Lex.Key("Trail.do"+n);
+ void Seek(int count,Vector3 p){
+  if(count>=1&&!Found(0)&&main.Item(7)&&main.Item(0)&&GroundDistance(p,main.Item(0).position)<5.4f){
+   Suggest(0);if(Tap(Cmd.Tune)){BeginField(0,p);Chime(Cue.Wood,signalAt,.48f,.86f);}
+  }else if(count>=6&&!Found(3)&&p.x< -61&&p.x> -69&&Mathf.Abs(p.z+32)<2.75f){
+   Suggest(3,Cmd.Camera);
+   if(PhotoArchive45.UsingCamera&&lights&&Time.time>=nextPlate)BeginField(3,p);
+  }else if(count>=2&&!Found(1)&&p.x< -45&&Mathf.Abs(p.z+32)<10){
+   foreach(var who in VillageResident10.ActiveResidents){
+    if(!who||Objectives1201.ResidentIndex(who.residentName)!=0||GroundDistance(p,who.transform.position)>4.7f)continue;
+    Suggest(1);
+    if(Tap(Cmd.Tune)){
+     BeginField(1,p);guide=who;signalAt=who.transform.position;
+     meeting=new Vector3(signalAt.x< -59?-54.6f:-62,signalAt.y,-32);
+     Chime(Cue.Paddle,meeting,.37f,.93f);
+    }
+    break;
+   }
+  }else if(count>=10&&!Found(5)&&Mathf.Abs(p.x)<4&&p.z>=169&&p.z<178.4f){
+   Suggest(5);
+   if(Tap(Cmd.Tune)){
+    BeginField(5,p);signalAt=new(-.54f,5.34f,179.41f);Chime(Cue.Wire,signalAt,.51f,.74f);
+   }
+  }else if(count>=12&&!Found(6)&&p.z>=192&&p.z<201.5f&&Mathf.Abs(p.x)<5.7f){
+   Suggest(6);
+   if(Tap(Cmd.Tune)&&lights){BeginField(6,p);Chime(Cue.AnsweringSteps,new(1,1,205),.5f,1.07f);}
+  }else if(count>=14&&!Found(7)&&cinematic&&cinematic.FieldPrint&&
+    Vector3.Distance(lens.transform.position,cinematic.FieldPrint.position)<3.4f){
+   Suggest(7,Cmd.Torch);
+   if(player.HandLight&&player.HandLight.isActiveAndEnabled)BeginField(7,p);
+  }
+ }
+ bool FieldUpdate(int count){
+  prompt=null;meter=-1;shotReady=false;lens=InteractionFocus120.View();
+  bool camera=PhotoArchive45.UsingCamera;
+  if(!lens||Active||Campaign163.Active<0||Menu16.FreeExploration||VillageDialogue10.Speaking||
+     (cinematic&&cinematic.Playing)||(phenomena&&phenomena.SignalActive)||AnomalyDirector.Active||
+     (!painting&&CinematicAtmosphere133.Visible)||(!camera&&InteractionFocus120.Blocked())){
+   if(InField)StopField();
+   return false;
+  }
+  var p=player.transform.position;
+  if(encounter>=0){AmbientBeat(p);return true;}
+  // The original camera, doors and conversations retain their input priority.
+  if(task>=0){
+   if((task!=3&&(camera||clock>36))||GroundDistance(startAt,p)>24){StopField();return false;}
+   clock+=Time.deltaTime;Experiment(p);return task>=0;
+  }
+  // Give the existing one-shot paper impressions priority, also after a reload.
+  if(count%2==1&&(Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0)return false;
+  if(!camera&&InteractionFocus120.Target() is RadioInteraction29)return false;
+  if(!camera||p.x< -61)Seek(count,p);
+  if(task<0&&prompt==null&&!camera&&Time.time>=checkAt&&Time.time>=restAt&&Time.time>=Phenomena12.RestUntil)
+   ConsiderBeat(count,p);
+  return InField;
+ }
+ bool Centered(Vector3 at,float radius){
+  var point=lens.WorldToViewportPoint(at);
+  return point.z>0&&new Vector2((point.x-.5f)*lens.aspect,point.y-.5f).sqrMagnitude<radius*radius;
+ }
+ void Accumulate(bool correct,float seconds){
+  focus=Mathf.MoveTowards(focus,correct?1:0,Time.deltaTime/seconds*(correct?1:1.7f));
+  meter=focus;if(focus>=1)Record(task);
+ }
+ // The pier ends in a collision barrier. A ray to the horizon can cross it
+ // while the player cannot. Only an opaque, visible obstacle spoils a plate.
+ readonly RaycastHit[] photoHits=new RaycastHit[16];
+ bool ClearPlate(Vector3 line){
+  int n=Physics.RaycastNonAlloc(lens.transform.position,line.normalized,photoHits,line.magnitude-.2f,
+   lens.cullingMask,QueryTriggerInteraction.Ignore);
+  if(n==photoHits.Length)return false;
+  for(int i=0;i<n;i++){
+   var hit=photoHits[i].collider;
+   if(hit.transform.IsChildOf(player.transform))continue;
+   if(hit is TerrainCollider||hit.TryGetComponent<Renderer>(out var visible)&&visible.enabled)return false;
+  }
+  return true;
+ }
+ void Glow(float strength,bool river){
+  painting=true;lights.ReelLight(signalAt,strength,true,river);
+ }
+ void Experiment(Vector3 p){
+  switch(task){
+   case 0:{
+    if(GroundDistance(p,startAt)>4){StopField();break;}
+    float beat=clock%2.18f;
+    if(beat<Time.deltaTime||beat>=.38f&&beat-Time.deltaTime<.38f)Chime(Cue.Wood,signalAt,.47f,.81f);
+    quiet=.37f;prompt=Lex.Key("Trail.listen");
+    Accumulate(Centered(signalAt,.19f),1.26f);break;
+   }
+   case 1:{
+    if(!guide||GroundDistance(p,guide.transform.position)>10){StopField();break;}
+    float walked=GroundDistance(signalAt,guide.transform.position);
+    prompt=Lex.Key("Trail.follow");meter=Mathf.Clamp01(walked/Mathf.Max(2,GroundDistance(signalAt,meeting)));
+    if(walked>2&&GroundDistance(p,startAt)>1.4f&&GroundDistance(p,guide.transform.position)<3.65f&&
+       GroundDistance(meeting,guide.transform.position)<.76f){
+     Chime(Cue.Costado,meeting+Vector3.forward*2,.53f,.74f);Record(1);
+    }
+    break;
+   }
+   case 2:{
+    if(!receiver||!receiver.Powered||Vector3.Distance(lens.transform.position,signalAt)>3.5f){StopField();break;}
+    quiet=.79f;staticLevel=.36f+.53f*Mathf.Sin(clock*2.8f)*Mathf.Sin(clock*2.8f);
+    if(clock>1.07f&&!echo){echo=true;Chime(Cue.Wire,signalAt,.36f,1.38f);}
+    prompt=Lex.Key("Trail.listen");Accumulate(Centered(signalAt,.21f),2.5f);break;
+   }
+   case 3:{
+    if(!PhotoArchive45.UsingCamera||p.x> -60.3f||Mathf.Abs(p.z+32)>3.1f){StopField();break;}
+    float a=clock*.58f;
+    signalAt=new(-80+1.6f*Mathf.Sin(a),2.85f+1.7f*Mathf.Cos(a),-27+4.4f*Mathf.Sin(a*.68f));
+    if(clock<1.6f){quiet=.8f*clock/1.6f;break;}
+    if(!echo){echo=true;Chime(Cue.Undertow,new(-67,0,-31),.53f,.89f);}
+    float intensity=Mathf.SmoothStep(0,1,(clock-1.6f)/1.1f)*Mathf.SmoothStep(0,1,(14-clock)/2);
+    Glow(intensity,true);quiet=.86f*intensity;
+    var line=signalAt-lens.transform.position;
+    shotReady=intensity>.47f&&Centered(signalAt,.145f)&&
+     ClearPlate(line);
+    if(PhotoArchive45.Guides)prompt=Lex.Key(shotReady?"Photo.ready":"Photo.frame");
+    if(clock>14){StopField();nextPlate=Time.time+9;}
+    break;
+   }
+   case 5:{
+    if(GroundDistance(p,startAt)>5){StopField();break;}
+    quiet=Mathf.SmoothStep(0,1,clock/1.45f);
+    if(clock>=2&&!echo){echo=true;Chime(Cue.Bell,p+Vector3.back*6,.45f,.82f);}
+    if(echo){
+     prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.answer");meter=1-(clock-2)/2.7f;
+     if(Tap(Cmd.Tune)){Chime(Cue.Bell,signalAt,.34f,1.12f);Record(5);}
+     else if(clock>=4.7f)StopField();
+    }else prompt=Lex.Key("Trail.listen");
+    break;
+   }
+   case 6:{
+    float z=p.z;
+    if(Mathf.Abs(p.x)>7||z<189){StopField();break;}
+    float along=Mathf.InverseLerp(199,208,z);
+    signalAt=new(Mathf.Lerp(1.25f,-.65f,along),1.49f+.22f*Mathf.Sin(clock*2),205+8*along);
+    // Count sight along the walk, not a single frame directly over the light.
+    // Walking underneath it with a narrow FOV must not discard the sighting.
+    if(Centered(signalAt,.48f))focus=Mathf.Min(1,focus+Time.deltaTime);
+    quiet=.85f;Glow(Mathf.SmoothStep(0,.87f,clock/1.2f),false);prompt=Lex.Key("Trail.path");
+    if(along>.39f&&!echo){echo=true;Chime(Cue.Grass,new(-3,1,207),.45f,.7f);}
+    if(along>=1&&focus>.38f){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
+    break;
+   }
+   case 7:{
+    if(!cinematic.FieldPrint||!player.HandLight||!player.HandLight.isActiveAndEnabled){StopField();break;}
+    var paper=cinematic.FieldPrint;
+    signalAt=paper.position;
+    var ray=signalAt-lens.transform.position;
+    if(ray.magnitude>3.6f){StopField();break;}
+    bool looking=Centered(signalAt,.17f)&&(!InteractionFocus120.Sight(lens.transform.position,ray.normalized,out var hit,ray.magnitude-.11f)
+     ||hit.transform.IsChildOf(paper));
+    prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.inspect");
+    staticLevel=focus*.46f;
+    if(looking&&focus>.4f&&!echo){echo=true;Chime(Cue.Filament,signalAt,.27f,.81f);}
+    Accumulate(looking&&Held(Cmd.Tune),1.55f);break;
+   }
+  }
+ }
+ void FieldHud(){
+  if(!lens||Time.timeScale<=0||VillageDialogue10.Speaking||!PhotoArchive45.UsingCamera&&InteractionFocus120.Blocked()||
+     PhotoArchive45.UsingCamera&&task!=3)return;
+  bool note=notice>=0&&Time.time<noticeUntil&&task<0;
+  if(!note&&prompt==null)return;
+  var text=note?Lex.T("Trail.note")+"   ·   "+Lex.T("Trail.result"+notice):Lex.Show(prompt);
+  int pt=TextPt(Mathf.Clamp(Screen.height/49,14,21));
+  float width=Mathf.Min(Screen.width*.62f,pt*37);
+  var shade=shotReady?new Color(.7f,.94f,.78f):new Color(.95f,.87f,.67f);
+  var style=RetroPrompt143.Style(pt,shade);
+  style.alignment=TextAnchor.MiddleCenter;style.wordWrap=true;
+  width=Mathf.Min(width,style.CalcSize(new GUIContent(text)).x+28);
+  float h=style.CalcHeight(new GUIContent(text),width-24)+16;
+  var rect=new Rect((Screen.width-width)*.5f,Screen.height*.185f,width,h);
+  RetroPrompt143.Ink(rect,new Color(.042f,.055f,.05f,.89f));
+  GUI.Label(new(rect.x+12,rect.y,rect.width-24,h),text,style);
+  if(meter>=0&&!note)RetroPrompt143.Ink(new Rect(rect.x,rect.yMax-2,width*Mathf.Clamp01(meter),2),shade);
+ }
+}
+}

@@ -1,0 +1,257 @@
+## Referência RC172.0 (before)
+
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-13.55, 0.84, -62.07)
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-50.00, 0.31, -31.53)
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(-18.60, -0.05, -46.29)
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-6.49, -0.05, 115.12)
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.00, 0.32, 144.00)
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+## Primeira compilação do ensaio, falha corrigida (probe-cc)
+
+Assets\Colares\Editor\FieldCheck173.cs(75,41): error CS0117: 'StoryEvents1211' does not contain a definition for 'Framed'
+
+## Diagnóstico antes de ajustar a linha de visão e os intervalos (probe)
+
+RC173 evento 1 ocorrido=False em=(0.00, 0.09, 135.00) silêncio=0 memória=1
+RC173 7 fim da trilha tarefa=-1 foco=0 pos=(-0.40, 0.07, 236.80) sinal=(-1.58, 1.63, 212.00) film=False active=False anomalia=-1 mira=False notas=63
+
+## Regressão detectada na captura com obstáculo invisível (final)
+
+InvalidDataException: Atividade do capítulo 4
+RC159 saída 1
+
+## Campanha e controles no Editor (play)
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC168 amostra cais frames=96 ms=1450.2 fps=66.20 mediana=14.96 p95=16.17 pico=0.098017 luz=False dia=1.00 corte=188 pos=(0.00, 0.10, -75.00)
+RC168 amostra quarto frames=96 ms=885.3 fps=108.43 mediana=8.63 p95=10.43 pico=0.066954 luz=False dia=1.00 corte=188 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC173 1 fim tarefa=-1 foco=0 pos=(0.00, 0.12, 43.00) sinal=(15.60, 14.15, 62.91) film=False active=False anomalia=-1 mira=False notas=1
+RC168 E=True id=7 tentativas=1 ponto=(-13.55, 0.84, -62.07)
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-13.55, 0.84, -62.07)
+RC168 E=True id=1 tentativas=4 ponto=(-45.78, 0.48, -14.02)
+RC173 guia até (-55.13, 0.32, -32.00) atividade=Caminhando
+RC173 fala Bento=True voz=False nota=1
+RC173 2 fim tarefa=-1 foco=0 pos=(-56.91, 0.39, -32.00) sinal=(-59.13, 0.32, -32.00) film=False active=False anomalia=-1 mira=False notas=3
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-50.00, 0.31, -31.53)
+RC168 amostra noite frames=96 ms=1356.0 fps=70.80 mediana=13.94 p95=15.24 pico=0.066707 luz=False dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1413.9 fps=67.90 mediana=14.60 p95=15.67 pico=0.056272 luz=True dia=0.00 corte=120 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC173 3 fim tarefa=-1 foco=0 pos=(13.60, 0.84, -65.49) sinal=(13.60, 1.71, -67.04) film=False active=False anomalia=-1 mira=False notas=7
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC173 visada Map boundary distância=6,65 render=False
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=3
+RC173 4 fim tarefa=-1 foco=0 pos=(0.00, 0.09, 135.00) sinal=(-5.00, 2.09, 148.00) film=False active=False anomalia=-1 mira=False notas=15
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC173 5 fim tarefa=-1 foco=0 pos=(-11.31, 0.32, 117.12) sinal=(-5.00, 2.09, 148.00) film=False active=False anomalia=-1 mira=False notas=31
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.93)
+RC173 6 fim tarefa=-1 foco=0 pos=(0.00, 0.09, 174.00) sinal=(-0.54, 5.34, 179.41) film=False active=False anomalia=-1 mira=False notas=63
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC168 amostra ponte frames=96 ms=918.0 fps=104.57 mediana=9.51 p95=10.40 pico=0.071682 luz=True dia=0.00 corte=120 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC173 7 fim tarefa=-1 foco=0 pos=(113.00, 0.11, 0.00) sinal=(126.07, 1.99, -15.54) film=False active=False anomalia=-1 mira=False notas=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC173 8 fim tarefa=-1 foco=0 pos=(237.55, 0.24, 35.40) sinal=(238.00, 2.07, 36.98) film=False active=False anomalia=-1 mira=False notas=255
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00965
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.00, 0.32, 144.00)
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+## Reabertura no Editor após as oito atividades (reload)
+
+RC168 reabertura 16/16 edição=2
+RC168 última ficha=14 próximo=-1 respostas=255
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=1
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+## Três moradas no ramal (north)
+
+RC159 OK Materiais e shaders do ramal no dispositivo ativo
+RC171 controlador raio=0,32 degrau=0,30 centro=(0.00, 0.90, 0.00) altura=1,8
+RC159 OK Relevo em 9483 pontos, falhas 0
+RC159 OK Alpendre Residencia isolada A
+RC159 OK Foco da porta Residencia isolada A
+RC159 OK Abrir com E Residencia isolada A
+RC159 OK Abrigo de chuva Residencia isolada A
+RC159 OK Ler Carta sem destinatário
+RC159 captura verso-1 1216x624
+RC159 OK Saída para a trilha Residencia isolada A
+RC159 OK Alpendre Armazem abandonado
+RC159 OK Foco da porta Armazem abandonado
+RC159 OK Abrir com E Armazem abandonado
+RC159 OK Abrigo de chuva Armazem abandonado
+RC159 OK Ler Registro do armazém
+RC159 captura verso-0 1216x624
+RC159 OK Saída para a trilha Armazem abandonado
+RC159 OK Alpendre Residencia isolada B
+RC159 OK Foco da porta Residencia isolada B
+RC159 OK Abrir com E Residencia isolada B
+RC159 OK Abrigo de chuva Residencia isolada B
+RC159 OK Ler Anotação do pescador
+RC159 captura verso-2 1216x624
+RC159 OK Saída para a trilha Residencia isolada B
+RC171 percurso de cápsula 213,9 m
+RC159 OK IDs 0–2 no slot de QA
+RC171 áudio wind pico=0,018020 espacial=0,79 volume=0,1878
+RC159 OK Saída espacial de wind
+RC171 áudio canopy pico=0,000011 espacial=1,00 volume=0,0135
+RC159 OK Saída espacial de canopy
+RC171 áudio forest pico=0,006123 espacial=1,00 volume=0,0936
+RC159 OK Saída espacial de forest
+RC171 áudio rainLayer pico=0,006725 espacial=0,88 volume=0,0937
+RC159 OK Saída espacial de rainLayer
+RC159 saída 0
+
+## Validação de acesso e navegação (map)
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC172 partida (0.00, 0.10, -75.00) câmera=935x480 step=0,3 slope=45 raio=0,32
+RC172 chão (0.00, 1.00, 89.00) RC081 Natural terrain -0,050
+RC172 chão (-6.00, 1.00, 89.00) RC081 Natural terrain -0,050
+RC172 chão (0.00, 1.00, 92.00) Trilha de terra -0,037
+RC172 chão (-5.71, 1.00, 183.00) Trilha de terra 0,008
+RC172 chão (-5.60, 1.00, 190.00) Trilha de terra 0,014
+RC172 chão (-2.00, 1.00, 194.00) Trilha de terra 0,014
+RC172 chão (0.00, 1.00, 199.00) Trilha de terra 0,009
+RC172 chão (0.00, 1.00, 200.00) Trilha de terra 0,014
+RC172 chão (0.00, 1.00, 201.00) Trilha de terra 0,015
+RC172 chão (0.00, 1.00, 208.00) Trilha de terra -0,004
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC172 viagem ida fim=(22.00, 0.55, 215.48) m=316,81 corrida=0,00 salto=0 ar=0,000 desnível=0,099
+RC172 viagem volta fim=(0.00, 0.14, -57.08) m=300,42 corrida=205,46 salto=0 ar=0,033 desnível=0,078
+RC172 morador Francisca (-3.36, 0.00, 108.83) até (-8.53, 0.01, 108.99) m=61,0
+RC172 morador Luzia (-2.48, -0.01, 174.10) até (0.78, 0.03, 173.79) m=34,9
+RC172 morador Dona Celina (2.70, 0.08, -55.07) até (3.89, -0.03, -51.76) m=59,7
+RC172 morador Raimundo (2.37, 0.08, -68.21) até (2.68, 0.08, -57.29) m=43,4
+RC172 morador Antonio (13.98, -0.03, 0.15) até (13.51, -0.03, 0.21) m=54,2
+RC172 morador Joana Sales (4.32, -0.05, -30.00) até (4.33, -0.05, -30.66) m=33,2
+RC172 morador Seu Bento (-60.78, 0.32, -32.00) até (-59.15, 0.32, -32.00) m=45,4
+RC172 morador Nilo Pires (16.23, 0.04, 0.08) até (16.24, 0.04, 0.08) m=48,5
+RC159 OK Rotina Francisca
+RC159 OK Rotina Luzia
+RC159 OK Rotina Dona Celina
+RC159 OK Rotina Raimundo
+RC159 OK Rotina Antonio
+RC159 OK Rotina Joana Sales
+RC159 OK Rotina Seu Bento
+RC159 OK Rotina Nilo Pires
+RC172 viagem ida-leste fim=(21.62, 0.55, 216.05) m=302,42 corrida=187,86 salto=0 ar=0,033 desnível=0,114
+RC159 OK Checkpoint na varanda
+RC159 OK Restaurar varanda do arquivo
+RC172 viagem volta-leste fim=(0.00, 0.14, -57.08) m=301,85 corrida=0,00 salto=0 ar=0,033 desnível=0,078
+RC172 viagem igarape fim=(234.08, 0.03, 29.07) m=306,46 corrida=206,05 salto=0 ar=0,033 desnível=0,135
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC171 medição 1920x1080 com câmera 853x480
+RC159 OK Travessia a 1080p dia
+RC171 FullHD noite=False frames=1350 t=10.70s FPS=126.19 mediana=7.72 p95=9.26 p99=11.60 máx=17.95 ms acima16.67=2
+RC159 OK Travessia a 1080p chuva noturna
+RC171 FullHD noite=True frames=1346 t=10.72s FPS=125.58 mediana=7.87 p95=8.96 p99=10.77 máx=15.84 ms acima16.67=0
+RC172 fim
+RC159 saída 0
+
+## Retomada de uma cópia da RC172.0 (backup)
+
+RC168 backup 15/16 última=13 próximo=14 respostas=255
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+## Outra ordem e outra manchete (detour)
+
+RC168 entrega (0.00, 0.10, -75.00) fov=60 mãos livres
+RC173 respiração Seu Bento conversa=True pico=0,0010132 amostras=809 espacial=1
+RC168 E=True id=1 tentativas=4 ponto=(-45.78, 0.48, -14.02)
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.93)
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(0.40, 0.32, 187.93)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-50.00, 0.31, -31.53)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 E=True id=7 tentativas=1 ponto=(-13.55, 0.84, -62.07)
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(-13.55, 0.84, -62.07)
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.00, 0.32, 144.00)
+RC168 edição 1 desvio=True
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+## Compilação no projeto principal e tabelas (editor)
+
+*** Tundra build success (18.31 seconds), 9 items updated, 1112 evaluated
+RC162 tabela pt-BR = 991
+RC162 tabela en = 991
+RC162 tabela es = 991
+RC162 tabela fr = 991
+RC162 tabela de = 991
+RC162 tabela it = 991
+RC162 tabela ru = 991
+RC162 tabela zh-Hans = 991
+RC162 tabela ja = 991
+RC162 tabela ko = 991
+Exiting batchmode successfully now!
+
+## Conferências adicionais
+
+Cena Colares_RC149.unity com SHA-256 4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58
+Comparação dos JSON v2 da partida de referência e da campanha com atividades. Os mesmos 16 IDs de evidência, capítulo 8, próximo filme 9 e epílogo concluído.
+Diário Colares.Encounters173 = 7, Colares.Field173 = 255, Colares.FieldWitness173 = 1
+1 foto(s) no slot de teste.

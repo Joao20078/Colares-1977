@@ -3816,6 +3816,174 @@ MonoBehaviour:
     m_Localized: "Ho segnato le case, il molo e l\u2019emporio. Aggiunger\xF2 gli altri luoghi quando ci passer\xF2."
     m_Metadata:
       m_Items: []
+  - m_Id: 950
+    m_Localized: Nota sul campo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 951
+    m_Localized: Pista da verificare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 952
+    m_Localized: Ascoltare i colpi nella stanza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 953
+    m_Localized: Cercare Seu Bento sul molo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 954
+    m_Localized: Accendere la radio, cambiare stazione e ascoltare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955
+    m_Localized: Fotografare il fiume dalla punta del molo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 956
+    m_Localized: Confrontare due scatti in Foto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 957
+    m_Localized: "Rispondere all\u2019eco davanti alla cappella."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 958
+    m_Localized: Seguire il sentiero dietro la cappella.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959
+    m_Localized: Illuminare la foto appesa nella capanna della radura.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 960
+    m_Localized: "Due colpi vicino all\u2019ultimo foglio. Chi c\u2019era prima di me?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 961
+    m_Localized: "Bento si \xE8 fermato. Le assi hanno tenuto il passo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962
+    m_Localized: Ho cambiato stazione. Il fischio ha coperto le voci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963
+    m_Localized: "La luce \xE8 sulla pellicola. Dov\u2019era la barca?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 964
+    m_Localized: "Manca un dato. Chi ha segnato l\u2019ora di ogni scatto?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 965
+    m_Localized: Ho risposto alla campana. Il primo suono veniva da dietro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 966
+    m_Localized: La luce mi precedeva. Poi ho sentito passi alle spalle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967
+    m_Localized: "La lampadina ha sibilato sul foglio. Scrivo ci\xF2 che ho visto. La causa resta ignota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968
+    m_Localized: Ascolta i colpi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 969
+    m_Localized: Segui Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 970
+    m_Localized: Osserva il fiume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971
+    m_Localized: Tocca il filo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 972
+    m_Localized: Esplora la pista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 973
+    m_Localized: Illumina la foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 974
+    m_Localized: Guarda verso il suono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975
+    m_Localized: Segui Seu Bento lungo il molo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 976
+    m_Localized: Segui la luce sul sentiero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 977
+    m_Localized: "Rispondi all\u2019eco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 978
+    m_Localized: Tieni premuto per esaminare la foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 979
+    m_Localized: Confronta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980
+    m_Localized: Una foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981
+    m_Localized: Mi sono fermato io, ragazzo. Il molo ha continuato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982
+    m_Localized: Due colpi? Nessuno bussa da dentro quella stanza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 983
+    m_Localized: Prima il fischio, poi le voci. Lo ricordo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984
+    m_Localized: "L\u2019ho sentito da dentro. La campana era ferma, Miguel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985
+    m_Localized: "Ci sono passato di giorno. Anch\u2019io ho sentito qualcuno tornare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986
+    m_Localized: "Al posto medico segno l\u2019arrivo. L\u2019ora dello spavento non la so."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 987
+    m_Localized: Gira il foglio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988
+    m_Localized: "Sul retro il guardiano ha elencato ci\xF2 che restava in magazzino. Due sacchi di sale e un piatto di bilancia ancora bagnato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989
+    m_Localized: "\xABJoana, riponi la catena. Se il piatto batte ancora, apri la finestra. Da qui vedo la tua lampada.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 990
+    m_Localized: "Sulla mappa del pescatore la finestra \xE8 a est della canoa. La matita indica il lato opposto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991
+    m_Localized: "La catena spiega il rumore. La finestra spiega una luce. Non so ancora cosa vide il pescatore sull\u2019altra riva."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

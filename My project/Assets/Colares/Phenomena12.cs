@@ -68,7 +68,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  if(progress<thresholds[stage]||Time.time<RestUntil||CinematicAtmosphere133.Visible)return;
  if(weather&&weather.Daylight>.65f)return;
  if(delay<0)delay=Random.Range(Mathf.Lerp(12,5,progress/16f),Mathf.Lerp(24,12,progress/16f));
- if((cinematic&&cinematic.Playing)||Cinematic15.ClosedFrame==Time.frameCount||StoryEvents1211.Active||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!cam)return;
+ if((cinematic&&cinematic.Playing)||Cinematic15.ClosedFrame==Time.frameCount||StoryEvents1211.Active||StoryEvents1211.InField||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!cam)return;
  delay-=Time.deltaTime;if(delay>0)return;
  BeginSignal(cam);
  }

@@ -15,6 +15,24 @@ public sealed class OptionalArchive68:MonoBehaviour {
   return -1;
  }
  int focused=-1;
+ const string ReverseKey="Colares.Ramal173";
+ bool verso;
+ internal static void Marginalia(int id,GUIStyle heading,GUIStyle ink){
+  if(id<0||id>2)return;
+  int viewed=Campaign163.GetInt(ReverseKey);
+  if((viewed&(1<<id))==0)return;
+  Lex.Line(Lex.Key("OptionalArchive.2"),heading);
+  Lex.Line(Lex.Key("Trail.carbon"+id),ink);
+  if((viewed&7)==7){
+   GUILayout.Space(11);
+   Lex.Line(Lex.Key("Trail.cross"),ink);
+  }
+ }
+ void FlipPage(){
+  verso=!verso;scroll=Vector2.zero;
+  if(verso)Campaign163.SetInt(ReverseKey,Campaign163.GetInt(ReverseKey)|(1<<selected));
+  AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Interface,default,.26f);
+ }
  internal int Focus(Camera camera,ref float best){
   return focused=InteractionFocus120.Paper(camera,documents,documents.Length,null,null,ref best);
  }
@@ -25,6 +43,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
 
   if((!open&&InteractionFocus120.Blocked()))return;
   if(open){
+   if(selected>=0&&selected<3&&Tap(Cmd.Tune)){FlipPage();return;}
    if(Tap(Cmd.Confirm)&&selected>=0&&Notebook107.InspectArchive(selected)){
     IsOpen=open=false;ClosedFrame=Time.frameCount;return;
    }
@@ -47,7 +66,7 @@ public sealed class OptionalArchive68:MonoBehaviour {
  ShowRecord(id);
  }
  void ShowRecord(int id){
-  selected=id;
+  selected=id;verso=false;
   scroll=Vector2.zero;
   IsOpen=open=true;
  }
@@ -79,7 +98,13 @@ public sealed class OptionalArchive68:MonoBehaviour {
   for(int i=0;i<titles.Length;i++){
    if(!Has(i)||selected>=0&&selected!=i)continue;
    Lex.Line(titles[i],title);GUILayout.Space(7);
-   Lex.Document(notes[i],ink);GUILayout.Space(22);
+   if(i<3){
+    if(Notebook107.Stamp(Label(Cmd.Tune)+"   "+Lex.Key("Trail.back")))FlipPage();
+    GUILayout.Space(10);
+   }
+   if(verso&&i<3)Marginalia(i,title,ink);
+   else Lex.Document(notes[i],ink);
+   GUILayout.Space(22);
   }
   if(Has(8)&&Has(9)&&Has(10)){
    Lex.Line(Lex.Key("OptionalArchive.2"),title);

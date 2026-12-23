@@ -119,7 +119,7 @@ namespace Colares.EditorTools {
    int headline=detour?0:1;
    var folder=Path.GetFullPath("QA/SlotTests");
    Directory.CreateDirectory(folder);
-   string marker=Path.Combine(folder,detour?"detour168.txt":"passage168.txt");
+   string marker=Path.Combine(folder,Arg("-horror173")?(Arg("-before173")?"before173.txt":detour?"detour173.txt":"story173.txt"):detour?"detour168.txt":"passage168.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -181,6 +181,10 @@ namespace Colares.EditorTools {
     Assert(eye&&inv.Latest==14&&inv.Suggestion()==-1&&Campaign163.GetInt("Colares.Answers168")==255,"Memória das oito respostas");
     Debug.Log($"RC168 última ficha={inv.Latest} próximo={inv.Suggestion()} respostas={Campaign163.GetInt("Colares.Answers168")}");
     Assert(string.IsNullOrEmpty(Read<string>(Object.FindAnyObjectByType<Arrival159>(),"hint")),"Tutorial após créditos");
+    if(Arg("-horror173")&&!detour&&!Arg("-before173")){
+     Debug.Log($"RC173 reabertura descobertas={StoryEvents1211.Recorded} acontecimentos={Campaign163.GetInt("Colares.Encounters173")} fotos={Campaign163.Photos().Count()}");
+     Assert(StoryEvents1211.Recorded==255&&Campaign163.GetInt("Colares.Encounters173")==7&&Campaign163.Photos().Any(),"Fotos e notas na reabertura");
+    }
     Frame("reabertura");yield return 4;
     yield return K.Tab;yield return 7;Assert(Notebook107.IsOpen,"Caderno final");
     Frame("acervo");yield return 5;yield return K.Escape;yield return 12;
@@ -196,6 +200,9 @@ namespace Colares.EditorTools {
     Debug.Log($"RC168 recuperação da queda de {bank-Vector3.up*6} para {visitor.transform.position}");
     Assert(motor.isGrounded&&Vector3.Distance(visitor.transform.position,bank)<2,"Recuperação na margem");
     Assert(!film.Playing&&!StoryEvents1211.Active,"Não repetir após o fim");
+    if(Arg("-horror173")){
+     var visit=CheckVisit173();while(visit.MoveNext())yield return visit.Current;
+    }
     yield break;
    }
    if(!baseline&&!Arg("-survey168")&&!Arg("-walk168"))File.WriteAllText(marker,id);
@@ -207,11 +214,12 @@ namespace Colares.EditorTools {
    for(int i=0;i<inv.Length;i++)Debug.Log($"RC168 documento {i} {inv.Item(i).position} {inv.Item(i).name}");
    IEnumerator Film(int index){
     Time.captureDeltaTime=.112f;
-    bool shot=false,late=false,desk=false,roll=false,main=false;
+    bool shot=false,late=false,desk=false,roll=false,main=false,finalCut=false;
     for(int a=0;a<3600&&film.Playing;a++){
      float t=Read<float>(film,"elapsed");
      if(t>1.68f&&!shot){shot=true;Frame(chapters[index]);if(index==8)yield return 4;}
      if(!main&&t>6.9f){main=true;Frame("plano-"+chapters[index]);}
+     if(Arg("-horror173")&&!finalCut&&index>=2&&index<=7&&Read<int>(film,"beat")==index*3+2&&Read<float>(film,"localTime")>.49f){finalCut=true;Frame("corte-"+chapters[index]);}
      if(index==0&&t>13.94f&&!late){late=true;Frame("passagem");}
      if(index==8){
       if(!desk&&Read<bool>(film,"editingCopy")){
@@ -281,6 +289,9 @@ namespace Colares.EditorTools {
    Debug.Log($"RC168 porta do quarto {center} eixo={firstDoor.transform.forward} altura={inv.Item(0).position.y}");
    Pose(new Vector3(-3,.14f,center.z-2),center);yield return 14;
    Frame("fachada");yield return 4;
+   if(detour&&Arg("-horror173")){
+    var visit=CheckVisit173();while(visit.MoveNext())yield return visit.Current;
+   }
    int mask=0;
    for(int pair=0;pair<8;pair++){
     for(int side=0;side<2;side++){
@@ -320,6 +331,9 @@ namespace Colares.EditorTools {
        Assert(!trace.activeSelf&&StoryEvents1211.Passage<0,"Retorno ao ambiente");
        Time.captureDeltaTime=1f/30;
       }else yield return 24;
+      if(Arg("-horror173")&&!Arg("-before173")&&!detour){
+       var experiment=Field173(pair);while(experiment.MoveNext())yield return experiment.Current;
+      }
       if(pair==0){yield return K.Tab;yield return 7;Frame("caderno");yield return 4;yield return K.Escape;yield return 12;}
      }
     }
@@ -344,6 +358,7 @@ namespace Colares.EditorTools {
    Assert(Campaign163.GetInt("Colares.Edition164")==headline+1&&inv.Total==16,"Matéria publicada");
    Debug.Log($"RC168 edição {headline+1} desvio={detour}");
    Frame("retorno");yield return 5;
+   if(Arg("-horror173")&&!Arg("-before173")&&!detour)Assert(StoryEvents1211.Recorded==255,"Oito conclusões de campo");
    Debug.Log("RC168 campanha completa por E, 8 passagens e epílogo");
   }
  }

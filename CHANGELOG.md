@@ -1,5 +1,14 @@
 # Changelog
 
+## RC173.0 — Gameplay & Horror Overhaul
+
+- Oito atividades de campo com registro por slot, respostas individuais dos moradores e comparação de imagens no álbum. Três folhas do ramal têm anotações no verso.
+- Revoada na rua da vila, interrupção das luzes e aparição entre as árvores. A montagem, a interferência, a música e o silêncio acompanham as ações do jogador.
+- O limite invisível do cais não bloqueia a foto do rio. As notas e as interações usam as ações remapeadas. P compara fotos, T gira a impressão no caderno e vira as folhas do ramal durante a inspeção.
+- 42 novas chaves nas dez tabelas. Verificações de campanha, recuperação, campo, áudio e trilhas no Editor.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1730.md)
+
 ## RC172.0 — Beta Polish 04 · World Consistency
 
 - Conexão contínua ao norte e a leste com base no relevo real. Retirada de limites internos, reposicionamento de bancos e remoção das camadas de colisão redundantes.

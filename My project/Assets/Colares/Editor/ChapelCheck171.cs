@@ -242,6 +242,11 @@ namespace Colares.EditorTools {
      yield return K.E;yield return 7;
      Verify(OptionalArchive68.IsOpen&&archive.Has(id),"Ler "+archive.titles[id]);
      Frame("14-arquivo-"+id);yield return 5;
+     if(Arg("-horror173")){
+      yield return K.T;yield return 7;
+      Assert((Campaign163.GetInt("Colares.Ramal173")&(1<<id))!=0,"Verso do registro "+id);
+      Frame("verso-"+id);yield return 5;
+     }
      if(OptionalArchive68.IsOpen)yield return K.Escape;
      yield return 6;
      Verify(!OptionalArchive68.IsOpen,"Fechar documento "+id);

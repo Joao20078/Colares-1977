@@ -6,6 +6,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  public Investigation11 investigation;
  public Camera gameplay;
  public Vector3 villageCenter;
+ internal Transform FieldPrint=>hangingPrint;
  [SerializeField] Transform bellPull,dialIndex,hangingPrint,carriage;
  Camera cinematic;
  Light bounce;
@@ -49,6 +50,9 @@ public sealed class Cinematic15 : MonoBehaviour {
  public bool Playing=>playing;
  public int ActiveSequence=>playing?sequence:-1;
  public static int ClosedFrame {get;private set;}=-1;
+ // The same glimmer is heard on the receiver, seen on the river, then lost
+ // in the windows. Do not keep the village dimmed when skipping the reel.
+ internal static float StreetCut {get;private set;}
  float duration=14; bool prologue; float prologueTime;
  readonly string[] chapterNames={Lex.Key("Cinematic.5"),Lex.Key("Cinematic.6"),Lex.Key("Cinematic.7"),Lex.Key("Cinematic.8"),Lex.Key("Cinematic.9"),Lex.Key("Cinematic.10"),Lex.Key("Cinematic.11"),Lex.Key("Cinematic.12"),Lex.Key("Cinematic.13")};
  readonly int[] thresholds={0,2,4,6,8,10,12,14,16};
@@ -200,6 +204,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
  }
  void ClearStage(){
+  StreetCut=0;
   if(bounce)bounce.enabled=false;
   if(witness){witness.Recounting=false;witness.Glance=0;witness.Reach=0;witness=null;}
   if(dialIndex)dialIndex.localPosition=indexRest;
@@ -236,7 +241,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   float t=localTime;
   float pulse=Mathf.Pow(Mathf.Sin(t*Mathf.PI),2);
   bool changed=beat!=id;
-  if(changed){beat=id;phase=0;if(atmosphere)atmosphere.EndReel();}
+  if(changed){StreetCut=0;beat=id;phase=0;if(atmosphere)atmosphere.EndReel();}
   if(bounce){
    bool portrait=(id==3||id==4)&&witness;
    bool receiver=id==7||id==8;
@@ -292,6 +297,8 @@ public sealed class Cinematic15 : MonoBehaviour {
     if(part==1)Frame(panel+new Vector3(.23f,.083f,-.55f),panel+new Vector3(.046f,.019f,-.459f),panel,panel+Vector3.right*.052f,32,-5);
     else{
      Frame(new(-6.86f,1.377f,112.87f),new(-7.01f,1.406f,112.66f),panel,new(-6.11f,1.068f,113.9f),36,6);
+     // The back of the dial lights up before the room does.
+     if(atmosphere)atmosphere.ReelLight(panel+new Vector3(.24f-.58f*t,.08f,-.21f),pulse*.62f,false,false);
      Knock(t,point,Cue.Wood);
     }
     break;
@@ -299,10 +306,18 @@ public sealed class Cinematic15 : MonoBehaviour {
    case 9:case 10:{
     float u=(part+t)*.5f;
     float dip=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.68f,.95f,u));
+    // Its image runs towards shore while the source retreats upstream.
     point=new(-83+4*u,1.9f+3.6f*Mathf.Sin(u*Mathf.PI)-1.56f*dip,-26+17*u);
+    if(part==1){
+     point.x-=6*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.48f,.75f,t));
+     if(phase==0&&t>.54f){phase=1;SoundAtHull(cinematic.transform,true);}
+    }
     if(atmosphere)atmosphere.ReelLight(point,Mathf.Clamp01(5*Mathf.Min(u,1-u)),part==1,true);
     if(part==0)Frame(new(-65,1.16f,-32),new(-66,1.09f,-31.85f),new(-70,-.35f,-29.6f),new(-77,.42f,-22),47,-3,.25f);
-    else Frame(new(-66.41f,1.66f,-32),new(-66.41f,1.79f,-32),point-Vector3.up*2,point+Vector3.up*.2f,40,-9,.12f);
+    if(part==1&&atmosphere){
+     atmosphere.Countercurrent(new Vector3(-76+5*t,-.19f,-16-9*t),pulse);
+    }
+    if(part==1)Frame(new(-66.41f,1.66f,-32),new(-66.41f,1.79f,-32),point-Vector3.up*2,point+Vector3.up*.2f,40,-9,.12f);
     break;
    }
    case 11:{
@@ -313,7 +328,18 @@ public sealed class Cinematic15 : MonoBehaviour {
    }
    case 12:Frame(new(-6.71f,1.649f,106.64f),new(-8.43f,1.66f,106.91f),new(-12.02f,2.1f,111.55f),new(-12,1.98f,111.34f),49,-4);break;
    case 13:Frame(new(-12.41f,1.58f,116.57f),new(-12.63f,1.47f,116.78f),new(-12.664f,1.153f,117.51f),new(-13.09f,1.228f,117.56f),38,0);break;
-   case 14:Frame(new(5.92f,1.545f,102.6f),new(7.36f,1.62f,103.02f),new(10.82f,1.26f,102.82f),new(12,1.98f,111),51,-6);break;
+   case 14:{
+    // One interrupted street, from the clinic to the shop. The shutters
+    // answer across the road a moment after the lights go down.
+    float fade=Mathf.SmoothStep(0,1,t*3.8f)*Mathf.SmoothStep(0,1,(1-t)*3.4f);
+    StreetCut=fade*(AmbientSound130.ReduceFlashes?.24f:.94f);
+    point=new(9-18*t,2.37f,115.5f);
+    Frame(new(2.94f,1.67f,103),new(.71f,1.56f,104.17f),new(7.8f,1.77f,113),new(-7.32f,1.97f,112),60,-3);
+    if(atmosphere)atmosphere.ReelLight(point,pulse*.92f,true,false);
+    if(t>.22f&&phase==0){phase=1;AmbientSound130.Play(Cue.Veneziana,AmbientSound130.Bus.Efeitos,new(9,2,112),.49f,true);}
+    if(t>.53f&&phase==1){phase=2;AmbientSound130.Play(Cue.Shutters,AmbientSound130.Bus.Efeitos,new(-7,2,111),.42f,true);}
+    break;
+   }
    case 15:Frame(new(.18f,1.564f,180.54f),new(.023f,1.393f,182.39f),new(-.43f,1.55f,187),new(-2.5f,1.22f,186.8f),44,-5);break;
    case 16:{
     point=new(-1.21f,1.42f,179.274f);
@@ -322,12 +348,21 @@ public sealed class Cinematic15 : MonoBehaviour {
     if(atmosphere)atmosphere.ReelLight(new(-2.38f+1.38f*t,1.13f+1.12f*t,179.98f),pulse,false,false);
     break;
    }
-   case 17:Frame(new(.71f,1.28f,167.52f),new(-.52f,1.226f,168.52f),new(.33f,4.24f,179.83f),new(-.539f,5.34f,179.412f),43,-6);break;
+   case 17:{
+    point=new(-1.38f+1.15f*t,1.62f+.45f*t,200+6*t);
+    Frame(new(-2.08f,1.62f,193.91f),new(-.34f,1.47f,196.14f),new(-1,1.47f,202.5f),new(-.1f,1.89f,211),48,-8);
+    if(atmosphere)atmosphere.ReelLight(point,pulse,true,false);
+    Knock(t,new(-5.21f,1.1f,190),Cue.Wood,2);
+    break;
+   }
    case 18:Frame(new(189.07f,.769f,7.8f),new(192.28f,1.12f,8),new(192.3f,.23f,8.2f),new(199,.93f,8),56,-5,.36f);break;
    case 19:{
-    point=new(197.5f,1.36f,16+t*6);
+    point=new(197.5f-1.86f*Mathf.Sin(t*3.14f),1.36f,16+t*6);
+    if(phase==0&&t>.32f){
+     phase=1;AmbientSound130.Play(Cue.AnsweringSteps,AmbientSound130.Bus.Fenomenos,new(197,1,14),.5f,true,.83f);
+    }
     Frame(new(194.2f,1.57f,8),new(194.94f,1.66f,8),new(197,.6f,17),new(197,1.316f,20),47,-6);
-    if(atmosphere)atmosphere.ReelLight(point,pulse,true,false);
+    if(atmosphere)atmosphere.ReelLight(point,pulse*Mathf.SmoothStep(0,1,(.71f-t)*8),true,false);
     break;
    }
    case 20:{
@@ -347,6 +382,11 @@ public sealed class Cinematic15 : MonoBehaviour {
      }
      carriage.localPosition=carriageRest+new Vector3(shift,id==23?.011f*pulse:0,0);
      if(id==22)Knock(t,point,Cue.Switch,13);
+    }
+    if(id==23&&StoryEvents1211.Found(7)&&atmosphere){
+     // The unassigned sound of the filament follows the last print home.
+     atmosphere.ReelLight(point+new Vector3(.07f,.46f,-.39f),pulse*.43f,false,false);
+     if(phase==0&&t>.25f){phase=1;AmbientSound130.Play(Cue.Filament,AmbientSound130.Bus.Fenomenos,point,.16f,true,.87f);}
     }
     if(id==22)Frame(new(-13.62f,1.456f,117.025f),new(-13.463f,1.406f,117.19f),point,point+Vector3.up*.04f,36,-5);
     else if(id==23)Frame(new(-12.62f,1.69f,116.92f),new(-13.01f,1.71f,116.76f),point,point,43,-8);
@@ -518,6 +558,8 @@ public sealed class Cinematic15 : MonoBehaviour {
   void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
   void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
   string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
+  if(beat==19&&StoryEvents1211.Found(6))subtitle=Lex.Key("Trail.result6");
+  if(beat==23&&StoryEvents1211.Found(7))subtitle=Lex.Key("Trail.result7");
   if(sequence==8&&beat==25)subtitle=localTime<.3f?subtitle:localTime<.63f?"":Lex.Key("Press.knock");
   bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
   bool arriving=sequence==0&&!prologue&&beat==2;

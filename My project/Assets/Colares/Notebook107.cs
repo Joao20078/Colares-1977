@@ -64,6 +64,7 @@ public sealed class Notebook107:MonoBehaviour {
   if(tab==4&&TideCase160.CanCompare&&(Tap(Cmd.Use)||Tap(Cmd.Confirm))){
    TideCase160.Compare();scroll.y=0;return;
   }
+  if(tab==Photos&&photos&&Tap(Cmd.Camera)){photos.Compare();return;}
   if(tab==Photos&&photos&&step!=0)photos.Flip(step);
   else if((entry==8&&tab==0||selected==entry)&&((step>0&&scroll.y+.5f<copyOverflow)||(step<0&&scroll.y>0))){
    // Finish reading the long edition with the same keys used for the list.
@@ -323,6 +324,7 @@ public sealed class Notebook107:MonoBehaviour {
     var pos=archive.documents[id].position;
     Lex.Line(Lex.Key("Notebook.40")+Locations1213.District(pos),small);
     Lex.Document(archive.notes[id],ink);
+    OptionalArchive68.Marginalia(id,small,ink);
    }
    GUILayout.Space(14);
    if(TideCase160.Started)Lex.Line(Lex.Key("Notebook.37")+Label(Cmd.Next)+" "+Label(Cmd.Next),small);
@@ -342,6 +344,10 @@ public sealed class Notebook107:MonoBehaviour {
     Lex.Line(person.residentName+"   /   "+Lex.Scene(person.trade),heading);
     Lex.Line(person.address,small);
     Lex.Line(person.testimony,ink);
+    if(StoryEvents1211.Heard(id)){
+     Lex.Line(Lex.Key("Trail.note"),small);
+     Lex.Line("“"+Lex.Key("Trail.voice"+id)+"”",ink);
+    }
     if(Narrative121.Corrected(id)){
      Lex.Line(Lex.Key("Copy.note"),small);
      Lex.Line("“"+Narrative121.Correction(id)+"”",ink);
@@ -364,6 +370,7 @@ public sealed class Notebook107:MonoBehaviour {
   }else if(entry==8)Narrative121.ReadCopy(heading,ink,small);
   else if(entry>=0){
    Lex.Line(categories[entry],small);
+   if(tab==1)StoryEvents1211.FieldNotes(entry,ink,small);
    Lex.Line(tab==1?alternatives[entry]:Narrative121.Reflections[entry],ink);
    GUILayout.Space(17);Lex.Line(Narrative121.Questions[entry],ink);
   }

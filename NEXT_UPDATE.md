@@ -1,5 +1,13 @@
 # Próxima atualização
 
+## RC173.0 — Verificação com jogadores
+
+1. Começar com uma partida nova e verificar se jogadores sem roteiro encontram Bento, a ponta do cais, a entrada do ramal e as folhas com anotações no verso.
+2. Conferir as respostas dos seis moradores com e sem descobertas anteriores. Comparar a apresentação do caderno e do álbum nos dez idiomas, com texto ampliado e controle físico.
+3. Medir uma sessão longa com chuva, diálogos e transições, observando os picos de tempo por quadro. Revisar a mixagem em fones e caixas.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1730.md)
+
 ## RC172.0 — Próxima rodada de QA
 
 1. Comparar os piores tempos de quadro da rua e do largo em uma sessão longa, com o Profiler e o mesmo filtro PSX.
