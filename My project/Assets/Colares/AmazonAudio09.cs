@@ -127,16 +127,31 @@ public sealed class AmazonAudio09 : MonoBehaviour {
  }
  void Strike(MaterialUnderfoot floor,float pace,int side,Vector3 at){
   int m=(int)floor,choice=tread.Next(Variants);
-  while(choice==recent[m]||choice==older[m])choice=(choice+1)%Variants;
+  // Uniform selection among the remaining takes, instead of favouring
+  // the neighbour of either excluded sample.
+  int free=Variants-(recent[m]>=0?1:0)-(older[m]>=0&&older[m]!=recent[m]?1:0);
+  int rank=tread.Next(free);
+  for(int take=0;take<Variants;take++){
+   if(take==recent[m]||take==older[m])continue;
+   if(rank--==0){choice=take;break;}
+  }
   older[m]=recent[m];recent[m]=choice;
   int id=m*Variants+choice;
   feet.panStereo=side*.073f;
   feet.pitch=.935f+.093f*(float)tread.NextDouble()+.07f*pace;
-  float gain=master*Mathf.Lerp(.50f,.72f,pace);
+  float weight=floor switch{
+   MaterialUnderfoot.Timber=>Mathf.Lerp(.98f,.87f,shelter),
+   MaterialUnderfoot.Grass=>.85f,MaterialUnderfoot.Mud=>1.05f,
+   MaterialUnderfoot.Wet=>.94f,_=>1
+  };
+  float gain=master*Mathf.Lerp(.49f,.68f,pace)*weight*(.957f+.074f*(float)tread.NextDouble());
+  feet.pitch+=side*.012f-(floor==MaterialUnderfoot.Mud?.046f:0);
   feet.PlayOneShot(soles[id],gain);
   AudioClip under=floor==MaterialUnderfoot.Timber?(shelter>.5f&&interiorStep?interiorStep:woodStep):
     floor==MaterialUnderfoot.Earth?soilStep?soilStep:step:null;
-  if(under&&choice==2)feet.PlayOneShot(under,gain*.24f);
+  if(under&&(choice==2||choice==4&&pace>.55f))feet.PlayOneShot(under,gain*(.14f+pace*.09f));
+  if(floor==MaterialUnderfoot.Earth&&wetBlend>.21f)
+   feet.PlayOneShot(soles[(int)MaterialUnderfoot.Mud*Variants+choice],gain*.28f*wetBlend);
   if(wetBlend>.42f&&floor==MaterialUnderfoot.Timber&&shelter<.18f)
    feet.PlayOneShot(soles[(int)MaterialUnderfoot.Wet*Variants+choice],gain*.33f*wetBlend);
   // A second resonator beneath the deck, only on selected contacts.
@@ -147,7 +162,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   }
   if((floor==MaterialUnderfoot.Mud||floor==MaterialUnderfoot.Wet)&&pace>.44f&&choice==2)
    AmbientSound130.Play(AmbientSound130.Cue.Drip,AmbientSound130.Bus.Efeitos,at,master*.17f,true,1.49f);
-  if(floor==MaterialUnderfoot.Grass&&choice==1)
+  if(floor==MaterialUnderfoot.Grass&&(choice==1||choice==3&&pace>.61f))
    AmbientSound130.Play(AmbientSound130.Cue.Leaves,AmbientSound130.Bus.Efeitos,at,.115f,true,1.26f);
   contacts++;lastFloor=floor;lastVariant=choice;
  }

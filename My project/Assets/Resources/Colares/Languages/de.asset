@@ -4130,6 +4130,30 @@ MonoBehaviour:
     m_Localized: An der Kurve zur Krankenstation blieb ich stehen. Ein Schritt ging ohne mich weiter.
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: Familienbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: Das Zimmer ist vermietet. Das Foto blieb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: "Die Sonntagskleidung h\xE4ngt noch am Nagel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: Trockene Schwimmer. Wann fuhren sie zuletzt hinaus?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: Die Kleidung nahmen sie mit. Die Gesichter blieben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: Am Tisch suchte ich die Gesichter vom Foto.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

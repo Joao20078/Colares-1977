@@ -162,6 +162,22 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  // leaves both the testimony and the old topic bit positions untouched.
  bool askedHull,askingHull;
  float reactionAt;
+ float intonationAt=-10,nextVoice;
+ int inflection;
+ internal static float Utterance(VillageResident10 actor){
+  if(!actor||actor!=Speaking||!instance)return 0;
+  float t=Time.time-instance.intonationAt;
+  return Mathf.SmoothStep(0,1,t*13)*Mathf.SmoothStep(0,1,(.52f-t)*4.5f);
+ }
+ void Acknowledge(int index){
+  if(!Speaking||choosing||showing||Time.time<nextVoice)return;
+  intonationAt=Time.time;nextVoice=Time.time+2.8f;
+  bool higher=residentId is 1 or 3 or 5;
+  bool asking=(index+inflection++ + residentId)%2==0;
+  float pitch=(higher?1.38f:.9f)+.026f*residentId+.024f*(inflection%3);
+  AmbientSound130.Play(asking?AmbientSound130.Cue.Assent:AmbientSound130.Cue.Hesitation,
+    AmbientSound130.Bus.Ambiente,Speaking.transform.position+Vector3.up*1.45f,.34f,true,pitch);
+ }
  internal static float Recollection(VillageResident10 actor){
   if(!actor||Speaking!=actor||!instance||instance.reactionAt<0)return 0;
   float t=Time.time-instance.reactionAt;
@@ -254,7 +270,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
- instance=this;reactionAt=-1;askedHull=askingHull=false;
+ instance=this;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
  heard=null;showing=trying=recordTide=recordProof=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
@@ -362,7 +378,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
 
   if(Tap(Cmd.Up)||Tap(Cmd.Down))
    choice=(choice+(Tap(Cmd.Up)?topics.Length-1:1))%topics.Length;
-  if(Tap(Cmd.Use)||Tap(Cmd.Confirm))SelectTopic(choice);
+  if(Tap(Cmd.Use)||Tap(Cmd.Confirm)){int chosen=choice;SelectTopic(chosen);Acknowledge(chosen);}
   return;
  }
  if((Tap(Cmd.Use)||Tap(Cmd.Confirm))){

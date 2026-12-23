@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC175.0 — Limites de validação
+
+O trecho de chuva noturna teve um quadro de 82,04 ms no Editor. Falta isolar a causa no Profiler. A campanha automatizada com posicionamento assistido cobriu uma rota de publicação. Restam as alternativas, o exame manual das demais famílias em todos os idiomas e a escuta em diferentes dispositivos. O relatório discrimina os testes de navegação, os estados simulados e os avisos de compilação.
+
 ## RC174.0 — Limites da validação de campanha
 
 As duas rotas automatizadas usam posicionamento perto dos documentos. Ainda falta o percurso integral com jogadores sem roteiro. O teste na curva do posto usou saída 1920 × 1080 e câmera PSX 853 × 480. Um quadro na chuva noturna levou 108,29 ms. A amostra com lanterna na rota alternativa ficou abaixo de 60 FPS em 1216 × 624. Falta medir memória, carregamentos e outras regiões em sessões longas. O projeto ainda emite avisos de compilação, sobretudo CS0618.

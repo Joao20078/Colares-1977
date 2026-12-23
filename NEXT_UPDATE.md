@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC175.0 — Próxima verificação
+
+Repetir a estrada oeste sob chuva com marcadores do Profiler e investigar os quadros acima de 16,67 ms. Em outro slot, comparar os depoimentos de Celina e Bento, visitar as casas no fim da investigação e rever as legendas das fotografias em telas menores. Base, medições e arquivos em [RC1750](My%20project/QA/RC1750.md).
+
 ## RC174.0 — Avaliação de percurso e desempenho
 
 1. Percorrer a campanha sem reposicionar Miguel e observar se o recado, o cais, a curva do posto e a clareira são descobertos sem instruções externas.

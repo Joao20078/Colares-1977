@@ -4132,6 +4132,30 @@ MonoBehaviour:
     m_Localized: Na curva do posto, parei. Um passo seguiu sem mim.
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: "Retrato de fam\xEDlia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: Alugaram o quarto. A foto ficou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: A roupa de domingo ficou no prego.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "As boias est\xE3o secas. Quando sa\xEDram pela \xFAltima vez?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: Levaram a roupa. Esqueceram os rostos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: Procurei na mesa quem aparecia no retrato.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

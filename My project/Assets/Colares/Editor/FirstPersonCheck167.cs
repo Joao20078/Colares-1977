@@ -91,6 +91,22 @@ namespace Colares.EditorTools {
    Assert(torch.enabled,"Retomar após visor");
    yield return K.F;yield return 16;
    Assert(!torch.enabled&&Mode167()=="Ready"&&Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Apagar sem guardar");
+   if(Arg("-living175")){
+    var mixer=Resources.Load<UnityEngine.Audio.AudioMixer>("Colares151");
+    Assert(mixer,"Mixer Colares151");
+    foreach(string bus in Enum.GetNames(typeof(AmbientSound130.Bus))){
+     bool exposed=mixer.GetFloat(bus,out float level);
+     Debug.Log($"RC175 mixer {bus} {level:F2} dB");
+     Assert(exposed&&float.IsFinite(level)&&mixer.FindMatchingGroups(bus).Length>0,"Parâmetro de áudio "+bus);
+    }
+    Frame("em-maos");yield return 4;
+    double start=Time.timeAsDouble;
+    while(Time.timeAsDouble-start<10.2)yield return 4;
+    bool lowered=!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf;
+    Debug.Log($"RC175 repouso={lowered} estado={Mode167()} luz={torch.enabled} espera={Time.timeAsDouble-start:F2}");
+    Assert(lowered&&Mode167()=="Ready"&&!torch.enabled&&Safe(),"Repouso sem alterar o equipamento salvo");
+    Frame("repouso");yield return 5;
+   }
    Assert(Write(1),"Salvar apagada na mão");
    KeyPress(K.F);yield return 19;KeyPress();yield return 20;
    Assert(Mode167()=="Stored"&&!torch.enabled&&!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Guardar");
@@ -282,7 +298,7 @@ namespace Colares.EditorTools {
    if(Read<bool>(menu,"splash"))yield return K.Space;
    if(Read<int>(menu,"page")==6)yield return K.Enter;
    yield return 14;
-   string marker=Path.GetFullPath("QA/SlotTests/kit167.txt");
+   string marker=Path.GetFullPath(Arg("-living175")?"QA/SlotTests/kit175.txt":"QA/SlotTests/kit167.txt");
    if(Arg("-resume167")){
     var restore=Restore167(menu,marker);
     while(restore.MoveNext())yield return restore.Current;
@@ -306,6 +322,10 @@ namespace Colares.EditorTools {
    void Dock()=>Pose(start,start+Vector3.up*1.6f+ahead*8);
    Debug.Log($"RC167 chegada posição={start} dia={sky.Daylight:F2} luz={torch.enabled} mão={lamp.gameObject.activeSelf} energia={visitor.Stamina}");
    if(Arg("-minutes167")||Arg("-pickup167")){var trial=Walk167(menu,start);while(trial.MoveNext())yield return trial.Current;yield break;}
+   if(Arg("-linen175")){
+    var linen=Linen175();while(linen.MoveNext())yield return linen.Current;
+    yield break;
+   }
    if(Arg("-kit167")){
     var test=Slots167(menu,marker);
     while(test.MoveNext())yield return test.Current;

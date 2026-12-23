@@ -69,7 +69,7 @@ public sealed class InteractiveProp17 : MonoBehaviour {
   }
   open=!open;if(Campaign163.Active>=0)Campaign163.Request();else{PlayerPrefs.SetInt(stateKey,open?1:0);PlayerPrefs.Save();}
   if(kind==Kind.Lid){
-   AmbientSound130.Play(open?AmbientSound130.Cue.Creak:AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.48f,true);
+   AmbientSound130.Play(open?AmbientSound130.Cue.Creak:AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.385f,true,open?.91f:.79f);
    return;
   }
   InteractionFeedback1203.Play(transform.position,kind==Kind.Door?0:kind==Kind.Drawer?1:2);if(kind==Kind.Switch)Apply();}

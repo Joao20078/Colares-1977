@@ -1,5 +1,9 @@
 # Estado
 
+## RC175.0 — Living World & Final Immersion
+
+Os retratos das 13 casas podem ser fotografados e consultados com uma legenda no caderno. Os interiores reagem ao acervo de Miguel e os três alpendres do ramal receberam objetos de ofício. A campanha automatizada concluiu os oito capítulos e o epílogo, com 16 evidências novamente presentes após reabrir o Editor. Consulte o [relatório técnico e visual](My%20project/QA/RC1750.md) e os [registros](My%20project/QA/RC1750-checks.txt). Sem build ou envio remoto.
+
 ## RC174.0 — Campaign Director
 
 Os oito capítulos têm novos tempos de montagem, pausas e objetivos. A lembrança de Miguel sobre os toques no casco pode ser contestada por Seu Bento e Dona Celina e volta no rádio, no diário e na despedida. A escuta no ramal oeste do posto é opcional. As sugestões de percurso passaram a ser independentes dos pares de documentos.

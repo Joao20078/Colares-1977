@@ -29,6 +29,7 @@ namespace Colares.EditorTools {
    if(Arg("-verify172"))path="QA/Screenshots/WorldConsistency/Records/";
    if(Arg("-horror173"))path="QA/Screenshots/GameplayHorror/"+(Arg("-before173")?"Before/":Arg("-reload168")?"Reload/":Arg("-world172")?"Map/":Arg("-chapel171")?"Chapel/":Arg("-detour168")?"Detour/":"After/");
    if(Arg("-director174"))path="QA/Screenshots/CampaignDirector/"+(Arg("-before174")?"Before/":Arg("-reload168")?"Reload/":Arg("-legacy174")?"Legacy/":Arg("-backup168")?"Backup/":Arg("-detour168")?"Detour/":"After/");
+   if(Arg("-living175"))path="QA/Screenshots/LivingWorld/"+(Arg("-linen175")?"Linen/":Arg("-field167")?"Equipment/":Arg("-studies175")?"Studies/":Arg("-before175")?"Before/":Arg("-reload168")?"Reload/":Arg("-campaign168")?"Campaign/":Arg("-chapel171")?"North/":Arg("-world172")?"Map/":Arg("-probe175")?"Probe/":"After/");
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

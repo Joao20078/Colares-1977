@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC175.0 — Vila e investigação
+
+As lembranças familiares são opcionais e respeitam a prioridade da fotografia de investigação. Manter os IDs antigos e a saída livre das casas em revisões futuras. Priorizar o acompanhamento da chuva no Profiler e uma partida contínua com o outro desfecho.
+
 ## RC174.0 — Campanha e ritmo
 
 A rota de campo e uma ordem alternativa já têm testes de regressão. A próxima avaliação deve medir tempo entre descobertas e desvios em jogo livre, com a indicação fixada e desligada. Manter a comparação de documentos independente do roteiro e respeitar o direito de não responder a Bento.

@@ -11,9 +11,12 @@ public sealed class Interaction17 : MonoBehaviour {
  float oldDrag; Investigation11 journal; StoryExpansion19 expansion; PhotoArchive45 photo; AudioSource feedback; AudioClip click;
  // The RC17 stations were placed before the houses were raised and rotated.
  // Keep their hierarchy (including save keys) and align the whole unit to its room.
+ readonly Keepsakes175.Street households=new();
+ internal int Portrait(Camera lens)=>households.Portrait(lens);
  void Awake(){
   var homes=GameObject.Find("Village homes");
   if(!homes)return;
+  var memories=Keepsakes175.Stock;
   var kit=Resources.Load<Domestic159>("Colares/Casa159");
   var papers=FindAnyObjectByType<Investigation11>();
   foreach(Transform cabinet in transform){
@@ -28,6 +31,7 @@ public sealed class Interaction17 : MonoBehaviour {
    }
    if(!room)continue;
    if(kit)kit.Fit(room,cabinet,papers);
+   if(memories&&room.parent.name.StartsWith("Casa "))households.Dress(memories,room);
    if(cabinet.position.y>=room.position.y-.25f)continue;
    cabinet.SetPositionAndRotation(room.TransformPoint(-.53f,.015f,2.48f),room.rotation*Quaternion.Euler(0,180,0));
    var box=cabinet.Find("Movable wooden box");
@@ -38,6 +42,7 @@ public sealed class Interaction17 : MonoBehaviour {
  bool Blocked()=>!view||Time.timeScale==0||!view.enabled||VillageDialogue10.Speaking||OptionalArchive68.IsOpen||(journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(photo&&(photo.AlbumOpen||photo.Aiming));
  internal bool Carrying=>held;
  void Update(){
+ households.Advance(journal,view);
  view=InteractionFocus120.View();if(Blocked()||InteractionFocus120.Blocked()){focus=null;Release();return;}
 
  // Flashlight input is owned by FoundationPlayer.

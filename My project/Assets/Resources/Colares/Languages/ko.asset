@@ -4130,6 +4130,30 @@ MonoBehaviour:
     m_Localized: "\uC9C4\uB8CC\uC18C \uC606 \uAD7D\uC787\uAE38\uC5D0\uC11C \uBA48\uCDC4\uB2E4. \uBC1C\uC18C\uB9AC\uB9CC \uD55C \uAC78\uC74C \uB354 \uAC14\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: "\uAC00\uC871\uC0AC\uC9C4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: "\uBC29\uC740 \uC138\uB193\uC558\uC9C0\uB9CC \uC0AC\uC9C4\uC740 \uB0A8\uC558\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: "\uC77C\uC694\uC77C\uC5D0 \uC785\uB358 \uC637\uC774 \uC544\uC9C1 \uAC78\uB824 \uC788\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "\uCC0C\uAC00 \uB9D0\uB790\uB2E4. \uB9C8\uC9C0\uB9C9\uC73C\uB85C \uBC30\uB97C \uB744\uC6B4 \uAC74 \uC5B8\uC81C\uC77C\uAE4C?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: "\uC637\uC740 \uCC59\uAE30\uACE0 \uC5BC\uAD74\uC740 \uB450\uACE0 \uAC14\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: "\uC2DD\uD0C1\uC5D0\uC11C \uC0AC\uC9C4 \uC18D \uC5BC\uAD74\uB4E4\uC744 \uCC3E\uC558\uB2E4."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

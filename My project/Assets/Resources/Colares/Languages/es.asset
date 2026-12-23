@@ -4130,6 +4130,30 @@ MonoBehaviour:
     m_Localized: "Par\xE9 en la curva del puesto. Un paso sigui\xF3 sin m\xED."
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: Retrato familiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: "Alquilaron la habitaci\xF3n. La foto se qued\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: La ropa del domingo sigue en el clavo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "Las boyas est\xE1n secas. \xBFCu\xE1ndo salieron por \xFAltima vez?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: Se llevaron la ropa y olvidaron los rostros.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: "Busqu\xE9 en la mesa los rostros del retrato."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

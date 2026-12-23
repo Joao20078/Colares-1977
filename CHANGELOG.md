@@ -1,5 +1,13 @@
 # Changelog
 
+## RC175.0 — Living World & Final Immersion
+
+- Arte original em papel sépia, objetos de família, mosquiteiros recolhidos, varandas de trabalho e sinais de ausência que acompanham a investigação.
+- Foco visual, acentos de fala, rotinas e duas vocalizações breves dos moradores. Ajustes de enquadramento na chegada e na redação.
+- Alça da câmera, guarda da lanterna, repouso da mão, rádios e legenda multilíngue para retratos opcionais.
+- Passos por piso, transição acústica sob abrigo e transições de música em exploração. Ajuste no apoio do lençol após conferir as capturas.
+- Verificação em Play Mode, registros e [comparações da RC175.0](My%20project/QA/RC1750.md).
+
 ## RC174.0 — Campaign Director
 
 - Integração de ritmo, pausas musicais e cinema por capítulo. A câmera ativa passou a determinar os detalhes da casa durante os filmes, recuperando a bancada do rádio.

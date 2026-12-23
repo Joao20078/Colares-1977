@@ -247,7 +247,7 @@ namespace Colares
                 // A third cue interrupted a crossfade. Free the quieter deck first.
                 if (weights[slot] > 0)
                 {
-                    weights[slot] = Mathf.MoveTowards(weights[slot], 0, dt * 5);
+                    weights[slot] = Mathf.MoveTowards(weights[slot], 0, dt * 3.7f);
                     ApplyLevels();
                     return;
                 }
@@ -263,7 +263,8 @@ namespace Colares
             for (int i = 0; i < 2; i++)
             {
                 var source = decks[i];
-                float seconds = target == Track.Credits ? .92f : target == Track.Lights || target == Track.Incident ? 1.1f :
+                bool roaming = target is Track.Day or Track.Night or Track.Room or Track.Canopy or Track.Wharf;
+                float seconds = roaming ? 3.42f : target == Track.Credits ? .92f : target == Track.Lights || target == Track.Incident ? 1.1f :
                     target == Track.Silence ? 1.85f : target == Track.Investigation ? 2.15f : 2.6f;
                 weights[i] = Mathf.MoveTowards(weights[i], i == desired ? 1 : 0, dt / seconds);
                 if (i != desired && weights[i] == 0 && assigned[i] != Track.Silence)

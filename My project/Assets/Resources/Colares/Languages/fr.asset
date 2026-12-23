@@ -4130,6 +4130,30 @@ MonoBehaviour:
     m_Localized: "Je me suis arr\xEAt\xE9 au virage du dispensaire. Un pas a continu\xE9 sans moi."
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: Portrait de famille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: "La chambre est lou\xE9e. La photo est rest\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: La tenue du dimanche pend au clou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "Les flotteurs sont secs. \xC0 quand la derni\xE8re sortie ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: "Ils ont emport\xE9 les habits et oubli\xE9 les visages."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: "J\u2019ai cherch\xE9 \xE0 table les visages du portrait."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

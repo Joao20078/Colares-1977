@@ -11,7 +11,19 @@ namespace Colares.EditorTools {
    yield return K.E;yield return 7;
    Assert(Read<bool>(talk,"askingHull"),"Pergunta do barqueiro");
    if(choice==2){yield return K.DownArrow;yield return 4;}
-   Frame("pergunta");yield return 5;yield return K.E;yield return 24;
+   Frame("pergunta");yield return 5;yield return K.E;
+   if(Arg("-living175")){
+    var voice=System.Array.Find(Object.FindObjectsByType<AudioSource>(),x=>x.name=="Respiração");
+    float peak=0;float[] data=new float[512];string heard="";
+    for(int f=0;f<24;f++){
+     if(voice&&voice.isPlaying&&voice.clip&&(voice.clip.name=="Assent"||voice.clip.name=="Hesitation")){
+      heard=voice.clip.name;voice.GetOutputData(data,0);
+      foreach(float sample in data)peak=Mathf.Max(peak,Mathf.Abs(sample));
+     }
+     yield return 1;
+    }
+    Debug.Log($"RC175 resposta de Bento {heard} pico={peak:F6}");
+   }else yield return 24;
    int picked=Campaign163.GetInt("Colares.Hull174");
    Debug.Log($"RC174 resposta Bento={picked} jogador={visitor.enabled} hora={Time.time:F2}");
    Assert(picked==choice&&!Read<bool>(talk,"choosing"),"Opção de resposta");

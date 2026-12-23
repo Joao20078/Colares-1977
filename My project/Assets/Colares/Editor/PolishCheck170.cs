@@ -121,6 +121,10 @@ namespace Colares.EditorTools {
    var cabin=Object.FindAnyObjectByType<AbandonedInvestigation1192>();
    var forest=Object.FindAnyObjectByType<ForestSecrets1174>();
    var book=Object.FindAnyObjectByType<Notebook107>();
+   if(Arg("-living175")&&!Arg("-before175")||Arg("-studies175")){
+    var study=Studies175(rooms);while(study.MoveNext())yield return study.Current;
+    if(Arg("-studies175"))yield break;
+   }
    if(Arg("-sound170")){
     var sound=Sound170();while(sound.MoveNext())yield return sound.Current;
    }
@@ -133,6 +137,12 @@ namespace Colares.EditorTools {
     string name=room.parent.name.Replace(" ","-");
     ViewAt(room.TransformPoint(.09f,1.55f,-2.29f),room.TransformPoint(0,1.16f,.49f));
     yield return 5;Frame(name);yield return 3;
+    if(Arg("-living175")){
+     ViewAt(room.TransformPoint(-.99f,1.52f,-.19f),room.TransformPoint(-1.57f,1.43f,2.94f));
+     yield return 6;Frame("leito-"+name);yield return 3;
+     ViewAt(room.TransformPoint(.18f,1.46f,1.05f),room.TransformPoint(1.41f,1.31f,2.93f));
+     yield return 6;Frame("parede-"+name);yield return 3;
+    }
     foreach(var t in room.GetComponentsInChildren<Transform>()){
      if(t==room)continue;
      var mesh=t.GetComponent<MeshRenderer>();
@@ -147,7 +157,16 @@ namespace Colares.EditorTools {
      var sample=Sample170("sala");while(sample.MoveNext())yield return sample.Current;
     }
    }
-   File.WriteAllLines("QA/survey170-"+prior+".txt",details);
+   if(Arg("-living175")){
+    File.WriteAllLines("QA/rooms175-"+(Arg("-before175")?"before":"after")+".txt",details);
+    for(int i=0;i<3;i++){
+     var start=new Vector3(0,1.57f,197+12*i);
+     ViewAt(start,start+new Vector3(i==0?0:i==1?-8:8,-.13f,12));
+     yield return 9;Frame("ramal-"+i);yield return 5;
+    }
+    Debug.Log($"RC175 residências={rooms.Length} inventário={details.Count}");
+    if(Arg("-before175")||Arg("-probe175"))yield break;
+   }else File.WriteAllLines("QA/survey170-"+prior+".txt",details);
    if(!prior){
     var stops=GameObject.Find("Campos e margens").transform.Cast<Transform>().Where(t=>t.name is "CAIS 0" or "POSTO 1" or "CAPELA 2" or "VILA 3").ToArray();
     foreach(var stop in stops)Debug.Log($"RC170 parada {stop.name} {stop.position:F2}");

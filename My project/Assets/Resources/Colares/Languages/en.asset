@@ -4132,6 +4132,30 @@ MonoBehaviour:
     m_Localized: I stopped at the bend by the clinic. One step went on without me.
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: Family portrait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: They rented out the room. The photo stayed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: Sunday clothes still hang on the nail.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: The floats are dry. When did they last go out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: They took their clothes and left the faces behind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: I looked around the table for the faces in the portrait.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

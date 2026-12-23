@@ -4132,6 +4132,30 @@ MonoBehaviour:
     m_Localized: "Mi sono fermato alla curva dell\u2019ambulatorio. Un passo \xE8 proseguito senza di me."
     m_Metadata:
       m_Items: []
+  - m_Id: 1029
+    m_Localized: Ritratto di famiglia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: "La stanza \xE8 in affitto. La foto \xE8 rimasta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: "Il vestito della domenica \xE8 ancora appeso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "I galleggianti sono asciutti. Quando sono usciti l\u2019ultima volta?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: Hanno preso i vestiti e dimenticato i volti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: Ho cercato a tavola i volti del ritratto.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

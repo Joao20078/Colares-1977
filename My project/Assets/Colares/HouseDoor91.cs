@@ -57,7 +57,7 @@ public sealed class HouseDoor91:MonoBehaviour {
   if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
    open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
-   AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.26f,true,.87f);
+   AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.247f,true,(open?.84f:.96f)+.064f*Mathf.Sin(transform.position.z));
   }
   float target=open?1f:0f;
   if(amount==target)return;
@@ -72,7 +72,7 @@ public sealed class HouseDoor91:MonoBehaviour {
   }
   if(!open&&amount==0){
    InteractionFeedback1203.Play(transform.position,2);
-   AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.42f,true);
+   AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.338f,true,.86f+.096f*Mathf.Cos(transform.position.x));
   }
  }
  void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw(Label(Cmd.Use),open?Lex.Key("HouseDoor.1"):Lex.Key("HouseDoor.2"));}

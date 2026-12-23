@@ -16,6 +16,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  Behaviour[] suspended;
  bool[] states;
  bool playing,originalCamera,originalListener;
+ float clearAt;
  int next,sequence;
  float elapsed;
  internal Camera Lens=>playing?cinematic:gameplay;
@@ -227,6 +228,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Frame(Vector3 from,Vector3 end,Vector3 aim,Vector3 then,float angle,float shift=0,float tilt=0){
   float u=Mathf.SmoothStep(0,1,localTime);
+  // Hold the subject briefly before the cut, especially at the bell and the forest print.
+  if(beat==4||beat==16||beat==20)u=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.88f,localTime));
   float motion=reporter?reporter.cameraMotion:0;
   Vector3 p=Vector3.Lerp(from,end,u);
   var target=Vector3.Lerp(aim,then,u);
@@ -268,7 +271,12 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   Vector3 point=default;
   switch(id){
-   case 0:Frame(new(-86,1.41f,-38),new(-72,1.27f,-35),new(-61,1.81f,-32),new(-60,1.41f,-32),55,-4,1);break;
+   case 0:{
+    Frame(new(-86,.97f,-38),new(-72,1.37f,-35),new(-66,.37f,-32),new(-60,1.66f,-32),53,-6,.72f);
+    if(phase==0&&t>.54f){phase=1;SoundAtHull(cinematic.transform,false);}
+    if(phase==1&&t>.69f){phase=2;SoundAtHull(cinematic.transform,false);}
+    break;
+   }
    case 1:Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
    case 2:{
    // From the room to the street. The last frame shares Miguel's real lens and pose.
@@ -428,6 +436,7 @@ public sealed class Cinematic15 : MonoBehaviour {
    case 25:case 26:{
     // One continuous departure, even as the final card comes up.
     localTime=Mathf.InverseLerp(PressCut,1,time);
+    if(!Reduced)localTime=Mathf.SmoothStep(0,1,localTime);
     int memory=CampaignDirector174.Reply;
     // No cut between the wake and the final card. Let the boat drift,
     // looking for the source on shore or lowering the lens to the water.
@@ -509,6 +518,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Finish(){
  if(!playing)return;
+ clearAt=sequence>0&&sequence<9&&elapsed>=duration-.35f?Time.unscaledTime+.43f:0;
  if(titles)titles.EndRoll();
  if(sequence==8&&investigation&&investigation.Total==16)Narrative121.FileCopy(lead);
  editingCopy=false;
@@ -591,6 +601,10 @@ public sealed class Cinematic15 : MonoBehaviour {
  void OnGUI(){
  if(titles&&titles.EndingRoll)return;
   if(Time.timeScale<=0)return;
+  if(!playing&&Time.unscaledTime<clearAt){
+   float opacity=Mathf.SmoothStep(0,1,(clearAt-Time.unscaledTime)/.43f);
+   RetroPrompt143.Ink(new Rect(0,0,Screen.width,Screen.height),new Color(.007f,.012f,.01f,opacity));return;
+  }
   if(!playing){if(canBoard&&!VillageDialogue10.Speaking)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("Cinematic.41"));return;}
   int depth=GUI.depth;GUI.depth=-9000;
   if(sequence==9){DrawCrossing();GUI.depth=depth;return;}

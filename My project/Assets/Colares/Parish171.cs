@@ -62,6 +62,11 @@ namespace Colares {
    }
    var home=Node(site,"Morada",Vector3.zero);
    Shape(home,house.walls,house.finishes[0]).sharedMaterials=house.finishes;
+   var keepsakes=Keepsakes175.Stock;
+   if(keepsakes){
+    float eave=index==0?1.61f:index==1?2.06f:1.94f;
+    keepsakes.Mount(home,keepsakes.porches[index],new Vector3(0,house.floor,-house.depth-eave+.112f));
+   }
    var pieces=Node(home,"Pertences",Vector3.zero);
    var detail=Shape(pieces,house.wares,joinery);
    var lod=pieces.gameObject.AddComponent<LODGroup>();

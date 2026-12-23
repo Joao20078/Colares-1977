@@ -39,6 +39,9 @@ namespace Colares {
   Part(heldVisual,"Torch barrel",PrimitiveType.Cylinder,new Vector3(0,.035f,.05f),new Vector3(.075f,.11f,.075f),body,90);Part(heldVisual,"Torch bezel",PrimitiveType.Cylinder,new Vector3(0,.035f,.17f),new Vector3(.115f,.035f,.115f),metal,90);Part(heldVisual,"Lens",PrimitiveType.Cylinder,new Vector3(0,.035f,.208f),new Vector3(.09f,.006f,.09f),glass,90);
   }
   BuildReporterKit();
+  var kit=Keepsakes175.Stock;
+  if(kit&&fieldLamp)kit.Mount(fieldLamp,kit.collar,held:true);
+  if(kit&&cameraVisual)strap=kit.Mount(cameraVisual,kit.strap,held:true);
   }
   Transform advanceLever,fingers,etching;
   internal static bool Reaching {get;private set;}

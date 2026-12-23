@@ -7,6 +7,9 @@ namespace Colares {
   // Save the switch and the carrying position, never the temporary state of a Unity Light.
   enum LampMode { Stored, Ready, Lit }
   LampMode lamp;
+  Transform strap;
+  float lastHandling,leatherSwing,leatherSpeed;
+  bool autoLower;
   internal bool LampLit=>lamp==LampMode.Lit;
   internal bool LampEquipped=>lamp!=LampMode.Stored;
   const float HoldSeconds=.38f;
@@ -25,6 +28,7 @@ namespace Colares {
    (expansion&&expansion.JournalOpen)||(photoArchive&&photoArchive.AlbumOpen);
 
   void RestoreKit(bool equipped,bool lit){
+   lastHandling=Time.time;autoLower=false;leatherSwing=leatherSpeed=0;
    lamp=lit?LampMode.Lit:equipped?LampMode.Ready:LampMode.Stored;
    CancelLampInput();
    actionFrame=InteractionFeedback1203.LastActionFrame;
@@ -55,6 +59,7 @@ namespace Colares {
    bool hold=Time.time-pressed>=HoldSeconds;
    if(!hold&&Held(Cmd.Torch))return;
    CancelLampInput();
+   autoLower=false;lastHandling=Time.time;
    if(hold)lamp=LampEquipped?LampMode.Stored:LampMode.Ready;
    else lamp=LampLit?LampMode.Ready:LampMode.Lit;
    if(LampLit){Arrival159.Done(Lesson.Light);torchProbeTime=0;}
@@ -133,7 +138,10 @@ namespace Colares {
   void PresentKit(float dt){
    bool photo=photoArchive&&photoArchive.Aiming;
    bool occupied=Reading||diary;
-   bool lowered=occupied||photo||hands&&hands.Carrying;
+   // Rest a switched-off torch below frame. The saved ready/off state
+   // remains intact and F still brings it straight back with the light on.
+   if(!occupied&&!photo&&lamp==LampMode.Ready&&Time.time-lastHandling>9)autoLower=true;
+   bool lowered=occupied||photo||autoLower||hands&&hands.Carrying;
    bool lightOn=LampLit&&!lowered&&view.isActiveAndEnabled;
    if(torch&&torch.enabled!=lightOn){
     torch.enabled=lightOn;
@@ -176,6 +184,11 @@ namespace Colares {
      float low=1-Mathf.SmoothStep(0,1,photoEquip);
      shutterKick=Reduced?0:.011f*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.19f));
      float wind=Mathf.SmoothStep(0,1,(shot-.12f)/.19f)-Mathf.SmoothStep(0,1,(shot-.36f)/.22f);
+     if(strap){
+      float inertia=calm*(motion*Mathf.Sin(gait-.57f)*8+wind*7-sway.x*330-low*10);
+      leatherSwing=Mathf.SmoothDamp(leatherSwing,inertia,ref leatherSpeed,.125f,110,dt);
+      strap.localRotation=Quaternion.Euler(0,0,leatherSwing*.31f);
+     }
      if(advanceLever)advanceLever.localRotation=Quaternion.Euler(0,-71*wind,0);
      if(shutterFinger)shutterFinger.localRotation=Quaternion.Euler(13*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.24f)),0,0);
      cameraVisual.localPosition=new Vector3(.008f-.035f*low-sway.x*.25f,-.185f-.39f*low-sway.y*.3f+bob*.14f,.462f-.04f*low-shutterKick);

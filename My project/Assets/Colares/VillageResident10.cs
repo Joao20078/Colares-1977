@@ -177,6 +177,8 @@ public sealed class VillageResident10 : MonoBehaviour {
   var homes=GameObject.Find("Village homes");
   if(homes)porch=homes.transform.Find(lot);
  }
+ Investigation11 dossier;
+ int Evidence=>dossier&&!Menu16.FreeExploration?dossier.Total:0;
  void ChooseRoutine(bool night){
   var axis=destination-origin;axis.y=0;
   market=!night&&personality==5&&visits%4==0;
@@ -184,7 +186,13 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool atCounter=personality==1&&visits%4==2;
   meeting=!night&&(atCounter||(atTrail||personality==1||personality==2)&&visits%4==0);
   Vector3 candidate=destination;
-  if(!night&&weather&&weather.Evening){
+  // A radio visit after the signal, then shorter, less social rounds.
+  // Reuse the existing footing and obstacle tests for every destination.
+  if(!night&&Evidence>=4&&Evidence<10&&personality==5&&visits%2==1&&origin.z>98){
+   meeting=market=false;candidate=new Vector3(-5.12f,origin.y,113.01f);
+  }else if(!night&&Evidence>=10&&personality!=3){
+   meeting=market=false;candidate=origin+Vector3.ClampMagnitude(axis,personality==4||personality==7?4.1f:1.98f);
+  }else if(!night&&weather&&weather.Evening){
    // Short errands near the doorway instead of a long outing at sundown.
    market=meeting=false;
    candidate=origin+Vector3.ClampMagnitude(axis,personality==5?1.7f:3.65f);
@@ -214,7 +222,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  internal static readonly System.Collections.Generic.List<VillageResident10> ActiveResidents = new System.Collections.Generic.List<VillageResident10>();
  void OnEnable(){ActiveResidents.Add(this);}
  void OnDisable(){LeaveConversation();ActiveResidents.Remove(this);}
- void Start(){ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
+ void Start(){dossier=FindAnyObjectByType<Investigation11>();ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
  // Let the first visit read like a workday, including the wait before the first route.
  if(personality>0&&(!weather||weather.Daylight>=.26f)){
   activity=Jobs[personality];wait=Random.Range(4f,8f);
@@ -333,6 +341,8 @@ public sealed class VillageResident10 : MonoBehaviour {
    hasReachedDoor=night&&porch&&returning&&!rain;
    routeDeadline=0;lostTurns=0;hasRoutineTarget=false;SelectActivity(night);
    wait=rain?Random.Range(8f,18f):night?(porch&&returning?Random.Range(24f,39f)+personality:Random.Range(8f,16f)):meeting&&returning?18:market&&returning?12:Random.Range(6f,14f)+personality*.6f;
+   if(Evidence>=6&&night&&porch&&returning)wait+=7+personality*1.3f;
+   if(Evidence>=12&&night&&!porch&&personality!=0)wait*=.75f;
    if(meeting&&returning)socialCooldown=0;
    Pose(0);return;
   }

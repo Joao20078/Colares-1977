@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel, Breath }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel, Breath, Assent, Hesitation }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -37,7 +37,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   trim=amount;
   mixer.SetFloat("Master",gains[0]>.0001f?20*Mathf.Log10(gains[0]*trim):-80);
  }
- float nextOcclusion;
+ float nextOcclusion,roomBlend;
 
  AudioReverbZone room;
  Cinematic15 cinema;
@@ -92,9 +92,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static AudioClip Synthesize(Cue cue){
   const int rate=22050;
   float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f,2.4f,4.8f,5.3f,.58f,2.6f,1.8f,2.5f,3.9f,1.28f,2.15f,3.22f,2.46f,5.9f,2.7f,6.4f,3.7f};
-  var data=new float[Mathf.RoundToInt(rate*(cue==Cue.Breath?.53f:lengths[(int)cue]))];
+  var data=new float[Mathf.RoundToInt(rate*(cue==Cue.Assent?.38f:cue==Cue.Hesitation?.62f:cue==Cue.Breath?.53f:lengths[(int)cue]))];
   var rng=new System.Random(1977+(int)cue);
-  float a=0,b=0;
+  float a=0,b=0,larynx=0;
   for(int i=0;i<data.Length;i++){
    float t=i/(float)rate, u=i/(float)data.Length;
    float n=(float)rng.NextDouble()*2-1;
@@ -139,6 +139,16 @@ public sealed class AmbientSound130 : MonoBehaviour {
      if(age>=0)v=weight*(Mathf.Exp(-age*15)*(Ring(103)+1.8f*a)+
        .49f*(n-b)*Mathf.Exp(-age*7)+.54f*a*Mathf.Exp(-Mathf.Abs(age-.16f)*17));
      break;
+    }
+    case Cue.Assent:case Cue.Hesitation:{
+     // Integrate the pitch curve to avoid clicks at the change of register.
+     // A short nasal hum, or a low exhale with a catch in it. No words.
+     bool rising=cue==Cue.Assent;
+     float octave=rising?119+26*Mathf.Sin(u*2.35f):134-33*u+4*Ring(3);
+     larynx+=2*Mathf.PI*(octave+1.85f*Ring(5.6f)+a*2.5f)/rate;
+     float nasal=.56f*Mathf.Sin(larynx)+.28f*Mathf.Sin(2*larynx)+.097f*Mathf.Sin(3*larynx+.19f)+.053f*Mathf.Sin(7*larynx);
+     float closure=rising?.58f+.42f*Mathf.Abs(Mathf.Cos(3.6f*u)):1-u*.71f;
+     v=nasal*closure+(a-b)*(.28f+.67f*u)*Mathf.Sin(2.73f*u);break;
     }
     case Cue.Breath:{
      // A closed-mouth intake before the answer, never recorded speech.
@@ -212,7 +222,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
   // Keep the delayed reply in sync with the second reflection, even during heavy rain.
-  int channel=cue==Cue.Breath?breathChannel:bus==Bus.Interface?sharedVoices+2:cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
+  bool throat=cue is Cue.Breath or Cue.Assent or Cue.Hesitation;
+  int channel=throat?breathChannel:bus==Bus.Interface?sharedVoices+2:cue==Cue.Batel?sharedVoices+1:crank?sharedVoices:-1;
   int end=channel<0?sharedVoices:channel+1;
   for(int i=channel<0?0:channel;i<end;i++){
    var s=current.voices[i];
@@ -224,8 +235,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
     Bus.Interface=>.8f,Bus.Fenomenos=>.92f,Bus.Natureza=>.84f,Bus.Ambiente=>.9f,_=>1
    };
    s.clip=current.library[(int)cue];
-   s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.18f*occupied));
-   s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank||cue==Cue.Breath?56:128;
+   s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.23f*occupied));
+   s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank||throat?56:128;
    s.spatialBlend=spatial?1:0;s.transform.position=position;
    s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);
    var wall=current.obstructions[i];
@@ -238,7 +249,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   cinema=FindAnyObjectByType<Cinematic15>();
   if(!SetMix())Debug.LogError("Parâmetros do mixer indisponíveis");
   for(int i=0;i<library.Length;i++){
-   if(i==(int)Cue.Breath)library[i]=Synthesize(Cue.Breath);
+   if(i>=(int)Cue.Breath)library[i]=Synthesize((Cue)i);
    else if(i>=(int)Cue.Assobio){
     var clip=Resources.Load<AudioClip>("Estuario/"+(Cue)i);
     if(clip&&clip.loadState!=AudioDataLoadState.Failed)library[i]=clip;
@@ -391,8 +402,12 @@ public sealed class AmbientSound130 : MonoBehaviour {
    }
   }
   bool menu=Time.timeScale==0;
-  room.enabled=indoor&&!menu;
-  if(room.enabled)room.transform.position=listener.position;
+  roomBlend=Mathf.MoveTowards(roomBlend,indoor&&!menu?1:0,Time.unscaledDeltaTime*1.9f);
+  room.enabled=roomBlend>.005f;
+  room.minDistance=.14f;
+  room.maxDistance=2.65f;
+  // Move the listener through the reverb zone's falloff while crossing a doorway.
+  if(room.enabled)room.transform.position=listener.position+Vector3.up*(2.65f*(1-roomBlend));
   if(menu||signal||AnomalyDirector.Active||VillageDialogue10.Speaking||cinema&&cinema.Playing&&cinema.ActiveSequence!=9)return;
   if(!cinema||!cinema.Playing)HouseholdSounds();
   delay-=dt;
@@ -540,7 +555,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  LandingSounds(signal);
- float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=indoor ? .35f : 1f;float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
+ float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=Mathf.Lerp(1,.36f,roomBlend);float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
  if(StoryEvents1211.Passage>=0)quiet*=Mathf.Lerp(1,.035f,StoryEvents1211.Stillness);
   quiet*=VillageDialogue10.Speaking?.62f:Mathf.Lerp(1,.72f,AnomalyDirector.Noise);
   if(AnomalyDirector.Current==35)quiet*=1-Mathf.SmoothStep(0,.94f,AnomalyDirector.Hush);
@@ -565,7 +580,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*(1-.29f*evening)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,(.26f+.2f*(weather?weather.windStrength:.5f))*(1-.18f*evening)*inside*quiet*gust,k);
  float rain=weather?Mathf.Clamp01(weather.intensity):0;
  NorthBank(ear,quiet*inside,evening,gust,rain,k);
- rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*(indoor ? .45f : 1f)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
+ rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*.12f*Mathf.Lerp(1,.41f,roomBlend)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? .16f*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
  }
  void OnDisable(){
   if(trim<1&&current==this){trim=1;SetMix();}
@@ -575,6 +590,6 @@ public sealed class AmbientSound130 : MonoBehaviour {
   foreach(var voice in voices)if(voice)voice.Stop();
   if(beds!=null)foreach(var bed in beds)if(bed)bed.Stop();
  }
- void OnDestroy(){if(library[(int)Cue.Breath])Destroy(library[(int)Cue.Breath]);if(current==this)current=null;for(int i=0;i<(int)Cue.Assobio;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
+ void OnDestroy(){for(int i=(int)Cue.Breath;i<library.Length;i++)if(library[i])Destroy(library[i]);if(current==this)current=null;for(int i=0;i<(int)Cue.Assobio;i++)if(library[i]&&(i!=(int)Cue.Wake||library[i].name=="Splash"))Destroy(library[i]);if(clips!=null)foreach(var c in clips)if(c)Destroy(c);}
 }
 }

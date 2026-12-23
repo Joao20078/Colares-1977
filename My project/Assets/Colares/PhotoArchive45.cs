@@ -134,6 +134,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   if(Prints==0)return;
   selected=(selected+Prints+direction)%Prints;LoadPreview();
  }
+ static string Family(int id)=>Lex.T("Home.photo")+"  "+id.ToString("00");
+ static string FamilyCaption(int id)=>Lex.T(id switch{
+  0=>"Home.depart",1 or 7 or 9=>"Home.thread",2 or 6 or 12=>"Home.net",
+  8 or 11=>"Home.empty",_=>"Home.table"
+ });
  internal void DrawAlbum(GUIStyle ink,float height){
   if(Prints==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
   GUILayout.BeginHorizontal();
@@ -142,6 +147,10 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   bool attached=Horizon&&selected==files.Count;
   string title=attached?story.Title(5):Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1];
   if(title.StartsWith("field",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(5),out int index)&&index>=0&&index<4)title=SubjectName(index);
+  int house=-1;
+  if(!attached&&title.StartsWith("home",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(4),out int n)&&n>=0&&n<14){
+   house=n;title=Family(n);
+  }
   if(!attached&&title.Contains("_"))title=Lex.Key("Notebook.20");
   Lex.Line((selected+1)+" / "+Prints+"   •   "+title,ink);
   GUILayout.FlexibleSpace();
@@ -149,10 +158,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   GUILayout.EndHorizontal();
   if(Prints>=2&&Notebook107.Stamp(Label(Cmd.Camera)+"  "+Lex.Key(comparing?"Trail.single":"Trail.compare")))Compare();
   if(attached&&!comparing)Lex.Line(story.Place(5),ink);
+  if(house>=0&&!comparing)Lex.Line(FamilyCaption(house),ink);
   // The campaign print is a shared asset. Never pass it to Destroy(preview).
   var print=attached?story.horizonPrint:preview;
   if(print){
-   var r=GUILayoutUtility.GetRect(100,Mathf.Max(119,height-(attached?45:0)-(Prints>=2?56:0)),GUILayout.ExpandWidth(true));
+   var r=GUILayoutUtility.GetRect(100,Mathf.Max(119,height-(attached||house>=0?45:0)-(Prints>=2?56:0)),GUILayout.ExpandWidth(true));
    if(!comparing)DevelopCard(print,r);
    else{
     r.width*=.5f;DevelopCard(print,r);r.x+=r.width;
@@ -171,13 +181,18 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   if(!aiming&&Tap(Cmd.Camera)&&!InteractionFocus120.Blocked())aiming=UsingCamera=true;
   if(aiming&&!busy&&Tap(Cmd.Shutter))StartCoroutine(Capture(framing==Exposure.Ready?subject:-1));
  }
- IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(plate<0?"":"-field"+plate)+".png");
+ IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;
+ var homes=plate<0&&!river?FindAnyObjectByType<Interaction17>():null;
+ int portrait=homes?homes.Portrait(view):-1;
+ busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());
  Campaign163.AddPhoto(file);
  if(river)StoryEvents1211.Exposed();
  if(plate>=0){
   Campaign163.SetInt(Plates,Campaign163.GetInt(Plates)|(1<<plate));
   message=Lex.T("Photo.stored")+"  ·  "+SubjectName(plate);subject=-1;
+ }else if(portrait>=0){
+  message=Family(portrait)+"  ·  "+FamilyCaption(portrait);
  }else message=Lex.Key("PhotoArchive.8")+Label(Cmd.Book)+Lex.Key("PhotoArchive.9");
  Arrival159.Done(Lesson.Photo);}catch(System.Exception e){message=Lex.Key("PhotoArchive.10");Debug.LogWarning(e.Message);}finally{RenderTexture.active=previous;if(image)Destroy(image);busy=false;}notice=Time.time+3;}
  void OnGUI(){if(Time.timeScale<=0||!view||!view.enabled)return;int depth=GUI.depth;GUI.depth=-200;
