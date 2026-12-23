@@ -34,11 +34,7 @@ public sealed class Locations1213:MonoBehaviour {
   DrawMap();
  }
  internal static string District(Vector3 p){
-  if(p.x>80)return Lex.Key("FieldArchive.1");
-  if(p.z>188)return Lex.Key("Locations.18");
-  if(p.z>110)return Lex.Key(p.x<0?"Desk.clinic":"Desk.store");
-  if(p.x< -30)return Lex.Key("Locations.16");
-  return Lex.Key(p.z> -36&&p.z< -28?"Desk.store":"Locations.15");
+  return Lex.Key(Campaign163.Region(p));
  }
  internal void DrawMap(){
   int depth=GUI.depth;GUI.depth=-8100;
@@ -66,7 +62,8 @@ public sealed class Locations1213:MonoBehaviour {
   Box(558,21,4,558,new Color(.371f,.236f,.139f,.51f));
   Text(45,31,487,51,Lex.Key("Locations.14"),20,ink,true);Box(48,86,487,2,rust);
   for(int j=0;j<17;j++)Box(46,111+24*j,490,1,new Color(.2f,.22f,.17f,.124f));
-  Vector2 Point(Vector3 p)=>new(204+p.x*1.3f,398-p.z*1.45f);
+  // Compress the upper road so the three lots past the chapel stay inside the paper.
+  Vector2 Point(Vector3 p)=>new(204+p.x*1.3f,p.z<=70?398-p.z*1.45f:296.5f-(p.z-70)*.884f);
   Vector2 River(int j)=>new(83+11*Mathf.Sin(j*.391f)+.056f*j,98+10*j);
   for(int j=0;j<42;j++){
    Stroke(River(j),River(j+1),27,water);
@@ -75,8 +72,19 @@ public sealed class Locations1213:MonoBehaviour {
   void Trail(Vector2 a,Vector2 b){
    Stroke(a,b,6,new Color(.545f,.313f,.171f,.55f));Stroke(a,b,2,ink);
   }
-  Trail(new(84,447),new(203,447));Trail(new(204,500),new(204,121));
-  Trail(new(204,386),new(365,381));Trail(new(365,381),new(513,353));
+  Trail(new(84,447),new(203,447));Trail(new(204,500),new(204,211));
+  foreach(int side in new[]{-1,1}){
+   Vector2 bend=new(204+side*17,200);
+   Trail(new(204,211),bend);Trail(bend,new(204,184));
+   for(int row=0;row<4;row++){
+    float y=216+9*row,x=204+side*18;
+    Stroke(new(204,y),new(x,y),1,ink);
+    Box(x-3,y-1,6,4,ink);
+    Stroke(new(x-4,y),new(x,y-4),1,ink);Stroke(new(x,y-4),new(x+4,y),1,ink);
+   }
+  }
+  Trail(new(204,184),new(204,116));
+  Trail(new(204,398),new(391,398));Trail(new(391,398),new(457,386));Trail(new(457,386),new(513,353));
   void House(float x,float y,bool shop=false){
    var color=shop?rust:ink;
    Box(x-6,y-2,12,8,color);
@@ -87,13 +95,17 @@ public sealed class Locations1213:MonoBehaviour {
    House(185,494-15*i);
    if(i!=2)House(222,494-15*i);
   }
-  House(223,465,true);House(221,231,true);
-  Box(183,222,5,17,rust);Box(177,228,17,5,rust);
-  House(204,134,true);Box(202,113,4,13,rust);Box(198,117,12,3,rust);
-  Text(236,108,279,44,Lex.Key("FieldArchive.3"),15,rust,true);
-  Text(243,163,284,46,Lex.Key("Locations.18"),16,ink,true);
-  Text(248,205,264,48,Lex.Key("Desk.clinic")+"   /   "+Lex.Key("Desk.store"),16,rust);
-  Text(264,260,257,39,Lex.Key("FieldArchive.1"),15,ink,true);
+  House(223,465,true);House(221,256,true);
+  Box(183,248,5,17,rust);Box(177,254,17,5,rust);
+  House(204,198,true);Box(202,177,4,13,rust);Box(198,181,12,3,rust);
+  foreach(var house in Parish171.Centers){
+   var p=Point(house);
+   Trail(new(204,p.y+6),p);House(p.x,p.y);
+  }
+  Text(273,116,244,40,Lex.Key("Locations.18"),16,ink,true);
+  Text(273,169,244,40,Lex.Key("FieldArchive.3"),15,rust,true);
+  Text(273,231,251,48,Lex.Key("Desk.clinic")+"   /   "+Lex.Key("Desk.store"),16,rust);
+  Text(273,284,243,39,Lex.Key("FieldArchive.1"),15,ink,true);
   Text(239,453,259,33,Lex.Key("Desk.store"),16,rust);
   Text(240,483,276,42,Lex.Key("Locations.15"),16,ink,true);
   Text(102,409,77,33,Lex.Key("Locations.16"),16,rust,true);

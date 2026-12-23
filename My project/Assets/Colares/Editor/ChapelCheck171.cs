@@ -14,7 +14,7 @@ using K=UnityEngine.InputSystem.Key;
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   // Use an existing resolution preset on the isolated QA Editor only. Always restore its view.
-  static IEnumerator FullHd171(CharacterController motor,AtmosphericWeather26 sky){
+  static IEnumerator FullHd171(CharacterController motor,AtmosphericWeather26 sky,Vector2[] testPath=null){
    Assert(ControlsSession&&Application.productName=="ControlsQA159","Editor de QA");
    const BindingFlags props=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance;
    Type Internal(string typeName)=>AppDomain.CurrentDomain.GetAssemblies().Select(a=>a.GetType("UnityEditor."+typeName)).FirstOrDefault(t=>t!=null);
@@ -41,20 +41,23 @@ namespace Colares.EditorTools {
     Debug.Log($"RC171 medição {Screen.width}x{Screen.height} com câmera {eye.pixelWidth}x{eye.pixelHeight}");
     if(Screen.width!=1920||Screen.height!=1080)yield break;
     var day=typeof(AtmosphericWeather26).GetProperty("Daylight");
-    var route=Parish171.Paths[0];
+    var route=testPath??Parish171.Paths[0];
+    int start=testPath==null?4:0;
+    int end=testPath==null?10:route.Length;
     foreach(bool dark in new[]{false,true}){
      sky.intensity=dark?.78f:.15f;
      typeof(AtmosphericWeather26).GetField("weatherTarget",Hidden).SetValue(sky,sky.intensity);
      day.SetValue(sky,dark?.016f:.98f);
-     Position(new(-.8f,.16f,206.1f),new(1,1.34f,218));
+     var from=route[start];
+     Position(new(from.x,.16f,from.y),testPath==null?new(1,1.34f,218):new(from.x,1.59f,from.y+12));
      motor.enabled=true;motor.Move(Vector3.down*.24f);
      yield return 30;
      Time.captureDeltaTime=0;
      var timings=new List<double>(2500);
-     int waypoint=5;
+     int waypoint=start+1;
      var watch=System.Diagnostics.Stopwatch.StartNew();
      double last=0;int first=Time.frameCount;
-     while(waypoint<10&&watch.Elapsed.TotalSeconds<19&&Time.frameCount-first<3000){
+     while(waypoint<end&&watch.Elapsed.TotalSeconds<19&&Time.frameCount-first<3000){
       Vector3 foot=visitor.transform.position;
       Vector2 gap=route[waypoint]-new Vector2(foot.x,foot.z);
       if(gap.magnitude<.034f){waypoint++;continue;}
@@ -70,7 +73,7 @@ namespace Colares.EditorTools {
      motor.enabled=false;
      timings.Sort();
      int count=timings.Count;
-     Verify(waypoint==10&&count>=120,"Travessia a 1080p "+(dark?"chuva noturna":"dia"));
+     Verify(waypoint==end&&count>=120,"Travessia a 1080p "+(dark?"chuva noturna":"dia"));
      if(count>0)Debug.Log(FormattableString.Invariant($"RC171 FullHD noite={dark} frames={Time.frameCount-first} t={last/1000:F2}s FPS={1000*(Time.frameCount-first)/last:F2} mediana={timings[count/2]:F2} p95={timings[(int)(count*.95f)]:F2} p99={timings[(int)(count*.99f)]:F2} máx={timings[count-1]:F2} ms acima16.67={timings.Count(t=>t>16.667)}"));
     }
    }finally{

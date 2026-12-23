@@ -285,7 +285,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    if(actor.InCompany&&d>3.2f*3.2f)cue=Cue.Chatter;
    else if(actor.RoutineState=="Verificando o rádio")cue=Cue.Tuning;
    else if(actor.RoutineState=="Pescando")cue=Cue.Splash;
-   else if(actor.RoutineState=="Separando encomendas")cue=Cue.Paper;
+   else if(actor.RoutineState=="Separando encomendas"||actor.RoutineState=="Arrumando as fitas")cue=Cue.Paper;
    else if(actor.RoutineState=="Cuidando da varanda")cue=Cue.Leaves;
    else continue;
    source=actor;sound=cue;best=d;
@@ -407,6 +407,22 @@ public sealed class AmbientSound130 : MonoBehaviour {
    return;
   }
   if(indoor){Play(serial%3==0?Cue.Wick:serial%2==0?Cue.Creak:Cue.Pot,Bus.Ambiente,p+Vector3.right*side*2,.19f,true);return;}
+  if(p.z>=94&&p.z<193&&Mathf.Abs(p.x)<53){
+   bool night=weather&&weather.Evening;
+   bool wet=weather&&weather.intensity>.44f;
+   if(p.z>164&&Mathf.Abs(p.x)<13){
+    // The suspended lights in the church square creak in the wind.
+    var sound=wet?Cue.Drip:serial%3==0?Cue.Wick:night?Cue.Creak:Cue.Leaves;
+    Play(sound,Bus.Ambiente,new Vector3(4.91f*side,2.48f,Mathf.Clamp(p.z+side*4,167,184)),.21f,true,.91f+.054f*(serial%4));
+   }else if(Mathf.Abs(p.x)>23){
+    Play(night?Cue.Frog:serial%2==0?Cue.Leaves:Cue.CanopyReply,Bus.Natureza,pos,.31f,true,.84f+.04f*(serial%5));
+   }else{
+    var cue=night?Cue.Cricket:wet?Cue.Drip:serial%3==0?Cue.Pot:serial%3==1?Cue.Wood:Cue.Bird;
+    int row=Mathf.Clamp(Mathf.RoundToInt((p.z-132)/12),0,3);
+    Play(cue,Bus.Ambiente,new Vector3(side*(p.z<124?9:14),1.18f,p.z<124?112:132+row*12),.24f,true);
+   }
+   return;
+  }
   if(p.x<-34){
    float bank=Mathf.Min(-56,p.x-3);
    Play(serial%5==0?Cue.Paddle:serial%3==0?Cue.Engine:serial%2==0?Cue.Wake:Cue.Splash,Bus.Ambiente,new Vector3(bank,0,p.z+8*side),.47f,true);

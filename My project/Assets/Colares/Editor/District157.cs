@@ -356,7 +356,7 @@ namespace Colares.EditorTools {
      }
     }
     for(int i=0;i<2;i++){
-     float z=-9f-i*4.62f;
+     float z=i==0?-9f:-18.93f;
      for(int k=0;k<3;k++)seat.Box(new(s*(4.24f+.136f*k),.497f,z),new(.128f,.086f,2.52f));
      foreach(int a in new[]{-1,1}){
       beams.Box(new(s*4.54f,.48f,z+a*.934f),new(.093f,1.055f,.114f));

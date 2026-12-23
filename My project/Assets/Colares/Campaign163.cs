@@ -191,11 +191,19 @@ namespace Colares {
    Pending=NeedsImport||recovered[index];
   }
   public static string Region(Vector3 p){
-   if(p.x< -53)return "Locations.16";
-   if(p.x>195)return "Locations.3";
+   // Classify the northern lots before the eastern forest and the waterfront.
+   if(p.z>=89&&Mathf.Abs(p.x)<=55.5f){
+    if(p.z>189)return "Locations.18";
+    if(p.z>163&&Mathf.Abs(p.x)<10)return "FieldArchive.3";
+    if(Mathf.Abs(p.z-115)<7&&Mathf.Abs(Mathf.Abs(p.x)-12)<7)return p.x<0?"Desk.clinic":"Desk.store";
+    return "FieldArchive.2";
+   }
+   if(p.x< -39&&p.z> -42&&p.z< -6)return "Locations.16";
+   if(p.x< -53)return "FieldArchive.0";
+   if(Mathf.Abs(p.x-238)<11&&Mathf.Abs(p.z-35)<10)return "Locations.3";
    if(p.x>34)return "FieldArchive.1";
-   if(p.z>115)return "Locations.18";
    if(p.z>65)return "FieldArchive.2";
+   if(p.x>1&&p.x<14&&Mathf.Abs(p.z+32)<5)return "Desk.store";
    if(p.z< -66)return "Save.port";
    return "Locations.15";
   }

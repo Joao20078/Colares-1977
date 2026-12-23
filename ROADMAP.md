@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC172.0 — Integração da região norte
+
+As duas laterais da capela, os lotes afastados e a travessia do igarapé entraram na regressão do mundo. Manter como referência os [31 pares de imagens e os pontos de bloqueio](My%20project/QA/Screenshots/WorldConsistency/Comparison/). A próxima rodada de desempenho deve cobrir o cais e a rua de casas durante as trocas de clima.
+
 ## RC171.0 — Região após a capela
 
 O ramal passou pela primeira rodada de reconstrução e validação automatizada. As [25 comparações](My%20project/QA/Screenshots/BeyondTheChapel/Comparison/) registram a mudança das trilhas, dos interiores e das fachadas. A próxima rodada deve cobrir retorno de salvamentos antigos, exploração livre e desempenho prolongado.

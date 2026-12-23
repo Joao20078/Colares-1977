@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC172.0 — Alcance da validação
+
+Os trajetos de QA cobrem os eixos principais e as ramificações, com trechos específicos de navegação e desempenho. Permanecem sem cobertura a exploração manual livre por toda a borda, um salvamento antigo do usuário e uma campanha completa de oito capítulos nesta revisão. Os tempos do Editor variam por região e por quadro. A meta de 60 FPS constantes não está comprovada para todo o mapa. [Medições por trecho](My%20project/QA/RC1720.md#desempenho).
+
 ## RC171.0 — Limites da validação regional
 
 O teste percorreu o eixo do ramal e suas três derivações por roteiro. A grade de terreno não substitui um percurso manual pelas laterais das cercas e margens. Ainda falta reabrir um checkpoint da RC170 gravado dentro de cada construção. A saída do teste foi 1920 × 1080 com câmera PSX interna de 853 × 480. Cinco dos 2.473 quadros das travessias excederam 16,67 ms. Persistem avisos de compilação em scripts existentes. Não houve geração de executável.

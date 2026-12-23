@@ -1,5 +1,11 @@
 # Próxima atualização
 
+## RC172.0 — Próxima rodada de QA
+
+1. Comparar os piores tempos de quadro da rua e do largo em uma sessão longa, com o Profiler e o mesmo filtro PSX.
+2. Usar uma cópia de um slot de campanha anterior à RC172 salvo perto da capela, sair do Editor e reabrir no ramal. Manter o original intacto.
+3. Percorrer as bordas a pé em chuva, conferir os efeitos posicionais e completar a campanha com os oito capítulos. Usar o [roteiro da RC172](My%20project/QA/RC1720.md) para repetir os controles de regressão.
+
 ## RC171.0 — Próximas verificações
 
 1. Reabrir cópias de checkpoints da RC170 em cada lote e verificar a recuperação de posição junto a portas e móveis.

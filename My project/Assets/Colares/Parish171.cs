@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace Colares {
  // Assets are shared across the three lots. Runtime roots, physics and draw lists belong to the scene.
- public sealed class Parish171:ScriptableObject {
+ public sealed partial class Parish171:ScriptableObject {
   [Serializable] public struct Solid {
    public string name;
    public Vector3 center,size;
@@ -83,8 +83,15 @@ namespace Colares {
    if(Array.Exists(sites,s=>!s||!s.Find("Work bench"))||lots.Length!=3){
     Debug.LogError("Ramal incompleto. Casas originais preservadas.");return null;
    }
+   var district=GameObject.Find("RC18 World Expansion");
+   var street=GameObject.Find("RC03 Amazon village");
+   var original=GameObject.Find("RC081 Natural terrain")?.GetComponent<MeshCollider>();
+   if(!district||!street||!original||!district.transform.Find("Northern district terrain")||
+      !GameObject.Find("RC117 Deep Amazon/RC1172 Natural terrain/Western sculpted terrain"))return null;
    var area=Node(root,"Ramal do norte",Vector3.zero);
-   var grove=new Grove(this,area);
+   var grove=new Grove(this,area,original,district.transform,street.transform);
+   var extra=Resources.Load<District172>("Colares/Distrito172");
+   if(extra)extra.Dress(district.transform,leaf);
    for(int i=0;i<sites.Length;i++)Replace(sites[i],i,stock);
    foreach(Transform item in root){
     switch(item.name){
@@ -113,9 +120,13 @@ namespace Colares {
    new Vector2[]{new(.6f,251.5f),new(7,254.7f),new(13,253.6f),new(19,256.64f),new(24,257.4f),new(24,262)}
   };
   public static float Trail(float x,float z){
+   float d=z<200?DistrictDistance(x,z):1e6f;
+   return z<180?d:Mathf.Min(d,DistanceTo(Paths,x,z));
+  }
+  static float DistanceTo(Vector2[][] routes,float x,float z){
    float min=1e6f;
    var at=new Vector2(x,z);
-   foreach(var route in Paths){
+   foreach(var route in routes){
     for(int i=1;i<route.Length;i++){
      Vector2 delta=route[i]-route[i-1],rel=at-route[i-1];
      var t=Mathf.Clamp01(Vector2.Dot(rel,delta)/delta.sqrMagnitude);
@@ -142,26 +153,33 @@ namespace Colares {
    float rim=Blend(47,56,Mathf.Abs(x))+Blend(269,281,z);
    float roll=(.23f+rise)*verge+.034f*Mathf.Sin(z*.63f+x*.48f)+.024f*Noise(x,z,.6f);
    float result=.008f+Blend(0,4, yard)*(roll+.36f*rim*verge);
-   return Mathf.Lerp(.137f,result,Blend(200,207,z))-
-    .214f*(1-Blend(189.5f,192.8f,z))-.95f*Blend(56,63,Mathf.Abs(x))-1.23f*Blend(280,287,z);
+   float baseY=z<200?DistrictLevel(x,z,road):.014f;
+   baseY=Mathf.Lerp(baseY,.014f,Blend(192,200,z));
+   return Mathf.Lerp(baseY,result,Blend(200,207,z))-
+    .95f*Blend(55,63,Mathf.Abs(x))-1.23f*Blend(280,287,z);
   }
-  static Mesh Contour(){
+  static Mesh Contour(MeshCollider original){
    // One indexed height field. The painted path and wet hollows share the walkable surface.
-   const int nx=253,nz=197;
+   const int nx=253,nz=395;
+   var rim=Seam(original,false,nx);
    var points=new Vector3[nx*nz];var colors=new Color32[points.Length];
    var tris=new int[(nx-1)*(nz-1)*6];int slot=0;
    for(int j=0;j<nz;j++)for(int i=0;i<nx;i++){
     int n=i+j*nx;
-    float x=(i-126)*.5f,z=189+j*.5f;
+    float x=(i-126)*.5f,z=90+j*.5f;
     float road=Trail(x,z),yard=Yard(x,z);
     float width=1.08f+.71f*Noise(x,z,.22f);
+    if(z<175&&Mathf.Abs(x)<2.9f)width+=.529f;
+    if(z>=166&&z<194)width+=.233f;
     float path=Blend(width+.49f,width-.35f,road);
     float wet=Blend(.581f,.715f,Noise(x,z,.39f))*
       Blend(.075f,.35f,road)*path*Blend(.5f,2.15f,yard);
     float h=Height(x,z,road,yard)-wet*.023f;
+    if(z<97)h=Mathf.Lerp(rim[i],h,Blend(90,97,z));
     points[n]=new(x,h,z);
     var moss=Color.Lerp(new Color(.182f,.182f,.085f),new Color(.357f,.423f,.181f),Noise(x,z,.311f));
     float cleared=Mathf.Max(1-Blend(-.1f,1.97f,yard),path*.92f);
+    if(z<171&&Mathf.Abs(x)<23)cleared=Mathf.Max(cleared,.59f-.37f*Noise(x,z,.143f));
     var soil=Color.Lerp(moss,new Color(.462f,.339f,.219f),cleared);
     soil=Color.Lerp(soil,new Color(.277f,.192f,.13f),Blend(.42f,.01f,Mathf.Abs(road-.73f))*.67f);
     soil*=.78f+.32f*Noise(x,z,.95f)+.095f*path;
@@ -170,7 +188,7 @@ namespace Colares {
     tris[slot++]=n-nx-1;tris[slot++]=n-1;tris[slot++]=n;
     tris[slot++]=n-nx-1;tris[slot++]=n;tris[slot++]=n-nx;
    }
-   var ground=new Mesh{name="Terra firme e baixios"};
+   var ground=new Mesh{name="Terra firme e baixios",indexFormat=IndexFormat.UInt32};
    ground.vertices=points;ground.colors32=colors;ground.triangles=tris;
    ground.RecalculateNormals();ground.RecalculateBounds();
    return ground;
@@ -179,7 +197,7 @@ namespace Colares {
   internal sealed class Grove {
    readonly Mesh floor;
    readonly Transform area;
-   readonly Block[] woodland,understory;
+   readonly Block[] woodland,understory,edgePlants;
    readonly List<Stem> stems=new(360);
    readonly Plane[] planes=new Plane[6];
    readonly System.Random rng=new(19771210);
@@ -245,6 +263,62 @@ namespace Colares {
     }
     return false;
    }
+   static bool OpenPlot(float x,float z){
+    if(Mathf.Abs(x)<24.2f||Trail(x,z)<3.7f)return true;
+    foreach(var c in District172.Sites)
+     if(Mathf.Abs(c.x-x)<6.34f&&Mathf.Abs(c.z-z-1.75f)<8.66f)return true;
+    return false;
+   }
+   void Edges(Transform district,MeshCollider east){
+    // Use the same batched canopy models on the low-detail trees along the east track.
+    // Retain their original root, its trunk collision and the untouched forest beyond.
+    var river=GameObject.Find("Ribeira 156");
+    var occupied=new HashSet<Vector2Int>();
+    foreach(Transform old in district){
+     if(old.name!="Forest tree"||!old.gameObject.activeSelf)continue;
+     var p=old.position;
+     if(Mathf.Abs(p.z)>43||!east.Raycast(new Ray(p+Vector3.up*3,Vector3.down),out var hit,6))continue;
+     var trunk=old.Find("Trunk");
+     if(!trunk)continue;
+     var box=trunk.GetComponent<BoxCollider>();
+     if(!box)continue;
+     float size=.782f+.231f*Dice();
+     int type=Dice()>.27f?1:3;
+     old.position=hit.point;
+     foreach(var part in old.GetComponentsInChildren<MeshRenderer>())part.enabled=false;
+     float r=(type==1?.27f:.181f)*size;
+     box.size=new Vector3(2*r/trunk.lossyScale.x,box.size.y,2*r/trunk.lossyScale.z);
+     occupied.Add(new(Mathf.RoundToInt(p.x),Mathf.RoundToInt(p.z)));
+     Place(woodland[type],hit.point-Vector3.up*.05f,new(size,.77f+.32f*Dice(),size),9.84f);
+    }
+    if(river)foreach(Transform top in river.transform){
+     if(top.name!="Copa de várzea"&&top.name!="Bifurcação")continue;
+     if(occupied.Contains(new(Mathf.RoundToInt(top.position.x),Mathf.RoundToInt(top.position.z))))top.gameObject.SetActive(false);
+    }
+    for(int k=0;k<313;k++){
+     float sign=k%2==0?-1:1;
+     float x=sign*(24.9f+Dice()*27.2f),z=98+Dice()*91;
+     if(OpenPlot(x,z))continue;
+     if(k%2==0||Noise(x,z,.111f)>.433f)Tree(x,z,false);
+     float y=Height(x,z,Trail(x,z),Yard(x,z));
+     Place(edgePlants[k%3],new(x,y-.046f,z),Vector3.one*(.635f+.648f*Dice()),2.55f);
+    }
+    for(int k=0;k<246;k++){
+     float x=57+Dice()*86,z=(k%2==0?-1:1)*(2.7f+Dice()*23);
+     if(east.Raycast(new Ray(new Vector3(x,2,z),Vector3.down),out var hit,5))
+      Place(edgePlants[k%4],hit.point-Vector3.up*.03f,Vector3.one*(.7f+.531f*Dice()),2.72f);
+    }
+    foreach(var route in DistrictRoutes)for(int j=1;j<route.Length;j++){
+     var a=route[j-1];var segment=route[j]-a;
+     for(int i=0;i<segment.magnitude*1.39f;i++){
+      var p=a+segment*Dice()+Vector2.Perpendicular(segment.normalized)*(i%2==0?1:-1)*(.45f+Dice()*.87f);
+      if(p.y<98||p.y>190||Mathf.Abs(p.x)<4&&p.y>175)continue;
+      float y=Height(p.x,p.y,Trail(p.x,p.y),Yard(p.x,p.y));
+      Place(edgePlants[4],new(p.x,y-.003f,p.y),Vector3.one*(.33f+.426f*Dice()),1.15f);
+     }
+    }
+    Debug.Log($"RC172 bosque lateral {occupied.Count} árvores do leste com copa nova, {stems.Count} troncos sólidos no norte");
+   }
    void Tree(float x,float z,bool rim){
     float road=Trail(x,z),yard=Yard(x,z);
     if(road<3.43f||yard<1.86f||z<200&&Mathf.Abs(x)<9.25f||Clearing(x,z))return;
@@ -272,11 +346,16 @@ namespace Colares {
     float y=Height(x,z,road,yard);
     Place(understory[type],new(x,y-.024f,z),Vector3.one*size,type==2?3.84f:1.94f);
    }
-   public Grove(Parish171 kit,Transform root){
-    area=root;floor=Contour();
+   readonly List<Mesh> owned=new();
+   public Grove(Parish171 kit,Transform root,MeshCollider original,Transform district,Transform street){
+    area=root;floor=Contour(original);owned.Add(floor);
+    var east=EastBank(original);owned.Add(east);
+    edgePlants=Batches(kit.plants,null,kit.leaf);
     var terrain=Node(area,"Trilha de terra",Vector3.zero);
     Shape(terrain,floor,kit.soil).shadowCastingMode=ShadowCastingMode.Off;
-    terrain.gameObject.AddComponent<MeshCollider>().sharedMesh=floor;
+    var ground=terrain.gameObject.AddComponent<MeshCollider>();
+    ground.sharedMesh=floor;
+    JoinRoads(district,street,area,owned,east,kit.soil,ground);
     woodland=Batches(kit.trees,kit.distant,kit.canopy);
     understory=Batches(kit.plants,null,kit.leaf);
     for(int i=0;i<810&&stems.Count<300;i++)Tree(Dice()*105-52.5f,193.2f+Dice()*81.6f,false);
@@ -310,9 +389,11 @@ namespace Colares {
        Vector3.one*(.54f+.54f*Dice()),1.32f);
      }
     }
+    Edges(district,area.Find("Picada de terra").GetComponent<MeshCollider>());
     int count=0,low=0;
     foreach(var batch in woodland)count+=batch.rows.Count;
     foreach(var batch in understory)low+=batch.rows.Count;
+    foreach(var batch in edgePlants)low+=batch.rows.Count;
     Debug.Log($"RC171 copas={count} troncos sólidos={stems.Count} sub-bosque={low}");
    }
    float nextCheck;
@@ -320,18 +401,20 @@ namespace Colares {
    public void Draw(Camera cam){
     if(!cam||!cam.enabled)return;
     var eye=cam.transform.position;
-    if(eye.z<92||Mathf.Abs(eye.x)>173)return;
+    if(eye.z< -114||eye.x>249||eye.x< -157)return;
     if(Time.time>=nextCheck||(eye-last).sqrMagnitude>2||Vector3.Dot(heading,cam.transform.forward)<.996f){
      nextCheck=Time.time+.095f;last=eye;heading=cam.transform.forward;
      GeometryUtility.CalculateFrustumPlanes(cam,planes);
      float limit=QualitySettings.GetQualityLevel()==0?78:103;
      foreach(var batch in woodland)batch.Cull(planes,eye,limit);
      foreach(var batch in understory)batch.Cull(planes,eye,limit*.368f);
+     foreach(var batch in edgePlants)batch.Cull(planes,eye,limit*.368f);
     }
     foreach(var batch in woodland)batch.Draw(cam);
     foreach(var batch in understory)batch.Draw(cam);
+    foreach(var batch in edgePlants)batch.Draw(cam);
    }
-   public void Dispose(){if(floor)Destroy(floor);}
+   public void Dispose(){foreach(var mesh in owned)if(mesh)Destroy(mesh);owned.Clear();}
   }
  }
 }

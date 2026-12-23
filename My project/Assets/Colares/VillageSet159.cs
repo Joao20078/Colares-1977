@@ -205,7 +205,8 @@ namespace Colares {
       }
       return obj.transform;
      }
-     void Lamp(Vector3 p,float size,bool illuminate){
+     void Lamp(Vector3 p,float size,bool illuminate)=>LightFixture(p,size,illuminate,false);
+     void LightFixture(Vector3 p,float size,bool illuminate,bool porch){
       var hook=Place(region,"Lampião",set.frame,p,set.paint);
       var fire=Place(region,"Chama",set.glass,p,set.glow);
       hook.transform.localScale=fire.transform.localScale=Vector3.one*size;
@@ -214,7 +215,8 @@ namespace Colares {
       var obj=new GameObject("Lampião do largo");
       obj.transform.SetParent(region,false);obj.transform.position=p+Vector3.back*.19f;
       var light=obj.AddComponent<Light>();
-      light.type=LightType.Point;light.range=5.4f;light.intensity=2.85f;
+      if(porch)obj.name="Lampião do esteio";
+      light.type=LightType.Point;light.range=porch?4.48f:5.4f;light.intensity=porch?1.51f:2.85f;
       light.color=new Color(1,.56f,.217f);light.shadows=LightShadows.None;
      }
      Landing(region,set,Lamp);
@@ -377,8 +379,8 @@ namespace Colares {
       Border(188.25f,8+side*1.826f);Border(185.1f,8+side*1.73f);
       Border(202,8+side*2.51f,true);
       Border(3.21f*side,166.32f);Border(2.41f*side,166.21f,false,.59f);
-      Border(6.9f*side,174.55f,true);
-      Border(6.67f*side,162.5f,true);
+      Border(9.28f*side,174.55f,true,.94f);
+      Border(8.11f*side,162.5f,true,.86f);
       Border(-44.82f,-32+side*3.9f,true);
       Border(-39.11f,-32+side*2.76f);
       Border(-47.21f,-32+side*9.4f,true);
@@ -390,6 +392,15 @@ namespace Colares {
       Border(side*4.36f,z-.72f,false,.75f);
      }
      Stops(region,set,Lamp);
+     // Small kerosene lamps on opposite sides of the northern street. The same
+     // circuit as the square handles weather, nightfall, distance and outages.
+     var northernLots=GameObject.Find("RC18 World Expansion");
+     if(northernLots)foreach(int door in new[]{2,7}){
+      var house=northernLots.transform.Find("Residencia norte "+door);
+      if(!house)continue;
+      var seat=house.TransformPoint(door==2?2.507f:-2.507f,1.772f,-4.681f);
+      LightFixture(seat,.57f,true,true);
+     }
      if(Press170.Library)Press170.Library.RestStops(region,accesses);
      foreach(int side in new[]{-1,1})for(int n=0;n<14;n++){
       float z0=56.78f+n*1.29f+side*.87f;

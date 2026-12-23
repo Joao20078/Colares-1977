@@ -23,8 +23,10 @@ namespace Colares.EditorTools {
    if(Arg("-atlas"))path="QA/Screenshots/Global/After/";
    if(Arg("-tide"))path="QA/Screenshots/TerceiroToque/After/";
    if(Arg("-correct169"))path="QA/Screenshots/Corretiva169/"+(Arg("-prior169")?"Before/":"After/");
+   if(Arg("-world172"))path="QA/Screenshots/WorldConsistency/"+(Arg("-old172")?"Before/":"After/");
    if(Arg("-chapel171"))path="QA/Screenshots/BeyondTheChapel/"+(Arg("-old171")?"Before/":"After/");
    if(Arg("-polish170"))path="QA/Screenshots/BetaPolish02/"+(Arg("-old170")?"Before/":"After/");
+   if(Arg("-verify172"))path="QA/Screenshots/WorldConsistency/Records/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");
@@ -102,6 +104,10 @@ namespace Colares.EditorTools {
     if(i!=j)pairs++;
    }
    Debug.Log("RC159 conflitos rejeitados "+pairs);
+   if(Arg("-world172")){
+    var crossing=Crossing172(menu);while(crossing.MoveNext())yield return crossing.Current;
+    yield break;
+   }
    if(Arg("-chapel171")){
     var north=Chapel171(menu);while(north.MoveNext())yield return north.Current;
     yield break;

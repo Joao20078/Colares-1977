@@ -186,6 +186,11 @@ public sealed class VillageResident10 : MonoBehaviour {
    // Short errands near the doorway instead of a long outing at sundown.
    market=meeting=false;
    candidate=origin+Vector3.ClampMagnitude(axis,personality==5?1.7f:3.65f);
+  }else if(!night&&personality==3&&visits%2==0&&origin.z>162){
+   // Work from the inside edge of the square, clear of both through routes.
+   candidate=new Vector3(-2.51f,origin.y,174.28f);
+  }else if(!night&&personality==5&&visits%4==1&&origin.z>98){
+   candidate=new Vector3(-5.12f,origin.y,113.01f);
   }else if(market)candidate=new Vector3(10.6f,origin.y,108.4f);
   else if(atCounter)candidate=new Vector3(3.15f,origin.y,-34.76f);
   else if(meeting&&atTrail)candidate=new Vector3(personality==4?14.17f:16.1f,origin.y,.12f);
@@ -227,6 +232,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(personality==5&&AtSeat)activity="Sentada";
   else if(night&&porch&&returning)activity=personality==2?"Escutando o sinal":"À porta de casa";
   else if(night)activity=personality==2?"Escutando o sinal":personality==0?"Observando o rio":"Conferindo o caminho";
+  else if(returning&&personality==3&&Vector2.Distance(new(transform.position.x,transform.position.z),new(-2.51f,174.28f))<.27f)
+   activity="Arrumando as fitas";
+  else if(returning&&personality==5&&Vector2.Distance(new(transform.position.x,transform.position.z),new(-5.12f,113.01f))<.27f)
+   activity="Verificando o rádio";
   else if(meeting&&returning)activity="Aguardando na rua";
   else if(personality>=6)activity=returning?Jobs[personality]:"Descansando";
   else if(market&&returning)activity="Buscando mantimentos";
@@ -288,6 +297,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   // Resume the interrupted routine after looking away.
   if(near||noticing||wait>0||speed<=.05f){routeDeadline=0;RoutineState=near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){
    transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(personality==0?Vector3.forward:Vector3.back),Time.deltaTime*3);
+  }else if(!near&&!noticing&&wait>0&&(activity=="Arrumando as fitas"||activity=="Verificando o rádio"&&personality==5)){
+   var point=personality==3?new Vector3(-3.33f,transform.position.y,174.54f):new Vector3(-6.22f,transform.position.y,113.74f);
+   var toWork=point-transform.position;
+   if(toWork.sqrMagnitude>.02f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(toWork),Time.deltaTime*4);
   }else if(!near&&!noticing&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if((near||noticing)&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
   RoutineState=rain?"Retornando ao ponto inicial":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
   // A long pause at the door is followed by a short return, including on long campaign nights.

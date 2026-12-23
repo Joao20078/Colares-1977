@@ -1,5 +1,11 @@
 # Estado
 
+## RC172.0 — Beta Polish 04 · World Consistency
+
+O acesso ao ramal atrás da capela secundária foi corrigido. A trilha tem uma superfície contínua, duas passagens em torno do largo e saídas para a residência abandonada, o oratório e a estação de observação. O Play Mode verificou os dois sentidos da travessia, a restauração na varanda, o igarapé e a investigação. O projeto continua na cena Colares_RC149. Não houve geração de executável.
+
+[Relatório com medições](My%20project/QA/RC1720.md) · [Lateral da capela](My%20project/QA/Screenshots/WorldConsistency/Comparison/04-passagem.png) · [Registro dos testes](My%20project/QA/RC1720-checks.txt)
+
 ## RC171.0 — Beyond the Chapel
 
 O ramal da capela secundária recebeu duas casas de madeira, um armazém mobiliado, quatro rotas de terra e mata mais fechada. O Play Mode verificou os três acessos, a leitura dos documentos originais, os abrigos e o áudio espacial. A compilação no Unity 6000.6.11f1 terminou sem erros. Os ensaios usaram um perfil de QA separado e preservaram a cena original.

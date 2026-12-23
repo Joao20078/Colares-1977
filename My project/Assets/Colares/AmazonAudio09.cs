@@ -103,6 +103,12 @@ public sealed class AmazonAudio09 : MonoBehaviour {
      surface.Contains("passarela")||surface.Contains("stair")||inside)return MaterialUnderfoot.Timber;
   if(surface.Contains("puddle")||surface.Contains("poça")||surface.Contains("wet"))return MaterialUnderfoot.Wet;
   if(surface.Contains("lama")||surface.Contains("mud"))return MaterialUnderfoot.Mud;
+  if(surface=="trilha de terra"||surface=="picada de terra"){
+   float offset=surface=="trilha de terra"?Parish171.Trail(point.x,point.z):Mathf.Abs(point.z);
+   if(offset>2.12f)return MaterialUnderfoot.Grass;
+   if(wet>.56f&&offset>.21f)return MaterialUnderfoot.Mud;
+   return wet>.38f?MaterialUnderfoot.Wet:MaterialUnderfoot.Earth;
+  }
   bool path=Mathf.Abs(point.x)<2.61f||Mathf.Abs(point.z+32)<2.8f||
     Mathf.Abs(point.z)<1.96f||Mathf.Abs(point.z-8)<2.06f&&point.x>25||
     surface.Contains("road")||surface.Contains("street")||surface.Contains("trilha");

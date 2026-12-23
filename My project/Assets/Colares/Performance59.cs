@@ -13,6 +13,79 @@ public sealed class Performance59 : MonoBehaviour {
  int detailLayer=-1;
  Camera detailView;
  float previousCutoff,appliedCutoff,previousWorld,appliedWorld;
+ // A clear view down the main street used to submit the contents of every
+ // house, even from the landing. Group by home rather than touching each prop
+ // every frame. The roof, walls, panes, doors and silhouettes stay visible.
+ sealed class RoomDetails {
+  readonly Transform home;
+  readonly MeshRenderer[] renderers;
+  readonly float cutoff;
+  bool hidden;
+  public int Count=>renderers.Length;
+  public RoomDetails(Transform house,Transform group,float metres,bool smallOnly=false){
+   home=house;cutoff=metres;
+   var parts=new List<MeshRenderer>();
+   foreach(var r in group.GetComponentsInChildren<MeshRenderer>()){
+    // A carried item can leave its room. Its visibility belongs to the player.
+    if(smallOnly&&(r.bounds.size.sqrMagnitude>13||r.name=="Gable board"||r.name=="Door"||
+       r.GetComponentInParent<HouseDoor91>()||
+       r.GetComponentInParent<LODGroup>()||r.GetComponentInParent<InteractiveProp17>()))continue;
+    if(!r.forceRenderingOff&&!r.GetComponentInParent<Rigidbody>())parts.Add(r);
+   }
+   renderers=parts.ToArray();
+  }
+  public void Visit(Vector3 at){
+   if(!home)return;
+   float distance=hidden?cutoff:cutoff+3;
+   Hide((home.position-at).sqrMagnitude>distance*distance);
+  }
+  public void Hide(bool hide){
+   if(hidden==hide)return;
+   hidden=hide;
+   foreach(var r in renderers)if(r&&(!hide||r.transform.IsChildOf(home)))r.forceRenderingOff=hide;
+  }
+ }
+ readonly List<RoomDetails> rooms=new();
+ bool roomsReady;
+ // Refresh before the first rendered frame after a checkpoint or camera cut.
+ void LateUpdate(){
+  if(!roomsReady||!observer||!observer.isActiveAndEnabled)return;
+  var where=observer.transform.position;
+  if((where-eye).sqrMagnitude<=16)return;
+  eye=where;
+  UpdateRooms();
+ }
+ void UpdateRooms(){
+  if(!roomsReady){
+   roomsReady=true;
+   var street=GameObject.Find("Village homes");
+   if(!street)return;
+   foreach(Transform home in street.transform){
+    var inside=home.Find("RC06 Interior");
+    if(!inside)continue;
+    rooms.Add(new RoomDetails(home,inside,21));
+    var trim=home.Find("RC1184 Details");
+    if(trim)rooms.Add(new RoomDetails(home,trim,34));
+    // Only small mouldings, hardware and props disappear before the fog.
+    var joinery=home.Find("RC93 Joinery");
+    if(joinery)rooms.Add(new RoomDetails(home,joinery,37,true));
+   }
+   var district=GameObject.Find("RC18 World Expansion");
+   if(district)foreach(Transform house in district.transform){
+    if(!house.name.StartsWith("Residencia norte ")&&house.name!="Comercio local"&&
+       house.name!="Posto de investigacao"&&house.name!="Capela secundaria")continue;
+    foreach(Transform group in house)
+     if(group.name is "RC1184 Details" or "RC41 Details" or "RC1161 Details" or "RC73 Facade" or
+        "RC1455 Interior" or "Vida doméstica" or "RC1243 Joinery" or "RC145 Joinery")
+      rooms.Add(new RoomDetails(house,group,44,true));
+   }
+   #if UNITY_EDITOR
+   int total=0;foreach(var group in rooms)total+=group.Count;
+   Debug.Log($"RC172 distância de detalhe por residência: {rooms.Count} grupos, {total} peças");
+   #endif
+  }
+  foreach(var room in rooms)room.Visit(eye);
+ }
  void ReleaseCutoff(){
   if(detailView&&detailLayer>=0){
    var distances=detailView.layerCullDistances;
@@ -81,22 +154,29 @@ public sealed class Performance59 : MonoBehaviour {
   }
  }
  int CompareDistance(Light a,Light b){return (a.transform.position-eye).sqrMagnitude.CompareTo((b.transform.position-eye).sqrMagnitude);}
- void Update(){float dt=Time.unscaledDeltaTime;seconds+=dt;frames++;smoothMs=Mathf.Lerp(smoothMs,dt*1000,1-Mathf.Exp(-dt*3));windowPeak=Mathf.Max(windowPeak,dt*1000);if(seconds>=1){fps=frames/seconds;ms=1000/Mathf.Max(fps,.01f);peakMs=windowPeak;windowPeak=0;seconds=0;frames=0;if(Time.timeScale>0){if(fps<48){slowWindows++;fastWindows=0;}else if(fps>58){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=4){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}if(Tap(Cmd.Stats))visible=!visible;
+ void Update(){float dt=Time.unscaledDeltaTime;seconds+=dt;frames++;smoothMs=Mathf.Lerp(smoothMs,dt*1000,1-Mathf.Exp(-dt*3));windowPeak=Mathf.Max(windowPeak,dt*1000);if(seconds>=1){fps=frames/seconds;ms=1000/Mathf.Max(fps,.01f);peakMs=windowPeak;windowPeak=0;seconds=0;frames=0;if(Time.timeScale>0){float threshold=Application.targetFrameRate>0?Mathf.Min(57,Application.targetFrameRate*.94f):57;
+ if(fps<threshold){slowWindows++;fastWindows=0;}else if(fps>threshold+1){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=3){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}if(Tap(Cmd.Stats))visible=!visible;
  if(Time.unscaledTime<next)return;next=Time.unscaledTime+.5f;
  if(Time.unscaledTime>=refresh){Refresh();refresh=Time.unscaledTime+10;}
  if(!observer||!observer.isActiveAndEnabled)observer=Camera.main;
  if(!observer||!observer.isActiveAndEnabled)return;
  eye=observer.transform.position;
+ UpdateRooms();
  distantLights=0;
 
  foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));l.intensity=pair.Value*fade;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);range*=1-adaptiveTier*.12f;if(lastQuality!=quality){lastQuality=quality;QualitySettings.lodBias=Mathf.Lerp(.7f,1.5f,tier);QualitySettings.shadowDistance=Mathf.Lerp(24,46,tier);QualitySettings.maximumLODLevel=0;}
- SetCutoff(Mathf.Lerp(32f,48f,tier)-adaptiveTier*4f);
+ // Keep the player's chosen quality preset. Under sustained pressure shorten
+ // the render distance of fine foliage and decorative timber, never the terrain.
+ SetCutoff(Mathf.Max(23,Mathf.Lerp(32f,48f,tier)-adaptiveTier*7f));
  candidates.Clear();foreach(var pair in originals){var l=pair.Key;if(!l)continue;if(l.isActiveAndEnabled&&(l.transform.position-eye).sqrMagnitude<=range*range)candidates.Add(l);}
  candidates.Sort(CompareDistance);selected.Clear();for(int i=0;i<Mathf.Min(budget,candidates.Count);i++)selected.Add(candidates[i]);activeShadows=0;
  foreach(var pair in originals){var l=pair.Key;if(!l)continue;bool allow=selected.Contains(l);var desired=allow?pair.Value:LightShadows.None;if(l.shadows!=desired)l.shadows=desired;if(allow)activeShadows++;}
  }
  void OnGUI(){if(!visible)return;int depth=GUI.depth;GUI.depth=-300;Lex.Box(new Rect(Screen.width-255,12,243,214),Lex.Key("Performance.6"));Lex.Label(new Rect(Screen.width-245,36,225,24),fps.ToString("F1")+" FPS | "+ms.ToString("F1")+" ms");Lex.Label(new Rect(Screen.width-245,60,225,24),Lex.Key("Performance.10")+activeShadows+" / "+originals.Count);Lex.Label(new Rect(Screen.width-245,84,225,24),Screen.width+" x "+Screen.height+" | "+Label(Cmd.Stats));Lex.Label(new Rect(Screen.width-245,108,225,24),"LOD: "+QualitySettings.lodBias.ToString("F2")+Lex.Key("Performance.13")+QualitySettings.shadowDistance.ToString("F0")+"m");Lex.Label(new Rect(Screen.width-245,132,225,24),Lex.Key("Performance.15")+peakMs.ToString("F1")+Lex.Key("Performance.16")+adaptiveTier);Lex.Label(new Rect(Screen.width-245,156,225,24),Lex.Key("Performance.17")+(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576L)+" MB");Lex.Label(new Rect(Screen.width-245,180,225,24),Lex.Key("Performance.19")+distantLights);GUI.depth=depth;}
- void OnDisable(){ReleaseCutoff();foreach(var pair in localIntensity)if(pair.Key)pair.Key.intensity=pair.Value;localIntensity.Clear();if(lastQuality>=0){QualitySettings.lodBias=originalLod;QualitySettings.shadowDistance=originalDistance;QualitySettings.maximumLODLevel=originalLodLevel;}foreach(var pair in originals)if(pair.Key)pair.Key.shadows=pair.Value;}
+ void OnDisable(){
+  foreach(var room in rooms)room.Hide(false);
+  rooms.Clear();roomsReady=false;
+  ReleaseCutoff();foreach(var pair in localIntensity)if(pair.Key)pair.Key.intensity=pair.Value;localIntensity.Clear();if(lastQuality>=0){QualitySettings.lodBias=originalLod;QualitySettings.shadowDistance=originalDistance;QualitySettings.maximumLODLevel=originalLodLevel;}foreach(var pair in originals)if(pair.Key)pair.Key.shadows=pair.Value;}
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<Performance59>())new GameObject("RC79 Performance").AddComponent<Performance59>();}
 }

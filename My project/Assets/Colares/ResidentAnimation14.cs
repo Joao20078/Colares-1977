@@ -279,6 +279,13 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    Pose(resident.rightArm,ra,-64f-22f*workCycle,12,-8);
    Pose(rightElbow,re,-55f-8f*workCycle);
   }
+  if(activity=="Arrumando as fitas"){
+   float ribbonReach=Mathf.SmoothStep(0,1,workCycle);
+   Pose(resident.leftArm,la,-56f+ribbonReach*14,17,8);
+   Pose(leftElbow,le,-44f-ribbonReach*17);
+   Pose(resident.rightArm,ra,-39f-ribbonReach*36,-16+ribbonReach*11,-8);
+   Pose(rightElbow,re,-31f-ribbonReach*21);
+  }
   if(activity=="Cuidando da varanda"){
    Pose(resident.leftArm,la,-38,14,11);
    Pose(leftElbow,le,-62);

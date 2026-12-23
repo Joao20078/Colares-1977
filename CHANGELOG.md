@@ -1,5 +1,12 @@
 # Changelog
 
+## RC172.0 — Beta Polish 04 · World Consistency
+
+- Conexão contínua ao norte e a leste com base no relevo real. Retirada de limites internos, reposicionamento de bancos e remoção das camadas de colisão redundantes.
+- Quatro acabamentos para as oito casas do distrito, três fachadas e interiores de investigação, vegetação ajustada aos lotes e mata mais fechada nas laterais.
+- Rotinas de Luzia e Francisca, lampiões de varanda, som regional e passos segundo o piso. O croqui e os nomes de região nos salvamentos acompanham as novas passagens.
+- Ensaios no Editor com teclado virtual, controle de apoio, navegação de morador, restauração de checkpoint e capturas comparativas. [Ver resultados](My%20project/QA/RC1720.md).
+
 ## RC171.0 — Beyond the Chapel
 
 - Substituição em tempo de jogo das três construções provisórias de RC57 por uma residência com escaninhos de correspondência, uma casa de pesca elevada e um armazém com área de carga. Os documentos de RC68 mantêm posições e identificadores.
