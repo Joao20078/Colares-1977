@@ -3984,6 +3984,154 @@ MonoBehaviour:
     m_Localized: "The chain explains the noise. The window accounts for one light. I still don\u2019t know what the fisherman saw across the river."
     m_Metadata:
       m_Items: []
+  - m_Id: 992
+    m_Localized: The boatman left a note in the first house on the left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993
+    m_Localized: Check the second address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 994
+    m_Localized: Which side did the sound come from?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 995
+    m_Localized: Check when the engine stopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996
+    m_Localized: Find the river bend on the map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 997
+    m_Localized: When did the radio fall silent?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998
+    m_Localized: Check the back of the photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999
+    m_Localized: Did the music stop at the shop too?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1000
+    m_Localized: Check the initials in the report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001
+    m_Localized: Distinguish the visit from the night described
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: Who heard a canoe this far inland?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Reconstruct the view from the door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Compare the note with the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: Which trail leads to the creek?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: "What can I print with the witness\u2019s consent?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: Check the last page before writing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: When the engine died, there were two knocks on the hull. Was it you who answered?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: I tapped once. With my knuckle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: I kept still. I wanted to hear it again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: "Let\u2019s talk about something else."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: Then explain something. From here I saw both your hands on your bag.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: I heard the third knock right here. Under my foot, on the pier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Dona Celina, did you hear the canoe come in?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: I saw you tap, yes. Funny thing is, the sound came first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: Bento lifted his foot off the plank. Only then did I hear the third knock.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: Two knocks. The radio played mine back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: Two knocks on the radio. The third behind me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: I remember tapping. Bento remembers my hands on the bag.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: I kept still in the canoe. Bento felt the answer on the pier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: On the way back I heard my knock recede. In the middle of the river.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: I gave no answer on the way in. On the way back, my bag answered for me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: At the bend before the clinic, the trees lit up from below.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: The initials repeat. The date is for the visit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: Before the clinic, take the left trail and listen at the bend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: Listen down the trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: Stand still and listen at the bend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: I stopped at the bend by the clinic. One step went on without me.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

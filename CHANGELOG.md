@@ -1,5 +1,12 @@
 # Changelog
 
+## RC174.0 — Campaign Director
+
+- Integração de ritmo, pausas musicais e cinema por capítulo. A câmera ativa passou a determinar os detalhes da casa durante os filmes, recuperando a bancada do rádio.
+- Nova curva de escuta antes do posto e reações locais dos moradores. Uma conversa opcional afeta cenas posteriores e a última anotação de Miguel.
+- Dezesseis objetivos de visita, IDs preservados, 37 textos novos por idioma. A ordem física termina na cabana e mantém as relações originais do caderno.
+- Testes de escolhas, reabertura, queda no cais, recuperação do slot anterior e travessia do ramal oeste. [Relatório, testes e comparações](My%20project/QA/RC1740.md)
+
 ## RC173.0 — Gameplay & Horror Overhaul
 
 - Oito atividades de campo com registro por slot, respostas individuais dos moradores e comparação de imagens no álbum. Três folhas do ramal têm anotações no verso.

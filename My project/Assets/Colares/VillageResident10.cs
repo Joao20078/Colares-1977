@@ -139,7 +139,8 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool passing=nearby&&AnomalyDirector.Current==14&&AnomalyDirector.Hush>.1f;
   bool vigil=StoryEvents1211.Vigil&&StoryEvents1211.Stillness>.4f&&(StoryEvents1211.Attention-transform.position).sqrMagnitude<33*33;
   bool startled=StoryEvents1211.Alarm(transform.position);
-  bool stimulus=startled||vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
+  bool paper=StoryEvents1211.HeardPaper(transform.position,personality);
+  bool stimulus=paper||startled||vigil||campaign||nearby&&AnomalyDirector.Witness||hears||passing;
   if(stimulus){
    if(!wasSignal){
     bool familiar=AnomalyDirector.Active&&Remembered==AnomalyDirector.Current;
@@ -153,7 +154,7 @@ public sealed class VillageResident10 : MonoBehaviour {
      if(heardAtNight!=signal&&Campaign163.Active>=0)Campaign163.SetInt(memoryKey,signal+1);
      heardAtNight=signal;
     }
-    AlertPoint=startled?StoryEvents1211.FieldPoint:vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
+    AlertPoint=paper?StoryEvents1211.PaperSound:startled?StoryEvents1211.FieldPoint:vigil?StoryEvents1211.Attention:campaign?(CinematicAtmosphere133.Visible?CinematicAtmosphere133.Position:phenomena.apparition.position):AnomalyDirector.Point;
     holdBreath=Time.time+listenFor[personality];
    }
   }
@@ -273,7 +274,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   socialCooldown=Mathf.Max(0,socialCooldown-Time.deltaTime);
   // Passers-by can overhear a pair. Talking directly always takes precedence.
   if(InCompany)noticing=false;
-  bool busy=near||noticing||signal||rain||StoryEvents1211.Active||unease>.4f||night;
+  // Only people who could hear the document react. Distant pairs
+  // can keep working or chatting while a clue is being examined.
+  bool streetEvent=StoryEvents1211.Active&&StoryEvents1211.Passage<0;
+  bool busy=near||noticing||signal||rain||streetEvent||unease>.4f||night;
   if(busy||leading)LeaveConversation();
   if(leading&&!speaking&&!signal){
    // Let Bento choose his way along the pier with the ordinary avoidance and footing tests.
@@ -284,7 +288,7 @@ public sealed class VillageResident10 : MonoBehaviour {
    rain=returning=noticing=near=false;busy=true;wait=0;
    hasRoutineTarget=true;routineTarget=goal;routineSpeed=1;
   }
-  if(StoryEvents1211.Active&&!near&&!signal){RoutineState="Atento ao ambiente";Pose(0);return;}
+  if(streetEvent&&!near&&!signal){RoutineState="Atento ao ambiente";Pose(0);return;}
   if(!busy&&TalkToNeighbor())return;
   if(!leading&&!signal&&!near&&!noticing&&Time.time<stillUntil){
    RoutineState="Escutando a rua";Pose(0);return;

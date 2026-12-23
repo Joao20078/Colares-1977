@@ -47,6 +47,14 @@ public sealed partial class StoryEvents1211 {
   if(Campaign163.Active>=0&&resident>=0&&resident<6)Campaign163.SetInt(Witnesses,Campaign163.GetInt(Witnesses)|1<<resident);
  }
  internal static void FieldNotes(int index,GUIStyle ink,GUIStyle caption){
+  if(index==1&&CampaignDirector174.Reply!=0){
+   Lex.Line("Seu Bento",caption);
+   Lex.Line(CampaignDirector174.Line("note"),ink);
+   if(Campaign163.GetInt("Colares.Bank174")!=0)Lex.Line("Dona Celina   /   "+CampaignDirector174.Line("celina"),ink);
+  }
+  if(index==4){
+   Lex.Line(Lex.Key(WestHeard?"Trail.result8":"Trail.where8"),ink);
+  }
   bool done=Found(index);
   GUILayout.Space(8);
   Lex.Line(Lex.Key(done?"Trail.note":"Trail.lead"),caption);
@@ -113,6 +121,12 @@ public sealed partial class StoryEvents1211 {
   float x=a.x-b.x,z=a.z-b.z;return Mathf.Sqrt(x*x+z*z);
  }
  void Suggest(int n,Cmd key=Cmd.Tune)=>prompt=Label(key)+"   "+Lex.Key("Trail.do"+n);
+ // The western path forks at z=102, just before the clinic. The
+ // experiment can be tried later. It never occupies a document or a door.
+ const string West="Colares.West174";
+ internal static bool WestHeard=>Campaign163.GetInt(West)!=0;
+ Vector3 lastStep;
+ float stepAge;
  void Seek(int count,Vector3 p){
   if(count>=1&&!Found(0)&&main.Item(7)&&main.Item(0)&&GroundDistance(p,main.Item(0).position)<5.4f){
    Suggest(0);if(Tap(Cmd.Tune)){BeginField(0,p);Chime(Cue.Wood,signalAt,.48f,.86f);}
@@ -129,6 +143,12 @@ public sealed partial class StoryEvents1211 {
      Chime(Cue.Paddle,meeting,.37f,.93f);
     }
     break;
+   }
+  }else if(count>=8&&count<16&&p.x< -5&&p.x> -29&&Mathf.Abs(p.z-102)<3.2f&&!WestHeard&&lights){
+   Suggest(8);
+   if(Tap(Cmd.Tune)){
+    BeginField(8,p);lastStep=p;stepAge=0;
+    Chime(Cue.Leaves,p+Vector3.left*5+Vector3.up*2,.41f,.8f);
    }
   }else if(count>=10&&!Found(5)&&Mathf.Abs(p.x)<4&&p.z>=169&&p.z<178.4f){
    Suggest(5);
@@ -257,6 +277,31 @@ public sealed partial class StoryEvents1211 {
     if(along>=1&&focus>.38f){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
     break;
    }
+   case 8:{
+    // The extra footstep only lands once Miguel has stopped. Moving
+    // again breaks the silence and the light withdraws into the trees.
+    if(Mathf.Abs(p.z-102)>5||p.x> -3||p.x< -34||clock>21){StopField();break;}
+    if(GroundDistance(p,lastStep)>.055f){lastStep=p;stepAge=0;}
+    stepAge+=Time.deltaTime;
+    float fade=Mathf.SmoothStep(0,1,(stepAge-.29f)/.95f);
+    quiet=Mathf.MoveTowards(quiet,.94f*fade,Time.deltaTime*.94f);
+    prompt=Lex.Key("West.wait");
+    signalAt=new Vector3(Mathf.Max(-36,p.x-8.3f),1.16f+quiet*.47f,102.2f-quiet);
+    if(stepAge>.85f&&!echo){
+     echo=true;Chime(Cue.AnsweringSteps,signalAt,.51f,.78f);
+    }
+    if(echo&&stepAge>1.9f&&staticLevel==0){
+     staticLevel=.08f;Chime(Cue.Wood,p+Vector3.right*1.8f+Vector3.up,.42f,.69f);
+    }
+    float seen=Mathf.SmoothStep(0,1,(stepAge-1.04f)*1.52f);
+    focus=Mathf.MoveTowards(focus,seen,Time.deltaTime*1.4f);
+    Glow(focus*Mathf.SmoothStep(0,1,(3.65f-stepAge)/1.2f),false);
+    if(stepAge>3.66f&&echo){
+     StopField();Campaign163.SetInt(West,1);notice=8;noticeUntil=Time.time+5;
+     Phenomena12.Rest(19);restAt=Time.time+19;
+    }
+    break;
+   }
    case 7:{
     if(!cinematic.FieldPrint||!player.HandLight||!player.HandLight.isActiveAndEnabled){StopField();break;}
     var paper=cinematic.FieldPrint;
@@ -275,7 +320,7 @@ public sealed partial class StoryEvents1211 {
  void FieldHud(){
   if(!lens||Time.timeScale<=0||VillageDialogue10.Speaking||!PhotoArchive45.UsingCamera&&InteractionFocus120.Blocked()||
      PhotoArchive45.UsingCamera&&task!=3)return;
-  bool note=notice>=0&&Time.time<noticeUntil&&task<0;
+  bool note=notice>=0&&Time.time<noticeUntil&&task<0&&prompt==null;
   if(!note&&prompt==null)return;
   var text=note?Lex.T("Trail.note")+"   ·   "+Lex.T("Trail.result"+notice):Lex.Show(prompt);
   int pt=TextPt(Mathf.Clamp(Screen.height/49,14,21));

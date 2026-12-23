@@ -1,5 +1,11 @@
 # Problemas conhecidos
 
+## RC174.0 — Limites da validação de campanha
+
+As duas rotas automatizadas usam posicionamento perto dos documentos. Ainda falta o percurso integral com jogadores sem roteiro. O teste na curva do posto usou saída 1920 × 1080 e câmera PSX 853 × 480. Um quadro na chuva noturna levou 108,29 ms. A amostra com lanterna na rota alternativa ficou abaixo de 60 FPS em 1216 × 624. Falta medir memória, carregamentos e outras regiões em sessões longas. O projeto ainda emite avisos de compilação, sobretudo CS0618.
+
+As capturas foram feitas em português. As outras línguas passaram na conferência das tabelas e aguardam revisão linguística e visual. Falta avaliar a mixagem completa em fones e caixas. [Relatório, testes e comparações](My%20project/QA/RC1740.md)
+
 ## RC173.0 — Limites dos testes de campo
 
 O teste da campanha posiciona o jogador perto das evidências e usa entradas virtuais. Os testes de travessia usam rotas separadas. Faltam uma exploração aberta com controle físico, revisão linguística e visual dos dez idiomas e uma sessão longa para medir travamentos e uso de memória. A comparação de imagens é feita pelo jogador. O caderno reconhece a abertura de um par de fotografias, sem classificar o conteúdo da imagem.

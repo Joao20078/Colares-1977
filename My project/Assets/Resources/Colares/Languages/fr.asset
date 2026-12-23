@@ -3982,6 +3982,154 @@ MonoBehaviour:
     m_Localized: "La cha\xEEne explique le bruit. La fen\xEAtre explique une lumi\xE8re. J\u2019ignore encore ce que le p\xEAcheur a vu sur l\u2019autre rive."
     m_Metadata:
       m_Items: []
+  - m_Id: 992
+    m_Localized: "Le batelier a laiss\xE9 un mot dans la premi\xE8re maison \xE0 gauche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993
+    m_Localized: "V\xE9rifier la seconde adresse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 994
+    m_Localized: "De quel c\xF4t\xE9 venait le bruit ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 995
+    m_Localized: "V\xE9rifier quand le moteur a cal\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996
+    m_Localized: "Rep\xE9rer le coude du fleuve sur la carte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 997
+    m_Localized: "\xC0 quelle heure la radio s\u2019est-elle tue ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998
+    m_Localized: "Examiner le dos du clich\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999
+    m_Localized: "La musique s\u2019est aussi arr\xEAt\xE9e \xE0 la boutique ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1000
+    m_Localized: "V\xE9rifier les initiales du rapport"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001
+    m_Localized: "Distinguer la visite de la nuit du r\xE9cit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: Qui a entendu une pirogue si loin du fleuve ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Reconstituer la vue depuis la porte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Comparer le billet au dessin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: "Quel sentier m\xE8ne au ruisseau ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: "Que puis-je publier avec l\u2019accord du t\xE9moin ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: "V\xE9rifier la derni\xE8re feuille avant d\u2019\xE9crire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: "Quand le moteur a cal\xE9, on a frapp\xE9 deux coups sur la coque. C\u2019est vous qui avez r\xE9pondu ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: "J\u2019ai tap\xE9 une fois, doucement. Avec la jointure du doigt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: "Je n\u2019ai pas boug\xE9. Je voulais l\u2019entendre encore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: "Parlons d\u2019autre chose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: "Alors expliquez-moi. D\u2019ici, je voyais vos deux mains sur la valise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: "J\u2019ai entendu le troisi\xE8me coup juste ici. Sous mon pied, sur le ponton."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Dona Celina, vous avez entendu la pirogue arriver ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: "Oui, je vous ai vu frapper. Le dr\xF4le, c\u2019est que le bruit a pr\xE9c\xE9d\xE9 le geste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: "Bento a lev\xE9 le pied de la planche. C\u2019est l\xE0 que j\u2019ai entendu le troisi\xE8me coup."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: "Deux coups. La radio m\u2019a renvoy\xE9 le mien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: "Deux coups \xE0 la radio. Le troisi\xE8me, derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: "Je me souviens d\u2019avoir frapp\xE9. Bento se souvient de mes mains sur la valise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: "Je suis rest\xE9 immobile. Bento a senti la r\xE9ponse sur le ponton."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: "Au retour, j\u2019ai entendu mon coup s\u2019\xE9loigner. Au milieu du fleuve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: "\xC0 l\u2019aller, je n\u2019ai pas r\xE9pondu. Au retour, ma valise l\u2019a fait pour moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: "Au virage avant le dispensaire, la for\xEAt s\u2019est \xE9clair\xE9e par en dessous."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: "Les m\xEAmes initiales. C\u2019est la date de consultation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: "Avant le dispensaire, prendre \xE0 gauche et \xE9couter au virage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: "\xC9couter sur le sentier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: "S\u2019arr\xEAter pour \xE9couter au virage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: "Je me suis arr\xEAt\xE9 au virage du dispensaire. Un pas a continu\xE9 sans moi."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

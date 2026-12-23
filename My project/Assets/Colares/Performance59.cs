@@ -3,6 +3,7 @@ using static Colares.Controls159;
 using System.Collections.Generic;
 namespace Colares {
 public sealed class Performance59 : MonoBehaviour {
+ Cinematic15 sequence;
  Camera observer; readonly Dictionary<Light,LightShadows> originals=new Dictionary<Light,LightShadows>(); readonly List<Light> candidates=new List<Light>(); readonly List<Light> dead=new List<Light>();
  float next,refresh,seconds,fps,ms; int lastQuality=-1; float originalLod,originalDistance; int originalLodLevel; int frames,activeShadows; readonly HashSet<Light> selected=new HashSet<Light>(); float smoothMs,peakMs,windowPeak; int adaptiveTier,slowWindows,fastWindows; bool visible;
  Vector3 eye;
@@ -49,9 +50,16 @@ public sealed class Performance59 : MonoBehaviour {
  bool roomsReady;
  // Refresh before the first rendered frame after a checkpoint or camera cut.
  void LateUpdate(){
-  if(!roomsReady||!observer||!observer.isActiveAndEnabled)return;
+  // The film camera deliberately has no MainCamera tag. LOD and
+  // interior visibility must follow its cuts, even with Miguel far away.
+  var current=sequence&&sequence.Playing?sequence.Lens:observer;
+  if(!current||!current.isActiveAndEnabled)current=Camera.main;
+  if(!current||!current.isActiveAndEnabled)return;
+  bool changed=current!=observer;
+  if(changed){observer=current;next=0;}
+  if(!roomsReady)return;
   var where=observer.transform.position;
-  if((where-eye).sqrMagnitude<=16)return;
+  if(!changed&&(where-eye).sqrMagnitude<=16)return;
   eye=where;
   UpdateRooms();
  }
@@ -114,7 +122,7 @@ public sealed class Performance59 : MonoBehaviour {
   distances[detailLayer]=range;distances[0]=world;detailView.layerCullDistances=distances;
   appliedCutoff=range;appliedWorld=world;
  }
- void Start(){detailLayer=LayerMask.NameToLayer("Detalhes da vila");originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
+ void Start(){sequence=FindAnyObjectByType<Cinematic15>();detailLayer=LayerMask.NameToLayer("Detalhes da vila");originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-colaresBenchmark")>=0)
    StartCoroutine(BenchmarkArrival());
  }
@@ -158,7 +166,8 @@ public sealed class Performance59 : MonoBehaviour {
  if(fps<threshold){slowWindows++;fastWindows=0;}else if(fps>threshold+1){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=3){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}if(Tap(Cmd.Stats))visible=!visible;
  if(Time.unscaledTime<next)return;next=Time.unscaledTime+.5f;
  if(Time.unscaledTime>=refresh){Refresh();refresh=Time.unscaledTime+10;}
- if(!observer||!observer.isActiveAndEnabled)observer=Camera.main;
+ if(sequence&&sequence.Playing)observer=sequence.Lens;
+ else if(!observer||!observer.isActiveAndEnabled)observer=Camera.main;
  if(!observer||!observer.isActiveAndEnabled)return;
  eye=observer.transform.position;
  UpdateRooms();

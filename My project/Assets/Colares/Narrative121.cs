@@ -65,7 +65,11 @@ public sealed class Narrative121:MonoBehaviour {
    Lex.Line(Lex.Key("Press.corrected"),ink);
    Lex.Line("“"+Correction(id)+"”",ink);
   }
-  Lex.Line(Lex.Key("Press.knock"),ink);
+  if(CampaignDirector174.Reply!=0){
+   Lex.Line(CampaignDirector174.Line("note"),ink);
+   if(Campaign163.GetInt("Colares.Bank174")!=0)Lex.Line("Dona Celina   /   "+CampaignDirector174.Line("celina"),ink);
+   Lex.Line(CampaignDirector174.Line("end"),ink);
+  }else Lex.Line(Lex.Key("Press.knock"),ink);
   GUILayout.Space(16);
  }
  Investigation11 main;

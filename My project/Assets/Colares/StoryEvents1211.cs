@@ -47,6 +47,13 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
  float delay;
  public static int Passage {get;private set;}=-1;
  public static float Exposure {get;private set;}
+ internal static Vector3 PaperSound=>origin+Vector3.up*.35f;
+ internal static bool HeardPaper(Vector3 position,int character){
+  if(Passage<0||Stillness<.22f)return false;
+  float reach=8+14*CampaignDirector174.Pressure(Passage*2);
+  if((Passage==1&&character==0)||(Passage==2&&character==2)||(Passage==5&&character==3))reach+=6;
+  return (origin-position).sqrMagnitude<=reach*reach;
+ }
  bool InPassage=>Passage>=0&&stage==4;
  void Shape(){
   if(glint)return;
@@ -75,7 +82,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(Menu16.FreeExploration||count<1||count>=16||(count&1)==0||!main.Has(main.Latest)||!main.Item(main.Latest))return false;
   int chapter=count/2;
   if((Campaign163.GetInt(AnswerKey)&(1<<chapter))!=0)return false;
-  if(waitingFor!=count){waitingFor=count;delay=1.05f;}
+  if(waitingFor!=count){waitingFor=count;delay=CampaignDirector174.ResponseDelay(count);}
   if(CinematicAtmosphere133.Visible||AnomalyDirector.Active )return true;
   if((delay-=Time.deltaTime)>0)return true;
   Shape();
@@ -114,6 +121,25 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
    float extra=i==0?.37f:i==6?.54f:1.27f;
    if(t-dt<extra&&t>=extra)Chime(call[i],origin+right*.34f,.31f,.7f);
   }
+  // Widely separated sources let the player localise the answer.
+  // No timer or temporary emitter survives leaving the page.
+  var behind=player.transform.position-player.transform.forward*2.6f+Vector3.up*1.11f;
+  void At(float when,Cue sound,Vector3 where,float volume,float pitch){
+   if(t-dt<when&&t>=when)Chime(sound,where,volume,pitch);
+  }
+  switch(i){
+   case 0: At(3.81f,Cue.Paper,behind,.24f,.82f);break;
+   case 1: At(3.23f,Cue.Paddle,behind-right*4,.39f,.76f);break;
+   case 2: At(2.98f,Cue.Switch,origin,.28f,1.24f);break;
+   case 3: At(3.61f,Cue.Shutters,behind+right*6,.41f,.73f);break;
+   case 4: At(3.07f,Cue.CanopyReply,origin+Vector3.left*6+Vector3.up*3,.42f,.89f);break;
+   case 5: At(3.89f,Cue.Breath,behind,.27f,.74f);break;
+   case 6: At(3.61f,Cue.AnsweringSteps,behind-right*3,.42f,.88f);break;
+   case 7:
+    if(CampaignDirector174.Reply==1)At(3.12f,Cue.Costado,origin,.44f,.82f);
+    if(CampaignDirector174.Reply==2)At(4.18f,Cue.Wood,behind,.43f,.7f);
+    break;
+  }
   if(!glint||!glint.activeSelf)return;
   Color hue=i==0||i==5?new(1,.53f,.16f):i==3||i==6?new(.38f,.91f,.74f):new(.44f,.68f,1);
   reflection.SetVector(Trace,new Vector4(i,u,power,AmbientSound130.ReduceFlashes?0:1));
@@ -129,7 +155,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(InPassage){
    if(Busy()||count!=Passage*2+1||Menu16.FreeExploration){Finish(false);return;}
    elapsed+=Time.deltaTime;PaintAnswer(Time.deltaTime);
-   if(elapsed>=4.85f){Phenomena12.Rest(15);Finish(false);}
+   if(elapsed>=4.85f){Phenomena12.Rest(CampaignDirector174.Recovery(count));Finish(false);}
    return;
   }
   if(main.Length>0&&count>=main.Length||Busy()){if(Active)Finish(false);return;}

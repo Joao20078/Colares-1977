@@ -3984,6 +3984,154 @@ MonoBehaviour:
     m_Localized: A corrente explica o barulho. A janela explica uma luz. Continuo sem saber o que o pescador viu na outra margem.
     m_Metadata:
       m_Items: []
+  - m_Id: 992
+    m_Localized: "O barqueiro deixou recado na primeira casa \xE0 esquerda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993
+    m_Localized: "Conferir o segundo endere\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 994
+    m_Localized: De que lado veio o som?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 995
+    m_Localized: Conferir quando o motor parou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996
+    m_Localized: Localizar a curva do rio no mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 997
+    m_Localized: "A que horas o r\xE1dio se calou?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998
+    m_Localized: Examinar o verso da fotografia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999
+    m_Localized: "A m\xFAsica parou tamb\xE9m na venda?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1000
+    m_Localized: "Conferir as iniciais no relat\xF3rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001
+    m_Localized: Separar a consulta da noite do relato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: "Quem ouviu a canoa t\xE3o longe do rio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Reconstituir a vista da porta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Comparar o bilhete com o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: "Por onde se chega ao igarap\xE9?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: O que a testemunha permite publicar?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: "Conferir a \xFAltima folha antes de escrever"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Quando o motor apagou, bateram duas vezes no casco. Foi o senhor que respondeu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: "Dei uma batidinha. Com o n\xF3 do dedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: Fiquei quieto. Queria ouvir de novo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: Vamos falar de outra coisa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: "Ent\xE3o me explique uma coisa. Daqui eu vi o senhor com as duas m\xE3os na mala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: "Ouvi a terceira pancada bem aqui. Debaixo do meu p\xE9, no trapiche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Dona Celina, a senhora ouviu a canoa chegar?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: "Vi o senhor bater, sim. O curioso \xE9 que o barulho veio antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: "Bento tirou o p\xE9 da t\xE1bua. S\xF3 depois disso \xE9 que ouvi a terceira."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: "Duas pancadas. O r\xE1dio devolveu a que eu dei."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: "Duas pancadas no r\xE1dio. A terceira, atr\xE1s de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: "Eu me lembro de bater. Bento se lembra das minhas m\xE3os na mala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: Fiquei quieto na canoa. Bento sentiu a resposta no trapiche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: "Na volta, ouvi a minha batida ficar para tr\xE1s. No meio do rio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: "N\xE3o respondi na ida. Na volta, a mala respondeu por mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: Na curva antes do posto, a mata clareou por baixo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: "As iniciais se repetem. A data \xE9 da consulta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: "Antes do posto, seguir o ramal \xE0 esquerda e escutar na curva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: Escutar o ramal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: Parar e escutar na curva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: Na curva do posto, parei. Um passo seguiu sem mim.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

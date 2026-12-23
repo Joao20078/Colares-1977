@@ -36,7 +36,11 @@ namespace Colares.EditorTools {
    }
    Assert(InteractionFocus120.Target()==bento,"Visita a Bento");
    var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
-   yield return 6;Frame("bento");yield return 6;yield return K.Escape;yield return 10;
+   yield return 6;Frame("bento");yield return 6;
+   if(DirectorRun&&Arg("-detour168")&&!Arg("-reload168")){
+    var response=Reply174(2);while(response.MoveNext())yield return response.Current;
+   }
+   yield return K.Escape;yield return 10;
    Assert(!VillageDialogue10.Speaking&&motor.enabled&&visitor.enabled,"Fechar conversa com Esc");
   }
   static IEnumerator Field173(int id){
@@ -99,7 +103,11 @@ namespace Colares.EditorTools {
      var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
      Debug.Log($"RC173 fala Bento={VillageDialogue10.Speaking==bento} nota={Campaign163.GetInt("Colares.FieldWitness173")}");
      Assert(VillageDialogue10.Speaking==bento&&Campaign163.GetInt("Colares.FieldWitness173")==1,"Bento reage à descoberta");
-     Frame("testemunho");yield return 6;yield return K.Escape;yield return 8;
+     Frame("testemunho");yield return 6;
+     if(DirectorRun){
+      var response=Reply174(1);while(response.MoveNext())yield return response.Current;
+     }
+     yield return K.Escape;yield return 8;
      Assert(!VillageDialogue10.Speaking&&motor.enabled&&visitor.enabled,"Retomar após ouvir Bento");
     }
    }else if(id==2){

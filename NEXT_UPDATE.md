@@ -1,5 +1,13 @@
 # Próxima atualização
 
+## RC174.0 — Avaliação de percurso e desempenho
+
+1. Percorrer a campanha sem reposicionar Miguel e observar se o recado, o cais, a curva do posto e a clareira são descobertos sem instruções externas.
+2. Comparar os relatos com e sem conversa no trapiche e procurar cortes de texto nos demais idiomas. Rever o áudio espacial em cada sequência.
+3. Usar o Profiler na travessia com chuva e no trecho com lanterna. Separar custo de sombra, carregamento e alocações. Aferir as outras regiões em sessões mais longas.
+
+[Relatório, testes e comparações](My%20project/QA/RC1740.md)
+
 ## RC173.0 — Verificação com jogadores
 
 1. Começar com uma partida nova e verificar se jogadores sem roteiro encontram Bento, a ponta do cais, a entrada do ramal e as folhas com anotações no verso.

@@ -3982,6 +3982,154 @@ MonoBehaviour:
     m_Localized: "Die Kette erkl\xE4rt das Ger\xE4usch. Das Fenster erkl\xE4rt ein Licht. Was der Fischer am anderen Ufer sah, wei\xDF ich noch immer nicht."
     m_Metadata:
       m_Items: []
+  - m_Id: 992
+    m_Localized: "Der F\xE4hrmann hat im ersten Haus links eine Nachricht hinterlassen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993
+    m_Localized: "Die zweite Adresse pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 994
+    m_Localized: "Von welcher Seite kam das Ger\xE4usch?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 995
+    m_Localized: Wann ging der Motor aus?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996
+    m_Localized: Die Flussbiegung auf der Karte suchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 997
+    m_Localized: Wann verstummte das Radio?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998
+    m_Localized: "Die R\xFCckseite des Fotos pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999
+    m_Localized: Verstummte die Musik auch im Laden?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1000
+    m_Localized: "Die Initialen im Bericht pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001
+    m_Localized: Besuch und geschilderte Nacht zeitlich trennen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: "Wer h\xF6rte so weit vom Fluss ein Kanu?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: "Den Blick von der T\xFCr rekonstruieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Notiz und Zeichnung vergleichen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: "Welcher Pfad f\xFChrt zum Bach?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: Was darf ich mit Zustimmung des Zeugen drucken?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: "Vor dem Schreiben das letzte Blatt pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Als der Motor ausging, klopfte es zweimal am Rumpf. Haben Sie geantwortet?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: "Ich habe einmal leise geklopft. Mit dem Kn\xF6chel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: "Ich hielt still. Ich wollte es noch einmal h\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: "Reden wir \xFCber etwas anderes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: "Dann erkl\xE4ren Sie mir eins. Von hier sah ich Ihre beiden H\xE4nde auf dem Koffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: "Ich h\xF6rte den dritten Schlag genau hier. Unter meinem Fu\xDF, auf dem Steg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: "Dona Celina, haben Sie das Kanu anlegen h\xF6ren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: "Ich sah Sie klopfen, ja. Seltsam war nur, dass das Ger\xE4usch zuerst kam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: "Bento hob den Fu\xDF von der Planke. Erst dann h\xF6rte ich den dritten Schlag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: "Zwei Schl\xE4ge. Aus dem Radio kam meiner zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: "Zwei Schl\xE4ge aus dem Radio. Der dritte hinter mir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: "Ich wei\xDF noch, wie ich klopfte. Bento erinnert sich an meine H\xE4nde auf dem Koffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: "Ich hielt im Kanu still. Bento sp\xFCrte die Antwort am Steg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: "Auf der R\xFCckfahrt h\xF6rte ich mein Klopfen zur\xFCckbleiben. Mitten im Fluss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: "Auf der Hinfahrt schwieg ich. Auf der R\xFCckfahrt antwortete mein Koffer f\xFCr mich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: Vor der Krankenstation, in der Kurve, leuchtete der Wald von unten auf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: Dieselben Initialen. Das Datum ist der Behandlungstag.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: Vor der Krankenstation links abbiegen und in der Kurve lauschen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: Am Pfad lauschen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: In der Kurve stehen bleiben und lauschen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: An der Kurve zur Krankenstation blieb ich stehen. Ein Schritt ging ohne mich weiter.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

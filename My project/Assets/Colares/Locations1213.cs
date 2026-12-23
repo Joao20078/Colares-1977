@@ -120,7 +120,7 @@ public sealed class Locations1213:MonoBehaviour {
    }
   }
   int done=Completed(),line=0;
-  int lead=story&&Objectives1201.Pinned?story.Suggestion():-1;
+  int lead=story&&Objectives1201.Pinned?story.Destination():-1;
   Text(588,31,472,49,Lex.Key("Notebook.22"),20,ink,true);Box(589,86,477,2,rust);
   if(lead>=0&&story.Item(lead)){
    var pos=Point(story.Item(lead).position);

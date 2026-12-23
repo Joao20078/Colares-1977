@@ -147,7 +147,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   new("",Cue.Signal),
   new(Lex.Key("Cinematic.25"),Cue.Creak),
 
-  new(Lex.Key("Cinematic.26"),Cue.Paper),
+  new(Lex.Key("West.turn"),Cue.Leaves),
   new(Lex.Key("Cinematic.27"),Cue.Wood),
   new(Lex.Key("Cinematic.28"),Cue.Paper),
 
@@ -170,6 +170,17 @@ public sealed class Cinematic15 : MonoBehaviour {
  const float IntroSeconds=6.3f;
  int beat=-1;
  float localTime;
+ // Duck the score before a diegetic answer, without restarting the deck.
+ internal float ScoreRoom {
+  get {
+   if(!playing||prologue||editingCopy)return 1;
+   float t=localTime;
+   if(beat==25)return Mathf.Lerp(1,.11f,Mathf.SmoothStep(0,1,(t-.13f)*6));
+   if(beat==8||beat==16||beat==19||beat==12)
+    return 1-.79f*Mathf.SmoothStep(0,1,t*5)*Mathf.SmoothStep(0,1,(1-t)*5);
+   return 1;
+  }
+ }
  Vector3 indexRest,carriageRest;
  Quaternion pullRest,printRest;
  float playerFov;
@@ -233,8 +244,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void EditShot(){
   float time=Mathf.Clamp01(elapsed/duration);
-  float cut=sequence==8?PressCut:.335f;
-  float last=sequence==8?LastCut:.665f;
+  float cut=sequence==8?PressCut:CampaignDirector174.Cut(sequence,false);
+  float last=sequence==8?LastCut:CampaignDirector174.Cut(sequence,true);
   int part=time<cut?0:time<last?1:2;
   localTime=Mathf.InverseLerp(part==0?0:part==1?cut:last,part==0?cut:part==1?last:1,time);
   int id=sequence*3+part;
@@ -248,7 +259,7 @@ public sealed class Cinematic15 : MonoBehaviour {
    bounce.enabled=portrait||receiver;
    if(receiver){
     bounce.transform.localPosition=new Vector3(-.34f,.33f,-.042f);
-    bounce.intensity=id==7?.73f:1.23f;
+    bounce.intensity=id==7?.69f:.68f;
    }
    if(portrait){
     bounce.transform.localPosition=new Vector3(.39f,.073f,.015f);
@@ -298,8 +309,15 @@ public sealed class Cinematic15 : MonoBehaviour {
     else{
      Frame(new(-6.86f,1.377f,112.87f),new(-7.01f,1.406f,112.66f),panel,new(-6.11f,1.068f,113.9f),36,6);
      // The back of the dial lights up before the room does.
-     if(atmosphere)atmosphere.ReelLight(panel+new Vector3(.24f-.58f*t,.08f,-.21f),pulse*.62f,false,false);
-     Knock(t,point,Cue.Wood);
+     if(atmosphere)atmosphere.ReelLight(panel+new Vector3(.24f-.58f*t,.08f,-.21f),pulse*.155f,false,false);
+     // Two pulses, a gap, then an answer in the radio or behind the lens.
+     if(phase==0&&t>.17f){phase=1;SoundAtHull(cinematic.transform,false);}
+     if(phase==1&&t>.265f){phase=2;SoundAtHull(cinematic.transform,false);}
+     if(phase==2&&t>.73f){
+      phase=3;
+      if(CampaignDirector174.Reply==2)SoundAtHull(cinematic.transform,true);
+      else AmbientSound130.Play(Cue.Wood,AmbientSound130.Bus.Efeitos,point,.43f,true,.71f);
+     }
     }
     break;
    }
@@ -326,7 +344,18 @@ public sealed class Cinematic15 : MonoBehaviour {
     Frame(new(-65.8f,1.98f,-31.98f),new(-66.54f,1.89f,-32),new(-76,.44f,-16),new(-71,.04f,-28),45,1);
     break;
    }
-   case 12:Frame(new(-6.71f,1.649f,106.64f),new(-8.43f,1.66f,106.91f),new(-12.02f,2.1f,111.55f),new(-12,1.98f,111.34f),49,-4);break;
+   case 12:{
+    // The same bend is reachable on foot from the clinic. The light stops
+    // just before the cut to the registration sheet.
+    point=new(-24.6f-4*t,1.62f-.59f*t,101.6f-.61f*t);
+    Frame(new(-14.8f,1.41f,102.55f),new(-18.6f,1.59f,102.75f),
+     new(-23,.48f,101.4f),new(-29,1.5f,101.1f),54,-9,.21f);
+    if(atmosphere)atmosphere.ReelLight(point,pulse*.87f,true,false);
+    if(t>.43f&&phase==0){
+     phase=1;AmbientSound130.Play(Cue.CanopyReply,AmbientSound130.Bus.Fenomenos,point+Vector3.up*3,.51f,true,.87f);
+    }
+    break;
+   }
    case 13:Frame(new(-12.41f,1.58f,116.57f),new(-12.63f,1.47f,116.78f),new(-12.664f,1.153f,117.51f),new(-13.09f,1.228f,117.56f),38,0);break;
    case 14:{
     // One interrupted street, from the clinic to the shop. The shutters
@@ -353,6 +382,9 @@ public sealed class Cinematic15 : MonoBehaviour {
     Frame(new(-2.08f,1.62f,193.91f),new(-.34f,1.47f,196.14f),new(-1,1.47f,202.5f),new(-.1f,1.89f,211),48,-8);
     if(atmosphere)atmosphere.ReelLight(point,pulse,true,false);
     Knock(t,new(-5.21f,1.1f,190),Cue.Wood,2);
+    if(CampaignDirector174.Reply==1&&phase==2&&t>.79f){
+     phase=3;SoundAtHull(cinematic.transform,true);
+    }
     break;
    }
    case 18:Frame(new(189.07f,.769f,7.8f),new(192.28f,1.12f,8),new(192.3f,.23f,8.2f),new(199,.93f,8),56,-5,.36f);break;
@@ -396,16 +428,30 @@ public sealed class Cinematic15 : MonoBehaviour {
    case 25:case 26:{
     // One continuous departure, even as the final card comes up.
     localTime=Mathf.InverseLerp(PressCut,1,time);
-    Frame(new(-74,1.36f,-31),new(-99,1.63f,-26),new(-58,1.45f,-32),new(-58,2.71f,-32),48,6,Reduced?0:.54f);
+    int memory=CampaignDirector174.Reply;
+    // No cut between the wake and the final card. Let the boat drift,
+    // looking for the source on shore or lowering the lens to the water.
+    Vector3 lastLook=memory==1?new(-67,.31f,-30):memory==2?new(-53,2.1f,-25):new(-58,2.71f,-32);
+    Frame(new(-74,1.36f,-31),new(-99,1.63f,-26),new(-58,1.45f,-32),lastLook,
+     48,memory==0?6:-7,Reduced?0:.54f);
     localTime=t;
     if(id==25){
      var lens=cinematic.transform;
      if(phase<1&&t>.315f){phase=1;SoundAtHull(lens,false);}
      if(phase<2&&t>.361f){phase=2;SoundAtHull(lens,false);}
-     if(phase<3&&t>.612f){phase=3;SoundAtHull(lens,true);}
+     if(phase<3&&t>(memory==2?.735f:.612f)){
+      phase=3;
+      if(memory==1){
+       var answer=lens.position+lens.forward*5+Vector3.down;
+       AmbientSound130.Play(Cue.Wood,AmbientSound130.Bus.Fenomenos,answer,.6f,true,.73f);
+      }else SoundAtHull(lens,true);
+     }
      float wake=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.36f,.53f,t))*
         Mathf.SmoothStep(0,1,Mathf.InverseLerp(.76f,.62f,t));
-     if(atmosphere&&wake>0)atmosphere.ReelLight(new(-69-7*t,.51f,-30+4*t),wake*.83f,true,true);
+     if(atmosphere&&wake>0){
+      if(memory==1)atmosphere.Countercurrent(new Vector3(-70-12*t,-.19f,-31+5*t),wake);
+      else atmosphere.ReelLight(new(-69-7*t,.51f,-30+4*t),wake*.83f,memory==0,true);
+     }
      else if(atmosphere&&t>=.76f)atmosphere.EndReel();
     }
     break;
@@ -466,6 +512,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(titles)titles.EndRoll();
  if(sequence==8&&investigation&&investigation.Total==16)Narrative121.FileCopy(lead);
  editingCopy=false;
+ if(sequence>=0&&sequence<8&&!Menu16.FreeExploration)
+  Phenomena12.Rest(CampaignDirector174.Recovery(sequence*2));
  Campaign163.Request();ClosedFrame=Time.frameCount;playing=false;prologue=false;ClearStage();
  if(sequence==9){
   if(boat)boat.Dock();
@@ -560,7 +608,12 @@ public sealed class Cinematic15 : MonoBehaviour {
   string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
   if(beat==19&&StoryEvents1211.Found(6))subtitle=Lex.Key("Trail.result6");
   if(beat==23&&StoryEvents1211.Found(7))subtitle=Lex.Key("Trail.result7");
-  if(sequence==8&&beat==25)subtitle=localTime<.3f?subtitle:localTime<.63f?"":Lex.Key("Press.knock");
+  int memory=CampaignDirector174.Reply;
+  if(beat==8&&memory!=0)subtitle=CampaignDirector174.Line("dial");
+  if(beat==13)subtitle=Lex.Key("West.sheet");
+  if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
+  if(sequence==8&&beat==25)subtitle=localTime<.3f?subtitle:localTime<.63f?"":
+   memory!=0?CampaignDirector174.Line("end"):Lex.Key("Press.knock");
   bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
   bool arriving=sequence==0&&!prologue&&beat==2;
   float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;

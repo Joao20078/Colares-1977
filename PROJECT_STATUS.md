@@ -1,5 +1,11 @@
 # Estado
 
+## RC174.0 — Campaign Director
+
+Os oito capítulos têm novos tempos de montagem, pausas e objetivos. A lembrança de Miguel sobre os toques no casco pode ser contestada por Seu Bento e Dona Celina e volta no rádio, no diário e na despedida. A escuta no ramal oeste do posto é opcional. As sugestões de percurso passaram a ser independentes dos pares de documentos.
+
+No Editor 6000.6.11f1, duas ordens de coleta chegaram ao epílogo, com posicionamento de teste perto das pistas. A reabertura e a recuperação de um backup da RC173 passaram. O projeto principal compilou com avisos e as dez tabelas passaram na conferência. [Relatório, testes e comparações](My%20project/QA/RC1740.md)
+
 ## RC173.0 — Gameplay & Horror Overhaul
 
 Miguel agora investiga sons, acompanha Seu Bento, sintoniza um rádio, fotografa um clarão, compara imagens, responde ao eco, segue uma luz pelo ramal e examina a foto da cabana. São oito atividades opcionais integradas ao caderno. Os 16 identificadores da campanha e o formato de salvamento v2 permanecem válidos.

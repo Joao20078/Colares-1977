@@ -258,8 +258,12 @@ namespace Colares
             float rain=weather?weather.intensity:0;
             int total=evidence.Total;
             if(!Menu16.FreeExploration&&(total>=16||total==0&&Campaign163.GetInt("Colares.Interviews1201",0)==0))return;
-            tension=Mathf.MoveTowards(tension,.18f+.38f*dark+.3f*(total/16f)+rain*.14f,Time.deltaTime*.009f);
-            wait-=Time.deltaTime;
+            float pressure=CampaignDirector174.Pressure(total);
+            float target=Menu16.FreeExploration ? .18f+.38f*dark+.3f*(total/16f)+rain*.14f :
+                Mathf.Clamp01(.77f*pressure+.16f*dark+.07f*rain);
+            tension=Mathf.MoveTowards(tension,target,Time.deltaTime*(Menu16.FreeExploration?.009f:.024f));
+            // Calm stretches still leave room for scripted findings and voluntary field work.
+            wait-=Time.deltaTime*(Menu16.FreeExploration?1:Mathf.Lerp(.66f,1.32f,pressure));
             if(wait>0||Time.time<nextProbe)return;
             nextProbe=Time.time+6;
             eye=cam;

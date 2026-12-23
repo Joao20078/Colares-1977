@@ -165,13 +165,15 @@ namespace Colares
                         if (exploreTime > 45 + total % 4 * 5)
                         {
                             exploreTime = 0;
-                            rest = 23 + total % 3 * 6;
+                            rest = Menu16.FreeExploration ? 23 + total % 3 * 6 : CampaignDirector174.RestInScore(total);
                         }
                     }
                 }
             }
             bool study = Notebook107.IsOpen || OptionalArchive68.IsOpen || FieldArchive134.IsOpen || reading > 0;
             bool uneasy = total >= 9 && exploreTime % 43 > 31;
+            if (!Menu16.FreeExploration && total >= 4 && total < 16)
+                uneasy = exploreTime % 43 > Mathf.Lerp(41, 26, CampaignDirector174.Pressure(total));
             float daylight = weather ? weather.Daylight : 0;
             var target = paused ? Current : Choose(main, scene, total, daylight,
                 light, incident, study, uneasy, rest > 0);
@@ -219,6 +221,7 @@ namespace Colares
             float attenuation = paused ? 0 : talking ? .19f : important ? .45f : 1;
             if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
+            if (!paused && film && film.Playing) attenuation *= film.ScoreRoom;
             duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 3.2f : .65f));
             if (paused && duck <= 0)
             {

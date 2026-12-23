@@ -301,7 +301,7 @@ public sealed class Notebook107:MonoBehaviour {
    if((seen&64)!=0)Lex.Line(Lex.Key("Notebook.32"),ink);
    else if(investigation.Has(1)||(Campaign163.GetInt("Colares.Interviews1201",0)&1)!=0)
     Lex.Line(Lex.Key("Notebook.33")+Label(Cmd.Use)+"]",ink);
-   Lex.Line(Lex.Key("Investigation.10")+investigation.Lead(),ink);
+   Lex.Line(Lex.Key("Investigation.10")+investigation.NextStep(),ink);
    GUILayout.Space(14);
    Lex.Line(Lex.Key("Notebook.35"),ink);
    for(int pair=0;pair<Investigation11.CrossChecks.Length;pair++){
@@ -328,7 +328,7 @@ public sealed class Notebook107:MonoBehaviour {
    }
    GUILayout.Space(14);
    if(TideCase160.Started)Lex.Line(Lex.Key("Notebook.37")+Label(Cmd.Next)+" "+Label(Cmd.Next),small);
-   int missing=investigation.Suggestion();
+   int missing=investigation.Destination();
    for(int pair=0;pair<Narrative121.Tasks.Length&&missing>=0;pair++){
     if(investigation.PairMember(pair,0)!=missing&&investigation.PairMember(pair,1)!=missing)continue;
     Lex.Line(Narrative121.Questions[pair],ink);break;

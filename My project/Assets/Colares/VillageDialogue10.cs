@@ -158,7 +158,31 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   lines=new[]{index==0?job.first:job.second};
   page=0;choosing=false;secondTopic=true;recordMargin=false;
  }
+ // This exchange is not one of the numbered interview topics. Defer
+ // leaves both the testimony and the old topic bit positions untouched.
+ bool askedHull,askingHull;
+ float reactionAt;
+ internal static float Recollection(VillageResident10 actor){
+  if(!actor||Speaking!=actor||!instance||instance.reactionAt<0)return 0;
+  float t=Time.time-instance.reactionAt;
+  return Mathf.SmoothStep(0,1,t/.53f)*Mathf.SmoothStep(0,1,(3.2f-t)/1.26f);
+ }
+ static VillageDialogue10 instance;
+ void HullReply(int index){
+  askingHull=false;
+  if(index==2){Questions();return;}
+  CampaignDirector174.Remember(index+1);
+  reactionAt=Time.time;
+  choosing=false;secondTopic=true;page=0;
+  lines=new[]{CampaignDirector174.Line("bento")};
+ }
  void Questions(){
+  if(!askedHull&&Speaking&&Speaking.residentName=="Seu Bento"&&CampaignDirector174.CanAsk){
+   askedHull=askingHull=choosing=true;
+   topics=new[]{Lex.Key("Hull.say1"),Lex.Key("Hull.say2"),Lex.Key("Hull.later")};
+   choice=0;
+   return;
+  }
   showing=trying=false;
   var notes=Objectives1201.Margins;
   extraQuestion=residentId>=0&&residentId<notes.Length&&
@@ -179,6 +203,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    prompts.Add(Lex.Key("Copy.ask"));
    if(Narrative121.Corrected(residentId))visitedTopics|=1<<proofIndex;
   }
+  bankIndex=-1;
+  if(Speaking.residentName=="Dona Celina"&&CampaignDirector174.Reply!=0){
+   bankIndex=prompts.Count;
+   prompts.Add(Lex.Key("Hull.follow"));
+   if(Campaign163.GetInt("Colares.Bank174")!=0)visitedTopics|=1<<bankIndex;
+  }
   if(residentId>=0&&residentId<trade.Length)prompts.Add(trade[residentId].ask);
   prompts.Add(Lex.Key("VillageDialogue.107"));
   prompts.Add(Lex.Key("VillageDialogue.108"));
@@ -188,6 +218,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   choice=proofIndex>=0&&!Narrative121.Corrected(residentId)?proofIndex:extraQuestion&&(visitedTopics&8)==0?3:(visitedTopics&1)==0?0:(visitedTopics&2)==0?1:(visitedTopics&4)==0?2:topics.Length-1;
  }
  void SelectTopic(int index){
+  if(askingHull){HullReply(index);return;}
   if(trying){Reply(index);return;}
   if(index==topics.Length-1){Close();return;}
   if(index==topics.Length-3&&residentId>=0&&residentId<trade.Length){
@@ -206,17 +237,24 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(index==topics.Length-2){
    lines=new[]{DayAnswer(Speaking,residentId)};page=0;return;
   }
+  if(index==bankIndex){
+   reactionAt=Time.time;
+   if(!Narrative121.Filed)Campaign163.SetInt("Colares.Bank174",1);
+   lines=new[]{CampaignDirector174.Line("celina")};page=0;return;
+  }
   lines=secondTopic?new[]{recordMargin?Objectives1201.Margins[residentId].answer:index==1?followupAnswer:contextAnswer}:mainLines;
   page=secondTopic?0:1;
  }
  bool choosing;
- int choice;
+ int choice,bankIndex=-1;
  public static int ClosedFrame {get;private set;}=-1;
- void Close(){if(Speaking){ClosedFrame=Time.frameCount;Campaign163.Request();}Speaking=null;lines=null;choosing=showing=trying=false;}
+ void Close(){if(Speaking){ClosedFrame=Time.frameCount;Campaign163.Request();}Speaking=null;lines=null;choosing=showing=trying=askingHull=false;
+  if(instance==this)instance=null;}
  void OnDisable(){Close();}
  string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
+ instance=this;reactionAt=-1;askedHull=askingHull=false;
  heard=null;showing=trying=recordTide=recordProof=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
@@ -295,6 +333,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    intro=Lex.Key("Trail.voice"+residentId);
    StoryEvents1211.HeardLine(residentId);
   }
+ }
+ if(CampaignDirector174.Reply!=0){
+  // Preserve first-time testimony and the special post-publication greeting.
+  if(n.residentName=="Seu Bento")contextAnswer+="  "+CampaignDirector174.Line("bento");
  }
  if(Time.time>=nextBreath){
   nextBreath=Time.time+18;
@@ -383,7 +425,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   float width=Mathf.Min(780,Screen.width*.87f),x=(Screen.width-width)*.5f;
   var st=RetroPrompt143.Style(size,paper);st.wordWrap=true;st.alignment=TextAnchor.MiddleLeft;
   var small=RetroPrompt143.Style(Mathf.RoundToInt(size*.8f),amber);small.alignment=TextAnchor.MiddleLeft;
-  string text=trying?offer:mainLines[0];
+  string text=askingHull?Lex.Key("Hull.ask"):trying?offer:mainLines[0];
   if(!choosing)text=lines[Mathf.Clamp(page,0,lines.Length-1)];
   float Measure(string body)=>Mathf.Max(size+9,st.CalcHeight(Lex.Content(body),width-48)+8);
   float h=Measure(text),rows=0;
@@ -411,7 +453,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   Lex.Label(new Rect(x+16,y,width-32,h),text,st);
   y+=h+4;
   if(choosing)for(int j=top;j<end;j++){
-   bool current=j==choice,read=(visitedTopics&(1<<j))!=0;
+   bool current=j==choice,read=!askingHull&&(visitedTopics&(1<<j))!=0;
    float rh=Measure(topics[j]);
    if(current)RetroPrompt143.Ink(new Rect(x+9,y,width-18,rh),new(.29f,.205f,.107f,.97f));
    st.normal.textColor=current?amber:read?faded:paper;

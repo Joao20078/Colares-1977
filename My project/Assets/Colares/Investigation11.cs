@@ -56,25 +56,27 @@ namespace Colares
             for(int id=0;id<Length;id++)if(!Has(id))return id;
             return -1;
         }
+        public int Destination() => CampaignDirector174.Destination(this);
         public string Lead()
         {
-            int id=Suggestion();
+            int id=Destination();
             return id<0?Lex.Key("Investigation.9"):Place(id);
         }
         public string NextStep()
         {
-            int id=Suggestion();
-            if(id<0||Total==0)return Lead();
+            int id=Destination();
+            if(id<0)return Lead();
+            if(Total==0)return CampaignDirector174.Action(0,id,Lead());
             string place=Place(id);
             int dot=place.IndexOf('•');
             // The objective card gives a landmark. Pinning it reveals the precise surface.
-            return Title(id)+"  /  "+(dot>0?place.Substring(0,dot).TrimEnd():place);
+            return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+(dot>0?place.Substring(0,dot).TrimEnd():place);
         }
         public string Reflection()
         {
             for(int i=0;i<itinerary.Length;i++)
                 if(itinerary[i]==Latest&&Has(itinerary[i^1]))return CrossChecks[i/2];
-            return Lex.Key("Investigation.10")+Lead();
+            return Lex.Key("Investigation.10")+NextStep();
         }
         public int DocumentAt(int row)
         {

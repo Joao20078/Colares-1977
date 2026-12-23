@@ -243,7 +243,7 @@ namespace Colares {
    try{
     int mask=0;
     for(int i=0;i<Evidence.Length;i++)if(book.Has(i))mask|=1<<i;
-    var data=Snapshot(index,mask,book.Suggestion());
+    var data=Snapshot(index,mask,book.Destination());
     capture(data);
     data.checksum=Placeholder;
     string json=JsonUtility.ToJson(data,true);
