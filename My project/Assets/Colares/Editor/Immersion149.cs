@@ -281,10 +281,16 @@ namespace Colares.EditorTools
         }
 
         // Batch-only. Never save a modified scene, replace another beta, or share the Editor save profile.
-        public static void BuildBeta1()
+        public static void BuildBeta1() =>
+            BuildTestPlayer("Beta1-RC1680", "Beta1", "0.168.0-beta.1");
+
+        public static void BuildBeta091() =>
+            BuildTestPlayer("Beta-0.9.1", "Beta-0.9.1", "0.9.1");
+
+        static void BuildTestPlayer(string folder, string label, string versionName)
         {
-            const string root = "Builds/Beta1-RC1680";
-            const string output = root + "/Colares1977-Beta1-Win64/Colares1977.exe";
+            string root = Path.Combine("Builds", folder);
+            string output = Path.Combine(root, $"Colares1977-{label}-Win64", "Colares1977.exe");
             const BuildTarget target = BuildTarget.StandaloneWindows64;
             if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Execute em modo de lote fora do Play Mode.");
@@ -301,6 +307,14 @@ namespace Colares.EditorTools
                 || !File.Exists("Assets/StreamingAssets/ThirdPartyNotices.txt"))
                 throw new InvalidDataException("Recursos ou avisos de licença da Beta incompletos.");
 
+            if (versionName == "0.9.1")
+            {
+                Atlas162.Check();
+                foreach (string item in new[] { "Letreiro", "Couro", "Papel", "Clipe", "Cartografia" })
+                    if (!Resources.Load<Texture2D>("Colares/Folio176/" + item))
+                        throw new InvalidDataException("Recurso de interface ausente: " + item);
+            }
+
             string company = PlayerSettings.companyName, product = PlayerSettings.productName;
             string version = PlayerSettings.bundleVersion;
             Directory.CreateDirectory(Path.GetDirectoryName(output));
@@ -308,13 +322,13 @@ namespace Colares.EditorTools
             {
                 PlayerSettings.companyName = "Sombra Games";
                 PlayerSettings.productName = "Colares 1977 Beta";
-                PlayerSettings.bundleVersion = "0.168.0-beta.1";
-                Debug.Log($"Beta1 {scenes[0]} {Application.unityVersion} {target} backend={PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)}");
+                PlayerSettings.bundleVersion = versionName;
+                Debug.Log($"{label} {scenes[0]} {Application.unityVersion} {target} backend={PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)}");
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                     scenes = scenes, locationPathName = output, target = target, options = BuildOptions.CleanBuildCache
                 });
                 var result = report.summary;
-                string summary = $"Beta1 {result.result} {result.platform} {result.options} errors={result.totalErrors} warnings={result.totalWarnings} bytes={result.totalSize} elapsed={result.totalTime}";
+                string summary = $"{label} {result.result} {result.platform} {result.options} errors={result.totalErrors} warnings={result.totalWarnings} bytes={result.totalSize} elapsed={result.totalTime}";
                 Debug.Log(summary);
                 File.WriteAllText(Path.Combine(root, "BuildReport.txt"),summary + Environment.NewLine);
                 if (result.result != BuildResult.Succeeded || result.totalErrors != 0 || !File.Exists(output))

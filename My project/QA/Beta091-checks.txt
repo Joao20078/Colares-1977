@@ -1,0 +1,52 @@
+Windows x64
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC162 tabela pt-BR = 1058
+RC162 tabela en = 1058
+RC162 tabela es = 1058
+RC162 tabela fr = 1058
+RC162 tabela de = 1058
+RC162 tabela it = 1058
+RC162 tabela ru = 1058
+RC162 tabela zh-Hans = 1058
+RC162 tabela ja = 1058
+RC162 tabela ko = 1058
+Beta-0.9.1 Assets/Scenes/Colares_RC149.unity 6000.6.11f1 StandaloneWindows64 backend=Mono2x
+Colares / móveis fora do lote estático=624, encostos=13
+Beta-0.9.1 Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CleanBuildCache errors=0 warnings=87 bytes=331853917 elapsed=00:03:18.7122187
+Exiting batchmode successfully now!
+
+Jogo
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+Version:         Direct3D 12 [level 12.2]
+Renderer:        NVIDIA GeForce RTX 3050 (ID=0x2507)
+Colares / UI 1280x720 ScreenSpaceOverlay, cenário 960x540
+Colares / UI 1920x1080 ScreenSpaceOverlay, cenário 1440x810
+Input System module state changed to: Shutdown.
+
+Play Mode
+RC159 conflitos rejeitados 300
+RC159 captura video 1216x624
+RC159 captura audio 1216x624
+RC159 captura controls 1216x624
+RC159 captura game 1216x624
+RC159 captura access 1216x624
+RC159 captura language 1216x624
+RC177 qualidade limitada ao perfil único
+RC177 opções 40 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC159 captura video-2 1216x624
+RC176 mouse esperado=(598.97, 411.45) obtido=(0.00, 0.00) grão=0,7200001
+RC176 confirmação de vídeo revertida pelo relógio
+RC176 aplicação de FOV e distância
+RC159 captura pausa 1216x624
+RC176 miniatura níveis de verde 202
+RC176 fim de percurso
+RC159 saída 0
+
+config-1280x720
+config-1920x1080
+config-2560x1440
+config-3440x1440
+config-3840x2160
+SHA-256 f0ca0b298b10d856fa0d9f35ba6ee2b29b64343734db16dc9d31c4ac610abfcc
+Pacote 121877979 bytes

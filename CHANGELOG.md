@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.1 — Windows x64
+
+Beta baseada na RC177.0. A rotina de build mantém o perfil anterior e verifica a cena, as artes de interface e as dez tabelas de idiomas. Corrigida a ampliação do Canvas ao aplicar a preferência antiga de tela cheia. Revistos o contraste, os números e a filtragem da marca. Retirado o selo duplicado sobre a imagem do cais. Mantidas a marca na abertura e nos créditos.
+
 ## RC177.0 — Revisão para a Beta
 
 Conversas escritas sem vocalizações sintéticas, mantendo gestos e expressões. Objetivos mais específicos para seis pistas. A mira diferencia o suporte de fitas da conversa com Luzia. O louceiro ganhou colisão para evitar retomadas com a câmera por dentro das portas. Revistos os intervalos do diretor, a mixagem de chuva, passos e música, a atualização das folhas, a iluminação distante e os controles sem alternativas. Novos testes integrados às rotinas do Editor.

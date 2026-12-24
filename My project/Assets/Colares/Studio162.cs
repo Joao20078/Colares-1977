@@ -15,9 +15,10 @@ namespace Colares {
   readonly List<(Rect box,int row,int kind)> targets=new();
   int used,drag=-1;
   float width,height,unit,cursor=-1;
+  Vector2Int lastOutput;
   Vector2 lastPointer;
   static readonly Color cream=new Color32(241,220,183,255),gold=new Color32(239,177,78,255),
-   ash=new Color32(197,178,146,255),coal=new Color32(26,23,18,250),lit=Folio176.Wood,dim=new Color32(40,34,26,243);
+   ash=new Color32(216,197,165,255),coal=new Color32(26,23,18,250),lit=Folio176.Wood,dim=new Color32(40,34,26,243);
   const TextAnchor Left=TextAnchor.MiddleLeft,Middle=TextAnchor.MiddleCenter,Right=TextAnchor.MiddleRight;
   static readonly string[] homeKeys={"new","continue","settings","credits","exit"};
   static readonly string[] pauseKeys={"resumeCase","load","save","settings","keys","main","exit","journal","chart"};
@@ -115,6 +116,10 @@ namespace Colares {
    Shader.SetGlobalVector("_ColaresBeam",Vector4.zero);
    var surface=screen.worldCamera?screen.worldCamera.targetTexture:null;
    float pixels=surface?surface.width:Screen.width,lines=surface?surface.height:Screen.height;
+   if(!surface&&(lastOutput.x!=Screen.width||lastOutput.y!=Screen.height)){
+    lastOutput=new Vector2Int(Screen.width,Screen.height);
+    Debug.Log($"Colares / UI {lastOutput.x}x{lastOutput.y} {screen.renderMode}, cenário {backdropTexture?.width}x{backdropTexture?.height}");
+   }
    unit=Mathf.Min(pixels/1280f,lines/720f)*Mathf.Clamp(scale,.80f,1.3f);
    unit=Mathf.Max(.01f,unit);screen.scaleFactor=1;
    width=pixels/unit;height=lines/unit;
@@ -179,15 +184,11 @@ namespace Colares {
     if(home&&i==1&&saved){
      int n=Campaign163.Slot(index).evidence.Length;
      string title=n==16?S("end"):Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
-     Type(new(x+22*k,rect.yMax-5*k,470*k,21*k),title+"    ·    "+n+" / 16",Mathf.RoundToInt(15*k),ash);
+     Type(new(x+22*k,rect.yMax-5*k,470*k,22*k),title+"    ·    "+n+" / 16",Mathf.RoundToInt(16*k),ash);
     }
    }
    string status=toastUntil>Time.unscaledTime?S(toast):saveUntil>Time.unscaledTime?M("saved"):free?M("free"):"";
    if(status.Length>0)Type(new(x,height-54*k,535*k,33*k),status,16,ash);
-   if(mark){
-    float mh=height*.118f,mw=mark.width*mh/mark.height;
-    Paint(new Rect(width-mw-13*k,height-mh-13*k,mw,mh),new Color(1,1,1,.84f),mark);
-   }
   }
   void Action(Rect r,string name,int id){
    bool hot=selection==id;
@@ -255,9 +256,9 @@ namespace Colares {
    float rh=Mathf.Min((h-(tab==0?254:tab==3?265:222))/(tab==0?8:Rows),62),top=y+141;
    Rect Row(int i,string title){
     var r=new Rect(x,top+(i-from)*rh,w,rh);
-    Paint(r,selection==i?new(.29f,.229f,.158f,.79f):new(.091f,.076f,.062f,.73f));
+    Paint(r,selection==i?new(.29f,.229f,.158f,.93f):new(.091f,.076f,.062f,.89f));
     Paint(new(x,r.yMax-1,w,1),new Color(.79f,.68f,.52f,.38f));
-    Type(new(x+15,r.y,w*.465f,r.height),title,20,selection==i?gold:cream);
+    Type(new(x+15,r.y,w*.465f,r.height),title,21,selection==i?gold:cream);
     Hit(r,i);return r;
    }
    bool Shown(int i)=>tab!=0||i>=from&&i<from+8;
@@ -270,7 +271,7 @@ namespace Colares {
     Paint(new(a.x,a.center.y-2,t*a.width,5),Folio176.Tea);
     Paint(new(a.x+t*a.width-5,a.center.y-9,11,18),cream);
     string label=unitName!=null?Mathf.RoundToInt(current)+unitName:decimalValue?current.ToString("F2"):Mathf.RoundToInt(current*100)+"%";
-    Type(new(x+w*.85f,r.y,w*.13f,r.height),label,18,cream,Right);
+    Type(new(x+w*.85f,r.y,w*.13f,r.height),label,20,cream,Right);
     Hit(a,i,2);
    }
    void Option(int i,string text,string value,bool toggle=false,bool on=false){

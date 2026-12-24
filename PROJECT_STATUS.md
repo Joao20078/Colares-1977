@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.1 — Windows x64
+
+A versão portátil para Windows x64 foi gerada e verificada. A interface usa a resolução nativa do monitor quando só há a antiga preferência de tela cheia. O título e a pausa deixam o canto inferior direito livre. [Relatório, pacote e validação](My%20project/QA/Beta091.md).
+
 ## RC177.0 — Revisão para a Beta
 
 No Unity 6000.6.11f1, a rota orientada passou por oito capítulos e epílogo com leitura do checkpoint após cada transição. A recuperação do arquivo truncado retomou na 15ª pista e permitiu concluir a campanha. Há picos de tempo de quadro a investigar. Sem build ou publicação.

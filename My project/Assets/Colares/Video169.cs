@@ -67,9 +67,22 @@ namespace Colares {
    var live=LiveOutput();
    var fallback=PlayerPrefs.GetInt("Colares.Fullscreen",Screen.fullScreen?1:0)==0?
     FullScreenMode.Windowed:FullScreenMode.FullScreenWindow;
-   proposed=reset?Match(desktop.width,desktop.height,FullScreenMode.FullScreenWindow,desktop.refreshRateRatio.value):
-    Match(PlayerPrefs.GetInt("Colares.Width",live.w),PlayerPrefs.GetInt("Colares.Height",live.h),
-     (FullScreenMode)PlayerPrefs.GetInt("Colares.Window",(int)fallback),
+   var mode=reset?FullScreenMode.FullScreenWindow:(FullScreenMode)PlayerPrefs.GetInt("Colares.Window",(int)fallback);
+   int w=PlayerPrefs.GetInt("Colares.Width"),h=PlayerPrefs.GetInt("Colares.Height");
+   // A legacy fullscreen flag has no selected pixel size. Reusing a small
+   // startup window stretches the entire swap chain, even the overlay UI.
+   if(reset||w<=0||h<=0){
+    w=live.w;h=live.h;
+    if(mode==FullScreenMode.FullScreenWindow){
+     w=desktop.width;h=desktop.height;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+     var monitor=Screen.mainWindowDisplayInfo;
+     if(monitor.width>0&&monitor.height>0){w=monitor.width;h=monitor.height;}
+#endif
+    }
+   }
+   proposed=reset?Match(w,h,mode,desktop.refreshRateRatio.value):
+    Match(w,h,mode,
      (double)PlayerPrefs.GetInt("Colares.HzN",(int)desktop.refreshRateRatio.numerator)/
       Math.Max(1,PlayerPrefs.GetInt("Colares.HzD",(int)desktop.refreshRateRatio.denominator)));
    fps=reset?-1:PlayerPrefs.GetInt("Colares.Fps",-1);
@@ -92,7 +105,8 @@ namespace Colares {
   }
   void StartVideo(){
    ReadVideo(false);FrameRate();
-   if(PlayerPrefs.HasKey("Colares.Width")||PlayerPrefs.HasKey("Colares.Fullscreen"))SetOutput(proposed);
+   if(PlayerPrefs.HasKey("Colares.Width")||PlayerPrefs.HasKey("Colares.Fullscreen")||
+      proposed.mode==FullScreenMode.FullScreenWindow&&!proposed.Same(LiveOutput()))SetOutput(proposed);
   }
   void CycleOutput(int row,int delta){
    int Next(int index,int count)=>(index+delta+count)%count;

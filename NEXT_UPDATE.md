@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.1 — Windows x64
+
+Usar uma campanha de teste em espaço vazio no executável. Verificar pausa, lanterna e retomada depois de reiniciar. Medir tempos de quadro na curva oeste e no cais à noite. Preservar as campanhas existentes.
+
 ## RC177.0 — Próxima verificação
 
 Usar o Profiler na curva oeste próxima de X −33 e Z 103 e no cais com a lanterna. Confrontar o tempo de CPU e GPU em uma sessão longa. Fazer uma partida humana seguida, ouvir a chuva e as copas em fones e caixas e verificar os modos reais de tela e os idiomas com textos longos. Manter o teste de recuperação em perfil isolado.

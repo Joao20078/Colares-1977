@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.1 — Windows x64
+
+Em resoluções de saída inferiores à do monitor escolhidas explicitamente, a ampliação do Windows ainda pode suavizar o texto. A validação no executável chegou ao menu. O teste dos slots, da campanha completa e da estabilidade dos quadros no player permanece pendente.
+
 ## RC177.0 — Cobertura e desempenho
 
 Os trajetos curtos do Editor ficaram acima de 60 FPS em média com a câmera PSX. Houve quadros isolados de até 209,17 ms. Medir a curva a oeste e o cais à noite por mais tempo. O canal das copas apresentou sinal muito baixo no ramal. Permanecem avisos CS0618 e CS0219. A revisão não cobre todas as combinações de opções físicas, traduções ou uma partida contínua sem reposicionamento.
