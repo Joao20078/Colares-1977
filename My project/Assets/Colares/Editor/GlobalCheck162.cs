@@ -25,6 +25,8 @@ namespace Colares.EditorTools {
     string path=Arg("-correct169")?"QA/Screenshots/Corretiva169/Modos/":"QA/Screenshots/Global/After/";
     Directory.CreateDirectory(path);
     if(Arg("-ui176"))path=InterfaceFolder;
+    if(Arg("-beta177"))path=BetaFolder;
+    Directory.CreateDirectory(path);
     File.WriteAllBytes(path+name+w+"x"+h+".png",pixels.EncodeToPNG());
     InspectType(menu,name+w);
    }finally{

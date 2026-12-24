@@ -69,7 +69,10 @@ namespace Colares
             if(Total==0)return CampaignDirector174.Action(0,id,Lead());
             string place=Place(id);
             int dot=place.IndexOf('•');
-            // The objective card gives a landmark. Pinning it reveals the precise surface.
+            // Several consecutive stops share a building. The first landmark alone
+            // used to send Miguel outside his own house in search of another address.
+            if(id==7||id==8||id==3||id==11||id==12||id==14)
+                return Title(id)+"  /  "+place;
             return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+(dot>0?place.Substring(0,dot).TrimEnd():place);
         }
         public string Reflection()

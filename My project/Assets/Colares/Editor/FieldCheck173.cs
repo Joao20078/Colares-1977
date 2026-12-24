@@ -7,23 +7,22 @@ using UnityEngine.InputSystem.LowLevel;
 using K=UnityEngine.InputSystem.Key;
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
-  // A single poll may precede the first DSP buffer. Read a full block
-  // of the isolated source during the gesture rather than inspecting a clip reference.
-  static IEnumerator Breath173(VillageResident10 actor){
-   var sound=Object.FindObjectsByType<AudioSource>().Single(a=>a.name=="Respiração");
-   var pcm=new float[512];float peak=0;int samples=0;
+  static IEnumerator Written177(VillageResident10 actor){
    KeyPress(K.E);yield return 1;KeyPress();
-   for(int frame=0;frame<30;frame++){
-    if(sound.isPlaying&&sound.clip&&sound.clip.name=="Breath"){
-     samples=Mathf.Max(samples,sound.timeSamples);
-     sound.GetOutputData(pcm,0);
-     for(int j=0;j<pcm.Length;j++)peak=Mathf.Max(peak,Mathf.Abs(pcm[j]));
-     if(peak>.000001f&&samples>0)break;
+   var check=QuietInterview177(30);while(check.MoveNext())yield return check.Current;
+   Assert(VillageDialogue10.Speaking==actor,"Conversa escrita");
+   Debug.Log($"RC177 abertura escrita {actor.residentName}");
+  }
+  static IEnumerator QuietInterview177(int frames){
+   var voices=Object.FindObjectsByType<AudioSource>();
+   for(int frame=0;frame<frames;frame++){
+    foreach(var source in voices){
+     if(!source||!source.isPlaying||!source.clip)continue;
+     string cue=source.clip.name;
+     Assert(cue is not ("Assent" or "Hesitation" or "Breath" or "Chatter"),"Vocalização na conversa "+cue);
     }
     yield return 1;
    }
-   Debug.Log($"RC173 respiração {actor.residentName} conversa={VillageDialogue10.Speaking==actor} pico={peak:F7} amostras={samples} espacial={sound.spatialBlend}");
-   Assert(VillageDialogue10.Speaking==actor&&samples>0&&peak>.000001f&&sound.spatialBlend>.9f,"Saída espacial da respiração");
   }
   static IEnumerator CheckVisit173(){
    var bento=Object.FindObjectsByType<VillageResident10>().Single(r=>r.residentName=="Seu Bento");
@@ -35,7 +34,7 @@ namespace Colares.EditorTools {
     if(InteractionFocus120.Target()==bento)break;
    }
    Assert(InteractionFocus120.Target()==bento,"Visita a Bento");
-   var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
+   var greeting=Written177(bento);while(greeting.MoveNext())yield return greeting.Current;
    yield return 6;Frame("bento");yield return 6;
    if(DirectorRun&&Arg("-detour168")&&!Arg("-reload168")){
     var response=Reply174(2);while(response.MoveNext())yield return response.Current;
@@ -100,7 +99,7 @@ namespace Colares.EditorTools {
     yield return 5;
     Assert(InteractionFocus120.Target()==bento,"Bento está ao alcance no cais");
     {
-     var breath=Breath173(bento);while(breath.MoveNext())yield return breath.Current;
+     var greeting=Written177(bento);while(greeting.MoveNext())yield return greeting.Current;
      Debug.Log($"RC173 fala Bento={VillageDialogue10.Speaking==bento} nota={Campaign163.GetInt("Colares.FieldWitness173")}");
      Assert(VillageDialogue10.Speaking==bento&&Campaign163.GetInt("Colares.FieldWitness173")==1,"Bento reage à descoberta");
      Frame("testemunho");yield return 6;

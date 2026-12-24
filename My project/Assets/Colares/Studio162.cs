@@ -278,8 +278,12 @@ namespace Colares {
     var r=Row(i,M(text));
     var a=new Rect(x+w*.529f,r.y,w*.462f,r.height);
     if(toggle)value=M(on?"on":"off");
-    if(tab==0&&i==2&&!proposed.Exclusive){
+    if(tab==0&&((i==2&&!proposed.Exclusive)||(i==5&&QualitySettings.names.Length==1))){
      Type(a,value,19,ash,Middle);return;
+    }
+    if(text=="keys"||text=="skip"||text=="restart"){
+     Type(a,value,value=="›"?28:20,cream,Middle);
+     Hit(a,i,3);return;
     }
     Type(new(a.x+26,a.y,a.width-52,a.height),value,20,cream,Middle);
     Type(new(a.x,a.y,24,a.height),"‹",28,ash,Middle,true,0);
@@ -303,7 +307,7 @@ namespace Colares {
      Range(14,M("distance"),draft.distance,100,280,false," m");Range(15,M("warp"),draft.warp);
      var pageButton=new Rect(x+w-150,top+rh*8+1,150,32);
      Type(pageButton,from==0?"1 / 2     ›":"‹     2 / 2",17,cream,Right);Hit(pageButton,from==0?1:-1,6);break;
-    case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);Range(7,M("murmur"),draft.voices);Toggle(8,"sound",soft);break;
+    case 1:for(int i=0;i<mix.Length;i++)Range(i,AmbientSound130.Channel(i),mix[i]);Toggle(7,"sound",soft);break;
     case 2:
      Range(0,M("sensitivity"),sensitivity,.03f,.4f,true);Range(1,M("motion"),motion);
      Option(2,"keys","›");

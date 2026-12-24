@@ -28,12 +28,12 @@ namespace Colares {
 
  // Options are copied into a draft while a settings page is open.
  internal struct View176 {
-  public float fov,brightness,warp,distance,voices,subtitleBg;
+  public float fov,brightness,warp,distance,subtitleBg;
   public int shadows;
   public bool invert,subtitles,goals;
   public static View176 Active {get;private set;}
   const string Key="Colares.Print176";
-  public static View176 Standard=>new(){fov=67,brightness=1,warp=.15f,distance=180,shadows=2,voices=1,subtitles=true,subtitleBg=1,goals=true};
+  public static View176 Standard=>new(){fov=67,brightness=1,warp=.15f,distance=180,shadows=2,subtitles=true,subtitleBg=1,goals=true};
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
   static void Load(){
    var settings=Standard;

@@ -11,6 +11,7 @@ using Object=UnityEngine.Object;
 
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
+  static string BetaFolder=>"QA/Screenshots/Beta177/"+(Arg("-retake177")?"Retomada":Arg("-profile177")?"Perfil":Arg("-reload168")?"Reabertura":Arg("-backup168")?"Backup":Arg("-detour168")?"Desvio":Arg("-final177")?"Verificacao":Arg("-campaign168")?"Campanha":Arg("-ui176")?"Interface":Arg("-lanes172")?"Atalhos":Arg("-world172")?"Caminhos":Arg("-chapel171")?"Capela":Arg("-polish170")?"Pistas":"Revisao")+"/";
   static void Frame(string id){
    string path="QA/Screenshots/Controls/"+(Arg("-controlsBefore")?"Before/":"After/");
    if(Arg("-immersion"))path=FilmFolder;
@@ -32,6 +33,7 @@ namespace Colares.EditorTools {
    if(Arg("-living175"))path="QA/Screenshots/LivingWorld/"+(Arg("-linen175")?"Linen/":Arg("-field167")?"Equipment/":Arg("-studies175")?"Studies/":Arg("-before175")?"Before/":Arg("-reload168")?"Reload/":Arg("-campaign168")?"Campaign/":Arg("-chapel171")?"North/":Arg("-world172")?"Map/":Arg("-probe175")?"Probe/":"After/");
    if(Arg("-ui176"))path=InterfaceFolder;
    if(Arg("-uiCampaign176"))path="QA/Screenshots/Remastered/Story/";
+   if(Arg("-beta177"))path=BetaFolder;
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

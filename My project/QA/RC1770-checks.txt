@@ -1,0 +1,655 @@
+[editor2] 385 avisos distintos {'CS0618': 382, 'CS0219': 3}
+*** Tundra build success (10.25 seconds), 9 items updated, 1112 evaluated
+RC162 tabela pt-BR = 1058
+RC162 tabela en = 1058
+RC162 tabela es = 1058
+RC162 tabela fr = 1058
+RC162 tabela de = 1058
+RC162 tabela it = 1058
+RC162 tabela ru = 1058
+RC162 tabela zh-Hans = 1058
+RC162 tabela ja = 1058
+RC162 tabela ko = 1058
+Exiting batchmode successfully now!
+
+[before] 2 verificações RC159 OK, 4 capturas no log
+RC173 respiração Seu Bento conversa=True pico=0,0010132 amostras=809 espacial=1
+RC171 FullHD noite=False frames=1130 t=10.85s FPS=104.16 mediana=8.88 p95=13.17 p99=18.83 máx=182.49 ms acima16.67=16
+RC171 FullHD noite=True frames=1130 t=10.75s FPS=105.10 mediana=9.06 p95=12.85 p99=15.24 máx=77.11 ms acima16.67=5
+RC159 saída 0
+
+[story] 0 verificações RC159 OK, 83 capturas no log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC174 cena 0 foco de detalhes=(-62.24, 1.48, -32.00) compasso=1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 amostra cais frames=96 ms=1540.5 fps=62.32 mediana=15.94 p95=17.80 pico=0.101948 luz=False dia=1.00 corte=0 pos=(0.00, 0.10, -75.00)
+RC174 destino=0 coleta=0 orientação=O barqueiro deixou recado na primeira casa à esquerda.
+RC168 amostra quarto frames=96 ms=957.2 fps=100.29 mediana=9.53 p95=11.47 pico=0.035936 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC173 1 fim tarefa=-1 foco=0 pos=(0.00, 0.12, 43.00) sinal=(15.60, 14.15, 62.91) film=False active=False anomalia=-1 mira=False notas=1
+RC174 destino=7 coleta=7 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=7 tentativas=1 ponto=(-13.55, 0.84, -62.07)
+RC174 cena 1 foco de detalhes=(-64.28, 1.84, -31.10) compasso=4
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-13.55, 0.84, -62.07)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Trapiche
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC177 abertura escrita Seu Bento
+RC177 resposta escrita de Bento
+RC173 2 fim tarefa=-1 foco=0 pos=(-56.96, 0.39, -32.00) sinal=(-61.28, 0.32, -32.00) film=False active=False anomalia=-1 mira=False notas=3
+RC174 destino=1 coleta=1 orientação=Conferir quando o motor parou  /  Barracão de pesca
+RC177 aproximação 1 em (-46.65, 2.07, -12.07) foco= obstáculo=Miguel Almeida distância=0,05/1,68
+RC177 aproximação 1 em (-46.19, 2.08, -12.03) foco= obstáculo=Miguel Almeida distância=0,05/1,81
+RC168 E=True id=1 tentativas=3 ponto=(-45.78, 0.55, -12.58)
+RC174 cena 2 foco de detalhes=(-6.06, 1.16, 113.26) compasso=7
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-45.78, 0.99, -12.98)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1416.3 fps=67.78 mediana=14.08 p95=19.26 pico=0.069302 luz=False dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1505.1 fps=63.78 mediana=15.30 p95=18.43 pico=0.058711 luz=True dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC173 3 fim tarefa=-1 foco=0 pos=(-10.49, 0.84, -46.17) sinal=(-10.87, 1.71, -45.02) film=False active=False anomalia=-1 mira=False notas=7
+RC174 destino=2 coleta=2 orientação=A que horas o rádio se calou?  /  Casa do rádio
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC174 cena 3 foco de detalhes=(-66.41, 1.76, -32.00) compasso=10
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=3
+RC173 4 fim tarefa=-1 foco=0 pos=(0.00, 0.09, 135.00) sinal=(-5.00, 2.09, 148.00) film=False active=False anomalia=-1 mira=False notas=15
+RC174 destino=9 coleta=9 orientação=A música parou também na venda?  /  Comércio do norte
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC174 cena 4 foco de detalhes=(-12.53, 1.52, 116.68) compasso=13
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC174 destino=15 coleta=15 orientação=Conferir as iniciais no relatório  /  Posto de atendimento
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC173 5 fim tarefa=-1 foco=0 pos=(-6.49, 0.03, 115.12) sinal=(-5.00, 2.09, 148.00) film=False active=False anomalia=-1 mira=False notas=31
+RC174 destino=8 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC174 cena 5 foco de detalhes=(-0.36, 1.55, 180.44) compasso=16
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC174 destino=11 coleta=11 orientação=Bilhete de família  /  Distrito norte • primeira varanda à esquerda, na mesa de dentro
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC173 6 fim tarefa=-1 foco=0 pos=(0.00, 0.09, 174.00) sinal=(-0.54, 5.34, 179.41) film=False active=False anomalia=-1 mira=False notas=63
+RC174 destino=10 coleta=10 orientação=Reconstituir a vista da porta  /  Capela do norte
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC174 cena 6 foco de detalhes=(194.80, 1.64, 8.00) compasso=19
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=1052.1 fps=91.25 mediana=10.62 p95=13.50 pico=0.057062 luz=True dia=0.00 corte=88 pos=(190.50, 0.25, 8.00)
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC177 aproximação 3 em (-0.57, 1.68, 188.49) foco= obstáculo=Back distância=0,43/1,37
+RC177 aproximação 3 em (-0.01, 1.68, 188.49) foco= obstáculo=Back distância=0,46/1,48
+RC168 E=True id=3 tentativas=3 ponto=(0.40, 0.32, 187.93)
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC173 7 fim tarefa=-1 foco=0 pos=(113.00, 0.11, 0.00) sinal=(126.07, 1.99, -15.54) film=False active=False anomalia=-1 mira=False notas=127
+RC174 destino=12 coleta=12 orientação=Mapa da trilha leste  /  Distrito norte • casa da última varanda à direita
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC174 cena 7 foco de detalhes=(-13.58, 1.44, 117.06) compasso=22
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.00, 0.32, 144.00)
+RC173 8 fim tarefa=-1 foco=0 pos=(237.55, 0.24, 35.40) sinal=(238.00, 2.07, 36.98) film=False active=False anomalia=-1 mira=False notas=255
+RC174 destino=13 coleta=13 orientação=Conferir a última folha antes de escrever  /  Depois da ponte do igarapé
+RC168 E=True id=13 tentativas=1 ponto=(240.26, 0.24, 37.03)
+RC174 cena 8 foco de detalhes=(-13.20, 1.46, 117.16) compasso=24
+RC174 partida resposta=1 fase=3
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00109
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.24, 37.03)
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC168 edição 2 desvio=False
+RC159 saída 0
+
+[reload] 2 verificações RC159 OK, 4 capturas no log
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC177 abertura escrita Seu Bento
+RC171 medição 1920x1080 com câmera 853x480
+RC177 recursos noite=False alocadoMiB=1125 monoMiB=99 texturasMiB=73
+RC171 FullHD noite=False frames=1217 t=10.75s FPS=113.22 mediana=8.42 p95=11.99 p99=14.78 máx=90.51 ms acima16.67=6
+RC177 recursos noite=True alocadoMiB=1125 monoMiB=102 texturasMiB=73
+RC171 FullHD noite=True frames=1268 t=10.88s FPS=116.50 mediana=8.06 p95=10.92 p99=13.29 máx=209.17 ms acima16.67=3
+RC159 saída 0
+
+[world] 31 verificações RC159 OK, 41 capturas no log
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC172 atividade Luzia: Arrumando as fitas (-2.49, -0.01, 174.13)
+RC172 atividade Francisca: Verificando o rádio (-5.16, -0.03, 112.97)
+RC172 viagem ida fim=(22.00, 0.55, 215.48) m=316,81 corrida=0,00 salto=0 ar=0,000 desnível=0,099
+RC172 viagem volta fim=(0.00, 0.14, -57.08) m=300,42 corrida=205,46 salto=0 ar=0,033 desnível=0,078
+RC172 morador Dona Celina (2.70, 0.08, -55.06) até (3.29, 0.08, -45.14) m=58,5
+RC172 morador Raimundo (2.37, 0.08, -68.21) até (2.73, 0.08, -57.58) m=47,6
+RC172 morador Francisca (-3.55, 0.00, 108.83) até (-4.92, 0.00, 108.79) m=60,5
+RC172 morador Seu Bento (-60.69, 0.32, -32.00) até (-59.14, 0.32, -32.00) m=45,6
+RC172 morador Joana Sales (4.32, -0.05, -30.00) até (4.32, -0.05, -30.00) m=32,8
+RC172 morador Nilo Pires (16.23, 0.04, 0.08) até (18.77, 0.04, -0.58) m=45,8
+RC172 morador Antonio (14.03, -0.03, 0.14) até (14.03, -0.03, 0.14) m=55,5
+RC172 morador Luzia (-2.49, -0.01, 174.13) até (-1.91, 0.02, 171.11) m=36,0
+RC159 OK Rotina Dona Celina
+RC159 OK Rotina Raimundo
+RC159 OK Rotina Francisca
+RC159 OK Rotina Seu Bento
+RC159 OK Rotina Joana Sales
+RC159 OK Rotina Nilo Pires
+RC159 OK Rotina Antonio
+RC159 OK Rotina Luzia
+RC172 viagem ida-leste fim=(21.62, 0.55, 216.05) m=302,42 corrida=187,86 salto=0 ar=0,033 desnível=0,114
+RC159 OK Checkpoint na varanda
+RC159 OK Restaurar varanda do arquivo
+RC172 viagem volta-leste fim=(0.00, 0.14, -57.08) m=301,85 corrida=0,00 salto=0 ar=0,033 desnível=0,078
+RC172 viagem igarape fim=(234.08, 0.03, 29.07) m=306,46 corrida=206,05 salto=0 ar=0,033 desnível=0,135
+RC172 luz 11-rua 0,000/0,000
+RC172 luz 30-rua-noite 1,508/1,509
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC172 fim
+RC159 saída 0
+
+[review] 24 verificações RC159 OK, 47 capturas no log
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Registro e remoção 0
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 OK Registro e remoção 1
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 OK Registro e remoção 2
+RC159 saída 1
+InvalidDataException: Registro de campo 3
+
+[review-fix] 27 verificações RC159 OK, 53 capturas no log
+RC169 acessos=13 conjuntos realocados=23
+RC169 GameView=1216x624, NVIDIA GeForce RTX 3050, monitor 1920 x 1080 @ 144Hz, modos=640 x 480 @ 144Hz / 720 x 480 @ 144Hz / 720 x 576 @ 144Hz / 800 x 600 @ 144Hz / 1024 x 768 @ 144Hz / 1152 x 864 @ 144Hz / 1176 x 664 @ 144Hz / 1280 x 720 @ 144Hz / 1280 x 768 @ 144Hz / 1280 x 800 @ 144Hz / 1280 x 960 @ 144Hz / 1280 x 1024 @ 144Hz / 1360 x 768 @ 144Hz / 1366 x 768 @ 144Hz / 1440 x 900 @ 144Hz / 1440 x 1080 @ 144Hz / 1600 x 900 @ 144Hz / 1600 x 1024 @ 144Hz / 1680 x 1050 @ 144Hz / 1920 x 1080 @ 144Hz
+RC169 vídeo 20 resoluções e dez idiomas
+RC169 reversão em 15,04 segundos
+RC169 manter e cancelar por teclado
+RC159 OK Limite de quadros
+RC159 OK Perfil único preservado
+RC159 OK Escala e intensidade
+RC159 OK VSync e assistência desativada
+RC159 OK Reler preferências
+RC169 tela 1 fundo 960 logo 1672 qualidade 0
+RC169 faixas de acesso com vértices de folhas=0, bases=0, portas trabalhadas=13
+RC159 OK Faixas das casas
+RC169 Casa-0 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-1 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-10 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-11 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-12 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-13 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-2 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-3 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-5 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-6 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-7 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.07, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-8 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 Casa-9 escada=(0.19, 0.06, -4.30) alvo=Door hinge interior=(0.26, 0.07, -0.56) giro=1,00 entrou=True
+RC169 travessias=13/13
+RC169 NPC Antonio atividade=Voltando deslocamento=5,13
+RC169 braço Antonio delta=16,61
+RC159 OK Pivôs de Antonio
+RC169 NPC Dona Celina atividade=Voltando deslocamento=0,21
+RC169 braço Dona Celina delta=38,13
+RC159 OK Pivôs de Dona Celina
+RC169 NPC Francisca atividade=Voltando deslocamento=4,22
+RC169 braço Francisca delta=40,51
+RC159 OK Pivôs de Francisca
+RC169 NPC Joana Sales atividade=Separando encomendas deslocamento=3,43
+RC169 braço Joana Sales delta=0,38
+RC159 OK Pivôs de Joana Sales
+RC169 NPC Luzia atividade=Descansando deslocamento=0,15
+RC169 braço Luzia delta=18,80
+RC159 OK Pivôs de Luzia
+RC169 NPC Nilo Pires atividade=Conferindo a bússola deslocamento=7,33
+RC169 braço Nilo Pires delta=0,00
+RC159 OK Pivôs de Nilo Pires
+RC169 NPC Raimundo atividade=Caminhando deslocamento=6,43
+RC169 braço Raimundo delta=51,82
+RC159 OK Pivôs de Raimundo
+RC169 NPC Seu Bento atividade=Pescando deslocamento=0,15
+RC169 braço Seu Bento delta=0,00
+RC159 OK Pivôs de Seu Bento
+RC177 campo 0 posição=(-48.00, 1.65, -21.64) ponto=(-48.23, 2.06, -24.40) foco=RC134 Field Archive (Colares.FieldArchive134) conversa= máscara=0
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Indicador através do barracão
+RC159 OK Distância do registro
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 OK Em foco 0
+RC159 OK Registro e remoção 0
+RC177 campo 1 posição=(150.00, 1.65, 14.64) ponto=(150.00, 1.19, 17.71) foco=RC134 Field Archive (Colares.FieldArchive134) conversa= máscara=1
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC177 campo 2 posição=(3.70, 1.65, 141.64) ponto=(3.08, 1.24, 145.39) foco=RC134 Field Archive (Colares.FieldArchive134) conversa= máscara=3
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC177 campo 3 posição=(-3.70, 1.65, 171.34) ponto=(-3.13, 0.83, 174.41) foco=RC134 Field Archive (Colares.FieldArchive134) conversa= máscara=7
+RC177 conversa junto ao suporte Luzia (Colares.VillageResident10) pessoa=(-2.48, 1.34, 174.14)
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 5 máscara 0 → 15
+RC159 OK Caderno fotográfico
+RC169 fim
+RC159 saída 0
+
+[docs] 110 verificações RC159 OK, 95 capturas no log
+RC170 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC170 som Earth distintos=5 repetição=False pico=0,222627
+RC170 som Timber distintos=3 repetição=False pico=0,241104
+RC170 som Mud distintos=3 repetição=False pico=0,268258
+RC170 som Grass distintos=3 repetição=False pico=0,208371
+RC170 som Wet distintos=5 repetição=False pico=0,214309
+RC170 coleta 0-0 Carta de chegada apoio=Wooden dresser -0,004 vistas=20/31 pé=(-10.54, 0.81, -67.98) foco=True ok=True
+RC170 coleta 0-1 Anotação do pescador apoio=Work bench 0,011 vistas=25/32 pé=(-48.00, 0.36, -12.97) foco=True ok=True
+RC170 coleta 0-2 Registro do rádio apoio=Top 0,011 vistas=20/23 pé=(13.05, 0.81, -65.75) foco=True ok=True
+RC170 coleta 0-3 Bilhete da capela apoio=Altar 0,011 vistas=22/32 pé=(-0.57, 0.29, 185.91) foco=True ok=True
+RC170 coleta 0-4 Mapa da floresta apoio=RC081 Natural terrain 0,851 vistas=48/48 pé=(-17.31, 0.00, -47.41) foco=True ok=True
+RC170 coleta 0-5 Fotografia do horizonte apoio=Wooden dresser -0,004 vistas=18/30 pé=(-12.64, 0.81, -13.98) foco=True ok=True
+RC170 coleta 0-6 Relato do cais apoio=Deck plank 0,349 vistas=29/29 pé=(-50.00, 0.36, -31.36) foco=True ok=True
+RC170 coleta 0-7 Última anotação apoio=Top 0,011 vistas=19/21 pé=(-12.08, 0.81, -63.37) foco=True ok=True
+RC170 coleta 0-8 Registro do posto apoio=Table 0,011 vistas=44/44 pé=(-11.64, 0.29, 114.75) foco=True ok=True
+RC170 coleta 0-9 Carta do comércio apoio=Table 0,011 vistas=45/45 pé=(13.32, 0.29, 114.71) foco=True ok=True
+RC170 coleta 0-10 Caderno da capela apoio=Table 0,011 vistas=35/35 pé=(0.35, 0.29, 182.75) foco=True ok=True
+RC170 coleta 0-11 Bilhete de família apoio=Table 0,011 vistas=40/40 pé=(-17.75, 0.29, 133.64) foco=True ok=True
+RC170 coleta 0-12 Mapa da trilha leste apoio=Table 0,011 vistas=45/45 pé=(17.71, 0.29, 167.32) foco=True ok=True
+RC170 coleta 0-13 Registro da clareira apoio=Old table 0,011 vistas=16/31 pé=(240.26, 0.21, 34.91) foco=True ok=True
+RC170 coleta 0-14 Carta de uma testemunha apoio=Table 0,011 vistas=40/40 pé=(17.71, 0.29, 142.68) foco=True ok=True
+RC170 coleta 0-15 Rascunho do relatório apoio=Radio table 0,011 vistas=25/36 pé=(-7.14, 0.00, 112.88) foco=True ok=True
+RC170 coleta 1-0 Registro do armazém apoio=Wood table 0,011 vistas=39/39 pé=(-25.65, 0.39, 243.75) foco=True ok=True
+RC170 coleta 1-1 Carta sem destinatário apoio=Wood table 0,011 vistas=30/30 pé=(22.68, 0.53, 219.71) foco=True ok=True
+RC170 coleta 1-2 Anotação do pescador apoio=Wood table 0,011 vistas=26/26 pé=(24.68, 0.76, 264.71) foco=True ok=True
+RC170 coleta 1-3 Papel de embrulho de Joana apoio=Balcão de encomendas 0,013 vistas=40/40 pé=(4.48, 0.00, -32.41) foco=True ok=True
+RC170 coleta 1-4 Caderneta da balança apoio=Balcão de peixes 0,012 vistas=37/38 pé=(-58.61, 0.80, -21.77) foco=True ok=True
+RC170 coleta 1-5 Prova de contato apoio=- vistas=22/38 pé=(239.11, 0.96, 36.33) foco=True ok=True
+RC170 coleta 1-6 Marca no mostrador apoio=Radio table 0,172 vistas=38/38 pé=(-6.22, 0.00, 112.45) foco=True ok=True
+RC170 coleta 1-7 Folha de carbono apoio=Mesa do posto 0,384 vistas=26/36 pé=(-13.18, 0.29, 116.41) foco=True ok=True
+RC170 coleta 1-8 A conta de pilhas apoio=Top 0,015 vistas=12/19 pé=(14.12, 0.81, -66.00) foco=True ok=True
+RC170 coleta 1-9 No verso da encomenda apoio=Top 0,015 vistas=22/25 pé=(-12.37, 0.81, -45.54) foco=True ok=True
+RC170 coleta 1-10 Café para três apoio=Top 0,015 vistas=23/25 pé=(13.10, 0.81, -47.82) foco=True ok=True
+RC170 coleta 2-0 Optional investigation document 0 apoio=Table top 0,020 vistas=29/29 pé=(-35.50, 0.29, 112.71) foco=True ok=True
+RC170 coleta 2-1 Optional investigation document 1 apoio=Table top 0,024 vistas=24/30 pé=(36.00, 0.29, 146.31) foco=True ok=True
+RC170 coleta 2-2 Optional investigation document 2 apoio=Table top 0,020 vistas=36/36 pé=(-36.00, 0.29, 178.71) foco=True ok=True
+RC170 coleta 3-0 Forest document 0 apoio=Old table 0,011 vistas=20/26 pé=(239.80, 0.21, 34.91) foco=True ok=True
+RC170 coleta 3-1 Forest document 1 apoio=Bridge plank 0,011 vistas=25/25 pé=(195.40, 0.22, 7.24) foco=True ok=True
+RC170 coleta 3-2 Forest document 2 apoio=Floor 0,560 vistas=18/28 pé=(235.80, 0.21, 32.91) foco=True ok=True
+RC170 oclusão=33/33 margem=33/33
+RC170 coleta total=33/33
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC169 negativos 6 máscara 0 → 15
+RC159 OK Leitura dos 33 registros
+RC159 OK Parede impede interação
+RC159 OK Tolerância de 16,5 cm
+RC170 save pendente=False arquivo=True evidências=16 documentos=25
+RC159 OK Dados relidos do disco
+RC159 OK Reabrir por ID
+RC159 OK Oito locais recuperados
+RC159 OK Fotos e legendas recuperadas
+RC159 OK Cópia de segurança gerada
+RC159 OK Recuperar uma cópia íntegra
+RC170 fim
+RC159 saída 0
+
+[ui-fix] 0 verificações RC159 OK, 42 capturas no log
+RC159 conflitos rejeitados 300
+RC159 captura inicio 1216x624
+RC159 captura inicio-de 1216x624
+RC159 captura inicio-zh-Hans 1216x624
+RC159 captura inicio-ja 1216x624
+RC159 captura inicio-ko 1216x624
+RC159 captura language 1216x624
+RC177 qualidade limitada ao perfil único
+RC177 opções 40 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC176 mouse esperado=(598.97, 411.45) obtido=(0.00, 0.00) grão=0,7200001
+RC176 confirmação de vídeo revertida pelo relógio
+RC176 aplicação de FOV e distância
+RC176 miniatura níveis de verde 202
+RC176 fim de percurso
+RC159 saída 0
+
+[profile] 4 verificações RC159 OK, 8 capturas no log
+RC177 abertura escrita Seu Bento
+RC177 teste visual 7 pé=(-13.55, 0.80, -62.07) olho=(-13.55, 2.45, -62.07) livre=True
+RC177 volume 7 RC06 Interior/Vigas155-0 centro=(-13.01, 2.07, -65.00) tam=(5.09, 2.50, 6.66)
+RC177 volume 7 Casa de família 0/Morada0-157-Cal155 centro=(-11.87, 2.34, -65.00) tam=(7.84, 1.33, 6.21)
+RC177 volume 7 RC06 Interior/Louceiro155-0 centro=(-14.02, 2.34, -61.92) tam=(1.52, 0.92, 0.47)
+RC177 volume 7 Casa 0/Persianas155-0 centro=(-11.20, 3.21, -65.00) tam=(7.65, 4.62, 7.88)
+RC177 volume 7 Casa de família 0/Morada0-157-Telha155 centro=(-11.86, 2.36, -65.00) tam=(7.81, 1.43, 6.22)
+RC177 volume 7 Casa 0/Tabuado157-0-0 centro=(-13.00, 2.05, -65.00) tam=(6.05, 2.60, 6.94)
+RC177 volume 7 Casa de família 0/Morada0-157-Ipe155 centro=(-12.96, 2.63, -65.00) tam=(5.57, 0.95, 6.02)
+RC177 volume 7 RC06 Interior/Marcenaria155-0 centro=(-12.72, 2.61, -65.00) tam=(5.36, 3.72, 6.71)
+RC159 OK Sair da retomada 7
+RC177 saída 7 m=0,30
+RC177 teste visual 1 pé=(-45.78, 0.95, -12.98) olho=(-45.78, 2.60, -12.98) livre=True
+RC177 volume 1 Tree 124/Trunk centro=(-47.06, 3.92, -11.15) tam=(5.31, 7.21, 5.31)
+RC159 OK Sair da retomada 1
+RC177 saída 1 m=1,24
+RC177 qualidade inicial=PC medida=PC
+RC171 medição 1920x1080 com câmera 853x480
+RC177 duração noite=False acima25ms=0 coletas=2
+RC177 recursos noite=False alocadoMiB=1125 monoMiB=100 texturasMiB=74
+RC171 FullHD noite=False frames=1189 t=10.70s FPS=111.10 mediana=8.55 p95=12.10 p99=14.65 máx=22.34 ms acima16.67=5
+RC177 duração noite=True acima25ms=1 coletas=2
+RC177 quadro 1042 ms=29.10 noite=True pos=(-34.10, 0.08, 103.30) gc=0
+RC177 recursos noite=True alocadoMiB=1126 monoMiB=101 texturasMiB=74
+RC171 FullHD noite=True frames=1212 t=10.73s FPS=112.96 mediana=8.35 p95=12.59 p99=15.66 máx=29.10 ms acima16.67=7
+RC159 saída 0
+
+[backup] 0 verificações RC159 OK, 0 capturas no log
+RC159 saída 1
+InvalidDataException: Backup de 15 pistas
+
+[lanes] 11 verificações RC159 OK, 5 capturas no log
+RC172 viagem cais fim=(-58.04, 0.39, -32.00) m=100,91 corrida=0,00 salto=0 ar=0,000 desnível=0,156
+RC159 OK Percurso cais
+RC172 viagem margem fim=(0.00, 0.09, 102.81) m=192,62 corrida=139,48 salto=0 ar=0,067 desnível=0,088
+RC159 OK Percurso margem
+RC172 viagem moradia fim=(-37.00, 0.32, 112.37) m=45,72 corrida=0,00 salto=0 ar=0,000 desnível=0,084
+RC159 OK Percurso moradia
+RC172 viagem saída-moradia fim=(0.00, 0.09, 126.07) m=70,55 corrida=58,94 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-moradia
+RC172 viagem oratorio fim=(36.00, 0.32, 146.77) m=49,27 corrida=35,76 salto=0 ar=0,000 desnível=0,103
+RC159 OK Percurso oratorio
+RC172 viagem saída-oratorio fim=(-6.33, 0.09, 171.67) m=98,36 corrida=0,00 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-oratorio
+RC172 viagem vigia fim=(-36.00, 0.32, 179.11) m=39,45 corrida=0,00 salto=0 ar=0,000 desnível=0,091
+RC159 OK Percurso vigia
+RC172 viagem saída-vigia fim=(-0.91, 0.07, 206.84) m=77,39 corrida=63,80 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-vigia
+RC172 fim dos caminhos secundários
+RC159 saída 0
+
+[chapel] 71 verificações RC159 OK, 38 capturas no log
+RC171 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics VSync 0 limite -1
+RC171 local 2004 objetos, 3 prédios
+RC159 OK Foco da porta Residencia isolada A
+RC159 OK Abrir com E Residencia isolada A
+RC159 OK Abrigo de chuva Residencia isolada A
+RC159 OK Ler Carta sem destinatário
+RC159 OK Saída para a trilha Residencia isolada A
+RC159 OK Foco da porta Armazem abandonado
+RC159 OK Abrir com E Armazem abandonado
+RC159 OK Abrigo de chuva Armazem abandonado
+RC159 OK Ler Registro do armazém
+RC159 OK Saída para a trilha Armazem abandonado
+RC159 OK Foco da porta Residencia isolada B
+RC159 OK Abrir com E Residencia isolada B
+RC159 OK Abrigo de chuva Residencia isolada B
+RC159 OK Ler Anotação do pescador
+RC159 OK Saída para a trilha Residencia isolada B
+RC159 OK IDs 0–2 no slot de QA
+RC171 áudio wind pico=0,012505 espacial=0,79 volume=0,1257
+RC159 OK Saída espacial de wind
+RC171 áudio canopy pico=0,000010 espacial=1,00 volume=0,0176
+RC159 OK Saída espacial de canopy
+RC171 áudio forest pico=0,005804 espacial=1,00 volume=0,0890
+RC159 OK Saída espacial de forest
+RC171 áudio rainLayer pico=0,005408 espacial=0,88 volume=0,0766
+RC159 OK Saída espacial de rainLayer
+RC171 fim
+RC159 saída 0
+
+[other] 0 verificações RC159 OK, 10 capturas no log
+RC177 resposta escrita de Bento
+RC174 resposta Bento=2 jogador=True hora=33,44
+RC159 saída 1
+InvalidDataException: Voltar aos assuntos
+
+[other-fix] 0 verificações RC159 OK, 8 capturas no log
+RC177 abertura escrita Seu Bento
+RC159 saída 1
+InvalidDataException: Pergunta do barqueiro
+
+[other-final] 0 verificações RC159 OK, 66 capturas no log
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC177 abertura escrita Seu Bento
+RC177 resposta escrita de Bento
+RC174 resposta Bento=2 jogador=True hora=35,53
+RC174 testemunha Dona Celina assunto=3 registrado=1
+RC174 destino=0 coleta=1 orientação=O barqueiro deixou recado na primeira casa à esquerda.
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC174 reação 1 alertas=0
+RC174 destino=0 coleta=11 orientação=Carta de chegada  /  Quarto de Miguel
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC177 disco 1 acervo=2 destino=0 fotos=0 notas=0 próximoFilme=2
+RC174 destino=0 coleta=0 orientação=Carta de chegada  /  Quarto de Miguel
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC174 reação 2 alertas=0
+RC174 destino=7 coleta=8 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC177 disco 2 acervo=4 destino=7 fotos=0 notas=0 próximoFilme=3
+RC174 destino=7 coleta=5 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC174 reação 3 alertas=0
+RC174 destino=7 coleta=9 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC177 disco 3 acervo=6 destino=7 fotos=0 notas=0 próximoFilme=4
+RC174 destino=7 coleta=4 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC174 reação 4 alertas=0
+RC174 destino=7 coleta=3 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC177 disco 4 acervo=8 destino=7 fotos=0 notas=0 próximoFilme=5
+RC174 destino=7 coleta=2 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC174 reação 5 alertas=1
+RC174 destino=7 coleta=6 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC177 disco 5 acervo=10 destino=7 fotos=0 notas=0 próximoFilme=6
+RC174 destino=7 coleta=10 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC174 reação 6 alertas=0
+RC174 destino=7 coleta=7 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC177 disco 6 acervo=12 destino=15 fotos=0 notas=0 próximoFilme=7
+RC174 destino=15 coleta=15 orientação=Rascunho do relatório  /  Posto de atendimento
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC174 reação 7 alertas=0
+RC174 destino=12 coleta=12 orientação=Mapa da trilha leste  /  Distrito norte • casa da última varanda à direita
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC177 disco 7 acervo=14 destino=14 fotos=0 notas=0 próximoFilme=8
+RC174 destino=14 coleta=13 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC177 aproximação 13 em (241.48, 1.68, 36.20) foco= obstáculo=Side wall distância=0,47/1,43
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC174 reação 8 alertas=0
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC174 partida resposta=2 fase=3
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,01479
+RC177 disco 8 acervo=16 destino=-1 fotos=0 notas=0 próximoFilme=9
+RC168 edição 1 desvio=True
+RC159 saída 0
+
+[final] 0 verificações RC159 OK, 83 capturas no log
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC174 destino=0 coleta=0 orientação=O barqueiro deixou recado na primeira casa à esquerda.
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC174 destino=7 coleta=7 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-12.21, 0.84, -63.04)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Trapiche
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC177 abertura escrita Seu Bento
+RC177 resposta escrita de Bento
+RC174 destino=1 coleta=1 orientação=Conferir quando o motor parou  /  Barracão de pesca
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC174 destino=2 coleta=2 orientação=A que horas o rádio se calou?  /  Casa do rádio
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC174 destino=9 coleta=9 orientação=A música parou também na venda?  /  Comércio do norte
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC174 destino=15 coleta=15 orientação=Conferir as iniciais no relatório  /  Posto de atendimento
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC174 destino=8 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC174 destino=11 coleta=11 orientação=Bilhete de família  /  Distrito norte • primeira varanda à esquerda, na mesa de dentro
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC174 destino=10 coleta=10 orientação=Reconstituir a vista da porta  /  Capela do norte
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC174 destino=12 coleta=12 orientação=Mapa da trilha leste  /  Distrito norte • casa da última varanda à direita
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC174 destino=13 coleta=13 orientação=Conferir a última folha antes de escrever  /  Depois da ponte do igarapé
+RC177 penúltimo checkpoint 15/16 preservado para recuperação
+RC177 aproximação 13 em (241.48, 1.68, 36.20) foco= obstáculo=Side wall distância=0,47/1,43
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC174 partida resposta=1 fase=3
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00875
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+[safety] 0 verificações RC159 OK, 2 capturas no log
+RC168 backup 15/16 última=14 próximo=13 respostas=255
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+[shelf] 5 verificações RC159 OK, 8 capturas no log
+RC177 abertura escrita Seu Bento
+RC177 teste visual 7 pé=(-14.00, 0.80, -62.52) olho=(-14.00, 2.45, -62.52) livre=True
+RC177 volume 7 RC06 Interior/Vigas155-0 centro=(-13.01, 2.07, -65.00) tam=(5.09, 2.50, 6.66)
+RC177 volume 7 Casa de família 0/Morada0-157-Ipe155 centro=(-12.96, 2.63, -65.00) tam=(5.57, 0.95, 6.02)
+RC177 volume 7 Casa 0/Tabuado157-0-0 centro=(-13.00, 2.05, -65.00) tam=(6.05, 2.60, 6.94)
+RC177 volume 7 Casa de família 0/Morada0-157-Telha155 centro=(-11.86, 2.36, -65.00) tam=(7.81, 1.43, 6.22)
+RC177 volume 7 RC06 Interior/Molduras155-0 centro=(-12.38, 2.26, -64.93) tam=(4.62, 1.50, 5.78)
+RC177 volume 7 Casa de família 0/Morada0-157-Cal155 centro=(-11.87, 2.34, -65.00) tam=(7.84, 1.33, 6.21)
+RC177 volume 7 Casa 0/Persianas155-0 centro=(-11.20, 3.21, -65.00) tam=(7.65, 4.62, 7.88)
+RC177 volume 7 RC06 Interior/Marcenaria155-0 centro=(-12.72, 2.61, -65.00) tam=(5.36, 3.72, 6.71)
+RC159 OK Retomar fora do louceiro
+RC177 distância do olho ao louceiro 0,36 m
+RC159 OK Sair da retomada 7
+RC177 saída 7 m=0,30
+RC177 teste visual 1 pé=(-45.78, 0.95, -12.98) olho=(-45.78, 2.60, -12.98) livre=True
+RC177 volume 1 Tree 124/Trunk centro=(-47.06, 3.92, -11.15) tam=(5.31, 7.21, 5.31)
+RC159 OK Sair da retomada 1
+RC177 saída 1 m=1,24
+RC177 qualidade inicial=PC medida=PC
+RC171 medição 1920x1080 com câmera 853x480
+RC177 duração noite=False acima25ms=1 coletas=1
+RC177 quadro 924 ms=123.55 noite=False pos=(-32.62, 0.09, 102.88) gc=0
+RC177 recursos noite=False alocadoMiB=1127 monoMiB=109 texturasMiB=74
+RC171 FullHD noite=False frames=1134 t=10.78s FPS=105.21 mediana=8.98 p95=12.72 p99=17.17 máx=123.55 ms acima16.67=13
+RC177 duração noite=True acima25ms=0 coletas=1
+RC177 recursos noite=True alocadoMiB=1127 monoMiB=109 texturasMiB=74
+RC171 FullHD noite=True frames=1215 t=10.72s FPS=113.35 mediana=8.50 p95=11.14 p99=14.62 máx=18.29 ms acima16.67=3
+RC159 saída 0
+[validation] 385 avisos distintos {'CS0618': 382, 'CS0219': 3}
+*** Tundra build success (20.76 seconds), 9 items updated, 1112 evaluated
+*** Tundra build success (8.74 seconds), 5 items updated, 1112 evaluated
+RC162 tabela pt-BR = 1058
+RC162 tabela en = 1058
+RC162 tabela es = 1058
+RC162 tabela fr = 1058
+RC162 tabela de = 1058
+RC162 tabela it = 1058
+RC162 tabela ru = 1058
+RC162 tabela zh-Hans = 1058
+RC162 tabela ja = 1058
+RC162 tabela ko = 1058
+Exiting batchmode successfully now!
+[release] 299 avisos distintos {'CS0618': 296, 'CS0219': 3}
+*** Tundra build success (18.14 seconds), 5 items updated, 1112 evaluated
+RC162 tabela pt-BR = 1058
+RC162 tabela en = 1058
+RC162 tabela es = 1058
+RC162 tabela fr = 1058
+RC162 tabela de = 1058
+RC162 tabela it = 1058
+RC162 tabela ru = 1058
+RC162 tabela zh-Hans = 1058
+RC162 tabela ja = 1058
+RC162 tabela ko = 1058
+Exiting batchmode successfully now!
+
+[Arquivos em comum com o projeto de testes]
+4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58  Assets/Scenes/Colares_RC149.unity
+4b64eec621f1fe5c8669604ad05155ed32d1906f596490768c5a435cd8989d91  Localization/Colares.tsv
+8e5e68cda53abffa882763904c51fea9103bf4da3391eb9024f43b92022418b8  Assets/Colares/AmazonAudio09.cs
+62ca6c73e3fb2dcc073b58484dc0c904d5ca5d9e9b334106c8153900377b2f8a  Assets/Colares/AmazonWind46.cs
+353097e8b7b9221f37719e3859d1edaa43021ead1aa6c9ae910b7c40eaacc5ac  Assets/Colares/AmbientSound130.cs
+64b369f0eb8ee76e2e231f48d1ba42912a26c790ef166383e823ecbee042ae5f  Assets/Colares/AnomalyDirector.cs
+c7d75fb81302c9f8935f32a6a9dd7755dc66dbb77f3f558b32727d9c07892df2  Assets/Colares/Atmosphere56.cs
+a25eec5d1427f408551ce4d417eb2b3c3cc738b713936a48563a4b7e6305da09  Assets/Colares/Audio/Music/DynamicMusic.cs
+899f8fe79f3b28863a23f4fd76f9bfefb22a4ba07ab18ebb4f8c9d0c643b3066  Assets/Colares/Domestic159.cs
+30f19f272adc5f106edab3aa4e5bb0c745c8899029cbb5629197d07372ab29ae  Assets/Colares/Editor/ChapelCheck171.cs
+d670cdf2a6ad54b316080d5a1d15556d679d71cef0193bbbb84d33d922fcd15f  Assets/Colares/Editor/ControlsCheck159.cs
+20946e056de7b28ec8df6caa44858facefa74ec4e78249e1720147b5c5a114db  Assets/Colares/Editor/DirectorCheck174.cs
+f703665aa2a3e41f5ad4a4b3de7ff3938fe1be29d9d34d01ee5881e03e0a0e19  Assets/Colares/Editor/FieldCheck173.cs
+c0ed80e2594bb9cf8493f6f5772053fb239df44772d7e67bc6ae4c970a627b54  Assets/Colares/Editor/GlobalCheck162.cs
+ef96ba5d91e3a4bed8459a6808df6fda2f8363778e795b4db038b5784ccf0781  Assets/Colares/Editor/InterfaceCheck176.cs
+1f4a8c00c0a83b31d80599e867289ce194b0679888b4559edc0ec175287ce099  Assets/Colares/Editor/PassageCheck168.cs
+f6ce949e3a015ce5ad291f24f5010e7e6d5166dad223ff279b04d7e54b4990d9  Assets/Colares/Editor/Review169.cs
+67e3d59d1e53071895deebdd51583e9a2aaed63fe79f8e704dc8c4cf44a5405d  Assets/Colares/Folio176.cs
+0fd43bcc115fbc59622c703e7fe62e78ef62dffa808913656c7a5cdc4bd12321  Assets/Colares/InteractionFocus120.cs
+71feb5f23803bef68bc0985b6421bd235de660a579078533653c60220da6f259  Assets/Colares/Investigation11.cs
+f1b59deda9cf3cbadd0d6249b11192f7aba2f87902f4a681895be6f4b7cf13e0  Assets/Colares/MenuOptions162.cs
+920e6de5298e86630ce791a1f4488f49310a96d63596cc5dee42f8519b180952  Assets/Colares/Performance59.cs
+287f674898704f344b87901c47a3174f5520cfb4ba1d491fe9660e8b8199a3de  Assets/Colares/PhotoArchive45.cs
+ef96cfd28c5401dee6de1a82b0da2333cb3131912b99f91fea085d737d7cc42c  Assets/Colares/Studio162.cs
+7ea64b3c398d48ab8f255a93a2e001e20522b7ceffc17b32897e730edee79524  Assets/Colares/VillageDialogue10.cs
+
+129 capturas originais verificadas, 20 painéis comparativos, 23 scripts e 5 alterações locais preservadas.

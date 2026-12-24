@@ -16,6 +16,7 @@ namespace Colares.EditorTools {
    Atlas162.Check();
    var dimensions=Screen.resolutions.Select(r=>new Vector2Int(r.width,r.height)).Distinct().ToArray();
    var pending=new HashSet<Vector2Int>(dimensions);
+   int apply=(int)typeof(Menu16).GetProperty("Rows",Hidden).GetValue(menu);
    typeof(Menu16).GetField("selection",Hidden).SetValue(menu,0);
    foreach(var step in dimensions){
     var choice=Read<object>(menu,"proposed");
@@ -34,7 +35,7 @@ namespace Colares.EditorTools {
    // Use the real menu, navigation and timeout while timeScale is zero.
    typeof(Menu16).GetField("selection",Hidden).SetValue(menu,1);
    yield return K.RightArrow;
-   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,11);
+   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,apply);
    yield return K.Enter;
    Assert(Read<bool>(menu,"preview"),"Teste de modo");
    var until=Read<double>(menu,"revertAt");
@@ -44,12 +45,12 @@ namespace Colares.EditorTools {
    Debug.Log($"RC169 reversão em {15+Time.realtimeSinceStartupAsDouble-until:F2} segundos");
    typeof(Menu16).GetField("selection",Hidden).SetValue(menu,0);
    yield return K.RightArrow;
-   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,11);
+   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,apply);
    yield return K.Enter;yield return K.Escape;
    Assert(!Read<bool>(menu,"preview")&&Read<int>(menu,"page")==3,"Cancelar troca de resolução");
    typeof(Menu16).GetField("selection",Hidden).SetValue(menu,1);
    yield return K.RightArrow;
-   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,11);
+   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,apply);
    yield return K.Enter;yield return K.LeftArrow;yield return K.Enter;
    Assert(!Read<bool>(menu,"preview")&&Read<int>(menu,"page")==1&&PlayerPrefs.HasKey("Colares.Window"),"Confirmar troca");
    Debug.Log("RC169 manter e cancelar por teclado");
@@ -64,9 +65,9 @@ namespace Colares.EditorTools {
    Row(5);yield return K.RightArrow;
    Row(7);yield return K.LeftArrow;
    Row(8);yield return K.RightArrow;
-   Row(11);yield return K.Enter;yield return 8;
+   Row(apply);yield return K.Enter;yield return 8;
    Verify(Application.targetFrameRate==newCap&&newCap!=oldFps&&QualitySettings.vSyncCount==0,"Limite de quadros");
-   Verify(QualitySettings.GetQualityLevel()==(oldQuality+1)%QualitySettings.names.Length,"Troca de qualidade");
+   Verify(QualitySettings.GetQualityLevel()==(oldQuality+1)%QualitySettings.names.Length,QualitySettings.names.Length==1?"Perfil único preservado":"Troca de qualidade");
    Verify(Mathf.Abs(Read<float>(display,"intensity")-oldStrength+.05f)<.001f&&
     Mathf.Abs(Read<float>(display,"renderFactor")-oldScale-.05f)<.001f,"Escala e intensidade");
    menu.SendMessage("OpenOptions",false);yield return 4;
@@ -102,6 +103,20 @@ namespace Colares.EditorTools {
     Assert(target,"Ponto fotográfico "+i);
     var point=target.transform.TransformPoint(i switch{0=>new Vector3(-.133f,1.4f,.092f),1=>new Vector3(.17f,1.035f,.013f),2=>new Vector3(.8f,1.29f,.24f),_=>new Vector3(-.146f,.876f,.234f)});
     Position(spots[i]+dir*3.36f,point);yield return 8;
+    if(Arg("-beta177")){
+     var chosen=InteractionFocus120.Target();
+     Debug.Log($"RC177 campo {i} posição={eye.transform.position} ponto={point} foco={chosen} conversa={VillageDialogue10.Speaking} máscara={Campaign163.GetInt("colares.fieldarchive134")}");
+     Frame("aproximacao-"+i);yield return 4;
+     if(i==3){
+      var luzia=Object.FindObjectsByType<VillageResident10>().FirstOrDefault(n=>n.residentName=="Luzia");
+      if(luzia&&Vector3.Distance(luzia.transform.position,eye.transform.position)<3.9f){
+       var head=luzia.transform.position+Vector3.up*1.35f;
+       eye.transform.LookAt(head);yield return 3;
+       Debug.Log($"RC177 conversa junto ao suporte {InteractionFocus120.Target()} pessoa={head}");
+       eye.transform.LookAt(point);yield return 3;
+      }
+     }
+    }
     Assert(Read<int>(archive,"subject")==-1,"Indicador antecipado "+i);
     yield return K.E;yield return 6;
     Assert(FieldArchive134.IsOpen,"Registro de campo "+i);

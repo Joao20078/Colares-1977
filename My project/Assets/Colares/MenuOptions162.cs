@@ -9,7 +9,7 @@ namespace Colares {
   int quality,lesson,priorLanguage,editedBack;
   float size,elapsed,padSpeed;
   bool invertPad;
-  int Rows=>tab switch{0=>16,1=>9,2=>6,3=>6,4=>9,_=>10};
+  int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>9,_=>10};
   void Go(int target,int row=0){
    recap=-1;page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
@@ -65,8 +65,7 @@ namespace Colares {
      else CycleOutput(row,delta);
      break;
     case 1:
-     if(row==7)draft.voices=Slide(draft.voices);
-     else if(row==8)soft=!soft;
+     if(row==7)soft=!soft;
      else mix[row]=Slide(mix[row]);
      break;
     case 2:

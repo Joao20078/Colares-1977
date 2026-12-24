@@ -114,7 +114,7 @@ public sealed class Performance59 : MonoBehaviour {
   // culling leaves the projection and large water and shoreline meshes intact.
   float world=previousWorld;
   if(RenderSettings.fog&&RenderSettings.fogMode==FogMode.Linear&&observer.GetComponentInParent<FoundationPlayer>()){
-   float edge=Mathf.Max(120,Mathf.Ceil(RenderSettings.fogEndDistance/8)*8+20);
+   float edge=Mathf.Max(88,Mathf.Ceil(RenderSettings.fogEndDistance/8)*8+16);
    if(edge<observer.farClipPlane&&(world<=0||edge<world))world=edge;
   }
   if(Mathf.Approximately(appliedCutoff,range)&&Mathf.Approximately(appliedWorld,world))return;
@@ -173,7 +173,8 @@ public sealed class Performance59 : MonoBehaviour {
  UpdateRooms();
  distantLights=0;
 
- foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));l.intensity=pair.Value*fade;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);budget=View176.Active.shadows switch{0=>0,1=>Mathf.Min(budget,2),3=>Mathf.Min(9,budget+2),_=>budget};
+ foreach(var pair in localIntensity){var l=pair.Key;if(!l)continue;float distance=Vector3.Distance(eye,l.transform.position)-l.range;float fade=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(45,70,distance));float wanted=pair.Value*fade;if(!Mathf.Approximately(l.intensity,wanted))l.intensity=wanted;if(fade<.01f)distantLights++;}int quality=QualitySettings.GetQualityLevel();float tier=quality/(float)Mathf.Max(1,QualitySettings.names.Length-1);float range=Mathf.Lerp(18,38,tier);int budget=Mathf.Max(1,Mathf.RoundToInt(Mathf.Lerp(2,8,tier))-adaptiveTier*2);
+ budget=View176.Active.shadows switch{0=>0,1=>Mathf.Min(budget,2),3=>Mathf.Min(9,budget+2),_=>budget};
  range*=1-adaptiveTier*.12f;if(lastQuality!=quality){lastQuality=quality;QualitySettings.lodBias=Mathf.Lerp(.7f,1.5f,tier);QualitySettings.shadowDistance=Mathf.Lerp(24,46,tier);QualitySettings.maximumLODLevel=0;}
  // Keep the player's chosen quality preset. Under sustained pressure shorten
  // the render distance of fine foliage and decorative timber, never the terrain.

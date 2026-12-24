@@ -138,7 +138,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  public static bool Showing(VillageResident10 actor)=>showing&&actor&&Speaking==actor;
  bool trying;
  string offer;
- float soundAt,nextBreath;
+ float soundAt;
  int normalVisits;
  void Demonstrate(){
   var job=trade[residentId];
@@ -162,21 +162,15 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  // leaves both the testimony and the old topic bit positions untouched.
  bool askedHull,askingHull;
  float reactionAt;
- float intonationAt=-10,nextVoice;
- int inflection;
+ float intonationAt=-10;
  internal static float Utterance(VillageResident10 actor){
   if(!actor||actor!=Speaking||!instance)return 0;
   float t=Time.time-instance.intonationAt;
   return Mathf.SmoothStep(0,1,t*13)*Mathf.SmoothStep(0,1,(.52f-t)*4.5f);
  }
- void Acknowledge(int index){
-  if(!Speaking||choosing||showing||Time.time<nextVoice)return;
-  intonationAt=Time.time;nextVoice=Time.time+2.8f;
-  bool higher=residentId is 1 or 3 or 5;
-  bool asking=(index+inflection++ + residentId)%2==0;
-  float pitch=(higher?1.38f:.9f)+.026f*residentId+.024f*(inflection%3);
-  AmbientSound130.Play(asking?AmbientSound130.Cue.Assent:AmbientSound130.Cue.Hesitation,
-    AmbientSound130.Bus.Ambiente,Speaking.transform.position+Vector3.up*1.45f,.34f,true,pitch);
+ // Keep the expression envelope independent from the soundscape.
+ void ReactToLine(){
+  if(Speaking&&!choosing&&!showing)intonationAt=Time.time;
  }
  internal static float Recollection(VillageResident10 actor){
   if(!actor||Speaking!=actor||!instance||instance.reactionAt<0)return 0;
@@ -366,11 +360,6 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   // Preserve first-time testimony and the special post-publication greeting.
   if(n.residentName=="Seu Bento")contextAnswer+="  "+CampaignDirector174.Line("bento");
  }
- if(Time.time>=nextBreath){
-  nextBreath=Time.time+18;
-  AmbientSound130.Play(AmbientSound130.Cue.Breath,AmbientSound130.Bus.Ambiente,n.transform.position+Vector3.up*1.45f,.24f,true,
-   residentId==1||residentId==3||residentId==5?1.32f:.86f+.044f*residentId);
- }
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 
@@ -390,13 +379,13 @@ public sealed class VillageDialogue10 : MonoBehaviour {
 
   if(Tap(Cmd.Up)||Tap(Cmd.Down))
    choice=(choice+(Tap(Cmd.Up)?topics.Length-1:1))%topics.Length;
-  if(Tap(Cmd.Use)||Tap(Cmd.Confirm)){int chosen=choice;SelectTopic(chosen);StartLine();Acknowledge(chosen);}
+  if(Tap(Cmd.Use)||Tap(Cmd.Confirm)){int chosen=choice;SelectTopic(chosen);StartLine();ReactToLine();}
   return;
  }
  if((Tap(Cmd.Use)||Tap(Cmd.Confirm))){
   if(Reveal(Lex.Show(lines[page]))<1){printed=true;return;}
   if(page==0&&!secondTopic||AdvancePage()){page=0;Questions();}
-  else{StartLine();Acknowledge(page);}
+  else{StartLine();ReactToLine();}
  }
  return;
  }

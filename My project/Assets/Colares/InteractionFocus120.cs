@@ -27,9 +27,11 @@ public static class InteractionFocus120 {
   for(int i=0;i<length;i++){
    if(skip!=null&&skip(i))continue;
    var t=set==null?item(i):set[i];
-   if(!t||!t.gameObject.activeInHierarchy)continue;
+   if(!t)continue;
+   var offset=t.position-from;
+   if(offset.sqrMagnitude>3.16f*3.16f||!t.gameObject.activeInHierarchy)continue;
    // Sample the printed face, above the centre of the old paper prefab.
-   var delta=t.position+t.up*.009f-from;
+   var delta=offset+t.up*.009f;
    float square=delta.sqrMagnitude;
    if(square>3.15f*3.15f||square<.0001f)continue;
    float along=Vector3.Dot(aim,delta);
@@ -90,7 +92,15 @@ public static class InteractionFocus120 {
  if(radio&&radio.isActiveAndEnabled&&radio.Aim(c))return target=radio;
  if(tv&&tv.isActiveAndEnabled&&tv.Aim(c))return target=tv;
  float best=.82f;foreach(var n in VillageResident10.ActiveResidents){var delta=n.transform.position+Vector3.up*1.35f-pos;float d=delta.magnitude;if(d>3.5f||d<.01f)continue;float dot=Vector3.Dot(dir,delta/d);if(dot<best)continue;if(InteractionFocus120.Sight(pos,delta/d,out var obstruction,d)&&!obstruction.transform.IsChildOf(n.transform)&&obstruction.transform!=n.transform)continue;best=dot;target=n;}
- if(!target&&field&&field.isActiveAndEnabled&&field.Nearby()>=0)return target=field;
+ // Luzia works next to the chapel ribbons. Her broad conversation cone
+ // must not capture Use when Miguel is aiming at the detail on the rack.
+ if(field&&field.isActiveAndEnabled){
+  int site=field.Nearby();
+  if(site>=0&&site<4&&PhotoArchive45.VisibleSite(site,pos,6.4f,out var point)){
+   float alignment=Vector3.Dot(dir,(point-pos).normalized);
+   if(!target||alignment>Mathf.Max(.985f,best))return target=field;
+  }else if(site>=4&&!target)return target=field;
+ }
  if(!target&&cinema&&cinema.CanBoard)return target=cinema;
  return target;}
 }

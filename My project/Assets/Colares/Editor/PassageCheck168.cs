@@ -131,6 +131,7 @@ namespace Colares.EditorTools {
    if(Arg("-director174"))marker=Path.Combine(folder,Arg("-before174")?"prior174.txt":detour?"other174.txt":"normal174.txt");
    if(Arg("-living175"))marker=Path.Combine(folder,"story175.txt");
    if(Arg("-uiCampaign176"))marker=Path.Combine(folder,"story176.txt");
+   if(Arg("-beta177"))marker=Path.Combine(folder,detour?"other177.txt":Arg("-final177")?"final177.txt":"story177.txt");
    if(Arg("-legacy174"))marker=Path.Combine(folder,"prior174.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
@@ -142,7 +143,8 @@ namespace Colares.EditorTools {
     Directory.CreateDirectory(Campaign163.Root);
     string source=Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N");
     string target=Campaign163.FileFor(0);
-    File.Copy(Path.Combine(folder,source,Path.GetFileName(target)+".bak"),target+".bak");
+    string previous=Arg("-final177")?"penultimo177.json":Path.GetFileName(target)+".bak";
+    File.Copy(Path.Combine(folder,source,previous),target+".bak");
     using(var corrupt=new FileStream(target,FileMode.CreateNew,FileAccess.Write))corrupt.WriteByte(123);
    }
    Campaign163.Scan();Lex.Select(0,true);
@@ -224,6 +226,42 @@ namespace Colares.EditorTools {
     Assert(!film.Playing&&!StoryEvents1211.Active,"Não repetir após o fim");
     if(Arg("-horror173")){
      var visit=CheckVisit173();while(visit.MoveNext())yield return visit.Current;
+    }
+    if(Arg("-profile177")){
+     // Revisit the two troublesome angles from the campaign using a copy
+     // of the record. Never mutate the slot or write a new checkpoint.
+     var copy=JsonUtility.FromJson<Campaign163.Record>(JsonUtility.ToJson(Campaign163.Slot(0)));
+     var restore=typeof(FoundationPlayer).GetMethod("RestoreLocation",Hidden);
+     var meshes=Object.FindObjectsByType<MeshRenderer>();
+     foreach(var site in new[]{(7,new Vector3(-13.55f,.84f,-62.07f)),(1,new Vector3(-45.78f,.99f,-12.98f))}){
+      var at=site.Item2;
+      copy.position=at;
+      var aim=Quaternion.LookRotation(inv.Item(site.Item1).position-(at+Vector3.up*1.65f)).eulerAngles;
+      copy.yaw=aim.y;copy.pitch=Mathf.DeltaAngle(0,aim.x);
+      Assert((bool)restore.Invoke(visitor,new object[]{copy}),"Reposicionar "+site.Item1);
+      yield return 16;Frame("retomada-"+site.Item1);yield return 5;
+      var ray=new Ray(eye.transform.position,eye.transform.forward);
+      Debug.Log($"RC177 teste visual {site.Item1} pé={visitor.transform.position} olho={ray.origin} livre={motor.isGrounded}");
+      foreach(var r in meshes.Where(m=>m&&m.enabled&&!m.forceRenderingOff&&m.bounds.size.magnitude<12&&
+       m.bounds.IntersectRay(ray,out var d)&&d<1.4f).OrderBy(m=>m.bounds.SqrDistance(ray.origin)).Take(8))
+       Debug.Log($"RC177 volume {site.Item1} {r.transform.parent?.name}/{r.name} centro={r.bounds.center} tam={r.bounds.size}");
+      if(site.Item1==7){
+       var shelf=GameObject.Find("Village homes/Casa 0/RC06 Interior/Louceiro155-0");
+       Assert(shelf&&shelf.GetComponent<BoxCollider>(),"Colisão do louceiro");
+       float gap=Vector3.Distance(ray.origin,shelf.GetComponent<BoxCollider>().ClosestPoint(ray.origin));
+       Verify(gap>.15f&&Vector3.Distance(at,visitor.transform.position)<1.6f,"Retomar fora do louceiro");
+       Debug.Log($"RC177 distância do olho ao louceiro {gap:F2} m");
+      }
+      var initial=visitor.transform.position;
+      for(int d=0;d<4&&Vector3.Distance(visitor.transform.position,initial)<.28f;d++){
+       KeyPress(new[]{K.S,K.D,K.A,K.W}[d]);yield return 12;KeyPress();yield return 7;
+      }
+      float distance=Vector3.Distance(visitor.transform.position,initial);
+      Verify(distance>.28f&&distance<2.9f&&motor.isGrounded,"Sair da retomada "+site.Item1);
+      Debug.Log($"RC177 saída {site.Item1} m={distance:F2}");
+     }
+     Assert((bool)restore.Invoke(visitor,new object[]{Campaign163.Slot(0)}),"Restaurar depois da sondagem");
+     yield return 30;
     }
     if(DirectorRun&&Arg("-fullhd174")){
      // Run in the disposable editor profile after the save checks. As in
@@ -361,15 +399,36 @@ namespace Colares.EditorTools {
       Assert(item>=0&&!inv.Has(item)&&(detour||item==route174[pair*2+side]),"Rota "+pair+"/"+side);
       Debug.Log($"RC174 destino={inv.Destination()} coleta={item} orientação={Lex.Show(inv.NextStep())}");
      }
+     // Keep a byte-for-byte copy of the real on-disk penultimate checkpoint.
+     // The end credits and subsequent loads may legitimately rotate .bak again.
+     if(Arg("-final177")&&pair==7&&side==1){
+      for(int wait=0;wait<240&&Campaign163.Pending;wait++)yield return 2;
+      var current=Campaign163.Slot(0);
+      Assert(!Campaign163.Pending&&current!=null&&current.evidence.Length==15&&
+       Campaign163.GetInt("Colares.Answers168")==255,"Ponto anterior à última folha");
+      File.Copy(Campaign163.FileFor(0),Path.Combine(Campaign163.Root,"penultimo177.json"));
+      Debug.Log("RC177 penúltimo checkpoint 15/16 preservado para recuperação");
+     }
      var paper=inv.Item(item);int attempts=0;
      for(int angle=0;angle<48&&!inv.Has(item);angle++){
       var at=paper.position+Quaternion.Euler(0,30*angle,0)*Vector3.forward*(angle<12?1.12f:angle<24?1.64f:angle<36?.78f:2.14f);
       motor.enabled=false;
       if(!Physics.Raycast(at+Vector3.up*.2f,Vector3.down,out var hit,3.3f,~0,QueryTriggerInteraction.Ignore))continue;
       if(hit.point.y>paper.position.y-.035f||hit.normal.y<.75f)continue;
+      // Just like the document sweep, never aim from inside furniture.
+      if(Arg("-beta177")&&Physics.CheckCapsule(hit.point+Vector3.up*.32f,hit.point+Vector3.up*1.41f,
+       .29f,~0,QueryTriggerInteraction.Ignore))continue;
       Pose(hit.point,paper.position);yield return 6;
       attempts++;
-      if(InteractionFocus120.Target()!=inv||inv.Aim(eye)!=item)continue;
+      if(InteractionFocus120.Target()!=inv||inv.Aim(eye)!=item){
+       if(Arg("-beta177")){
+        Vector3 to=paper.position-eye.transform.position;
+        var obstruction=Physics.RaycastAll(eye.transform.position,to.normalized,to.magnitude,~0,QueryTriggerInteraction.Ignore)
+         .Where(h=>!h.collider.GetComponentInParent<FoundationPlayer>()).OrderBy(h=>h.distance).FirstOrDefault();
+        Debug.Log($"RC177 aproximação {item} em {eye.transform.position} foco={InteractionFocus120.Target()?.name} obstáculo={obstruction.transform?.name} distância={obstruction.distance:F2}/{to.magnitude:F2}");
+       }
+       continue;
+      }
       if(item==0){
        var room=Measure("quarto");while(room.MoveNext())yield return room.Current;
       }
@@ -417,6 +476,24 @@ namespace Colares.EditorTools {
     var slot=Campaign163.Slot(0);
     Debug.Log($"RC168 passagem {pair+1} acervo={inv.Total} salvo={slot?.evidence.Length} filme={slot?.nextFilm} pendente={Campaign163.Pending} ponto={visitor.transform.position}");
     Assert(!Campaign163.Pending&&slot!=null&&Campaign163.EvidenceMask(slot)==mask&&slot.nextFilm==pair+2&&slot.completed==(pair==7),"Checkpoint "+pair);
+    if(Arg("-beta177")){
+     // Go through the disk scan, not the already populated in-memory record.
+     int destination=inv.Destination(),notes=StoryEvents1211.Recorded;
+     int photographs=Campaign163.Photos().Count(),last=inv.Latest;
+     int reply=Campaign163.GetInt("Colares.Hull174");
+     Campaign163.Scan();
+     typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+     menu.SendMessage("Load");yield return 21;
+     var restored=Campaign163.Slot(0);
+     Assert(Campaign163.Active==0&&restored!=null&&!Campaign163.Recovered(0)&&
+      restored.utc==slot.utc&&Campaign163.EvidenceMask(restored)==mask,"Reler arquivo "+pair);
+     Assert(visitor.enabled&&motor.enabled&&!film.Playing&&Read<int>(film,"next")==pair+2&&
+      inv.Total==slot.evidence.Length&&inv.Latest==last&&inv.Destination()==destination,"Retomar campanha "+pair);
+     Assert(Campaign163.Photos().Count()==photographs&&StoryEvents1211.Recorded==notes&&
+      Campaign163.GetInt("Colares.Hull174")==reply&&!StoryEvents1211.Active,"Repetição de evento "+pair);
+     Debug.Log($"RC177 disco {pair+1} acervo={inv.Total} destino={destination} fotos={photographs} notas={notes} próximoFilme={pair+2}");
+     Frame("restaurado-"+(pair+1));yield return 4;
+    }
     if(pair==1){
      Pose(new(0,.11f,-75),new(0,1.52f,-66));yield return 12;Frame("escuro");yield return 4;
      var night=Measure("noite");while(night.MoveNext())yield return night.Current;

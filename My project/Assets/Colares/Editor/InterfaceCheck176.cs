@@ -9,6 +9,56 @@ using K=UnityEngine.InputSystem.Key;
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   static string InterfaceFolder=>"QA/Screenshots/Remastered/"+(Arg("-scout176")?"Scout/":Arg("-old176")?"Before/":Arg("-draft176")?"Draft/":Arg("-proof176")?"Proof/":"After/");
+  // Work on the real draft in the isolated profile. Read every edited field
+  // before discarding, so a visible but unbound control fails the test.
+  static IEnumerator Options177(Menu16 menu){
+   var method=typeof(Menu16).GetMethod("Adjust",Hidden);
+   object Value(string field){
+    if(field.StartsWith("mix"))return Read<float[]>(menu,"mix")[int.Parse(field.Substring(3))];
+    if(field.StartsWith("draft.")){
+     var v=Read<object>(menu,"draft");return v.GetType().GetField(field.Substring(6)).GetValue(v);
+    }
+    return Read<object>(menu,field);
+   }
+   string[][] fields={
+    new[]{"","","","fps","sync","quality","filter","strength","worldScale","grain","snap","draft.fov","draft.brightness","draft.shadows","draft.distance","draft.warp"},
+    new[]{"mix0","mix1","mix2","mix3","mix4","mix5","mix6","soft"},
+    new[]{"sensitivity","motion","","padSpeed","invertPad","draft.invert"},
+    new[]{"free","scale","hints","lesson","lesson","assist"},
+    new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals"}
+   };
+   int count=0;
+   for(int group=0;group<fields.Length;group++){
+    menu.SendMessage("SwitchTab",group);
+    for(int row=0;row<fields[group].Length;row++){
+     var key=fields[group][row];if(key.Length==0)continue;
+     if(key=="quality"&&QualitySettings.names.Length<2){
+      Debug.Log("RC177 qualidade limitada ao perfil único");continue;
+     }
+     var before=Value(key);
+     method.Invoke(menu,new object[]{row,1,.31f});
+     if(before.Equals(Value(key)))method.Invoke(menu,new object[]{row,-1,.79f});
+     Assert(!before.Equals(Value(key)),"Ajuste sem efeito no rascunho "+key);
+     count++;
+    }
+    yield return 3;
+    menu.SendMessage("ReadOptions",false);
+   }
+   menu.SendMessage("SwitchTab",5);
+   for(int i=0;i<Lex.Codes.Length;i++){
+    method.Invoke(menu,new object[]{i,1,-1f});yield return 2;
+    Assert(Lex.Language==i,"Troca de idioma "+i);
+   }
+   Lex.Select(0);
+   menu.SendMessage("SwitchTab",0);
+   yield return K.UpArrow;yield return 2;yield return K.Enter;yield return 5;
+   Assert(Mathf.Abs(Read<float>(menu,"grain")-.15f)<.001f&&Read<bool>(menu,"assist")&&
+    !Read<bool>(menu,"soft")&&Read<int>(menu,"filter")==0,"Restaurar padrões");
+   yield return K.Escape;yield return 5;
+   Assert(Read<int>(menu,"page")==1&&Lex.Language==0,"Descartar sem gravar");
+   Debug.Log($"RC177 opções {count} ajustes no rascunho, dez idiomas, padrões e cancelamento");
+   yield return K.Enter;yield return 8;
+  }
   static IEnumerator Interface176(Menu16 menu){
    Assert(ControlsSession&&Application.productName=="ControlsQA159","Perfil isolado");
    Campaign163.TestRoot=Path.GetFullPath("QA/SlotTests/"+System.Guid.NewGuid().ToString("N"));
@@ -65,6 +115,9 @@ namespace Colares.EditorTools {
     PanelSize(menu,res.x,res.y,"config-");yield return 2;
    }
    if(!Arg("-old176")){
+    if(Arg("-beta177")){
+     var options=Options177(menu);while(options.MoveNext())yield return options.Current;
+    }
     menu.SendMessage("VideoLeaf",1);yield return 6;Frame("video-2");yield return 5;
     var slider=Read<System.Collections.Generic.List<(Rect,int,int)>>(menu,"targets").Single(x=>x.Item2==9&&x.Item3==2).Item1;
     var pos=new Vector2(slider.x+slider.width*.72f,slider.center.y)*Read<float>(menu,"unit");

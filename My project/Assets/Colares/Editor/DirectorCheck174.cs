@@ -6,29 +6,28 @@ namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   // Real input for the optional interview. Check the return to the normal
   // question list as well as the separately persisted choice.
+  // The typewriter uses unscaled time. Frame counts vary with Game View FPS.
+  // Wait for its maximum reveal time, then send one Use on the completed line.
+  static IEnumerator FinishLine177(VillageDialogue10 talk){
+   float start=Read<float>(talk,"lineAt");
+   for(int frame=0;frame<1200&&Time.unscaledTime-start<1.68f;frame++)yield return 1;
+   Assert(VillageDialogue10.Speaking&&!Read<bool>(talk,"choosing")&&Read<float>(talk,"lineAt")==start,
+    "Manter a mesma fala até o fim da impressão");
+   yield return K.E;yield return 7;
+  }
   static IEnumerator Reply174(int choice){
    var talk=Object.FindAnyObjectByType<VillageDialogue10>();
-   yield return 52;
-   yield return K.E;yield return 7;
+   var greeting=FinishLine177(talk);while(greeting.MoveNext())yield return greeting.Current;
    Assert(Read<bool>(talk,"askingHull"),"Pergunta do barqueiro");
    if(choice==2){yield return K.DownArrow;yield return 4;}
    Frame("pergunta");yield return 5;yield return K.E;
-   if(Arg("-living175")){
-    var voice=System.Array.Find(Object.FindObjectsByType<AudioSource>(),x=>x.name=="Respiração");
-    float peak=0;float[] data=new float[512];string heard="";
-    for(int f=0;f<24;f++){
-     if(voice&&voice.isPlaying&&voice.clip&&(voice.clip.name=="Assent"||voice.clip.name=="Hesitation")){
-      heard=voice.clip.name;voice.GetOutputData(data,0);
-      foreach(float sample in data)peak=Mathf.Max(peak,Mathf.Abs(sample));
-     }
-     yield return 1;
-    }
-    Debug.Log($"RC175 resposta de Bento {heard} pico={peak:F6}");
-   }else yield return 24;
+   var check=QuietInterview177(24);while(check.MoveNext())yield return check.Current;
+   Debug.Log("RC177 resposta escrita de Bento");
    int picked=Campaign163.GetInt("Colares.Hull174");
    Debug.Log($"RC174 resposta Bento={picked} jogador={visitor.enabled} hora={Time.time:F2}");
    Assert(picked==choice&&!Read<bool>(talk,"choosing"),"Opção de resposta");
-   Frame("lembranca");yield return 52;yield return K.E;yield return 6;
+   Frame("lembranca");yield return 5;
+   var line=FinishLine177(talk);while(line.MoveNext())yield return line.Current;
    Assert(Read<bool>(talk,"choosing")&&!Read<bool>(talk,"askingHull"),"Voltar aos assuntos");
   }
   static IEnumerator SecondBank174(){
@@ -45,8 +44,9 @@ namespace Colares.EditorTools {
    }
    Assert(InteractionFocus120.Target()==actor,"Foco em Dona Celina");
    yield return K.E;yield return 7;
-   Assert(VillageDialogue10.Speaking==actor,"Conversa com Celina");yield return 52;
-   yield return K.E;yield return 7;
+   Assert(VillageDialogue10.Speaking==actor,"Conversa com Celina");
+   var greeting=FinishLine177(talk);while(greeting.MoveNext())yield return greeting.Current;
+   Assert(Read<bool>(talk,"choosing"),"Lista de assuntos de Celina");
    int bank=Read<int>(talk,"bankIndex");
    Assert(bank>=3,"Assunto adicional");
    for(int i=0;i<14&&Read<int>(talk,"choice")!=bank;i++){yield return K.DownArrow;yield return 3;}

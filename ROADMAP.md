@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC177.0 — Preparação para a Beta
+
+Preservar os testes das 33 leituras, dos quatro alvos fotográficos e dos oito checkpoints como regressão. Antes de empacotar a próxima Beta, revisar os piores tempos de quadro no PC alvo e a navegação em uma sessão longa. A RC177.0 não inclui executável.
+
 ## RC176.0 — Experiência de investigação
 
 Validar em hardware de jogo os modos físicos de vídeo e a leitura à distância com controle. Acompanhar a localização de títulos longos e conferir os limites do desenho do mapa em rotas alternativas.

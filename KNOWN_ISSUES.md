@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC177.0 — Cobertura e desempenho
+
+Os trajetos curtos do Editor ficaram acima de 60 FPS em média com a câmera PSX. Houve quadros isolados de até 209,17 ms. Medir a curva a oeste e o cais à noite por mais tempo. O canal das copas apresentou sinal muito baixo no ramal. Permanecem avisos CS0618 e CS0219. A revisão não cobre todas as combinações de opções físicas, traduções ou uma partida contínua sem reposicionamento.
+
 ## RC176.0 — Limites de validação da interface
 
 As cinco resoluções são renderizações do Canvas no Editor. A troca física do monitor exige validação em outra etapa. A consulta de capítulos é retrospectiva e só exibe capítulos alcançados. Slots antigos, recuperados ou sem imagem válida podem exibir apenas texto. Ver [RC1760](My%20project/QA/RC1760.md).

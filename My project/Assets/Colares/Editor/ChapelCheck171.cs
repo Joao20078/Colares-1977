@@ -35,7 +35,14 @@ namespace Colares.EditorTools {
     if(Dimension("width")==1920&&Dimension("height")==1080){hd=i;break;}
    }
    if(hd<0){Debug.Log("RC171 sem configuração existente de 1920x1080");yield break;}
+   var originalQuality=QualitySettings.GetQualityLevel();
    try{
+    if(Arg("-profile177")){
+     int pc=Array.IndexOf(QualitySettings.names,"PC");
+     Assert(pc>=0,"Qualidade PC");
+     QualitySettings.SetQualityLevel(pc,true);
+     Debug.Log($"RC177 qualidade inicial={QualitySettings.names[originalQuality]} medida={QualitySettings.names[QualitySettings.GetQualityLevel()]}");
+    }
     index.SetValue(view,hd);
     yield return 36;
     Debug.Log($"RC171 medição {Screen.width}x{Screen.height} com câmera {eye.pixelWidth}x{eye.pixelHeight}");
@@ -52,8 +59,15 @@ namespace Colares.EditorTools {
      Position(new(from.x,.16f,from.y),testPath==null?new(1,1.34f,218):new(from.x,1.59f,from.y+12));
      motor.enabled=true;motor.Move(Vector3.down*.24f);
      yield return 30;
+     if(Arg("-profile177")){
+      Frame(dark?"1080-chuva":"1080-dia");
+      yield return 18;
+     }
      Time.captureDeltaTime=0;
      var timings=new List<double>(2500);
+     var slow=new List<(int frame,double ms,Vector3 where,int collections)>(64);
+     int previousGC=GC.CollectionCount(0);
+     int collections=previousGC;
      int waypoint=start+1;
      var watch=System.Diagnostics.Stopwatch.StartNew();
      double last=0;int first=Time.frameCount;
@@ -68,10 +82,21 @@ namespace Colares.EditorTools {
       if(dark)day.SetValue(sky,.016f);
       yield return 0;
       double stamp=watch.Elapsed.TotalMilliseconds;
+      int gc=GC.CollectionCount(0);
+      if(stamp-last>=25)slow.Add((Time.frameCount-first,stamp-last,foot,gc-previousGC));
+      previousGC=gc;
       timings.Add(stamp-last);last=stamp;
      }
      motor.enabled=false;
      timings.Sort();
+     if(Arg("-profile177")){
+      Debug.Log($"RC177 duração noite={dark} acima25ms={slow.Count} coletas={previousGC-collections}");
+      // Do not log within the timed loop. A slow frame can coincide with a GC
+      // without proving that the collector caused it.
+      foreach(var sample in slow.OrderByDescending(x=>x.ms).Take(8))
+       Debug.Log(FormattableString.Invariant($"RC177 quadro {sample.frame} ms={sample.ms:F2} noite={dark} pos={sample.where} gc={sample.collections}"));
+     }
+     if(Arg("-beta177"))Debug.Log($"RC177 recursos noite={dark} alocadoMiB={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} monoMiB={UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong()/1048576} texturasMiB={Texture.currentTextureMemory/1048576}");
      int count=timings.Count;
      Verify(waypoint==end&&count>=120,"Travessia a 1080p "+(dark?"chuva noturna":"dia"));
      if(count>0)Debug.Log(FormattableString.Invariant($"RC171 FullHD noite={dark} frames={Time.frameCount-first} t={last/1000:F2}s FPS={1000*(Time.frameCount-first)/last:F2} mediana={timings[count/2]:F2} p95={timings[(int)(count*.95f)]:F2} p99={timings[(int)(count*.99f)]:F2} máx={timings[count-1]:F2} ms acima16.67={timings.Count(t=>t>16.667)}"));
@@ -79,6 +104,7 @@ namespace Colares.EditorTools {
    }finally{
     Time.captureDeltaTime=1f/30;
     index.SetValue(view,original);
+    if(Arg("-profile177"))QualitySettings.SetQualityLevel(originalQuality,true);
    }
   }
   static IEnumerator Chapel171(Menu16 menu){

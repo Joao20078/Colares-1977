@@ -28,6 +28,17 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  Vector3 focus;
  enum Exposure { None, Far, Adjust, Ready }
  Exposure framing;
+ // Use the same physical detail for the field note and the matching photograph.
+ internal static bool VisibleSite(int i,Vector3 origin,float range,out Vector3 at){
+  at=default;
+  if((uint)i>=sites.Length||!sites[i]||!sites[i].gameObject.activeInHierarchy)return false;
+  at=sites[i].TransformPoint(anchors[i]);
+  var delta=at-origin;
+  float distance=delta.magnitude;
+  return distance<=range&&distance>.025f&&
+    (!InteractionFocus120.Sight(origin,delta/distance,out var block,distance-.025f)||
+     block.collider.transform.IsChildOf(sites[i]));
+ }
  void Meter(){
   subject=-1;framing=Exposure.None;
   if(!view||!view.isActiveAndEnabled||Time.timeScale<=0||Campaign163.Active<0||
@@ -36,12 +47,8 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   if(open==0)return;
   var origin=view.transform.position;
   for(int i=0;i<sites.Length;i++){
-   if((open&(1<<i))==0||!sites[i]||!sites[i].gameObject.activeInHierarchy)continue;
-   var at=sites[i].TransformPoint(anchors[i]);var delta=at-origin;
-   float distance=delta.magnitude;
-   if(distance>16||distance<.001f)continue;
-   if(InteractionFocus120.Sight(origin,delta/distance,out var block,distance-.025f)&&
-      !block.collider.transform.IsChildOf(sites[i]))continue;
+   if((open&(1<<i))==0||!VisibleSite(i,origin,16,out var at))continue;
+   float distance=Vector3.Distance(at,origin);
    var point=view.WorldToViewportPoint(at);
    subject=i;focus=point;
    bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.16f&&Mathf.Abs(point.y-.5f)<=.14f;

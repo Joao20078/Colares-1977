@@ -124,6 +124,19 @@ namespace Colares {
   internal void Fit(Transform room,Transform station,Investigation11 papers){
    if(!room.parent.name.StartsWith("Casa ")||!int.TryParse(room.parent.name.Substring(5),out int id)||
       id<0||id>=homes.Length||room.Find("Enxoval da casa"))return;
+   // The high shelf is separate from the interactive cabinet. At eye level
+   // the player could stand inside the doors and save a blocked view.
+   var shelf=room.Find("Louceiro155-"+id);
+   if(shelf&&!shelf.GetComponent<Collider>()){
+    // Local envelope of World155, including the two turned handles.
+    var bounds=new Bounds(new(3.078f,1.568f,1.016f),new(.47f,.92f,1.52f));
+    if(shelf.TryGetComponent<MeshRenderer>(out var model)&&!model.isPartOfStaticBatch&&
+       shelf.TryGetComponent<MeshFilter>(out var filter)&&filter.sharedMesh)
+     bounds=filter.sharedMesh.bounds;
+    var guard=shelf.gameObject.AddComponent<BoxCollider>();
+    guard.center=bounds.center;
+    guard.size=bounds.size;
+   }
    int kind=homes[id];
    var baseUnit=station.Find("Cabinet base");
    var leaf=station.Find("Cabinet hinge/Cabinet door");

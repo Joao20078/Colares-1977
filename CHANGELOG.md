@@ -1,5 +1,9 @@
 # Changelog
 
+## RC177.0 — Revisão para a Beta
+
+Conversas escritas sem vocalizações sintéticas, mantendo gestos e expressões. Objetivos mais específicos para seis pistas. A mira diferencia o suporte de fitas da conversa com Luzia. O louceiro ganhou colisão para evitar retomadas com a câmera por dentro das portas. Revistos os intervalos do diretor, a mixagem de chuva, passos e música, a atualização das folhas, a iluminação distante e os controles sem alternativas. Novos testes integrados às rotinas do Editor.
+
 ## RC176.0 — UI & UX Remastered
 
 Redesenho das telas de título, opções, pausa, carregamento, partidas, diálogos e visor. Arte original do letreiro, couro, papel, clipe e cartografia. O caderno agrupa evidências pelo capítulo e oferece leitura ampliada. A carta acompanha posição, rumo e objetivo. Vinte e quatro novas chaves em dez idiomas. O arquivo de imagem opcional de cada slot é independente do JSON.

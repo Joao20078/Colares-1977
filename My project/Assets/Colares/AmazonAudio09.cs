@@ -144,7 +144,9 @@ public sealed class AmazonAudio09 : MonoBehaviour {
    MaterialUnderfoot.Grass=>.85f,MaterialUnderfoot.Mud=>1.05f,
    MaterialUnderfoot.Wet=>.94f,_=>1
   };
-  float gain=master*Mathf.Lerp(.49f,.68f,pace)*weight*(.957f+.074f*(float)tread.NextDouble());
+  // Compensate for the extra wet contact layer and leave space under thunder.
+  float gain=master*Mathf.Lerp(.49f,.63f,pace)*weight*(.957f+.074f*(float)tread.NextDouble());
+  gain*=Mathf.Lerp(1,.92f,wetBlend);
   feet.pitch+=side*.012f-(floor==MaterialUnderfoot.Mud?.046f:0);
   feet.PlayOneShot(soles[id],gain);
   AudioClip under=floor==MaterialUnderfoot.Timber?(shelter>.5f&&interiorStep?interiorStep:woodStep):
@@ -191,8 +193,8 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
   shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
   tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.9f,.36f,shelter)*(1-tension*.85f)*Phenomena12.Wildlife;water.volume=master*Mathf.Lerp(.88f,.32f,shelter);
-  float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);wetBlend=Mathf.MoveTowards(wetBlend,wet,Time.deltaTime*.5f);wet=wetBlend;weather.volume=master*wet*Mathf.Lerp(.5f,.23f,shelter);
-  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.65f;
+  float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);wetBlend=Mathf.MoveTowards(wetBlend,wet,Time.deltaTime*.5f);wet=wetBlend;weather.volume=master*wet*Mathf.Lerp(.44f,.19f,shelter)*(1-.32f*tension);
+  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.54f*(1-.28f*tension);
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
   // Rain takes on a low wooden resonance under the pier shelter and a

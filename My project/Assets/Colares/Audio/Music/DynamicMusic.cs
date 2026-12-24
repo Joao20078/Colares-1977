@@ -218,11 +218,13 @@ namespace Colares
         // Two independent envelopes allow a reversal without restarting the audible clip.
         void Mix(Track target, bool talking, bool paused, bool important, float dt)
         {
-            float attenuation = paused ? 0 : talking ? .19f : important ? .45f : 1;
+            // Leave a bed under written testimony. Ease back out of a quiet beat
+            // without competing with rain or the short positional cues.
+            float attenuation = paused ? 0 : talking ? .36f : important ? .39f : 1;
             if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
             if (!paused && film && film.Playing) attenuation *= film.ScoreRoom;
-            duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 3.2f : .65f));
+            duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 2.5f : .47f));
             if (paused && duck <= 0)
             {
                 if (!suspended)

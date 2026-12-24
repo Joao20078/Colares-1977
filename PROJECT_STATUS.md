@@ -1,5 +1,11 @@
 # Estado
 
+## RC177.0 — Revisão para a Beta
+
+No Unity 6000.6.11f1, a rota orientada passou por oito capítulos e epílogo com leitura do checkpoint após cada transição. A recuperação do arquivo truncado retomou na 15ª pista e permitiu concluir a campanha. Há picos de tempo de quadro a investigar. Sem build ou publicação.
+
+[Relatório e capturas de Play Mode](My%20project/QA/RC1770.md) · [Comparação do louceiro](My%20project/QA/Screenshots/Beta177/Comparison/16-louceiro.png)
+
 ## RC176.0 — UI & UX Remastered
 
 O título abre sobre o cais. A pausa dá acesso ao caderno e à carta ilustrada. Os slots mostram capítulos alcançados e, quando há imagem compatível, uma miniatura da partida. Ver [relatório e comparações](My%20project/QA/RC1760.md).

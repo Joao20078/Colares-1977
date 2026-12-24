@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC177.0 — Próxima verificação
+
+Usar o Profiler na curva oeste próxima de X −33 e Z 103 e no cais com a lanterna. Confrontar o tempo de CPU e GPU em uma sessão longa. Fazer uma partida humana seguida, ouvir a chuva e as copas em fones e caixas e verificar os modos reais de tela e os idiomas com textos longos. Manter o teste de recuperação em perfil isolado.
+
 ## RC176.0 — Próxima verificação
 
 Repetir a revisão dos documentos opcionais e da tipografia em telas pequenas, com escalas de acessibilidade altas. Conferir janelas exclusivas, restauração do vídeo, HDR e controles físicos em laboratório. Usar [as comparações da RC176.0](My%20project/QA/RC1760.md) como referência.

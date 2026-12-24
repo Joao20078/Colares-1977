@@ -140,6 +140,7 @@ namespace Colares
         }
         public void ResetSession(bool clear){
             Cancel();tension=0;previous=-1;wait=44;wasDark=false;
+            nextProbe=Time.time+6;
             for(int i=0;i<last.Length;i++)last[i]=-999;
             if(clear){Campaign163.DeleteKey(Key);Campaign163.DeleteKey(SecondPage);}
             extra=Campaign163.GetInt(SecondPage);
@@ -238,7 +239,10 @@ namespace Colares
                 if(elapsed>=Catalog[id].seconds){
                     SaveSighting();
                     previous=id;last[id]=Time.time;Cancel();Phenomena12.Rest(22);
-                    wait=UnityEngine.Random.Range(54f,102f)-tension*25;tension*=.39f;return;
+                    // Preserve a quiet interval after the stronger events, including at night.
+                    float witnessed=Catalog[previous].seconds;
+                    wait=UnityEngine.Random.Range(47f,83f)+Mathf.Min(18,witnessed*1.3f)-tension*17;
+                    tension*=.39f;return;
                 }
                 Paint(elapsed/Catalog[id].seconds);
                 if(id>=32){
@@ -253,7 +257,10 @@ namespace Colares
             }
             if(Time.time<Phenomena12.RestUntil)return;
             float dark=weather?1-weather.Daylight:0;
-            if(!wasDark&&dark>=.8f)wait=Mathf.Min(wait,UnityEngine.Random.Range(14f,24f));
+            // Crossing the threshold repeatedly during a storm must not erase the
+            // recovery interval of a just-completed or interrupted encounter.
+            if(!wasDark&&dark>=.8f&&previous<0&&wait>24)
+                wait=Mathf.Min(wait,UnityEngine.Random.Range(18f,28f));
             wasDark=dark>=.8f;
             float rain=weather?weather.intensity:0;
             int total=evidence.Total;
