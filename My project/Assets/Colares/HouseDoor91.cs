@@ -35,7 +35,11 @@ public sealed class HouseDoor91:MonoBehaviour {
  }
 
  bool Obstructed(float next){
-  if(!panel) return false;
+
+#if UNITY_EDITOR
+   using var probeArc=new Unity.Profiling.ProfilerMarker("Door179.Arc").Auto();
+#endif
+   if(!panel) return false;
   // Start a little inside the timber so touching the sill does not jam it.
   Vector3 half=Vector3.Scale(panel.size,panel.transform.lossyScale)*.5f;
   half=new Vector3(Mathf.Max(.01f,Mathf.Abs(half.x)-.045f),
@@ -55,6 +59,10 @@ public sealed class HouseDoor91:MonoBehaviour {
   if(Time.timeScale<=0)return;
 
   if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
+
+#if UNITY_EDITOR
+   using var probeUse=new Unity.Profiling.ProfilerMarker("Door179.Use").Auto();
+#endif
    open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
    AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.247f,true,(open?.84f:.96f)+.064f*Mathf.Sin(transform.position.z));

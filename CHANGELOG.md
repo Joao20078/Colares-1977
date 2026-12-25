@@ -1,5 +1,9 @@
 # Changelog
 
+## RC179 — Narrative & Gameplay Director
+
+Miguel pode confrontar o negativo do cais com a fotografia antiga e retornar aos moradores. As respostas ficam no caderno por slot. A escuta do quarto continua disponível com os dois papéis. Conversas preservam o ambiente e a faixa. A gravação automática de JSON e miniatura sai do quadro da porta nas configurações testadas. Foram incluídas 22 chaves em dez idiomas.
+
 ## Beta 0.9.1 — RC178.0 r2
 
 Retirado o rótulo laranja da abertura. Mantidos o aviso de ficção, as legendas e o comando de pular. A versão de teste para jogadores exclui o painel de diagnóstico e o benchmark. A captura noturna no Editor voltou a conferir o controlador ativo, o chão e a lanterna. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)

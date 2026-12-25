@@ -1,5 +1,9 @@
 # Estado
 
+## RC179 — Narrative & Gameplay Director
+
+RC179 reúne fotografia de campo, seis pedidos de moradores, objetivos no alto, um intervalo no primeiro quarto e salvamentos automáticos em segundo plano. O Play Mode concluiu duas campanhas guiadas pela segunda manchete, com 16 documentos, oito verificações de campo e seis respostas recuperadas do disco. Sem nova build. [Relatório técnico e capturas](My%20project/QA/Narrative179.md).
+
 ## Beta 0.9.1 — RC178.0 r2
 
 Beta para testes da campanha em Windows x64. O Play Mode concluiu a rota guiada dos oito capítulos e do epílogo e releu oito checkpoints. O primeiro executável chegou ao cais. A r2 abriu o menu e reconheceu a partida. A campanha completa no Windows segue pendente. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)

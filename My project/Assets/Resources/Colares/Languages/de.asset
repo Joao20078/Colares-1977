@@ -4278,6 +4278,94 @@ MonoBehaviour:
     m_Localized: "Weststeg \u2022 erste Fischkiste bei den Seilen von Seu Bento"
     m_Metadata:
       m_Items: []
+  - m_Id: 1066
+    m_Localized: Verlass das Zimmer und geh zum Weststeg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1067
+    m_Localized: Kann ich helfen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068
+    m_Localized: "Was sollte ich pr\xFCfen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1069
+    m_Localized: "Erz\xE4hlen, was ich herausfand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1070
+    m_Localized: Und wie ging es weiter?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071
+    m_Localized: "Die Zeitung will eine Ursache. Ich versprach, erst zu h\xF6ren, was jede Familie zu verlieren hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072
+    m_Localized: "Mein Junge will nicht mehr fischen. Gehen Sie mit mir \xFCber den Steg. Lesen Sie meinen Zettel an der Kiste. Sind das seine Schritte?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073
+    m_Localized: "Wir standen still und das Brett klopfte. Ich zeige es ihm bei Tag. Sein Fu\xDF war es nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1074
+    m_Localized: "Meine Tochter schlief in Ihrem Zimmer. H\xF6ren Sie hin und lesen Sie den Zettel auf der Kommode. H\xF6rte sie auch zwei Schl\xE4ge?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1075
+    m_Localized: "Zweimal also. Unser Zeichen zum \xD6ffnen. In jener Nacht war ich bei ihr drinnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1076
+    m_Localized: "Die Reparatur geht von meinem Lohn ab. Wechseln Sie den Sender und pr\xFCfen Sie das Protokoll. Wandert der Pfeifton mit?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1077
+    m_Localized: "Zwei Sender, das kann ich dem Chef zeigen. Auch im Kanu h\xF6rte ich es im Kofferradio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078
+    m_Localized: "Ich h\xE4tte die Kapelle aus Angst geschlossen, hei\xDFt es. Lesen Sie im Buch und zupfen Sie am Draht. H\xF6rt man die Glocke an der T\xFCr?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079
+    m_Localized: "Das Echo kam von drau\xDFen. Ich \xF6ffne zur Versammlung. Vielleicht wollte da nur jemand nicht allein sein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080
+    m_Localized: "Seit mein Bruder Schritte hinter sich h\xF6rte, meidet er den Pfad. Pr\xFCfen Sie die Markierung und halten Sie an, wenn das Licht zur\xFCckweicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081
+    m_Localized: "Morgen begleite ich ihn. Sie haben als Erster angehalten und zugeh\xF6rt. Alle anderen rieten ihm zu rennen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082
+    m_Localized: Eine Familie will die Uhrzeit streichen lassen. Fotografieren Sie das Licht am Weststeg. Vergleichen Sie die Bilder, bevor Sie eine Uhrzeit nennen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1083
+    m_Localized: "Danke f\xFCrs Pr\xFCfen. Ich notierte die Ankunft in der Ambulanz. Zwischen Licht und T\xFCr sah niemand auf die Uhr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084
+    m_Localized: Licht am Weststeg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1085
+    m_Localized: Sicht versperrt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086
+    m_Localized: "Auf gleichm\xE4\xDFiges Licht warten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1087
+    m_Localized: Rechtes Bild wechseln
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

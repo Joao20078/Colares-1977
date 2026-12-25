@@ -191,8 +191,11 @@ namespace Colares {
      }
      if(advanceLever)advanceLever.localRotation=Quaternion.Euler(0,-71*wind,0);
      if(shutterFinger)shutterFinger.localRotation=Quaternion.Euler(13*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.24f)),0,0);
-     cameraVisual.localPosition=new Vector3(.008f-.035f*low-sway.x*.25f,-.185f-.39f*low-sway.y*.3f+bob*.14f,.462f-.04f*low-shutterKick);
-     cameraVisual.localRotation=Quaternion.Euler(8-shutterKick*116+18*low,-2+sway.x*23,-1-15*low);
+     float cradle=calm*Mathf.Sin(Mathf.PI*low);
+     float frameClearance=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.78f,1,photoEquip));
+     cameraVisual.localPosition=new Vector3(.008f-.035f*low-sway.x*.25f+.044f*cradle,
+      -.158f-.089f*frameClearance-.39f*low-sway.y*.3f+bob*.14f-.016f*wind*calm,.462f-.04f*low-shutterKick-.054f*cradle);
+     cameraVisual.localRotation=Quaternion.Euler(8-shutterKick*116+18*low+6*cradle,-2+sway.x*23+8*cradle,-1-15*low-4*wind*calm);
      Fit(cameraVisual,Vector3.forward*.076f,.155f,ref cameraRoom,dt);
     }
    }

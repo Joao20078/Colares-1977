@@ -43,6 +43,7 @@ namespace Colares {
   }
 
   Investigation11 story;
+  PhotoArchive45 photos;
   AtmosphericWeather26 sky;
   FoundationPlayer reporter;
   Cinematic15 film;
@@ -54,6 +55,7 @@ namespace Colares {
   int generation;
   Lesson current;
   void Start(){
+   photos=FindAnyObjectByType<PhotoArchive45>();
    sky=FindAnyObjectByType<AtmosphericWeather26>();
    reporter=FindAnyObjectByType<FoundationPlayer>();
    film=FindAnyObjectByType<Cinematic15>();
@@ -99,7 +101,7 @@ namespace Colares {
    }
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
     Show(Lesson.Book,FieldKeys());
-   else if(Needs(Lesson.Photo)&&(story.Total>0||Phenomena12.Disturbance>.1f||!Needs(Lesson.Record)))
+   else if(Needs(Lesson.Photo)&&!story.LeavingRoom&&(practice||photos&&photos.CanTeach||Phenomena12.Disturbance>.1f))
     Show(Lesson.Photo,Label(Cmd.Camera)+Lex.Key("Arrival.13")+Label(Cmd.Shutter)+Lex.Key("Arrival.14"));
   }
   static string FieldKeys()=>Label(Cmd.Book)+"  "+Title(Cmd.Book)+"     "+Label(Cmd.Map)+"  "+Title(Cmd.Map);
@@ -124,7 +126,7 @@ namespace Colares {
    style.alignment=TextAnchor.MiddleLeft;
    float w=Mathf.Min(Screen.width*.56f,style.CalcSize(Lex.Content(hint)).x+33);
    float h=style.CalcHeight(Lex.Content(hint),w-26)+12;
-   var r=new Rect(Screen.width*.035f,Screen.height*.055f,w,h);
+   var r=new Rect(Screen.width*.035f,Screen.height*.855f-h,w,h);
    RetroPrompt143.Ink(r,new Color(.024f,.053f,.048f,.93f));
    RetroPrompt143.Ink(new Rect(r.x,r.y,3,h),new Color(.96f,.62f,.26f));
    Lex.Label(new Rect(r.x+14,r.y+5,w-26,h-10),hint,style);

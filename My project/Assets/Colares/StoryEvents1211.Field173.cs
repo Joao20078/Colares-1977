@@ -107,8 +107,14 @@ public sealed partial class StoryEvents1211 {
   if(field&&field.main&&field.main.Total>=8)field.Record(4);
  }
  // The file has to reach disk before the river sighting counts.
- internal static bool Framed=>field&&field.task==3&&field.shotReady;
- internal static void Exposed(){if(field&&field.task==3)field.Record(3);}
+ internal static bool RiverPlate=>field&&field.task==3&&!Found(3);
+ internal static bool Framed=>RiverPlate&&field.shotReady;
+ internal static string RiverHint=>field&&field.task==3?field.prompt:null;
+ internal static void Exposed(){
+  if(!RiverPlate)return;
+  Campaign163.SetInt("Colares.RiverPrint179",1);
+  field.Record(3);
+ }
  internal static void Tuned(RadioBroadcast29 radio){
   if(!field||!field.CanStart(2)||!radio||!radio.Powered)return;
   field.BeginField(2,field.player.transform.position);
@@ -128,7 +134,7 @@ public sealed partial class StoryEvents1211 {
  Vector3 lastStep;
  float stepAge;
  void Seek(int count,Vector3 p){
-  if(count>=1&&!Found(0)&&main.Item(7)&&main.Item(0)&&GroundDistance(p,main.Item(0).position)<5.4f){
+  if((main.Has(0)||main.Has(7))&&!Found(0)&&CampaignDirector174.InLodging(p,main)){
    Suggest(0);if(Tap(Cmd.Tune)){BeginField(0,p);Chime(Cue.Wood,signalAt,.48f,.86f);}
   }else if(count>=6&&!Found(3)&&p.x< -61&&p.x> -69&&Mathf.Abs(p.z+32)<2.75f){
    Suggest(3,Cmd.Camera);
@@ -181,8 +187,13 @@ public sealed partial class StoryEvents1211 {
    clock+=Time.deltaTime;Experiment(p);return task>=0;
   }
   // Give the existing one-shot paper impressions priority, also after a reload.
-  if(count%2==1&&(Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0)return false;
-  if(!camera&&InteractionFocus120.Target() is RadioInteraction29)return false;
+  if(count%2==1&&(Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0&&main.Has(main.Latest)){
+    // A deliberate attempt to listen takes precedence over the ambient echo.
+    if(count!=1||!Tap(Cmd.Tune)||Found(0)||(!main.Has(0)&&!main.Has(7))||
+       !CampaignDirector174.InLodging(p,main))return false;
+    Campaign163.SetInt(AnswerKey,Campaign163.GetInt(AnswerKey)|1);
+   }
+  if(!camera&&InteractionFocus120.Target() is RadioInteraction29 receiverInView&&receiverInView.CanTune)return false;
   if(!camera||p.x< -61)Seek(count,p);
   if(task<0&&prompt==null&&!camera&&Time.time>=checkAt&&Time.time>=restAt&&Time.time>=Phenomena12.RestUntil)
    ConsiderBeat(count,p);
@@ -216,11 +227,17 @@ public sealed partial class StoryEvents1211 {
  void Experiment(Vector3 p){
   switch(task){
    case 0:{
-    if(GroundDistance(p,startAt)>4){StopField();break;}
+    if(!CampaignDirector174.InLodging(p,main)){StopField();break;}
     float beat=clock%2.18f;
     if(beat<Time.deltaTime||beat>=.38f&&beat-Time.deltaTime<.38f)Chime(Cue.Wood,signalAt,.47f,.81f);
-    quiet=.37f;prompt=Lex.Key("Trail.listen");
-    Accumulate(Centered(signalAt,.19f),1.26f);break;
+    quiet=.28f;
+    var offset=signalAt-lens.transform.position;
+    var facing=Vector3.ProjectOnPlane(lens.transform.forward,Vector3.up);
+    var direction=Vector3.ProjectOnPlane(offset,Vector3.up);
+    float angle=Vector3.SignedAngle(facing,direction,Vector3.up);
+    bool aimed=Centered(signalAt,.21f)||direction.sqrMagnitude<.72f||Mathf.Abs(angle)<23f;
+    prompt=aimed?Lex.Key("Trail.listen"):(angle<0?"<   ":"")+Lex.Key("Trail.listen")+(angle>=0?"   >":"");
+    Accumulate(aimed,1.15f);break;
    }
    case 1:{
     if(!guide||GroundDistance(p,guide.transform.position)>10){StopField();break;}
@@ -242,14 +259,16 @@ public sealed partial class StoryEvents1211 {
     if(!PhotoArchive45.UsingCamera||p.x> -60.3f||Mathf.Abs(p.z+32)>3.1f){StopField();break;}
     float a=clock*.58f;
     signalAt=new(-80+1.6f*Mathf.Sin(a),2.85f+1.7f*Mathf.Cos(a),-27+4.4f*Mathf.Sin(a*.68f));
-    if(clock<1.6f){quiet=.8f*clock/1.6f;break;}
+    if(clock<1.6f){quiet=.8f*clock/1.6f;if(PhotoArchive45.Guides)prompt=Lex.Key("Dir.wait");break;}
     if(!echo){echo=true;Chime(Cue.Undertow,new(-67,0,-31),.53f,.89f);}
     float intensity=Mathf.SmoothStep(0,1,(clock-1.6f)/1.1f)*Mathf.SmoothStep(0,1,(14-clock)/2);
     Glow(intensity,true);quiet=.86f*intensity;
     var line=signalAt-lens.transform.position;
-    shotReady=intensity>.47f&&Centered(signalAt,.145f)&&
-     ClearPlate(line);
-    if(PhotoArchive45.Guides)prompt=Lex.Key(shotReady?"Photo.ready":"Photo.frame");
+    bool centred=Centered(signalAt,.145f);
+    bool visible=centred&&ClearPlate(line);
+    shotReady=intensity>.47f&&visible;
+    if(PhotoArchive45.Guides)prompt=Lex.Key(shotReady?"Photo.ready":intensity<=.47f?"Dir.wait":
+     !centred?"Photo.frame":"Dir.obstacle");
     if(clock>14){StopField();nextPlate=Time.time+9;}
     break;
    }
@@ -330,7 +349,7 @@ public sealed partial class StoryEvents1211 {
   style.alignment=TextAnchor.MiddleCenter;style.wordWrap=true;
   width=Mathf.Min(width,style.CalcSize(new GUIContent(text)).x+28);
   float h=style.CalcHeight(new GUIContent(text),width-24)+16;
-  var rect=new Rect((Screen.width-width)*.5f,Screen.height*.185f,width,h);
+  var rect=new Rect((Screen.width-width)*.5f,Screen.height*(main&&main.LeavingRoom?.7f:.185f),width,h);
   RetroPrompt143.Ink(rect,new Color(.042f,.055f,.05f,.89f));
   GUI.Label(new(rect.x+12,rect.y,rect.width-24,h),text,style);
   if(meter>=0&&!note)RetroPrompt143.Ink(new Rect(rect.x,rect.yMax-2,width*Mathf.Clamp01(meter),2),shade);

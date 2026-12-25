@@ -4280,6 +4280,94 @@ MonoBehaviour:
     m_Localized: "Cais oeste \u2022 primeira caixa de pesca, junto \xE0s cordas de Seu Bento"
     m_Metadata:
       m_Items: []
+  - m_Id: 1066
+    m_Localized: "Saia do quarto e siga at\xE9 o cais oeste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1067
+    m_Localized: "Posso dar uma m\xE3o?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068
+    m_Localized: O que ficou de conferir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1069
+    m_Localized: Contar o que descobri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1070
+    m_Localized: E depois, como ficou?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071
+    m_Localized: "O jornal quer uma causa. Prometi a essas fam\xEDlias que, antes de escrever, ia ouvir o que cada uma tinha a perder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072
+    m_Localized: "Meu rapaz n\xE3o quer mais sair pra pesca. Ande comigo no cais e confira o que escrevi na caixa. \xC9 o passo dele que bate ali?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073
+    m_Localized: "N\xF3s dois paramos e a t\xE1bua bateu. Vou levar o menino de dia. Ele vai ver que n\xE3o foi o p\xE9 dele."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1074
+    m_Localized: "Minha filha dormia no seu quarto. Escute as batidas l\xE1 dentro e leia o bilhete da c\xF4moda. Ela tamb\xE9m ouviu duas?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1075
+    m_Localized: "Duas, ent\xE3o. Era o nosso sinal pra abrir a porta. Naquela noite eu estava com ela, do lado de dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1076
+    m_Localized: "V\xE3o descontar o conserto do meu pagamento. Mude de esta\xE7\xE3o e confira o registro. O assobio acompanha o bot\xE3o?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1077
+    m_Localized: "Se atravessou duas esta\xE7\xF5es, posso mostrar isso ao patr\xE3o. Agora lhe conto. Ouvi o mesmo no r\xE1dio a pilha da canoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078
+    m_Localized: "Est\xE3o dizendo que fechei a capela por medo. Veja o livro e fa\xE7a o arame vibrar. Dava pra ouvir o sino da porta?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079
+    m_Localized: "Ent\xE3o o eco veio de fora. Vou abrir pra reuni\xE3o. Quem estava na porta talvez s\xF3 quisesse companhia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080
+    m_Localized: "Meu irm\xE3o evita o ramal desde que ouviu algu\xE9m seguindo ele. Confira a marca no caminho e pare de andar quando a luz recuar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081
+    m_Localized: "Amanh\xE3 vou com ele. O senhor foi o primeiro a parar pra escutar. Os outros s\xF3 mandaram o menino correr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082
+    m_Localized: "Uma fam\xEDlia pediu que eu tirasse a hora da ficha. Fotografe o clar\xE3o do cais oeste. Compare com a foto antiga antes de citar a hora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1083
+    m_Localized: "Obrigada por conferir. Marquei a hora em que chegaram ao posto. Entre o clar\xE3o e a porta, ningu\xE9m olhou o rel\xF3gio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084
+    m_Localized: "Clar\xE3o no cais oeste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1085
+    m_Localized: "Vis\xE3o obstru\xEDda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086
+    m_Localized: Espere a luz firmar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1087
+    m_Localized: Trocar a foto da direita
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

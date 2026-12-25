@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC179 — Narrative & Gameplay Director
+
+A próxima rodada deve comparar a primeira manchete com a segunda, conferir a duração das pausas durante a exploração livre e medir o tempo de quadro em outras casas. A RC179 permanece em validação local.
+
 ## Beta 0.9.1 — RC178.0 r2
 
 Usar o ZIP r2 para a próxima rodada de testes. Priorizar uma partida sem reposicionamento, as escolhas do encerramento e a medição dos tempos de quadro no Windows à noite. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)

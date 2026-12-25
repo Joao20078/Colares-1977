@@ -71,8 +71,10 @@ public sealed class Cinematic15 : MonoBehaviour {
 
  }
  internal int NextFilm=>next;
- internal void RestoreFilms(int cursor){Finish();next=Mathf.Clamp(cursor,0,thresholds.Length);initialized=true;nextTrip=0;}
- public void ResetStory(){Finish();next=0;initialized=false;}
+ float settle;
+ internal bool AtFirstRoom=>next==1&&investigation&&investigation.Total==2&&investigation.Has(0)&&investigation.Has(7)&&!Menu16.FreeExploration;
+ internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);initialized=true;nextTrip=0;}
+ public void ResetStory(){Finish();settle=0;next=0;initialized=false;}
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0)return;
@@ -502,7 +504,19 @@ public sealed class Cinematic15 : MonoBehaviour {
    initialized=true;
    while(next+1<thresholds.Length&&total>=thresholds[next+1])next++;
   }
-  if(next<thresholds.Length&&total>=thresholds[next])Begin(next++);
+  if(next>=thresholds.Length||total<thresholds[next]){settle=0;return;}
+  if(next>0){
+   // The second paper is on the other side of Miguel's room. Give the
+   // listener the whole room, even when the papers were found in reverse.
+   if(AtFirstRoom&&CampaignDirector174.InLodging(gameplay.transform.position,investigation)){
+    settle=0;return;
+   }
+   if(StoryEvents1211.InField||AnomalyDirector.Active||FoundationPlayer.Reaching||
+      VillageDialogue10.ClosedFrame==Time.frameCount||PhotoArchive45.UsingCamera){settle=0;return;}
+   settle+=Mathf.Min(.1f,Time.deltaTime);
+   if(settle<(next==1?1.45f:next==8?3.8f:2.65f))return;
+  }
+  settle=0;Begin(next++);
  }
  void Begin(int index){
  sequence=index;elapsed=0;prologue=index==0;prologueTime=0;playing=true;

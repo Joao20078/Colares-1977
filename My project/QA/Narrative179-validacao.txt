@@ -1,0 +1,606 @@
+=== before ===
+RC159 conflitos rejeitados 300
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Porta em foco 0
+RC159 OK Giro e batente 0
+RC159 OK Porta em foco 1
+RC159 OK Giro e batente 1
+RC159 OK Porta em foco 2
+RC159 OK Giro e batente 2
+RC159 OK Porta em foco 3
+RC159 OK Giro e batente 3
+RC159 OK Porta em foco 4
+RC159 OK Giro e batente 4
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 saída 0
+
+=== after ===
+RC159 conflitos rejeitados 300
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Porta em foco 0
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Porta em foco 1
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Porta em foco 2
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Porta em foco 3
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Porta em foco 4
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 saída 0
+
+=== door ===
+RC159 conflitos rejeitados 300
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Porta em foco 0
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Porta em foco 1
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Porta em foco 2
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Porta em foco 3
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Porta em foco 4
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 saída 0
+
+=== story ===
+RC159 conflitos rejeitados 300
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 1 fase=0 luz=0,77 visível=True memória=1
+RC173 1 fim tarefa=-1 foco=0 pos=(0.00, 0.12, 43.00) sinal=(15.60, 14.15, 62.91) film=False active=False anomalia=-1 mira=False notas=1
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC178 cena 1 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC178 retomada 1 853x480 câmera=Player camera amostragem=Point
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=3
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC178 cena 2 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC178 retomada 2 853x480 câmera=Player camera amostragem=Point
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 3 fase=2 luz=0,83 visível=True memória=7
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC178 cena 3 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC178 retomada 3 853x480 câmera=Player camera amostragem=Point
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC178 cena 4 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC178 retomada 4 853x480 câmera=Player camera amostragem=Point
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 5 fase=4 luz=0,77 visível=True memória=31
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC178 cena 5 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC178 retomada 5 853x480 câmera=Player camera amostragem=Point
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=63
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC178 cena 6 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC178 retomada 6 853x480 câmera=Player camera amostragem=Point
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 resposta 7 fase=6 luz=0,83 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC178 cena 7 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC178 retomada 7 853x480 câmera=Player camera amostragem=Point
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC179Q aproximação Seu Bento Seu Bento (Colares.VillageResident10)
+RC179Q conclusão Seu Bento máscara=1
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC179Q conclusão Dona Celina máscara=3
+RC179Q aproximação Raimundo Raimundo (Colares.VillageResident10)
+RC179Q conclusão Raimundo máscara=7
+RC179Q aproximação Luzia Luzia (Colares.VillageResident10)
+RC179Q conclusão Luzia máscara=15
+RC179Q aproximação Antonio Antonio (Colares.VillageResident10)
+RC179Q conclusão Antonio máscara=31
+RC179Q aproximação Francisca Francisca (Colares.VillageResident10)
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=255
+RC173 8 fim tarefa=-1 foco=0 pos=(237.55, 0.24, 35.40) sinal=(238.00, 2.07, 36.98) film=False active=False anomalia=-1 mira=False notas=255
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC178 cena 8 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00242
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC178 retomada 8 853x480 câmera=Player camera amostragem=Point
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+=== final ===
+RC159 conflitos rejeitados 300
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Porta em foco 0
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Porta em foco 1
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Porta em foco 2
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Porta em foco 3
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Porta em foco 4
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 OK Indicador através do barracão
+RC159 OK Distância do registro
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 OK Em foco 0
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Registro e remoção 0
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 OK Caderno fotográfico
+RC159 OK Trocar foto ao lado
+RC159 OK Quatro negativos investigativos
+RC159 saída 0
+
+=== replay ===
+RC159 conflitos rejeitados 300
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 1 fase=0 luz=0,77 visível=True memória=1
+RC173 1 fim tarefa=-1 foco=0 pos=(0.00, 0.12, 43.00) sinal=(15.60, 14.15, 62.91) film=False active=False anomalia=-1 mira=False notas=1
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC179Q volta ao quarto no primeiro capítulo
+RC178 cena 1 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC178 retomada 1 853x480 câmera=Player camera amostragem=Point
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=3
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC178 cena 2 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC178 retomada 2 853x480 câmera=Player camera amostragem=Point
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 3 fase=2 luz=0,83 visível=True memória=7
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC178 cena 3 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC178 retomada 3 853x480 câmera=Player camera amostragem=Point
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC178 cena 4 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC178 retomada 4 853x480 câmera=Player camera amostragem=Point
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 5 fase=4 luz=0,77 visível=True memória=31
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC178 cena 5 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC178 retomada 5 853x480 câmera=Player camera amostragem=Point
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=63
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC178 cena 6 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC178 retomada 6 853x480 câmera=Player camera amostragem=Point
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 resposta 7 fase=6 luz=0,83 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC178 cena 7 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC178 retomada 7 853x480 câmera=Player camera amostragem=Point
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC179Q aproximação Seu Bento Seu Bento (Colares.VillageResident10)
+RC179Q conclusão Seu Bento máscara=1
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC179Q conclusão Dona Celina máscara=3
+RC179Q aproximação Raimundo Raimundo (Colares.VillageResident10)
+RC179Q conclusão Raimundo máscara=7
+RC179Q aproximação Luzia Luzia (Colares.VillageResident10)
+RC179Q conclusão Luzia máscara=15
+RC179Q aproximação Antonio Antonio (Colares.VillageResident10)
+RC179Q conclusão Antonio máscara=31
+RC179Q aproximação Francisca Francisca (Colares.VillageResident10)
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=255
+RC173 8 fim tarefa=-1 foco=0 pos=(237.55, 0.24, 35.40) sinal=(238.00, 2.07, 36.98) film=False active=False anomalia=-1 mira=False notas=255
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC178 cena 8 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00405
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC178 retomada 8 853x480 câmera=Player camera amostragem=Point
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+=== photos ===
+RC159 conflitos rejeitados 300
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Porta em foco 0
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Porta em foco 1
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Porta em foco 2
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Porta em foco 3
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Porta em foco 4
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 OK Indicador através do barracão
+RC159 OK Distância do registro
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 OK Em foco 0
+RC159 OK Limpar aviso do disparo anterior
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Registro e remoção 0
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 OK Caderno fotográfico
+RC159 OK Trocar foto ao lado
+RC159 OK Quatro negativos investigativos
+RC159 saída 0
+
+=== proof ===
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 OK Indicador através do barracão
+RC159 OK Distância do registro
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 OK Em foco 0
+RC159 OK Limpar aviso do disparo anterior
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Registro e remoção 0
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 OK Caderno fotográfico
+RC159 OK Trocar foto ao lado
+RC159 OK Quatro negativos investigativos
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 OK Salvar seis fotografias
+RC159 OK Negativos após recarregar o disco
+RC159 OK Pedido de Celina em aberto sem resposta prematura
+RC159 saída 0

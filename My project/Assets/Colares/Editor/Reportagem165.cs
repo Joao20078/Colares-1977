@@ -144,6 +144,32 @@ namespace Colares.EditorTools {
     m.Rod(leather,new(.139f*s,.037f,0),new(.173f*s,-.148f,-.043f),.006f);
    }
    m.Rod(brass,new(.098f,.063f,.021f),new(.098f,.069f,.021f),.009f);
+   // Flared rubber eyecup, brass retaining ring and a recessed counter on the rewind side.
+   for(int i=0;i<20;i++){
+    Vector3 Rim(int step,float span,float rise,float depth){
+     float t=step*Mathf.PI*.1f;
+     return new Vector3(Mathf.Cos(t)*span,.063f+Mathf.Sin(t)*rise,depth);
+    }
+    void Band(Color c,float a,float h,float d,float a2,float h2,float d2){
+     m.Quad(c,Rim(i,a,h,d),Rim(i+1,a,h,d),Rim(i+1,a2,h2,d2),Rim(i,a2,h2,d2));
+    }
+    Band(black,.017f,.009f,-.062f,.022f,.014f,-.079f);
+    Band(i<10?C158("#514A40"):leather,.022f,.014f,-.079f,.029f,.021f,-.079f);
+    Band(black,.029f,.021f,-.079f,.026f,.017f,-.066f);
+    Band(brass,.026f,.017f,-.066f,.023f,.014f,-.066f);
+   }
+   var counter=new Vector3(-.076f,.052f,-.041f);
+   m.Rod(black,counter,counter-z*.006f,.017f,-1,18);
+   m.Rod(inlay,counter-z*.006f,counter-z*.007f,.013f,-1,18);
+   for(int i=0;i<12;i++){
+    var a=Quaternion.Euler(0,0,30*i);
+    m.Box(i==0?C158("#AE2714"):black,counter-z*.0077f+a*y*.0095f,new(.0015f,.004f,.0009f),a);
+   }
+   m.Box(C158("#992A1A"),counter-z*.0083f,new(.002f,.015f,.001f),Quaternion.Euler(0,0,32));
+   for(int side=-1;side<=1;side+=2){
+    m.Box(steel,new(side*.018f,.102f,.007f),new(.01f,.003f,.035f));
+    m.Rod(brass,new(side*.094f,.034f,-.04f),new(side*.094f,.034f,-.044f),.0033f,-1,8);
+   }
    Save("Reportagem165",m);
    m=new CastMesh();
    Form(skin,.96f,(Vector3.zero,.016f),(new(-.004f,.027f,.009f),.014f),

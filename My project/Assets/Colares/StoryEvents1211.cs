@@ -82,6 +82,12 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(Menu16.FreeExploration||count<1||count>=16||(count&1)==0||!main.Has(main.Latest)||!main.Item(main.Latest))return false;
   int chapter=count/2;
   if((Campaign163.GetInt(AnswerKey)&(1<<chapter))!=0)return false;
+  // The memory belongs to this paper. Never replay a delayed reply behind
+  // a visitor at the next address, including after loading an old save.
+  if((main.Item(main.Latest).position-player.transform.position).sqrMagnitude>49){
+   Campaign163.SetInt(AnswerKey,Campaign163.GetInt(AnswerKey)|(1<<chapter));
+   return false;
+  }
   if(waitingFor!=count){waitingFor=count;delay=CampaignDirector174.ResponseDelay(count);}
   if(CinematicAtmosphere133.Visible||AnomalyDirector.Active )return true;
   if((delay-=Time.deltaTime)>0)return true;
@@ -152,6 +158,11 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(!main||!player||Time.timeScale<=0)return;
   int count=main.Total;
   if(FieldUpdate(count))return;
+  // Do not release a suspended paper impression on the first frame
+  // after a conversation. A later paper still gets its own delay.
+  if(VillageDialogue10.Speaking&&count>0&&(count&1)!=0){
+   waitingFor=count;delay=6;
+  }
   if(InPassage){
    if(Busy()||count!=Passage*2+1||Menu16.FreeExploration){Finish(false);return;}
    elapsed+=Time.deltaTime;PaintAnswer(Time.deltaTime);
@@ -169,6 +180,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(Answer(count)||Time.time<Phenomena12.RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active)return;
   for(int i=0;i<thresholds.Length;i++){
    if(count<thresholds[i]||(mask&(1<<i))!=0)continue;
+   if(i==0&&!main.Has(1)||i==1&&!main.Has(2)||i==2&&!main.Has(6)||i==3&&!main.Has(12))continue;
    if((wait-=Time.deltaTime)<=0)Begin(i);
    break;
   }

@@ -24,6 +24,44 @@ namespace Colares.EditorTools {
     yield return 1;
    }
   }
+  static IEnumerator Favours179(bool early=false){
+   var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+   var motor=visitor.GetComponent<CharacterController>();
+   for(int i=early?1:0;i<(early?2:6);i++){
+    var actor=Object.FindObjectsByType<VillageResident10>().Single(n=>Objectives1201.ResidentIndex(n.residentName)==i);
+    for(int turn=0;turn<8;turn++){
+     var at=actor.transform.position;
+     Position(at+Quaternion.Euler(0,45*turn,0)*Vector3.right*1.85f+Vector3.up*.08f,at+Vector3.up*1.37f);
+     motor.enabled=true;Physics.SyncTransforms();yield return 4;
+     if(InteractionFocus120.Target()==actor)break;
+    }
+    Debug.Log($"RC179Q aproximação {actor.residentName} {InteractionFocus120.Target()}");
+    Assert(InteractionFocus120.Target()==actor,"Foco "+actor.residentName);
+    yield return K.E;yield return 14;
+    Assert(VillageDialogue10.Speaking==actor,"Abrir conversa "+i);
+    for(int step=0;step<3;step++){
+     for(int j=0;j<3&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 6;}
+     Assert(Read<bool>(talk,"choosing"),"Assuntos "+i);
+     if(step==(early?1:2))break;
+     int index=Read<int>(talk,"favourIndex");
+     Assert(index>=0,"Pedido disponível "+i);
+     for(int j=0;j<14&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 3;}
+     Assert(Read<int>(talk,"choice")==index,"Selecionar pedido "+i);
+     yield return K.E;yield return 7;
+     // Wait for the whole typewritten line, independently of the Editor framerate.
+     float until=Time.unscaledTime+1.75f;
+     while(Time.unscaledTime<until)yield return 2;
+     Assert((Campaign163.GetInt("Colares.Requests179")&(1<<i))!=0,"Registrar pedido "+i);
+     Assert((Campaign163.GetInt("Colares.Replies179")&(1<<i))==0,"Resposta só depois de ler "+i);
+     Frame(early?"pedido-inicial":(step==0?"pedido-":"resposta-morador-")+i);yield return 5;
+    }
+    Assert(((Campaign163.GetInt("Colares.Replies179")&(1<<i))!=0)==!early,"Conclusão no momento correto "+i);
+    yield return K.Escape;yield return 9;
+    Assert(!VillageDialogue10.Speaking&&visitor.enabled&&motor.enabled,"Retomar "+i);
+    if(early)yield break;
+    Debug.Log($"RC179Q conclusão {actor.residentName} máscara={Campaign163.GetInt("Colares.Replies179")}");
+   }
+  }
   static IEnumerator CheckVisit173(){
    var bento=Object.FindObjectsByType<VillageResident10>().Single(r=>r.residentName=="Seu Bento");
    var motor=visitor.GetComponent<CharacterController>();
@@ -146,7 +184,9 @@ namespace Colares.EditorTools {
     yield return K.Tab;yield return 8;
     for(int k=0;k<4;k++){yield return K.RightArrow;yield return 5;}
     yield return 8;Frame("album");yield return 5;yield return K.P;yield return 9;
-    Frame("contato");yield return 5;yield return K.Escape;yield return 9;
+    Frame("contato");yield return 5;
+    if(Arg("-quests179"))Assert(Campaign163.GetInt("Colares.RiverPrint179")==2,"Comparar o clarão com o original");
+    yield return K.Escape;yield return 9;
    }else if(id==5){
     Face(new(0,.15f,174),new(-.54f,5.34f,179.41f));yield return 7;yield return K.T;
     yield return 73;Trace("eco");Frame("eco");yield return 4;yield return K.T;yield return 10;

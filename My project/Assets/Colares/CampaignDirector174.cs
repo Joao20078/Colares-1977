@@ -17,6 +17,13 @@ namespace Colares
         internal static float Cut(int scene, bool last) =>
             scene >= 0 && scene < 8 ? (last ? secondCut[scene] : firstCut[scene]) : (last ? .665f : .335f);
 
+        internal static bool InLodging(Vector3 p, Investigation11 book)
+        {
+            if (!book || !book.Item(0) || !book.Item(7)) return false;
+            Vector3 middle = (book.Item(0).position + book.Item(7).position) * .5f;
+            return Mathf.Abs(p.x - middle.x) < 7.3f && Mathf.Abs(p.z - middle.z) < 5.2f;
+        }
+
         internal static int Destination(Investigation11 book)
         {
             if (book.Length != route.Length || Menu16.FreeExploration) return book.Suggestion();
@@ -31,6 +38,50 @@ namespace Colares
             if (Menu16.FreeExploration || count < 0 || count >= route.Length || route[count] != next)
                 return fallback;
             return Lex.Key("Route.step" + count);
+        }
+
+        // A favour has two independent sources. Old fieldwork counts even if
+        // Miguel had not met the person yet. The two masks are local to a slot.
+        const string Requests="Colares.Requests179", Replies="Colares.Replies179";
+        static readonly int[] observation={1,0,2,5,6,3};
+        static readonly int[] paper={6,0,2,10,12,5};
+        internal static bool Asked(int i)=>i>=0&&i<6&&(Campaign163.GetInt(Requests)&(1<<i))!=0;
+        internal static bool Returned(int i)=>Asked(i)&&(Campaign163.GetInt(Replies)&(1<<i))!=0;
+        internal static bool Offered(int i,Investigation11 book)=>Campaign163.Active>=0&&book&&
+            !Menu16.FreeExploration&&i>=0&&i<6&&(Asked(i)||book.Total>=observation[i]*2);
+        static int Missing(int i)=>!StoryEvents1211.Found(observation[i])?observation[i]:
+            // Before RC179 the river negative had no suffix. Keep those comparisons valid.
+            i==5&&(!StoryEvents1211.Found(4)||Campaign163.GetInt("Colares.RiverPrint179")==1)?4:-1;
+        internal static bool Ready(int i,Investigation11 book)=>Asked(i)&&book&&book.Has(paper[i])&&Missing(i)<0;
+        internal static string Topic(int i,Investigation11 book)=>Lex.Key(Returned(i)?"Dir.after":
+            Ready(i,book)?"Dir.tell":Asked(i)?"Dir.review":"Dir.help");
+        internal static string Clue(int i,Investigation11 book){
+            int task=Missing(i);
+            if(task>=0)return Lex.Key("Trail.where"+task);
+            if(!book.Has(paper[i]))return book.Title(paper[i])+"  /  "+book.Place(paper[i]);
+            return Lex.Key("Dir.tell");
+        }
+        internal static string[] Exchange(int i,Investigation11 book){
+            if(Returned(i))return new[]{Lex.Key("Dir.reply"+i)};
+            if(Ready(i,book))return new[]{Lex.Key("Dir.reply"+i)};
+            Campaign163.SetInt(Requests,Campaign163.GetInt(Requests)|(1<<i));
+            return new[]{Lex.Key("Dir.request"+i)};
+        }
+        internal static void FinishExchange(int i,Investigation11 book){
+            if(!Ready(i,book)||Returned(i))return;
+            Campaign163.SetInt(Replies,Campaign163.GetInt(Replies)|(1<<i));
+            if(!Narrative121.Filed)Campaign163.SetInt("Colares.Confidant179",i+1);
+        }
+        internal static void DrawCases(Investigation11 book,GUIStyle label,GUIStyle ink){
+            if(!book||Campaign163.Active<0)return;
+            for(int pass=0;pass<2;pass++)for(int i=0;i<6;i++){
+                if(!Asked(i)||Returned(i)!=(pass==1))continue;
+                Lex.Line(Objectives1201.ResidentName(i)+"  /  "+Topic(i,book),label);
+                Lex.Line(Lex.Key("Dir.request"+i),ink);
+                if(Returned(i))Lex.Line(Lex.Key("Dir.reply"+i),ink);
+                else Lex.Line(Clue(i,book),label);
+                GUILayout.Space(10);
+            }
         }
 
         internal static float Recovery(int count) => Mathf.Lerp(31, 10, Pressure(count));

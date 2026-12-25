@@ -4280,6 +4280,94 @@ MonoBehaviour:
     m_Localized: "West pier \u2022 first fishing crate by Seu Bento\u2019s ropes"
     m_Metadata:
       m_Items: []
+  - m_Id: 1066
+    m_Localized: Leave the room and head for the west pier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1067
+    m_Localized: Can I help?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068
+    m_Localized: What did we need to check?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1069
+    m_Localized: Share my findings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1070
+    m_Localized: What happened after that?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071
+    m_Localized: "The paper wants a cause. I promised these families I\u2019d hear what each stood to lose before I wrote a word."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072
+    m_Localized: "My boy won\u2019t fish anymore. Walk the pier with me and check my note on the crate. Are those his steps?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073
+    m_Localized: "We both stopped and the plank knocked. I\u2019ll take the boy in daylight. He\u2019ll see it wasn\u2019t his foot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1074
+    m_Localized: My daughter used to sleep in your room. Listen for knocks and read the note on the dresser. Did she hear two as well?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1075
+    m_Localized: Two, then. That was our signal to open the door. That night I was inside with her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1076
+    m_Localized: "They\u2019ll dock my pay for the repair. Change stations and check the log. Does the whistle follow the dial?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1077
+    m_Localized: "If it crossed two stations I can show the boss. I can tell you now. I heard it on the canoe\u2019s battery radio too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078
+    m_Localized: They say I shut the chapel out of fear. Check the book and pluck the wire. Could you hear the bell at the door?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079
+    m_Localized: "So the echo came from outside. I\u2019ll open up for the meeting. Whoever was at the door may just have needed company."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080
+    m_Localized: My brother avoids the trail since he heard someone following him. Check the trail mark and stop when the light retreats.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081
+    m_Localized: "I\u2019ll go with him tomorrow. You\u2019re the first to stop and listen. Everyone else just told him to run."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082
+    m_Localized: A family wants the time taken off their record. Photograph the light from the west pier. Compare it with the old print before quoting a time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1083
+    m_Localized: Thanks for checking. I recorded when they reached the clinic. Nobody checked a watch between the light and the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084
+    m_Localized: Light at the west pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1085
+    m_Localized: View obstructed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086
+    m_Localized: Wait for steady light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1087
+    m_Localized: Change right print
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

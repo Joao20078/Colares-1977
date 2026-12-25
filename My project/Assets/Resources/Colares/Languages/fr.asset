@@ -4278,6 +4278,94 @@ MonoBehaviour:
     m_Localized: "Quai ouest \u2022 premi\xE8re caisse de p\xEAche pr\xE8s des cordes de Seu Bento"
     m_Metadata:
       m_Items: []
+  - m_Id: 1066
+    m_Localized: Sortez et rejoignez le ponton ouest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1067
+    m_Localized: Je peux vous aider ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068
+    m_Localized: "Que fallait-il v\xE9rifier ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1069
+    m_Localized: "Raconter ma d\xE9couverte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1070
+    m_Localized: Et depuis ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071
+    m_Localized: "Le journal veut une cause. J\u2019ai promis d\u2019\xE9couter ce que chaque famille risquait de perdre avant d\u2019\xE9crire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072
+    m_Localized: "Mon fils ne veut plus p\xEAcher. Venez sur le ponton et lisez mon mot sur la caisse. Ce sont ses pas ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073
+    m_Localized: "On s\u2019est arr\xEAt\xE9s et la planche a cogn\xE9. Je l\u2019am\xE8nerai de jour. Il verra que ce n\u2019\xE9tait pas son pied."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1074
+    m_Localized: "Ma fille dormait dans votre chambre. \xC9coutez et lisez le billet sur la commode. Elle aussi a entendu deux coups ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1075
+    m_Localized: "Deux, donc. C\u2019\xE9tait notre signal pour ouvrir. Ce soir-l\xE0, j\u2019\xE9tais avec elle \xE0 l\u2019int\xE9rieur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1076
+    m_Localized: "On me fera payer la r\xE9paration. Changez de station et v\xE9rifiez le relev\xE9. Le sifflement suit le bouton ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1077
+    m_Localized: "Si \xE7a passe sur deux stations, je peux le dire au patron. Je l\u2019ai entendu aussi sur le poste \xE0 piles de la pirogue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078
+    m_Localized: "On dit que j\u2019ai ferm\xE9 par peur. Lisez le registre et pincez le fil. Entendait-on la cloche de la porte ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079
+    m_Localized: "L\u2019\xE9cho venait donc de dehors. J\u2019ouvrirai pour la r\xE9union. On cherchait peut-\xEAtre juste un peu de compagnie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080
+    m_Localized: "Mon fr\xE8re \xE9vite le sentier depuis qu\u2019il a entendu des pas derri\xE8re lui. Rep\xE9rez la marque et arr\xEAtez-vous quand la lumi\xE8re recule."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081
+    m_Localized: "J\u2019irai avec lui demain. Vous \xEAtes le premier \xE0 vous arr\xEAter pour \xE9couter. Les autres lui disaient de courir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082
+    m_Localized: "Une famille veut retirer l\u2019heure du dossier. Photographiez la lueur du ponton ouest. Comparez les clich\xE9s avant de citer une heure."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1083
+    m_Localized: "Merci de v\xE9rifier. J\u2019ai not\xE9 leur arriv\xE9e au dispensaire. Personne n\u2019a regard\xE9 l\u2019heure entre la lueur et la porte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084
+    m_Localized: Lueur au ponton ouest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1085
+    m_Localized: "Vue obstru\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086
+    m_Localized: "Attendez une lumi\xE8re stable"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1087
+    m_Localized: "Changer le clich\xE9 de droite"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

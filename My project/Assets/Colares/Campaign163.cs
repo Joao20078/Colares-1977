@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -54,7 +55,10 @@ namespace Colares {
   static readonly bool[] recovered=new bool[Slots],damaged=new bool[Slots],future=new bool[Slots];
   static string campaign;
   public static int Active {get;private set;}=-1;
-  public static bool Pending {get;private set;}
+  static Task<Record> writing;
+  static bool dirty;
+  internal static bool Writing=>writing!=null;
+  public static bool Pending=>dirty||Writing;
   public static double Seconds;
   public static bool Migrated {get;private set;}
   public static bool NeedsImport=>Active==0&&Migrated;
@@ -90,7 +94,7 @@ namespace Colares {
    if(Active<0)PlayerPrefs.DeleteKey(key);
    else if(flags.Remove(key))Request();
   }
-  public static void Request(){if(Active>=0)Pending=true;}
+  public static void Request(){if(Active>=0)dirty=true;}
   public static void AddPhoto(string file){
    if(Active<0)return;
    photos.Add(Path.GetFileName(file));Request();
@@ -152,7 +156,8 @@ namespace Colares {
    return d;
   }
   public static void Close(){
-   Active=-1;Pending=false;flags.Clear();photos.Clear();Seconds=0;campaign=null;
+   FinishWrite();
+   Active=-1;dirty=false;flags.Clear();photos.Clear();Seconds=0;campaign=null;
   }
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
   static void Reset(){
@@ -180,6 +185,7 @@ namespace Colares {
    }
   }
   public static void Open(int index,bool fresh){
+   FinishWrite();
    var d=fresh?null:slots[index];
    if(future[index]||(!fresh&&d==null))throw new InvalidOperationException("Campaign unavailable");
    Close();Active=index;
@@ -188,7 +194,7 @@ namespace Colares {
    Seconds=d.seconds;photos.AddRange(d.photos);
    foreach(var pair in d.journal)flags[pair.key]=pair.value;
    foreach(var group in Groups)flags[group.key]=Mask(group.ids,d.documents);
-   Pending=NeedsImport||recovered[index];
+   dirty=NeedsImport||recovered[index];
   }
   public static string Region(Vector3 p){
    if(VillageSet159.AtLanding(p))return "Locations.16";
@@ -220,6 +226,9 @@ namespace Colares {
    int at=json.IndexOf(checksum,StringComparison.Ordinal);
    return at>=0&&string.Equals(Digest(json.Remove(at,checksum.Length).Insert(at,Placeholder)),checksum,StringComparison.Ordinal);
   }
+  // Older v2 saves already assigned chapter two here. Accept both forms.
+  static bool AwaitingDeparture(Record d)=>d.chapter==1&&d.nextFilm==1&&d.evidence.Length==2&&
+   d.evidence.Contains(Evidence[0])&&d.evidence.Contains(Evidence[7])&&!d.exploration;
   static Record Read(string path,int index){
    if(!File.Exists(path))return null;
    try{
@@ -234,25 +243,60 @@ namespace Colares {
        !DateTime.TryParse(d.utc,out _)||d.photos.Any(n=>!SafeName(n))||d.journal.Any(e=>e==null||string.IsNullOrEmpty(e.key))||
        d.evidence.Distinct().Count()!=d.evidence.Length||d.evidence.Except(Evidence).Any()||
        d.documents.Except(Groups.SelectMany(g=>g.ids)).Any()||d.objects.Any(o=>o==null||string.IsNullOrEmpty(o.id))||
-       d.chapter!=Narrative121.Chapter(d.evidence.Length,0)+1||d.completed!=(d.evidence.Length==16)||
+       (d.chapter!=Narrative121.Chapter(d.evidence.Length,0)+1&&!AwaitingDeparture(d))||d.completed!=(d.evidence.Length==16)||
        !Intact(json,d.checksum))throw new InvalidDataException();
     return d;
    }catch(Exception e){Debug.LogWarning($"Colares {Path.GetFileName(path)} / {e.GetType().Name}");return null;}
   }
-  public static bool Store(int index,Investigation11 book,Action<Record> capture){
+  // One writer. Only the main thread touches the live world or publishes a slot.
+  // An interaction during a write sets dirty again, so completion cannot consume it.
+  internal static bool FinishWrite(){
+   if(!Writing)return true;
+   var job=writing;
+   try{
+    Publish(job.GetAwaiter().GetResult());
+    return true;
+   }catch(Exception e){
+    dirty=true;Debug.LogWarning("Colares / "+e.Message);return false;
+   }finally{writing=null;}
+  }
+  internal static bool Ready=>Writing&&writing.IsCompleted;
+  static void Publish(Record data){
+   int index=data.slot-1;
+   slots[index]=data;recovered[index]=damaged[index]=false;
+   Active=index;if(index==0)Migrated=false;
+  }
+  public static bool Store(int index,Investigation11 book,Action<Record> capture,bool automatic=false){
+
+#if UNITY_EDITOR
+   using var probeStore=new Unity.Profiling.ProfilerMarker("Door179.Store").Auto();
+#endif
+   FinishWrite();
    if(Active<0||future[index]||book.Length!=Evidence.Length)return false;
    try{
     int mask=0;
     for(int i=0;i<Evidence.Length;i++)if(book.Has(i))mask|=1<<i;
     var data=Snapshot(index,mask,book.Destination());
     capture(data);
+    string file=FileFor(index);
+    if(automatic&&index==Active&&slots[index]!=null&&!NeedsImport){
+     writing=Task.Run(()=>Commit(index,file,data));
+    }else Publish(Commit(index,file,data));
+    dirty=false;
+    return true;
+   }catch(Exception e){
+    Debug.LogWarning("Colares / "+e.GetType().Name+" / "+e.Message);return false;
+   }
+  }
+  // Only detached serializable data and resolved paths cross the thread boundary.
+  static Record Commit(int index,string file,Record data){
     data.checksum=Placeholder;
     string json=JsonUtility.ToJson(data,true);
     int start=json.IndexOf(Placeholder,StringComparison.Ordinal);
     data.checksum=Digest(json);
     json=json.Remove(start,Placeholder.Length).Insert(start,data.checksum);
-    Directory.CreateDirectory(Root);
-    string file=FileFor(index),tmp=file+".tmp",backup=file+".bak";
+    Directory.CreateDirectory(Path.GetDirectoryName(file));
+    string tmp=file+".tmp",backup=file+".bak";
     var bytes=Encoding.UTF8.GetBytes(json);
     using(var stream=new FileStream(tmp,FileMode.Create,FileAccess.Write,FileShare.None)){
      stream.Write(bytes,0,bytes.Length);stream.Flush(true);
@@ -261,16 +305,11 @@ namespace Colares {
     // Never rotate a corrupt primary over a known-good backup.
     if(File.Exists(file)){
      bool healthy=Read(file,index)!=null;
-     if(future[index])return false;
+     if(future[index])throw new IOException("Save from a newer version");
      File.Replace(tmp,file,healthy?backup:null);
     }else File.Move(tmp,file);
     if(!File.Exists(backup))File.Copy(file,backup);
-    slots[index]=data;recovered[index]=damaged[index]=false;
-    Active=index;Pending=false;if(index==0)Migrated=false;
-    return true;
-   }catch(Exception e){
-    Debug.LogWarning("Colares / "+e.GetType().Name+" / "+e.Message);return false;
-   }
+    return data;
   }
  }
 }

@@ -67,6 +67,7 @@ public sealed class Objectives1201:MonoBehaviour {
  void Notify(string s){notice=s;noticeUntil=Time.unscaledTime+4;}
  int Count(){int n=0;for(int i=0;i<Names.Length;i++)if((mask&(1<<i))!=0)n++;return n;}
  internal static bool Pinned=>instance&&instance.visible;
+ internal static string ResidentName(int index)=>index==4?"Antônio":Names[index];
  internal static int Interviews=>instance?instance.Count():0;
  void Update(){
   if(!VillageDialogue10.Speaking&&!StoryEvents1211.Active&&Tap(Cmd.Goal)&&

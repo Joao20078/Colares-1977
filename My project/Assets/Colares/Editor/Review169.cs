@@ -139,6 +139,7 @@ namespace Colares.EditorTools {
      InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
      InputSystem.QueueStateEvent(mouse,new MouseState());yield return 9;
      Verify(Campaign163.GetInt("Colares.Plates169")==saved,"Foto livre não resolve uma tarefa");
+     if(Arg("-plates179")){Frame("tentativa");yield return 4;}
      Position(spots[i]+dir*3.36f,point);yield return 5;
     }
     if(i==0){
@@ -147,9 +148,18 @@ namespace Colares.EditorTools {
     }
     Frame("foto-"+i);yield return 5;
     Verify(State()=="Ready"&&Read<int>(archive,"subject")==i,"Em foco "+i);
+    if(i==0&&Arg("-plates179"))Verify(Read<float>(archive,"notice")<=Time.time,"Limpar aviso do disparo anterior");
     InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 10;
-    if(i==0){Frame("registrada");yield return 4;}
+    if(i==0){
+     Frame("registrada");yield return 4;
+     if(Arg("-plates179")){
+      Verify(Read<int>(archive,"subject")==-1,"Não remarcar foto resolvida");
+      InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+      InputSystem.QueueStateEvent(mouse,new MouseState());yield return 9;
+      Verify(Campaign163.Photos().Count(f=>f.Contains("-field0"))==1,"Não duplicar evidência");
+     }
+    }
     yield return K.Escape;yield return 10;
     Verify((Campaign163.GetInt("Colares.Plates169")&(1<<i))!=0&&Read<int>(archive,"subject")==-1,"Registro e remoção "+i);
    }
@@ -157,6 +167,14 @@ namespace Colares.EditorTools {
    yield return K.Tab;yield return 5;book.SendMessage("Section",6);yield return 8;
    Frame("album");yield return 4;
    Verify(archive.AlbumOpen&&Read<Texture2D>(archive,"preview"),"Caderno fotográfico");
+   if(Arg("-plates179")){
+    yield return K.P;yield return 8;
+    int right=Read<int>(archive,"partner");
+    yield return K.T;yield return 8;
+    Verify(Read<bool>(archive,"comparing")&&Read<int>(archive,"partner")!=right,"Trocar foto ao lado");
+    Frame("dupla");yield return 6;
+    Verify(Campaign163.Photos().Count(f=>f.Contains("-field"))==4,"Quatro negativos investigativos");
+   }
    yield return K.Escape;yield return 8;
   }
   static IEnumerator Check169(Menu16 menu){

@@ -29,6 +29,8 @@ namespace Colares
         Investigation11 journal;
         AtmosphericWeather26 weather;
         Phenomena12 signal;
+        readonly int[] resumes = new int[Titles.Length];
+        float returnToLandscape;
         float shelter, duck = 1, rest, reading, exploreTime;
         bool wasEvent, ended, suspended, inForest, dusk, pier, room;
         Transform player;
@@ -142,6 +144,10 @@ namespace Colares
             int scene = film ? film.ActiveSequence : -1;
             int total = journal ? journal.Total : 0;
             if (main || total < 16) ended = false;
+            // Ordinary interviews leave both decks and the environmental bed in place.
+            if (main || scene >= 0) returnToLandscape = 0;
+            else if (speaking) returnToLandscape = 2.5f;
+            else if (!paused) returnToLandscape = Mathf.Max(0,returnToLandscape-Time.deltaTime);
             if (main)
             {
                 rest = reading = exploreTime = shelter = 0;
@@ -150,7 +156,7 @@ namespace Colares
             }
             else if (!paused)
             {
-                if (Investigation11.LastCollectionFrame == Time.frameCount) reading = 9;
+                if (Investigation11.LastCollectionFrame == Time.frameCount && total is 5 or 9 or 13) reading = 8;
                 shelter = Mathf.MoveTowards(shelter, weather && weather.indoors ? 1 : 0, Time.deltaTime*.65f);
                 room = shelter > (room ? .25f : .8f);
                 if (wasEvent && !light && !incident) rest = 7;
@@ -171,9 +177,7 @@ namespace Colares
                 }
             }
             bool study = Notebook107.IsOpen || OptionalArchive68.IsOpen || FieldArchive134.IsOpen || reading > 0;
-            bool uneasy = total >= 9 && exploreTime % 43 > 31;
-            if (!Menu16.FreeExploration && total >= 4 && total < 16)
-                uneasy = exploreTime % 43 > Mathf.Lerp(41, 26, CampaignDirector174.Pressure(total));
+            bool uneasy = !Menu16.FreeExploration && total>=10 && AnomalyDirector.Witness;
             float daylight = weather ? weather.Daylight : 0;
             var target = paused ? Current : Choose(main, scene, total, daylight,
                 light, incident, study, uneasy, rest > 0);
@@ -198,6 +202,12 @@ namespace Colares
                     StoryEvents1211.FieldNoise > .12f ? Track.Incident :
                     light ? Track.Lights : Track.Investigation;
             }
+            if (!main && scene < 0 && !paused && total<16) {
+                if (speaking || returnToLandscape>0 && !light && !incident && !study)
+                    target = Current;
+                else if (StoryEvents1211.InField && !light && !incident && StoryEvents1211.FieldNoise<.12f)
+                    target = StoryEvents1211.FieldQuiet>.55f ? Track.Silence : Current;
+            }
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
@@ -220,7 +230,7 @@ namespace Colares
         {
             // Leave a bed under written testimony. Ease back out of a quiet beat
             // without competing with rain or the short positional cues.
-            float attenuation = paused ? 0 : talking ? .36f : important ? .39f : 1;
+            float attenuation = paused ? 0 : talking ? .78f : important ? .39f : 1;
             if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
             if (!paused && film && film.Playing) attenuation *= film.ScoreRoom;
@@ -258,6 +268,9 @@ namespace Colares
                 source.clip = clips[(int)target];
                 source.loop = target != Track.Arrival && target != Track.Ending && target != Track.Credits;
                 source.volume = 0;
+                int pos=resumes[(int)target];
+                if(source.loop && pos>0 && source.clip.loadState==AudioDataLoadState.Loaded && pos<source.clip.samples)
+                    source.timeSamples=pos;
                 source.Play();
                 assigned[slot] = target;
                 desired = slot;
@@ -271,6 +284,7 @@ namespace Colares
                 weights[i] = Mathf.MoveTowards(weights[i], i == desired ? 1 : 0, dt / seconds);
                 if (i != desired && weights[i] == 0 && assigned[i] != Track.Silence)
                 {
+                    if(source.loop && source.clip && source.isPlaying) resumes[(int)assigned[i]]=source.timeSamples;
                     source.Stop();
                     source.clip = null;
                     assigned[i] = Track.Silence;

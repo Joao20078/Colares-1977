@@ -60,6 +60,11 @@ public sealed class Narrative121:MonoBehaviour {
   Lex.Line(Account()+"  "+Lex.Key("Press.close"),ink);
   GUILayout.Space(10);
   Lex.Line(Lex.Key("Press.private"),small);
+  int witness=Campaign163.GetInt("Colares.Confidant179")-1;
+  if(CampaignDirector174.Returned(witness)){
+   Lex.Line(Objectives1201.ResidentName(witness),small);
+   Lex.Line("“"+Lex.Key("Dir.reply"+witness)+"”",ink);
+  }
   int id=Campaign163.GetInt("Colares.LastProof164")-1;
   if(Corrected(id)){
    Lex.Line(Lex.Key("Press.corrected"),ink);
@@ -102,10 +107,10 @@ public sealed class Narrative121:MonoBehaviour {
   // The same card is temporarily shown on arrival and pinned by the objective action.
   // Time spent in a dialogue, letter, pause or cinematic never eats the reading time.
   if(!ClearView())return;
-  int total=main.Total,next=Chapter(total,0);
+  int total=main.Total,next=main.LeavingRoom?0:Chapter(total,0);
   bool end=main.Length>0&&total==main.Length;
   if(next!=chapter||end!=complete||total!=count){
-   note=chapter==next&&count>=0&&total>count&&!end;
+   note=chapter==next&&count>=0&&total>count&&!end&&!main.LeavingRoom;
    lifetime=end?10:note?6:total==0?8:6.3f;
    remaining=Menu16.FreeExploration?0:lifetime;
    complete=end;chapter=next;count=total;
@@ -114,7 +119,7 @@ public sealed class Narrative121:MonoBehaviour {
    pinned=Objectives1201.Pinned;
    remaining=0;
   }
-  if(!pinned)remaining=Mathf.Max(0,remaining-Time.unscaledDeltaTime);
+  if(!pinned&&(!StoryEvents1211.FieldReading||main.LeavingRoom)&&!StoryEvents1211.InField)remaining=Mathf.Max(0,remaining-Time.unscaledDeltaTime);
  }
 
  // A low-resolution ink wash with frayed edges. One texture for every size and chapter.
@@ -144,29 +149,31 @@ public sealed class Narrative121:MonoBehaviour {
  }
  void OnGUI(){
   if(!pinned&&!View176.Active.goals)return;
-  if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading||StoryEvents1211.InField))||!ClearView())return;
+  if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading&&!main.LeavingRoom||StoryEvents1211.InField))||!ClearView())return;
   float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
-  float scale=Mathf.Clamp(Screen.height/825f,.9f,1.34f)*TextScale;
+  float scale=Mathf.Clamp(Screen.height/960f,.83f,1.25f)*TextScale;
   float left=Mathf.Round(Screen.width*.035f);
   bool entry=note&&!pinned;
   string cap=complete?Lex.Key("Cinematic.13"):entry?Lex.Key("Narrative.54"):Lex.Key("Narrative.55")+(chapter+1).ToString("00");
   string title=complete?Lex.Key("Narrative.56"):entry?Lex.Key("Narrative.57")+count.ToString("00"):Chapters[chapter];
   string body=complete?Lex.Key("Narrative.58"):pinned?main.Lead():
-   entry?(main.Latest>=0?main.Reflection():Notes[Mathf.Clamp(count,0,Notes.Length-1)]):main.NextStep();
-  string key=Label(entry||complete?Cmd.Book:Cmd.Goal);
-  string action=complete?Lex.Key("Narrative.59"):entry?Lex.Key("Narrative.60"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
+   main.NextStep();
+  string key=Label(complete?Cmd.Book:Cmd.Goal);
+  string action=complete?Lex.Key("Narrative.59"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
   if(complete&&pinned){key=Label(Cmd.Goal);action=Lex.Key("Narrative.61");}
   var small=Type(Mathf.Max(13,Mathf.RoundToInt(15*scale)),Gold);
   var display=Type(Mathf.RoundToInt((entry?26:34)*scale),Ivory,headline);
   var copy=Type(Mathf.RoundToInt(18*scale),new(.916f,.897f,.791f));
   float max=Mathf.Min(Screen.width-left*2,444*scale);
   float width=Mathf.Min(max,Mathf.Max(315*scale,Mathf.Max(display.CalcSize(Lex.Content(title)).x,copy.CalcSize(Lex.Content(body)).x)+6));
-  float header=small.lineHeight+3,th=display.CalcHeight(Lex.Content(title),width)+5;
+  copy.wordWrap=true;display.wordWrap=true;
+  bool expanded=pinned||complete;
+  float header=small.lineHeight+3,th=expanded?display.CalcHeight(Lex.Content(title),width)+5:0;
   float bh=copy.CalcHeight(Lex.Content(body),width)+4;
   float badge=header+5,kw=Mathf.Max(38*scale,small.CalcSize(Lex.Content(key)).x+16);
   float info=pinned&&!complete?header+5:0;
   float h=header+th+bh+info+badge+18*scale;
-  float y=Mathf.Max(9,Mathf.Round(Screen.height*.835f-h+(Reduced?0:10*(1-fade))));
+  float y=Mathf.Round(Screen.height*.055f+(Reduced?0:6*(1-fade)));
   var old=GUI.color;
   GUI.color=new Color(.068f,.052f,.032f,fade);
   GUI.DrawTexture(new Rect(0,y-h*.19f,(left+width)*1.18f,h*1.31f),Wash());
@@ -181,15 +188,16 @@ public sealed class Narrative121:MonoBehaviour {
    GUI.color=Color.white;
   }
   // Chapter marks resemble the short graduation lines on Miguel's radio dial.
+  if(!expanded)cap=Chapters[chapter];
   Text(left,y,width,header,cap,small);
   float start=left+small.CalcSize(Lex.Content(cap)).x+15;
-  for(int i=0;i<8;i++){
+  for(int i=0;expanded&&i<8;i++){
    bool reached=i<=chapter;
    float mark=i==chapter?header*.67f:header*.33f;
    Mark(start+i*7*scale,y+(header-mark)*.5f,2*scale,mark,reached?Gold:new Color(.76f,.78f,.67f,.45f));
   }
   y+=header+3*scale;
-  Text(left,y,width,th,title,display);y+=th+3*scale;
+  if(expanded){Text(left,y,width,th,title,display);y+=th+3*scale;}
   Text(left,y,width,bh,body,copy);y+=bh;
   if(info>0){
    Text(left,y,width,info,count+Lex.Key("Narrative.63")+main.Length+Lex.Key("Narrative.64")+Objectives1201.Interviews+Lex.Key("Narrative.65"),small);

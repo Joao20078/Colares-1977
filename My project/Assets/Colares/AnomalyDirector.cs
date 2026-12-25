@@ -173,12 +173,11 @@ namespace Colares
         }
         // Leave the existing save bits intact. The last four sightings belong to real landmarks.
         static readonly Vector3[] sites={new(194.5f,1,17),new(0,3,176),new(-78,1,-32),new(0,4,111)};
-        static readonly int[] documents={12,10,6,9},sources={4,3,0,6};
+        static readonly int[] documents={12,10,6,9};
         bool InReach(int n){
             int i=n-24;
             if(!eye||i<0||i>=sites.Length)return false;
-            if(!Menu16.FreeExploration&&!evidence.Has(documents[i])&&
-                (Campaign163.GetInt("Colares.Interviews1201",0)&(1<<sources[i]))==0)return false;
+            if(!Menu16.FreeExploration&&!evidence.Has(documents[i]))return false;
             var delta=sites[i]-eye.transform.position;
             return delta.sqrMagnitude<24*24&&Vector3.Dot(eye.transform.forward,delta.normalized)>.52f;
         }
@@ -264,7 +263,7 @@ namespace Colares
             wasDark=dark>=.8f;
             float rain=weather?weather.intensity:0;
             int total=evidence.Total;
-            if(!Menu16.FreeExploration&&(total>=16||total==0&&Campaign163.GetInt("Colares.Interviews1201",0)==0))return;
+            if(!Menu16.FreeExploration&&(total>=16||total<2))return;
             float pressure=CampaignDirector174.Pressure(total);
             float target=Menu16.FreeExploration ? .18f+.38f*dark+.3f*(total/16f)+rain*.14f :
                 Mathf.Clamp01(.77f*pressure+.16f*dark+.07f*rain);

@@ -123,12 +123,16 @@ namespace Colares.EditorTools {
    }
    yield return 8;
    Filter("06-antes");yield return 4;
+   var track=Object.FindAnyObjectByType<DynamicMusic>();
+   var heard=track.Current;
    yield return K.E;yield return 14;
    if(!Arg("-before178"))Verify(VillageDialogue10.Speaking==actor,"Conversar com E");
    if(Arg("-before178")&&!VillageDialogue10.Speaking)Object.FindAnyObjectByType<VillageDialogue10>().SendMessage("Open",actor);
    yield return 100;Filter("07-conversa");yield return 5;
    yield return K.Escape;yield return 12;Verify(!VillageDialogue10.Speaking,"Sair da conversa");Filter("08-depois");yield return 6;
    if(!Arg("-before178")){
+    if(Arg("-door179"))Verify(track.Current==heard&&!StoryEvents1211.Active&&!AnomalyDirector.Active&&!CinematicAtmosphere133.Visible,
+     "Entrevista sem troca de faixa nem aparição");
     Verify(InteractionFocus120.Target()==actor,"Foco mantido depois de Esc");
     foreach(int mode in new[]{1,2,0}){
      display.SetFilter(mode);yield return 4;
@@ -153,7 +157,10 @@ namespace Colares.EditorTools {
     AimAt(handle);yield return 6;
     Filter("29-porta");yield return 5;
     Verify(InteractionFocus120.Target()==door,"Foco na porta do quarto");
-    yield return K.E;yield return 34;
+    if(Arg("-door179")){
+     var test=Profile179(door);while(test.MoveNext())yield return test.Current;
+     AimAt(handle);
+    }else{yield return K.E;yield return 34;}
     Verify(Read<float>(door,"amount")>.78f,"Abrir a porta do quarto");
     var entry=WalkTo(handle.x-1.48f,handle.z);
     while(entry.MoveNext())yield return entry.Current;
@@ -186,7 +193,32 @@ namespace Colares.EditorTools {
      Filter("34-arquivo");yield return 6;
      yield return K.Escape;yield return 8;
      Verify(!Notebook107.IsOpen&&!OptionalArchive68.IsOpen,"Retomar após a leitura");
-     Filter("35-retorno");yield return 5;yield break;
+     Filter("35-retorno");yield return 5;
+     if(Arg("-plates179")){
+      var photos=Plates169();while(photos.MoveNext())yield return photos.Current;
+      // End the fixed-view photography sweep on the walkable village path.
+      Position(new Vector3(0,.14f,-73.5f),new Vector3(0,1.4f,-65));
+      visitor.enabled=true;motor.enabled=true;Physics.SyncTransforms();yield return 20;
+      if(Arg("-proof179")){
+       var favour=Favours179(true);while(favour.MoveNext())yield return favour.Current;
+       Position(new Vector3(0,.14f,-73.5f),new Vector3(0,1.4f,-65));
+       motor.enabled=true;Physics.SyncTransforms();yield return 30;
+       for(int n=0;n<350&&Campaign163.Pending;n++)yield return 2;
+       Verify(!Campaign163.Pending&&Campaign163.Slot(0)?.photos.Length==6,"Salvar seis fotografias");
+       Campaign163.Scan();
+       var resume=Object.FindAnyObjectByType<Menu16>();
+       typeof(Menu16).GetField("chosen",Hidden).SetValue(resume,0);
+       resume.SendMessage("Load");yield return 30;
+       Verify(Campaign163.Photos().Count()==6&&Campaign163.GetInt("Colares.Plates169")==15&&
+        !Campaign163.Recovered(0)&&!film.Playing&&motor.enabled&&inv.Total==1,"Negativos após recarregar o disco");
+       Verify(Campaign163.GetInt("Colares.Requests179")==2&&Campaign163.GetInt("Colares.Replies179")==0,
+        "Pedido de Celina em aberto sem resposta prematura");
+       yield return K.Tab;yield return 6;
+       Object.FindAnyObjectByType<Notebook107>().SendMessage("Section",3);yield return 10;
+       Frame("entrevistas-pendentes");yield return 5;yield return K.Escape;yield return 6;
+      }
+     }
+     yield break;
     }
     Verify(false,"Encontrar um documento opcional para inspecionar");yield break;
    }

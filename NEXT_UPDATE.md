@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC179 — Narrative & Gameplay Director
+
+Priorizar o percurso natural, pedir ajuda antes de colher as pistas, reabrir saves da Beta r2 em um perfil descartável e repetir o ensaio de portas a 1080p em interiores variados. Não substituir a Beta distribuída antes de concluir as observações do playtest.
+
 ## Beta 0.9.1 — RC178.0 r2
 
 Testar primeiro a seleção dos três espaços com um perfil descartável. Reabrir o checkpoint do cais na r2 e percorrer os oito capítulos no Windows. Observar se o lembrete do destino após a dica de movimento é suficiente para encontrar a carta. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)

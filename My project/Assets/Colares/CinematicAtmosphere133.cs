@@ -136,8 +136,7 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   if(Time.time<Phenomena12.RestUntil||Time.time<nextWindow)return;
   nextWindow=Time.time+.65f;
   int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
-  int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
-  bool eligible=Menu16.FreeExploration||progress>=2||interviews!=0;
+  bool eligible=Menu16.FreeExploration||progress>=3;
   if(!eligible)return;
   window=(Menu16.FreeExploration||(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());
   if(!window){

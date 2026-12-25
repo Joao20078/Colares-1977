@@ -495,6 +495,23 @@ namespace Colares.EditorTools {
       if(pair==0){yield return K.Tab;yield return 7;Frame("caderno");yield return 4;yield return K.Escape;yield return 12;}
      }
     }
+    if(pair==0&&inv.Has(0)&&inv.Has(7)){
+     yield return 90;
+     Assert(!film.Playing&&Read<int>(film,"next")==1,"Permanecer no capítulo 1 dentro do quarto");
+     Frame("quarto-antes-de-sair");yield return 5;
+     for(int j=0;j<140&&Campaign163.Pending;j++)yield return 1;
+     Assert(Campaign163.Slot(0)?.chapter==1,"Salvar sem antecipar o capítulo 2");
+     if(Arg("-quests179")){
+      Campaign163.Scan();
+      typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+      menu.SendMessage("Load");yield return 90;
+      Assert(!film.Playing&&Read<int>(film,"next")==1&&Campaign163.Slot(0)?.chapter==1&&
+       !Campaign163.Recovered(0)&&inv.Has(0)&&inv.Has(7)&&visitor.enabled&&motor.enabled,"Reabrir dentro da casa");
+      Debug.Log("RC179Q volta ao quarto no primeiro capítulo");
+      Frame("retomada-quarto");yield return 4;
+     }
+     Pose(new Vector3(-3,.14f,center.z),new Vector3(0,1,center.z));motor.enabled=true;
+    }
     for(int n=0;n<500&&!film.Playing;n++)yield return 2;
     Assert(film.ActiveSequence==pair+1,"Cena esperada "+(pair+1)+" real="+film.ActiveSequence);
     var roll=Film(pair+1);while(roll.MoveNext())yield return roll.Current;
@@ -526,6 +543,13 @@ namespace Colares.EditorTools {
      var night=Measure("noite");while(night.MoveNext())yield return night.Current;
      yield return K.F;yield return 32;Assert(torch.enabled,"Luz da noite");Frame("feixe");yield return 4;
      var beam=Measure("lanterna");while(beam.MoveNext())yield return beam.Current;
+    }
+    if(pair==6&&Arg("-quests179")){
+     var visits=Favours179();while(visits.MoveNext())yield return visits.Current;
+    }
+    if(pair==7&&Arg("-quests179")){
+     Assert(Campaign163.GetInt("Colares.Requests179")==63&&Campaign163.GetInt("Colares.Replies179")==63,"Restaurar pedidos");
+     Debug.Log("RC179Q seis pedidos preservados no epílogo");
     }
     if(pair==5){
      Pose(new(190.5f,.6f,8),new(209,1.4f,8));yield return 18;Frame("ponte");yield return 4;

@@ -4280,6 +4280,94 @@ MonoBehaviour:
     m_Localized: "Molo ovest \u2022 prima cassa da pesca accanto alle corde di Seu Bento"
     m_Metadata:
       m_Items: []
+  - m_Id: 1066
+    m_Localized: Esci dalla stanza e vai al molo ovest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1067
+    m_Localized: Posso dare una mano?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068
+    m_Localized: Cosa dovevo verificare?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1069
+    m_Localized: Raccontare la scoperta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1070
+    m_Localized: "E com\u2019\xE8 finita?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071
+    m_Localized: Il giornale vuole una causa. Prima di scrivere ho promesso di ascoltare cosa rischia di perdere ogni famiglia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072
+    m_Localized: "Mio figlio non esce pi\xF9 a pesca. Venga sul molo e legga la nota sulla cassa. Sono i suoi passi?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073
+    m_Localized: "Ci siamo fermati e l\u2019asse ha battuto. Lo porto qui di giorno. Vedr\xE0 che non era il suo piede."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1074
+    m_Localized: "Mia figlia dormiva in camera sua. Ascolti e legga il biglietto sul com\xF2. Ha sentito due colpi anche lei?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1075
+    m_Localized: Due, allora. Era il nostro segnale per aprire. Quella notte ero dentro con lei.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1076
+    m_Localized: Mi scalano la riparazione dalla paga. Cambi stazione e legga il registro. Il fischio segue la manopola?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1077
+    m_Localized: "Due stazioni, posso dirlo al capo. L\u2019ho sentito anche sulla radio a pile della canoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1078
+    m_Localized: Dicono che ho chiuso per paura. Legga il libro e pizzichi il filo. Si sentiva la campana dalla porta?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079
+    m_Localized: "L\u2019eco veniva da fuori. Aprir\xF2 per la riunione. Forse chi era alla porta cercava compagnia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080
+    m_Localized: Mio fratello evita il sentiero da quando ha sentito dei passi. Controlli il segno e si fermi quando la luce arretra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081
+    m_Localized: "Domani vado con lui. Lei \xE8 il primo a fermarsi ad ascoltare. Gli altri gli dicevano solo di correre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082
+    m_Localized: "Una famiglia vuole togliere l\u2019ora dalla scheda. Fotografi la luce dal molo ovest e confronti la vecchia foto prima di citare l\u2019ora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1083
+    m_Localized: "Grazie del controllo. Ho segnato l\u2019arrivo all\u2019ambulatorio. Nessuno ha guardato l\u2019ora tra il lampo e la porta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1084
+    m_Localized: Luce sul molo ovest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1085
+    m_Localized: Visuale ostruita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086
+    m_Localized: Attendi una luce stabile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1087
+    m_Localized: Cambia foto a destra
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

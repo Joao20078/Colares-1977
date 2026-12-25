@@ -3,6 +3,7 @@ using static Colares.Controls159;
 namespace Colares {
 public sealed class RadioInteraction29:MonoBehaviour {
  RadioBroadcast29 nearby;
+  internal bool CanTune=>nearby&&nearby.Powered;
  internal bool Aim(Camera cam){
   nearby=null;
   if(radios==null)return false;

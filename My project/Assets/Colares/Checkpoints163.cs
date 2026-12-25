@@ -30,8 +30,13 @@ namespace Colares {
    if(!sky)sky=FindAnyObjectByType<AtmosphericWeather26>();
   }
   void Capture(Data data){
+
+#if UNITY_EDITOR
+   using var probeCapture=new Unity.Profiling.ProfilerMarker("Door179.Capture").Auto();
+#endif
    actor.CaptureLocation(data);
    data.nextFilm=cinema?cinema.NextFilm:Mathf.Min(9,investigation.Total/2+1);
+   if(cinema&&cinema.AtFirstRoom)data.chapter=1;
    data.clock=sky?sky.Clock:0;data.exploration=FreeExploration;
    var items=new List<Item>();
    foreach(var door in FindObjectsByType<HouseDoor91>())
@@ -84,6 +89,7 @@ namespace Colares {
   static string Stamp(Data data)=>data.id+"|"+data.utc;
   static string Contact(int i)=>Campaign163.FileFor(i)+".preview";
   void DropAlbum(){
+   foreach(var pendingContact in contacts)pendingContact?.GetAwaiter().GetResult();
    if(pausedScene)Destroy(pausedScene);
    foreach(var t in negatives)if(t)Destroy(t);
   }
@@ -97,7 +103,7 @@ namespace Colares {
     negatives[i]=null;
     if(stamp==null||!System.IO.File.Exists(Contact(i)))continue;
     try{
-     using var input=new System.IO.BinaryReader(System.IO.File.OpenRead(Contact(i)));
+     using var input=new System.IO.BinaryReader(System.IO.File.Open(Contact(i),System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.Read|System.IO.FileShare.Delete));
      if(input.BaseStream.Length>524288||input.ReadString()!=stamp)continue;
      var image=new Texture2D(2,2,TextureFormat.RGB24,false);
      negatives[i]=image;
@@ -133,23 +139,62 @@ namespace Colares {
    // The first valid checkpoint can precede the first rendered gameplay frame.
    yield return new WaitForEndOfFrame();
    var record=Campaign163.Slot(index);
-   if(!paused&&record!=null&&Stamp(record)==expected&&Safe())SaveContact(index);
+   if(paused||record==null||Stamp(record)!=expected||!Safe())yield break;
+   var frame=gameplay?gameplay.targetTexture:null;
+   if(!frame||!frame.IsCreated()||!SystemInfo.supportsAsyncGPUReadback){
+    SaveContact(index);yield break;
+   }
+   var small=RenderTexture.GetTemporary(288,162,0,RenderTextureFormat.ARGB32);
+   Graphics.Blit(frame,small);
+   UnityEngine.Rendering.AsyncGPUReadback.Request(small,0,TextureFormat.RGBA32,async request=>{
+    RenderTexture.ReleaseTemporary(small);
+    if(!this||request.hasError||Campaign163.Slot(index)!=record)return;
+    try{
+     // The request owns its buffer for this frame only. Copy before dispatch,
+     // then discard a late JPEG if a newer save has landed.
+     var pixels=request.GetData<byte>().ToArray();
+     var image=await System.Threading.Tasks.Task.Run(()=>ImageConversion.EncodeArrayToJPG(pixels,
+      UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,288,162,0,87));
+     if(this&&Campaign163.Slot(index)==record)WriteContact(index,record,image);
+    }catch(Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
+   });
   }
   void SaveContact(int index){
    try{
     var record=Campaign163.Slot(index);
     if(record==null||!(paused?hasPrint:PrintView(true)))return;
-    string file=Contact(index);
-    var bytes=pausedScene.EncodeToJPG(87);
-    using(var output=new System.IO.BinaryWriter(System.IO.File.Create(file+".tmp"))){
-     output.Write(Stamp(record));output.Write(bytes);
-    }
-    if(System.IO.File.Exists(file))System.IO.File.Replace(file+".tmp",file,null);
-    else System.IO.File.Move(file+".tmp",file);
-    stamps[index]=null;
+    WriteContact(index,record,pausedScene.EncodeToJPG(87));
    }catch(System.Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
   }
+  readonly System.Threading.Tasks.Task[] contacts=new System.Threading.Tasks.Task[Campaign163.Slots];
+  async void WriteContact(int index,Data record,byte[] bytes){
+   if(bytes==null||bytes.Length==0)return;
+   string file=Contact(index);
+   string stamp=Stamp(record);
+   // A slow disk must not put a new preview behind an older one. The worker
+   // never touches a texture, the save slot, or Unity's synchronization context.
+   var prior=contacts[index];
+   System.Threading.Tasks.Task job;
+   {
+#if UNITY_EDITOR
+    using var probe=new Unity.Profiling.ProfilerMarker("Door179.Develop").Auto();
+#endif
+    contacts[index]=job=System.Threading.Tasks.Task.Run(async ()=>{
+     if(prior!=null)await prior.ConfigureAwait(false);
+     try{
+      using(var output=new System.IO.BinaryWriter(System.IO.File.Create(file+".tmp"))){
+       output.Write(stamp);output.Write(bytes);
+      }
+      if(System.IO.File.Exists(file))System.IO.File.Replace(file+".tmp",file,null);
+      else System.IO.File.Move(file+".tmp",file);
+     }catch(System.Exception e){Debug.LogWarning("Miniatura indisponível. "+e.Message);}
+    });
+   }
+   await job;
+   if(this&&contacts[index]==job){contacts[index]=null;stamps[index]=null;}
+  }
   void RestoreSlot(bool fresh){
+   Campaign163.FinishWrite();
    Resolve();
    var data=fresh?null:Campaign163.Slot(chosen);
    if(!actor||!investigation||(!fresh&&data==null)){Notice("failed");return;}
@@ -196,18 +241,26 @@ namespace Colares {
   void Notice(string key,float seconds=2.5f){toast=key;toastUntil=Time.unscaledTime+seconds;}
   bool WriteSlot(int index,bool automatic){
    if(!Safe()){if(!automatic)Notice("unsafe");return false;}
-   if(!Campaign163.Store(index,investigation,Capture)){Notice("failed");return false;}
+   if(!Campaign163.Store(index,investigation,Capture,automatic)){Notice("failed");return false;}
+   if(!Campaign163.Writing)Saved(index,automatic);
+   return true;
+  }
+  void Saved(int index,bool automatic){
    if(paused)SaveContact(index);
    else StartCoroutine(ExposeContact(index,Stamp(Campaign163.Slot(index))));
    if(automatic){
     if(toastUntil<=Time.unscaledTime)Notice("auto",1.35f);
    }else{saveUntil=Time.unscaledTime+2.5f;toastUntil=0;}
-   return true;
   }
   void CheckpointTick(){
+   if(Campaign163.Ready){
+    if(Campaign163.FinishWrite()){
+     if(page==0&&!paused)Saved(Campaign163.Active,true);
+    }else{Notice("failed");due=Time.unscaledTime+5;}
+   }
    if(page!=0||paused||Campaign163.Active<0||Time.timeScale<=0)return;
    Campaign163.Seconds+=Time.unscaledDeltaTime;
-   if(Campaign163.Pending){
+   if(Campaign163.Pending&&!Campaign163.Writing){
     if(due==0)due=Time.unscaledTime+.22f;
     if(Time.unscaledTime>=due&&Safe())due=WriteSlot(Campaign163.Active,true)?0:Time.unscaledTime+5;
    }else due=0;

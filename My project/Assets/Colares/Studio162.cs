@@ -183,7 +183,7 @@ namespace Colares {
     Hit(rect,i);
     if(home&&i==1&&saved){
      int n=Campaign163.Slot(index).evidence.Length;
-     string title=n==16?S("end"):Lex.Show(Narrative121.Chapters[Mathf.Clamp(n/2,0,7)]);
+     string title=n==16?S("end"):Lex.Show(Narrative121.Chapters[Campaign163.Slot(index).chapter-1]);
      Type(new(x+22*k,rect.yMax-5*k,470*k,22*k),title+"    ·    "+n+" / 16",Mathf.RoundToInt(16*k),ash);
     }
    }
