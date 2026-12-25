@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.1 — RC178.0 r2
+
+Retirado o rótulo laranja da abertura. Mantidos o aviso de ficção, as legendas e o comando de pular. A versão de teste para jogadores exclui o painel de diagnóstico e o benchmark. A captura noturna no Editor voltou a conferir o controlador ativo, o chão e a lanterna. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)
+
 ## RC178.0 — First Impression & Player Experience Overhaul
 
 Reconstrução do desembarque sul com barranco, passarela, canoas, redes, rastros de lama, áudio espacial e placas pintadas. A chegada apresenta Miguel e a primeira casa. Raimundo orienta o jogador por escrito. O mapa identifica os dois portos. O caderno preserva as indicações de cômodo e móvel. O visor dá retorno de enquadramento. A textura PSX permanece ativa durante conversas e inspeções. [Comparações](My%20project/QA/Screenshots/FirstImpression/index.html)

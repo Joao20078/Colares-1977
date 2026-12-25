@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.1 — RC178.0 r2
+
+Testar primeiro a seleção dos três espaços com um perfil descartável. Reabrir o checkpoint do cais na r2 e percorrer os oito capítulos no Windows. Observar se o lembrete do destino após a dica de movimento é suficiente para encontrar a carta. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)
+
 ## RC178.0 — First Impression & Player Experience Overhaul
 
 Observar uma primeira partida de 15 minutos sem instruções externas. Registrar se o jogador reconhece Raimundo, encontra a carta e distingue o porto sul do cais de Seu Bento sem usar a assistência. Medir CPU e GPU sob chuva e à noite no trapiche, repetir com lanterna e verificar posições antigas de salvamento na margem.

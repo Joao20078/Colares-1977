@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.1 — RC178.0 r2
+
+Na r2, conferir a seleção do espaço livre ao trocar o foco da janela. O teste parou na confirmação de substituição sem alterar a partida anterior. Uma miniatura antiga apareceu invertida. O Editor registrou 48,33 FPS com lanterna à noite em 1080p. Não há leitura confiável de FPS no executável. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)
+
 ## RC178.0 — First Impression & Player Experience Overhaul
 
 Os tempos de quadro no percentil 95 chegaram a 18,80 ms no trapiche e 20,77 ms à noite no Editor em 1080p. Os ensaios de 96 quadros por local não garantem 60 FPS sustentados. O percurso a pé cobre até a primeira carta. A verificação dos oito capítulos usa deslocamento guiado entre locais. Faltam observação de iniciantes, sessões longas e revisão linguística completa. [Medições](My%20project/QA/FirstImpression178.md)

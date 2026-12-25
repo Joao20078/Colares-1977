@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.1 — RC178.0 r2
+
+Usar o ZIP r2 para a próxima rodada de testes. Priorizar uma partida sem reposicionamento, as escolhas do encerramento e a medição dos tempos de quadro no Windows à noite. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)
+
 ## RC178.0 — First Impression & Player Experience Overhaul
 
 Conservar as verificações de chegada, continuidade visual, deslocamento a pé e campanha guiada. Ampliar a travessia sem reposicionamento até o cais oeste e acompanhar o ritmo dos objetivos com novos jogadores. [Ensaios](My%20project/QA/FirstImpression178-checks.txt)

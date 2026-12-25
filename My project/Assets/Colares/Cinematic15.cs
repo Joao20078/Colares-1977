@@ -654,7 +654,6 @@ public sealed class Cinematic15 : MonoBehaviour {
  Ink(.067f*w,.663f*h,.86f*w,.172f*h,new Color(.01f,.019f,.016f,.79f));
  Lex.Label(new Rect(.082f*w,.669f*h,.82f*w,.16f*h),Lex.Key("Menu.inspired"),notice);
    if(View176.Active.subtitles)Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
-   Lex.Label(new Rect(.042f*w,0,.71f*w,bar),Lex.Key("Cinematic.49"),detail);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(sequence==8&&beat==24&&elapsed>=DeskAt){
    Matte(.62f);

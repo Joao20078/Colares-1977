@@ -225,7 +225,7 @@ namespace Colares {
    if(keys)Type(new(x+w*.72f,y+18,w*.28f,42),"COLARES   /   1977",16,ash,Right);
    if(keys){
     float sh=(h-208)/8;
-    for(int i=0;i<16;i++){
+    for(int i=0;i<=Editable;i++){
      var r=new Rect(x+i/8*(w/2+5),y+76+(i%8)*sh,w/2-9,sh-4);
      Paint(r,selection==i?lit:dim);Hit(r,i);
      if(i<Editable){
@@ -237,7 +237,7 @@ namespace Colares {
      }else Type(r,M("reset"),17,gold,Middle);
     }
     Type(new(x,y+h-127,w,45),Listening>=0?M("listen")+"   "+Feedback:Pad?M("padHelp"):string.IsNullOrEmpty(Feedback)?M("restoreOne"):Feedback,17,gold);
-    Action(new(x+w-207,y+h-68,207,43),M("back"),16);
+    Action(new(x+w-207,y+h-68,207,43),M("back"),Editable+1);
     Type(new(x,y+h-66,w-225,39),Label(Cmd.Look)+"     /     "+Label(Cmd.Shutter)+"   "+Title(Cmd.Camera)+"      "+Label(Cmd.Close)+"   "+M("back"),15,ash);
     return;
    }

@@ -5,7 +5,10 @@ namespace Colares {
 public sealed class Performance59 : MonoBehaviour {
  Cinematic15 sequence;
  Camera observer; readonly Dictionary<Light,LightShadows> originals=new Dictionary<Light,LightShadows>(); readonly List<Light> candidates=new List<Light>(); readonly List<Light> dead=new List<Light>();
- float next,refresh,seconds,fps,ms; int lastQuality=-1; float originalLod,originalDistance; int originalLodLevel; int frames,activeShadows; readonly HashSet<Light> selected=new HashSet<Light>(); float smoothMs,peakMs,windowPeak; int adaptiveTier,slowWindows,fastWindows; bool visible;
+ float next,refresh,seconds,fps,ms; int lastQuality=-1; float originalLod,originalDistance; int originalLodLevel; int frames,activeShadows; readonly HashSet<Light> selected=new HashSet<Light>(); float smoothMs,peakMs,windowPeak; int adaptiveTier,slowWindows,fastWindows;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+ bool visible;
+#endif
  Vector3 eye;
  readonly Dictionary<Light,float> localIntensity=new Dictionary<Light,float>();
  int distantLights;
@@ -123,9 +126,12 @@ public sealed class Performance59 : MonoBehaviour {
   appliedCutoff=range;appliedWorld=world;
  }
  void Start(){sequence=FindAnyObjectByType<Cinematic15>();detailLayer=LayerMask.NameToLayer("Detalhes da vila");originalLod=QualitySettings.lodBias;originalDistance=QualitySettings.shadowDistance;originalLodLevel=QualitySettings.maximumLODLevel;observer=Camera.main;Refresh();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
   if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-colaresBenchmark")>=0)
    StartCoroutine(BenchmarkArrival());
+#endif
  }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
  System.Collections.IEnumerator BenchmarkArrival(){
   yield return null;
   var menu=FindFirstObjectByType<Menu16>();
@@ -144,6 +150,7 @@ public sealed class Performance59 : MonoBehaviour {
   Debug.Log($"RC149 benchmark: {Screen.width}x{Screen.height}, {times.Count} frames, {elapsed:F2} s, {times.Count/elapsed:F1} FPS, p95 {times[(times.Count-1)*95/100]:F1} ms, Unity {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} MiB, {SystemInfo.processorType}, {SystemInfo.graphicsDeviceName}");
   Application.Quit();
  }
+#endif
  void Refresh(){
   var weather=FindAnyObjectByType<AtmosphericWeather26>();
   dead.Clear();
@@ -163,7 +170,10 @@ public sealed class Performance59 : MonoBehaviour {
  }
  int CompareDistance(Light a,Light b){return (a.transform.position-eye).sqrMagnitude.CompareTo((b.transform.position-eye).sqrMagnitude);}
  void Update(){float dt=Time.unscaledDeltaTime;seconds+=dt;frames++;smoothMs=Mathf.Lerp(smoothMs,dt*1000,1-Mathf.Exp(-dt*3));windowPeak=Mathf.Max(windowPeak,dt*1000);if(seconds>=1){fps=frames/seconds;ms=1000/Mathf.Max(fps,.01f);peakMs=windowPeak;windowPeak=0;seconds=0;frames=0;if(Time.timeScale>0){float threshold=Application.targetFrameRate>0?Mathf.Min(57,Application.targetFrameRate*.94f):57;
- if(fps<threshold){slowWindows++;fastWindows=0;}else if(fps>threshold+1){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=3){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}if(Tap(Cmd.Stats))visible=!visible;
+ if(fps<threshold){slowWindows++;fastWindows=0;}else if(fps>threshold+1){fastWindows++;slowWindows=0;}else{slowWindows=fastWindows=0;}if(slowWindows>=3){adaptiveTier=Mathf.Min(2,adaptiveTier+1);slowWindows=0;}if(fastWindows>=12){adaptiveTier=Mathf.Max(0,adaptiveTier-1);fastWindows=0;}}}
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+ if(Tap(Cmd.Stats))visible=!visible;
+#endif
  if(Time.unscaledTime<next)return;next=Time.unscaledTime+.5f;
  if(Time.unscaledTime>=refresh){Refresh();refresh=Time.unscaledTime+10;}
  if(sequence&&sequence.Playing)observer=sequence.Lens;
@@ -183,7 +193,9 @@ public sealed class Performance59 : MonoBehaviour {
  candidates.Sort(CompareDistance);selected.Clear();for(int i=0;i<Mathf.Min(budget,candidates.Count);i++)selected.Add(candidates[i]);activeShadows=0;
  foreach(var pair in originals){var l=pair.Key;if(!l)continue;bool allow=selected.Contains(l);var desired=allow?(View176.Active.shadows==1?LightShadows.Hard:pair.Value):LightShadows.None;if(l.shadows!=desired)l.shadows=desired;if(allow)activeShadows++;}
  }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
  void OnGUI(){if(!visible)return;int depth=GUI.depth;GUI.depth=-300;Lex.Box(new Rect(Screen.width-255,12,243,214),Lex.Key("Performance.6"));Lex.Label(new Rect(Screen.width-245,36,225,24),fps.ToString("F1")+" FPS | "+ms.ToString("F1")+" ms");Lex.Label(new Rect(Screen.width-245,60,225,24),Lex.Key("Performance.10")+activeShadows+" / "+originals.Count);Lex.Label(new Rect(Screen.width-245,84,225,24),Screen.width+" x "+Screen.height+" | "+Label(Cmd.Stats));Lex.Label(new Rect(Screen.width-245,108,225,24),"LOD: "+QualitySettings.lodBias.ToString("F2")+Lex.Key("Performance.13")+QualitySettings.shadowDistance.ToString("F0")+"m");Lex.Label(new Rect(Screen.width-245,132,225,24),Lex.Key("Performance.15")+peakMs.ToString("F1")+Lex.Key("Performance.16")+adaptiveTier);Lex.Label(new Rect(Screen.width-245,156,225,24),Lex.Key("Performance.17")+(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576L)+" MB");Lex.Label(new Rect(Screen.width-245,180,225,24),Lex.Key("Performance.19")+distantLights);GUI.depth=depth;}
+#endif
  void OnDisable(){
   foreach(var room in rooms)room.Hide(false);
   rooms.Clear();roomsReady=false;

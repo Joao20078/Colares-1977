@@ -251,7 +251,12 @@ namespace Colares.EditorTools {
    yield return K.E;yield return 38;Frame("escolha");yield return 6;yield return K.Escape;yield return 7;
    var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();sky.enabled=false;
    typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(sky,.01f);
-   Position(new(0,.07f,-74),new(-7,1.65f,-62));yield return K.F;yield return 50;Frame("noite");yield return 7;
+   Position(new(0,.07f,-74),new(-7,1.65f,-62));
+   var motor=visitor.GetComponent<CharacterController>();
+   motor.enabled=true;Physics.SyncTransforms();yield return 4;
+   yield return K.F;yield return 50;
+   Assert(motor.isGrounded&&Read<Light>(visitor,"torch").enabled,"Lanterna no percurso noturno");
+   Frame("noite");yield return 7;
    Debug.Log("RC176 fim de percurso");
   }
  }

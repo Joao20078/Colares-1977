@@ -145,7 +145,7 @@ namespace Colares {
     case 4:Go(1,3);break;
     case 5:
      if(selection<Editable){if(!Pad)Controls159.Begin((Cmd)selection);}
-     else if(selection==15){if(!Pad)Controls159.Reset();}
+     else if(selection==Editable){if(!Pad)Controls159.Reset();}
      else Go(3,2);
      break;
     case 6:Lex.Select(selection,true);Go(1);break;
@@ -217,8 +217,12 @@ namespace Colares {
      else Adjust(selection,h);
     }
    }else if(page==5){
-    if(v!=0)selection=(selection+v+17)%17;
-    if(h!=0&&selection<16)selection=(selection+8)%16;
+    const int count=Editable+2; // commands, restore, back
+    if(v!=0)selection=(selection+v+count)%count;
+    if(h!=0&&selection<=Editable){
+     int other=selection<8?selection+8:selection-8;
+     selection=Mathf.Min(other,Editable);
+    }
    }else if(page==6){
     if(v!=0)selection=(selection+v+10)%10;
     if(h!=0)selection=(selection+5)%10;

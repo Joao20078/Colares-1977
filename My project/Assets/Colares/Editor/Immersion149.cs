@@ -285,7 +285,7 @@ namespace Colares.EditorTools
             BuildTestPlayer("Beta1-RC1680", "Beta1", "0.168.0-beta.1");
 
         public static void BuildBeta091() =>
-            BuildTestPlayer("Beta-0.9.1", "Beta-0.9.1", "0.9.1");
+            BuildTestPlayer("Beta-0.9.1-RC178-r2", "Beta-0.9.1-RC178-r2", "0.9.1");
 
         static void BuildTestPlayer(string folder, string label, string versionName)
         {
@@ -310,6 +310,10 @@ namespace Colares.EditorTools
             if (versionName == "0.9.1")
             {
                 Atlas162.Check();
+                var arrival = Resources.LoadAll<Mesh>("Colares/Desembarque178");
+                foreach (var name in new[] { "Desembarque178", "Barranco", "Malhadeira", "Raízes", "Pegadas", "Tábuas pintadas", "Marcas de chuva" })
+                    if (!arrival.Any(mesh => mesh.name == name && mesh.vertexCount > 0))
+                        throw new InvalidDataException("Malha de chegada ausente: " + name);
                 foreach (string item in new[] { "Letreiro", "Couro", "Papel", "Clipe", "Cartografia" })
                     if (!Resources.Load<Texture2D>("Colares/Folio176/" + item))
                         throw new InvalidDataException("Recurso de interface ausente: " + item);

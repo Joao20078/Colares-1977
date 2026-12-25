@@ -17,7 +17,12 @@ namespace Colares {
    (Lex.Key("Controls.15"),Key.Escape),(Lex.Key("Controls.16"),Key.Enter),(Lex.Key("Controls.17"),Key.UpArrow),(Lex.Key("Controls.18"),Key.DownArrow),
    (Lex.Key("Controls.19"),Key.LeftArrow),(Lex.Key("Controls.20"),Key.RightArrow)
   };
+  // Keep the enum order and saved action names stable across player and Editor.
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
   public const int Editable=(int)Cmd.Close;
+#else
+  public const int Editable=(int)Cmd.Stats;
+#endif
   const string Prefix="Colares.Binding.";
   static InputActionMap map;
   static InputAction[] actions;
@@ -109,6 +114,10 @@ namespace Colares {
    bool valid=true;
    for(int i=0;i<keys.Length;i++){
     Cmd id=(Cmd)i;
+    if(id==Cmd.Stats&&i>=Editable){
+     actions[i]=map.AddAction(id.ToString(),InputActionType.Button);
+     continue;
+    }
     actions[i]=map.AddAction(id.ToString(),InputActionType.Button,PathFor(defaults[i].key));
     Key key=keys[i]=i<Editable?(Key)PlayerPrefs.GetInt(Prefix+id,(int)defaults[i].key):defaults[i].key;
     if((i<Editable&&!Allowed(key))||Array.IndexOf(keys,key,0,i)>=0)valid=false;
@@ -117,6 +126,7 @@ namespace Colares {
    actions[(int)Cmd.Look]=map.AddAction("Look",InputActionType.Value,"<Mouse>/delta");
    labels[(int)Cmd.Shutter]=Lex.Key("Controls.30");labels[(int)Cmd.Look]=Lex.Key("Controls.31");
    for(int i=0;i<keys.Length;i++){
+    if((Cmd)i==Cmd.Stats&&i>=Editable)continue;
     if(!valid)keys[i]=defaults[i].key;
     if(keys[i]!=defaults[i].key)actions[i].ApplyBindingOverride(0,PathFor(keys[i]));
     labels[i]=Format(keys[i]);
@@ -125,7 +135,7 @@ namespace Colares {
    Inverted=PlayerPrefs.GetInt("Colares.InvertPad")==1;
    walkStick=map.AddAction("WalkStick",InputActionType.Value,"<Gamepad>/leftStick");
    viewStick=map.AddAction("ViewStick",InputActionType.Value,"<Gamepad>/rightStick");
-   for(int i=0;i<padPaths.Length;i++)if(padPaths[i]!=null)actions[i].AddBinding("<Gamepad>/"+padPaths[i]);
+   for(int i=0;i<padPaths.Length;i++)if(padPaths[i]!=null&&((Cmd)i!=Cmd.Stats||i<Editable))actions[i].AddBinding("<Gamepad>/"+padPaths[i]);
    actions[(int)Cmd.Close].AddBinding("<Gamepad>/start");
    for(int i=0;i<4;i++)actions[(int)Cmd.Up+i].AddBinding("<Gamepad>/leftStick/"+padPaths[(int)Cmd.Up+i].Substring(5));
    foreach(var action in map.actions)action.performed+=Device;

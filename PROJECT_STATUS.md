@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.1 — RC178.0 r2
+
+Beta para testes da campanha em Windows x64. O Play Mode concluiu a rota guiada dos oito capítulos e do epílogo e releu oito checkpoints. O primeiro executável chegou ao cais. A r2 abriu o menu e reconheceu a partida. A campanha completa no Windows segue pendente. [Relatório e capturas](My%20project/QA/Beta091-RC178.md)
+
 ## RC178.0 — First Impression & Player Experience Overhaul
 
 Miguel começa no trapiche sul, voltado para a vila. O Play Mode confirmou o percurso a pé até a carta, a continuidade do filtro nos diálogos e a campanha guiada com 16 evidências, oito restaurações e epílogo. A Beta 0.9.1 distribuída permanece inalterada. [Relatório técnico](My%20project/QA/FirstImpression178.md) · [58 capturas](My%20project/QA/Screenshots/FirstImpression/index.html)
