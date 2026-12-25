@@ -58,6 +58,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  static string LastSound(VillageResident10 actor,int id){
   // First impressions, not proof or an extra step in the investigation.
   return (actor.RecentSignal,id) switch{
+   (40,_)=>Lex.Key("Vigia.knock"),
+   (41,_)=>Lex.Key("Vigia.foot"),
+   (42,_)=>Lex.Key("Vigia.wall"),
+   (43,_)=>Lex.Key("Vigia.bell"),
+   (44,_)=>Lex.Key("Vigia.water"),
+   (45,_)=>Lex.Key("Vigia.paddle"),
    (28,0)=>Lex.Key("VillageDialogue.32"),
    (28,_)=>Lex.Key("VillageDialogue.33"),
    (29,4)=>Lex.Key("VillageDialogue.34"),

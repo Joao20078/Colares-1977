@@ -59,7 +59,7 @@ public static class InteractionFocus120 {
  public static Camera View(){if(!player)player=Object.FindAnyObjectByType<FoundationPlayer>();if(player&&(!camera||!camera.transform.IsChildOf(player.transform)))camera=player.GetComponentInChildren<Camera>();return camera&&camera.isActiveAndEnabled?camera:null;}
  static Investigation11 journal; static StoryExpansion19 expansion; static PhotoArchive45 album;
  static UnityEngine.SceneManagement.Scene checkedScene; static float nextLookup;
- public static bool Blocked(){if(PhotoArchive45.ClosedFrame==Time.frameCount||FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Time.timeScale<=0||(!Application.isBatchMode&&Cursor.lockState!=CursorLockMode.Locked)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return true;var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+ public static bool Blocked(bool allowViewfinder=false){if((!allowViewfinder&&PhotoArchive45.ClosedFrame==Time.frameCount)||FieldArchive134.IsOpen||FieldArchive134.ClosedFrame==Time.frameCount||Locations1213.IsOpen||Locations1213.ClosedFrame==Time.frameCount||Inventory1202.IsOpen||Inventory1202.ClosedFrame==Time.frameCount||Time.timeScale<=0||(!Application.isBatchMode&&Cursor.lockState!=CursorLockMode.Locked)||OptionalArchive68.IsOpen||Notebook107.IsOpen||Notebook107.ClosedFrame==Time.frameCount)return true;var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
  if(scene!=checkedScene||Time.unscaledTime>=nextLookup){
   bool changed=scene!=checkedScene;checkedScene=scene;nextLookup=Time.unscaledTime+1;
   if(changed||!hands){
@@ -75,7 +75,7 @@ public static class InteractionFocus120 {
   if(changed||!expansion)expansion=Object.FindAnyObjectByType<StoryExpansion19>();
   if(changed||!album)album=Object.FindAnyObjectByType<PhotoArchive45>();
  }
- return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||album.Aiming));}
+ return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||album.Aiming&&!allowViewfinder));}
  public static Component Target(){if(VillageDialogue10.ClosedFrame==Time.frameCount||Cinematic15.ClosedFrame==Time.frameCount)return null;if(frame==Time.frameCount)return target;frame=Time.frameCount;target=null;var c=View();if(!c||Blocked()||VillageDialogue10.Speaking)return null;if(hands&&hands.isActiveAndEnabled&&hands.Carrying)return target=hands;
  float rank=float.PositiveInfinity;
  var optional=OptionalArchive68.Current;

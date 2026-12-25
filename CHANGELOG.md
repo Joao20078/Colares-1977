@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.3 — Mystery & Horror Director · RC180
+
+A seleção considera o que Miguel já viu, como se desloca e quanto tempo passou em silêncio. Novos sinais no cais, nas casas, na vila e na mata usam luz, som e resposta ao olhar. O visor preserva o encontro ativo. O caderno guarda o relato depois do detalhe decisivo. As anotações e reações acrescentam 12 chaves aos dez idiomas.
+
 ## RC179 — Narrative & Gameplay Director
 
 Miguel pode confrontar o negativo do cais com a fotografia antiga e retornar aos moradores. As respostas ficam no caderno por slot. A escuta do quarto continua disponível com os dois papéis. Conversas preservam o ambiente e a faixa. A gravação automática de JSON e miniatura sai do quadro da porta nas configurações testadas. Foram incluídas 22 chaves em dez idiomas.

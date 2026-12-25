@@ -4368,6 +4368,54 @@ MonoBehaviour:
     m_Localized: Trocar a foto da direita
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: "Duas batidas sob o cais. A \xE1gua se abriu de dentro para fora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: Parei de andar. Mais um passo, e a sombra passou por mim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: "A luz desenhou uma janela na parede. Desse lado n\xE3o h\xE1 janela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: "As luzes atravessaram a rua. O sino respondeu do ch\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: O reflexo ficou no rio depois que a luz sumiu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: Na clareira, a luz contornava um vazio. De dentro veio o som de um remo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: "Bater duas vezes \xE9 pedir passagem. Mas quem pediu estava debaixo da t\xE1bua."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: Deixa passar. Se o senhor correr, vai ouvir dois correndo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: Fechei a veneziana. A claridade ficou do lado de dentro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: "Eu conhe\xE7o o sino da capela. Esse bateu debaixo dos meus p\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: "Apaguei o lampi\xE3o pra conferir. Aquela luz n\xE3o era nossa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: Se disserem que era o rio, pergunte onde amarraram a canoa.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -348,6 +348,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
    Vector3 offset=Vector3.ClampMagnitude(AnomalyDirector.Point-origin,19);
    signature.transform.position=Vector3.Lerp(signature.transform.position,origin+offset,1-Mathf.Exp(-dt*10));
    target=(.23f+.11f*AnomalyDirector.Hush)*(VillageDialogue10.Speaking?.24f:1);
+   if(AnomalyDirector.Mystery)target*=AnomalyDirector.Undertone;
    if(Time.unscaledTime>=nextOcclusion)
     signalWall.cutoffFrequency=Obstructed(listener,signature.transform.position)?1900:14000;
   }

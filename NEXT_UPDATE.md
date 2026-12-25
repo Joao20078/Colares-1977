@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.3 — Mystery & Horror Director · RC180
+
+Em um perfil de teste, continuar uma partida anterior, usar o visor em cada região e conferir as abas Sinais e Fotos depois de reabrir o jogo. Medir uma noite completa em ritmo normal, incluindo a mata depois da capela e os acessos às casas. Preservar a Beta já distribuída até encerrar o playtest.
+
 ## RC179 — Narrative & Gameplay Director
 
 Priorizar o percurso natural, pedir ajuda antes de colher as pistas, reabrir saves da Beta r2 em um perfil descartável e repetir o ensaio de portas a 1080p em interiores variados. Não substituir a Beta distribuída antes de concluir as observações do playtest.

@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.3 — Mystery & Horror Director · RC180
+
+A RC180 acrescenta seis encontros noturnos opcionais, registros fotográficos e comentários de testemunhas. O Editor completou duas rotas guiadas por manchetes diferentes. O ensaio de interrupção verificou que Miguel não antecipa o sino no caderno. [Relatório, medições e 31 capturas](My%20project/QA/Mystery180.md). Revisão local sem build.
+
 ## RC179 — Narrative & Gameplay Director
 
 RC179 reúne fotografia de campo, seis pedidos de moradores, objetivos no alto, um intervalo no primeiro quarto e salvamentos automáticos em segundo plano. O Play Mode concluiu duas campanhas guiadas pela segunda manchete, com 16 documentos, oito verificações de campo e seis respostas recuperadas do disco. Sem nova build. [Relatório técnico e capturas](My%20project/QA/Narrative179.md).

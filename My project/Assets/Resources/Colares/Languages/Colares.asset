@@ -4363,6 +4363,54 @@ MonoBehaviour:
     m_Key: Dir.swap
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Key: AnomalyDirector.40
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Key: AnomalyDirector.41
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Key: AnomalyDirector.42
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Key: AnomalyDirector.43
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Key: AnomalyDirector.44
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Key: AnomalyDirector.45
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Key: Vigia.knock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Key: Vigia.foot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Key: Vigia.wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Key: Vigia.bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Key: Vigia.water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Key: Vigia.paddle
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -4366,6 +4366,54 @@ MonoBehaviour:
     m_Localized: Rechtes Bild wechseln
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: Zweimal klopfte es unter dem Steg. Das Wasser teilte sich von innen her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: Ich blieb stehen. Noch ein Schritt, und der Schatten zog an mir vorbei.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: Das Licht zeichnete ein Fenster an die Wand. Auf der Seite ist keins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: "Die Lichter \xFCberquerten die Stra\xDFe. Aus dem Boden antwortete eine Glocke."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: "Das Spiegelbild blieb auf dem Fluss, als das Licht l\xE4ngst erloschen war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: "Auf der Lichtung umrahmte Licht eine Leere. Darin h\xF6rte ich ein Paddel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: "Zweimal klopfen hei\xDFt, lass mich durch. Nur kam es von unter den Brettern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: "Lassen Sie es vorbei. Wenn Sie laufen, h\xF6ren Sie zwei laufen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: Ich schloss den Laden. Das Licht blieb drinnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: "Ich kenne die Kapellenglocke. Diese hier l\xE4utete unter meinen F\xFC\xDFen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: "Ich l\xF6schte die Lampe zur Probe. Das war nicht unser Licht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: "Wenn es der Fluss gewesen sein soll, fragen Sie, wo das Kanu vert\xE4ut war."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

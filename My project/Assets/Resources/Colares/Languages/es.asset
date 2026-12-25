@@ -4366,6 +4366,54 @@ MonoBehaviour:
     m_Localized: Cambiar foto derecha
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: "Dos golpes bajo el muelle. El agua se abri\xF3 desde dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: "Me detuve. Un paso m\xE1s y la sombra me adelant\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: "La luz dibuj\xF3 una ventana en la pared. De ese lado no hay ventana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: "Las luces cruzaron la calle. La campana respondi\xF3 desde el suelo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: "El reflejo sigui\xF3 en el r\xEDo cuando la luz desapareci\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: "En el claro, la luz bordeaba un vac\xEDo. Dentro son\xF3 un remo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: "Dos golpes son para pedir paso. Pero quien pidi\xF3 estaba bajo las tablas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: "Deje que pase. Si corre, va a o\xEDr a dos corriendo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: "Cerr\xE9 la persiana. La luz se qued\xF3 dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: "Conozco la campana de la capilla. Esa son\xF3 bajo mis pies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: "Apagu\xE9 el farol para comprobarlo. Esa luz no era nuestra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: "Si le dicen que era el r\xEDo, pregunte d\xF3nde amarraron la canoa."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

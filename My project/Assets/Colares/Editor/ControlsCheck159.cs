@@ -37,6 +37,7 @@ namespace Colares.EditorTools {
    if(Arg("-route178"))path="QA/Screenshots/FirstImpression/Campaign/";
    if(Arg("-first178"))path="QA/Screenshots/FirstImpression/"+(Arg("-before178")?"Before/":"After/");
    if(Arg("-walk178"))path="QA/Screenshots/FirstImpression/Walk/";
+   if(Arg("-mystery180"))path="QA/Screenshots/Mystery180/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

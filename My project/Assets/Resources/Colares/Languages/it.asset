@@ -4368,6 +4368,54 @@ MonoBehaviour:
     m_Localized: Cambia foto a destra
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: "Due colpi sotto il pontile. L\u2019acqua si \xE8 aperta da dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: "Mi sono fermato. Un altro passo e l\u2019ombra mi ha superato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: La luce ha disegnato una finestra sul muro. Da quel lato non ci sono finestre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: Le luci hanno attraversato la strada. La campana ha risposto dal suolo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: "Il riflesso \xE8 rimasto sul fiume dopo che la luce \xE8 svanita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: "Nella radura la luce delimitava un vuoto. Da l\xEC \xE8 venuto il rumore di un remo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: Si bussa due volte per chiedere permesso. Ma chi bussava era sotto le assi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: "Lasci che passi. Se corre sentir\xE0 correre in due."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: "Ho chiuso la persiana. La luce \xE8 rimasta dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: Conosco la campana della cappella. Questa suonava sotto i miei piedi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: Ho spento la lampada per controllare. Quella luce non era nostra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: Se dicono che era il fiume, chieda dove hanno legato la canoa.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -133,6 +133,7 @@ namespace Colares.EditorTools {
    if(Arg("-uiCampaign176"))marker=Path.Combine(folder,"story176.txt");
    if(Arg("-beta177"))marker=Path.Combine(folder,detour?"other177.txt":Arg("-final177")?"final177.txt":"story177.txt");
    if(Arg("-route178"))marker=Path.Combine(folder,"campaign178.txt");
+   if(Arg("-mystery180"))marker=Path.Combine(folder,"mystery180.txt");
    if(Arg("-legacy174"))marker=Path.Combine(folder,"prior174.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
@@ -340,6 +341,10 @@ namespace Colares.EditorTools {
    Assert(!torch.enabled&&!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Chegada");
    Debug.Log($"RC168 entrega {visitor.transform.position} fov={eye.fieldOfView} mãos livres");
    Frame("chegada");yield return 5;
+   if(Arg("-mystery180")){
+    var night=CheckMystery180(menu);while(night.MoveNext())yield return night.Current;
+    yield break;
+   }
    if(Arg("-first178")){
     var landing=Landing178();while(landing.MoveNext())yield return landing.Current;
     yield break;

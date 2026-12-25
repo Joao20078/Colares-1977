@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.3 — Mystery & Horror Director · RC180
+
+A próxima rodada deve registrar em quais capítulos os jogadores encontram os sinais sem conhecer suas condições. Comparar períodos de silêncio e encontros interrompidos, além do tempo de quadro no cais e na vila à noite.
+
 ## RC179 — Narrative & Gameplay Director
 
 A próxima rodada deve comparar a primeira manchete com a segunda, conferir a duração das pausas durante a exploração livre e medir o tempo de quadro em outras casas. A RC179 permanece em validação local.

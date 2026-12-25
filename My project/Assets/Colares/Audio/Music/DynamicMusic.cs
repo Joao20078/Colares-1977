@@ -208,6 +208,10 @@ namespace Colares
                 else if (StoryEvents1211.InField && !light && !incident && StoryEvents1211.FieldNoise<.12f)
                     target = StoryEvents1211.FieldQuiet>.55f ? Track.Silence : Current;
             }
+            // Let the sound in the scene tell the player which way to turn.
+            // A passing glint must not select a new track every time it flickers.
+            if (!paused && !main && scene < 0 && AnomalyDirector.Mystery && !speaking && !study)
+                target = AnomalyDirector.MysteryScore ? Track.Suspense : Track.Silence;
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {

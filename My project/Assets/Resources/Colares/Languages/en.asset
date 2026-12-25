@@ -4368,6 +4368,54 @@ MonoBehaviour:
     m_Localized: Change right print
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: Two knocks under the pier. The water parted from within.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: I stopped walking. One more step, and the shadow passed me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: "Light traced a window on the wall. There\u2019s no window on that side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: The lights crossed the street. A bell answered from the ground.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: The reflection stayed on the river after the light vanished.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: In the clearing, light outlined a void. A paddle sounded inside it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: Two knocks mean let me through. Whoever asked was under the boards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: "Let it pass. If you run, you\u2019ll hear two people running."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: I shut the shutters. The light stayed inside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: I know the chapel bell. That one rang under my feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: "I put the lamp out to check. That light wasn\u2019t ours."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: If they say it was the river, ask where they tied up the canoe.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

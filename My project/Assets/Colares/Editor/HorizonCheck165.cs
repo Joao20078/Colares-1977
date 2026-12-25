@@ -233,6 +233,134 @@ namespace Colares.EditorTools {
    menu.SendMessage("NewGame");yield return 9;
    Verify(residents.All(a=>a.Remembered<0)&&Campaign163.GetInt(AnomalyDirector.SecondPage)==0,"Novo slot sem lembranças");
   }
+  // Exercise the same scene, listener, bindings and disk saves as the campaign.
+  // The six isolated renders force only the onset. Update runs the entire sequence.
+  static IEnumerator CheckMystery180(Menu16 menu){
+   Assert(ControlsSession&&Application.productName=="ControlsQA159","Perfil de ensaio");
+   anomalies=Object.FindAnyObjectByType<AnomalyDirector>();
+   weather=Object.FindAnyObjectByType<AtmosphericWeather26>();
+   homes=GameObject.Find("Village homes").transform;
+   var house=homes.Find("Casa 1");
+   stops[8]=("casa",house.TransformPoint(.05f,2.31f,-1.65f),house.TransformPoint(1.5f,1.81f,.98f));
+   var signature=Read<AudioSource>(Object.FindAnyObjectByType<AmbientSound130>(),"signature");
+   var pool=Read<AudioSource[]>(Object.FindAnyObjectByType<AmbientSound130>(),"voices");
+   var start=Director.GetMethod("Begin",Hidden);
+   var select=Director.GetMethod("Choose",Hidden);
+   var mystery=Director.GetMethod("Negative",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+   var people=Object.FindObjectsByType<VillageResident10>();
+   var oldPage=Campaign163.GetInt(AnomalyDirector.Key);
+   Time.captureDeltaTime=.08f;
+   typeof(Menu16).GetProperty("FreeExploration").SetValue(null,true);
+   typeof(AtmosphericWeather26).GetMethod("RestoreClock",Hidden).Invoke(weather,new object[]{.5f});
+   Phenomena12.Rest(600);
+   // Interrupt a visible crossing before the answering bell, then simulate a fresh session.
+   PointNight(0);yield return 12;
+   start.Invoke(anomalies,new object[]{43,eye});
+   yield return 94;
+   Verify(AnomalyDirector.Current==43&&Read<bool>(anomalies,"observed"),"Clarão anterior ao sino");
+   yield return K.Tab;yield return 5;
+   Verify(!AnomalyDirector.Active&&Notebook107.IsOpen&&!AnomalyDirector.Recorded(43,0,Campaign163.GetInt(AnomalyDirector.SecondPage)),"Interrupção sem antecipar o sino");
+   yield return K.Escape;yield return 5;
+   anomalies.ResetSession(false);
+   var stations=new[]{3,4,8,0,3,4};
+   int expected=0;
+   int Pick(int id,int n,float dark)=>(int)select.Invoke(anomalies,new object[]{AnomalyDirector.Catalog[id].place,n,dark,.3f});
+   for(int n=40;n<46;n++){
+    var entry=AnomalyDirector.Catalog[n];
+    PointNight(stations[n-40]);yield return 10;
+    Director.GetField("eye",Hidden).SetValue(anomalies,eye);
+    bool offered=false,allowed=true;
+    var seed=UnityEngine.Random.state;
+    UnityEngine.Random.InitState(1977+n);
+    for(int k=0;k<320;k++){
+     allowed&=Pick(n,15,.1f)<28&&Pick(n,entry.threshold-1,1)!=n;
+     offered|=Pick(n,15,1)==n;
+    }
+    UnityEngine.Random.state=seed;
+    Verify(allowed&&offered,"Seleção noturna e limiar "+n);
+    Frame("antes-"+n);yield return 4;
+    start.Invoke(anomalies,new object[]{n,eye});
+    bool shot=false,interact=false,stored=false;
+    float hush=0,peak=0,master=0,location=0,volume=0;
+    int witnesses=0;
+    for(int f=0;f<350&&AnomalyDirector.Current==n;f++){
+     float u=Read<float>(anomalies,"elapsed")/entry.seconds;
+     if(f%2==0){
+      if(signature.isPlaying)location=Mathf.Max(location,Maximum(signature));
+      foreach(var v in pool)if(v.isPlaying&&v.outputAudioMixerGroup&&v.outputAudioMixerGroup.name=="Fenomenos")
+       volume=Mathf.Max(volume,Maximum(v));
+      master=Mathf.Max(master,Maximum());
+      peak=Mathf.Max(peak,Read<Light>(anomalies,"spill").intensity);
+      hush=Mathf.Max(hush,AnomalyDirector.Hush);
+      witnesses=Mathf.Max(witnesses,people.Count(a=>a.Remembered==n));
+     }
+     if(!shot&&u>(n==44?.37f:n==41?.38f:n==42?.35f:.5f)){Frame("sinal-"+n);shot=true;}
+     if(n==44&&u>.69f&&!stored){stored=true;Frame("reflexo");}
+     if(n==40&&!interact&&u>.55f){
+      interact=true;
+      yield return K.P;yield return 4;
+      Verify(AnomalyDirector.Current==40&&PhotoArchive45.UsingCamera,"Visor mantém o fenômeno");
+      Frame("visor");yield return 5;
+      int framed=(int)mystery.Invoke(null,new object[]{eye});
+      Debug.Log("RC180 visor alvo="+framed+" ponto="+AnomalyDirector.Point);
+      InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+      InputSystem.QueueStateEvent(mouse,new MouseState());yield return 5;
+      Verify(Campaign163.Photos().Count(p=>p.EndsWith("-signal40.png"))==1&&(int)mystery.Invoke(null,new object[]{eye})<0,"Negativo único do cais");
+      yield return K.P;yield return 3;
+      Verify(AnomalyDirector.Current==40&&!PhotoArchive45.UsingCamera,"Guardar a câmera sem cancelar a cena");
+     }
+     yield return 1;
+    }
+    int page=Campaign163.GetInt(AnomalyDirector.SecondPage);
+    expected|=1<<(n-32);
+    Debug.Log($"RC180 sinal={n} local={entry.place} ouvido={location:F6} efeito={volume:F6} saída={master:F6} silêncio={hush:F3} luz={peak:F3} testemunhas={witnesses} página={page:X} olho={eye.transform.position}");
+    Verify(shot&&AnomalyDirector.Recorded(n,0,page)&&peak>0&&hush>.5f,"Testemunho e iluminação "+n);
+    Verify(location>1e-6f&&volume>1e-6f&&master>0&&master<1,"Áudio posicional "+n);
+    var light=Read<Light>(anomalies,"spill");
+    Verify(!light.enabled&&!light.cookie&&AnomalyDirector.Noise==0&&AnomalyDirector.Hush==0&&
+     Shader.GetGlobalVector("_ColaresShadow")==Vector4.zero&&Shader.GetGlobalVector("_ColaresWake")==Vector4.zero&&
+     Shader.GetGlobalVector("_ColaresGlimmer")==Vector4.zero,"Limpeza "+n);
+    if(n==41)Verify(Read<bool>(anomalies,"answerStep"),"Passo ao parar");
+    yield return 7;
+   }
+   PointNight(0);yield return 14;
+   for(int i=0;i<240&&Campaign163.Pending;i++)yield return 1;
+   Verify(!Campaign163.Pending&&Campaign163.GetInt(AnomalyDirector.Key)==oldPage,"Gravar sem mudar os 32 primeiros bits");
+   Campaign163.Scan();
+   typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+   menu.SendMessage("Load");yield return 22;
+   Verify(!Campaign163.Recovered(0)&&Campaign163.GetInt(AnomalyDirector.SecondPage)==expected&&
+    Campaign163.GetInt("Colares.Negativos180")==1&&Campaign163.Photos().Any(p=>p.EndsWith("-signal40.png")),"Memória e foto depois do disco");
+   bool repeat=false;
+   for(int n=40;n<46;n++){
+    PointNight(stations[n-40]);yield return 6;
+    for(int i=0;i<100;i++)repeat|=Pick(n,15,1)==n;
+   }
+   Verify(!repeat,"Excluir todos os seis reencontros após carregar");
+   PointNight(0);yield return 6;
+   yield return K.Tab;yield return 6;
+   var diary=Object.FindAnyObjectByType<Notebook107>();
+   diary.SendMessage("Section",4);yield return 7;Frame("sinais");yield return 5;
+   diary.SendMessage("Section",6);yield return 8;Frame("negativo");yield return 5;
+   yield return K.Escape;yield return 8;
+   // No Begin call or timer override here. Leave the game clock running for a
+   // normal free-roam draw, then interrupt it by opening the actual notebook.
+   Time.captureDeltaTime=.15f;
+   PointNight(0);yield return 5;
+   float since=Time.time;
+   for(int i=0;i<1600&&!AnomalyDirector.Active;i++)yield return 1;
+   Debug.Log($"RC180 espontâneo={AnomalyDirector.Current} segundos={Time.time-since:F1} espera={Read<float>(anomalies,"wait"):F2} livre={Menu16.FreeExploration}");
+   Verify(AnomalyDirector.Active&&Time.time-since>10,"Seleção autônoma após pausa");
+   if(AnomalyDirector.Active){
+    yield return 22;Frame("escolha-livre");yield return 3;
+    yield return K.Tab;yield return 4;
+    Verify(Notebook107.IsOpen&&!AnomalyDirector.Active&&!Read<Light>(anomalies,"spill").enabled&&
+     Shader.GetGlobalVector("_ColaresShadow")==Vector4.zero,"Caderno interrompe a ocorrência");
+    yield return K.Escape;yield return 45;
+    Verify(!AnomalyDirector.Active&&!Notebook107.IsOpen,"Sem reinício imediato");
+   }
+   Debug.Log("RC180 fim do ensaio de mistério");
+  }
   static IEnumerator Survey165(){
    eye=InteractionFocus120.View();
    var body=visitor.GetComponent<CharacterController>();

@@ -1,0 +1,334 @@
+Trechos do Unity Editor, perfil ControlsQA159. Ordem de execução e limites em Mystery180.md.
+
+--- baseline ---
+RC162 tabela pt-BR = 1099
+RC162 tabela en = 1099
+RC162 tabela es = 1099
+RC162 tabela fr = 1099
+RC162 tabela de = 1099
+RC162 tabela it = 1099
+RC162 tabela ru = 1099
+RC162 tabela zh-Hans = 1099
+RC162 tabela ja = 1099
+RC162 tabela ko = 1099
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 saída 0
+
+--- alternative ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 amostra cais frames=96 ms=1523.9 fps=63.00 mediana=15.27 p95=19.65 pico=0.100242 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC168 resposta 1 fase=0 luz=0,83 visível=True memória=1
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-19.00, 0.24, 134.43)
+RC177 disco 1 acervo=2 destino=0 fotos=0 notas=0 próximoFilme=2
+RC168 amostra quarto frames=96 ms=939.9 fps=102.14 mediana=9.57 p95=11.67 pico=0.034409 luz=False dia=0.52 corte=144 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 2 fase=1 luz=0,77 visível=True memória=3
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 2 acervo=4 destino=7 fotos=0 notas=0 próximoFilme=3
+RC168 amostra noite frames=96 ms=1554.9 fps=61.74 mediana=15.29 p95=20.76 pico=0.083938 luz=False dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1534.5 fps=62.56 mediana=14.86 p95=18.65 pico=0.097591 luz=True dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 3 fase=2 luz=0,77 visível=True memória=7
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 3 acervo=6 destino=7 fotos=0 notas=0 próximoFilme=4
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(-0.01, 0.24, 186.23)
+RC177 disco 4 acervo=8 destino=7 fotos=0 notas=0 próximoFilme=5
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 resposta 5 fase=4 luz=0,77 visível=True memória=31
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-50.00, 0.31, -31.53)
+RC177 disco 5 acervo=10 destino=7 fotos=0 notas=0 próximoFilme=6
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=63
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(-12.21, 0.84, -63.04)
+RC177 disco 6 acervo=12 destino=15 fotos=0 notas=0 próximoFilme=7
+RC168 amostra ponte frames=96 ms=1058.7 fps=90.68 mediana=10.30 p95=15.30 pico=0.098076 luz=True dia=0.00 corte=88 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 7 fase=6 luz=0,77 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=0 notas=0 próximoFilme=8
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=255
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00179
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(19.97, 0.24, 143.24)
+RC177 disco 8 acervo=16 destino=-1 fotos=0 notas=0 próximoFilme=9
+RC168 edição 1 desvio=True
+RC159 captura retorno 1920x1080
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+--- night ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Seleção noturna e limiar 40
+RC159 captura antes-40 1920x1080
+RC159 captura sinal-40 1920x1080
+RC159 OK Visor mantém o fenômeno
+RC159 captura visor 1920x1080
+RC180 visor alvo=40 ponto=(-74.23, 0.38, -24.03)
+RC159 OK Negativo único do cais
+RC159 OK Guardar a câmera sem cancelar a cena
+RC180 sinal=40 local=Bank ouvido=0,014540 efeito=0,099880 saída=0,125659 silêncio=0,840 luz=5,000 testemunhas=1 página=100 olho=(-64.00, 2.04, -32.00)
+RC159 OK Testemunho e iluminação 40
+RC159 OK Áudio posicional 40
+RC159 OK Limpeza 40
+RC159 OK Seleção noturna e limiar 41
+RC159 captura antes-41 1920x1080
+RC159 captura sinal-41 1920x1080
+RC180 sinal=41 local=Forest ouvido=0,045188 efeito=0,099006 saída=0,075025 silêncio=0,840 luz=4,000 testemunhas=2 página=300 olho=(31.00, 1.85, 0.00)
+RC159 OK Testemunho e iluminação 41
+RC159 OK Áudio posicional 41
+RC159 OK Limpeza 41
+RC159 OK Passo ao parar
+RC159 OK Seleção noturna e limiar 42
+RC159 captura antes-42 1920x1080
+RC159 captura sinal-42 1920x1080
+RC180 sinal=42 local=Home ouvido=0,097302 efeito=0,055654 saída=0,076644 silêncio=0,840 luz=14,000 testemunhas=3 página=700 olho=(11.35, 2.44, -65.05)
+RC159 OK Testemunho e iluminação 42
+RC159 OK Áudio posicional 42
+RC159 OK Limpeza 42
+RC159 OK Seleção noturna e limiar 43
+RC159 captura antes-43 1920x1080
+RC159 captura sinal-43 1920x1080
+RC180 sinal=43 local=Village ouvido=0,081818 efeito=0,113346 saída=0,094942 silêncio=0,840 luz=3,000 testemunhas=3 página=F00 olho=(2.45, 1.80, -58.60)
+RC159 OK Testemunho e iluminação 43
+RC159 OK Áudio posicional 43
+RC159 OK Limpeza 43
+RC159 OK Seleção noturna e limiar 44
+RC159 captura antes-44 1920x1080
+RC159 captura sinal-44 1920x1080
+RC159 captura reflexo 1920x1080
+RC180 sinal=44 local=Bank ouvido=0,017167 efeito=0,079198 saída=0,077615 silêncio=1,000 luz=7,000 testemunhas=1 página=1F00 olho=(-64.00, 2.04, -32.00)
+RC159 OK Testemunho e iluminação 44
+RC159 OK Áudio posicional 44
+RC159 OK Limpeza 44
+RC159 OK Seleção noturna e limiar 45
+RC159 captura antes-45 1920x1080
+RC159 captura sinal-45 1920x1080
+RC180 sinal=45 local=Forest ouvido=0,050890 efeito=0,082285 saída=0,069391 silêncio=1,000 luz=4,772 testemunhas=1 página=3F00 olho=(31.00, 1.85, 0.00)
+RC159 OK Testemunho e iluminação 45
+RC159 OK Áudio posicional 45
+RC159 OK Limpeza 45
+RC159 OK Gravar sem mudar os 32 primeiros bits
+RC159 OK Memória e foto depois do disco
+RC159 OK Excluir todos os seis reencontros após carregar
+RC159 captura sinais 1920x1080
+RC159 captura negativo 1920x1080
+RC180 espontâneo=13 segundos=100,8 espera=-0,03 livre=True
+RC159 OK Seleção autônoma após pausa
+RC159 captura escolha-livre 1920x1080
+RC159 OK Caderno interrompe a ocorrência
+RC159 OK Sem reinício imediato
+RC180 fim do ensaio de mistério
+RC159 saída 0
+
+--- dark ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 OK Clarão anterior ao sino
+RC159 OK Interrupção sem antecipar o sino
+RC159 OK Seleção noturna e limiar 40
+RC159 captura antes-40 1920x1080
+RC159 captura sinal-40 1920x1080
+RC159 OK Visor mantém o fenômeno
+RC159 captura visor 1920x1080
+RC180 visor alvo=40 ponto=(-75.91, 0.38, -26.86)
+RC159 OK Negativo único do cais
+RC159 OK Guardar a câmera sem cancelar a cena
+RC180 sinal=40 local=Bank ouvido=0,015807 efeito=0,106860 saída=0,095865 silêncio=0,840 luz=5,000 testemunhas=1 página=100 olho=(-64.00, 2.04, -32.00)
+RC159 OK Testemunho e iluminação 40
+RC159 OK Áudio posicional 40
+RC159 OK Limpeza 40
+RC159 OK Seleção noturna e limiar 41
+RC159 captura antes-41 1920x1080
+RC159 captura sinal-41 1920x1080
+RC180 sinal=41 local=Forest ouvido=0,068142 efeito=0,109021 saída=0,088206 silêncio=0,840 luz=4,000 testemunhas=2 página=300 olho=(31.00, 1.85, 0.00)
+RC159 OK Testemunho e iluminação 41
+RC159 OK Áudio posicional 41
+RC159 OK Limpeza 41
+RC159 OK Passo ao parar
+RC159 OK Seleção noturna e limiar 42
+RC159 captura antes-42 1920x1080
+RC159 captura sinal-42 1920x1080
+RC180 sinal=42 local=Home ouvido=0,087695 efeito=0,074442 saída=0,077825 silêncio=0,840 luz=14,000 testemunhas=3 página=700 olho=(11.35, 2.44, -65.05)
+RC159 OK Testemunho e iluminação 42
+RC159 OK Áudio posicional 42
+RC159 OK Limpeza 42
+RC159 OK Seleção noturna e limiar 43
+RC159 captura antes-43 1920x1080
+RC159 captura sinal-43 1920x1080
+RC180 sinal=43 local=Village ouvido=0,070472 efeito=0,096763 saída=0,127063 silêncio=0,840 luz=3,000 testemunhas=3 página=F00 olho=(2.45, 1.80, -58.60)
+RC159 OK Testemunho e iluminação 43
+RC159 OK Áudio posicional 43
+RC159 OK Limpeza 43
+RC159 OK Seleção noturna e limiar 44
+RC159 captura antes-44 1920x1080
+RC159 captura sinal-44 1920x1080
+RC159 captura reflexo 1920x1080
+RC180 sinal=44 local=Bank ouvido=0,020719 efeito=0,022351 saída=0,078122 silêncio=1,000 luz=7,000 testemunhas=1 página=1F00 olho=(-64.00, 2.04, -32.00)
+RC159 OK Testemunho e iluminação 44
+RC159 OK Áudio posicional 44
+RC159 OK Limpeza 44
+RC159 OK Seleção noturna e limiar 45
+RC159 captura antes-45 1920x1080
+RC159 captura sinal-45 1920x1080
+RC180 sinal=45 local=Forest ouvido=0,041387 efeito=0,083570 saída=0,070147 silêncio=1,000 luz=4,772 testemunhas=1 página=3F00 olho=(31.00, 1.85, 0.00)
+RC159 OK Testemunho e iluminação 45
+RC159 OK Áudio posicional 45
+RC159 OK Limpeza 45
+RC159 OK Gravar sem mudar os 32 primeiros bits
+RC159 OK Memória e foto depois do disco
+RC159 OK Excluir todos os seis reencontros após carregar
+RC159 captura sinais 1920x1080
+RC159 captura negativo 1920x1080
+RC180 espontâneo=13 segundos=104,4 espera=-0,03 livre=True
+RC159 OK Seleção autônoma após pausa
+RC159 captura escolha-livre 1920x1080
+RC159 OK Caderno interrompe a ocorrência
+RC159 OK Sem reinício imediato
+RC180 fim do ensaio de mistério
+RC159 saída 0
+
+--- story ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 amostra cais frames=96 ms=1656.1 fps=57.97 mediana=16.35 p95=25.03 pico=0.108082 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 amostra quarto frames=96 ms=1218.9 fps=78.76 mediana=11.95 p95=15.75 pico=0.060600 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 1 fase=0 luz=0,77 visível=True memória=1
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC179Q volta ao quarto no primeiro capítulo
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=3
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1815.1 fps=52.89 mediana=18.37 p95=25.53 pico=0.084482 luz=False dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1546.5 fps=62.07 mediana=15.37 p95=18.44 pico=0.075359 luz=True dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 3 fase=2 luz=0,83 visível=True memória=7
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 5 fase=4 luz=0,77 visível=True memória=31
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=63
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=938.7 fps=102.27 mediana=9.60 p95=11.67 pico=0.117338 luz=True dia=0.00 corte=88 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 resposta 7 fase=6 luz=0,77 visível=True memória=127
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC179Q aproximação Seu Bento Seu Bento (Colares.VillageResident10)
+RC179Q conclusão Seu Bento máscara=1
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC179Q conclusão Dona Celina máscara=3
+RC179Q aproximação Raimundo Raimundo (Colares.VillageResident10)
+RC179Q conclusão Raimundo máscara=7
+RC179Q aproximação Luzia Luzia (Colares.VillageResident10)
+RC179Q conclusão Luzia máscara=15
+RC179Q aproximação Antonio Antonio (Colares.VillageResident10)
+RC179Q conclusão Antonio máscara=31
+RC179Q aproximação Francisca Francisca (Colares.VillageResident10)
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=255
+RC159 captura negativo 1920x1080
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,0026
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 edição 2 desvio=False
+RC159 captura retorno 1920x1080
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0

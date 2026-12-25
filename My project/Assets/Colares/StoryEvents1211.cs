@@ -88,7 +88,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
    Campaign163.SetInt(AnswerKey,Campaign163.GetInt(AnswerKey)|(1<<chapter));
    return false;
   }
-  if(waitingFor!=count){waitingFor=count;delay=CampaignDirector174.ResponseDelay(count);}
+  if(waitingFor!=count){waitingFor=count;delay=CampaignDirector174.ResponseDelay(count)+Random.Range(.15f,1.55f);}
   if(CinematicAtmosphere133.Visible||AnomalyDirector.Active )return true;
   if((delay-=Time.deltaTime)>0)return true;
   Shape();

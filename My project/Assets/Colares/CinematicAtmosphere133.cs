@@ -125,7 +125,7 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
  void Update(){
   if(crossing||inReel)return;
   if(!player||!glow||Time.timeScale==0)return;
-  if(!InteractionFocus120.View()||InteractionFocus120.Blocked()||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||StoryEvents1211.InField||VillageDialogue10.Speaking){
+  if(!InteractionFocus120.View()||InteractionFocus120.Blocked(active)||AnomalyDirector.Active||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||StoryEvents1211.InField||VillageDialogue10.Speaking){
    if(active)Finish();
    return;
   }
@@ -136,7 +136,7 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
   if(Time.time<Phenomena12.RestUntil||Time.time<nextWindow)return;
   nextWindow=Time.time+.65f;
   int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
-  bool eligible=Menu16.FreeExploration||progress>=3;
+  bool eligible=Menu16.FreeExploration||progress>=3&&progress<16&&(!investigation||!investigation.LeavingRoom);
   if(!eligible)return;
   window=(Menu16.FreeExploration||(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());
   if(!window){

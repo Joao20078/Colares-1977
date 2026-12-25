@@ -198,6 +198,9 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    house=n;title=Family(n);
   }
   if(title=="river")title=Lex.T("Dir.river");
+  if(!attached&&title.StartsWith("signal",System.StringComparison.Ordinal)&&
+     int.TryParse(title.Substring(6),out int eventId)&&eventId>=40&&eventId<AnomalyDirector.Catalog.Length)
+   title=AnomalyDirector.SignalNote(eventId)??Lex.T("Photo.task");
   if(!attached&&title.Contains("_"))title=Lex.Key("Notebook.20");
   Lex.Line((selected+1)+" / "+Prints,ink);
   GUILayout.FlexibleSpace();
@@ -243,17 +246,22 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  }
  IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;
   if(river)plate=-1;
+  int signal=plate<0&&!river?AnomalyDirector.Negative(view):-1;
   if(plate>=0&&(Campaign163.GetInt(Plates)&(1<<plate))!=0)yield break;
   string reason=StoryEvents1211.RiverPlate?Lex.Show(StoryEvents1211.RiverHint):
    subject>=0?Adjustment():obstructed?Lex.T("Dir.obstacle"):null;
-  string missed=Guides&&!river&&plate<0&&!string.IsNullOrEmpty(reason)?Lex.T("Photo.miss")+"  ·  "+reason:null;
- var homes=plate<0&&!river?FindAnyObjectByType<Interaction17>():null;
+  string missed=Guides&&signal<0&&!river&&plate<0&&!string.IsNullOrEmpty(reason)?Lex.T("Photo.miss")+"  ·  "+reason:null;
+ var homes=signal<0&&plate<0&&!river?FindAnyObjectByType<Interaction17>():null;
  int portrait=homes?homes.Portrait(view):-1;
- missNotice=missed!=null;busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
+ missNotice=missed!=null;busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());
  Campaign163.AddPhoto(file);
  if(river){StoryEvents1211.Exposed();message=Lex.T("Photo.stored")+"  ·  "+Lex.T("Dir.river");}
- else if(plate>=0){
+ else if(signal>=0){
+  AnomalyDirector.Developed(signal);
+  var note=AnomalyDirector.SignalNote(signal);
+  message=Lex.T("Photo.stored")+(note==null?"":"  ·  "+note);
+ }else if(plate>=0){
   Campaign163.SetInt(Plates,Campaign163.GetInt(Plates)|(1<<plate));
   message=Lex.T("Photo.stored")+"  ·  "+SubjectName(plate);subject=-1;
  }else if(portrait>=0){
@@ -283,9 +291,8 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    RetroPrompt143.Ink(new Rect(x-1,y-1,length+2,width+2),black);
    RetroPrompt143.Ink(new Rect(x,y,length,width),ivory);
   }
-  // The frame surrounds the optical axis. Only the existing mission meter
-  // can turn it green, and only while the corresponding shot is still due.
-  bool locked=framing==Exposure.Ready||StoryEvents1211.Framed;
+  // The optical frame confirms a field subject or a visible, still unrecorded light.
+  bool locked=framing==Exposure.Ready||StoryEvents1211.Framed||Guides&&AnomalyDirector.Negative(view)>=0;
   if(Guides&&locked)ivory=new Color(.77f,.88f,.62f);
   // Split-image aid and a 35 mm bright frame. The two halves settle with
   // the optical axis, independently of whether the optional guide is enabled.

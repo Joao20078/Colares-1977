@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.3 — Mystery & Horror Director · RC180
+
+A execução dos seis encontros teve início e horário controlados. O sorteio espontâneo foi um toque de metal do catálogo anterior. A rota alternativa precedeu o ajuste final de interpretação das cenas. Na rota sugerida, as amostras do cais e da vila à noite ficaram abaixo de 60 FPS no Editor. Faltam percursos contínuos, revisão auditiva e linguística, testes dos outros cinco negativos e releitura de saves antigos de jogadores.
+
 ## RC179 — Narrative & Gameplay Director
 
 O ensaio do quarto reduziu picos, mas a mediana e o percentil 95 subiram na primeira rodada final. Ainda faltam comparação em outras residências, salvamento manual, fallback sem leitura assíncrona, migração de arquivos reais, análise auditiva e revisão nativa das traduções. As duas campanhas tiveram reposicionamento e a mesma manchete.

@@ -4366,6 +4366,54 @@ MonoBehaviour:
     m_Localized: "Changer le clich\xE9 de droite"
     m_Metadata:
       m_Items: []
+  - m_Id: 1088
+    m_Localized: "Deux coups sous le ponton. L\u2019eau s\u2019est ouverte de l\u2019int\xE9rieur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089
+    m_Localized: "Je me suis arr\xEAt\xE9. Encore un pas et l\u2019ombre m\u2019a d\xE9pass\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1090
+    m_Localized: "La lumi\xE8re a dessin\xE9 une fen\xEAtre sur le mur. Il n\u2019y en a pas de ce c\xF4t\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091
+    m_Localized: "Les lumi\xE8res ont travers\xE9 la rue. La cloche a r\xE9pondu sous mes pieds."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1092
+    m_Localized: "Le reflet est rest\xE9 sur le fleuve apr\xE8s la disparition de la lumi\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093
+    m_Localized: "Dans la clairi\xE8re, la lumi\xE8re cernait un vide. Un bruit de rame en est sorti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1094
+    m_Localized: "On frappe deux fois pour passer. Mais l\xE0, \xE7a venait de sous les planches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1095
+    m_Localized: Laissez passer. Si vous courez, vous entendrez deux personnes courir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1096
+    m_Localized: "J\u2019ai ferm\xE9 le volet. La lumi\xE8re est rest\xE9e dedans."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1097
+    m_Localized: "Je connais la cloche de la chapelle. Celle-l\xE0 sonnait sous mes pieds."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1098
+    m_Localized: "J\u2019ai \xE9teint la lampe pour v\xE9rifier. Ce n\u2019\xE9tait pas notre lumi\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1099
+    m_Localized: "Si on vous dit que c\u2019\xE9tait le fleuve, demandez o\xF9 ils ont attach\xE9 la pirogue."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
