@@ -18,7 +18,10 @@ public sealed class CanoeMotion25:MonoBehaviour {
   }
   rubbing=AudioClip.Create("Amarra de canoa",samples.Length,1,rate,false);
   rubbing.SetData(samples,0);
-  creak=gameObject.AddComponent<AudioSource>();
+  // A boat copied after Start may already have its own instance of the mooring source.
+  foreach(var source in GetComponents<AudioSource>())
+   if(source.clip&&source.clip.name=="Amarra de canoa"){creak=source;break;}
+  if(!creak)creak=gameObject.AddComponent<AudioSource>();
   AmbientSound130.Route(creak,AmbientSound130.Bus.Ambiente);creak.clip=rubbing;creak.spatialBlend=1;creak.loop=true;creak.dopplerLevel=0;
   creak.minDistance=2;creak.maxDistance=15;creak.rolloffMode=AudioRolloffMode.Linear;
   creak.volume=.29f;creak.pitch=1+Mathf.Sin(phase)*.11f;
@@ -26,6 +29,14 @@ public sealed class CanoeMotion25:MonoBehaviour {
  }
  void OnDestroy(){if(rubbing)Destroy(rubbing);}
  void Awake(){origin=transform.localPosition;rotation=transform.localRotation;phase=origin.x*.7f;}
+ internal void Moor(Transform post){
+  origin=transform.localPosition;rotation=transform.localRotation;phase=origin.x*.7f;
+  bollard=post;
+  // A cloned hull initially references the original pier. Give it its own line.
+  if(!pierHalf||!bowHalf){pierHalf=bowHalf=null;return;}
+  pierHalf=Instantiate(pierHalf,post,true);bowHalf=Instantiate(bowHalf,post,true);
+  Float(origin,rotation,0);
+ }
  bool underway;
  [SerializeField] Transform bollard,pierHalf,bowHalf;
  float stroke;

@@ -158,7 +158,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
    feet.PlayOneShot(soles[(int)MaterialUnderfoot.Wet*Variants+choice],gain*.33f*wetBlend);
   // A second resonator beneath the deck, only on selected contacts.
   if(floor==MaterialUnderfoot.Timber&&side>0&&choice==0){
-   bool pier=at.x< -47&&Mathf.Abs(at.z+32)<5;
+   bool pier=at.x< -47&&Mathf.Abs(at.z+32)<5||VillageSet159.AtLanding(at);
    AmbientSound130.Play(pier?AmbientSound130.Cue.Costado:AmbientSound130.Cue.Creak,
     AmbientSound130.Bus.Efeitos,at-Vector3.up*.24f,master*(pier?.23f:.14f),true,1.06f-.22f*pace);
   }
@@ -205,7 +205,9 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   roofRain.pitch=Mathf.MoveTowards(roofRain.pitch,byPier?.72f:byRadio?1.32f:1,Time.deltaTime*.72f);
   roofRain.panStereo=Mathf.Lerp(roofRain.panStereo,Mathf.Sin(pos.z*.73f)*shelter*.14f,Time.deltaTime*3);
   // Keep the sound beside the listener as Miguel follows the riverbank.
-  water.transform.position=new Vector3(-55,0,Mathf.Clamp(player.position.z,-88,276));
+  var wp=player.position;
+  float south=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-63,-82,wp.z))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(36,13,Mathf.Abs(wp.x)));
+  water.transform.position=Vector3.Lerp(new Vector3(-55,0,Mathf.Clamp(wp.z,-88,276)),new Vector3(wp.x,0,-93),south);
   if(climate&&climate.lightning){float flash=climate.lightning.intensity;if(flash>.1f&&previousFlash<=.1f){thunderDelay=Random.Range(1.2f,3.5f);thunderPosition=player.position+new Vector3(-30,12,25);}previousFlash=flash;}
  if(thunderDelay>=0){thunderDelay-=Time.deltaTime;if(thunderDelay<0&&thunder){eventSource.transform.position=thunderPosition;eventSource.PlayOneShot(thunder,master*.7f);}}
  nextEvent-=Time.deltaTime;

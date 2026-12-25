@@ -1,5 +1,9 @@
 # Changelog
 
+## RC178.0 — First Impression & Player Experience Overhaul
+
+Reconstrução do desembarque sul com barranco, passarela, canoas, redes, rastros de lama, áudio espacial e placas pintadas. A chegada apresenta Miguel e a primeira casa. Raimundo orienta o jogador por escrito. O mapa identifica os dois portos. O caderno preserva as indicações de cômodo e móvel. O visor dá retorno de enquadramento. A textura PSX permanece ativa durante conversas e inspeções. [Comparações](My%20project/QA/Screenshots/FirstImpression/index.html)
+
 ## Beta 0.9.1 — Windows x64
 
 Beta baseada na RC177.0. A rotina de build mantém o perfil anterior e verifica a cena, as artes de interface e as dez tabelas de idiomas. Corrigida a ampliação do Canvas ao aplicar a preferência antiga de tela cheia. Revistos o contraste, os números e a filtragem da marca. Retirado o selo duplicado sobre a imagem do cais. Mantidas a marca na abertura e nos créditos.

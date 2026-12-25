@@ -47,7 +47,9 @@ namespace Colares {
   FoundationPlayer reporter;
   Cinematic15 film;
   float since,next;
-  bool offeredAtNight;
+  bool offeredAtNight,offeredDirections;
+  float directionUntil;
+  VillageResident10 greeter;
   string hint;
   int generation;
   Lesson current;
@@ -65,7 +67,7 @@ namespace Colares {
    if(!practice&&!Menu16.FreeExploration&&Narrative121.Filed&&story.Length>0&&story.Total==story.Length)return;
    if(VillageDialogue10.Speaking){Done(Lesson.Talk);return;}
    if(Notebook107.IsOpen){Done(Lesson.Book);return;}
-   if(generation!=revision){generation=revision;next=since=0;offeredAtNight=false;}
+   if(generation!=revision){generation=revision;next=since=directionUntil=0;offeredAtNight=offeredDirections=false;greeter=null;}
    if((film&&film.Playing)||StoryEvents1211.Active||InteractionFocus120.Blocked()||!InteractionFocus120.View())return;
    if(!Needs(current)&&since>0){next=Time.time+.25f;since=0;}
    var target=InteractionFocus120.Target();
@@ -87,14 +89,28 @@ namespace Colares {
      Show(Lesson.Record,Lex.Key("Arrival.5"));
     else if((target is HouseDoor91||target is RadioInteraction29||target is Television106||target is InteractiveProp17||target is Cinematic15)&&Needs(Lesson.Use))Show(Lesson.Use,Lex.Key("Arrival.6"));
    }
-   if(hint!=null||target)return;
+   if(hint!=null||target||PhotoArchive45.UsingCamera)return;
    if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
    else if(Needs(Lesson.Walk))Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
    else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
+   else if(Needs(Lesson.Talk)&&story.Total==0&&!Menu16.FreeExploration&&reporter&&
+           (reporter.transform.position-new Vector3(0,0,-72)).sqrMagnitude<85&&NearNets()){
+    Show(Lesson.Talk,Lex.Key("Arrival.fisher"));
+   }
    else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
-    Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.12"));
+    Show(Lesson.Book,FieldKeys());
    else if(Needs(Lesson.Photo)&&(story.Total>0||Phenomena12.Disturbance>.1f||!Needs(Lesson.Record)))
     Show(Lesson.Photo,Label(Cmd.Camera)+Lex.Key("Arrival.13")+Label(Cmd.Shutter)+Lex.Key("Arrival.14"));
+  }
+  static string FieldKeys()=>Label(Cmd.Book)+"  "+Title(Cmd.Book)+"     "+Label(Cmd.Map)+"  "+Title(Cmd.Map);
+  bool NearNets(){
+   if(!offeredDirections){
+    offeredDirections=true;
+    directionUntil=Time.time+6;
+    foreach(var r in VillageResident10.ActiveResidents)
+     if(r&&r.residentName=="Raimundo"){greeter=r;break;}
+   }
+   return greeter&&Time.time<directionUntil&&(greeter.transform.position-new Vector3(3,0,-70)).sqrMagnitude<18;
   }
   void Show(Lesson lesson,string text){
    if(hint!=null)return;

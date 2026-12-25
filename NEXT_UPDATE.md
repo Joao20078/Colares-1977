@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC178.0 — First Impression & Player Experience Overhaul
+
+Observar uma primeira partida de 15 minutos sem instruções externas. Registrar se o jogador reconhece Raimundo, encontra a carta e distingue o porto sul do cais de Seu Bento sem usar a assistência. Medir CPU e GPU sob chuva e à noite no trapiche, repetir com lanterna e verificar posições antigas de salvamento na margem.
+
 ## Beta 0.9.1 — Windows x64
 
 Usar uma campanha de teste em espaço vazio no executável. Verificar pausa, lanterna e retomada depois de reiniciar. Medir tempos de quadro na curva oeste e no cais à noite. Preservar as campanhas existentes.

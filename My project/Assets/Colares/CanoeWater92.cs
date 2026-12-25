@@ -7,12 +7,15 @@ public sealed class CanoeWater92:MonoBehaviour {
  static readonly int WorldToCanoe=Shader.PropertyToID("_WorldToCanoe"),CutCount=Shader.PropertyToID("_CanoeCutCount"),Flow=Shader.PropertyToID("_CanoeFlow");
  void Start(){
   var root=GameObject.Find("RC07 Waterfront");
-  if(root)foreach(Transform t in root.transform){
-   if(!t.name.StartsWith("Fishing canoe")||count>=boats.Length)continue;
-   motions[count]=t.GetComponent<CanoeMotion25>();
-   var hull=t.Find("Curved wooden hull");
-   boats[count++]=hull?hull:t;
-  }
+  if(root)foreach(Transform t in root.transform)if(t.name.StartsWith("Fishing canoe"))Register(t);
+ }
+ internal void Register(Transform t){
+  var hull=t.Find("Curved wooden hull");
+  if(!hull)hull=t;
+  for(int i=0;i<count;i++)if(boats[i]==hull)return;
+  if(count>=boats.Length)return;
+  motions[count]=t.GetComponent<CanoeMotion25>();
+  boats[count++]=hull;
  }
  void LateUpdate(){
   int n=0;

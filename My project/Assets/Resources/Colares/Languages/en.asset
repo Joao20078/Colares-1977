@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "My editor in Bel\xE9m gave me one page. He asked if I would bring back an answer."
+    m_Localized: "I'm Miguel Almeida, a reporter from Bel\xE9m. My paper sent me to Colares to talk to the people who saw the lights."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3985,7 +3985,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: The boatman left a note in the first house on the left.
+    m_Localized: Go past the shop and enter the first house on the left. Look for the note on the dresser.
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4250,6 +4250,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: Recent accounts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: Are you Miguel, from the paper? Your room is past the shop, on the left. The boatman left a note on the dresser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: Raimundo is by the nets. He knows the village.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: Step back a little
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: Photo saved without the clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: South landing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: West pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "West pier \u2022 first fishing crate by Seu Bento\u2019s ropes"
     m_Metadata:
       m_Items: []
   references:

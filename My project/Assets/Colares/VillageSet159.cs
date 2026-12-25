@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace Colares {
- public sealed class VillageSet159:ScriptableObject {
+ public sealed partial class VillageSet159:ScriptableObject {
   internal static Vector3 ShopLamp {get;private set;}
   public Mesh[] clothes,tables;
   public Mesh frame,glass,record;
@@ -226,6 +226,7 @@ namespace Colares {
       foreach(var piece in Resources.LoadAll<Mesh>("Reportagem165"))
        if(piece.name=="Mangue"||piece.name=="Taboa")parts[piece.name]=piece;
       if(parts.ContainsKey("Mangue")&&parts.ContainsKey("Taboa")){
+       SouthLanding(region,set,flood,Plant,Lamp);
        var marsh=new System.Random(19771209);
        float Jitter()=>2*(float)marsh.NextDouble()-1;
        void Habitat(Vector3 p,bool tree,float size,bool barrier=false){

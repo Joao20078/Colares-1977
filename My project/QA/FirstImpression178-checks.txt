@@ -1,0 +1,326 @@
+COLARES — 1977    RC178.0    UNITY EDITOR
+Trechos dos logs de Play Mode em ordem de execução. O segundo ensaio falhou e foi repetido após correções.
+
+— Beta 0.9.1 · referência visual —
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC178 chegada (0.00, 0.10, -75.00) frente=(0.00, 0.00, 1.00) objetivo=0
+RC178 Nilo Pires (16.24, 0.04, 0.08)
+RC178 Luzia (-2.49, -0.02, 174.14)
+RC178 Seu Bento (-60.68, 0.32, -32.00)
+RC178 Joana Sales (4.32, -0.05, -29.98)
+RC178 Antonio (14.05, -0.03, 0.14)
+RC178 Dona Celina (2.69, 0.08, -55.09)
+RC178 Raimundo (2.37, 0.08, -68.21)
+RC178 Francisca (-3.34, 0.00, 108.83)
+RC178 01-primeiro-passo filtro=True alvo=935x480 escala=1
+RC159 OK Caminhar desde a chegada
+RC178 02-caminho filtro=True alvo=935x480 escala=1
+RC178 03-caderno filtro=True alvo=x escala=1
+RC178 04-mapa filtro=True alvo=x escala=1
+RC178 05-visor filtro=True alvo=935x480 escala=1
+RC178 06-antes filtro=True alvo=935x480 escala=1
+RC178 07-conversa filtro=True alvo=x escala=1
+RC178 08-depois filtro=True alvo=935x480 escala=1
+RC178 09-porto filtro=True alvo=935x480 escala=1
+RC178 10-barranco filtro=True alvo=935x480 escala=1
+RC178 11-rua filtro=True alvo=935x480 escala=1
+RC178 12-venda filtro=True alvo=935x480 escala=1
+RC178 13-pesca filtro=True alvo=935x480 escala=1
+RC178 14-recado filtro=True alvo=935x480 escala=1
+RC178 15-rio filtro=True alvo=935x480 escala=1
+RC178 16-curva filtro=True alvo=935x480 escala=1
+RC159 saída 0
+
+— Ensaio intermediário · leitura tardia do slot e controlador inativo durante poses —
+CharacterController.Move called on inactive controller
+RC159 FALHOU Checkpoint do trapiche
+RC159 saída 1
+
+— Desembarque e filtro · ensaio corrigido —
+RC178 madeira, margem e marcas do desembarque 28662 triângulos
+RC162 tabela pt-BR = 1063
+RC162 tabela en = 1063
+RC162 tabela es = 1063
+RC162 tabela fr = 1063
+RC162 tabela de = 1063
+RC162 tabela it = 1063
+RC162 tabela ru = 1063
+RC162 tabela zh-Hans = 1063
+RC162 tabela ja = 1063
+RC162 tabela ko = 1063
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC178 chegada (0.00, 0.37, -96.61) frente=(0.00, 0.00, 1.00) objetivo=0
+RC178 Dona Celina (2.70, 0.08, -55.06)
+RC178 Joana Sales (4.32, -0.05, -29.97)
+RC178 Nilo Pires (16.23, 0.04, 0.09)
+RC178 Antonio (14.04, -0.03, 0.14)
+RC178 Raimundo (2.37, 0.08, -68.21)
+RC178 Francisca (-3.66, 0.00, 108.84)
+RC178 Seu Bento (-60.71, 0.32, -32.00)
+RC178 Luzia (-2.28, -0.01, 172.77)
+RC178 01-primeiro-passo filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC178 26-retomada filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 26-retomada
+RC178 27-mapa-no-porto filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC178 02-caminho filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 02-caminho
+RC178 fim da caminhada (0.00, 0.14, -73.51)
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC178 03-caderno filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 03-caderno
+RC178 04-mapa filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC178 05-visor filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 05-visor
+RC178 06-antes filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC178 07-conversa filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC178 08-depois filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 09-porto filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 09-porto
+RC178 10-barranco filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 10-barranco
+RC178 11-rua filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 11-rua
+RC178 12-venda filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 12-venda
+RC178 13-pesca filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 13-pesca
+RC178 14-recado filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 14-recado
+RC178 15-rio filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 15-rio
+RC178 16-curva filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 16-curva
+RC159 OK Novo ponto de entrega
+RC159 OK Recortes de água nos dois cascos novos
+RC159 OK Amarras com reprodução espacial
+RC178 17-amarra filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 17-amarra
+RC178 18-cascos filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 18-cascos
+RC178 19-trapiche filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 19-trapiche
+RC178 20-margem filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 20-margem
+RC178 21-vila filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 21-vila
+RC178 22-tabua filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 22-tabua
+RC178 23-rede filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 23-rede
+RC159 OK Proteção lateral -1
+RC159 OK Proteção lateral 1
+RC178 24-noite filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 24-noite
+RC178 25-lanterna filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 25-lanterna
+RC159 OK Extremidade do trapiche
+RC159 saída 0
+
+— Campanha e restauração · 1080p —
+RC178 madeira, margem e marcas do desembarque 28662 triângulos
+RC162 tabela pt-BR = 1065
+RC162 tabela en = 1065
+RC162 tabela es = 1065
+RC162 tabela fr = 1065
+RC162 tabela de = 1065
+RC162 tabela it = 1065
+RC162 tabela ru = 1065
+RC162 tabela zh-Hans = 1065
+RC162 tabela ja = 1065
+RC162 tabela ko = 1065
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC178 desembarque 853x480 câmera=Player camera amostragem=Point
+RC178 fechar o mapa 853x480 câmera=Player camera amostragem=Point
+RC168 amostra cais frames=96 ms=1501.0 fps=63.96 mediana=14.89 p95=18.80 pico=0.101302 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC174 segmentos no plano XZ entre 16 itens anterior=1359,5 proposto=744,2
+RC174 destino=0 coleta=0 orientação=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC168 amostra quarto frames=96 ms=1013.3 fps=94.74 mediana=9.83 p95=13.40 pico=0.091352 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC174 destino=7 coleta=7 orientação=Última anotação  /  Casa de Miguel • ao lado do rádio na sala
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC178 cena 1 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-12.21, 0.84, -63.04)
+RC178 retomada 1 853x480 câmera=Player camera amostragem=Point
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Cais oeste • primeira caixa de pesca, junto às cordas de Seu Bento
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC174 destino=1 coleta=1 orientação=Conferir quando o motor parou  /  Barracão de pesca • bancada dos fundos, ao norte do trapiche
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC178 cena 2 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC178 retomada 2 853x480 câmera=Player camera amostragem=Point
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1582.6 fps=60.66 mediana=15.89 p95=20.77 pico=0.085233 luz=False dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1490.7 fps=64.40 mediana=15.21 p95=17.95 pico=0.076308 luz=True dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal • atrás da segunda casa à esquerda
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC174 destino=2 coleta=2 orientação=A que horas o rádio se calou?  /  Casa do rádio • na mesa da primeira casa à direita
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC178 cena 3 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC178 retomada 3 853x480 câmera=Player camera amostragem=Point
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio • na cômoda ao sul da encruzilhada da mata
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC174 destino=9 coleta=9 orientação=A música parou também na venda?  /  Comércio do norte • balcão, ao lado da porta
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC178 cena 4 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC178 retomada 4 853x480 câmera=Player camera amostragem=Point
+RC177 disco 4 acervo=8 destino=15 fotos=1 notas=15 próximoFilme=5
+RC174 destino=15 coleta=15 orientação=Conferir as iniciais no relatório  /  Posto de atendimento • mesa do rádio, do lado de fora
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC174 destino=8 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC178 cena 5 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC178 retomada 5 853x480 câmera=Player camera amostragem=Point
+RC177 disco 5 acervo=10 destino=11 fotos=1 notas=31 próximoFilme=6
+RC174 destino=11 coleta=11 orientação=Bilhete de família  /  Distrito norte • primeira varanda à esquerda, na mesa de dentro
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC174 destino=10 coleta=10 orientação=Reconstituir a vista da porta  /  Capela do norte • mesa lateral
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC178 cena 6 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC178 retomada 6 853x480 câmera=Player camera amostragem=Point
+RC177 disco 6 acervo=12 destino=3 fotos=1 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=1019.9 fps=94.13 mediana=10.28 p95=13.46 pico=0.074744 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC174 destino=12 coleta=12 orientação=Mapa da trilha leste  /  Distrito norte • casa da última varanda à direita
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC178 cena 7 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC178 retomada 7 853x480 câmera=Player camera amostragem=Point
+RC177 disco 7 acervo=14 destino=14 fotos=1 notas=127 próximoFilme=8
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC174 destino=13 coleta=13 orientação=Conferir a última folha antes de escrever  /  Depois da ponte do igarapé • mesa da cabana na mata
+RC177 aproximação 13 em (241.48, 1.68, 36.20) foco= obstáculo=Side wall distância=0,47/1,43
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC178 cena 8 853x480 câmera=Cinematic camera amostragem=Point
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,0132
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC178 retomada 8 853x480 câmera=Player camera amostragem=Point
+RC177 disco 8 acervo=16 destino=-1 fotos=1 notas=255 próximoFilme=9
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+— Percurso a pé · do checkpoint à primeira pista —
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC178 chegada (0.00, 0.37, -96.61) frente=(0.00, 0.00, 1.00) objetivo=0
+RC178 Antonio (14.03, -0.03, 0.14)
+RC178 Raimundo (2.37, 0.08, -68.21)
+RC178 Seu Bento (-60.76, 0.32, -32.00)
+RC178 Joana Sales (4.32, -0.05, -30.08)
+RC178 Dona Celina (2.69, 0.08, -55.09)
+RC178 Francisca (-3.43, 0.00, 108.83)
+RC178 Nilo Pires (16.22, 0.04, 0.09)
+RC178 Luzia (-2.49, -0.02, 174.15)
+RC178 01-primeiro-passo filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC178 26-retomada filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 26-retomada
+RC178 27-mapa-no-porto filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC178 02-caminho filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 02-caminho
+RC178 fim da caminhada (0.00, 0.14, -73.51)
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC178 03-caderno filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 03-caderno
+RC178 04-mapa filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC178 05-visor filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 05-visor
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC178 06-antes filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC178 07-conversa filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC178 08-depois filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.98) chão=True
+RC178 28-pouso filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 28-pouso
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC178 29-porta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC178 30-carta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC178 31-descoberta filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 saída 0
+
+— Documento opcional após o percurso a pé · trecho final —
+RC178 32-pista filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 32-pista
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC178 33-leitura filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 OK Abrir documento no caderno
+RC178 34-arquivo filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 OK Retomar após a leitura
+RC178 35-retorno filtro=True alvo=935x480 escala=1
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 saída 0

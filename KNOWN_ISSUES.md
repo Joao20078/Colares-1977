@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC178.0 — First Impression & Player Experience Overhaul
+
+Os tempos de quadro no percentil 95 chegaram a 18,80 ms no trapiche e 20,77 ms à noite no Editor em 1080p. Os ensaios de 96 quadros por local não garantem 60 FPS sustentados. O percurso a pé cobre até a primeira carta. A verificação dos oito capítulos usa deslocamento guiado entre locais. Faltam observação de iniciantes, sessões longas e revisão linguística completa. [Medições](My%20project/QA/FirstImpression178.md)
+
 ## Beta 0.9.1 — Windows x64
 
 Em resoluções de saída inferiores à do monitor escolhidas explicitamente, a ampliação do Windows ainda pode suavizar o texto. A validação no executável chegou ao menu. O teste dos slots, da campanha completa e da estabilidade dos quadros no player permanece pendente.

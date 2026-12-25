@@ -473,7 +473,12 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
  }
  if(social&&!talking)target*=Quaternion.Euler(3+4*Mathf.Sin(gesturePhase*3.4f),2,dominant*4);
  if(resident&&!talking&&activity=="Marcando a direção")target*=Quaternion.Euler(6+10*Mathf.Sin(idlePhase*3),0,-5);
- if(talking){float nod=Mathf.Max(0,Mathf.Sin(gesturePhase*.73f+individual*4));target*=Quaternion.Euler(5f*nod*nod*nod*talkBlend,0,dominant*1.8f*talkBlend);}
+ if(talking){
+   float rhythm=gesturePhase*.73f+individual*4;
+   float nod=Mathf.Pow(Mathf.Max(0,Mathf.Sin(rhythm)),3);
+   float aside=Mathf.Pow(Mathf.Max(0,Mathf.Cos(rhythm*.43f+individual)),6);
+   target*=Quaternion.Euler((3.6f*nod+1.8f*aside)*talkBlend,dominant*6*aside*talkBlend,dominant*1.6f*nod*talkBlend);
+  }
  if(breathPose>0&&talking)target*=Quaternion.Euler(5*breathPose,0,dominant*3*breathPose);
  if(memory>0)target=Quaternion.Slerp(target,headRest*Quaternion.Euler(quietAnswer?-8:17,localId==0?-35:29,quietAnswer?-7:4),memory);
  if(resident&&resident.Recounting)target=headRest*Quaternion.Euler(5-resident.Glance*19,4+resident.Glance*38,-3);

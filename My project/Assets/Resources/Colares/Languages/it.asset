@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Il caporedattore a Bel\xE9m mi ha dato una pagina. Mi ha chiesto se sarei tornato con una risposta."
+    m_Localized: "Sono Miguel Almeida, cronista di Bel\xE9m. Il giornale mi ha mandato a Colares a sentire chi ha visto le luci."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3985,7 +3985,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: Il barcaiolo ha lasciato un messaggio nella prima casa a sinistra.
+    m_Localized: "Supera il negozio ed entra nella prima casa a sinistra. Cerca il biglietto sul com\xF2."
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4250,6 +4250,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: Resoconti recenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: "Lei \xE8 Miguel, quello del giornale? La sua stanza \xE8 dopo il negozio, a sinistra. Il barcaiolo ha lasciato un biglietto sul com\xF2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: "Raimundo \xE8 vicino alle reti. Conosce il villaggio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: Fai un passo indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: "Foto salvata senza registrare l\u2019indizio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: Molo sud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: Molo ovest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "Molo ovest \u2022 prima cassa da pesca accanto alle corde di Seu Bento"
     m_Metadata:
       m_Items: []
   references:

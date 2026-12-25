@@ -277,20 +277,24 @@ public sealed class Cinematic15 : MonoBehaviour {
     if(phase==1&&t>.69f){phase=2;SoundAtHull(cinematic.transform,false);}
     break;
    }
-   case 1:Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
+   case 1:
+    if(VillageSet159.AtLanding(gameplay.transform.position))
+     Frame(new(-5.62f,.61f,-96.94f),new(-4.24f,1.02f,-94.01f),new(-2.6f,.32f,-93.64f),new(-1.27f,1.13f,-88.16f),56,1,.25f);
+    else Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
    case 2:{
    // From the room to the street. The last frame shares Miguel's real lens and pose.
    float u=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.09f,.96f,t));
    var eye=gameplay.transform;
    var start=eye.position+new Vector3(-.62f,.18f,1.18f);
-   var aim=Quaternion.LookRotation(new Vector3(-9.9f,1.95f,-65)-start);
+    bool south=VillageSet159.AtLanding(eye.position);
+   var aim=Quaternion.LookRotation((south?new Vector3(-2.46f,.13f,-92.72f):new Vector3(-9.9f,1.95f,-65))-start);
    float pass=Reduced?1:u;
    cinematic.transform.SetPositionAndRotation(Vector3.Lerp(start,eye.position,pass),
     Quaternion.Slerp(aim,eye.rotation,pass));
    cinematic.fieldOfView=Mathf.Lerp(49,playerFov,pass);
    if(phase==0&&t>.34f){
     phase=1;
-    AmbientSound130.Play(Cue.Creak,AmbientSound130.Bus.Ambiente,new(-6.2f,1.1f,-65),.36f,true,.86f);
+    AmbientSound130.Play(Cue.Creak,AmbientSound130.Bus.Ambiente,south?new Vector3(-1.41f,.65f,-92.59f):new Vector3(-6.2f,1.1f,-65),.36f,true,.86f);
    }
    break;
   }

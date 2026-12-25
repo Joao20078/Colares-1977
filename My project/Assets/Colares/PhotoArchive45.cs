@@ -26,7 +26,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  }
  int subject=-1;
  Vector3 focus;
- enum Exposure { None, Far, Adjust, Ready }
+ enum Exposure { None, Far, Near, Adjust, Ready }
  Exposure framing;
  // Use the same physical detail for the field note and the matching photograph.
  internal static bool VisibleSite(int i,Vector3 origin,float range,out Vector3 at){
@@ -52,10 +52,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    var point=view.WorldToViewportPoint(at);
    subject=i;focus=point;
    bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.16f&&Mathf.Abs(point.y-.5f)<=.14f;
-   framing=distance>6.4f?Exposure.Far:distance<1.35f||!centered?Exposure.Adjust:Exposure.Ready;
+   framing=distance>6.4f?Exposure.Far:distance<1.35f?Exposure.Near:!centered?Exposure.Adjust:Exposure.Ready;
    return;
   }
  }
+ string Adjustment()=>Lex.T(framing==Exposure.Far?"Photo.approach":framing==Exposure.Near?"Photo.back":"Photo.frame");
  void Guide(){
   if(!Guides||subject<0||busy||framing==Exposure.None)return;
   float w=Screen.width,h=Screen.height;
@@ -77,7 +78,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
     Stroke(new(p.x,p.y-(sy>0?9:0),2,10));
    }
   }
-  string cue=!aiming?Label(Cmd.Camera):Lex.T(ready?"Photo.ready":framing==Exposure.Far?"Photo.approach":"Photo.frame");
+  string cue=!aiming?Label(Cmd.Camera):ready?Label(Cmd.Shutter)+"  "+Lex.T("Photo.ready"):Adjustment();
   var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/52),14,22)),color);
   style.alignment=TextAnchor.MiddleCenter;
   string label=SubjectName(subject)+"    /    "+cue;
@@ -197,6 +198,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   if(aiming&&!busy&&Tap(Cmd.Shutter))StartCoroutine(Capture(framing==Exposure.Ready?subject:-1));
  }
  IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;
+  string missed=Guides&&!river&&subject>=0&&plate<0&&focus.z>0?Lex.T("Photo.miss")+"  ·  "+Adjustment():null;
  var homes=plate<0&&!river?FindAnyObjectByType<Interaction17>():null;
  int portrait=homes?homes.Portrait(view):-1;
  busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
@@ -208,7 +210,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   message=Lex.T("Photo.stored")+"  ·  "+SubjectName(plate);subject=-1;
  }else if(portrait>=0){
   message=Family(portrait)+"  ·  "+FamilyCaption(portrait);
- }else message=Lex.Key("PhotoArchive.8")+Label(Cmd.Book)+Lex.Key("PhotoArchive.9");
+ }else message=missed??Lex.Key("PhotoArchive.8")+Label(Cmd.Book)+Lex.Key("PhotoArchive.9");
  Arrival159.Done(Lesson.Photo);}catch(System.Exception e){message=Lex.Key("PhotoArchive.10");Debug.LogWarning(e.Message);}finally{RenderTexture.active=previous;if(image)Destroy(image);busy=false;}notice=Time.time+3;}
  void OnGUI(){if(Time.timeScale<=0||!view||!view.enabled)return;int depth=GUI.depth;GUI.depth=-200;
  if(aiming&&!busy)Viewfinder();

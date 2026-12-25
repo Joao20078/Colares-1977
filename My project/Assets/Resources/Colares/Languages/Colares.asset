@@ -4247,6 +4247,34 @@ MonoBehaviour:
     m_Key: Chart.seen
     m_Metadata:
       m_Items: []
+  - m_Id: 1059
+    m_Key: Arrival.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Key: Arrival.fisher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Key: Photo.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Key: Photo.miss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Key: Chart.landing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Key: Chart.west
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Key: Route.bento
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

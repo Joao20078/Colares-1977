@@ -23,7 +23,11 @@ namespace Colares
         public Transform Item(int id) => id < evidence.Length ? evidence[id] : expansion.clues[id-evidence.Length];
         public string Title(int id) => Lex.Scene(id < evidence.Length ? titles[id] : expansion.titles[id-evidence.Length]);
         public string Text(int id) => id < evidence.Length ? descriptions[id] : expansion.notes[id-evidence.Length];
-        public string Place(int id) => locations != null && id < locations.Length ? Lex.Scene(locations[id]) : Title(id);
+        public string Place(int id)
+        {
+            if(id==6)return Lex.T("Route.bento");
+            return locations!=null && id<locations.Length ? Lex.Scene(locations[id]) : Title(id);
+        }
         // Pairs follow Miguel's questions. Neither interviews nor the river excursion gate collection.
         static readonly int[] itinerary = { 0,7, 1,6, 2,9, 5,4, 8,15, 3,10, 11,12, 13,14 };
         public static readonly string[] CrossChecks = {
@@ -68,12 +72,13 @@ namespace Colares
             if(id<0)return Lead();
             if(Total==0)return CampaignDirector174.Action(0,id,Lead());
             string place=Place(id);
-            int dot=place.IndexOf('•');
+            // Keep the exact room and surface in every language, even when the
+            // route changes after collecting an item out of order.
             // Several consecutive stops share a building. The first landmark alone
             // used to send Miguel outside his own house in search of another address.
             if(id==7||id==8||id==3||id==11||id==12||id==14)
                 return Title(id)+"  /  "+place;
-            return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+(dot>0?place.Substring(0,dot).TrimEnd():place);
+            return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+place;
         }
         public string Reflection()
         {

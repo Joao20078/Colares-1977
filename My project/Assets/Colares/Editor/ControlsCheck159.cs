@@ -34,6 +34,9 @@ namespace Colares.EditorTools {
    if(Arg("-ui176"))path=InterfaceFolder;
    if(Arg("-uiCampaign176"))path="QA/Screenshots/Remastered/Story/";
    if(Arg("-beta177"))path=BetaFolder;
+   if(Arg("-route178"))path="QA/Screenshots/FirstImpression/Campaign/";
+   if(Arg("-first178"))path="QA/Screenshots/FirstImpression/"+(Arg("-before178")?"Before/":"After/");
+   if(Arg("-walk178"))path="QA/Screenshots/FirstImpression/Walk/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");
@@ -128,6 +131,8 @@ namespace Colares.EditorTools {
     yield break;
    }
    if(Arg("-campaign168")){
+    FullHd178();
+    if(Arg("-route178"))yield return 12;
     var run=Report168(menu);
     while(run.MoveNext())yield return run.Current;
     yield break;

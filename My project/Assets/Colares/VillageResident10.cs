@@ -238,7 +238,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(Physics.CheckCapsule(p+Vector3.up*.32f,p+Vector3.up*1.49f,.28f,~0,QueryTriggerInteraction.Ignore))return;
   transform.SetPositionAndRotation(p,Quaternion.Euler(0,151,0));
   lastPosition=p;hasRoutineTarget=false;
-  wait=24;activityClock=0;activity=Jobs[2];
+  wait=42;activityClock=0;activity=Jobs[2];
  }
  public bool AtSeat=>personality==5&&Vector3.ProjectOnPlane(transform.position-origin,Vector3.up).sqrMagnitude<.0324f;
  void SelectActivity(bool night){
@@ -310,7 +310,12 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(speaking){
    RoutineState=Demonstrating?Jobs[personality]:"Conversando";
    var facing=cam.transform.position-transform.position;facing.y=0;
-   if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),1-Mathf.Exp(-Time.deltaTime*4));
+   if(facing.sqrMagnitude>.01f){
+    // Turn with the shoulders. Let the neck finish the last few degrees.
+    var body=Quaternion.LookRotation(facing)*Quaternion.Euler(0,personality%2==0?8:-7,0);
+    float angle=Quaternion.Angle(transform.rotation,body);
+    transform.rotation=Quaternion.RotateTowards(transform.rotation,body,Mathf.Min(138,angle*5)*Time.deltaTime);
+   }
    routeDeadline=0;Pose(0);return;
   }
   // The two witnesses pause differently and can still be approached mid-gesture.

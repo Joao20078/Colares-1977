@@ -200,6 +200,8 @@ namespace Colares {
    return false;
   }
   bool TryArrival(bool trace){
+   if(gameObject.scene.name=="Colares_RC149"&&GameObject.Find("Campos e margens/Desembarque sul/Pier sul")&&
+      TryFoot(VillageSet159.FerryStep,Quaternion.identity,trace))return true;
    if(TryFoot(arrival,arrivalRotation,trace))return true;
    // Try both sides of the lane before moving any closer to the village.
    for(int i=0;i<18;i++){
@@ -212,7 +214,7 @@ namespace Colares {
   }
   static bool Submerged(RaycastHit hit){
    if(!hit.collider||hit.point.y>-.12f)return false;
-   return hit.collider.name is "River" or "Creek bed" or "Horizon ground";
+   return hit.collider.name is VillageSet159.SouthBank or "River" or "Creek bed" or "Horizon ground";
   }
   bool Footing(Vector3 point){
    if(!Physics.Raycast(point+Vector3.up*.31f,Vector3.down,out var hit,1.32f,~0,QueryTriggerInteraction.Ignore))return false;

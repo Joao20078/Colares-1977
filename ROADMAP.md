@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC178.0 — First Impression & Player Experience Overhaul
+
+Conservar as verificações de chegada, continuidade visual, deslocamento a pé e campanha guiada. Ampliar a travessia sem reposicionamento até o cais oeste e acompanhar o ritmo dos objetivos com novos jogadores. [Ensaios](My%20project/QA/FirstImpression178-checks.txt)
+
 ## RC177.0 — Preparação para a Beta
 
 Preservar os testes das 33 leituras, dos quatro alvos fotográficos e dos oito checkpoints como regressão. Antes de empacotar a próxima Beta, revisar os piores tempos de quadro no PC alvo e a navegação em uma sessão longa. A RC177.0 não inclui executável.

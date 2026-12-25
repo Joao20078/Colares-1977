@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Mein Chefredakteur in Bel\xE9m gab mir eine Seite. Er fragte, ob ich mit einer Antwort zur\xFCckk\xE4me."
+    m_Localized: "Ich bin Miguel Almeida, Reporter aus Bel\xE9m. Meine Zeitung schickt mich nach Colares zu den Leuten, die die Lichter sahen."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3983,7 +3983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: "Der F\xE4hrmann hat im ersten Haus links eine Nachricht hinterlassen."
+    m_Localized: Hinter dem Laden ins erste Haus links gehen. Auf der Kommode liegt ein Zettel.
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4248,6 +4248,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: Letzte Berichte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: Sind Sie Miguel von der Zeitung? Ihr Zimmer ist hinter dem Laden, links. Der Bootsmann hat einen Zettel auf die Kommode gelegt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: Raimundo steht bei den Netzen. Er kennt das Dorf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: "Etwas zur\xFCcktreten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: Foto gespeichert, Hinweis nicht erfasst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: "S\xFCdsteg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: Weststeg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "Weststeg \u2022 erste Fischkiste bei den Seilen von Seu Bento"
     m_Metadata:
       m_Items: []
   references:

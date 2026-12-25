@@ -96,7 +96,12 @@ public sealed class Locations1213:MonoBehaviour {
    float x=Mathf.Clamp(p.x+dx,12,1584-w),y=Mathf.Clamp(p.y+dy,10,855);
    Paper(x,y,w,47);Text(x+6,y,w-12,46,label,25,true);
   }
-  Tag(new(-60,0,-32),Lex.Key("Locations.16"),-147,-42,122);
+  Tag(new(-60,0,-32),Lex.Key("Chart.west"),-189,-42,166);
+  // Leave room for Miguel on the southern fold, even at the end of the pier.
+  var landing=P(VillageSet159.FerryStep);
+  for(int plank=0;plank<7;plank++)
+   Box(landing.x-10*enlargement,landing.y-(plank*6-4)*enlargement,20*enlargement,5*enlargement,Folio176.Wood);
+  Tag(VillageSet159.FerryStep,Lex.Key("Chart.landing"),43,-37,167);
   Tag(new(0,0,-47),Lex.T("Chart.village"),79,0,129);
   Tag(new(0,0,183),Lex.Key("Locations.1"),-222,-66,196);
   Tag(new(0,0,112),Lex.T("Desk.store"),94,-32,243);
@@ -138,8 +143,8 @@ public sealed class Locations1213:MonoBehaviour {
    if(i==4)for(int k=0;k<25;k++)Box(1281+15*Mathf.Cos(k*.26f),y+11*Mathf.Sin(k*.26f),4,4,rust);
    if(i==5){Box(1275,y-6,14,14,ink);Box(1278,y-3,8,8,Folio176.Tea);}
   }
-  Paper(28,856,860,53);
-  Text(43,856,828,51,Label(Cmd.Map)+"  /  "+Label(Cmd.Close)+"    ·    "+Label(Cmd.Use)+"   "+Lex.T("Chart.zoom")+"  "+Mathf.RoundToInt(enlargement*100)+"%    ·    "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right),22);
+  Paper(28,838,432,71);
+  Text(43,838,402,70,Label(Cmd.Map)+"  /  "+Label(Cmd.Close)+"    ·    "+Label(Cmd.Use)+"   "+Lex.T("Chart.zoom")+"  "+Mathf.RoundToInt(enlargement*100)+"%    ·    "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right),22);
   if(lead>=0){Paper(935,27,503,70);Text(950,31,470,61,Lex.T("Chart.target")+"   ·   "+story.Title(lead),22);}
   // Keep the original findings and tasks available beneath the key on demand.
   if((done|seen)!=0){

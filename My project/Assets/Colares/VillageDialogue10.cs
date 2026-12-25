@@ -360,6 +360,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   // Preserve first-time testimony and the special post-publication greeting.
   if(n.residentName=="Seu Bento")contextAnswer+="  "+CampaignDirector174.Line("bento");
  }
+ // Directions are offered once, only while Raimundo and Miguel are still at the landing.
+ if(n.residentName=="Raimundo"&&!returningVisit&&inv&&inv.Total==0&&!Menu16.FreeExploration&&
+    !AnomalyDirector.Active&&n.Unease<=.42f&&(n.transform.position-new Vector3(3,0,-70)).sqrMagnitude<42)
+  intro=Lex.Key("Arrival.guide");
  mainLines=progress>=4?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
  }
 

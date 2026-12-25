@@ -1,5 +1,9 @@
 # Estado
 
+## RC178.0 — First Impression & Player Experience Overhaul
+
+Miguel começa no trapiche sul, voltado para a vila. O Play Mode confirmou o percurso a pé até a carta, a continuidade do filtro nos diálogos e a campanha guiada com 16 evidências, oito restaurações e epílogo. A Beta 0.9.1 distribuída permanece inalterada. [Relatório técnico](My%20project/QA/FirstImpression178.md) · [58 capturas](My%20project/QA/Screenshots/FirstImpression/index.html)
+
 ## Beta 0.9.1 — Windows x64
 
 A versão portátil para Windows x64 foi gerada e verificada. A interface usa a resolução nativa do monitor quando só há a antiga preferência de tela cheia. O título e a pausa deixam o canto inferior direito livre. [Relatório, pacote e validação](My%20project/QA/Beta091.md).

@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Meu editor em Bel\xE9m me deu uma p\xE1gina. Perguntou se eu voltava com uma resposta."
+    m_Localized: "Sou Miguel Almeida, rep\xF3rter em Bel\xE9m. O jornal me mandou a Colares ouvir quem viu as luzes."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3985,7 +3985,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: "O barqueiro deixou recado na primeira casa \xE0 esquerda."
+    m_Localized: "Passe a venda e entre na primeira casa \xE0 esquerda. Procure o bilhete na c\xF4moda."
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4250,6 +4250,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: Relatos recentes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: "O senhor \xE9 o Miguel, do jornal? Seu quarto fica depois da venda, \xE0 esquerda. O barqueiro deixou um bilhete na c\xF4moda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: "Raimundo est\xE1 junto \xE0s redes. Ele conhece a vila."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: Afaste-se um pouco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: Foto guardada sem registrar a pista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: Porto sul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: Cais oeste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "Cais oeste \u2022 primeira caixa de pesca, junto \xE0s cordas de Seu Bento"
     m_Metadata:
       m_Items: []
   references:

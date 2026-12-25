@@ -77,6 +77,17 @@ col+=lerp(_Moon.rgb,float3(.96,.75,.54),dusk)*crest*(.038+.153*fres)*reach;
 // Tea-coloured eddies mixing with the cooler channel. Discrete pigment bands.
 float eddy=sin(p.x*.71+sin(flow*.4)+t*.125)*sin(flow*.39+sin(p.x*.41));
 float silt=floor(4*saturate(.48+.37*eddy+.1*fine+.04*crest))*.25;
+// Reflection broken by the tide at the southern jetty. No second camera.
+if (abs(p.x)<22 && abs(p.y+95)<6.8) {
+ float along=abs(p.x);
+ float fade=(1-smoothstep(14,22,along))*(1-smoothstep(4.7,6.8,abs(p.y+95)))*reach;
+ float pile=length(float2(along-1.42,p.y+95.21-2.62*clamp(round((p.y+95.21)/2.62),-1,1)));
+ float rings=smoothstep(.64,.98,sin(22*pile-t*3.2+.65*fine))*(1-smoothstep(.18,1.3,pile));
+ float band=abs(p.x+.81+.28*eddy+.08*fine);
+ float ray=(1-smoothstep(.07,.45,band))*smoothstep(.54,.96,sin(flow*8+fine));
+ col*=1-.29*fade*(1-smoothstep(1.32,1.87,along+.12*eddy));
+ col+=fade*(rings*float3(.071,.084,.075)*(.28+.72*_ColaresDay)+ray*float3(.41,.21,.048)*(1-_ColaresDay));
+}
 float channel=smoothstep(-102,-54,p.x+4*eddy);
 col=lerp(col,col*float3(1.32,.85,.63),silt*channel*(.45+.45*_ColaresDay));
 if(_ColaresNight.x>.001){

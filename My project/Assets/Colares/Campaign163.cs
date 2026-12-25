@@ -191,6 +191,7 @@ namespace Colares {
    Pending=NeedsImport||recovered[index];
   }
   public static string Region(Vector3 p){
+   if(VillageSet159.AtLanding(p))return "Locations.16";
    // Classify the northern lots before the eastern forest and the waterfront.
    if(p.z>=89&&Mathf.Abs(p.x)<=55.5f){
     if(p.z>189)return "Locations.18";

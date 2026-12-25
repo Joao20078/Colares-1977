@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colares — 1977 · O desembarque</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151610;color:#e8dabe;margin:0;font-family:Georgia,serif}
+main{margin:auto;max-width:1300px;padding:clamp(12px,4vw,46px)}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:1px solid #655637;padding-bottom:16px}
+header,footer,b,small,button,summary{font:600 13px/1.4 "Courier New",monospace;letter-spacing:.05em}
+header,b,small,summary,a{color:#efbf72}
+h1{font-size:clamp(32px,5vw,62px);font-weight:400;letter-spacing:-.03em;margin:.6em 0 .2em}
+p{max-width:78ch;color:#d3c6ac;line-height:1.5;margin:.3em 0 1.25em}
+nav{margin:16px 0;gap:6px}
+button{color:#f4e6cb;background:#29291d;border:1px solid #584e32;padding:9px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#efbf72;color:#211e17}
+button:hover{border-color:#efbf72}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto}
+#stage{position:relative;overflow:hidden;background:#090b09;--edge:50%}
+#stage #old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+#stage::after{content:"";position:absolute;left:var(--edge);inset-block:0;width:2px;background:#f9d893;pointer-events:none}
+#stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#stage:focus-within{outline:2px solid #f9d893}
+#stage i{pointer-events:none;position:absolute;left:var(--edge);top:50%;transform:translate(-50%,-50%);color:#181711;background:#f6cf8c;padding:7px 9px;border-radius:20px;font:20px monospace}
+.split{display:flex;justify-content:space-between;gap:12px;margin:10px 0}
+h2{margin:38px 0 8px;font-size:28px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:22px 15px}
+figcaption{margin-top:7px;font-size:16px;line-height:1.4}
+footer{border-top:1px solid #655637;margin:36px 0;border-bottom:0;padding:17px 0}
+details{margin:28px 0} summary{cursor:pointer;margin:16px 0}
+a:hover{color:white}
+</style>
+<main>
+<header><span>SOMBRA GAMES　/　COLARES — 1977</span><span>RC178.0　·　PLAY MODE</span></header>
+<h1>O desembarque de Miguel</h1>
+<p>Arraste a divisória para comparar as imagens do Unity. A primeira vista acompanha o ponto em que o jogador assume o controle. As vistas da margem usam os mesmos pontos de observação nas duas versões.</p>
+<nav id="pairs" aria-label="Enquadramentos"></nav>
+<div id="stage">
+<img id="now" alt="Depois da revisão">
+<img id="old" alt="Antes da revisão">
+<i aria-hidden="true">↔</i><input type="range" value="50" aria-label="Proporção da captura anterior">
+</div>
+<div class="split"><a id="previous">Antes · Beta 0.9.1</a><a id="updated">Depois · RC178.0</a></div>
+<h2>O filtro PSX durante a conversa</h2>
+<p>O teste abre a conversa com E e volta à rua com Esc. A textura do cenário permanece em 935 × 480 na janela de 1216 × 624. O diálogo escrito é desenhado por cima. Abra qualquer imagem para vê-la em tamanho real.</p>
+<div class="grid" id="talk"></div>
+<details><summary>CONVERSA ANTERIOR · BETA 0.9.1</summary><div class="grid" id="beta"></div></details>
+<h2>Do casco à primeira casa</h2>
+<div class="grid" id="port"></div>
+<h2>Da venda até a cômoda, a pé</h2>
+<p>Após a recuperação do primeiro checkpoint, a automação caminhou até Raimundo e entrou no quarto com o controle de Miguel ativo. A sequência mostra a coleta e o salvamento. Depois, o teste posiciona Miguel diante de um documento opcional para conferir o filtro durante a leitura.</p>
+<div class="grid" id="walk"></div>
+<details open><summary>MAPA, CADERNO E EQUIPAMENTO</summary><div class="grid" id="desk"></div></details>
+<h2>Chegada em 1080p</h2><div class="grid" id="full"></div>
+<details><summary>CAMPANHA　·　CONTÉM REVELAÇÕES</summary><div class="grid" id="campaign"></div></details>
+<footer><span>Unity 6000.6.11f1　/　URP　/　Direct3D 11</span><a href="../../FirstImpression178.md">Relatório técnico</a></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+const slider=document.querySelector("input");
+function split(){by("stage").style.setProperty("--edge",slider.value+"%")}
+slider.addEventListener("input",split);
+for(const [file,title] of [["01-primeiro-passo","Primeiro passo"],["09-porto","Vista da rua"],["10-barranco","Barranco"],["15-rio","Beira do rio"],["plano-01","Prólogo"],["11-rua","Venda e pesca"]]){
+ const b=document.createElement("button");b.textContent=title;
+ b.onclick=()=>{
+  for(const t of by("pairs").children)t.setAttribute("aria-pressed",String(t===b));
+  by("old").src=by("previous").href="Before/"+file+".png";
+  by("now").src=by("updated").href="After/"+file+".png";
+  slider.value=50;split();
+ };
+ by("pairs").appendChild(b);
+}
+by("pairs").firstChild.click();
+function shots(id,folder,rows){
+ for(const [file,caption] of rows){
+  const box=document.createElement("figure"),a=document.createElement("a"),im=new Image(),c=document.createElement("figcaption");
+  im.alt=c.textContent=caption;im.loading="lazy";im.src=a.href=folder+"/"+file+".png";
+  a.appendChild(im);box.append(a,c);by(id).appendChild(box);
+ }
+}
+shots("beta","Before",[["06-antes","Antes da conversa"],["07-conversa","Cenário sem o filtro"],["08-depois","Volta ao filtro"]]);
+shots("talk","After",[["06-antes","Antes · Raimundo e o rádio"],["07-conversa","Durante · o recado do barqueiro"],["08-depois","Depois · retorno à rua"]]);
+shots("port","After",[["17-amarra","Canoa e amarra"],["20-margem","Barranco e raízes"],["18-cascos","A outra margem"],["19-trapiche","Acesso pelo lado da vila"],["22-tabua","Placa pintada"],["23-rede","Rede com boias"],["21-vila","Caminho da venda"],["24-noite","Lampião ao anoitecer"],["25-lanterna","Lanterna no trapiche"],["02-caminho","A pé até a vila"],["12-venda","Venda"],["13-pesca","Pesca"],["14-recado","À entrada da vila"],["16-curva","Curva da margem"]]);
+shots("desk","After",[["03-caderno","Caderno de Miguel"],["04-mapa","Posição na vila"],["05-visor","Visor fotográfico"],["26-retomada","Retomada do checkpoint"],["27-mapa-no-porto","Posição do desembarque"]]);
+shots("full","Campaign",[["trapiche","O primeiro objetivo"],["mapa-do-porto","Porto sul no mapa"],["pista-01","Carta de chegada"]]);
+shots("walk","Walk",[["28-pouso","Entrada do pouso"],["29-porta","Interação na varanda"],["30-carta","Bilhete na cômoda"],["31-descoberta","Progresso salvo"],["32-pista","Próximo passo"],["33-leitura","Leitura do documento opcional"],["34-arquivo","Documento no caderno"],["35-retorno","Retorno à exploração"]]);
+shots("campaign","Campaign",[["plano-01","01 · A chegada"],["plano-02","02 · Vozes da vila"],["plano-03","03 · O sinal"],["plano-04","04 · A luz sobre o rio"],["plano-05","05 · Arquivos esquecidos"],["plano-06","06 · O silêncio da capela"],["plano-07","07 · Além da vila"],["plano-08","08 · O relato final"],["plano-epilogo","Epílogo"],["restaurado-8","Oitavo salvamento restaurado"]]);
+</script>
+</html>

@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Mi jefe en Bel\xE9m me dio una p\xE1gina. Me pregunt\xF3 si volver\xEDa con una respuesta."
+    m_Localized: "Soy Miguel Almeida, periodista de Bel\xE9m. El peri\xF3dico me envi\xF3 a Colares a hablar con quienes vieron las luces."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3983,7 +3983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: "El barquero dej\xF3 una nota en la primera casa a la izquierda."
+    m_Localized: "Pasa la tienda y entra en la primera casa a la izquierda. Busca la nota en la c\xF3moda."
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4248,6 +4248,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: Relatos recientes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: "\xBFEs usted Miguel, el del peri\xF3dico? Su cuarto est\xE1 pasando la tienda, a la izquierda. El barquero dej\xF3 una nota en la c\xF3moda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: "Raimundo est\xE1 junto a las redes. Conoce el pueblo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: Retrocede un poco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: Foto guardada sin registrar la pista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: Puerto sur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: Muelle oeste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "Muelle oeste \u2022 primera caja de pesca junto a las cuerdas de Seu Bento"
     m_Metadata:
       m_Items: []
   references:

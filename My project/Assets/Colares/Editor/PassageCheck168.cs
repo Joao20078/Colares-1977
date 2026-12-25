@@ -132,6 +132,7 @@ namespace Colares.EditorTools {
    if(Arg("-living175"))marker=Path.Combine(folder,"story175.txt");
    if(Arg("-uiCampaign176"))marker=Path.Combine(folder,"story176.txt");
    if(Arg("-beta177"))marker=Path.Combine(folder,detour?"other177.txt":Arg("-final177")?"final177.txt":"story177.txt");
+   if(Arg("-route178"))marker=Path.Combine(folder,"campaign178.txt");
    if(Arg("-legacy174"))marker=Path.Combine(folder,"prior174.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
@@ -276,13 +277,22 @@ namespace Colares.EditorTools {
     }
     yield break;
    }
-   if(!baseline&&!Arg("-survey168")&&!Arg("-walk168"))File.WriteAllText(marker,id);
+   if(!baseline&&!Arg("-first178")&&!Arg("-survey168")&&!Arg("-walk168"))File.WriteAllText(marker,id);
    Frame("menu");yield return 4;
    yield return K.Enter;yield return K.Enter;
    for(int i=0;i<110&&!film.Playing;i++)yield return 1;
    Assert(film.Playing&&film.ActiveSequence==0,"Prólogo");
    string[] chapters={"01","02","03","04","05","06","07","08","epilogo"};
    for(int i=0;i<inv.Length;i++)Debug.Log($"RC168 documento {i} {inv.Item(i).position} {inv.Item(i).name}");
+   var filter=Arg("-route178")?Object.FindAnyObjectByType<RetroDisplay36>():null;
+   void CheckImage(Camera lens,string state){
+    if(!filter)return;
+    var rt=lens.targetTexture;
+    var display=Read<Camera>(filter,"presenter");
+    Assert(rt&&rt.IsCreated()&&rt==Read<RenderTexture>(filter,"target")&&display&&display.enabled&&
+     rt.filterMode==FilterMode.Point&&filter.retro,"Filtro de "+state);
+    Debug.Log($"RC178 {state} {rt.width}x{rt.height} câmera={lens.name} amostragem={rt.filterMode}");
+   }
    IEnumerator Film(int index){
     Time.captureDeltaTime=.112f;
     bool shot=false,late=false,desk=false,roll=false,main=false,finalCut=false;
@@ -292,6 +302,7 @@ namespace Colares.EditorTools {
      if(t>1.68f&&!shot){shot=true;Frame(chapters[index]);if(index==8)yield return 4;}
      if(!main&&t>6.9f){
       main=true;
+      CheckImage(Read<Camera>(film,"cinematic"),"cena "+index);
       if(DirectorRun){
        var lod=Object.FindAnyObjectByType<Performance59>();
        var lens=Read<Camera>(film,"cinematic");
@@ -329,6 +340,10 @@ namespace Colares.EditorTools {
    Assert(!torch.enabled&&!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Chegada");
    Debug.Log($"RC168 entrega {visitor.transform.position} fov={eye.fieldOfView} mãos livres");
    Frame("chegada");yield return 5;
+   if(Arg("-first178")){
+    var landing=Landing178();while(landing.MoveNext())yield return landing.Current;
+    yield break;
+   }
    if(Arg("-walk168")){
     var hike=Walk168();while(hike.MoveNext())yield return hike.Current;
     if(!Arg("-survey168"))yield break;
@@ -364,6 +379,17 @@ namespace Colares.EditorTools {
    IEnumerator Measure(string name){
     var clock=Sample(name);
     while(clock.MoveNext())yield return clock.Current;
+   }
+   if(Arg("-route178")){
+    Assert(visitor.transform.position.z< -96&&motor.isGrounded,"Entrega na passarela");
+    CheckImage(eye,"desembarque");
+    Frame("trapiche");yield return 6;
+    yield return K.M;yield return 10;
+    Assert(Locations1213.IsOpen,"Mapa no desembarque");
+    Frame("mapa-do-porto");yield return 5;
+    yield return K.Escape;yield return 6;
+    Assert(!Locations1213.IsOpen,"Sair do mapa");
+    CheckImage(eye,"fechar o mapa");
    }
    var village=Measure("cais");while(village.MoveNext())yield return village.Current;
    KeyPress(K.W);yield return 25;KeyPress();yield return 4;
@@ -484,6 +510,7 @@ namespace Colares.EditorTools {
      Campaign163.Scan();
      typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
      menu.SendMessage("Load");yield return 21;
+     CheckImage(eye,"retomada "+(pair+1));
      var restored=Campaign163.Slot(0);
      Assert(Campaign163.Active==0&&restored!=null&&!Campaign163.Recovered(0)&&
       restored.utc==slot.utc&&Campaign163.EvidenceMask(restored)==mask,"Reler arquivo "+pair);

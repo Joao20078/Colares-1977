@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Mon r\xE9dacteur en chef \xE0 Bel\xE9m m\u2019a donn\xE9 une page. Il m\u2019a demand\xE9 si je reviendrais avec une r\xE9ponse."
+    m_Localized: "Je suis Miguel Almeida, journaliste \xE0 Bel\xE9m. Mon journal m\u2019envoie \xE0 Colares \xE9couter ceux qui ont vu les lumi\xE8res."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -3983,7 +3983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992
-    m_Localized: "Le batelier a laiss\xE9 un mot dans la premi\xE8re maison \xE0 gauche."
+    m_Localized: "Apr\xE8s la boutique, entrez dans la premi\xE8re maison \xE0 gauche. Cherchez le mot sur la commode."
     m_Metadata:
       m_Items: []
   - m_Id: 993
@@ -4248,6 +4248,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1058
     m_Localized: "R\xE9cits r\xE9cents"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: "Vous \xEAtes Miguel, du journal ? Votre chambre est apr\xE8s la boutique, \xE0 gauche. Le batelier a laiss\xE9 un mot sur la commode."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1060
+    m_Localized: "Raimundo est pr\xE8s des filets. Il conna\xEEt le village."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1061
+    m_Localized: Reculez un peu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1062
+    m_Localized: "Photo conserv\xE9e sans valider l\u2019indice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1063
+    m_Localized: Ponton sud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064
+    m_Localized: Quai ouest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1065
+    m_Localized: "Quai ouest \u2022 premi\xE8re caisse de p\xEAche pr\xE8s des cordes de Seu Bento"
     m_Metadata:
       m_Items: []
   references:
