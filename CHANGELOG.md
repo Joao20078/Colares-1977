@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1 — Candidata para testes internos
+
+Compilação Windows x64 a partir da Beta 0.9.9, identificação 1.0.0-rc.1, símbolo oficial, sem ferramentas de depuração na interface nem os seis WAV locais de vozes. Nova partida, retomada e saída testadas no executável.
+
 ## Beta 0.9.9 — Release Preparation · RC185
 
 Peixaria e matapis remodelados, louça nas casas, desembarque e segunda via revistos, abertura e pausa ajustadas. Os slots oferecem exclusão com confirmação em dez idiomas, respeitam a partida ativa e preservam o álbum compartilhado. Nome, empresa, versão e perfil legado ajustados para a Beta.

@@ -287,10 +287,26 @@ namespace Colares.EditorTools
         public static void BuildBeta091() =>
             BuildTestPlayer("Beta-0.9.1-RC178-r2", "Beta-0.9.1-RC178-r2", "0.9.1");
 
+        public static void BuildRC1()
+        {
+            if (Directory.Exists("Assets/Resources/Colares/Voices") ||
+                Resources.LoadAll<Mesh>("Colares/Ribeira185").Length != 6 ||
+                !Resources.Load<Texture2D>("Colares/SombraGames") ||
+                !PlayerSettings.GetIconsForTargetGroup(BuildTargetGroup.Unknown).Any(icon => icon && icon.name == "SombraIcon166"))
+                throw new InvalidDataException("Confira vozes, malhas, marca e ícone antes da RC1.");
+            BuildTestPlayer("Colares_1977_RC1", "RC1", "1.0.0-rc.1");
+        }
+
         static void BuildTestPlayer(string folder, string label, string versionName)
         {
             string root = Path.Combine("Builds", folder);
             string output = Path.Combine(root, $"Colares1977-{label}-Win64", "Colares1977.exe");
+            bool candidate = label == "RC1";
+            if (candidate)
+            {
+                root = Path.GetFullPath(Application.productName == "ControlsQA159" ? "../../../Builds" : "Builds");
+                output = Path.Combine(root, folder, "Colares1977.exe");
+            }
             const BuildTarget target = BuildTarget.StandaloneWindows64;
             if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Execute em modo de lote fora do Play Mode.");
@@ -307,7 +323,7 @@ namespace Colares.EditorTools
                 || !File.Exists("Assets/StreamingAssets/ThirdPartyNotices.txt"))
                 throw new InvalidDataException("Recursos ou avisos de licença da Beta incompletos.");
 
-            if (versionName == "0.9.1")
+            if (candidate || versionName == "0.9.1")
             {
                 Atlas162.Check();
                 var arrival = Resources.LoadAll<Mesh>("Colares/Desembarque178");
@@ -321,11 +337,19 @@ namespace Colares.EditorTools
 
             string company = PlayerSettings.companyName, product = PlayerSettings.productName;
             string version = PlayerSettings.bundleVersion;
+            var platform = UnityEditor.Build.NamedBuildTarget.Standalone;
+            string id = PlayerSettings.GetApplicationIdentifier(platform);
+            bool development = EditorUserBuildSettings.development, debugging = EditorUserBuildSettings.allowDebugging;
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             try
             {
                 PlayerSettings.companyName = "Sombra Games";
-                PlayerSettings.productName = "Colares 1977 Beta";
+                PlayerSettings.productName = candidate ? "Colares — 1977" : "Colares 1977 Beta";
+                if (candidate)
+                {
+                    EditorUserBuildSettings.development = EditorUserBuildSettings.allowDebugging = false;
+                    PlayerSettings.SetApplicationIdentifier(platform, "com.sombragames.colares1977");
+                }
                 PlayerSettings.bundleVersion = versionName;
                 Debug.Log($"{label} {scenes[0]} {Application.unityVersion} {target} backend={PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)}");
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
@@ -334,7 +358,7 @@ namespace Colares.EditorTools
                 var result = report.summary;
                 string summary = $"{label} {result.result} {result.platform} {result.options} errors={result.totalErrors} warnings={result.totalWarnings} bytes={result.totalSize} elapsed={result.totalTime}";
                 Debug.Log(summary);
-                File.WriteAllText(Path.Combine(root, "BuildReport.txt"),summary + Environment.NewLine);
+                File.WriteAllText(Path.Combine(root, candidate ? "RC1-BuildReport.txt" : "BuildReport.txt"),summary + Environment.NewLine);
                 if (result.result != BuildResult.Succeeded || result.totalErrors != 0 || !File.Exists(output))
                     throw new InvalidOperationException(summary);
             }
@@ -343,6 +367,12 @@ namespace Colares.EditorTools
                 PlayerSettings.companyName = company;
                 PlayerSettings.productName = product;
                 PlayerSettings.bundleVersion = version;
+                if (candidate)
+                {
+                    PlayerSettings.SetApplicationIdentifier(platform, id);
+                    EditorUserBuildSettings.development = development;
+                    EditorUserBuildSettings.allowDebugging = debugging;
+                }
             }
         }
 

@@ -1,0 +1,92 @@
+RC1 Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CleanBuildCache errors=0 warnings=77 bytes=339354512 elapsed=00:09:33.0390090
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC162 tabela pt-BR = 1135
+RC162 tabela en = 1135
+RC162 tabela es = 1135
+RC162 tabela fr = 1135
+RC162 tabela de = 1135
+RC162 tabela it = 1135
+RC162 tabela ru = 1135
+RC162 tabela zh-Hans = 1135
+RC162 tabela ja = 1135
+RC162 tabela ko = 1135
+RC1 Assets/Scenes/Colares_RC149.unity 6000.6.11f1 StandaloneWindows64 backend=Mono2x
+Teste | exit 0 | pico residente em bytes 1606180864
+Version:         Direct3D 12 [level 12.2]
+Renderer:        NVIDIA GeForce RTX 3050 (ID=0x2507)
+Input System module state changed to: Shutdown.
+Campanha | exit 0 | pico residente em bytes 1600466944
+Version:         Direct3D 12 [level 12.2]
+Renderer:        NVIDIA GeForce RTX 3050 (ID=0x2507)
+Colares / chegada em (0.00, 0.37, -96.61)
+Input System module state changed to: Shutdown.
+Retomar | exit 0 | pico residente em bytes 1611919360
+Version:         Direct3D 12 [level 12.2]
+Renderer:        NVIDIA GeForce RTX 3050 (ID=0x2507)
+Colares / retorno em (0.00, 0.37, -95.25)
+Input System module state changed to: Shutdown.
+WASAPI IAudioMeterInformation / peak, amostras positivas
+Teste PID 7536 0.086151123046875 80/80
+Campanha PID 2200 0.108184814453125 80/80
+
+rc1story
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC168 amostra cais frames=96 ms=2364.1 fps=40.61 mediana=24.60 p95=28.53 pico=0.108561 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 amostra quarto frames=96 ms=940.4 fps=102.08 mediana=9.16 p95=11.94 pico=0.068110 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC181 filme=1 três planos, controle e moradores liberados
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 filme=2 três planos, controle e moradores liberados
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=2716.1 fps=35.35 mediana=28.82 p95=33.45 pico=0.101847 luz=False dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=2736.5 fps=35.08 mediana=29.04 p95=32.85 pico=0.099993 luz=True dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC181 filme=3 três planos, controle e moradores liberados
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC181 filme=4 três planos, controle e moradores liberados
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC182 foto livre rejeitada, negativo do cais aceito
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC181 filme=5 três planos, controle e moradores liberados
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC181 filme=6 três planos, controle e moradores liberados
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=2992.6 fps=32.08 mediana=30.68 p95=38.81 pico=0.126496 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC181 filme=7 três planos, controle e moradores liberados
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC179Q conclusão Seu Bento máscara=1
+RC179Q conclusão Dona Celina máscara=3
+RC179Q conclusão Raimundo máscara=7
+RC179Q conclusão Luzia máscara=15
+RC179Q conclusão Antonio máscara=31
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC181 filme=8 três planos, controle e moradores liberados
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+rc1restore
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC168 última ficha=13 próximo=-1 respostas=255
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 saída 0

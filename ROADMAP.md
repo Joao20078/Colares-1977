@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC1 — Candidata para testes internos
+
+A RC1 entrou em teste interno. Próxima decisão após validação de desempenho do executável, compatibilidade e procedência dos recursos.
+
 ## Beta 0.9.9 — Release Preparation · RC185
 
 Antes da RC1, validar o conjunto de distribuição sem os WAV locais, documentar procedência dos recursos pendentes, revisar desfechos alternativos e repetir a chegada com um jogador novo. A avaliação de ambiente Windows instalado fica para a próxima etapa autorizada.

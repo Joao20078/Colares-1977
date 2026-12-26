@@ -1,5 +1,9 @@
 # Estado
 
+## RC1 — Candidata para testes internos
+
+A primeira candidata Windows x64 está em `My project/Builds/Colares_1977_RC1`. [Relatório](My%20project/QA/RC1.md) · [Capturas do player](My%20project/QA/RC1.html). Uso interno até fechar os riscos de desempenho e distribuição.
+
 ## Beta 0.9.9 — Release Preparation · RC185
 
 A rota principal chegou ao epílogo e reabriu com 16 evidências e duas fotos. A exclusão de um slot foi confirmada em outro processo, com os dois vizinhos intactos. [Relatório e limites](My%20project/QA/Release185.md) · [Galeria](My%20project/QA/Release185.html). Sem build.

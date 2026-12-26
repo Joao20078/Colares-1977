@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1 — Candidata para testes internos
+
+Perfilar o player isoladamente em 1080p, revisar a interação da evidência 13 e executar a campanha em máquina limpa. Fechar pendências de procedência de assets antes de distribuir.
+
 ## Beta 0.9.9 — Release Preparation · RC185
 
 Preparar a RC1 a partir do índice limpo com Git LFS. Repetir Tools/release185.py e Tools/notices166.py na pasta do projeto. Conferir as licenças, jogar 30 minutos sem reposicionamento, testar os outros finais e a migração com dados descartáveis. Preservar a build anterior.

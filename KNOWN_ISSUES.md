@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1 — Candidata para testes internos
+
+Meta de 60 FPS ainda sem confirmação. A execução simultânea de Play Mode e player afeta as amostras. A pista 13 exigiu duas tentativas. O carregador PE mostra a versão da Unity. [Pendências da RC1](My%20project/QA/RC1.md).
+
 ## Beta 0.9.9 — Release Preparation · RC185
 
 O verificador de distribuição encontrou seis WAV locais em Resources/Colares/Voices. Ainda faltam confirmações de procedência, validação da troca de perfil e preferências do Windows, desempenho prolongado e revisão linguística. A evidência 13 exigiu duas aproximações no percurso do Editor. [Detalhes](My%20project/QA/Release185.md).
