@@ -9,6 +9,7 @@ public sealed class HouseDoor91:MonoBehaviour {
  static readonly Unity.Profiling.ProfilerMarker ArcSample=new("Door179.Arc"),UseSample=new("Door179.Use");
 #endif
  bool open;
+ bool swinging;
  float amount, velocity;
  Quaternion rest;
  BoxCollider panel;
@@ -18,7 +19,7 @@ public sealed class HouseDoor91:MonoBehaviour {
 
  internal int SavedState=>(open?1001:0)+Mathf.RoundToInt(amount*1000);
  internal void RestoreDoor(int code){
-  open=code>=1001;amount=Mathf.Clamp01((code%1001)*.001f);velocity=0;blocker=null;
+  swinging=false;open=code>=1001;amount=Mathf.Clamp01((code%1001)*.001f);velocity=0;blocker=null;
   transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
  }
  void Start(){
@@ -70,12 +71,12 @@ public sealed class HouseDoor91:MonoBehaviour {
  void Update(){
   if(Time.timeScale<=0)return;
 
-  if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
+  if(Tap(Cmd.Use)&&InteractionFocus120.Target()==this){
 
 #if UNITY_EDITOR
    using var probeUse=UseSample.Auto();
 #endif
-   open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
+   open=!open;swinging=true;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
    float grain=Mathf.Sin(transform.position.z*.62f+transform.position.x*1.32f);
    AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,
@@ -97,6 +98,12 @@ public sealed class HouseDoor91:MonoBehaviour {
   if(clear==amount)return;
   amount=clear;
   transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
+  if(swinging&&open&&amount==1){
+   // A soft wooden stop only on an actual player-operated swing.
+   AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,
+    panel?panel.bounds.center:transform.position,.108f,true,.74f);
+  }
+  if(amount==target)swinging=false;
   if(!open&&amount==0){
    InteractionFeedback1203.Play(transform.position,2);
    AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.338f,true,.86f+.096f*Mathf.Cos(transform.position.x));

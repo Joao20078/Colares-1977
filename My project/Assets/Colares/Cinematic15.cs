@@ -38,14 +38,14 @@ public sealed class Cinematic15 : MonoBehaviour {
   float u=elapsed/duration;
   float fade=1-Mathf.Clamp01(Mathf.Min(u,1-u)*24);
   RetroPrompt143.Ink(new Rect(0,0,Screen.width,Screen.height),new Color(0,0,0,fade));
-  var style=RetroPrompt143.Style(Mathf.Clamp(Screen.height/38,15,24),new Color(.95f,.9f,.78f));
-  style.alignment=TextAnchor.MiddleCenter;
-  string caption=Caption();style.wordWrap=true;style.fontSize=TextPt(style.fontSize);
+  string caption=Caption();
+  var style=CaptionStyle(Mathf.Clamp(Screen.height/38,15,28),Screen.width*.9f,Screen.height*.24f,caption,new Color(.95f,.9f,.78f));
   if(caption.Length>0&&View176.Active.subtitles){
    float h=style.CalcHeight(Lex.Content(caption),Screen.width*.9f)+18;
    RetroPrompt143.Ink(new Rect(0,Screen.height-h,Screen.width,h),new Color(.02f,.03f,.02f,.89f));
    Lex.Label(new Rect(Screen.width*.05f,Screen.height-h,Screen.width*.9f,h),caption,style);
   }
+  style.fontSize=Mathf.Clamp(Screen.height/52,12,23);
   Lex.Label(new Rect(Screen.width*.65f,0,Screen.width*.34f,64),Lex.Key("Cinematic.4"),style);
   DrawReader(Screen.width,64,style);
  }
@@ -96,9 +96,19 @@ public sealed class Cinematic15 : MonoBehaviour {
  internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);nextTrip=0;}
  public void ResetStory(){Finish();settle=0;next=0;}
  bool readingPaused;
- string cachedCaption;
  int language=-1;
- float readingTime;
+ float readingTime,windowStart=-1,windowRate=1;
+ bool heldWindow;
+ static int SubtitlePt(int baseSize)=>Mathf.Clamp(Mathf.RoundToInt(TextPt(baseSize)*View176.Active.captionScale),14,62);
+ static GUIStyle CaptionStyle(int baseSize,float width,float maxHeight,string line,Color color){
+  var style=Lex.Style(RetroPrompt143.Style(SubtitlePt(baseSize),color));
+  style.wordWrap=true;style.alignment=TextAnchor.MiddleCenter;
+  if(!string.IsNullOrEmpty(line)){
+   var words=Lex.Content(line);
+   while(style.fontSize>14&&style.CalcHeight(words,width)>maxHeight)style.fontSize--;
+  }
+  return style;
+ }
  // Work in shot time, never changing the game clock or the audio listener.
  // A long translation slows the dolly and its synchronized effects together.
  string Caption(){
@@ -141,9 +151,16 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   if(sequence==8){
    float cut=duration*PressCut,span=duration*(LastCut-PressCut);
+   float carbon=duration*LastCut;
+   if(elapsed>=carbon){
+    float card=Mathf.Lerp(carbon,duration,.52f);
+    start=elapsed<card?carbon:card;
+    end=elapsed<card?card:duration;
+    return;
+   }
    float first=cut+span*.33f,last=cut+span*(AnswerAt(CampaignDirector174.Reply)+.015f);
-   start=elapsed<DeskAt?0:elapsed<ReturnAt?DeskAt:elapsed<cut?ReturnAt:elapsed<first?cut:elapsed<last?first:elapsed<duration*LastCut?last:duration*LastCut;
-   end=elapsed<DeskAt?DeskAt:elapsed<ReturnAt?ReturnAt:elapsed<cut?cut:elapsed<first?first:elapsed<last?last:elapsed<duration*LastCut?duration*LastCut:duration;
+   start=elapsed<DeskAt?0:elapsed<ReturnAt?DeskAt:elapsed<cut?ReturnAt:elapsed<first?cut:elapsed<last?first:last;
+   end=elapsed<DeskAt?DeskAt:elapsed<ReturnAt?ReturnAt:elapsed<cut?cut:elapsed<first?first:elapsed<last?last:carbon;
    return;
   }
   float a=duration*CampaignDirector174.Cut(sequence,false),b=duration*CampaignDirector174.Cut(sequence,true);
@@ -160,18 +177,30 @@ public sealed class Cinematic15 : MonoBehaviour {
    return Mathf.Max(0,until-now)+.001f;
   }
   if(readingPaused)return 0;
-  if(!View176.Active.subtitles)return Time.deltaTime;
-  string line=Caption();
-  if(line!=cachedCaption||language!=Lex.Language){
-   cachedCaption=line;language=Lex.Language;
-   readingTime=SecondsFor(Lex.Show(line),Lex.Asian,View176.Active.readingSpeed);
+  var prefs=View176.Active;
+  bool carbon=sequence==8&&beat==26;
+  bool proof=sequence==8&&beat==24&&elapsed>=DeskAt&&!ReadingBack;
+  // Time the actual printed lines, including the two separate final cards.
+  // Recompute once per shot or language change, not on every repaint.
+  if(from!=windowStart||language!=Lex.Language){
+   windowStart=from;language=Lex.Language;heldWindow=false;
+   string line=carbon?(localTime<.52f?Narrative121.LastLine:Lex.Key("Cinematic.51")):Caption();
+   float Budget(string text)=>SecondsFor(Lex.Show(text),Lex.Asian,prefs.readingSpeed);
+   readingTime=prefs.subtitles?Budget(line):0;
+   if(prologue)readingTime+=Budget(Lex.Key("Menu.inspired"));
+   if(proof)readingTime=Budget(Narrative121.Lead(lead))+Budget(Narrative121.Account())+Budget(Lex.Key("Press.close"));
+   if(carbon&&localTime>=.52f)readingTime=Budget(line);
+   float visible=carbon?(localTime<.52f?.68f:.66f):prologue?.82f:sequence==0&&beat==2?.79f:.96f;
+   float available=Mathf.Max(.01f,(until-now)*visible);
+   windowRate=readingTime>0?Mathf.Min(1,available/(readingTime+.25f)):1;
   }
-  float span=until-from;
-  if(span<=0||readingTime<=0)return Time.deltaTime;
-  return Time.deltaTime*Mathf.Min(1,span/(readingTime+.55f));
+  if(prefs.holdLine&&readingTime>0&&!heldWindow&&now>=Mathf.Lerp(from,until,carbon?.61f:.72f)){
+   heldWindow=readingPaused=true;return 0;
+  }
+  return Mathf.Min(Time.deltaTime*windowRate,Mathf.Max(0,until-now)+.0001f);
  }
  void DrawReader(float width,float bar,GUIStyle style){
-  if(editingCopy||!readingPaused&&(!View176.Active.subtitles||!prologue&&elapsed>4.2f))return;
+  if(editingCopy||!readingPaused&&!View176.Active.holdLine&&(!View176.Active.subtitles||!prologue&&elapsed>4.2f))return;
   style.alignment=TextAnchor.MiddleLeft;
   var text=Label(Cmd.Use)+"  "+Lex.Key(readingPaused?"Thread.resume":"Thread.pause")+"    "+Label(Cmd.Next)+Lex.Key("Cinematic.52");
   Lex.Label(new Rect(width*.04f,0,width*.61f,bar),text,style);
@@ -194,7 +223,8 @@ public sealed class Cinematic15 : MonoBehaviour {
 
   if(Tap(Cmd.Close)){Finish();return;}
   if(prologueTime>=IntroSeconds||prologueTime>.5f&&Tap(Cmd.Skip)){
-   prologue=false;elapsed=0;EditShot();
+   // Both the prologue and the first shot start at zero on separate clocks.
+   prologue=false;elapsed=0;windowStart=-1;readingPaused=heldWindow=false;EditShot();
   }
   return;
  }
@@ -284,7 +314,8 @@ public sealed class Cinematic15 : MonoBehaviour {
  internal float ScoreRoom {
   get {
    if(playing&&readingPaused)return .14f;
-   if(!playing||prologue||editingCopy)return 1;
+   if(editingCopy)return .28f;
+   if(!playing||prologue)return 1;
    float t=localTime;
    if(ReadingBack||beat==26)return .18f;
    if(beat==25)return Mathf.Lerp(1,.11f,Mathf.SmoothStep(0,1,(t-.13f)*6));
@@ -341,8 +372,10 @@ public sealed class Cinematic15 : MonoBehaviour {
   witness.Glance=copy?Mathf.Lerp(.37f,0,Mathf.SmoothStep(0,1,t*1.6f)):
        glance*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.4f,.85f,t));
   witness.Reach=copy?.22f*(1-breathe):.12f+glance*.47f*breathe;
-  Vector3 at=portraitOrigin+portraitAxis*(1-.13f*breathe)+up*(copy?-.08f:sequence==2?.105f:.045f);
-  Vector3 aim=portraitOrigin-up*(copy?Mathf.Lerp(.24f,.078f,breathe):.12f)
+  float glanceBack=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.52f,.93f,t));
+  if(copy&&!Reduced)witness.Reach+=.09f*Mathf.Sin(breathe*Mathf.PI);
+  Vector3 at=portraitOrigin+portraitAxis*(1-.095f*breathe)+up*(copy?-.032f:sequence==2?.085f:.045f);
+  Vector3 aim=portraitOrigin-up*(copy?Mathf.Lerp(.165f,.055f,Reduced?1:glanceBack):.105f)
     -witnessRight*sign*(copy?.094f:.19f);
   cinematic.transform.SetPositionAndRotation(at,Quaternion.LookRotation(aim-at));
   cinematic.fieldOfView=(portraitAxis.sqrMagnitude<1?57:44)-breathe*2.5f;
@@ -384,9 +417,14 @@ public sealed class Cinematic15 : MonoBehaviour {
   float u=Mathf.SmoothStep(0,1,localTime);
   // Hold the subject briefly before the cut, especially at the bell and the forest print.
   if(beat==4||beat==16||beat==20)u=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.88f,localTime));
-  float motion=reporter?reporter.cameraMotion:0;
+  float motion=Reduced?0:reporter?reporter.cameraMotion:0;
   Vector3 p=Vector3.Lerp(from,end,u);
   var target=Vector3.Lerp(aim,then,u);
+  // A shallow arc around close details keeps the focal point registered.
+  if(!Reduced&&beat is 7 or 13 or 16 or 20 or 22){
+   var tangent=Vector3.Cross(Vector3.up,target-p).normalized;
+   p+=tangent*(.036f*4*u*(1-u));
+  }
   var r=Quaternion.LookRotation(target-p,Vector3.up);
   if(tilt!=0&&motion>0){
    p.y+=.053f*motion*tilt*Mathf.Sin(elapsed*1.72f+prologueTime);
@@ -714,7 +752,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  settle=0;sequence=index;elapsed=0;prologue=index==0;prologueTime=0;playing=true;
- editingCopy=false;lead=0;community=false;readingPaused=false;cachedCaption=null;language=-1;
+ editingCopy=false;lead=0;community=false;readingPaused=false;language=-1;windowStart=-1;heldWindow=false;
  duration=index switch{9=>28,0=>15,8=>42,7=>17,6=>16.8f,5=>16.2f,4=>15.1f,3=>15.9f,2=>15.8f,_=>16};
  if(index==9){boat.CastOff();canBoard=false;Phenomena12.Rest(duration+10);}
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
@@ -906,14 +944,16 @@ public sealed class Cinematic15 : MonoBehaviour {
   var paper=new Color(.955f,.895f,.74f);
   var brass=new Color(.91f,.637f,.301f);
   var black=new Color(.013f,.019f,.017f,.986f);
-  var face=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/39),15,30)),paper);
-  face.alignment=TextAnchor.MiddleCenter;face.wordWrap=true;
+  string subtitle=Caption();
+  string fit=beat==26?(localTime<.52f?Narrative121.LastLine:Lex.Key("Cinematic.51")):subtitle;
+  float lineWidth=Mathf.Min(w*.906f,h*1.57f);
+  var face=CaptionStyle(Mathf.Clamp(Mathf.RoundToInt(h/39),15,34),beat==26?w*.8f:lineWidth,
+   h*(beat==26?.265f:prologue?.197f:.225f),fit,paper);
   var detail=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/52),12,23),brass);
   detail.alignment=TextAnchor.MiddleLeft;
   void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
   void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
-  string subtitle=Caption();
-  bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
+  bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),lineWidth)+14);
   bool arriving=sequence==0&&!prologue&&beat==2;
   float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;
   float bars=bar*(1-handoff);
@@ -977,12 +1017,13 @@ public sealed class Cinematic15 : MonoBehaviour {
   float opacity=Mathf.SmoothStep(0,1,(3.56f-elapsed)*1.6f);
   GUI.color=new Color(1,1,1,opacity);
   var title=sequence==8?Lex.Key("Cinematic.13"):chapterNames[sequence];
-  float x=w*.059f,y=h*.62f;
+  float x=w*.059f,y=Mathf.Min(h*.62f,h-bar-h*.222f);
   float reveal=Reduced?1:Mathf.SmoothStep(0,1,elapsed/1.22f);
   var heading=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/21),22,74),paper);
   if(!masthead)masthead=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},70);
   if(!Lex.Asian)heading.font=masthead;
   heading.alignment=TextAnchor.MiddleLeft;
+  while(heading.fontSize>16&&heading.CalcSize(Lex.Content(title)).x>w*.735f)heading.fontSize--;
   float labelWidth=Mathf.Min(.745f*w,heading.CalcSize(Lex.Content(title)).x);
   float cardWidth=Mathf.Clamp(labelWidth+2*x,.35f*w,.86f*w);
   Ink(0,y-.018f*h,cardWidth,.215f*h,new Color(.009f,.019f,.016f,.83f));
@@ -993,6 +1034,12 @@ public sealed class Cinematic15 : MonoBehaviour {
    GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12))*(1-handoff));
    if(!arriving)Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
    if(beat==25)Matte(Mathf.Clamp01(1-localTime*12));
+   // Fade the picture only. A held caption remains at full contrast.
+   GUI.color=old;
+   if(!Reduced&&!arriving&&sequence<8&&elapsed>.5f&&duration-elapsed>.45f){
+    float edge=Mathf.Min(localTime,1-localTime);
+    Matte(.54f*(1-Mathf.SmoothStep(0,1,edge/.037f)));
+   }
   }
   GUI.color=old;
   // Composite legible type after the matte and PSX pass, including paused frames.
@@ -1000,7 +1047,7 @@ public sealed class Cinematic15 : MonoBehaviour {
    float opacity=readingPaused?1:prologue||ReadingBack?1:1-handoff;
    Ink(0,h-bar,w,bar,new Color(.016f,.015f,.012f,opacity*Mathf.Max(.66f,View176.Active.subtitleBg)));
    GUI.color=new Color(1,1,1,opacity);
-   Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
+   Lex.Label(new Rect((w-lineWidth)*.5f,h-bar,lineWidth,bar),subtitle,face);
    GUI.color=old;
   }
   DrawReader(w,bar,detail);

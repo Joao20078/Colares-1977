@@ -5270,6 +5270,14 @@ MonoBehaviour:
     m_Localized: "J\u2019ai ferm\xE9 le tiroir, Miguel. Et les fiches que vous avez recopi\xE9es ?"
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Localized: Taille des sous-titres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Localized: Attendre la validation
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

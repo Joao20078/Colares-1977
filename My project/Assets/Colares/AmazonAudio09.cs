@@ -10,7 +10,7 @@ public sealed class AmazonAudio09 : MonoBehaviour {
  AudioLowPassFilter forestFilter,rainFilter,riverFilter;
  float shelter,roofCheck,previousFlash,thunderDelay=-1;
  Vector3 thunderPosition;
- AudioSource ambience,water,weather,feet,eventSource;
+ AudioSource ambience,water,weather,feet,leftSole,eventSource;
  Transform player;
  CharacterController controller;
  float nextEvent=28;
@@ -137,7 +137,11 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   }
   older[m]=recent[m];recent[m]=choice;
   int id=m*Variants+choice;
-  feet.panStereo=side*.073f;
+  // Alternate feet on separate voices. Changing pitch on one source
+  // must not bend the tail of the last footfall while running.
+  var feet=side<0?leftSole:this.feet;
+  feet.reverbZoneMix=floor==MaterialUnderfoot.Timber?.49f:.22f;
+  feet.panStereo=side*Mathf.Lerp(.088f,.05f,pace);
   feet.pitch=.935f+.093f*(float)tread.NextDouble()+.07f*pace;
   float weight=floor switch{
    MaterialUnderfoot.Timber=>Mathf.Lerp(.98f,.87f,shelter),
@@ -175,6 +179,8 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   water=Source("River ambience",river,true,1,new Vector3(-55,0,-32));water.minDistance=12;water.maxDistance=85;
   weather=Source("Rain ambience",rain,true,0,Vector3.zero);
   feet=Source("Footsteps",step,false,0,Vector3.zero);
+  leftSole=Source("Footsteps",step,false,0,Vector3.zero);
+  leftSole.name="Left foot";
   eventSource=Source("Distant events",thunder,false,1,Vector3.zero);eventSource.maxDistance=100;
  phenomena=FindFirstObjectByType<Phenomena12>();insectClip=Generate("Night insects",false);roofClip=Generate("Rain on roof",true);insects=Source("Night insects",insectClip,true,0,Vector3.zero);roofRain=Source("Roof rain",roofClip,true,0,Vector3.zero);
  for(int i=0;i<soles.Length;i++)soles[i]=Sole((MaterialUnderfoot)(i/Variants),i%Variants);
@@ -186,16 +192,18 @@ public sealed class AmazonAudio09 : MonoBehaviour {
    float fade=1-Mathf.Exp(-Time.unscaledDeltaTime*2.2f);
    ambience.volume=Mathf.Lerp(ambience.volume,.62f,fade);
    water.volume=Mathf.Lerp(water.volume,.28f,fade);insects.volume=Mathf.Lerp(insects.volume,.34f,fade);
-   weather.volume=Mathf.Lerp(weather.volume,.1f,fade);roofRain.volume=0;
-   if(!audioPaused){feet.Pause();eventSource.Pause();audioPaused=true;}
+   weather.volume=Mathf.Lerp(weather.volume,.1f,fade);roofRain.volume=Mathf.Lerp(roofRain.volume,0,fade);
+   if(!audioPaused){feet.Pause();leftSole.Pause();eventSource.Pause();audioPaused=true;}
    return;
   }
-  if(audioPaused){feet.UnPause();eventSource.UnPause();audioPaused=false;}
+  if(audioPaused){feet.UnPause();leftSole.UnPause();eventSource.UnPause();audioPaused=false;}
   roofCheck-=Time.deltaTime;if(roofCheck<=0){roofCheck=.25f;if(!climate)climate=FindFirstObjectByType<AtmosphericWeather26>();}
   shelter=Mathf.MoveTowards(shelter,climate&&climate.indoors?1:0,Time.deltaTime*2);
   tension=Mathf.MoveTowards(tension,StoryEvents1211.Active||phenomena&&phenomena.SignalActive?1:0,Time.deltaTime*.6f);ambience.volume=master*Mathf.Lerp(.9f,.36f,shelter)*(1-tension*.85f)*Phenomena12.Wildlife;water.volume=master*Mathf.Lerp(.88f,.32f,shelter);
   float wet=climate?climate.intensity:Mathf.InverseLerp(45,22,RenderSettings.fogStartDistance);wetBlend=Mathf.MoveTowards(wetBlend,wet,Time.deltaTime*.5f);wet=wetBlend;weather.volume=master*wet*Mathf.Lerp(.44f,.19f,shelter)*(1-.32f*tension);
-  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*shelter*.54f*(1-.28f*tension);
+  insects.volume=master*(1-wet*.8f)*(1-shelter*.85f)*(1-tension)*Phenomena12.Wildlife*.75f*(climate?1-.72f*climate.Daylight:1);roofRain.volume=master*wet*Mathf.SmoothStep(0,1,shelter)*.49f*(1-.28f*tension);
+  roofRain.reverbZoneMix=.32f;
+  ambience.reverbZoneMix=water.reverbZoneMix=weather.reverbZoneMix=0;
   forestFilter.cutoffFrequency=Mathf.Lerp(22000,1800,shelter);rainFilter.cutoffFrequency=Mathf.Lerp(22000,1100,shelter);riverFilter.cutoffFrequency=Mathf.Lerp(22000,1400,shelter);
   if(player==null)return;
   // Rain takes on a low wooden resonance under the pier shelter and a

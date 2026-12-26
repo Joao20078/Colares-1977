@@ -321,14 +321,20 @@ namespace Colares {
   // Hash the bytes we actually wrote. JsonUtility can round a double differently
   // when parsing and serializing the same play-time value a second time.
   const string Placeholder="00000000000000000000000000000000000000000000";
-  static string Digest(string json){
+  // The checksum is a fixed-width ASCII field in a UTF-8 document.
+  // Only the isolated, freshly encoded buffer is changed. No second copy of
+  // the entire JSON string is needed for verification or publication.
+  static string Digest(byte[] bytes){
    using var hash=SHA256.Create();
-   return Convert.ToBase64String(hash.ComputeHash(Encoding.UTF8.GetBytes(json)));
+   return Convert.ToBase64String(hash.ComputeHash(bytes));
   }
   static bool Intact(string json,string checksum){
    if(checksum==null||checksum.Length!=Placeholder.Length)return false;
    int at=json.IndexOf(checksum,StringComparison.Ordinal);
-   return at>=0&&string.Equals(Digest(json.Remove(at,checksum.Length).Insert(at,Placeholder)),checksum,StringComparison.Ordinal);
+   if(at<0||!checksum.All(c=>c<128))return false;
+   var bytes=Encoding.UTF8.GetBytes(json);
+   Encoding.ASCII.GetBytes(Placeholder,0,Placeholder.Length,bytes,Encoding.UTF8.GetByteCount(json,0,at));
+   return string.Equals(Digest(bytes),checksum,StringComparison.Ordinal);
   }
   // Keep pre-181 saves, which used only the evidence count, including the
   // RC179 exception for the room. A newer checkpoint can precede a pending reel.
@@ -419,11 +425,13 @@ namespace Colares {
     // Keep the exact-byte checksum and reader for both legacy indented and compact files.
     string json=JsonUtility.ToJson(data);
     int start=json.IndexOf(Placeholder,StringComparison.Ordinal);
-    data.checksum=Digest(json);
-    json=json.Remove(start,Placeholder.Length).Insert(start,data.checksum);
+    if(start<0)throw new InvalidDataException();
+    var bytes=Encoding.UTF8.GetBytes(json);
+    data.checksum=Digest(bytes);
+    if(data.checksum.Length!=Placeholder.Length)throw new InvalidDataException();
+    Encoding.ASCII.GetBytes(data.checksum,0,data.checksum.Length,bytes,Encoding.UTF8.GetByteCount(json,0,start));
     Directory.CreateDirectory(Path.GetDirectoryName(file));
     string tmp=file+".tmp",backup=file+".bak";
-    var bytes=Encoding.UTF8.GetBytes(json);
     // Preserve the only surviving checkpoint if promotion failed on startup.
     if(recovered[index]&&File.Exists(tmp)&&Read(file,index)==null&&Read(backup,index)==null&&Read(tmp,index)!=null){
      if(future[index])throw new IOException("Save from a newer version");

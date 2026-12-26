@@ -5267,6 +5267,14 @@ MonoBehaviour:
     m_Key: Print17.offer5
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Key: Menu.captionScale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Key: Menu.holdLine
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

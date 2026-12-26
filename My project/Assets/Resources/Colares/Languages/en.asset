@@ -5272,6 +5272,14 @@ MonoBehaviour:
     m_Localized: "I\u2019ve locked the drawer, Miguel. What about the records you copied?"
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Localized: Subtitle size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Localized: Wait for input
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

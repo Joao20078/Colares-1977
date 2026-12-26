@@ -5272,6 +5272,14 @@ MonoBehaviour:
     m_Localized: Fechei a gaveta, Miguel. E as fichas que o senhor copiou?
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Localized: Tamanho das legendas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Localized: "Esperar para avan\xE7ar"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

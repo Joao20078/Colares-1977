@@ -34,6 +34,7 @@ namespace Colares {
     finishes=new();
     foreach(var model in Resources.LoadAll<Mesh>("Colares/Oficios183"))finishes[model.name]=model;
     foreach(var model in Resources.LoadAll<Mesh>("Colares/Ribeira185"))finishes[model.name]=model;
+    foreach(var model in Resources.LoadAll<Mesh>("Colares/Pouso18"))finishes[model.name]=model;
    }
    finishes.TryGetValue(label,out var mesh);
    return mesh;

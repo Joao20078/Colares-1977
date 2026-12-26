@@ -37,7 +37,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   trim=amount;
   mixer.SetFloat("Master",gains[0]>.0001f?20*Mathf.Log10(gains[0]*trim):-80);
  }
- float nextOcclusion,roomBlend;
+ float nextOcclusion,roomBlend,storm,withdraw;
 
  AudioReverbZone room;
  Cinematic15 cinema;
@@ -234,10 +234,13 @@ public sealed class AmbientSound130 : MonoBehaviour {
    s.clip=current.library[(int)cue];
    s.volume=Mathf.Clamp01(gain*layer/Mathf.Sqrt(1+.23f*occupied));
    s.priority=bus==Bus.Interface?40:bus==Bus.Fenomenos?60:crank||throat?56:128;
+   // Keep menu paper dry. A hidden signal should have a direction even in a house.
    s.spatialBlend=spatial?1:0;s.transform.position=position;
+   s.reverbZoneMix=!spatial?0:bus==Bus.Fenomenos?.31f:.63f;
+   s.spread=!spatial?0:bus==Bus.Fenomenos?8:cue is Cue.Wood or Cue.Creak?16:31;
    s.pitch=channel>=0?pitch:pitch*Random.Range(.94f,1.055f);
    var wall=current.obstructions[i];
-   wall.cutoffFrequency=spatial&&Obstructed(current.listener,position)?1550:18700;s.ignoreListenerPause=bus==Bus.Interface;
+   wall.cutoffFrequency=spatial&&Obstructed(current.listener,position)?1350:18700;s.ignoreListenerPause=bus==Bus.Interface;
    Route(s,bus);s.Play();return;
   }
  }
@@ -278,7 +281,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
 
   var roomRoot=new GameObject("Interior");roomRoot.transform.SetParent(transform,false);
   room=roomRoot.AddComponent<AudioReverbZone>();room.reverbPreset=AudioReverbPreset.Room;
-  room.minDistance=1;room.maxDistance=3;room.enabled=false;
+  room.minDistance=.14f;room.maxDistance=2.65f;room.enabled=false;
  }
  static bool Obstructed(Transform ear,Vector3 origin){
   if(!ear)return false;
@@ -401,9 +404,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   }
   bool menu=Time.timeScale==0;
   roomBlend=Mathf.MoveTowards(roomBlend,indoor&&!menu?1:0,Time.unscaledDeltaTime*1.9f);
-  room.enabled=roomBlend>.005f;
-  room.minDistance=.14f;
-  room.maxDistance=2.65f;
+  if(room.enabled!=(roomBlend>.005f))room.enabled=roomBlend>.005f;
   // Move the listener through the reverb zone's falloff while crossing a doorway.
   if(room.enabled)room.transform.position=listener.position+Vector3.up*(2.65f*(1-roomBlend));
   if(menu||signal||StoryEvents1211.InField||AnomalyDirector.Active||VillageDialogue10.Speaking||cinema&&cinema.Playing&&cinema.ActiveSequence!=9)return;
@@ -493,6 +494,8 @@ public sealed class AmbientSound130 : MonoBehaviour {
  filters=System.Array.ConvertAll(beds,a=>a.GetComponent<AudioLowPassFilter>());
  Route(river,Bus.Natureza);Route(forest,Bus.Natureza);Route(wind,Bus.Natureza);
  Route(rainLayer,Bus.Natureza);Route(tension,Bus.Fenomenos);Route(canopy,Bus.Natureza);
+  foreach(var bed in beds)bed.reverbZoneMix=0;
+  river.spread=69;forest.spread=93;creek.spread=47;canopy.spread=27;
  }
  AudioSource Layer(string name,AudioClip clip,Vector3 pos,bool spatial,float range){
  var g=new GameObject(name);g.transform.SetParent(transform,false);g.transform.position=pos;var a=g.AddComponent<AudioSource>();a.clip=clip;a.loop=true;a.playOnAwake=false;a.spatialBlend=spatial?1:0;a.rolloffMode=AudioRolloffMode.Linear;a.minDistance=8;a.maxDistance=Mathf.Max(9,range);a.dopplerLevel=0;a.volume=0;g.AddComponent<AudioLowPassFilter>();a.Play();return a;
@@ -569,7 +572,9 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  bool signal=CinematicAtmosphere133.Visible||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active;
  LandingSounds(signal);
- float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float quiet=signal ? .08f : 1f-.79f*AnomalyDirector.Hush;float inside=Mathf.Lerp(1,.36f,roomBlend);float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
+ float dt=Time.unscaledDeltaTime;Soundscape(dt,signal);drift+=Time.deltaTime*.12f;float gust=.65f+.35f*Mathf.PerlinNoise(drift,7.1f);float k=1-Mathf.Exp(-dt*1.8f);float shade=Mathf.SmoothStep(0,1,roomBlend);
+ withdraw=Mathf.MoveTowards(withdraw,signal?1:AnomalyDirector.Hush,dt*(signal?3.8f:.68f));
+ float quiet=1-.92f*withdraw;float inside=Mathf.Lerp(1,.36f,shade);float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
  if(StoryEvents1211.Passage>=0)quiet*=Mathf.Lerp(1,.035f,StoryEvents1211.Stillness);
   quiet*=Mathf.Lerp(1,.72f,AnomalyDirector.Noise);
   if(AnomalyDirector.Current==35)quiet*=1-Mathf.SmoothStep(0,.94f,AnomalyDirector.Hush);
@@ -592,9 +597,19 @@ public sealed class AmbientSound130 : MonoBehaviour {
     new Vector3(ear.x+6f+Mathf.Sin(drift*.5f)*3,.7f,ear.z+3.8f),green);
  river.volume=Mathf.Lerp(river.volume,(.21f+.088f*water+.044f*evening*water)*inside*quiet,k);
  forest.volume=Mathf.Lerp(forest.volume,(.134f+.082f*green)*(1-.29f*evening)*inside*quiet*Phenomena12.Wildlife,k);wind.volume=Mathf.Lerp(wind.volume,(.26f+.2f*(weather?weather.windStrength:.5f))*(1-.18f*evening)*inside*quiet*gust,k);
- float rain=weather?Mathf.Clamp01(weather.intensity):0;
+ storm=Mathf.MoveTowards(storm,weather?Mathf.Clamp01(weather.intensity):0,dt*.64f);
+ float rain=storm;
+ // Gusts move the rain across the roof while the low river bed stays in place.
+ wind.panStereo=.14f*(1-shade)*Mathf.Sin(drift*.67f);
+ wind.pitch=.96f+.075f*gust;
+ rainLayer.panStereo=.095f*Mathf.Sin(drift*1.61f);
+ rainLayer.pitch=.93f+.084f*rain+.043f*gust;
  NorthBank(ear,quiet*inside,evening,gust,rain,k);
- rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*(.136f-.042f*rain)*Mathf.Lerp(1,.35f,roomBlend)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? (gentle?.094f:.142f)*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}foreach(var f in filters)if(f)f.cutoffFrequency=Mathf.Lerp(f.cutoffFrequency,indoor?1380:18000,1-Mathf.Exp(-dt*(indoor?3.2f:1.65f)));
+ rainLayer.volume=Mathf.Lerp(rainLayer.volume,rain*(.136f-.042f*rain)*Mathf.Lerp(1,.35f,roomBlend)*quiet,k);tension.volume=Mathf.Lerp(tension.volume,signal ? (gentle?.094f:.142f)*pause : 0,k);if(canopy){canopy.volume=Mathf.Lerp(canopy.volume,.42f*inside*quiet*Phenomena12.Wildlife*(weather?weather.Daylight:1),k);canopy.pitch=Mathf.Lerp(canopy.pitch,.92f+.12f*Mathf.PerlinNoise(drift,3.2f),k);}for(int i=0;i<filters.Length;i++){
+  // Interior timber damps foliage more strongly than rainfall or the low hum.
+  float ceiling=i switch{0=>1730,2=>2100,3=>3600,4=>6800,_=>1170};
+  filters[i].cutoffFrequency=Mathf.Lerp(17800,ceiling,Mathf.Sqrt(shade));
+ }
  }
  void OnDisable(){
   if(trim<1&&current==this){trim=1;SetMix();}

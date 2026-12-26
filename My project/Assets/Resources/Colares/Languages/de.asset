@@ -5270,6 +5270,14 @@ MonoBehaviour:
     m_Localized: Die Schublade ist zu, Miguel. Und die abgeschriebenen Karteikarten?
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Localized: "Untertitelgr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Localized: Auf Eingabe warten
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

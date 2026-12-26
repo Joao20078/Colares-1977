@@ -9,7 +9,7 @@ namespace Colares {
   int quality,lesson,priorLanguage,editedBack;
   float size,elapsed,padSpeed;
   bool invertPad;
-  int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>10,_=>10};
+  int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>12,_=>10};
   void Go(int target,int row=0){
    eraseFocus=false;recap=-1;page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
@@ -94,6 +94,8 @@ namespace Colares {
      if(row==7)draft.subtitleBg=Slide(draft.subtitleBg);
      if(row==8)draft.goals=!draft.goals;
      if(row==9)draft.readingSpeed=Slide(draft.readingSpeed,.5f,1.5f,.1f);
+     if(row==10)draft.captionScale=Slide(draft.captionScale,.8f,1.6f,.1f);
+     if(row==11)draft.holdLine=!draft.holdLine;
      break;
     case 5:Lex.Select(row);break;
    }

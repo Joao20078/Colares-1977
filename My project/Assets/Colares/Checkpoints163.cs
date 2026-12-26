@@ -35,6 +35,7 @@ namespace Colares {
   internal static void InvalidateSaveObjects()=>sceneRevision++;
   int capturedRevision=-1;
   HouseDoor91[] savedDoors;
+  string[] hingeIds,stationIds;
   InteractiveProp17[] savedProps;
   RadioBroadcast29[] savedRadios;
   Television106 television;
@@ -44,6 +45,9 @@ namespace Colares {
    savedDoors=FindObjectsByType<HouseDoor91>();
    savedProps=FindObjectsByType<InteractiveProp17>();
    savedRadios=FindObjectsByType<RadioBroadcast29>();
+   // Fixed pivots and radio stands. Rebuild alongside membership on load.
+   hingeIds=System.Array.ConvertAll(savedDoors,door=>WorldId("door",door.transform));
+   stationIds=System.Array.ConvertAll(savedRadios,radio=>WorldId("radio",radio.transform));
    capturedRevision=sceneRevision;
   }
   void Capture(Data data){
@@ -62,8 +66,8 @@ namespace Colares {
    RefreshSaveObjects();
    var items=stagedItems;
    items.Clear();
-   foreach(var door in savedDoors)
-    items.Add(new Item{id=WorldId("door",door.transform),state=door.SavedState});
+   for(int i=0;i<savedDoors.Length;i++)
+    items.Add(new Item{id=hingeIds[i],state=savedDoors[i].SavedState});
    foreach(var prop in savedProps){
     if(prop.kind==InteractiveProp17.Kind.Crank)continue;
     var item=new Item{id=prop.PersistId,state=prop.IsOpen?1:0};
@@ -72,8 +76,8 @@ namespace Colares {
     }
     items.Add(item);
    }
-   foreach(var radio in savedRadios)
-    items.Add(new Item{id=WorldId("radio",radio.transform),state=radio.SavedStation});
+   for(int i=0;i<savedRadios.Length;i++)
+    items.Add(new Item{id=stationIds[i],state=savedRadios[i].SavedStation});
    if(!television)television=FindAnyObjectByType<Television106>();
    if(television&&television.gameObject.activeInHierarchy)television.SaveSets(items);
    data.objects=items.ToArray();
@@ -139,7 +143,7 @@ namespace Colares {
    }
   }
   bool PrintView(bool atFrameEnd=false){
-   if(!gameplay||!gameplay.isActiveAndEnabled)return false;
+   if(!gameplay||!gameplay.isActiveAndEnabled||!RetroDisplay36.StableSurface)return false;
    var frame=gameplay.targetTexture;
    if(frame&&!frame.IsCreated())return false;
    if(!frame&&paused)return false;
@@ -165,7 +169,7 @@ namespace Colares {
    // The first valid checkpoint can precede the first rendered gameplay frame.
    yield return new WaitForEndOfFrame();
    var record=Campaign163.Slot(index);
-   if(!Application.isEditor&&(!Application.isFocused||Screen.width<1||Screen.height<1))yield break;
+   if(!RetroDisplay36.StableSurface||!Application.isEditor&&!Application.isFocused)yield break;
    if(paused||record==null||Stamp(record)!=expected||!Safe())yield break;
    var frame=gameplay?gameplay.targetTexture:null;
    if(!gameplay||!gameplay.isActiveAndEnabled||frame&&!frame.IsCreated())yield break;
@@ -238,6 +242,7 @@ namespace Colares {
    var data=fresh?null:Campaign163.Slot(chosen);
    if(!actor||!investigation||(!fresh&&data==null)){Notice("failed");return;}
    Campaign163.Open(chosen,fresh);
+   capturedRevision=-1;
    free=FreeExploration=data?.exploration??(PlayerPrefs.GetInt("Colares.FreeExploration",0)!=0);
    investigation.RestoreMask(data==null?0:Campaign163.EvidenceMask(data));
    foreach(var resident in FindObjectsByType<VillageResident10>())resident.ResetAttention();

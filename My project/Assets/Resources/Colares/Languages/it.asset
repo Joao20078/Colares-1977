@@ -5272,6 +5272,14 @@ MonoBehaviour:
     m_Localized: Ho chiuso il cassetto, Miguel. E le schede che ha copiato?
     m_Metadata:
       m_Items: []
+  - m_Id: 1314
+    m_Localized: Dimensione sottotitoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1315
+    m_Localized: Attendi per avanzare
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

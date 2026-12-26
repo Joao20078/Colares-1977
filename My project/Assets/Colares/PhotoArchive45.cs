@@ -436,6 +436,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  int portrait=homes?homes.Portrait(view):-1;
  missNotice=missed!=null;busy=true;exposureFrame=Time.frameCount;LastShutter=Time.time;
  int session=Campaign163.Session;
+ int widthAtPress=Screen.width,heightAtPress=Screen.height;
  if(!story)story=FindAnyObjectByType<Investigation11>();
  int stamp=((story?story.StoryChapter:1)<<8)+(System.Array.IndexOf(regions,Campaign163.Region(view.transform.position))+1);
  string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
@@ -445,7 +446,8 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  Texture2D image=null;
  var previous=RenderTexture.active;
  try{
-  if(!view||(!Application.isEditor&&!Application.isFocused)||Screen.width<1||Screen.height<1)
+  if(!view||!view.isActiveAndEnabled||!RetroDisplay36.StableSurface||
+     (!Application.isEditor&&!Application.isFocused)||Screen.width!=widthAtPress||Screen.height!=heightAtPress)
    throw new System.InvalidOperationException("Photo surface unavailable");
   var target=view.targetTexture;
   if(target&&!target.IsCreated())throw new System.InvalidOperationException("Photo surface lost");

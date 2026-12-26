@@ -186,6 +186,7 @@ namespace Colares.EditorTools {
     marker=Path.Combine(folder,field13?"small17.txt":"full17.txt");
     headline=field13?0:1;
    }
+   if(Arg("-finish18")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"frames18.txt":"film18.txt");
    if(Arg("-vila16"))marker=Path.Combine(folder,"vila16.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
@@ -443,6 +444,7 @@ namespace Colares.EditorTools {
        Assert(lod&&lens&&Read<Camera>(lod,"observer")==lens,"Câmera de detalhes no filme "+index);
        Debug.Log($"RC174 cena {index} foco de detalhes={lens.transform.position} compasso={Read<int>(film,"beat")}");
       }
+      if(Arg("-finish18"))Listen18("plano-"+index);
       Frame("plano-"+chapters[index]);
      }
      if(Arg("-horror173")&&!finalCut&&index>=2&&index<=7&&Read<int>(film,"beat")==index*3+2&&Read<float>(film,"localTime")>.49f){finalCut=true;Frame("corte-"+chapters[index]);}
@@ -488,6 +490,10 @@ namespace Colares.EditorTools {
      Debug.Log($"RC181 filme={index} três planos, controle e moradores liberados");
     }
     yield return 14;
+   }
+   if(Arg("-atlas18")){
+    var atlas=Atlas18();while(atlas.MoveNext())yield return atlas.Current;
+    yield break;
    }
    var intro=Film(0);while(intro.MoveNext())yield return intro.Current;
    eye=InteractionFocus120.View();torch=Read<Light>(visitor,"torch");
@@ -555,6 +561,11 @@ namespace Colares.EditorTools {
     Frame("mapa-do-porto");yield return 5;
     yield return K.Escape;yield return 6;
     Assert(!Locations1213.IsOpen,"Sair do mapa");
+    if(Arg("-finish18")&&Notebook107.IsOpen){
+     Debug.Log("RC18 voltar ao jogo a partir do caderno");
+     yield return K.Escape;yield return 7;
+    }
+    Assert(!Notebook107.IsOpen,"Caderno fechado ao retomar a caminhada");
     CheckImage(eye,"fechar o mapa");
    }
    var village=Measure("cais");while(village.MoveNext())yield return village.Current;
@@ -565,6 +576,11 @@ namespace Colares.EditorTools {
    Vector3 center=firstDoor.transform.Find("Door").GetComponent<BoxCollider>().bounds.center;
    Debug.Log($"RC168 porta do quarto {center} eixo={firstDoor.transform.forward} altura={inv.Item(0).position.y}");
    Pose(new Vector3(-3,.14f,center.z-2),center);yield return 14;
+   if(Arg("-finish18")&&Notebook107.IsOpen){
+    Debug.Log("RC18 caderno aberto durante o percurso");
+    yield return K.Escape;yield return 7;
+   }
+   Assert(!Notebook107.IsOpen,"Voltar ao jogo antes da primeira evidência");
    Frame("fachada");yield return 4;
    if(detour&&Arg("-horror173")){
     var visit=CheckVisit173();while(visit.MoveNext())yield return visit.Current;

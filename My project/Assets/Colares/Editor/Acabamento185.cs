@@ -5,6 +5,74 @@ using UnityEngine;
 namespace Colares.EditorTools {
  public static partial class Village151 {
   // Authoring only. Local measurements are in metres. Never rebake the scene.
+  // Two still lifes in dresser-local metres. Bake only the new subassets.
+  public static void BakePouso18(){
+   const string path="Assets/Resources/Colares/Pouso18.asset";
+   var wood=C158("#964828");var dark=C158("#382524");var tea=C158("#542919");
+   var ivory=C158("#EBD8AF");var green=C158("#367074");var rust=C158("#C5582E");
+   var brass=C158("#D79948");var flax=C158("#C28A56");
+   var y=Vector3.up;var x=Vector3.right;var z=Vector3.forward;
+   var library=new Dictionary<string,Mesh>();
+   if(System.IO.File.Exists(path)){
+    foreach(var obj in AssetDatabase.LoadAllAssetsAtPath(path))
+     if(obj is Mesh part)library.Add(part.name,part);
+    if(!library.ContainsKey("Pouso18"))throw new System.IO.InvalidDataException(path);
+   }
+   for(int k=0;k<2;k++){
+    var m=new CastMesh();
+    var paint=k==0?green:rust;
+    // Fringed mat, dark binding and a chain of ochre diamonds.
+    m.Box(flax,.004f*y,new(.348f,.008f,.372f));
+    for(int d=-1;d<=1;d+=2){
+     m.Box(wood,.009f*y+d*.165f*z,new(.348f,.003f,.027f));
+     for(int i=-6;i<=6;i++){
+      m.Box(i%2==0?brass:ivory,i*.025f*x+.011f*y+d*.165f*z,new(.013f,.002f,.013f),Quaternion.Euler(0,45,0));
+      m.Rod(flax,i*.025f*x+d*.186f*z+.004f*y,i*.025f*x+d*.207f*z+.003f*y,.004f,-1,4);
+     }
+    }
+    var a=-.045f*x+.008f*y+.055f*z;
+    void Band(Color c,float from,float to,float r,float s)=>m.Rod(c,a+from*y,a+to*y,r,s,12);
+    Band(dark,0,.012f,.078f,.089f);
+    if(k==0){
+     // Ribbed coffee flask with a bakelite cap and bent handle.
+     Band(ivory,.012f,.236f,.087f,.082f);
+     for(int j=0;j<12;j++){
+      var ray=x*Mathf.Cos(j*Mathf.PI/6)+z*Mathf.Sin(j*Mathf.PI/6);
+      m.Rod(paint,a+.086f*ray+.024f*y,a+.081f*ray+.221f*y,.008f,-1,5);
+     }
+     Band(paint,.012f,.03f,.093f,.093f);Band(paint,.216f,.256f,.091f,.087f);
+     Band(paint,.256f,.299f,.087f,.045f);
+     Band(wood,.299f,.318f,.046f,.046f);Band(dark,.318f,.359f,.055f,.053f);
+     Band(brass,.351f,.356f,.054f,.054f);
+     var p=a+.077f*x+.239f*y;var q=p+.065f*x-.008f*y;var r=q-.112f*y;
+     m.Rod(dark,p,q,.013f);m.Rod(dark,q,r,.014f,.011f);m.Rod(dark,r,r-.062f*x-.028f*y,.011f);
+    }else{
+     // Unglazed clay, painted shoulder, stopper and the seam at the neck.
+     Band(wood,.012f,.092f,.08f,.113f);Band(rust,.092f,.163f,.113f,.107f);
+     Band(ivory,.163f,.182f,.107f,.099f);Band(wood,.182f,.23f,.099f,.044f);
+     Band(rust,.23f,.286f,.044f,.041f);Band(wood,.286f,.3f,.049f,.049f);
+     Band(dark,.3f,.312f,.042f,.044f);Band(flax,.312f,.325f,.033f,.039f);
+    }
+    a=.07f*x+.008f*y-.085f*z;
+    Band(ivory,0,.011f,.062f,.085f);Band(paint,.011f,.015f,.085f,.085f);
+    Band(ivory,.015f,.087f,.034f,.049f);Band(paint,.087f,.093f,.051f,.051f);
+    Band(k==0?tea:dark,.093f,.094f,.044f,.044f);
+    Vector3 Handle(int i)=>a+x*(.04f+.029f*Mathf.Sin(i*Mathf.PI/7))+y*(.058f+.024f*Mathf.Cos(i*Mathf.PI/7));
+    for(int i=0;i<7;i++)m.Rod(ivory,Handle(i),Handle(i+1),.006f,-1,5);
+    var label=k==0?"Pouso18":"Barro18";
+    bool exists=library.TryGetValue(label,out var mesh);
+    if(!exists)mesh=new Mesh{name=label};
+    else mesh.Clear();
+    m.WriteMesh(mesh);
+    if(!exists){
+     if(k==0)AssetDatabase.CreateAsset(mesh,path);
+     else AssetDatabase.AddObjectToAsset(mesh,path);
+    }
+    EditorUtility.SetDirty(mesh);
+    Debug.Log($"RC18 escultura {label} triângulos={mesh.triangles.Length/3}");
+   }
+   AssetDatabase.SaveAssets();
+  }
   public static void Bake185(){
    const string path="Assets/Resources/Colares/Ribeira185.asset";
    var library=new Dictionary<string,Mesh>();

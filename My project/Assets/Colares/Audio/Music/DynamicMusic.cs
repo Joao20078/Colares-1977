@@ -107,7 +107,7 @@ namespace Colares
                 bool bridge = Mathf.Abs(p.x - 194.5f) < 8 && Mathf.Abs(p.z - 8) < 4;
                 bool darkroom = Mathf.Abs(p.x - 238) < 3 && Mathf.Abs(p.z - 35) < 3;
                 if (bridge) return Track.Silence;
-                return darkroom ? Track.Investigation : dusk ? Track.Canopy : Track.Suspense;
+                return darkroom ? Track.Investigation : dusk ? Track.Canopy : Track.Day;
             }
             // The mouth of the trail and the jetty have different enter/leave thresholds.
             pier = p.x < (pier ? -38 : -44) && Mathf.Abs(p.z+32)<(pier ? 24 : 18);
@@ -159,7 +159,11 @@ namespace Colares
                 if (Investigation11.LastCollectionFrame == Time.frameCount && total is 5 or 9 or 13) reading = 8;
                 shelter = Mathf.MoveTowards(shelter, weather && weather.indoors ? 1 : 0, Time.deltaTime*.65f);
                 room = shelter > (room ? .25f : .8f);
-                if (wasEvent && !light && !incident) rest = 7;
+                if (wasEvent && !light && !incident) {
+                    // Let the real room return before the next phrase.
+                    rest = Mathf.Max(rest, room ? 13 : 10);
+                    exploreTime = 0;
+                }
                 wasEvent = light || incident;
                 if (scene < 0 && !speaking && !wasEvent && !Notebook107.IsOpen)
                 {
@@ -183,7 +187,8 @@ namespace Colares
                 light, incident, study, uneasy, rest > 0);
             if (!main && !paused && scene < 0 && !study && !light && !incident && total < 16)
             {
-                if (AnomalyDirector.Hush > .56f) target = Track.Silence;
+                if (AnomalyDirector.Hush > .56f || rest>0) target = Track.Silence;
+                else if(total>=14 && !uneasy) target = daylight>.35f?Track.Day:Track.Night;
                 else if (rest <= 0 && total < 14 && player)
                     target = Landscape(player.position, daylight, target);
             }
@@ -312,7 +317,8 @@ namespace Colares
             // Normalise power during interrupted fades. Preserve the fade to silence.
             float Envelope(int i) => Mathf.Sin(Mathf.SmoothStep(0, 1, weights[i]) * Mathf.PI * .5f);
             float a = Envelope(0), b = Envelope(1);
-            float gain = Level * duck / Mathf.Max(1, Mathf.Sqrt(a * a + b * b));
+            float space = film && film.Playing ? 1 : Mathf.Lerp(1,.76f,shelter);
+            float gain = Level * duck * space / Mathf.Max(1, Mathf.Sqrt(a * a + b * b));
             decks[0].volume = a * gain;
             decks[1].volume = b * gain;
         }

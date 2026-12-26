@@ -22,8 +22,11 @@ Shader "Colares/Mata171" {
    float3 p=TransformObjectToWorld(v.pos.xyz);
    if(_Mode<1.5){
     float k=_Mode>.5 ? saturate(v.pos.y*1.3) : saturate((v.pos.y-2)*.135);
-    float t=_Time.y*(1.04+_ColaresWind*.9)+p.z*.19+p.x*.23;
-    p.xz+=float2(sin(t)+.25*sin(2.17*t+p.y),cos(t*.74))*(.03+.19*_ColaresWind)*k*k*(_Mode>.5?.36:1);
+    // A slow front rolls across the treetops. Sway is shared with the shadow pass.
+    float phase=p.z*.19+p.x*.23;
+    float gust=.72+.28*sin(_Time.y*.61-phase*.54);
+    float t=_Time.y*(1.04+_ColaresWind*.9)+phase;
+    p.xz+=float2(sin(t)+.25*sin(2.17*t+p.y),cos(t*.74))*(.024+.23*_ColaresWind*gust)*k*k*(_Mode>.5?.36:1);
    }
    return p;
   }
@@ -100,6 +103,11 @@ Shader "Colares/Mata171" {
      half crown=saturate(w.y*.118);
      half sky=saturate(.21+.79*n.y);
      c*=lerp(half3(.73,.86,.91),half3(1.12,1.05,.81),.56*sky+.44*crown);
+     // Translucent leaf edges, strongest where the sky is behind a crown.
+     half edge=1-saturate(dot(n,view));
+     half back=saturate(dot(-view,key.direction));
+     c+=f.ink.rgb*half3(.96,.85,.36)*key.color*key.shadowAttenuation*
+        (edge*edge*back*back*sky*crown*.38);
      half coat=saturate(dot(reflect(-view,n),key.direction));
      coat*=coat; coat*=coat; coat*=coat;
      c+=key.color*key.shadowAttenuation*coat*_ColaresNight.y*(.019+.064*broad)*sky;

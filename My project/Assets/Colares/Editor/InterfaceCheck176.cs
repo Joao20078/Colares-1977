@@ -62,7 +62,7 @@ namespace Colares.EditorTools {
     new[]{"mix0","mix1","mix2","mix3","mix4","mix5","mix6","soft"},
     new[]{"sensitivity","motion","","padSpeed","invertPad","draft.invert"},
     new[]{"free","scale","hints","lesson","lesson","assist"},
-    new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals","draft.readingSpeed"}
+    new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals","draft.readingSpeed","draft.captionScale","draft.holdLine"}
    };
    if(Arg("-stability184"))Display184(menu);
    int count=0;
@@ -204,7 +204,23 @@ namespace Colares.EditorTools {
     var eyeCamera=menu.gameplay;
     change.Invoke(menu,new object[]{11,0,.4f});
     change.Invoke(menu,new object[]{14,0,.75f});
+    if(Arg("-finish18")){
+     menu.SendMessage("SwitchTab",4);
+     change.Invoke(menu,new object[]{9,0,0f});
+     change.Invoke(menu,new object[]{10,0,1f});
+     change.Invoke(menu,new object[]{11,1,-1f});
+     yield return 5;Frame("ler");yield return 4;
+     menu.SendMessage("SwitchTab",0);
+    }
     menu.SendMessage("Accept");
+    if(Arg("-finish18")){
+     var view=original.GetType();
+     var disk=JsonUtility.FromJson(PlayerPrefs.GetString("Colares.Print176"),view);
+     Assert(Mathf.Abs((float)view.GetField("readingSpeed").GetValue(disk)-.5f)<.01f&&
+      Mathf.Abs((float)view.GetField("captionScale").GetValue(disk)-1.6f)<.01f&&
+      !view.GetField("holdLine").GetValue(disk).Equals(view.GetField("holdLine").GetValue(original)),"Preferências de legenda");
+     Debug.Log("RC18 opções de leitura gravadas");
+    }
     Assert(eyeCamera,"Câmera de exploração");
     Assert(Mathf.Abs(eyeCamera.fieldOfView-68)<.1f&&Mathf.Abs(eyeCamera.farClipPlane-235)<.1f&&PlayerPrefs.HasKey("Colares.Print176"),"Campo visual, horizonte e preferências");
     Debug.Log("RC176 aplicação de FOV e distância");yield return 6;

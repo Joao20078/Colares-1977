@@ -49,7 +49,7 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   blinkTime=.7f+localId*.37f;
  }
  Vector2 eyeOffset;
- float glanceAt,breathPose;
+ float glanceAt,breathPose,readingNotes;
  void Speak(float dt){
   float beat=gesturePhase*(localId==1?5.4f:localId==4?7.5f:6.4f);
   float sentence=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.67f,.2f,Mathf.Sin(beat*.23f+individual)));
@@ -68,14 +68,18 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   eyelight.localScale=new Vector3(1,blink*(1+.17f*alertBlend-.09f*voice),1);
   focusShift=Mathf.Lerp(focusShift,Mathf.Sin(idlePhase*1.39f)*.0012f*(1-talkBlend),1-Mathf.Exp(-dt*7));
   Vector2 look=default;
+  float notes=0;
   if(VillageDialogue10.Speaking==resident&&InteractionFocus120.View() is Camera lens&&lens){
    // The gaze settles before the head, briefly dropping towards the notes.
    var gaze=head.InverseTransformDirection((lens.transform.position-head.position).normalized);
    if(Time.time>=glanceAt)glanceAt=Time.time+3.2f+.31f*localId+.6f*Mathf.Sin(gesturePhase);
    float read=Mathf.SmoothStep(0,1,1-Mathf.Abs(glanceAt-Time.time-.32f)/.25f);
+   notes=read;
    look=new Vector2(Mathf.Clamp(gaze.x*3,-1,1)*.0023f,
     Mathf.Clamp(gaze.y*2-read,-1,1)*.0018f);
   }
+  // Eyes lead the inclined head, then release before the next sentence.
+  readingNotes=Mathf.Lerp(readingNotes,notes,1-Mathf.Exp(-dt*(notes>readingNotes?8:5)));
   eyeOffset=Vector2.Lerp(eyeOffset,look,1-Mathf.Exp(-dt*16));
   eyelight.localPosition=new(focusShift+eyeOffset.x,.016f+eyeOffset.y,0);
  }
@@ -496,7 +500,12 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   }
  if(breathPose>0&&talking)target*=Quaternion.Euler(5*breathPose,0,dominant*3*breathPose);
  if(memory>0)target=Quaternion.Slerp(target,headRest*Quaternion.Euler(quietAnswer?-8:17,localId==0?-35:29,quietAnswer?-7:4),memory);
- if(resident&&resident.Recounting)target=headRest*Quaternion.Euler(5-resident.Glance*19,4+resident.Glance*38,-3);
+ if(readingNotes>0&&talking)target*=Quaternion.Euler(readingNotes*7,dominant*readingNotes*3,0);
+ if(resident&&resident.Recounting){
+  float glance=Mathf.SmoothStep(0,1,resident.Glance);
+  var recall=headRest*Quaternion.Euler(5-glance*19,4+glance*38,-3);
+  target=Quaternion.Slerp(target,recall,Mathf.Clamp01(.28f+glance));
+ }
    if(tideBlend>0)target*=Quaternion.Euler(tideBlend*(localId==0?15:-8),tideBlend*17,tideBlend*(localId==0?5:-13));
    head.localRotation=Quaternion.Slerp(head.localRotation,target,1-Mathf.Exp(-poseDt*5));}
  }

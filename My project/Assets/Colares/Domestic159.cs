@@ -98,6 +98,29 @@ namespace Colares {
    seat.rotation=Quaternion.LookRotation(facing,room.up);
    if(tv)tv.rotation=Quaternion.LookRotation(-facing,room.up);
 
+   // One shared mesh per setting. The folded cloth sits directly on the top.
+   // Keep a clear rectangle around existing papers, including collected ones.
+   var dresser=room.Find("RC83 Period interiors/Wooden dresser");
+   var top=dresser?dresser.Find("Top"):null;
+   if(top&&top.TryGetComponent<MeshRenderer>(out var surface)&&surface.enabled){
+    var teaSet=District172.Finish(id%2==0?"Pouso18":"Barro18");
+    bool Clear(float side){
+     if(!papers)return true;
+     for(int i=0;i<papers.Length;i++){
+      var note=papers.Item(i);
+      if(!note)continue;
+      var point=dresser.InverseTransformPoint(note.position);
+      if(Mathf.Abs(point.y-.985f)<.24f&&Mathf.Abs(point.z)<.46f&&Mathf.Abs(point.x-side)<.364f)return false;
+     }
+     return true;
+    }
+    float x=id%3==2?.287f:-.287f;
+    if(!Clear(x))x=-x;
+    if(teaSet&&Clear(x)){
+     var offset=top.localPosition+new Vector3(x,top.localScale.y*.5f,.008f);
+     Place(dresser,"Café da casa",teaSet,offset);
+    }
+   }
    // The partition stands between the bed and the passage to the stove.
    var rail=Place(root,"Divisória",screens[kind],new(-1.738f,0,1.633f));
    // The second hammock across the rear wall needs room for the fringe.
@@ -160,7 +183,9 @@ namespace Colares {
    if(lever)lever.BindCabinet();
    if(lever&&lever.targetLight){
     lever.targetLight.color=kind%2==0?new Color(1,.734f,.466f):new Color(1,.674f,.368f);
-    lever.targetLight.transform.localPosition=new(0,1.33f,.26f);
+    // Keep the bulb clear of the wood. Fade the warm pool before it spills past the partitions.
+    lever.targetLight.transform.localPosition=new(0,1.29f,.19f);
+    lever.targetLight.range=Mathf.Min(lever.targetLight.range,4.35f);
     var flame=Place(station,"Luz de leitura",wick,new(0,1.35f,.08f));
     flame.GetComponent<Renderer>().sharedMaterial=fire;
     lever.Indicator=flame;flame.SetActive(lever.IsOpen);

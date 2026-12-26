@@ -21,6 +21,13 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  RenderTexture target;
  Material material;
  int width,height;
+ int observedWidth,observedHeight;
+ int stableFrame;
+ internal static bool StableSurface {get;private set;}
+ void OnApplicationFocus(bool focused){
+  stableFrame=Time.frameCount+2;
+  StableSurface=false;
+ }
  float intensity=1,renderFactor=1;
  public void SetFilter(int mode){
   intensity=Mathf.Clamp01(PlayerPrefs.GetFloat("Colares.PsxStrength",1));
@@ -41,6 +48,16 @@ public sealed class RetroDisplay36 : MonoBehaviour {
   if(retroShader)material=new Material(retroShader);
  }
  void LateUpdate(){
+ // A display transition can report a transient zero / tiny backbuffer.
+ // Keep the previous image for resizing, never sample an unavailable one.
+ int pixelWidth=Screen.width,pixelHeight=Screen.height;
+ if(observedWidth!=pixelWidth||observedHeight!=pixelHeight){
+  observedWidth=pixelWidth;observedHeight=pixelHeight;
+  stableFrame=Time.frameCount+2;
+ }
+ StableSurface=pixelWidth>=64&&pixelHeight>=64&&Time.frameCount>=stableFrame&&
+  (Application.isEditor||Application.isFocused);
+ if(pixelWidth<64||pixelHeight<64)return;
  float desired=analog&&phenomena?Mathf.Clamp01(Phenomena12.Disturbance):0;signal=Mathf.MoveTowards(signal,desired,Time.deltaTime*1.2f);
  // Menus are drawn by the overlay Canvas. A conversation, a page or the
  // viewfinder is just ink over the same world, never a change of video mode.
@@ -60,6 +77,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  int h=Mathf.Clamp(Mathf.RoundToInt(source*renderFactor),1,Mathf.Max(1,Mathf.RoundToInt(SystemInfo.maxTextureSize*Mathf.Min(1f,native/(float)Mathf.Max(1,Screen.width))))),w=Mathf.Max(1,Mathf.RoundToInt(h*Screen.width/(float)Mathf.Max(1,Screen.height)));
  // The prologue can hand off its lens in Update. Transfer the target in
  // LateUpdate before either camera renders, including a skipped sequence.
+ if(target&&target.IsCreated()&&Time.frameCount<stableFrame){w=width;h=height;}
  if(!target||!target.IsCreated()||w!=width||h!=height){
   ReleaseCamera();
   target=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32);
@@ -78,7 +96,7 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  // stay behind the HUD even on events where it does not draw anything.
  void OnGUI(){
  GUI.depth=10000;
- if(!target||menu&&menu.EndingRoll||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Exposure176",View176.Active.brightness);material.SetFloat("_Warp176",analog?View176.Active.warp*intensity:0);material.SetFloat("_Strength",retro?intensity:0);material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength*intensity:0);material.SetFloat("_Signal",analog?signal*intensity:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
+ if(!target||!target.IsCreated()||Screen.width<64||Screen.height<64||menu&&menu.EndingRoll||Event.current.type!=EventType.Repaint)return;var rect=new Rect(0,0,Screen.width,Screen.height);if(material){material.SetFloat("_Exposure176",View176.Active.brightness);material.SetFloat("_Warp176",analog?View176.Active.warp*intensity:0);material.SetFloat("_Strength",retro?intensity:0);material.SetFloat("_Levels",Mathf.Clamp(colorLevels,2,255));material.SetFloat("_Dither",dithering?1:0);material.SetFloat("_Analog",analog?analogStrength*intensity:0);material.SetFloat("_Signal",analog?signal*intensity:0);material.SetFloat("_Clock",Time.time);Graphics.DrawTexture(rect,target,material);}else GUI.DrawTexture(rect,target,ScaleMode.StretchToFill);}
  void OnDisable(){Shader.SetGlobalFloat("_ColaresSnap",0);ReleaseCamera();RestoreNormal();}
  void OnDestroy(){if(presenter)Destroy(presenter.gameObject);if(material)Destroy(material);}
 }

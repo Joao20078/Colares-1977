@@ -77,6 +77,7 @@ namespace Colares.EditorTools {
    }
    KeyPress(K.W);yield return 38;KeyPress();yield return 10;
    Verify(motor.isGrounded&&visitor.transform.position.z>at.z+2,"Caminhar desde a chegada");
+   if(Arg("-finish18"))Listen18("trilha");
    Filter("02-caminho");yield return 6;
    if(!Arg("-before178")){
     KeyPress(K.W);
@@ -116,6 +117,18 @@ namespace Colares.EditorTools {
    }
    if(Arg("-walk178")){
     var approach=WalkTo(.56f,-69.91f);while(approach.MoveNext())yield return approach.Current;
+    // Cross on the line of the steps, not through the mooring post.
+    // Raimundo can be at the shop or on his way back to the road.
+    if(Arg("-finish18")){
+     for(int pass=0;pass<3;pass++){
+      float gap=Vector3.Distance(visitor.transform.position,t.position);
+      if(gap<2.25f)break;
+      var near=Vector3.MoveTowards(visitor.transform.position,t.position,gap-1.86f);
+      if(pass==0&&gap>4)near=new Vector3(.97f,0,t.position.z);
+      var steps18=WalkTo(near.x,near.z);
+      while(steps18.MoveNext())yield return steps18.Current;
+     }
+    }
     AimAt(t.position+Vector3.up*1.38f);
    }else{
     Position(t.position+t.forward*1.78f+Vector3.up*.08f,t.position+Vector3.up*1.43f);
@@ -128,16 +141,19 @@ namespace Colares.EditorTools {
    yield return K.E;yield return 14;
    if(!Arg("-before178"))Verify(VillageDialogue10.Speaking==actor,"Conversar com E");
    if(Arg("-before178")&&!VillageDialogue10.Speaking)Object.FindAnyObjectByType<VillageDialogue10>().SendMessage("Open",actor);
-   yield return 100;Filter("07-conversa");yield return 5;
+   yield return 100;if(Arg("-finish18"))Listen18("conversa");Filter("07-conversa");yield return 5;
    yield return K.Escape;yield return 12;Verify(!VillageDialogue10.Speaking,"Sair da conversa");Filter("08-depois");yield return 6;
    if(!Arg("-before178")){
     if(Arg("-door179"))Verify(track.Current==heard&&!StoryEvents1211.Active&&!AnomalyDirector.Active&&!CinematicAtmosphere133.Visible,
      "Entrevista sem troca de faixa nem aparição");
     Verify(InteractionFocus120.Target()==actor,"Foco mantido depois de Esc");
     foreach(int mode in new[]{1,2,0}){
+     if(Arg("-finish18"))AimAt(t.position+Vector3.up*1.36f);
      display.SetFilter(mode);yield return 4;
      var prior=eye.targetTexture;
+     if(Arg("-finish18"))Debug.Log($"RC18 modo={mode} alvo={InteractionFocus120.Target()} pessoa={actor.name} distância={Vector3.Distance(visitor.transform.position,t.position)} hora={Time.time} pausa={Time.timeScale}");
      yield return K.E;yield return 10;
+     if(Arg("-finish18"))Debug.Log($"RC18 conversa={VillageDialogue10.Speaking} modo={mode} alvoMantido={eye.targetTexture==prior} retro={display.retro} analógico={display.analog} relógio={Time.timeScale}");
      Verify(VillageDialogue10.Speaking==actor&&eye.targetTexture==prior&&display.retro==(mode!=2)&&
       display.analog==(mode==0)&&display.dithering==(mode==0),"Conversa no modo "+mode);
      yield return K.Escape;yield return 8;
@@ -169,7 +185,20 @@ namespace Colares.EditorTools {
     var dresser=WalkTo(letter.x,letter.z+1.31f);
     while(dresser.MoveNext())yield return dresser.Current;
     AimAt(letter);yield return 6;
+    if(Arg("-finish18"))Listen18("casa");
     Filter("30-carta");yield return 4;
+    if(Arg("-finish18")){
+     var trays=Object.FindObjectsByType<MeshFilter>().Where(f=>f.name=="Café da casa").ToArray();
+     Debug.Log("RC18 cômodas com conjunto de mesa "+trays.Length);
+     foreach(var station in Object.FindObjectsByType<Transform>().Where(t=>t.name=="Wooden dresser"&&Vector3.Distance(t.position,letter)<2))
+      Debug.Log($"RC18 carta local {station.InverseTransformPoint(letter)} tampo={station.Find("Top")?.GetComponent<MeshRenderer>()?.enabled} louça={station.Find("Café da casa")?.position}");
+     Verify(trays.Select(f=>f.sharedMesh.name).Distinct().Count()==2,"Duas variações de louça");
+     Verify(trays.Any(f=>Vector3.Distance(f.transform.position,letter)<.96f),"Louça junto à carta");
+     foreach(var f in trays){
+      var wood=f.transform.parent.Find("Top");
+      Assert(Mathf.Abs(f.transform.localPosition.y-wood.localPosition.y-wood.localScale.y*.5f)<.001f,"Contato com a cômoda");
+     }
+    }
     Verify(InteractionFocus120.Target()==inv&&inv.Aim(eye)==0,"Foco no bilhete da cômoda");
     yield return K.E;yield return 18;
     Verify(inv.Has(0)&&inv.Destination()==7,"Coleta e próximo endereço sem teleporte");
