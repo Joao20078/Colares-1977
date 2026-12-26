@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.5 — Gameplay Polish · RC182
+
+Novo índice por morador, oito pedidos, resposta imediata para quem já reuniu as provas, comparação em duas páginas e objetivo fixado com ação e local. A anotação do clarão exige um par compatível. Há 1.132 entradas em cada uma das dez tabelas.
+
 ## Beta 0.9.4 — Cinematic Storytelling · RC181
 
 O capítulo agora espera a passagem cinematográfica. O diretor reduz a pressão ao chegar ao posto e retoma a tensão na capela. Novos retratos, falas opcionais, anotações privadas e uma entrega da reportagem que varia conforme quem Miguel ouviu. As tabelas de dez idiomas têm 19 chaves novas e 11 revisadas.

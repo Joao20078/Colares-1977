@@ -104,7 +104,7 @@ public sealed partial class StoryEvents1211 {
   AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.22f);
  }
  internal static void Compared(){
-  if(field&&field.main&&field.main.Total>=8)field.Record(4);
+  if(field&&field.main&&field.main.Has(5)&&Found(3))field.Record(4);
  }
  // The file has to reach disk before the river sighting counts.
  internal static bool RiverPlate=>field&&field.task==3&&!Found(3);

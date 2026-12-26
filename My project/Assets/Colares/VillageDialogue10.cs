@@ -266,8 +266,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    page=0;return;
   }
   if(index==favourIndex){
-   recordFavour=CampaignDirector174.Ready(residentId,book);
    lines=CampaignDirector174.Exchange(residentId,book);
+   recordFavour=CampaignDirector174.Ready(residentId,book);
    page=0;return;
   }
   if(index==tideIndex){
@@ -441,7 +441,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    CampaignDirector174.Listen(residentId,book);
    recordPrivate=false;
   }
-  if(recordFavour&&Speaking){
+  if(recordFavour&&Speaking&&page==lines.Length-1){
    CampaignDirector174.FinishExchange(residentId,book);
    recordFavour=false;
   }

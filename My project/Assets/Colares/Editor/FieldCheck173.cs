@@ -24,10 +24,11 @@ namespace Colares.EditorTools {
     yield return 1;
    }
   }
-  static IEnumerator Favours179(bool early=false){
+  static IEnumerator Favours179(bool early=false,int contact=-1,bool interrupt=false){
    var talk=Object.FindAnyObjectByType<VillageDialogue10>();
    var motor=visitor.GetComponent<CharacterController>();
-   for(int i=early?1:0;i<(early?2:6);i++){
+   int first=contact>=0?contact:early?1:0;
+   for(int i=first;i<(contact>=0||early?first+1:6);i++){
     var actor=Object.FindObjectsByType<VillageResident10>().Single(n=>Objectives1201.ResidentIndex(n.residentName)==i);
     for(int turn=0;turn<8;turn++){
      var at=actor.transform.position;
@@ -39,25 +40,38 @@ namespace Colares.EditorTools {
     Assert(InteractionFocus120.Target()==actor,"Foco "+actor.residentName);
     yield return K.E;yield return 14;
     Assert(VillageDialogue10.Speaking==actor,"Abrir conversa "+i);
-    for(int step=0;step<3;step++){
-     for(int j=0;j<3&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 6;}
+    IEnumerator Topics(){
+     for(int j=0;j<4&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 6;}
      Assert(Read<bool>(talk,"choosing"),"Assuntos "+i);
-     if(step==(early?1:2))break;
-     int index=Read<int>(talk,"favourIndex");
-     Assert(index>=0,"Pedido disponível "+i);
-     for(int j=0;j<14&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 3;}
-     Assert(Read<int>(talk,"choice")==index,"Selecionar pedido "+i);
-     yield return K.E;yield return 7;
-     // Wait for the whole typewritten line, independently of the Editor framerate.
+    }
+    var topics=Topics();while(topics.MoveNext())yield return topics.Current;
+    bool requested=(Campaign163.GetInt("Colares.Requests179")&(1<<i))!=0;
+    int index=Read<int>(talk,"favourIndex");
+    Assert(index>=0,"Pedido disponível "+i);
+    for(int j=0;j<14&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 3;}
+    Assert(Read<int>(talk,"choice")==index,"Selecionar pedido "+i);
+    yield return K.E;yield return 7;
+    int length=Read<string[]>(talk,"lines").Length;
+    Assert(length==(early||requested?1:2),"Número de páginas "+i+" / "+length);
+    for(int step=0;step<length;step++){
      float until=Time.unscaledTime+1.75f;
      while(Time.unscaledTime<until)yield return 2;
      Assert((Campaign163.GetInt("Colares.Requests179")&(1<<i))!=0,"Registrar pedido "+i);
      Assert((Campaign163.GetInt("Colares.Replies179")&(1<<i))==0,"Resposta só depois de ler "+i);
-     Frame(early?"pedido-inicial":(step==0?"pedido-":"resposta-morador-")+i);yield return 5;
+     Frame(early&&i==1?"pedido-inicial":(early||length==2&&step==0?"pedido-":"resposta-morador-")+i);yield return 5;
+     if(interrupt&&step==length-1){
+      yield return K.Escape;yield return 8;
+      Assert(!VillageDialogue10.Speaking&&(Campaign163.GetInt("Colares.Replies179")&(1<<i))==0,"Cancelamento sem resposta");
+      Debug.Log("RC182 saída da resposta sem confirmar "+actor.residentName);
+      yield break;
+     }
+     for(int j=0;j<3&&!Read<bool>(talk,"choosing")&&Read<int>(talk,"page")==step;j++){yield return K.E;yield return 5;}
     }
+    Assert(Read<bool>(talk,"choosing"),"Volta ao diálogo "+i);
     Assert(((Campaign163.GetInt("Colares.Replies179")&(1<<i))!=0)==!early,"Conclusão no momento correto "+i);
+    Debug.Log($"RC182 pedido {actor.residentName} páginas={length} concluído={!early}");
     if(!early&&Arg("-story181")){
-     int index=Read<int>(talk,"privateIndex");
+     index=Read<int>(talk,"privateIndex");
      Assert(index>=0,"Pergunta pessoal "+i);
      for(int j=0;j<14&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 3;}
      Assert(Read<int>(talk,"choice")==index,"Foco da pergunta "+i);
@@ -191,6 +205,12 @@ namespace Colares.EditorTools {
     Frame("luz-rio");yield return 7;Trace("disparo");
     InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 16;
+    if(Arg("-polish182")){
+     // A second exposure after the glint has gone is just a free photograph.
+     InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 12;
+     Assert(Campaign163.Photos().Count()==2&&Campaign163.Photos().Count(f=>f.EndsWith("-river.png"))==1,"Só um clarão registrado");
+    }
     if(PhotoArchive45.UsingCamera)yield return K.P;
     yield return 12;Frame("filme-rio");yield return 5;
     var route=District(1,new(0,.14f,135),new(0,2,150));
@@ -199,6 +219,13 @@ namespace Colares.EditorTools {
     yield return K.Tab;yield return 8;
     for(int k=0;k<4;k++){yield return K.RightArrow;yield return 5;}
     yield return 8;Frame("album");yield return 5;yield return K.P;yield return 9;
+    if(Arg("-polish182")){
+     Assert(!Done()&&Campaign163.GetInt("Colares.RiverPrint179")==1,"Foto livre sem crédito de investigação");
+     Frame("sem-vinculo");yield return 5;
+     yield return K.DownArrow;yield return 10;
+     Assert(Done()&&Campaign163.GetInt("Colares.RiverPrint179")==2,"Clarão e original reconhecidos");
+     Debug.Log("RC182 foto livre rejeitada, negativo do cais aceito");
+    }
     Frame("contato");yield return 5;
     if(Arg("-quests179"))Assert(Campaign163.GetInt("Colares.RiverPrint179")==2,"Comparar o clarão com o original");
     yield return K.Escape;yield return 9;
@@ -209,7 +236,20 @@ namespace Colares.EditorTools {
     Face(new(.18f,.1f,196.4f),new(0,1.53f,209));yield return 9;yield return K.T;yield return 42;
     Trace("atalho");Frame("ramal");yield return 6;
     KeyPress(K.W);
-    for(int i=0;i<202&&visitor.transform.position.z<212&&!Done();i++){if(i==76)Frame("seguir");yield return 1;}
+    int releases=0;
+    for(int i=0;i<202&&visitor.transform.position.z<212&&!Done();i++){
+     // The Editor can reset devices during an asset refresh or a focus change.
+     // Reassert only the held key. Do not move the player or bypass the controller.
+     if(i>0&&!keyboard.wKey.isPressed){releases++;KeyPress(K.W);}
+     if(i==76)Frame("seguir");
+     if(i%40==0)Debug.Log($"RC182 ramal quadro={i} posição={visitor.transform.position} W={keyboard.wKey.isPressed} motor={motor.enabled} colisão={motor.collisionFlags} dt={Time.deltaTime}");
+     yield return 1;
+    }
+    if(!Done()){
+     foreach(var hit in Physics.SphereCastAll(visitor.transform.position+Vector3.up*.6f,.32f,Vector3.forward,1.5f,~0,QueryTriggerInteraction.Ignore))
+      Debug.Log($"RC182 no caminho {hit.transform.name} distância={hit.distance} em {hit.point}");
+    }
+    Debug.Log($"RC182 fim do ramal W restaurado={releases} conclusão={Done()}");
     KeyPress();yield return 8;Trace("fim da trilha");
     var route=District(2,new(113,.15f,0),new(128,2,0));
     while(route.MoveNext())yield return route.Current;

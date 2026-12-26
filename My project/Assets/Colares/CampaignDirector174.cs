@@ -45,43 +45,86 @@ namespace Colares
         const string Requests="Colares.Requests179", Replies="Colares.Replies179";
         static readonly int[] observation={1,0,2,5,6,3};
         static readonly int[] paper={6,0,2,10,12,5};
-        internal static bool Asked(int i)=>i>=0&&i<6&&(Campaign163.GetInt(Requests)&(1<<i))!=0;
+        const string Follow="Colares.Follow182", Market="Colares.Market182";
+        internal static bool Asked(int i)=>i>=0&&i<8&&(Campaign163.GetInt(Requests)&(1<<i))!=0;
         internal static bool Returned(int i)=>Asked(i)&&(Campaign163.GetInt(Replies)&(1<<i))!=0;
         internal static bool Offered(int i,Investigation11 book)=>Campaign163.Active>=0&&book&&
-            !Menu16.FreeExploration&&i>=0&&i<6&&(Asked(i)||book.Total>=observation[i]*2);
+            !Menu16.FreeExploration&&i>=0&&i<8&&(i>=6||Asked(i)||book.Total>=observation[i]*2);
+
+        // The market comparison and Nilo's wind test don't consume a campaign document.
+        internal static void CompareMarket()=>Campaign163.SetInt(Market,1);
+        internal static bool MarketSeen=>Campaign163.GetInt(Market)!=0;
+        static bool WindNote=>(Campaign163.GetInt("colares.fieldarchive134")&2)!=0;
         static int Missing(int i)=>!StoryEvents1211.Found(observation[i])?observation[i]:
-            // Before RC179 the river negative had no suffix. Keep those comparisons valid.
             i==5&&(!StoryEvents1211.Found(4)||Campaign163.GetInt("Colares.RiverPrint179")==1)?4:-1;
-        internal static bool Ready(int i,Investigation11 book)=>Asked(i)&&book&&book.Has(paper[i])&&Missing(i)<0;
+        internal static bool Ready(int i,Investigation11 book)=>Asked(i)&&book&&(i switch{
+            6=>MarketSeen,7=>PhotoArchive45.Printed(0)&&WindNote,
+            _=>book.Has(paper[i])&&Missing(i)<0
+        });
         internal static string Topic(int i,Investigation11 book)=>Lex.Key(Returned(i)?"Dir.after":
             Ready(i,book)?"Dir.tell":Asked(i)?"Dir.review":"Dir.help");
+        internal static int Following{
+            get{
+                int i=Campaign163.GetInt(Follow)-1;
+                return Campaign163.Active>=0&&!Menu16.FreeExploration&&Asked(i)&&!Returned(i)?i:-1;
+            }
+        }
+        internal static void Toggle(int i){
+            if(!Asked(i)||Returned(i)||Campaign163.Active<0||Menu16.FreeExploration)return;
+            Campaign163.SetInt(Follow,Following==i?0:i+1);
+        }
+        static string Exposure(int site)=>"["+Controls159.Label(Cmd.Camera)+"]  "+Lex.Key("Controls.10")+"  ·  "+
+            Lex.Key("Photo."+site)+"  /  "+Lex.Key("FieldArchive."+site);
+        internal static int CasePhoto(int i){
+            if(!Asked(i))return -1;
+            return i switch{
+                5 when Campaign163.GetInt("Colares.RiverPrint179")>0=>4,
+                6 when PhotoArchive45.Printed(2)=>2,
+                6 when PhotoArchive45.Printed(3)=>3,
+                7 when PhotoArchive45.Printed(0)=>0,
+                _=>-1
+            };
+        }
         internal static string Clue(int i,Investigation11 book){
+            if(Ready(i,book))return Lex.Key("Dir.tell")+"  /  "+Objectives1201.ResidentName(i);
+            if(i==6){
+                if(!PhotoArchive45.Printed(2))return Exposure(2);
+                if(!PhotoArchive45.Printed(3))return Exposure(3);
+                return Lex.Key("Polish.market");
+            }
+            if(i==7)return !WindNote?Lex.Key("Polish.wind"):Exposure(0);
             int task=Missing(i);
-            if(task>=0)return Lex.Key("Trail.where"+task);
+            if(task>=0&&task!=4)return Lex.Key("Trail.where"+task);
             if(!book.Has(paper[i]))return book.Title(paper[i])+"  /  "+book.Place(paper[i]);
-            return Lex.Key("Dir.tell");
+            return Lex.Key("Polish.river");
         }
         internal static string[] Exchange(int i,Investigation11 book){
-            if(Returned(i))return new[]{Lex.Key("Dir.reply"+i)};
-            if(Ready(i,book))return new[]{Lex.Key("Dir.reply"+i)};
+            if(Returned(i)||Ready(i,book))return new[]{Lex.Key("Dir.reply"+i)};
             Campaign163.SetInt(Requests,Campaign163.GetInt(Requests)|(1<<i));
-            return new[]{Lex.Key("Dir.request"+i)};
+            string request=Lex.Key("Dir.request"+i);
+            // Let Miguel answer immediately if he did the work before they met.
+            if(Ready(i,book))return new[]{request,Lex.Key("Dir.reply"+i)};
+            return new[]{request};
         }
         internal static void FinishExchange(int i,Investigation11 book){
             if(!Ready(i,book)||Returned(i))return;
+            if(Following==i)Campaign163.DeleteKey(Follow);
             Campaign163.SetInt(Replies,Campaign163.GetInt(Replies)|(1<<i));
             if(!Narrative121.Filed)Campaign163.SetInt("Colares.Confidant179",i+1);
         }
-        internal static void DrawCases(Investigation11 book,GUIStyle label,GUIStyle ink){
-            if(!book||Campaign163.Active<0)return;
-            for(int pass=0;pass<2;pass++)for(int i=0;i<6;i++){
-                if(!Asked(i)||Returned(i)!=(pass==1))continue;
-                Lex.Line(Objectives1201.ResidentName(i)+"  /  "+Topic(i,book),label);
-                Lex.Line(Lex.Key("Dir.request"+i),ink);
-                if(Returned(i))Lex.Line(Lex.Key("Dir.reply"+i),ink);
-                else Lex.Line(Clue(i,book),label);
-                GUILayout.Space(10);
+        internal static void DrawCase(int i,Investigation11 book,GUIStyle label,GUIStyle ink){
+            if(!book||Campaign163.Active<0||!Asked(i))return;
+            Lex.Line(Lex.Key(Returned(i)?"Polish.closed":"Polish.open"),label);
+            Lex.Line(Lex.Key("Dir.request"+i),ink);
+            if(i==6&&MarketSeen)Lex.Line(Lex.Key("Polish.sight"),ink);
+            if(i==7&&Ready(i,book))Lex.Line(Lex.Key("Polish.calm"),ink);
+            if(Returned(i))Lex.Line(Lex.Key("Dir.reply"+i),ink);
+            else{
+                Lex.Line(Clue(i,book),label);
+                if(Notebook107.Stamp(Controls159.Label(Cmd.Goal)+"   "+
+                   Lex.Key(Following==i?"Polish.remove":"Polish.track")))Toggle(i);
             }
+            GUILayout.Space(10);
         }
 
         // These are private, optional interviews. A question counts only once the
@@ -111,14 +154,11 @@ namespace Colares
                     "Via.bench":"Via.alone");
             }
         }
-        internal static void PrivateNotes(GUIStyle label,GUIStyle ink){
-            if(Campaign163.Active<0||Menu16.FreeExploration||Campaign163.GetInt(Interviews)==0)return;
+        internal static void PrivateNotes(int i,GUIStyle label,GUIStyle ink){
+            if(Campaign163.Active<0||Menu16.FreeExploration||!Listened(i))return;
             Lex.Line(Lex.Key("Via.ask"),label);
-            for(int i=0;i<6;i++)if(Listened(i)){
-                Lex.Line(Objectives1201.ResidentName(i),label);
-                Lex.Line(Lex.Key("Via.voice"+i),ink);
-                GUILayout.Space(8);
-            }
+            Lex.Line(Lex.Key("Via.voice"+i),ink);
+            GUILayout.Space(8);
         }
 
         // Time for the reader to look up. Only the end of this interval fades out.

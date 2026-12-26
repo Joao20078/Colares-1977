@@ -19,6 +19,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  internal static void Subject(int index,Transform site,Vector3 anchor){
   sites[index]=site;anchors[index]=anchor;
  }
+ internal static bool Printed(int i)=>i>=0&&i<4&&(Campaign163.GetInt(Plates)&(1<<i))!=0;
  static string SubjectName(int i)=>Lex.T("Photo."+i);
  internal static string Caption(int i){
   if((Campaign163.GetInt(Plates)&(1<<i))!=0)return Lex.T("Photo.stored")+"  ·  "+SubjectName(i);
@@ -26,7 +27,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  }
  int subject=-1;
  bool obstructed,missNotice;
- float match,focusDepth;
+ float match,focusDepth,detailDepth;
  int aimFrame=-1;
  Vector3 lastAxis;
  Vector3 focus;
@@ -47,7 +48,9 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   subject=-1;framing=Exposure.None;obstructed=false;
   if(!view||!view.isActiveAndEnabled||Time.timeScale<=0||Campaign163.Active<0||
      VillageDialogue10.Speaking||Notebook107.IsOpen||Inventory1202.IsOpen||Locations1213.IsOpen||FieldArchive134.IsOpen||OptionalArchive68.IsOpen)return;
-  int open=Campaign163.GetInt("colares.fieldarchive134")&~Campaign163.GetInt(Plates)&15;
+  // A previously unseen subject can be discovered through the finder. Outside
+  // the finder only show a hint for places already noted by Miguel.
+  int open=(aiming?15:Campaign163.GetInt("colares.fieldarchive134"))&~Campaign163.GetInt(Plates)&15;
   var origin=view.transform.position;
   if(aiming){
    var axis=view.transform.forward;
@@ -68,17 +71,22 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    }
    float distance=Vector3.Distance(at,origin);
    var point=view.WorldToViewportPoint(at);
-   if(point.z<=0)continue;
+   if(point.z<=0||point.x<0||point.x>1||point.y<0||point.y>1)continue;
    float score=Mathf.Abs(point.x-.5f)*view.aspect+Mathf.Abs(point.y-.5f);
    if(score>=best)continue;
-   best=score;subject=i;focus=point;
+   best=score;subject=i;focus=point;detailDepth=distance;
    bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.16f&&Mathf.Abs(point.y-.5f)<=.14f;
    framing=distance>6.4f?Exposure.Far:distance<1.35f?Exposure.Near:!centered?Exposure.Adjust:Exposure.Ready;
   }
  }
  string Adjustment()=>Lex.T(framing==Exposure.Far?"Photo.approach":framing==Exposure.Near?"Photo.back":"Photo.frame");
  void Guide(){
-  if(!Guides||subject<0||busy||framing==Exposure.None)return;
+  if(!Guides||busy)return;
+  if(aiming&&subject<0&&obstructed){
+   RetroPrompt143.Draw(Label(Cmd.Camera),Lex.Key("Dir.obstacle"));
+   return;
+  }
+  if(subject<0||framing==Exposure.None)return;
   float w=Screen.width,h=Screen.height;
   bool visible=focus.z>0&&focus.x>.03f&&focus.x<.97f&&focus.y>.08f&&focus.y<.91f;
   if(!aiming&&(!visible||framing==Exposure.Far||InteractionFocus120.Blocked()))return;
@@ -96,6 +104,16 @@ public sealed class PhotoArchive45 : MonoBehaviour {
     }
     Stroke(new(p.x-(sx>0?9:0),p.y,10,2));
     Stroke(new(p.x,p.y-(sy>0?9:0),2,10));
+   }
+  }
+  if(aiming&&framing==Exposure.Adjust){
+   // Signed correction from the split image to the detail, including at the frame edge.
+   float dx=(focus.x-.5f)*w,dy=(.5f-focus.y)*h;
+   float travel=Mathf.Max(Mathf.Abs(dx),Mathf.Abs(dy));
+   for(int k=0;k<5;k++){
+    float r=(h*.049f+k*h*.011f)/Mathf.Max(1,travel);
+    if(r>.76f)break;
+    RetroPrompt143.Ink(new(w*.5f+dx*r-2,h*.5f+dy*r-2,4,4),color);
    }
   }
   string cue=!aiming?Label(Cmd.Camera):ready?Label(Cmd.Shutter)+"  "+Lex.T("Photo.ready"):Adjustment();
@@ -141,8 +159,21 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  internal void Compare(){
   if(!album||Prints<2)return;
   if(comparing){ClearPair();return;}
+  // Prefer a related negative in a long roll. Swapping remains unrestricted.
+  int preferred=Plate(selected) switch{2=>3,3=>2,4=>5,5=>4,_=>-1};
   partner=Horizon&&selected!=files.Count?files.Count:(selected+1)%Prints;
+  if(preferred>=0)for(int i=0;i<Prints;i++)if(Plate(i)==preferred){partner=i;break;}
   ShowPair();
+ }
+ // A notebook link locates an existing exposure, even if newer free photos
+ // have pushed it to the end of the roll. Opening the link alone is not proof.
+ internal void SelectPlate(int plate){
+  if(!album)return;
+  for(int i=0;i<files.Count;i++){
+   if(Plate(i)!=plate)continue;
+   if(i!=selected){selected=i;LoadPreview();}
+   return;
+  }
  }
  internal bool CanSwap=>comparing&&Prints>2;
  internal bool Swap(){
@@ -154,20 +185,37 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   if(partner<files.Count)other=Develop(partner);
   comparing=(selected==files.Count||preview)&&(partner==files.Count||other);
   if(!comparing){ClearPair();return;}
-  // Only this pair establishes the discrepancy in Francisca's time of arrival.
-  // Any two photographs can still be studied in the original notebook.
-  int negative=selected==files.Count?partner:partner==files.Count?selected:-1;
-  if(negative>=0&&files[negative].EndsWith("-river.png",System.StringComparison.Ordinal))
+  if(Pair(2,3))CampaignDirector174.CompareMarket();
+  if(RiverPair){
    Campaign163.SetInt("Colares.RiverPrint179",2);
-  StoryEvents1211.Compared();
+   StoryEvents1211.Compared();
+  }
  }
- static void DevelopCard(Texture2D photo,Rect frame){
+ // 0..3 are the existing field plates, 4 the river, 5 the archive print.
+ // Never infer a match from title translations or the order of the filenames.
+ int Plate(int i){
+  if(i==files.Count&&Horizon)return 5;
+  if(i<0||i>=files.Count)return -1;
+  string path=files[i];
+  if(path.EndsWith("-river.png",System.StringComparison.Ordinal))return 4;
+  int tail=path.Length-11;
+  if(tail>=0&&string.CompareOrdinal(path,tail,"-field",0,6)==0&&path[tail+6]>='0'&&path[tail+6]<='3')
+   return path[tail+6]-'0';
+  return -1;
+ }
+ bool Pair(int a,int b)=>comparing&&((Plate(selected)==a&&Plate(partner)==b)||(Plate(selected)==b&&Plate(partner)==a));
+ bool RiverPair=>Pair(4,5)||(StoryEvents1211.Found(3)&&Campaign163.GetInt("Colares.RiverPrint179")==0&&Pair(-1,5));
+ string Finding()=>Pair(2,3)?Lex.Key("Polish.sight"):
+    RiverPair?Lex.Key("Trail.result4"):Lex.Key("Polish.unrelated");
+ internal bool TwoPrints=>comparing;
+ static Rect DevelopCard(Texture2D photo,Rect frame){
   var w=Mathf.Min(frame.width-18,(frame.height-18)*photo.width/photo.height);
   var h=w*photo.height/photo.width;
   var card=new Rect(frame.center.x-w*.5f,frame.center.y-h*.5f,w,h);
   RetroPrompt143.Ink(new Rect(card.x-4,card.y-4,w+10,h+11),new Color(.28f,.162f,.085f));
   RetroPrompt143.Ink(new Rect(card.x-5,card.y-5,w+10,h+10),new Color(.973f,.935f,.793f));
   GUI.DrawTexture(card,photo,ScaleMode.ScaleToFit);
+  return card;
  }
  public static bool UsingCamera {get;private set;}
  public static int ClosedFrame {get;private set;}=-1;
@@ -185,15 +233,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   0=>"Home.depart",1 or 7 or 9=>"Home.thread",2 or 6 or 12=>"Home.net",
   8 or 11=>"Home.empty",_=>"Home.table"
  });
- internal void DrawAlbum(GUIStyle ink,float height,float zoom=1){
-  if(Prints==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
-  GUILayout.BeginHorizontal();
-  if(Notebook107.Stamp(Lex.Key("PhotoArchive.3"),101))Flip(-1);
-  GUILayout.FlexibleSpace();
-  bool attached=Horizon&&selected==files.Count;
-  string title=attached?story.Title(5):Path.GetFileNameWithoutExtension(files[selected]).Split('-')[^1];
+ string PrintName(int indexOnRoll,out int house,out bool attached){
+  attached=Horizon&&indexOnRoll==files.Count;
+  string title=attached?story.Title(5):Path.GetFileNameWithoutExtension(files[indexOnRoll]).Split('-')[^1];
   if(title.StartsWith("field",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(5),out int index)&&index>=0&&index<4)title=SubjectName(index);
-  int house=-1;
+  house=-1;
   if(!attached&&title.StartsWith("home",System.StringComparison.Ordinal)&&int.TryParse(title.Substring(4),out int n)&&n>=0&&n<14){
    house=n;title=Family(n);
   }
@@ -202,32 +246,64 @@ public sealed class PhotoArchive45 : MonoBehaviour {
      int.TryParse(title.Substring(6),out int eventId)&&eventId>=40&&eventId<AnomalyDirector.Catalog.Length)
    title=AnomalyDirector.SignalNote(eventId)??Lex.T("Photo.task");
   if(!attached&&title.Contains("_"))title=Lex.Key("Notebook.20");
+  return title;
+ }
+ internal void LeftPrint(Rect area,GUIStyle heading,GUIStyle small,float zoom){
+  var image=selected==files.Count?story.horizonPrint:preview;
+  float top=Mathf.Min(54,area.height*.19f);
+  Lex.Label(new(area.x,area.y,area.width,top),PrintName(selected,out _,out _),heading);
+  Study(image,new(area.x,area.y+top,area.width,area.height-top-40),zoom);
+  Lex.Label(new(area.x,area.yMax-36,area.width,36),Label(Cmd.Use)+"  ×"+zoom.ToString("0.0"),small);
+ }
+ internal void RightPrint(Rect area,GUIStyle heading,GUIStyle ink,float zoom){
+  string title=PrintName(partner,out _,out _),note=Finding();
+  float top=heading.CalcHeight(Lex.Content(title),area.width)+8;
+  float bottom=Mathf.Max(46,ink.CalcHeight(Lex.Content(note),area.width)+12);
+  float controls=Mathf.Min(40,area.height*.11f);
+  float height=area.height-top-bottom-controls*2-12;
+  Lex.Label(new(area.x,area.y,area.width,top),title,heading);
+  Study(partner==files.Count?story.horizonPrint:other,new(area.x,area.y+top,area.width,Mathf.Max(42,height)),zoom);
+  Lex.Label(new(area.x,area.yMax-bottom-2*controls-12,area.width,bottom),note,ink);
+  float half=(area.width-8)*.5f,y=area.yMax-2*controls-7;
+  bool prev=Notebook107.TabButton(new(area.x,y,half,controls),Lex.Key("PhotoArchive.3"));
+  bool next=Notebook107.TabButton(new(area.x+half+8,y,half,controls),Lex.Key("PhotoArchive.4"));
+  y+=controls+7;
+  bool back=Notebook107.TabButton(new(area.x,y,CanSwap?half:area.width,controls),Label(Cmd.Camera)+"  "+Lex.Key("Trail.single"),false,true);
+  bool swap=CanSwap&&Notebook107.TabButton(new(area.x+half+8,y,half,controls),Label(Cmd.Tune)+"  "+Lex.Key("Dir.swap"),false,true);
+  if(prev||next)Flip(next?1:-1);
+  else if(back)ClearPair();
+  else if(swap)Swap();
+  else return;
+  GUIUtility.ExitGUI();
+ }
+ static void Study(Texture2D image,Rect r,float zoom){
+  GUI.BeginGroup(r);
+  float z=Mathf.Max(1,zoom);
+  Rect card=DevelopCard(image,new Rect(r.width*(1-z)*.5f,r.height*(1-z)*.5f,r.width*z,r.height*z));
+  if(z==1)Folio176.Pin(card);
+  GUI.EndGroup();
+ }
+ internal void DrawAlbum(GUIStyle ink,float height,float zoom=1){
+  if(Prints==0){Lex.Line(Lex.Key("PhotoArchive.2")+Label(Cmd.Camera)+".",ink);return;}
+  GUILayout.BeginHorizontal();
+  if(Notebook107.Stamp(Lex.Key("PhotoArchive.3"),101))Flip(-1);
+  GUILayout.FlexibleSpace();
+  string title=PrintName(selected,out int house,out bool attached);
   Lex.Line((selected+1)+" / "+Prints,ink);
   GUILayout.FlexibleSpace();
   if(Notebook107.Stamp(Lex.Key("PhotoArchive.4"),101))Flip(1);
   GUILayout.EndHorizontal();
   Lex.Line(title,ink);
-  if(Prints>=2&&Notebook107.Stamp(Label(Cmd.Camera)+"  "+Lex.Key(comparing?"Trail.single":"Trail.compare")))Compare();
-  if(CanSwap&&Notebook107.Stamp(Label(Cmd.Tune)+"  "+Lex.Key("Dir.swap")))Swap();
-  if(attached&&!comparing)Lex.Line(story.Place(5),ink);
-  if(house>=0&&!comparing)Lex.Line(FamilyCaption(house),ink);
-  // The campaign print is a shared asset. Never pass it to Destroy(preview).
+  if(Prints>=2&&Notebook107.Stamp(Label(Cmd.Camera)+"  "+Lex.Key("Trail.compare"))){
+   Compare();GUIUtility.ExitGUI();
+  }
+  if(attached)Lex.Line(story.Place(5),ink);
+  if(house>=0)Lex.Line(FamilyCaption(house),ink);
   var print=attached?story.horizonPrint:preview;
   if(print){
-   var r=GUILayoutUtility.GetRect(100,Mathf.Max(119,height-(attached||house>=0?45:0)-(Prints>=2?56:0)-(CanSwap?40:0)-ink.lineHeight),GUILayout.ExpandWidth(true));
-   if(!comparing){
-    GUI.BeginGroup(r);
-    float z=Mathf.Max(1,zoom);
-    var enlarged=new Rect(r.width*(1-z)*.5f,r.height*(1-z)*.5f,r.width*z,r.height*z);
-    DevelopCard(print,enlarged);
-    if(z==1)Folio176.Pin(new Rect(0,5,r.width-9,r.height));
-    GUI.EndGroup();
-   }
-   else{
-    r.width*=.5f;DevelopCard(print,r);r.x+=r.width;
-    DevelopCard(partner==files.Count?story.horizonPrint:other,r);
-    if(StoryEvents1211.Found(4))Lex.Line(Lex.Key("Trail.result4"),ink);
-   }
+   float controls=(attached||house>=0?45:0)+(Prints>=2?56:0)+ink.lineHeight;
+   var r=GUILayoutUtility.GetRect(100,Mathf.Max(100,height-controls),GUILayout.ExpandWidth(true));
+   Study(print,r,zoom);
   }
   else Lex.Line(Lex.Key("PhotoArchive.5"),ink);
  }
@@ -253,7 +329,22 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   string missed=Guides&&signal<0&&!river&&plate<0&&!string.IsNullOrEmpty(reason)?Lex.T("Photo.miss")+"  ·  "+reason:null;
  var homes=signal<0&&plate<0&&!river?FindAnyObjectByType<Interaction17>():null;
  int portrait=homes?homes.Portrait(view):-1;
- missNotice=missed!=null;busy=true;LastShutter=Time.time;yield return new WaitForEndOfFrame();Texture2D image=null;var previous=RenderTexture.active;try{Directory.CreateDirectory(Folder);var target=view.targetTexture;if(target){RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();}else{image=ScreenCapture.CaptureScreenshotAsTexture();}string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
+ missNotice=missed!=null;busy=true;LastShutter=Time.time;
+ yield return new WaitForEndOfFrame();
+ Texture2D image=null;
+ var previous=RenderTexture.active;
+ try{
+  Directory.CreateDirectory(Folder);
+  var target=view.targetTexture;
+  RenderTexture.active=target;
+  int w=target?target.width:Screen.width,h=target?target.height:Screen.height;
+  var frame=BrightFrame(Screen.width,Screen.height);
+  int tw=Mathf.Clamp(Mathf.RoundToInt(frame.width*w/Screen.width),1,w);
+  int th=Mathf.Clamp(Mathf.RoundToInt(frame.height*h/Screen.height),1,h);
+  image=new Texture2D(tw,th,TextureFormat.RGB24,false);
+  image.ReadPixels(new Rect((w-tw)/2,(h-th)/2,tw,th),0,0,false);
+  image.Apply(false);
+  string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());
  Campaign163.AddPhoto(file);
  if(river){StoryEvents1211.Exposed();message=Lex.T("Photo.stored")+"  ·  "+Lex.T("Dir.river");}
@@ -262,6 +353,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   var note=AnomalyDirector.SignalNote(signal);
   message=Lex.T("Photo.stored")+(note==null?"":"  ·  "+note);
  }else if(plate>=0){
+  FindAnyObjectByType<FieldArchive134>()?.RecordSite(plate);
   Campaign163.SetInt(Plates,Campaign163.GetInt(Plates)|(1<<plate));
   message=Lex.T("Photo.stored")+"  ·  "+SubjectName(plate);subject=-1;
  }else if(portrait>=0){
@@ -282,6 +374,10 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  }
  GUI.depth=depth;}
 
+ static Rect BrightFrame(float w,float h){
+  float height=Mathf.Min(h*.72f,w*.56f),width=height*1.5f;
+  return new((w-width)*.5f,(h-height)*.5f,width,height);
+ }
  void Viewfinder(){
   float w=Screen.width,h=Screen.height;
   var ivory=new Color(.986f,.91f,.73f);
@@ -299,8 +395,8 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   float cx=w*.5f,cy=h*.5f,radius=24*unit;
   float split=Reduced||locked?0:Mathf.Round((1-match)*9*unit);
   Color glass=new Color(.026f,.021f,.014f,.32f);
-  float frameH=Mathf.Min(h*.72f,w*.56f),frameW=frameH*1.5f;
-  float padX=(w-frameW)*.5f,padY=(h-frameH)*.5f;
+  var frame=BrightFrame(w,h);
+  float frameH=frame.height,frameW=frame.width,padX=frame.x,padY=frame.y;
   for(int side=0;side<2;side++){
    RetroPrompt143.Ink(new Rect(0,side==0?0:h-padY,w,padY),glass);
    RetroPrompt143.Ink(new Rect(side==0?0:w-padX,padY,padX,frameH),glass);
@@ -312,7 +408,8 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    float angle=i*Mathf.PI/16;
    Rule(cx+Mathf.Cos(angle)*radius,cy+Mathf.Sin(angle)*radius,stroke,stroke);
   }
-  int stop=Mathf.RoundToInt(12*Mathf.InverseLerp(0,Mathf.Log(36),Mathf.Log(1+focusDepth)));
+  float depth=framing==Exposure.Ready?detailDepth:focusDepth;
+  int stop=Mathf.RoundToInt(12*Mathf.InverseLerp(0,Mathf.Log(36),Mathf.Log(1+depth)));
   for(int i=0;i<=12;i++){
    float len=unit*(stop==i?18:i%3==0?10:6);
    Rule(cx+(i-6)*unit*13,padY-len-5,stroke,len);
@@ -336,7 +433,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    hint=Lex.T("Photo.task");width=Mathf.Min(w*.61f,style.CalcSize(Lex.Content(hint)).x+36);
    height=style.CalcHeight(Lex.Content(hint),width-15)+12;
   }
-  string range=focusDepth>30?"∞":Mathf.Max(.1f,focusDepth).ToString("0.0")+" m";
+  string range=depth>30?"∞":Mathf.Max(.1f,depth).ToString("0.0")+" m";
   Lex.Label(new Rect(w-177,h-52,160,36),"35 mm    "+range,style);
   var zone=new Rect(18,17,width,height);
   RetroPrompt143.Ink(zone,black);Lex.Label(zone,hint,style);

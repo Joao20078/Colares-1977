@@ -118,10 +118,12 @@ namespace Colares.EditorTools {
      }
     }
     Assert(Read<int>(archive,"subject")==-1,"Indicador antecipado "+i);
+    if(!Arg("-polish182")||i!=2){
     yield return K.E;yield return 6;
     Assert(FieldArchive134.IsOpen,"Registro de campo "+i);
     if(i==0)Frame("campo");
     yield return 4;yield return K.Escape;yield return 9;
+    }
     yield return K.P;yield return 8;
     string State()=>Read<object>(archive,"framing").ToString();
     Debug.Log($"RC169 foto {i} em {eye.transform.position} alvo={point} estado={State()}");
@@ -161,6 +163,14 @@ namespace Colares.EditorTools {
      }
     }
     yield return K.Escape;yield return 10;
+    if(Arg("-polish182")){
+     Verify((Campaign163.GetInt("colares.fieldarchive134")&(1<<i))!=0,"Anotação vinculada "+i);
+     var file=Campaign163.Photos().Single(x=>x.EndsWith("-field"+i+".png"));
+     var img=new Texture2D(2,2);
+     Verify(img.LoadImage(System.IO.File.ReadAllBytes(file))&&Mathf.Abs(img.width-1.5f*img.height)<=2,"Recorte de 35 mm");
+     Debug.Log($"RC182 negativo {i} {img.width}x{img.height} anotação direta={i==2}");
+     Object.Destroy(img);
+    }
     Verify((Campaign163.GetInt("Colares.Plates169")&(1<<i))!=0&&Read<int>(archive,"subject")==-1,"Registro e remoção "+i);
    }
    Debug.Log($"RC169 negativos {Campaign163.Photos().Count()} máscara {saved} → {Campaign163.GetInt("Colares.Plates169")}");
@@ -169,6 +179,10 @@ namespace Colares.EditorTools {
    Verify(archive.AlbumOpen&&Read<Texture2D>(archive,"preview"),"Caderno fotográfico");
    if(Arg("-plates179")){
     yield return K.P;yield return 8;
+    if(Arg("-polish182")){
+     Frame("feira");yield return 6;
+     Verify(Campaign163.GetInt("Colares.Market182")==1,"Uma mesma rua");
+    }
     int right=Read<int>(archive,"partner");
     yield return K.T;yield return 8;
     Verify(Read<bool>(archive,"comparing")&&Read<int>(archive,"partner")!=right,"Trocar foto ao lado");

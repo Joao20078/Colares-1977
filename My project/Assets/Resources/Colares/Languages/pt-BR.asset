@@ -4492,6 +4492,62 @@ MonoBehaviour:
     m_Localized: A segunda via
     m_Metadata:
       m_Items: []
+  - m_Id: 1119
+    m_Localized: "Querem o nome de quem me viu fechar a banca. Fotografe a balan\xE7a e as flores da capela. Deixe os pedidos dobrados. D\xE1 pra ver a feira de l\xE1?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1120
+    m_Localized: "Ent\xE3o podia ser qualquer um na porta da capela. Escreva isso. Minha freguesa pode voltar sem medo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1121
+    m_Localized: Na beira disseram que o vento fez a luz correr. Fotografe o peixe na salga. Na trilha a leste, repare na fita vermelha quando a taquara bater.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122
+    m_Localized: "Eu ia riscar o depoimento do pescador por causa do vento. Ainda bem que o senhor escutou at\xE9 o fim. Vou guardar as duas vers\xF5es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1123
+    m_Localized: Da capela vejo a rua da feira. Mais de uma pessoa podia ter visto Joana fechar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1124
+    m_Localized: A escama devolveu a luz. Mas ouvi duas batidas depois que a fita parou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1125
+    m_Localized: Na trilha a leste, registre a fita nas taquaras.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1126
+    m_Localized: "Em Fotos, compare a balan\xE7a com os pedidos da capela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1127
+    m_Localized: "Em Fotos, compare o clar\xE3o do cais com a foto antiga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1128
+    m_Localized: "Ainda n\xE3o encontrei uma liga\xE7\xE3o entre estas imagens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1129
+    m_Localized: Pedido em aberto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1130
+    m_Localized: Pedido atendido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131
+    m_Localized: Acompanhar no objetivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1132
+    m_Localized: Deixar de acompanhar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

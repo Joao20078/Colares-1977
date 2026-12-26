@@ -4490,6 +4490,62 @@ MonoBehaviour:
     m_Localized: Le double
     m_Metadata:
       m_Items: []
+  - m_Id: 1119
+    m_Localized: "Ils veulent le nom de la personne qui m\u2019a vue fermer. Photographiez la balance et les fleurs de la chapelle. Laissez les v\u0153ux pli\xE9s. On voit le march\xE9 de l\xE0 ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1120
+    m_Localized: "\xC7a pouvait donc \xEAtre n\u2019importe qui \xE0 la porte de la chapelle. \xC9crivez \xE7a. Ma cliente pourra revenir sans crainte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1121
+    m_Localized: "Sur la rive, on dit que le vent a d\xE9plac\xE9 la lumi\xE8re. Photographiez le poisson au s\xE9choir. Sur le sentier est, observez le ruban rouge quand le bambou cogne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122
+    m_Localized: "J\u2019allais rayer le r\xE9cit du p\xEAcheur \xE0 cause du vent. Heureusement que vous avez \xE9cout\xE9 jusqu\u2019au bout. Je garde les deux versions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1123
+    m_Localized: "De la chapelle, je vois la rue du march\xE9. Plusieurs personnes ont pu voir Joana fermer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1124
+    m_Localized: "Les \xE9cailles ont refl\xE9t\xE9 la lumi\xE8re. Mais j\u2019ai entendu deux coups apr\xE8s l\u2019arr\xEAt du ruban."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1125
+    m_Localized: Notez le ruban dans les bambous du sentier est.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1126
+    m_Localized: "Dans Photos, comparez la balance aux v\u0153ux de la chapelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1127
+    m_Localized: "Dans Photos, comparez la lueur du ponton \xE0 l\u2019ancienne photo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1128
+    m_Localized: "Je n\u2019ai pas encore trouv\xE9 de lien entre ces images."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1129
+    m_Localized: Demande en cours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1130
+    m_Localized: Service rendu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131
+    m_Localized: "Suivre avec l\u2019objectif"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1132
+    m_Localized: Ne plus suivre
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

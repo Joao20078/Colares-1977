@@ -165,8 +165,12 @@ public sealed class Narrative121:MonoBehaviour {
   bool entry=note&&!pinned;
   string cap=complete?Lex.Key("Cinematic.13"):entry?Lex.Key("Narrative.54"):Lex.Key("Narrative.55")+(chapter+1).ToString("00");
   string title=complete?Lex.Key("Narrative.56"):entry?Lex.Key("Narrative.57")+count.ToString("00"):Chapters[chapter];
-  string body=complete?Lex.Key("Narrative.58"):pinned?main.Lead():
-   main.NextStep();
+  string body=complete?Lex.Key("Narrative.58"):main.NextStep();
+  // Keep the main investigation visible when consulting a pinned favour.
+  int who=pinned&&!complete?CampaignDirector174.Following:-1;
+  string request=who<0?null:CampaignDirector174.Clue(who,main);
+  if(who>=0&&!CampaignDirector174.Ready(who,main))
+   request=Objectives1201.ResidentName(who)+"  ·  "+request;
   string key=Label(complete?Cmd.Book:Cmd.Goal);
   string action=complete?Lex.Key("Narrative.59"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
   if(complete&&pinned){key=Label(Cmd.Goal);action=Lex.Key("Narrative.61");}
@@ -181,7 +185,10 @@ public sealed class Narrative121:MonoBehaviour {
   float bh=copy.CalcHeight(Lex.Content(body),width)+4;
   float badge=header+5,kw=Mathf.Max(38*scale,small.CalcSize(Lex.Content(key)).x+16);
   float info=pinned&&!complete?header+5:0;
-  float h=header+th+bh+info+badge+18*scale;
+  var pencil=who<0?null:Type(copy.fontSize,new Color(.98f,.80f,.53f));
+  if(pencil!=null)pencil.wordWrap=true;
+  float extra=who<0?0:pencil.CalcHeight(Lex.Content(request),width)+10*scale;
+  float h=header+th+bh+extra+info+badge+18*scale;
   float y=Mathf.Round(Screen.height*.055f+(Reduced?0:6*(1-fade)));
   var old=GUI.color;
   GUI.color=new Color(.068f,.052f,.032f,fade);
@@ -208,6 +215,10 @@ public sealed class Narrative121:MonoBehaviour {
   y+=header+3*scale;
   if(expanded){Text(left,y,width,th,title,display);y+=th+3*scale;}
   Text(left,y,width,bh,body,copy);y+=bh;
+  if(who>=0){
+   Text(left,y+4*scale,width,extra-6*scale,request,pencil);
+   y+=extra;
+  }
   if(info>0){
    Text(left,y,width,info,count+Lex.Key("Narrative.63")+main.Length+Lex.Key("Narrative.64")+Objectives1201.Interviews+Lex.Key("Narrative.65"),small);
    y+=info;

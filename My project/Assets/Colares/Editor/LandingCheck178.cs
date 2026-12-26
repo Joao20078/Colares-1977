@@ -195,6 +195,14 @@ namespace Colares.EditorTools {
      Verify(!Notebook107.IsOpen&&!OptionalArchive68.IsOpen,"Retomar após a leitura");
      Filter("35-retorno");yield return 5;
      if(Arg("-plates179")){
+      if(Arg("-polish182")){
+       var ask=Favours179(true,6);while(ask.MoveNext())yield return ask.Current;
+       yield return K.Tab;yield return 7;yield return K.RightArrow;yield return 12;
+       yield return K.F7;yield return 8;Frame("joana-em-aberto");yield return 4;
+       Verify(Campaign163.GetInt("Colares.Follow182")==7,"Fixar Joana");
+       yield return K.Escape;yield return 10;yield return K.F7;yield return 21;
+       Frame("objetivo");yield return 4;yield return K.F7;yield return 9;
+      }
       var photos=Plates169();while(photos.MoveNext())yield return photos.Current;
       // End the fixed-view photography sweep on the walkable village path.
       Position(new Vector3(0,.14f,-73.5f),new Vector3(0,1.4f,-65));
@@ -211,11 +219,36 @@ namespace Colares.EditorTools {
        resume.SendMessage("Load");yield return 30;
        Verify(Campaign163.Photos().Count()==6&&Campaign163.GetInt("Colares.Plates169")==15&&
         !Campaign163.Recovered(0)&&!film.Playing&&motor.enabled&&inv.Total==1,"Negativos após recarregar o disco");
-       Verify(Campaign163.GetInt("Colares.Requests179")==2&&Campaign163.GetInt("Colares.Replies179")==0,
+       Verify(Campaign163.GetInt("Colares.Requests179")==(Arg("-polish182")?66:2)&&Campaign163.GetInt("Colares.Replies179")==0,
         "Pedido de Celina em aberto sem resposta prematura");
        yield return K.Tab;yield return 6;
        Object.FindAnyObjectByType<Notebook107>().SendMessage("Section",3);yield return 10;
        Frame("entrevistas-pendentes");yield return 5;yield return K.Escape;yield return 6;
+       if(Arg("-polish182")){
+        Verify(Campaign163.GetInt("Colares.Follow182")==7&&Campaign163.GetInt("Colares.Market182")==1,"Pedido e comparação no disco");
+        var cancelled=Favours179(false,6,true);while(cancelled.MoveNext())yield return cancelled.Current;
+        var joana=Favours179(false,6);while(joana.MoveNext())yield return joana.Current;
+        var nilo=Favours179(false,7);while(nilo.MoveNext())yield return nilo.Current;
+        Verify(Campaign163.GetInt("Colares.Replies179")==192&&Campaign163.GetInt("Colares.Follow182")==0&&inv.Total==1,"Conferir duas ajudas opcionais");
+        yield return K.Tab;yield return 8;yield return K.RightArrow;yield return 8;
+        yield return K.DownArrow;yield return 9;Frame("joana");yield return 7;
+        yield return K.DownArrow;yield return 9;Frame("nilo");yield return 7;
+        yield return K.P;yield return 10;
+        var lens=Object.FindAnyObjectByType<PhotoArchive45>();
+        var roll=Campaign163.Photos().OrderByDescending(x=>x).ToArray();
+        int cursor=Read<int>(lens,"selected");
+        Verify(lens.AlbumOpen&&roll[cursor].EndsWith("-field0.png"),"Atalho de Nilo após seis fotos");
+        Debug.Log("RC182 atalho Nilo → negativo "+cursor);
+        Frame("atalho");yield return 5;
+        yield return K.Escape;yield return 10;
+        Position(new Vector3(0,.14f,-73.5f),new Vector3(0,1.4f,-65));
+        motor.enabled=true;yield return 30;
+        for(int n=0;n<350&&Campaign163.Pending;n++)yield return 2;
+        Verify(!Campaign163.Pending,"Salvar pedidos concluídos");
+        Campaign163.Scan();resume.SendMessage("Load");yield return 30;
+        Verify(Campaign163.GetInt("Colares.Replies179")==192&&Campaign163.GetInt("Colares.Follow182")==0&&inv.Total==1,"Persistência sem promover capítulo");
+        Debug.Log("RC182 Joana e Nilo no disco, Celina em aberto, 1 documento, 6 imagens");
+       }
       }
      }
      yield break;

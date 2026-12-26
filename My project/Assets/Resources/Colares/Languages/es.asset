@@ -4490,6 +4490,62 @@ MonoBehaviour:
     m_Localized: La segunda copia
     m_Metadata:
       m_Items: []
+  - m_Id: 1119
+    m_Localized: "Quieren el nombre de quien me vio cerrar. Fotograf\xEDa la balanza y las flores de la capilla. Deja los papeles doblados. \xBFSe ve el mercado desde all\xED?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1120
+    m_Localized: "Entonces pudo ser cualquiera en la puerta de la capilla. Escribe eso. Mi clienta podr\xE1 volver sin miedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1121
+    m_Localized: "En la orilla dicen que el viento movi\xF3 la luz. Fotograf\xEDa el pescado del secadero. En la senda del este, mira la cinta roja cuando suene el bamb\xFA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122
+    m_Localized: "Iba a tachar el relato del pescador por el viento. Menos mal que escuchaste hasta el final. Guardar\xE9 ambas versiones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1123
+    m_Localized: "Desde la capilla veo la calle del mercado. M\xE1s de una persona pudo ver a Joana cerrar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1124
+    m_Localized: "Las escamas reflejaron la luz. Pero o\xED dos golpes despu\xE9s de que la cinta se detuviera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1125
+    m_Localized: "Registra la cinta en el bamb\xFA del sendero este."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1126
+    m_Localized: En Fotos, compara la balanza con las peticiones de la capilla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1127
+    m_Localized: En Fotos, compara el destello del muelle con la foto antigua.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1128
+    m_Localized: "A\xFAn no encuentro relaci\xF3n entre estas im\xE1genes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1129
+    m_Localized: "Petici\xF3n pendiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1130
+    m_Localized: "Petici\xF3n resuelta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131
+    m_Localized: Seguir en el objetivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1132
+    m_Localized: Dejar de seguir
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

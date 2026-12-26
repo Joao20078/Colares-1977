@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.5 — Gameplay Polish · RC182
+
+O visor agora delimita o negativo, o caderno cruza imagens e os pedidos têm acompanhamento individual. Joana e Nilo receberam investigações opcionais. [Relatório e capturas](My%20project/QA/Polish182.md). Sem build ou envio remoto.
+
 ## Beta 0.9.4 — Cinematic Storytelling · RC181
 
 Em A segunda via, o erro de Miguel em Belém volta à tona enquanto os moradores leem a reportagem. A RC181 passou por duas campanhas guiadas em Play Mode, uma com seis relatos pessoais e outra sem eles. [Relatório e 41 capturas](My%20project/QA/Story181.md). Nenhum executável novo.

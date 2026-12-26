@@ -38,6 +38,7 @@ namespace Colares.EditorTools {
    if(Arg("-first178"))path="QA/Screenshots/FirstImpression/"+(Arg("-before178")?"Before/":"After/");
    if(Arg("-walk178"))path="QA/Screenshots/FirstImpression/Walk/";
    if(Arg("-story181"))path="QA/Screenshots/Story181/"+(Arg("-detour168")?"Desvio/":"Campanha/");
+   if(Arg("-polish182"))path="QA/Screenshots/Polish182/"+(Arg("-first178")?"Fotos/":"Campanha/");
    if(Arg("-mystery180"))path="QA/Screenshots/Mystery180/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");

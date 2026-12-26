@@ -1,0 +1,714 @@
+Colares — 1977 · Beta 0.9.5 · Unity Editor 6000.6.11f1 · D3D11
+
+--- before ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1216x624
+RC159 captura 01 1216x624
+RC159 captura plano-01 1216x624
+RC159 captura passagem 1216x624
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 captura chegada 1216x624
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 captura 01-primeiro-passo 1216x624
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 captura 26-retomada 1216x624
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 captura 27-mapa-no-porto 1216x624
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 captura 02-caminho 1216x624
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 captura 03-caderno 1216x624
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 captura 04-mapa 1216x624
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 captura 05-visor 1216x624
+RC159 OK Mesma textura PSX em 06-antes
+RC159 captura 06-antes 1216x624
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 captura 07-conversa 1216x624
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 captura 08-depois 1216x624
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 captura 28-pouso 1216x624
+RC159 OK Mesma textura PSX em 29-porta
+RC159 captura 29-porta 1216x624
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 captura 30-carta 1216x624
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 captura 31-descoberta 1216x624
+RC159 OK Mesma textura PSX em 32-pista
+RC159 captura 32-pista 1216x624
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 captura 33-leitura 1216x624
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 captura 34-arquivo 1216x624
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 captura 35-retorno 1216x624
+RC159 captura campo 1216x624
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Indicador através do barracão
+RC159 captura distancia 1216x624
+RC159 OK Distância do registro
+RC159 captura enquadramento 1216x624
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 captura tentativa 1216x624
+RC159 captura sem-guia 1216x624
+RC159 captura foto-0 1216x624
+RC159 OK Em foco 0
+RC159 OK Limpar aviso do disparo anterior
+RC159 captura registrada 1216x624
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Registro e remoção 0
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 captura foto-1 1216x624
+RC159 OK Em foco 1
+RC159 OK Registro e remoção 1
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 captura foto-2 1216x624
+RC159 OK Em foco 2
+RC159 OK Registro e remoção 2
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC159 captura foto-3 1216x624
+RC159 OK Em foco 3
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 captura album 1216x624
+RC159 OK Caderno fotográfico
+RC159 OK Trocar foto ao lado
+RC159 captura dupla 1216x624
+RC159 OK Quatro negativos investigativos
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura pedido-inicial 1216x624
+RC159 OK Salvar seis fotografias
+RC159 OK Negativos após recarregar o disco
+RC159 OK Pedido de Celina em aberto sem resposta prematura
+RC159 captura entrevistas-pendentes 1216x624
+RC159 saída 0
+
+--- tables ---
+RC162 tabela pt-BR = 1132
+RC162 tabela en = 1132
+RC162 tabela es = 1132
+RC162 tabela fr = 1132
+RC162 tabela de = 1132
+RC162 tabela it = 1132
+RC162 tabela ru = 1132
+RC162 tabela zh-Hans = 1132
+RC162 tabela ja = 1132
+RC162 tabela ko = 1132
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1216x624
+RC159 captura 01 1216x624
+RC159 captura plano-01 1216x624
+RC159 captura passagem 1216x624
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 captura chegada 1216x624
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 captura 01-primeiro-passo 1216x624
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 captura 26-retomada 1216x624
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 captura 27-mapa-no-porto 1216x624
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 captura 02-caminho 1216x624
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 captura 03-caderno 1216x624
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 captura 04-mapa 1216x624
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 captura 05-visor 1216x624
+RC159 OK Mesma textura PSX em 06-antes
+RC159 captura 06-antes 1216x624
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 captura 07-conversa 1216x624
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 captura 08-depois 1216x624
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 captura 28-pouso 1216x624
+RC159 OK Mesma textura PSX em 29-porta
+RC159 captura 29-porta 1216x624
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 captura 30-carta 1216x624
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 captura 31-descoberta 1216x624
+RC159 OK Mesma textura PSX em 32-pista
+RC159 captura 32-pista 1216x624
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 captura 33-leitura 1216x624
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 captura 34-arquivo 1216x624
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 captura 35-retorno 1216x624
+RC159 saída 0
+
+--- photos2 ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1216x624
+RC159 captura 01 1216x624
+RC159 captura plano-01 1216x624
+RC159 captura passagem 1216x624
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 captura chegada 1216x624
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 captura 01-primeiro-passo 1216x624
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 captura 26-retomada 1216x624
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 captura 27-mapa-no-porto 1216x624
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 captura 02-caminho 1216x624
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 captura 03-caderno 1216x624
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 captura 04-mapa 1216x624
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 captura 05-visor 1216x624
+RC159 OK Mesma textura PSX em 06-antes
+RC159 captura 06-antes 1216x624
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 captura 07-conversa 1216x624
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 captura 08-depois 1216x624
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 captura 28-pouso 1216x624
+RC159 OK Mesma textura PSX em 29-porta
+RC159 captura 29-porta 1216x624
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 captura 30-carta 1216x624
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 captura 31-descoberta 1216x624
+RC159 OK Mesma textura PSX em 32-pista
+RC159 captura 32-pista 1216x624
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 captura 33-leitura 1216x624
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 captura 34-arquivo 1216x624
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 captura 35-retorno 1216x624
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura pedido-6 1216x624
+RC182 pedido Joana Sales páginas=1 concluído=False
+RC159 captura joana-em-aberto 1216x624
+RC159 OK Fixar Joana
+RC159 captura objetivo 1216x624
+RC159 captura campo 1216x624
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Indicador através do barracão
+RC159 captura distancia 1216x624
+RC159 OK Distância do registro
+RC159 captura enquadramento 1216x624
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 captura tentativa 1216x624
+RC159 captura sem-guia 1216x624
+RC159 captura foto-0 1216x624
+RC159 OK Em foco 0
+RC159 OK Limpar aviso do disparo anterior
+RC159 captura registrada 1216x624
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Anotação vinculada 0
+RC159 OK Recorte de 35 mm
+RC182 negativo 0 518x346 anotação direta=False
+RC159 OK Registro e remoção 0
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 captura foto-1 1216x624
+RC159 OK Em foco 1
+RC159 OK Anotação vinculada 1
+RC159 OK Recorte de 35 mm
+RC182 negativo 1 518x346 anotação direta=False
+RC159 OK Registro e remoção 1
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 captura foto-2 1216x624
+RC159 OK Em foco 2
+RC159 OK Anotação vinculada 2
+RC159 OK Recorte de 35 mm
+RC182 negativo 2 518x346 anotação direta=True
+RC159 OK Registro e remoção 2
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC159 captura foto-3 1216x624
+RC159 OK Em foco 3
+RC159 OK Anotação vinculada 3
+RC159 OK Recorte de 35 mm
+RC182 negativo 3 518x346 anotação direta=False
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 captura album 1216x624
+RC159 OK Caderno fotográfico
+RC159 captura feira 1216x624
+RC159 OK Uma mesma rua
+RC159 OK Trocar foto ao lado
+RC159 captura dupla 1216x624
+RC159 OK Quatro negativos investigativos
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura pedido-inicial 1216x624
+RC182 pedido Dona Celina páginas=1 concluído=False
+RC159 OK Salvar seis fotografias
+RC159 OK Negativos após recarregar o disco
+RC159 OK Pedido de Celina em aberto sem resposta prematura
+RC159 captura entrevistas-pendentes 1216x624
+RC159 OK Pedido e comparação no disco
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura resposta-morador-6 1216x624
+RC182 saída da resposta sem confirmar Joana Sales
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura resposta-morador-6 1216x624
+RC182 pedido Joana Sales páginas=1 concluído=True
+RC179Q conclusão Joana Sales máscara=64
+RC179Q aproximação Nilo Pires Nilo Pires (Colares.VillageResident10)
+RC159 captura pedido-7 1216x624
+RC159 captura resposta-morador-7 1216x624
+RC182 pedido Nilo Pires páginas=2 concluído=True
+RC179Q conclusão Nilo Pires máscara=192
+RC159 OK Conferir duas ajudas opcionais
+RC159 captura joana 1216x624
+RC159 captura nilo 1216x624
+RC159 OK Salvar pedidos concluídos
+RC159 OK Persistência sem promover capítulo
+RC182 Joana e Nilo no disco, Celina em aberto, 1 documento, 6 imagens
+RC159 saída 0
+
+--- photos3 ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1216x624 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1216x624
+RC159 captura 01 1216x624
+RC159 captura plano-01 1216x624
+RC159 captura passagem 1216x624
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC159 captura chegada 1216x624
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 captura 01-primeiro-passo 1216x624
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 captura 26-retomada 1216x624
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 captura 27-mapa-no-porto 1216x624
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 captura 02-caminho 1216x624
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 captura 03-caderno 1216x624
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 captura 04-mapa 1216x624
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 captura 05-visor 1216x624
+RC159 OK Mesma textura PSX em 06-antes
+RC159 captura 06-antes 1216x624
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 captura 07-conversa 1216x624
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 captura 08-depois 1216x624
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 captura 28-pouso 1216x624
+RC159 OK Mesma textura PSX em 29-porta
+RC159 captura 29-porta 1216x624
+RC159 OK Foco na porta do quarto
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 captura 30-carta 1216x624
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 captura 31-descoberta 1216x624
+RC159 OK Mesma textura PSX em 32-pista
+RC159 captura 32-pista 1216x624
+RC159 OK Arquivo opcional ativo
+RC159 OK Ler documento opcional
+RC159 OK Mesma textura PSX em 33-leitura
+RC159 captura 33-leitura 1216x624
+RC159 OK Abrir documento no caderno
+RC159 OK Mesma textura PSX em 34-arquivo
+RC159 captura 34-arquivo 1216x624
+RC159 OK Retomar após a leitura
+RC159 OK Mesma textura PSX em 35-retorno
+RC159 captura 35-retorno 1216x624
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura pedido-6 1216x624
+RC182 pedido Joana Sales páginas=1 concluído=False
+RC159 captura joana-em-aberto 1216x624
+RC159 OK Fixar Joana
+RC159 captura objetivo 1216x624
+RC159 captura campo 1216x624
+RC169 foto 0 em (-48.00, 1.65, -21.64) alvo=(-48.23, 2.06, -24.40) estado=Ready
+RC159 OK Indicador através do barracão
+RC159 captura distancia 1216x624
+RC159 OK Distância do registro
+RC159 captura enquadramento 1216x624
+RC159 OK Desvio de enquadramento
+RC159 OK Foto livre não resolve uma tarefa
+RC159 captura tentativa 1216x624
+RC159 captura sem-guia 1216x624
+RC159 captura foto-0 1216x624
+RC159 OK Em foco 0
+RC159 OK Limpar aviso do disparo anterior
+RC159 captura registrada 1216x624
+RC159 OK Não remarcar foto resolvida
+RC159 OK Não duplicar evidência
+RC159 OK Anotação vinculada 0
+RC159 OK Recorte de 35 mm
+RC182 negativo 0 518x346 anotação direta=False
+RC159 OK Registro e remoção 0
+RC169 foto 1 em (150.00, 1.65, 14.64) alvo=(150.00, 1.19, 17.71) estado=Ready
+RC159 captura foto-1 1216x624
+RC159 OK Em foco 1
+RC159 OK Anotação vinculada 1
+RC159 OK Recorte de 35 mm
+RC182 negativo 1 518x346 anotação direta=False
+RC159 OK Registro e remoção 1
+RC169 foto 2 em (3.70, 1.65, 141.64) alvo=(3.08, 1.24, 145.39) estado=Ready
+RC159 captura foto-2 1216x624
+RC159 OK Em foco 2
+RC159 OK Anotação vinculada 2
+RC159 OK Recorte de 35 mm
+RC182 negativo 2 518x346 anotação direta=True
+RC159 OK Registro e remoção 2
+RC169 foto 3 em (-3.70, 1.65, 171.34) alvo=(-3.13, 0.83, 174.41) estado=Ready
+RC159 captura foto-3 1216x624
+RC159 OK Em foco 3
+RC159 OK Anotação vinculada 3
+RC159 OK Recorte de 35 mm
+RC182 negativo 3 518x346 anotação direta=False
+RC159 OK Registro e remoção 3
+RC169 negativos 6 máscara 0 → 15
+RC159 captura album 1216x624
+RC159 OK Caderno fotográfico
+RC159 captura feira 1216x624
+RC159 OK Uma mesma rua
+RC159 OK Trocar foto ao lado
+RC159 captura dupla 1216x624
+RC159 OK Quatro negativos investigativos
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura pedido-inicial 1216x624
+RC182 pedido Dona Celina páginas=1 concluído=False
+RC159 OK Salvar seis fotografias
+RC159 OK Negativos após recarregar o disco
+RC159 OK Pedido de Celina em aberto sem resposta prematura
+RC159 captura entrevistas-pendentes 1216x624
+RC159 OK Pedido e comparação no disco
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura resposta-morador-6 1216x624
+RC182 saída da resposta sem confirmar Joana Sales
+RC179Q aproximação Joana Sales Joana Sales (Colares.VillageResident10)
+RC159 captura resposta-morador-6 1216x624
+RC182 pedido Joana Sales páginas=1 concluído=True
+RC179Q conclusão Joana Sales máscara=64
+RC179Q aproximação Nilo Pires Nilo Pires (Colares.VillageResident10)
+RC159 captura pedido-7 1216x624
+RC159 captura resposta-morador-7 1216x624
+RC182 pedido Nilo Pires páginas=2 concluído=True
+RC179Q conclusão Nilo Pires máscara=192
+RC159 OK Conferir duas ajudas opcionais
+RC159 captura joana 1216x624
+RC159 captura nilo 1216x624
+RC159 OK Atalho de Nilo após seis fotos
+RC182 atalho Nilo → negativo 4
+RC159 captura atalho 1216x624
+RC159 OK Salvar pedidos concluídos
+RC159 OK Persistência sem promover capítulo
+RC182 Joana e Nilo no disco, Celina em aberto, 1 documento, 6 imagens
+RC159 saída 0
+
+--- campaign · primeira passagem pelo ramal ---
+RC173 7 início tarefa=-1 foco=0 pos=(-0.01, 0.24, 186.23) sinal=(-0.54, 5.34, 179.41) film=False active=False anomalia=-1 mira=False notas=63
+RC173 7 atalho tarefa=6 foco=1 pos=(0.18, 0.09, 196.40) sinal=(1.25, 1.49, 205.00) film=False active=False anomalia=-1 mira=False notas=63
+RC173 7 fim da trilha tarefa=6 foco=1 pos=(0.10, 0.10, 202.00) sinal=(0.62, 1.43, 207.67) film=False active=False anomalia=-1 mira=False notas=63
+RC173 7 fim tarefa=-1 foco=0 pos=(113.00, 0.11, 0.00) sinal=(126.07, 1.99, -15.54) film=False active=False anomalia=-1 mira=False notas=63
+InvalidDataException: Atividade do capítulo 7
+RC159 saída 1
+
+--- story ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC181 filme=0 três planos, controle e moradores liberados
+RC159 captura chegada 1920x1080
+RC159 captura trapiche 1920x1080
+RC159 captura mapa-do-porto 1920x1080
+RC168 amostra cais frames=96 ms=1778.2 fps=53.99 mediana=17.43 p95=25.54 pico=0.095752 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC159 captura esquina 1920x1080
+RC159 captura fachada 1920x1080
+RC168 amostra quarto frames=96 ms=1278.9 fps=75.07 mediana=12.69 p95=16.69 pico=0.093937 luz=False dia=1.00 corte=176 pos=(-11.79, 0.84, -66.53)
+RC159 captura pista-01 1920x1080
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 resposta 1 fase=0 luz=0,83 visível=True memória=1
+RC159 captura resposta-01 1920x1080
+RC159 captura escuta 1920x1080
+RC159 captura hipoteses 1920x1080
+RC159 captura distrito-0 1920x1080
+RC159 captura caderno 1920x1080
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC159 captura quarto-antes-de-sair 1920x1080
+RC179Q volta ao quarto no primeiro capítulo
+RC159 captura retomada-quarto 1920x1080
+RC159 captura 02 1920x1080
+RC159 captura plano-02 1920x1080
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC181 filme=1 três planos, controle e moradores liberados
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC159 captura restaurado-1 1920x1080
+RC159 captura pista-02 1920x1080
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,77 visível=True memória=3
+RC159 captura resposta-02 1920x1080
+RC159 captura acompanhar 1920x1080
+RC159 captura passos 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura pergunta 1920x1080
+RC159 captura lembranca 1920x1080
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 caderno interrompe a espera do capítulo 3
+RC159 captura 03 1920x1080
+RC159 captura plano-03 1920x1080
+RC159 captura corte-03 1920x1080
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC181 filme=2 três planos, controle e moradores liberados
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC159 captura restaurado-2 1920x1080
+RC159 captura escuro 1920x1080
+RC168 amostra noite frames=96 ms=1713.5 fps=56.03 mediana=17.58 p95=20.92 pico=0.085601 luz=False dia=0.00 corte=96 pos=(0.00, 0.11, -75.00)
+RC159 captura feixe 1920x1080
+RC168 amostra lanterna frames=96 ms=1681.9 fps=57.08 mediana=17.01 p95=19.52 pico=0.079538 luz=True dia=0.00 corte=96 pos=(0.00, 0.11, -75.00)
+RC159 captura pista-03 1920x1080
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 resposta 3 fase=2 luz=0,83 visível=True memória=7
+RC159 captura resposta-03 1920x1080
+RC159 captura sintonia 1920x1080
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC159 captura espera 1920x1080
+RC159 captura 04 1920x1080
+RC159 captura plano-04 1920x1080
+RC159 captura corte-04 1920x1080
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC181 filme=3 três planos, controle e moradores liberados
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC159 captura restaurado-3 1920x1080
+RC159 captura pista-04 1920x1080
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,83 visível=True memória=15
+RC159 captura resposta-04 1920x1080
+RC159 captura luz-rio 1920x1080
+RC159 captura filme-rio 1920x1080
+RC159 captura distrito-1 1920x1080
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC159 captura 05 1920x1080
+RC159 captura plano-05 1920x1080
+RC159 captura corte-05 1920x1080
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC181 filme=4 três planos, controle e moradores liberados
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC159 captura restaurado-4 1920x1080
+RC159 captura pista-05 1920x1080
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 resposta 5 fase=4 luz=0,77 visível=True memória=31
+RC159 captura resposta-05 1920x1080
+RC159 captura album 1920x1080
+RC159 captura sem-vinculo 1920x1080
+RC182 foto livre rejeitada, negativo do cais aceito
+RC159 captura contato 1920x1080
+RC159 captura oeste 1920x1080
+RC159 captura mata 1920x1080
+RC159 captura passo-extra 1920x1080
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC159 captura 06 1920x1080
+RC159 captura plano-06 1920x1080
+RC159 captura corte-06 1920x1080
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC181 filme=5 três planos, controle e moradores liberados
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.32, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC159 captura restaurado-5 1920x1080
+RC159 captura pista-06 1920x1080
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=63
+RC159 captura resposta-06 1920x1080
+RC159 captura eco 1920x1080
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC159 captura 07 1920x1080
+RC159 captura plano-07 1920x1080
+RC159 captura corte-07 1920x1080
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC181 filme=6 três planos, controle e moradores liberados
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC159 captura restaurado-6 1920x1080
+RC159 captura ponte 1920x1080
+RC168 amostra ponte frames=96 ms=1048.9 fps=91.52 mediana=10.71 p95=13.02 pico=0.092772 luz=True dia=0.00 corte=88 pos=(190.50, 0.25, 8.00)
+RC159 captura pista-07 1920x1080
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 resposta 7 fase=6 luz=0,77 visível=True memória=127
+RC159 captura resposta-07 1920x1080
+RC159 captura ramal 1920x1080
+RC182 ramal quadro=0 posição=(0.18, 0.09, 196.40) W=False motor=True colisão=Below dt=0,03333334
+RC182 ramal quadro=40 posição=(0.07, 0.10, 204.07) W=False motor=True colisão=Below dt=0,03333334
+RC182 fim do ramal W restaurado=60 conclusão=True
+RC159 captura distrito-2 1920x1080
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC159 captura 08 1920x1080
+RC159 captura plano-08 1920x1080
+RC159 captura corte-08 1920x1080
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC181 filme=7 três planos, controle e moradores liberados
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC159 captura restaurado-7 1920x1080
+RC179Q aproximação Seu Bento Seu Bento (Colares.VillageResident10)
+RC159 captura pedido-0 1920x1080
+RC159 captura resposta-morador-0 1920x1080
+RC182 pedido Seu Bento páginas=2 concluído=True
+RC159 captura pergunta-pessoal 1920x1080
+RC159 captura voz-0 1920x1080
+RC181 relato 0 Seu Bento
+RC179Q conclusão Seu Bento máscara=1
+RC179Q aproximação Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura pedido-1 1920x1080
+RC159 captura resposta-morador-1 1920x1080
+RC182 pedido Dona Celina páginas=2 concluído=True
+RC159 captura voz-1 1920x1080
+RC181 relato 1 Dona Celina
+RC179Q conclusão Dona Celina máscara=3
+RC179Q aproximação Raimundo Raimundo (Colares.VillageResident10)
+RC159 captura pedido-2 1920x1080
+RC159 captura resposta-morador-2 1920x1080
+RC182 pedido Raimundo páginas=2 concluído=True
+RC159 captura voz-2 1920x1080
+RC181 relato 2 Raimundo
+RC179Q conclusão Raimundo máscara=7
+RC179Q aproximação Luzia Luzia (Colares.VillageResident10)
+RC159 captura pedido-3 1920x1080
+RC159 captura resposta-morador-3 1920x1080
+RC182 pedido Luzia páginas=2 concluído=True
+RC159 captura voz-3 1920x1080
+RC181 relato 3 Luzia
+RC179Q conclusão Luzia máscara=15
+RC179Q aproximação Antonio Antonio (Colares.VillageResident10)
+RC159 captura pedido-4 1920x1080
+RC159 captura resposta-morador-4 1920x1080
+RC182 pedido Antonio páginas=2 concluído=True
+RC159 captura voz-4 1920x1080
+RC181 relato 4 Antonio
+RC179Q conclusão Antonio máscara=31
+RC179Q aproximação Francisca Francisca (Colares.VillageResident10)
+RC159 captura pedido-5 1920x1080
+RC159 captura resposta-morador-5 1920x1080
+RC182 pedido Francisca páginas=2 concluído=True
+RC159 captura voz-5 1920x1080
+RC181 relato 5 Francisca
+RC179Q conclusão Francisca máscara=63
+RC159 captura pista-08 1920x1080
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=255
+RC159 captura resposta-08 1920x1080
+RC159 captura ampliacao 1920x1080
+RC159 captura negativo 1920x1080
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura plano-epilogo 1920x1080
+RC159 captura prova 1920x1080
+RC159 captura leitura 1920x1080
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC159 captura casco 1920x1080
+RC159 captura carbono 1920x1080
+RC159 captura cartela 1920x1080
+RC159 captura creditos 1920x1080
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,01052
+RC181 filme=8 três planos, controle e moradores liberados
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC159 captura restaurado-8 1920x1080
+RC179Q seis pedidos preservados no epílogo
+RC168 edição 2 desvio=False
+RC159 captura retorno 1920x1080
+RC159 saída 0

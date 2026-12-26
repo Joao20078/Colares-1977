@@ -4490,6 +4490,62 @@ MonoBehaviour:
     m_Localized: Der Durchschlag
     m_Metadata:
       m_Items: []
+  - m_Id: 1119
+    m_Localized: "Sie wollen wissen, wer mich beim Schlie\xDFen sah. Fotografieren Sie die Waage und die Blumen an der Kapelle. Lassen Sie die Zettel gefaltet. Sieht man von dort den Markt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1120
+    m_Localized: "Also k\xF6nnte es jeder an der Kapellent\xFCr gewesen sein. Schreiben Sie das. Meine Kundin kann ohne Angst wiederkommen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1121
+    m_Localized: Am Ufer soll der Wind das Licht bewegt haben. Fotografieren Sie den Fisch auf der Leine. Achten Sie auf dem Ostpfad beim Klopfen des Bambus auf das rote Band.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122
+    m_Localized: "Wegen des Windes wollte ich den Bericht des Fischers streichen. Gut, dass Sie bis zum Ende zugeh\xF6rt haben. Ich behalte beide Fassungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1123
+    m_Localized: "Von der Kapelle sehe ich die Marktstra\xDFe. Mehrere Leute k\xF6nnten Joana beim Schlie\xDFen gesehen haben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1124
+    m_Localized: "Die Schuppen warfen das Licht zur\xFCck. Doch als das Band stillstand, klopfte es noch zweimal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1125
+    m_Localized: Das Band im Bambus am Ostpfad dokumentieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1126
+    m_Localized: Unter Fotos die Waage mit den Bitten an der Kapelle vergleichen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1127
+    m_Localized: Unter Fotos den Lichtschein am Steg mit dem alten Bild vergleichen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1128
+    m_Localized: Ich sehe noch keinen Zusammenhang zwischen diesen Bildern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1129
+    m_Localized: Offene Bitte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1130
+    m_Localized: Erledigt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131
+    m_Localized: Beim Ziel anzeigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1132
+    m_Localized: Nicht mehr verfolgen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

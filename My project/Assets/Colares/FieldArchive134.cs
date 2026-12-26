@@ -52,6 +52,11 @@ public sealed class FieldArchive134 : MonoBehaviour {
   }
   return near;
  }
+ internal void RecordSite(int site){
+  if(site<0||site>=4||(mask&(1<<site))!=0)return;
+  mask|=1<<site;
+  Campaign163.SetInt("colares.fieldarchive134",mask);
+ }
  void Update(){
   if(!Tap(Cmd.Use)||InteractionFocus120.Target()!=this)return;
   int i=Nearby();if(i<0)return;

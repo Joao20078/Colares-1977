@@ -4492,6 +4492,62 @@ MonoBehaviour:
     m_Localized: The carbon copy
     m_Metadata:
       m_Items: []
+  - m_Id: 1119
+    m_Localized: They want the name of whoever saw me close up. Photograph the scales and the chapel flowers. Leave the prayers folded. Can you see the market from there?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1120
+    m_Localized: Then it could have been anyone at the chapel door. Write that. My customer can come back without fear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1121
+    m_Localized: Down by the river they said the wind made the light run. Photograph the fish on the drying line. On the eastern trail watch the red ribbon when the bamboo knocks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1122
+    m_Localized: "I was about to strike out the fisherman\u2019s account because of the wind. Good thing you kept listening. I\u2019ll keep both versions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1123
+    m_Localized: I can see the market street from the chapel. More than one person could have seen Joana close up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1124
+    m_Localized: The scales caught the light. But I heard two knocks after the ribbon stopped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1125
+    m_Localized: Record the ribbon in the bamboo on the eastern trail.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1126
+    m_Localized: In Photos, compare the scales with the chapel prayers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1127
+    m_Localized: In Photos, compare the flash at the pier with the old print.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1128
+    m_Localized: "I haven\u2019t found a link between these pictures yet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1129
+    m_Localized: Open request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1130
+    m_Localized: Helped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131
+    m_Localized: Track with objective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1132
+    m_Localized: Stop tracking
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -26,6 +26,18 @@ public sealed class Notebook107:MonoBehaviour {
    var archive=OptionalArchive68.Current;
    if(archive)for(int i=0;i<archive.documents.Length;i++)if(archive.Has(i))rows.Add(investigation.Length+i);
   }
+  if(tab==3){
+   int visits=Campaign163.GetInt("Colares.Interviews1201")|Campaign163.GetInt("Colares.Requests179")|
+              Campaign163.GetInt("Colares.Private181");
+   // Open requests first, followed by completed ones and ordinary interviews.
+   for(int group=0;group<3;group++)for(int i=0;i<8;i++){
+    if((visits&(1<<i))==0)continue;
+    int section=!CampaignDirector174.Asked(i)?2:CampaignDirector174.Returned(i)?1:0;
+    if(group==section)rows.Add(i);
+   }
+   int tracked=rows.IndexOf(CampaignDirector174.Following);
+   if(tracked>=0)cursor=tracked;
+  }
   if(tab==0&&Narrative121.Filed)rows.Add(8);
   if(tab<2)for(int i=0;i<8;i++)if((mask&(1<<i))!=0)rows.Add(i);
  }
@@ -68,6 +80,8 @@ public sealed class Notebook107:MonoBehaviour {
   }
   if(map&&Tap(Cmd.Map)){sketch=true;map.ResetChart();return;}
   if(Tap(Cmd.Book)||Tap(Cmd.Close)){Close();return;}
+  if(tab==3&&Tap(Cmd.Camera)&&OpenCasePhoto())return;
+  if(tab==3&&entry>=0&&Tap(Cmd.Goal)){CampaignDirector174.Toggle(entry);return;}
   if(tab==2&&entry>=0&&Tap(Cmd.Camera)){reading=!reading;scroll=Vector2.zero;return;}
   if(Tap(Cmd.Tune)){if(tab==Photos&&photos&&photos.Swap())return;Rotate();}
   if(tab==Field&&loose.Count>0&&Tap(Cmd.Confirm)){
@@ -94,6 +108,13 @@ public sealed class Notebook107:MonoBehaviour {
    if(Tap(Cmd.Confirm)||Tap(Cmd.Use))Choose(rows[cursor]);
   }
   else if(step!=0)scroll.y=Mathf.Max(0,scroll.y+step*80);
+ }
+ bool OpenCasePhoto(){
+  int plate=CampaignDirector174.CasePhoto(entry);
+  if(!photos||plate<0)return false;
+  Section(Photos);
+  photos.SelectPlate(plate);
+  return true;
  }
  void Section(int index){
   if(photos&&(tab==Photos||index==Photos))photos.Album(index==Photos);
@@ -164,6 +185,7 @@ public sealed class Notebook107:MonoBehaviour {
   AmbientSound130.Play(AmbientSound130.Cue.Paper,AmbientSound130.Bus.Interface,default,.21f);
  }
  string NameOf(int index){
+  if(tab==3)return Objectives1201.ResidentName(index);
   if(tab==2)return index<investigation.Length?investigation.Title(index):Lex.Scene(OptionalArchive68.Current.titles[index-investigation.Length]);
   return index==8?Lex.Key("Narrative.56"):Narrative121.Chapters[index];
  }
@@ -178,7 +200,7 @@ public sealed class Notebook107:MonoBehaviour {
   style.normal.textColor=style.hover.textColor=style.active.textColor=style.focused.textColor=c;
   return style;
  }
- static bool TabButton(Rect r,string label,bool chosen=false,bool warm=false){
+ internal static bool TabButton(Rect r,string label,bool chosen=false,bool warm=false){
   bool hover=r.Contains(Event.current.mousePosition);
   var bg=chosen?Folio176.Tea:hover?new Color(.95f,.86f,.68f):warm?new Color(.72f,.583f,.389f):new Color(.76f,.639f,.433f);
   Fill(new Rect(r.x+1,r.y+3,r.width,r.height),new Color(.11f,.06f,.02f,.56f));
@@ -214,9 +236,14 @@ public sealed class Notebook107:MonoBehaviour {
   var pen=Pen(TextPt(16),soot);
   float total=0;
   int readMask=Campaign163.GetInt(Marked);
+  string Caption(int id){
+   if(tab!=3||!CampaignDirector174.Asked(id))return NameOf(id);
+   string state=CampaignDirector174.Returned(id)?"Polish.closed":CampaignDirector174.Ready(id,investigation)?"Dir.tell":"Polish.open";
+   return NameOf(id)+"  /  "+Lex.Key(state);
+  }
   var spans=new float[rows.Count];
   for(int i=0;i<rows.Count;i++){
-   spans[i]=Mathf.Max(37,Mathf.Ceil(pen.CalcHeight(Lex.Content(NameOf(rows[i])),r.width-57)+9));
+   spans[i]=Mathf.Max(37,Mathf.Ceil(pen.CalcHeight(Lex.Content(Caption(rows[i])),r.width-57)+9));
    if(reveal&&i==cursor){
     if(browse.y>total)browse.y=total;
     if(browse.y<total+spans[i]-r.height)browse.y=total+spans[i]-r.height;
@@ -230,12 +257,14 @@ public sealed class Notebook107:MonoBehaviour {
    var row=new Rect(0,at,r.width-7,spans[i]-2);at+=spans[i];
    var hot=i==cursor;
    if(hot)Fill(row,new Color(.308f,.213f,.126f,.89f));
-   if(tab==2&&rows[i]<16&&(readMask&(1<<rows[i]))==0)
+   if(tab==3&&rows[i]==CampaignDirector174.Following)
+    Fill(new Rect(row.xMax-7,row.y+4,6,row.height-8),hot?straw:pine);
+   else if(tab==2&&rows[i]<16&&(readMask&(1<<rows[i]))==0)
     Fill(new Rect(row.xMax-6,row.y+4,5,row.height-8),hot?straw:umber);
    else if(row.Contains(Event.current.mousePosition))Fill(row,new Color(.56f,.334f,.1f,.21f));
    Fill(new Rect(1,row.yMax,row.width-2,1),new Color(.254f,.142f,.053f,.22f));
    GUI.Label(new Rect(6,row.y,29,row.height),(tab==2&&rows[i]<16?Chapter(rows[i]):i+1).ToString("00"),Pen(TextPt(13),hot?straw:umber,TextAnchor.MiddleCenter,true));
-   Lex.Label(new Rect(43,row.y,row.width-51,row.height),NameOf(rows[i]),hot?Pen(TextPt(16),tea):pen);
+   Lex.Label(new Rect(43,row.y,row.width-51,row.height),Caption(rows[i]),hot?Pen(TextPt(16),tea):pen);
    if(GUI.Button(row,GUIContent.none,GUIStyle.none)){Choose(rows[i]);GUIUtility.ExitGUI();}
   }
   GUI.EndScrollView();
@@ -349,16 +378,19 @@ public sealed class Notebook107:MonoBehaviour {
     if(investigation.PairMember(pair,0)!=missing&&investigation.PairMember(pair,1)!=missing)continue;
     Lex.Line(Narrative121.Questions[pair],ink);break;
    }
-   Lex.Line(Lex.Key("Notebook.38")+investigation.Lead(),small);
+   Lex.Line(Lex.Key("Notebook.38")+investigation.NextStep(),small);
    if(investigation.Total==0)Lex.Line(Lex.Key("Dir.motive"),ink);
   }else if(tab==3){
    int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
-   CampaignDirector174.PrivateNotes(small,ink);
-   CampaignDirector174.DrawCases(investigation,small,ink);
+   CampaignDirector174.DrawCase(entry,investigation,small,ink);
+   if(CampaignDirector174.CasePhoto(entry)>=0&&photos&&Stamp(Label(Cmd.Camera)+"  "+tabsText[Photos])){
+    OpenCasePhoto();GUIUtility.ExitGUI();
+   }
+   CampaignDirector174.PrivateNotes(entry,small,ink);
    if(interviews==0&&Campaign163.GetInt("Colares.Requests179")==0)Lex.Line(Lex.Key("Notebook.41"),ink);
    foreach(var person in VillageResident10.ActiveResidents){
     int id=Objectives1201.ResidentIndex(person.residentName);
-    if(id<0||(interviews&(1<<id))==0)continue;
+    if(id!=entry||id<0||(interviews&(1<<id))==0)continue;
     Lex.Line(person.residentName+"   /   "+Lex.Scene(person.trade),heading);
     Lex.Line(person.address,small);
     Lex.Line(person.testimony,ink);
@@ -455,6 +487,7 @@ public sealed class Notebook107:MonoBehaviour {
    }
    Index(area);
   }
+  else if(tab==Photos&&photos&&photos.TwoPrints)photos.LeftPrint(area,heading,small,zoom);
   else if(tab==Field&&loose.Count>0){
    int id=loose[fieldIndex];
    if(TabButton(new(area.x,area.y,33,34),"<")){fieldIndex=(fieldIndex+loose.Count-1)%loose.Count;Turn();}
@@ -478,7 +511,8 @@ public sealed class Notebook107:MonoBehaviour {
    body.y+=art+8;body.height-=art+8;
   }
   if(reading)ink.fontSize=TextPt(21);
-  Notes(body,ink,heading,small);
+  if(tab==Photos&&photos&&photos.TwoPrints)photos.RightPrint(body,heading,ink,zoom);
+  else Notes(body,ink,heading,small);
   Fill(new(right.x,right.yMax-44,right.width,1),umber);
   Lex.Label(new(right.x,right.yMax-42,right.width,43),Label(Cmd.Close)+Lex.Key("Notebook.46")+Label(Cmd.Previous)+" "+Label(Cmd.Next)+Lex.Key("Notebook.47")+
    Label(Cmd.Up)+" "+Label(Cmd.Down)+"   "+(tab==Photos?Lex.Key("Notebook.48"):rows.Count>0?Lex.Key("Notebook.49")+Label(Cmd.Confirm)+Lex.Key("Notebook.50"):Lex.Key("Notebook.51")),small);

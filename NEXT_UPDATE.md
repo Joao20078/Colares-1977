@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.5 — Gameplay Polish · RC182
+
+Conferir a câmera em outros formatos de tela, controles físicos e acervos antigos. Repetir a caminhada até os pontos de campo sem reposicionamento. Preservar a versão distribuída até o fim do playtest.
+
 ## Beta 0.9.4 — Cinematic Storytelling · RC181
 
 Rever a cena de entrega com Bento, Celina, Raimundo, Luzia e Antônio como últimos moradores ouvidos. Fazer um percurso completo sem reposicionar Miguel, conferir saves antigos em perfil de teste e repetir a noite no cais. Manter a Beta distribuída durante a rodada de observações.

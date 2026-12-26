@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.5 — Gameplay Polish · RC182
+
+Observar se os jogadores encontram o registro das taquaras e a linha de visão da capela sem instrução externa. Acompanhar o uso do índice e o tempo para escolher os dois negativos em álbuns longos.
+
 ## Beta 0.9.4 — Cinematic Storytelling · RC181
 
 Comparar uma partida sem relatos pessoais com outra em que Miguel revisita os moradores antes de publicar. Medir o tempo de leitura em idiomas longos e testar a entrega da reportagem em diferentes pontos das rotinas.

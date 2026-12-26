@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.5 — Gameplay Polish · RC182
+
+As rotas de QA usam controle de tempo e reposicionamento. Faltam a revisão linguística em tela nos outros idiomas e o teste com acervos reais anteriores ao identificador do negativo do cais.
+
 ## Beta 0.9.4 — Cinematic Storytelling · RC181
 
 Os testes utilizaram reposicionamento e entradas automatizadas. O ensaio com os seis relatos precedeu o ajuste de enquadramento de Raimundo e o acabamento visual da via em carbono. A revisão passou na rota alternativa. As outras cinco leituras pessoais do epílogo, traduções em tela e arquivos de jogadores antigos ainda precisam de teste.
