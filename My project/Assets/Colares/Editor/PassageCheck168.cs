@@ -270,6 +270,10 @@ namespace Colares.EditorTools {
     Frame("reabertura");yield return 4;
     yield return K.Tab;yield return 7;Assert(Notebook107.IsOpen,"Caderno final");
     Frame("acervo");yield return 5;yield return K.Escape;yield return 12;
+    if(Arg("-desk15")){
+     CheckRoll15();
+     var notes15=Desk15(field13?1:7,true);while(notes15.MoveNext())yield return notes15.Current;
+    }
     if(field13){
      Assert(Campaign163.GetInt("Colares.FieldRoute13")==255&&anchors13.All(item=>inv.Has(item)),"Só as oito fontes lidas");
      Debug.Log("RC13 reabertura de oito conclusões independentes");
@@ -631,6 +635,9 @@ namespace Colares.EditorTools {
         Debug.Log(FormattableString.Invariant($"RC13 campo={pair+1} real={Time.realtimeSinceStartupAsDouble-activity:F3}"));
        }
        if(field13&&pair==1){
+        if(Arg("-desk15")){
+         var first15=Desk15(1);while(first15.MoveNext())yield return first15.Current;
+        }
         var favour=Favours179(false,0);while(favour.MoveNext())yield return favour.Current;
        }
       if(DirectorRun&&pair==4){
@@ -748,6 +755,10 @@ namespace Colares.EditorTools {
      var night=Measure("noite");while(night.MoveNext())yield return night.Current;
      yield return K.F;yield return 32;Assert(torch.enabled,"Luz da noite");Frame("feixe");yield return 4;
      var beam=Measure("lanterna");while(beam.MoveNext())yield return beam.Current;
+    }
+    if(Arg("-desk15")&&pair==6){
+     CheckRoll15();
+     var notes15=Desk15(3);while(notes15.MoveNext())yield return notes15.Current;
     }
     if(!field13&&pair==6&&Arg("-quests179")){
      var visits=Favours179();while(visits.MoveNext())yield return visits.Current;

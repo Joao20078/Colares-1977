@@ -189,6 +189,10 @@ namespace Colares {
       leatherSwing=Mathf.SmoothDamp(leatherSwing,inertia,ref leatherSpeed,.125f,110,dt);
       strap.localRotation=Quaternion.Euler(0,0,leatherSwing*.31f);
      }
+     float loaded=Campaign163.ExposureCount;
+     if(!Reduced&&loaded>0&&!photoArchive.Capturing)loaded-=1-Mathf.SmoothStep(0,1,(shot-.12f)/.22f);
+     if(counterNeedle)counterNeedle.localRotation=Quaternion.Euler(0,0,-10*loaded);
+     if(rewindCrank)rewindCrank.localRotation=Quaternion.Euler(0,112*loaded-28,0);
      if(advanceLever)advanceLever.localRotation=Quaternion.Euler(0,-71*wind,0);
      if(shutterFinger)shutterFinger.localRotation=Quaternion.Euler(13*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.24f)),0,0);
      float cradle=calm*Mathf.Sin(Mathf.PI*low);

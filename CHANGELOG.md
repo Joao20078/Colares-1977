@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.5 — Deep Investigation & Equipment
+
+O caderno ganhou três pautas investigativas, fitas de campo e horários comparáveis. Voltar a Seu Bento, Raimundo ou Luzia com novas informações abre uma pergunta. O visor e o álbum registram o contexto de cada novo negativo. [Relatório e controles](My%20project/QA/RC15.md).
+
 ## RC1.4 — Dynamic Paranormal Horror
 
 Sete manifestações aproveitam o catálogo do diretor e os slots da RC1.3. O retrato de uma casa visitada pode mudar de posição, o reflexo central do rio aparece no negativo e os eventos de distrito só contam após a revelação. A câmera, a sintonia e o caderno usam os comandos existentes. [Relatório](My%20project/QA/RC14.md).

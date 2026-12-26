@@ -165,7 +165,9 @@ namespace Colares.EditorTools {
     var a=Quaternion.Euler(0,0,30*i);
     m.Box(i==0?C158("#AE2714"):black,counter-z*.0077f+a*y*.0095f,new(.0015f,.004f,.0009f),a);
    }
-   m.Box(C158("#992A1A"),counter-z*.0083f,new(.002f,.015f,.001f),Quaternion.Euler(0,0,32));
+   // Guard the glass on both sides of the brass film counter.
+   for(int i=-1;i<=1;i+=2)
+    m.Box(steel,counter+x*i*.017f-z*.005f,new(.003f,.03f,.006f));
    for(int side=-1;side<=1;side+=2){
     m.Box(steel,new(side*.018f,.102f,.007f),new(.01f,.003f,.035f));
     m.Rod(brass,new(side*.094f,.034f,-.04f),new(side*.094f,.034f,-.044f),.0033f,-1,8);
@@ -180,6 +182,15 @@ namespace Colares.EditorTools {
    m.Box(steel,new(.012f,0,-.021f),new(.012f,.004f,.049f),Quaternion.Euler(0,-29,0));
    m.Box(black,new(.027f,.001f,-.043f),new(.025f,.007f,.012f),Quaternion.Euler(0,-16,0));
    Save("Avanço",m);
+   m=new CastMesh();
+   m.Box(C158("#992A1A"),y*.005f,new(.002f,.014f,.0012f));
+   m.Rod(brass,z*.001f,-z*.002f,.003f,-1,10);
+   Save("Contador15",m);
+   m=new CastMesh();
+   m.Rod(steel,Vector3.zero,y*.003f,.012f,-1,14);
+   m.Box(black,new(.007f,.004f,0),new(.028f,.003f,.006f));
+   m.Rod(steel,x*.018f+y*.005f,x*.018f+y*.013f,.004f,-1,8);
+   Save("Manivela15",m);
 
    // Miguel reaches with his left hand. The forearm stays below the edge of the frame.
    m=new CastMesh();
@@ -274,7 +285,7 @@ namespace Colares.EditorTools {
    Save("Mangue",Mangrove165());
    Save("Taboa",Marsh165());
    AssetDatabase.SaveAssets();
-   Debug.Log("RC167 nove malhas, triângulos "+tris);
+   Debug.Log("RC167 equipamento e vegetação, triângulos "+tris);
   }
   // Shore dressing shared by several different arrangements. No collision on leaves.
   static CastMesh Mangrove165(){

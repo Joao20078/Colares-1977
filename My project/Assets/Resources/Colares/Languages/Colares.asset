@@ -4791,6 +4791,86 @@ MonoBehaviour:
     m_Key: AnomalyDirector.52
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Key: Desk15.said
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Key: Desk15.ask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Key: Desk15.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Key: Desk15.stop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Key: Desk15.draft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Key: Desk15.title0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Key: Desk15.title1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Key: Desk15.title2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Key: Desk15.note0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Key: Desk15.q0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Key: Desk15.a0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Key: Desk15.end0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Key: Desk15.note1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Key: Desk15.q1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Key: Desk15.a1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Key: Desk15.end1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Key: Desk15.note2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Key: Desk15.q2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Key: Desk15.a2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Key: Desk15.end2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -117,7 +117,8 @@ public sealed class Locations1213:MonoBehaviour {
   }
   Vector3 destination=default;
   string caption=null;
-  bool lead=story&&(View176.Active.goals||Objectives1201.Pinned)&&story.ChartLead(out destination,out caption);
+  bool lead=Notebook107.FollowMap(out destination,out caption)||
+   story&&(View176.Active.goals||Objectives1201.Pinned)&&story.ChartLead(out destination,out caption);
   if(lead){
    var p=P(destination);
    for(int i=0;i<53;i++){

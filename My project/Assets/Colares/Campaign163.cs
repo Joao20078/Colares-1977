@@ -54,6 +54,8 @@ namespace Colares {
   static readonly Record[] slots=new Record[Slots];
   static readonly bool[] recovered=new bool[Slots],damaged=new bool[Slots],future=new bool[Slots];
   static string campaign;
+  internal static int Session {get;private set;}
+  internal static int ExposureCount=>photos.Count;
   public static int Active {get;private set;}=-1;
   static Task<Record> writing;
   static bool dirty;
@@ -194,7 +196,7 @@ namespace Colares {
   }
   public static void Close(){
    FinishWrite();
-   Active=-1;dirty=false;flags.Clear();photos.Clear();Seconds=0;campaign=null;
+   Session++;Active=-1;dirty=false;flags.Clear();photos.Clear();Seconds=0;campaign=null;
   }
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
   static void Reset(){

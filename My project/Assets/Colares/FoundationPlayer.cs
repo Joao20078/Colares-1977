@@ -43,7 +43,7 @@ namespace Colares {
   if(kit&&fieldLamp)kit.Mount(fieldLamp,kit.collar,held:true);
   if(kit&&cameraVisual)strap=kit.Mount(cameraVisual,kit.strap,held:true);
   }
-  Transform advanceLever,fingers,etching;
+  Transform advanceLever,fingers,etching,counterNeedle,rewindCrank;
   internal static bool Reaching {get;private set;}
   void BuildReporterKit(){
    var models=Resources.LoadAll<Mesh>("Reportagem165");
@@ -62,6 +62,10 @@ namespace Colares {
    }
    cameraVisual=Mount("Reportagem165",view.transform);
    advanceLever=Mount("Avanço",cameraVisual,new(.076f,.084f,.003f));
+   if(System.Array.Exists(models,m=>m.name=="Contador15"))
+    counterNeedle=Mount("Contador15",cameraVisual,new(-.076f,.052f,-.0495f));
+   if(System.Array.Exists(models,m=>m.name=="Manivela15"))
+    rewindCrank=Mount("Manivela15",cameraVisual,new(-.076f,.084f,.003f));
    reachVisual=Mount("Pulso",view.transform);
    fingers=Mount("Falanges",reachVisual,new(0,.004f,.058f));
    if(fieldLamp)etching=Mount("Gravação",fieldLamp);
@@ -85,7 +89,7 @@ namespace Colares {
    if(!view||Time.timeScale<=0){Shader.SetGlobalVector(Beam,Vector4.zero);return;}
    PresentKit(Time.deltaTime);
    // Capture runs at end of frame, after both Update methods regardless of script order.
-   if(photoArchive&&photoArchive.Capturing){
+   if(photoArchive&&photoArchive.Exposing){
     if(cameraVisual)cameraVisual.gameObject.SetActive(false);
     if(heldVisual)heldVisual.gameObject.SetActive(false);
     if(reachVisual)reachVisual.gameObject.SetActive(false);

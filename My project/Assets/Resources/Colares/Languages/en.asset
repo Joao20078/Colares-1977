@@ -4796,6 +4796,86 @@ MonoBehaviour:
     m_Localized: The needle stayed put. The hiss travelled across the dial.
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: Follow-up filed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Ask again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: Play tape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: Stop tape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "In pencil \xB7 working conclusion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: Which bank?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: When the music stopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: The bell and the canoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: A reflection at the pier could come from either bank. What did Bento hear before he turned?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: Was it the light that made you look at the river?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: It was the knock on the hull. I looked down and saw the houses in the water. The light was already there among them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: Bento saw the reflection first. The source is still unknown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: The map gives an exact time. The radio failed just when it could have confirmed it. Who checked the clock?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: Raimundo, what time did your clock show when the music cut out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: Five past six in the evening. I wrote it on my palm. When I went to put it on paper, someone had already written twelve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: "Seven minutes apart. I\u2019ll quote both times without picking a clock to trust."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: The drawing puts the bow between the pews. Outside, the sound seems to come from behind. Where was the caretaker standing?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: Luzia, from which pew could the caretaker see the river?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: None of them. He drew where he heard the canoe scrape. I ran my hand over the floor there. Wet sand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: The sketch locates a sound. Only Luzia reported the sand. I never saw it.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

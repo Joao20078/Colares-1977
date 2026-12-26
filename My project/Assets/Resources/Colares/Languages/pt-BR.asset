@@ -4796,6 +4796,86 @@ MonoBehaviour:
     m_Localized: "O ponteiro ficou no mesmo lugar. O chiado foi de uma ponta do r\xE1dio \xE0 outra."
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: Depoimento revisto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Ouvir de novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: Ouvir a fita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: Parar a fita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "A l\xE1pis \xB7 conclus\xE3o provis\xF3ria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: De qual margem?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: A hora do corte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: O sino e a canoa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: Do cais, um reflexo pode vir de qualquer margem. Preciso saber o que Bento ouviu antes de se virar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: O senhor olhou pro rio por causa da luz?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: "Foi a pancada no casco. Olhei pra baixo, vi as casas na \xE1gua. A luz j\xE1 tava no meio delas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: "Bento viu primeiro a imagem na \xE1gua. Ainda n\xE3o sei de onde vinha a luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: "No mapa h\xE1 uma hora exata. O r\xE1dio falhou justamente no trecho que serviria de refer\xEAncia. Quem conferiu os ponteiros?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: "Raimundo, que horas eram no seu rel\xF3gio quando a m\xFAsica cortou?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: "Seis e cinco da tarde. Anotei na palma da m\xE3o. Quando fui passar pro papel, j\xE1 tinham escrito doze."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: "Sete minutos de diferen\xE7a. Vou citar as duas horas, sem escolher qual rel\xF3gio estava certo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: "No desenho, a proa aparece entre os bancos. Do lado de fora, o som parece vir de tr\xE1s. De onde o zelador observava?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: Luzia, de qual banco o zelador via o rio?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: "De nenhum. Ele desenhou onde ouviu a canoa raspar. Passei a m\xE3o no ch\xE3o ali. Tinha areia molhada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: "O desenho marca um som. A areia ficou no relato de Luzia. Eu n\xE3o a vi."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

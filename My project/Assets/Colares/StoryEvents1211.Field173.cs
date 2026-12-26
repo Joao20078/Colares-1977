@@ -96,12 +96,16 @@ public sealed partial class StoryEvents1211 {
   task=encounter=-1;guide=null;receiver=null;prompt=null;
  }
  void BeginField(int index,Vector3 p){
-  StopField();task=index;startAt=p;signalAt=p;
+  StopField();recordedGap=0;task=index;startAt=p;signalAt=p;
   if(index==0)signalAt=main.Item(7).position+Vector3.up*.41f;
  }
+ // Start and end are in the scripted sound timeline, independent of pause time.
+ float recordedGap;
  void Record(int index){
   if(Found(index)||Menu16.FreeExploration||Campaign163.Active<0)return;
   Campaign163.SetInt(Findings,Recorded|1<<index);
+  if(task==index&&index is 1 or 2 or 5)
+   Campaign163.SetInt("Colares.Tape15."+index,Mathf.Max(1,Mathf.RoundToInt((index==1?clock:recordedGap)*1000)));
   if(task==index)StopField();
   notice=index;noticeUntil=Time.time+4;
   Phenomena12.Rest(19);restAt=Time.time+19;
@@ -115,7 +119,8 @@ public sealed partial class StoryEvents1211 {
  internal static bool Framed=>RiverPlate&&field.shotReady;
  internal static string RiverHint=>field&&field.task==3?field.prompt:null;
  internal static void Exposed(){
-  if(!RiverPlate)return;
+  // Framing was checked on shutter press, not when the disk finished writing.
+  if(!field||Found(3))return;
   Campaign163.SetInt("Colares.RiverPrint179",1);
   field.Record(3);
  }
@@ -253,7 +258,7 @@ public sealed partial class StoryEvents1211 {
    case 2:{
     if(!receiver||!receiver.Powered||Vector3.Distance(lens.transform.position,signalAt)>3.5f){StopField();break;}
     quiet=.79f;staticLevel=.36f+.53f*Mathf.Sin(clock*2.8f)*Mathf.Sin(clock*2.8f);
-    if(clock>1.07f&&!echo){echo=true;Chime(Cue.Wire,signalAt,.36f,1.38f);}
+    if(clock>1.07f&&!echo){echo=true;recordedGap=clock;Chime(Cue.Wire,signalAt,.36f,1.38f);}
     prompt=Lex.Key("Trail.listen");Accumulate(clock>1.12f,.49f);break;
    }
    case 3:{
@@ -287,7 +292,7 @@ public sealed partial class StoryEvents1211 {
     if(clock>.72f&&clock<3.68f&&p.z<176.35f)
      Shade(new Vector3(Mathf.Lerp(-2.12f,2.15f,across),.31f,177.56f),clock,1.03f);
     else if(outline)outline.enabled=false;
-    if(clock>=2&&!echo){echo=true;Chime(Cue.Bell,p+Vector3.back*6,.39f,.82f);}
+    if(clock>=2&&!echo){echo=true;recordedGap=clock;Chime(Cue.Bell,p+Vector3.back*6,.39f,.82f);}
     if(echo){
      prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.answer");meter=1-(clock-2)/2.7f;
      if(Tap(Cmd.Tune)){Chime(Cue.Bell,signalAt,.34f,1.12f);Record(5);}
@@ -358,6 +363,8 @@ public sealed partial class StoryEvents1211 {
   bool note=notice>=0&&Time.time<noticeUntil&&task<0&&prompt==null;
   if(!note&&prompt==null)return;
   var text=note?Lex.T("Trail.note")+"   ·   "+Lex.T("Trail.result"+notice):Lex.Show(prompt);
+  if(task is 1 or 2 or 5)text="REC   "+clock.ToString("00.0")+" s    /    "+text;
+  if(note&&notice is 1 or 2 or 5)text+="   ·   "+Label(Cmd.Book)+"   /   "+Lex.T("Notebook.15");
   int pt=TextPt(Mathf.Clamp(Screen.height/49,14,21));
   float width=Mathf.Min(Screen.width*.62f,pt*37);
   var shade=shotReady?new Color(.7f,.94f,.78f):new Color(.95f,.87f,.67f);

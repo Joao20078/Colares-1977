@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.5 — Deep Investigation & Equipment
+
+A leitura do recorte fotográfico ainda sincroniza com a GPU. Falta medir especificamente o disparo e reproduzir a falha relatada com captura externa. Fitas não são retroativas. A verificação visual dos novos textos cobriu 1080p na escala do ensaio. [Limites da RC1.5](My%20project/QA/RC15.md).
+
 ## RC1.4 — Dynamic Paranormal Horror
 
 O perfil de teste das manifestações usa horários e posições escolhidos. A frequência média de uma campanha livre ainda precisa de observação. A divisória da Casa 1 permanece visível em parte do enquadramento do retrato. As questões anteriores de desempenho noturno e captura externa continuam em aberto. [Limites](My%20project/QA/RC14.md).

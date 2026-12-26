@@ -4794,6 +4794,86 @@ MonoBehaviour:
     m_Localized: "Der Zeiger blieb stehen. Das Rauschen wanderte \xFCber die Skala."
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: "Aussage gepr\xFCft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Nachfragen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: Band abspielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: Band stoppen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "In Bleistift \xB7 Zwischenbilanz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: Welches Ufer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: Die Unterbrechung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: Glocke und Kanu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: "Ein Reflex am Steg kann von beiden Ufern kommen. Was h\xF6rte Bento, bevor er sich umdrehte?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: Haben Sie wegen des Lichts zum Fluss geschaut?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: "Es war der Schlag am Rumpf. Ich sah nach unten, sah die H\xE4user im Wasser. Das Licht war schon mittendrin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: Bento sah zuerst das Spiegelbild. Die Quelle ist noch unklar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: "Die Karte nennt eine genaue Zeit. Ausgerechnet da versagte das Radio. Wer hat die Uhr gepr\xFCft?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: Raimundo, was zeigte deine Uhr, als die Musik aussetzte?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: "F\xFCnf nach sechs abends. Ich schrieb es auf die Hand. Auf dem Papier stand schon zw\xF6lf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: Sieben Minuten Unterschied. Ich nenne beide Zeiten und lasse offen, welche Uhr richtig ging.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: "Auf der Skizze liegt der Bug zwischen den B\xE4nken. Drau\xDFen kam der Ton von hinten. Wo stand der K\xFCster?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: "Luzia, von welcher Bank sah der K\xFCster den Fluss?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: "Von keiner. Er zeichnete ein, wo er das Kanu schrammen h\xF6rte. Ich fuhr \xFCber den Boden. Nasser Sand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: "Die Skizze verortet ein Ger\xE4usch. Nur Luzia erw\xE4hnt Sand. Ich sah ihn nicht."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

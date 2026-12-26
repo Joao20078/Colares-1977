@@ -4796,6 +4796,86 @@ MonoBehaviour:
     m_Localized: "L\u2019ago era fermo. Il fruscio ha attraversato la scala della radio."
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: Testimonianza rivista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Chiedere ancora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: Ascolta il nastro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: Ferma il nastro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "A matita \xB7 prima conclusione"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: Quale riva?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: "L\u2019ora del guasto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: La campana e la canoa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: "Al molo un riflesso pu\xF2 venire da entrambe le rive. Cosa sent\xEC Bento prima di voltarsi?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: Ha guardato il fiume per via della luce?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: "\xC8 stato il colpo sullo scafo. Ho guardato gi\xF9 e ho visto le case nell\u2019acqua. La luce era gi\xE0 l\xEC in mezzo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: "Bento ha visto prima il riflesso. L\u2019origine resta ignota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: "La mappa d\xE0 un\u2019ora precisa. La radio si \xE8 guastata proprio allora. Chi ha controllato l\u2019ora?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: "Raimundo, che ora segnava il tuo orologio quando \xE8 saltata la musica?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: "Le sei e cinque di sera. L\u2019ho segnato sulla mano. Sul foglio qualcuno aveva gi\xE0 scritto dodici."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: "Sette minuti di scarto. Riporter\xF2 entrambi gli orari senza scegliere quale sia giusto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: "Nel disegno la prua \xE8 tra i banchi. Fuori il suono pare venire da dietro. Dov\u2019era il custode?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: Luzia, da quale banco vedeva il fiume il custode?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: Da nessuno. Ha disegnato dove ha sentito strisciare la canoa. Ho toccato il pavimento. Sabbia bagnata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: "Il disegno colloca un suono. Solo Luzia parla della sabbia. Io non l\u2019ho vista."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -99,6 +99,9 @@ namespace Colares.EditorTools {
       yield return K.E;yield return 5;
       Assert(Campaign163.GetInt("Colares.OffRecord12")==((2<<i)-1),"Anotar confidência "+i);
       Debug.Log("RC12 sigilo "+actor.residentName);
+      if(Arg("-desk15")&&i is 0 or 2 or 3){
+       var interview=Ask15(talk,i);while(interview.MoveNext())yield return interview.Current;
+      }
      }
     }
     yield return K.Escape;yield return 9;
@@ -219,7 +222,8 @@ namespace Colares.EditorTools {
     yield return 26;Trace("estação");Frame("sintonia");yield return 61;
    }else if(id==3){
     Face(new(-64,.69f,-32),new(-80,2.7f,-24));yield return 10;yield return K.P;
-    yield return 23;Trace("visor");
+    if(Arg("-desk15")){yield return 5;Frame("camera");yield return 18;}else yield return 23;
+    Trace("visor");
     for(int i=0;i<156&&!Read<bool>(story,"shotReady");i++)yield return 1;
     var ray=Read<Vector3>(story,"signalAt")-eye.transform.position;
     foreach(var h in Physics.RaycastAll(eye.transform.position,ray.normalized,ray.magnitude,~0,QueryTriggerInteraction.Ignore)){

@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.5 — Deep Investigation & Equipment
+
+RC1.5 validada em dois percursos automatizados no Editor. Ambos passaram pelos oito capítulos, epílogo, checkpoints e reabertura de progresso, com quantidades diferentes de documentos e entrevistas. Sem build. [Relatório](My%20project/QA/RC15.md) · [34 capturas](My%20project/QA/RC15.html).
+
 ## RC1.4 — Dynamic Paranormal Horror
 
 RC1.4 em validação no Editor, sem nova build. A rota de campo chegou ao epílogo e as sete manifestações foram reproduzidas no perfil isolado. Foto, ângulos do retrato e da porta e anotações foram verificados em disco. [Condições e frequência](My%20project/QA/RC14.md) · [24 capturas](My%20project/QA/RC14.html).

@@ -4794,6 +4794,86 @@ MonoBehaviour:
     m_Localized: "L\u2019aiguille est rest\xE9e fixe. Le souffle a travers\xE9 le cadran."
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: "T\xE9moignage revu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Relancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: "\xC9couter la bande"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: "Arr\xEAter la bande"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "Au crayon \xB7 conclusion provisoire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: Quelle rive ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: "L\u2019heure de la coupure"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: La cloche et la pirogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: "Au ponton, un reflet peut venir des deux rives. Qu\u2019a entendu Bento avant de se retourner ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: "C\u2019est la lumi\xE8re qui vous a fait regarder le fleuve ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: "C\u2019est le coup sur la coque. J\u2019ai baiss\xE9 les yeux et vu les maisons dans l\u2019eau. La lumi\xE8re \xE9tait d\xE9j\xE0 parmi elles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: "Bento a d\u2019abord vu le reflet. La source reste inconnue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: "Le plan donne l\u2019heure exacte. La radio a l\xE2ch\xE9 au moment de la v\xE9rifier. Qui a consult\xE9 sa montre ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: "Raimundo, quelle heure \xE9tait-il \xE0 ta montre quand la musique s\u2019est coup\xE9e ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: "Dix-huit heures cinq. Je l\u2019ai not\xE9 sur ma paume. Sur le papier, quelqu\u2019un avait d\xE9j\xE0 \xE9crit douze."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: "Sept minutes d\u2019\xE9cart. Je citerai les deux heures sans trancher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: "Sur le dessin, la proue est entre les bancs. Dehors, le son semble venir de derri\xE8re. O\xF9 se tenait le gardien ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: Luzia, de quel banc le gardien voyait-il le fleuve ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: "D\u2019aucun. Il a dessin\xE9 l\u2019endroit o\xF9 il a entendu frotter la pirogue. J\u2019ai touch\xE9 le sol. Du sable mouill\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: "Le croquis situe un bruit. Seule Luzia parle de sable. Je ne l\u2019ai pas vu."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

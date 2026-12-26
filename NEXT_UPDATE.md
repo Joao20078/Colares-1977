@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.5 — Deep Investigation & Equipment
+
+Testar migração de campanhas antigas e troca de slot durante a gravação. Medir o disparo em disco lento, testar captura externa e revisar as páginas com texto ampliado em 720p. Manter o teste da outra edição do jornal e a revisão linguística. [Ensaios da RC1.5](My%20project/QA/RC15-testes.txt).
+
 ## RC1.4 — Dynamic Paranormal Horror
 
 Observar jogadores no cais, perto dos rádios e nas residências sem reposicionamento. Verificar as outras casas e a campanha documental, testar a opção de redução de flashes em sessão longa e medir desempenho noturno. Preservar as pendências de captura externa e da outra edição do jornal. [Ensaio da RC1.4](My%20project/QA/RC14.md).

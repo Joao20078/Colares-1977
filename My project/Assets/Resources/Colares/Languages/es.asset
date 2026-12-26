@@ -4794,6 +4794,86 @@ MonoBehaviour:
     m_Localized: "La aguja no se movi\xF3. El siseo recorri\xF3 el dial de lado a lado."
     m_Metadata:
       m_Items: []
+  - m_Id: 1195
+    m_Localized: "Declaraci\xF3n revisada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1196
+    m_Localized: Volver a preguntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1197
+    m_Localized: Escuchar cinta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1198
+    m_Localized: Detener cinta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1199
+    m_Localized: "A l\xE1piz \xB7 conclusi\xF3n provisional"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1200
+    m_Localized: "\xBFQu\xE9 orilla?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1201
+    m_Localized: La hora del corte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1202
+    m_Localized: La campana y la canoa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1203
+    m_Localized: "Un reflejo en el muelle puede venir de ambas orillas. \xBFQu\xE9 oy\xF3 Bento antes de girarse?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1204
+    m_Localized: "\xBFMir\xF3 hacia el r\xEDo por la luz?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1205
+    m_Localized: "Fue el golpe en el casco. Mir\xE9 abajo y vi las casas en el agua. La luz ya estaba entre ellas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1206
+    m_Localized: "Bento vio primero el reflejo. A\xFAn desconozco el origen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1207
+    m_Localized: "El mapa da una hora exacta. La radio fall\xF3 justo cuando pod\xEDa confirmarla. \xBFQui\xE9n mir\xF3 el reloj?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1208
+    m_Localized: "Raimundo, \xBFqu\xE9 hora marcaba tu reloj cuando se cort\xF3 la m\xFAsica?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209
+    m_Localized: "Las seis y cinco de la tarde. Lo apunt\xE9 en la mano. Cuando fui a pasarlo al papel, ya hab\xEDan puesto doce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1210
+    m_Localized: "Siete minutos de diferencia. Citar\xE9 las dos horas sin dar ninguna por cierta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1211
+    m_Localized: "En el dibujo la proa est\xE1 entre los bancos. Fuera, el sonido parece venir de atr\xE1s. \xBFD\xF3nde estaba el cuidador?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1212
+    m_Localized: "Luzia, \xBFdesde qu\xE9 banco ve\xEDa el r\xEDo el cuidador?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1213
+    m_Localized: "Desde ninguno. Dibuj\xF3 donde oy\xF3 rozar la canoa. Pas\xE9 la mano por el suelo. Arena mojada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1214
+    m_Localized: "El dibujo ubica un sonido. Solo Luzia habl\xF3 de la arena. Yo no la vi."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

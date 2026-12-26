@@ -208,6 +208,11 @@ public sealed class AmbientSound130 : MonoBehaviour {
   var sound=AudioClip.Create(cue.ToString(),data.Length,1,rate,false);
   sound.SetData(data,0);return sound;
  }
+ internal static void StopTape(Cue first,Cue second){
+  if(!current)return;
+  var s=current.voices[sharedVoices+2];
+  if(s&&(s.clip==current.library[(int)first]||s.clip==current.library[(int)second]))s.Stop();
+ }
  public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false,float pitch=1){
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
