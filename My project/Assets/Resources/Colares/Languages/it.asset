@@ -4768,6 +4768,34 @@ MonoBehaviour:
     m_Localized: Nella casa vicino alla mappa accendi la radio e cambia stazione.
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: "La campana ha suonato alle mie spalle. Un\u2019ombra ha attraversato la porta chiusa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: "Il bosco \xE8 ammutolito. La luce ha attraversato una sagoma immobile sul sentiero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: "Due luci in cielo. Tre sull\u2019acqua. Da dove veniva quella in mezzo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: Uno scafo ha battuto sotto di me. Le assi si sono illuminate una alla volta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: La finestra della casa a nord ha cambiato colore al passaggio di qualcuno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: "Tornato in casa, ho sentito una pentola nella stanza vuota. Il ritratto si \xE8 inclinato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: "L\u2019ago era fermo. Il fruscio ha attraversato la scala della radio."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -359,10 +359,35 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    for(int k=0;k<Mathf.Max(1,w/238);k++)Expose(col+dx+k,y0+j,-.87f);
   }
  }
+ // A third contact on the negative, exactly over the unpaired course in the water.
+ // Work on the saved RGB crop, not the viewfinder, post-process or source frame.
+ static void ThirdContact(Texture2D image,Vector2 aim){
+  int w=image.width,h=image.height;
+  int x=Mathf.RoundToInt(aim.x*w),y=Mathf.RoundToInt(aim.y*h);
+  var pixels=image.GetRawTextureData<byte>();
+  int height=Mathf.Max(12,h/6);
+  for(int row=0;row<height;row++){
+   float t=(float)row/height;
+   float half=height*(t>.81f?.046f:t>.72f?.026f:.059f+.046f*(1-t));
+   int bend=Mathf.RoundToInt(height*.046f*t*t);
+   for(int j=-(int)half-2;j<=(int)half+2;j++){
+    int px=x+j+bend,py=y+row;
+    if((uint)px>=w||(uint)py>=h)continue;
+    float density=Mathf.SmoothStep(0,1,(half-Mathf.Abs(j)+1)*.51f);
+    float fog=Mathf.Sin(t*Mathf.PI)*.61f;
+    int offset=3*(py*w+px);
+    for(int c=0;c<3;c++){
+     float exposed=Mathf.Lerp(pixels[offset+c],c==2?205:171,fog);
+     pixels[offset+c]=(byte)Mathf.Lerp(exposed,14+c*4,density*.88f);
+    }
+   }
+  }
+ }
  IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;
   if(river)plate=-1;
   var glimmer=river?view.WorldToViewportPoint(StoryEvents1211.FieldPoint):Vector3.zero;
   int signal=plate<0&&!river?AnomalyDirector.Negative(view):-1;
+  if(signal==48)glimmer=view.WorldToViewportPoint(AnomalyDirector.Point);
   if(plate>=0&&(Campaign163.GetInt(Plates)&(1<<plate))!=0)yield break;
   string reason=StoryEvents1211.RiverPlate?Lex.Show(StoryEvents1211.RiverHint):
    subject>=0?Adjustment():obstructed?Lex.T("Dir.obstacle"):null;
@@ -387,6 +412,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   image=new Texture2D(tw,th,TextureFormat.RGB24,false);
   image.ReadPixels(new Rect((w-tw)/2,(h-th)/2,tw,th),0,0,false);
   if(river)Afterimage(image,new Vector2(.5f+(glimmer.x-.5f)*w/tw,.5f+(glimmer.y-.5f)*h/th));
+  if(signal==48)ThirdContact(image,new Vector2(.5f+(glimmer.x-.5f)*w/tw,.5f+(glimmer.y-.5f)*h/th));
   // Encode the CPU pixels directly. No full-resolution GPU upload is needed.
   string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());

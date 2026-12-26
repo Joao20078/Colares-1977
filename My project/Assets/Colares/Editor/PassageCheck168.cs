@@ -181,6 +181,7 @@ namespace Colares.EditorTools {
    int[] anchors13={0,6,4,5,8,10,3,14};
    int expected13=field13?8:16,voices13=field13?1:63;
    if(field13)marker=Path.Combine(folder,"field13.txt");
+   if(Arg("-regional14"))marker=Path.Combine(folder,Arg("-pulse14")?"pulse14.txt":"regional14.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -237,6 +238,10 @@ namespace Colares.EditorTools {
     for(int i=0;i<150&&Campaign163.Pending;i++)yield return 2;
     Assert(!film.Playing&&visitor.enabled&&Campaign163.Slot(0).completed&&Campaign163.Slot(0).nextFilm==9,"Sair do epílogo");
     Debug.Log("RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final");
+    yield break;
+   }
+   if(again&&Arg("-regional14")){
+    var ret=Regional14(menu,true);while(ret.MoveNext())yield return ret.Current;
     yield break;
    }
    if(again){
@@ -436,6 +441,10 @@ namespace Colares.EditorTools {
    Assert(!torch.enabled&&!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Chegada");
    Debug.Log($"RC168 entrega {visitor.transform.position} fov={eye.fieldOfView} mãos livres");
    Frame("chegada");yield return 5;
+   if(Arg("-regional14")){
+    var regional=Regional14(menu,false);while(regional.MoveNext())yield return regional.Current;
+    yield break;
+   }
    if(Arg("-mystery180")){
     var night=CheckMystery180(menu);while(night.MoveNext())yield return night.Current;
     yield break;

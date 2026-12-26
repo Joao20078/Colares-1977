@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.4 — Dynamic Paranormal Horror
+
+Observar jogadores no cais, perto dos rádios e nas residências sem reposicionamento. Verificar as outras casas e a campanha documental, testar a opção de redução de flashes em sessão longa e medir desempenho noturno. Preservar as pendências de captura externa e da outra edição do jornal. [Ensaio da RC1.4](My%20project/QA/RC14.md).
+
 ## RC1.3 — Engagement, Pacing & Gameplay Variety
 
 Observar a primeira meia hora sem reposicionamento. Acompanhar a escolha de fontes no cais, no rádio e no posto. Exercitar a opção de ver cena em uma passagem de campo, a outra edição da reportagem e campanhas antigas em ordem livre. Traçar o custo noturno com a lanterna e repetir o teste de captura externa. [Critérios e amostras](My%20project/QA/RC13.md).

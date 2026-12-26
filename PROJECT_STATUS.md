@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.4 — Dynamic Paranormal Horror
+
+RC1.4 em validação no Editor, sem nova build. A rota de campo chegou ao epílogo e as sete manifestações foram reproduzidas no perfil isolado. Foto, ângulos do retrato e da porta e anotações foram verificados em disco. [Condições e frequência](My%20project/QA/RC14.md) · [24 capturas](My%20project/QA/RC14.html).
+
 ## RC1.3 — Engagement, Pacing & Gameplay Variety
 
 RC1.3 testada em Play Mode sem gerar build. Duas campanhas automatizadas chegaram ao epílogo e reabriram o progresso, uma com oito documentos e uma com dezesseis. As verificações de campo não substituem uma sessão humana de 30 minutos. [Testes e tempos](My%20project/QA/RC13.md) · [34 capturas](My%20project/QA/RC13.html).

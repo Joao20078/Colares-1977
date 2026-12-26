@@ -4768,6 +4768,34 @@ MonoBehaviour:
     m_Localized: Turn on the radio in the house by the map and tune to another station.
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: The bell rang behind me. A shadow crossed the chapel doors. Neither door moved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: The forest fell silent. The light crossed a motionless figure on the trail.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: Two lights overhead. Three on the water. Where did the middle one come from?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: A hull knocked underneath. The boards lit up one at a time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: The window of the northern house changed colour as someone passed by it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: Back at the house, a pot clanged in an empty room. The portrait tilted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: The needle stayed put. The hiss travelled across the dial.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.4 — Dynamic Paranormal Horror
+
+O perfil de teste das manifestações usa horários e posições escolhidos. A frequência média de uma campanha livre ainda precisa de observação. A divisória da Casa 1 permanece visível em parte do enquadramento do retrato. As questões anteriores de desempenho noturno e captura externa continuam em aberto. [Limites](My%20project/QA/RC14.md).
+
 ## RC1.3 — Engagement, Pacing & Gameplay Variety
 
 A média com lanterna variou de 38,53 a 67,45 FPS entre amostras curtas de 96 quadros do Editor. A pista 13 ainda precisou de um segundo ângulo no ensaio. Persistem avisos de APIs obsoletas e variáveis sem uso. O problema relatado com captura externa segue aberto. [Análise da RC1.3](My%20project/QA/RC13.md).

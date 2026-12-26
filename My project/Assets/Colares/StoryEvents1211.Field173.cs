@@ -87,6 +87,7 @@ public sealed partial class StoryEvents1211 {
   if(feathers)Destroy(feathers);
  }
  void StopField(){
+  if(encounter>=0&&clock<3.2f)restAt=Time.time+22;
   if(painting&&lights&&(!cinematic||!cinematic.Playing))lights.EndReel();
   if(flock)flock.enabled=false;
   if(outline)outline.enabled=false;

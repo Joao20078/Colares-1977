@@ -7,7 +7,7 @@ namespace Colares {
   const string LastEncounter="Colares.UltimoSinal180";
   const string Negatives="Colares.Negativos180";
   internal static bool Mystery=>Current>=MysteryStart;
-  internal static bool MysteryScore=>Mystery&&instance.id>=43&&instance.observed&&
+  internal static bool MysteryScore=>Mystery&&instance.id>=43&&instance.id<Regional&&instance.observed&&
       instance.elapsed>Catalog[instance.id].seconds*.53f&&instance.elapsed<Catalog[instance.id].seconds*.84f;
   internal static float Undertone=>Mystery?instance.undertone:1;
   Vector3 timing,trail;
@@ -22,6 +22,7 @@ namespace Colares {
    deferred=false;stride=stillTime=0;trail=reporter?reporter.transform.position:default;
   }
   static int Family(int n)=>n switch{
+   48 or 49=>0,47=>1,50 or 51=>2,52=>3,
    0 or 1 or 4 or 5 or 26 or 28 or 32 or 33 or 40 or 44=>0,
    6 or 8 or 9 or 10 or 24 or 29 or 35 or 41=>1,
    12 or 14 or 19 or 23 or 30 or 31 or 36 or 38 or 42 or 43=>2,
@@ -37,6 +38,7 @@ namespace Colares {
    43=>elapsed>=timing.z,
    44=>reflectionSeen,
    45=>elapsed>=timing.y,
+   >=Regional=>witnessed,
    _=>true
   });
   bool reflectionSeen;
@@ -49,7 +51,11 @@ namespace Colares {
    int ended=id;
    last[ended]=Time.time;
    if(Understood&&Campaign163.Active>=0)Campaign163.SetInt(LastEncounter,ended+1);
-   previous=ended;
+   // A missed regional cue can be offered again after a full quiet interval.
+   bool missed=ended>=Regional&&!Understood;
+   previous=missed?-1:ended;
+   if(missed)last[ended]=Time.time-120;
+   placeAfter=Time.time+Random.Range(56f,88f);
    Cancel();
    float relief=ended>=MysteryStart?Random.Range(28f,45f):Random.Range(17f,29f);
    Phenomena12.Rest(interrupted?18:relief);
@@ -85,7 +91,7 @@ namespace Colares {
   bool DelayForSilence(float pressure){
    // Some approaches lead only to ordinary sounds. Never postpone two in succession.
    if(deferred||Random.value>=Mathf.Lerp(.31f,.11f,pressure))return false;
-   deferred=true;wait=Random.Range(10f,23f);
+   deferred=true;wait=Random.Range(10f,23f);placeAfter=Time.time+wait;
    if(stillTime<2.4f){
     var location=weather&&weather.indoors?Cue.Creak:eye.transform.position.x<-51?Cue.Splash:Cue.Leaves;
     var p=eye.transform.position-eye.transform.forward*4+eye.transform.right*(Random.value>.5f?3:-3);
@@ -98,9 +104,11 @@ namespace Colares {
   // in the bright frame at shutter time, independent of the normal four field subjects.
   internal static int Negative(Camera lens){
    if(!Mystery||instance.eye!=lens||!instance.visibleNow)return -1;
+   if(Current>=Regional&&Current!=48&&!instance.witnessed)return -1;
    if((Campaign163.GetInt(Negatives)&(1<<(Current-MysteryStart)))!=0)return -1;
    foreach(var spark in instance.sparks){
     if(!spark.enabled)continue;
+    if(Current==48&&(spark!=instance.sparks[2]||instance.elapsed<Catalog[48].seconds*.42f))continue;
     var at=spark.transform.position;
     var v=lens.WorldToViewportPoint(at);
     if(v.z>0&&Mathf.Abs(v.x-.5f)*lens.aspect<.49f&&Mathf.Abs(v.y-.5f)<.32f&&instance.ClearSight(at))
@@ -111,7 +119,11 @@ namespace Colares {
   internal static void Developed(int n){
    if(n<MysteryStart||n>=Catalog.Length)return;
    Campaign163.SetInt(Negatives,Campaign163.GetInt(Negatives)|(1<<(n-MysteryStart)));
-   if(n==Current){instance.observed=true;instance.SaveSighting();}
+   if(n==Current){
+    instance.observed=true;
+    if(n==48)instance.witnessed=true;
+    instance.SaveSighting();
+   }
   }
   static readonly Vector3[] entrances={
    new(1.15f,1.53f,9.6f),new(2.1f,5.2f,11.9f),new(1.2f,4.6f,10.65f),

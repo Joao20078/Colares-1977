@@ -68,7 +68,15 @@ namespace Colares
             new(Area.Home,4,14,Cue.Shutters,Lex.Key("AnomalyDirector.42")),
             new(Area.Village,8,17,Cue.Wick,Lex.Key("AnomalyDirector.43")),
             new(Area.Bank,10,20,Cue.Paddle,Lex.Key("AnomalyDirector.44")),
-            new(Area.Forest,12,22,Cue.CanopyReply,Lex.Key("AnomalyDirector.45"))
+            new(Area.Forest,12,22,Cue.CanopyReply,Lex.Key("AnomalyDirector.45")),
+            // 46–52: bits 14–20 on the existing second page.
+            new(Area.Village,10,15,Cue.Bell,Lex.Key("AnomalyDirector.46")),
+            new(Area.Forest,8,17,Cue.Leaves,Lex.Key("AnomalyDirector.47")),
+            new(Area.Bank,6,18,Cue.Undertow,Lex.Key("AnomalyDirector.48")),
+            new(Area.Bank,2,13,Cue.Costado,Lex.Key("AnomalyDirector.49")),
+            new(Area.Village,8,16,Cue.Veneziana,Lex.Key("AnomalyDirector.50")),
+            new(Area.Home,4,14,Cue.Creak,Lex.Key("AnomalyDirector.51")),
+            new(Area.Home,4,12,Cue.Tuning,Lex.Key("AnomalyDirector.52"))
         };
 
         public static bool Active=>instance&&instance.id>=0;
@@ -149,11 +157,13 @@ namespace Colares
                 var r=sparks[i]=o.GetComponent<Renderer>();
                 r.sharedMaterial=bloom;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.enabled=false;
             }
+            IndexPlaces();
             ResetSession(false);
         }
         public void ResetSession(bool clear){
             Cancel();tension=0;wasDark=false;
             ResetRhythm(clear);
+            ResetPlaces(clear);
             nextProbe=Time.time+6;
             for(int i=0;i<last.Length;i++)last[i]=-999;
             if(clear){Campaign163.DeleteKey(Key);Campaign163.DeleteKey(SecondPage);}
@@ -171,9 +181,10 @@ namespace Colares
                 Shader.SetGlobalVector("_Batel",Vector4.zero);
                 if(spill){spill.cookie=null;spill.type=LightType.Point;spill.range=10;}
             }
+            if(id>=Regional)ReleasePlace();
             if(tracing)tracing.enabled=false;
-            if(id<6||id==26||id==28||id==32||id==33||id==40||id==44)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
-            if(id==9||id==34||id==35||id==41||id==45)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
+            if(id<6||id==26||id==28||id==32||id==33||id==40||id==44||id==48)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
+            if(id==9||id==34||id==35||id==41||id==45||id==47)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
             foreach(var r in sparks)if(r)r.enabled=false;
             if(spill)spill.enabled=false;
             id=-1;hush=noise=retreat=0;visibleNow=false;
@@ -211,6 +222,13 @@ namespace Colares
                 var e=Catalog[n];
                 if(e.place!=place||progress<e.threshold||n==previous||Time.time-last[n]<180)continue;
                 if(Landmark(n)&&(!InReach(n)||(!Menu16.FreeExploration&&(seen&(1<<n))!=0)))continue;
+                if(n>=Regional){
+                    if(Known(n)||!RegionalSite(n,dark))continue;
+                    // A matching address gets one opportunity before the ambient pool.
+                    float fit=Random.value+3.7f+(n==52?.65f:0);
+                    if(fit>best){best=fit;pick=n;}
+                    continue;
+                }
                 if(n>=MysteryStart&&(Known(n)||!CanStage(n,dark)))continue;
                 if(n>=NightStart){
                     if(dark<.8f||!eye)continue;
@@ -241,12 +259,20 @@ namespace Colares
         void Update(){
             if(!story||!evidence||Time.timeScale<=0)return;
             var cam=InteractionFocus120.View();
+            // A voluntary action always wins over an optional impression.
+            bool collecting=Investigation11.LastCollectionFrame>=Time.frameCount-1;
+            if(collecting||VillageDialogue10.ClosedFrame>=Time.frameCount-1)
+                calmUntil=Mathf.Max(calmUntil,Time.time+Random.Range(13f,21f));
+            if(id>=0&&(collecting||Controls159.Tap(Cmd.Tune))){
+                EndEncounter(true);return;
+            }
             if(!cam||movie&&movie.Playing||InteractionFocus120.Blocked(id>=0)||VillageDialogue10.Speaking||
                CinematicAtmosphere133.Visible||story.SignalActive||StoryEvents1211.Active||StoryEvents1211.InField){
                 if(id>=0)EndEncounter(true);
                 return;
             }
             if(id>=0){
+                if(id>=Regional&&!StayHere(cam)){EndEncounter(true);return;}
                 // Leaving the room or walking out of the area breaks the illusion.
                 if(id>=NightStart&&((cam.transform.position-from).sqrMagnitude>32*32||
                     (Catalog[id].place==Area.Home&&weather&&!weather.indoors&&elapsed>.5f))){
@@ -257,12 +283,15 @@ namespace Colares
                     EndEncounter(false);return;
                 }
                 Paint(elapsed/Catalog[id].seconds);
+                if(id>=Regional){ScorePlace(old);return;}
                 if(id>=MysteryStart){PlayMystery(old);return;}
                 for(int beat=0;beat<(id>=NightStart?3:2);beat++)
                     if(old<timing[beat]&&elapsed>=timing[beat])Echo(beat+1);
                 return;
             }
-            if(Time.time<Phenomena12.RestUntil||StoryEvents1211.FieldReading||
+            TrackHouse(cam.transform.position);
+            if(Time.time<calmUntil||Time.time<Phenomena12.RestUntil||StoryEvents1211.FieldReading||
+               movie&&movie.ReviewReady||Controls159.Tap(Cmd.Tune)||
                FoundationPlayer.Reaching||Cinematic15.ClosedFrame==Time.frameCount)return;
             float dark=weather?1-weather.Daylight:0;
             // Crossing the threshold repeatedly during a storm must not erase the
@@ -280,7 +309,17 @@ namespace Colares
             tension=Mathf.MoveTowards(tension,target,Time.deltaTime*(Menu16.FreeExploration?.009f:.024f));
             // Calm stretches still leave room for scripted findings and voluntary field work.
             wait-=Time.deltaTime*(Menu16.FreeExploration?1:Mathf.Lerp(.66f,1.32f,pressure));
-            if(wait>0||Time.time<nextProbe)return;
+            if(Time.time<nextProbe)return;
+            if(wait>0){
+                // Brief opportunities at the pier, altar and receiver should not
+                // require waiting out a whole ambient cycle in the same room.
+                if(Time.time<placeAfter||dark<.38f)return;
+                eye=cam;nextProbe=Time.time+2.3f;
+                int near=Address(weather&&weather.indoors?Area.Home:Locate(cam.transform.position),
+                    Menu16.FreeExploration?16:total,dark);
+                if(near<0||DelayForSilence(pressure))return;
+                Begin(near,cam);return;
+            }
             nextProbe=Time.time+6;
             eye=cam;
             int selected=Choose(weather&&weather.indoors?Area.Home:Locate(cam.transform.position),Menu16.FreeExploration?16:total,dark,rain);
@@ -302,7 +341,8 @@ namespace Colares
                 center.x=Mathf.Min(-72,center.x);
                 center.y=-.18f;
             }
-            if(index>=MysteryStart)PrepareMystery();
+            if(index>=Regional)PreparePlace();
+            else if(index>=MysteryStart)PrepareMystery();
             else if(index>=32){
                 center=from+forward*(id<34?19:id<36?7:id<38?12:2);
                 if(id<34){center.x=Mathf.Min(-73,center.x);center.y=-.15f;}
@@ -431,6 +471,7 @@ namespace Colares
             var cold=new Color(.57f,.91f,1);var amber=new Color(1,.63f,.27f);
             var mint=new Color(.21f,1,.58f);
             float drift=rise*2-1;
+            if(id>=Regional){DrawPlace(u,cold,amber);return;}
             if(id>=MysteryStart){DrawMystery(u,cold,amber,mint);return;}
             if(id>=32){DrawEncounter(u,amp,rise,cold,amber,mint);return;}
             bool visual=true;

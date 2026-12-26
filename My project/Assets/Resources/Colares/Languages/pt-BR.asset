@@ -4768,6 +4768,34 @@ MonoBehaviour:
     m_Localized: "Na casa ao lado do mapa, ligue o r\xE1dio e mude de esta\xE7\xE3o."
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: "O sino bateu atr\xE1s de mim. Na porta, a sombra passou sem abrir as folhas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: Os bichos calaram. A luz atravessou um vulto parado na trilha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: "Contei duas luzes no alto. Na \xE1gua, tr\xEAs. De onde veio a do meio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: "Ouvi o casco por baixo. Uma t\xE1bua de cada vez foi ficando clara."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: "Na casa do norte, a janela mudou de cor quando algu\xE9m passou por ela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: "Voltei \xE0 casa. Ouvi uma panela bater no quarto vazio e o retrato pendeu na parede."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: "O ponteiro ficou no mesmo lugar. O chiado foi de uma ponta do r\xE1dio \xE0 outra."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

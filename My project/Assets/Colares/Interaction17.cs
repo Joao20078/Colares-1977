@@ -12,6 +12,7 @@ public sealed class Interaction17 : MonoBehaviour {
  // The RC17 stations were placed before the houses were raised and rotated.
  // Keep their hierarchy (including save keys) and align the whole unit to its room.
  readonly Keepsakes175.Street households=new();
+ internal Transform RoomPhoto(Vector3 at,out int number)=>households.RoomPhoto(at,out number);
  internal int Portrait(Camera lens)=>households.Portrait(lens);
  void Awake(){
   var homes=GameObject.Find("Village homes");

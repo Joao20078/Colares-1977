@@ -4766,6 +4766,34 @@ MonoBehaviour:
     m_Localized: "Allumez la radio dans la maison pr\xE8s de la carte et changez de station."
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: "La cloche a sonn\xE9 derri\xE8re moi. Une ombre a travers\xE9 les portes closes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: "La for\xEAt s\u2019est tue. La lumi\xE8re a travers\xE9 une silhouette immobile sur le sentier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: "Deux lumi\xE8res en l\u2019air. Trois sur l\u2019eau. D\u2019o\xF9 venait celle du milieu ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: "Une coque a cogn\xE9 en dessous. Les planches se sont \xE9clair\xE9es une \xE0 une."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: "La fen\xEAtre de la maison du nord a chang\xE9 de couleur au passage de quelqu\u2019un."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: "De retour \xE0 la maison, j\u2019ai entendu une casserole dans la pi\xE8ce vide. Le portrait a pench\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: "L\u2019aiguille est rest\xE9e fixe. Le souffle a travers\xE9 le cadran."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

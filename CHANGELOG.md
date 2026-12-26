@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.4 — Dynamic Paranormal Horror
+
+Sete manifestações aproveitam o catálogo do diretor e os slots da RC1.3. O retrato de uma casa visitada pode mudar de posição, o reflexo central do rio aparece no negativo e os eventos de distrito só contam após a revelação. A câmera, a sintonia e o caderno usam os comandos existentes. [Relatório](My%20project/QA/RC14.md).
+
 ## RC1.3 — Engagement, Pacing & Gameplay Variety
 
 Cada capítulo admite uma investigação de campo ou uma fonte documental complementar. Miguel pode confirmar a anotação sem corte no cais, na saída do rio e na capela. Objetivo compacto, mapa contextual, confidências, ecos locais e progressão do clima e da música foram integrados às decisões. O diário registra as fontes em cada slot. [Relatório](My%20project/QA/RC13.md).

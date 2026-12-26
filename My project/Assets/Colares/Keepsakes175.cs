@@ -34,7 +34,19 @@ namespace Colares {
     internal Light bulb;
    }
    readonly List<House> homes=new(13);
-   int stage=-1,slot=-2;
+   int stage=-1,slot=-2,turned;
+   internal Transform RoomPhoto(Vector3 eye,out int number){
+    number=-1;
+    foreach(var h in homes){
+     if(!h.frame)continue;
+     var room=h.frame.parent.parent;
+     var p=room.InverseTransformPoint(eye);
+     if(Mathf.Abs(p.x)>3.65f||Mathf.Abs(p.z)>3.6f||Mathf.Abs(p.y)>4)continue;
+     number=h.number;
+     return h.frame;
+    }
+    return null;
+   }
    internal void Dress(Keepsakes175 stock,Transform room){
     if(!int.TryParse(room.parent.name.Substring(5),out int id)||id<0||id>=absence.Length||!stock.rooms[id])return;
     var root=room.Find("Enxoval da casa");
@@ -56,12 +68,14 @@ namespace Colares {
    }
    internal void Advance(Investigation11 story,Camera eye){
     int count=story&&!Menu16.FreeExploration?story.Pace:0;
-    if(stage==count&&slot==Campaign163.Active)return;
+    int mark=Campaign163.Active<0?0:Campaign163.GetInt(AnomalyDirector.Tilted);
+    if(stage==count&&slot==Campaign163.Active&&turned==mark)return;
+    turned=mark;
     foreach(var h in homes){
      int threshold=absence[h.number];
      bool empty=threshold!=0&&count>=threshold;
      if(!h.frame)continue;
-     h.frame.localRotation=Quaternion.Euler(empty?(h.number%2==0?-11:8):h.number%3-1,0,0);
+     h.frame.localRotation=Quaternion.Euler(mark==h.number+1?-26:empty?(h.number%2==0?-11:8):h.number%3-1,0,0);
      h.cover.SetActive(empty);
      if(h.bulb&&threshold!=0)h.bulb.enabled=!empty;
      if(stage>=0&&slot==Campaign163.Active&&stage<threshold&&empty&&eye&&h.radio&&

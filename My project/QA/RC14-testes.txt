@@ -1,0 +1,141 @@
+Colares — 1977 · RC1.4 · Linhas selecionadas dos logs do Editor
+
+Release185-rc14reg.log
+------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC13 trecho=1 real=20.071 campo=True
+RC168 passagem 1 acervo=1 salvo=1 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=1 destino=6 fotos=0 notas=1 próximoFilme=2
+RC13 controle contínuo 2
+RC13 trecho=2 real=19.971 campo=True
+RC168 passagem 2 acervo=2 salvo=2 filme=3 pendente=False ponto=(-53.15, 0.39, -32.00)
+RC177 disco 2 acervo=2 destino=4 fotos=0 notas=3 próximoFilme=3
+RC13 trecho=3 real=9.306 campo=True
+RC168 passagem 3 acervo=3 salvo=3 filme=4 pendente=False ponto=(-10.87, 0.84, -46.35)
+RC177 disco 3 acervo=3 destino=5 fotos=0 notas=7 próximoFilme=4
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=1
+RC13 controle contínuo 4
+RC13 trecho=4 real=9.429 campo=True
+RC168 passagem 4 acervo=4 salvo=4 filme=5 pendente=False ponto=(0.00, 0.09, 135.00)
+RC177 disco 4 acervo=4 destino=15 fotos=2 notas=15 próximoFilme=5
+RC13 trecho=5 real=10.609 campo=True
+RC168 passagem 5 acervo=5 salvo=5 filme=6 pendente=False ponto=(-17.18, 0.09, 102.25)
+RC177 disco 5 acervo=5 destino=11 fotos=2 notas=31 próximoFilme=6
+RC13 controle contínuo 6
+RC13 trecho=6 real=4.665 campo=True
+RC168 passagem 6 acervo=6 salvo=6 filme=7 pendente=False ponto=(0.00, 0.09, 174.00)
+RC177 disco 6 acervo=6 destino=3 fotos=2 notas=63 próximoFilme=7
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC13 trecho=7 real=9.364 campo=True
+RC168 passagem 7 acervo=7 salvo=7 filme=8 pendente=False ponto=(113.00, 0.11, 0.00)
+RC177 disco 7 acervo=7 destino=14 fotos=2 notas=127 próximoFilme=8
+RC13 trecho=8 real=48.406 campo=True
+RC168 passagem 8 acervo=8 salvo=8 filme=9 pendente=False ponto=(19.97, 0.32, 143.24)
+RC177 disco 8 acervo=8 destino=-1 fotos=2 notas=127 próximoFilme=9
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+Release185-rc14veil.log
+------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC14 referências interiores=RC17 Interactions (Colares.Interaction17) norte=Residencia norte 2 (UnityEngine.Transform) rádios=13 casa=Casa 1 (UnityEngine.Transform)
+RC14 condições de capítulo 56/56
+RC14 primeira visita=1 dentro=True quadro=Porta-retrato de cedro (UnityEngine.Transform) endereço=(11.35, 2.44, -65.05)
+RC14 interrupção antes do sino sem anotação
+RC14 local=46 candidatos=96/96 escuro=1,00 interior=False ponto=(0.00, 1.74, 164.00) casa=-1 retorno=False
+RC159 captura antes-46 1920x1080
+RC159 captura sinal-46 1920x1080
+RC159 captura depois-46 1920x1080
+RC14 sinal=46 duração=15.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.094238 saída=0.072397 retrato=0
+RC14 local=47 candidatos=96/96 escuro=1,00 interior=False ponto=(32.00, 1.83, 0.00) casa=-1 retorno=False
+RC159 captura antes-47 1920x1080
+RC159 captura sinal-47 1920x1080
+RC159 captura depois-47 1920x1080
+RC14 sinal=47 duração=17.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.021928 saída=0.036479 retrato=0
+RC14 local=48 candidatos=96/96 escuro=1,00 interior=False ponto=(-64.00, 2.04, -32.00) casa=-1 retorno=False
+RC159 captura antes-48 1920x1080
+RC159 captura sinal-48 1920x1080
+RC159 captura visor 1920x1080
+RC14 visor=48 ativo=True
+RC159 captura depois-48 1920x1080
+RC14 sinal=48 duração=18.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.023816 saída=0.071322 retrato=0
+RC14 local=49 candidatos=96/96 escuro=0,57 interior=False ponto=(-60.70, 2.04, -31.36) casa=-1 retorno=False
+RC159 captura antes-49 1920x1080
+RC159 captura sinal-49 1920x1080
+RC159 captura depois-49 1920x1080
+RC14 sinal=49 duração=13.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.051759 saída=0.131513 retrato=0
+RC14 local=50 candidatos=96/96 escuro=1,00 interior=False ponto=(-5.90, 1.70, 145.65) casa=-1 retorno=False
+RC159 captura antes-50 1920x1080
+RC159 captura sinal-50 1920x1080
+RC159 captura depois-50 1920x1080
+RC14 sinal=50 duração=16.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.042748 saída=0.063039 retrato=0
+RC14 visita quadro=(14.12, 2.35, -61.88) piso=(13.00, 0.77, -65.00) olho=(13.92, 2.49, -64.05) visível=True
+RC14 local=51 candidatos=96/96 escuro=1,00 interior=True ponto=(13.92, 2.49, -64.05) casa=1 retorno=True
+RC159 captura antes-51 1920x1080
+RC159 captura sinal-51 1920x1080
+RC159 captura depois-51 1920x1080
+RC14 portas deslocadas=1 inclinação=-26,0
+RC14 sinal=51 duração=14.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.059006 saída=0.050544 retrato=2
+RC14 local=52 candidatos=96/96 escuro=1,00 interior=True ponto=(13.14, 2.49, -65.46) casa=1 retorno=True
+RC159 captura antes-52 1920x1080
+RC159 captura sinal-52 1920x1080
+RC159 captura depois-52 1920x1080
+RC14 sinal=52 duração=12.0 anotado=True silêncio=0.85 interferência=0.54 efeito=0.084580 saída=0.262223 retrato=2
+RC14 controles completos=7 página=1FC000 fotos=1 pendente=False
+RC14 disco página=1FC000 foto=1 ângulo=-26,0
+RC14 porta preservada pelo checkpoint
+RC159 captura sinais 1920x1080
+RC159 captura negativo 1920x1080
+RC159 saída 0
+
+Release185-rc14retveil.log
+------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC14 reabertura página=1FC000 retrato=2 foto=1
+RC159 captura retorno-foto 1920x1080
+RC14 livre sinal=26 início=119.40 intervalo=119.40
+RC14 livre sinal=45 início=261.60 intervalo=127.20
+RC14 livre sinal=43 início=495.60 intervalo=211.80
+RC14 livre sinal=37 início=714.60 intervalo=201.90
+RC14 livre total=4 concluídos=4 janela=729.00
+RC159 saída 0
+
+Release185-rc14pulse.log
+------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC14 sorteio local=0 sinal=49 início=74.10 intervalo=74.10
+RC159 captura livre-0 1920x1080
+RC14 fim local=0 duração=13.20 página=20000
+RC14 sorteio local=1 sinal=6 início=258.60 intervalo=171.30
+RC159 captura livre-1 1920x1080
+RC14 fim local=1 duração=8.10 página=20000
+RC14 sorteio local=2 sinal=25 início=444.30 intervalo=177.60
+RC159 captura livre-2 1920x1080
+RC14 fim local=2 duração=12.00 página=20000
+RC14 sorteio local=3 sinal=26 início=598.80 intervalo=142.50
+RC159 captura livre-3 1920x1080
+RC14 fim local=3 duração=15.30 página=20000
+RC14 sorteio local=4 sinal=50 início=679.80 intervalo=65.70
+RC159 captura livre-4 1920x1080
+RC14 fim local=4 duração=15.90 página=60000
+RC14 espontâneos=5 regionais=18 janela=695.70 parede=48.12
+RC159 saída 0

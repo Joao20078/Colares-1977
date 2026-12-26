@@ -4766,6 +4766,34 @@ MonoBehaviour:
     m_Localized: Schalte im Haus bei der Karte das Radio ein und wechsle den Sender.
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: "Die Glocke klang hinter mir. Ein Schatten glitt \xFCber die geschlossene Kapellent\xFCr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: Der Wald verstummte. Das Licht ging durch eine reglose Gestalt auf dem Pfad.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: Zwei Lichter am Himmel. Drei auf dem Wasser. Woher kam das mittlere?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: Unten klopfte ein Bootsrumpf. Eine Planke nach der anderen wurde hell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: Als jemand vorbeiging, wechselte das Fenster im Haus im Norden die Farbe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: Wieder im Haus. Im leeren Zimmer klapperte ein Topf und das Bild kippte zur Seite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: "Der Zeiger blieb stehen. Das Rauschen wanderte \xFCber die Skala."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

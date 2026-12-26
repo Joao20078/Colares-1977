@@ -4766,6 +4766,34 @@ MonoBehaviour:
     m_Localized: En la casa junto al mapa, enciende la radio y cambia de emisora.
     m_Metadata:
       m_Items: []
+  - m_Id: 1188
+    m_Localized: "La campana son\xF3 detr\xE1s de m\xED. Una sombra cruz\xF3 la puerta cerrada de la capilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1189
+    m_Localized: "Callaron los animales. La luz atraves\xF3 una figura inm\xF3vil en el sendero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1190
+    m_Localized: "Dos luces arriba. Tres en el agua. \xBFDe d\xF3nde sali\xF3 la del medio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191
+    m_Localized: "Un casco golpe\xF3 por debajo. Los tablones se iluminaron uno por uno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1192
+    m_Localized: "La ventana de la casa del norte cambi\xF3 de color al pasar alguien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1193
+    m_Localized: "Volv\xED a la casa. Son\xF3 una olla en el cuarto vac\xEDo y se torci\xF3 el retrato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1194
+    m_Localized: "La aguja no se movi\xF3. El siseo recorri\xF3 el dial de lado a lado."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

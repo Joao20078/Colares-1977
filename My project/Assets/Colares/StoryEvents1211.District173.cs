@@ -16,6 +16,12 @@ public sealed partial class StoryEvents1211 {
  MeshRenderer outline;
  Light aperture;
  Transform shutter;
+ // The district sequence and the optional director never run together.
+ internal static void Veil(Vector3 at,float time,float size){
+  if(!field||InField)return;
+  if(size>0)field.Shade(at,time,size);
+  else if(field.outline)field.outline.enabled=false;
+ }
  void Shade(Vector3 at,float time,float size){
   if(!outline){
    if(!PrepareFlock())return;
@@ -88,12 +94,15 @@ public sealed partial class StoryEvents1211 {
   side=Vector3.Cross(Vector3.up,forward);
   encounter=which;startAt=p;clock=0;
   signalAt=p+forward*13-side*5+Vector3.up*2;
-  Campaign163.SetInt(Encounters,seen|1<<which);
+  // Save the district only after its distinctive beat, never on entry.
   Chime(which==0?Cue.Bark:which==1?Cue.Switch:Cue.Copa,signalAt,.49f,.83f);
  }
  void AmbientBeat(Vector3 p){
   float prev=clock;clock+=Time.deltaTime;
   float t=clock;
+  float reveal=encounter==0?2.04f:encounter==1?3.19f:2.65f;
+  if(prev<reveal&&t>=reveal&&GroundDistance(startAt,p)<=25)
+   Campaign163.SetInt(Encounters,Campaign163.GetInt(Encounters)|1<<encounter);
   float length=encounter==0?6.2f:encounter==1?7.2f:5.6f;
   if(t>length||GroundDistance(startAt,p)>25){
    StopField();Phenomena12.Rest(23);restAt=Time.time+Random.Range(46,79);return;
