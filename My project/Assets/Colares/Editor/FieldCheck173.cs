@@ -84,6 +84,22 @@ namespace Colares.EditorTools {
      for(int j=0;j<3&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 6;}
      Assert(Campaign163.GetInt("Colares.Private181")==((2<<i)-1)&&Campaign163.GetInt("Colares.Reader181")==i+1,"Lembrança "+i);
      Debug.Log("RC181 relato "+i+" "+actor.residentName);
+     if(Arg("-thread12")){
+      index=Read<int>(talk,"confidenceIndex");
+      Assert(index>=0,"Pedido de sigilo "+i);
+      for(int j=0;j<16&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 2;}
+      Assert(Read<int>(talk,"choice")==index,"Escolha de sigilo "+i);
+      yield return K.E;yield return 3;
+      Assert(Read<bool>(talk,"confidence"),"Assunto confidencial "+i);
+      // Reveal uses unscaled seconds. A frame count depends on editor throughput.
+      float readUntil=Time.unscaledTime+1.22f;
+      while(Time.unscaledTime<readUntil)yield return 2;
+      Frame("sigilo-"+i);yield return 4;
+      Assert(Campaign163.GetInt("Colares.OffRecord12")==((1<<i)-1),"Não antecipar sigilo");
+      yield return K.E;yield return 5;
+      Assert(Campaign163.GetInt("Colares.OffRecord12")==((2<<i)-1),"Anotar confidência "+i);
+      Debug.Log("RC12 sigilo "+actor.residentName);
+     }
     }
     yield return K.Escape;yield return 9;
     Assert(!VillageDialogue10.Speaking&&visitor.enabled&&motor.enabled,"Retomar "+i);
@@ -131,7 +147,15 @@ namespace Colares.EditorTools {
     bool happened=Read<int>(story,"encounter")==n;
     for(int f=0;f<85&&Read<float>(story,"clock")<(n==2?2.68f:2.83f);f++)yield return 1;
     Debug.Log($"RC173 evento {n} ocorrido={happened} em={visitor.transform.position} silêncio={AnomalyDirector.Hush} memória={Campaign163.GetInt("Colares.Encounters173")}");
-    Frame("distrito-"+n);yield return 6;
+    Frame("distrito-"+n);yield return 3;
+    if(n==1&&Arg("-thread12")){
+     var home=Read<Transform>(story,"shutter");
+     Debug.Log($"RC12 janela {home} luz={Read<Light>(story,"aperture")?.enabled}");
+     if(home){
+      Face(p,home.TransformPoint(1.6f,1.55f,-3.95f));yield return 3;
+      Frame("janela");yield return 3;
+     }
+    }
     for(int i=0;i<60&&Read<int>(story,"encounter")>=0;i++)yield return 1;
     Assert(happened,"Evento regional "+n);
     Time.captureDeltaTime=1f/30;
@@ -152,12 +176,13 @@ namespace Colares.EditorTools {
     Face(at+new Vector3(-2.25f*dir,.12f,.21f),at+Vector3.up*1.36f);
     yield return 7;yield return K.T;yield return 9;Trace("cais");
     Time.captureDeltaTime=1f/18;
-    for(int i=0;i<456&&!Done()&&Task()==1;i++){
-     var distance=Vector3.Distance(bento.transform.position,visitor.transform.position);
-     if(distance>3.1f)KeyPress(K.W);else KeyPress();
-     if(i==20)Frame("acompanhar");
-     yield return 1;
-    }
+    // Wait where the conversation took place. Bento must reach the agreed point alone.
+    var rendezvous=Read<Vector3>(story,"meeting");
+    for(int i=0;i<350&&Task()==1&&Vector3.Distance(rendezvous,bento.transform.position)>1.45f;i++)yield return 1;
+    Assert(Task()==1&&Vector3.Distance(rendezvous,bento.transform.position)<1.6f,"Encontro independente");
+    Frame("acompanhar");yield return 4;
+    Face(rendezvous+Vector3.right*dir*1.86f,bento.transform.position+Vector3.up*1.48f);
+    yield return 9;
     KeyPress();Time.captureDeltaTime=1f/30;yield return 6;
     Debug.Log($"RC173 guia até {bento.transform.position} atividade={bento.RoutineState}");Trace("fim do cais");
     Frame("passos");yield return 5;
@@ -212,6 +237,7 @@ namespace Colares.EditorTools {
      Assert(Campaign163.Photos().Count()==2&&Campaign163.Photos().Count(f=>f.EndsWith("-river.png"))==1,"Só um clarão registrado");
     }
     if(PhotoArchive45.UsingCamera)yield return K.P;
+    Assert(Campaign163.GetInt("Colares.Afterimage12")==1,"Negativo duplo gravado");
     yield return 12;Frame("filme-rio");yield return 5;
     var route=District(1,new(0,.14f,135),new(0,2,150));
     while(route.MoveNext())yield return route.Current;
@@ -230,8 +256,11 @@ namespace Colares.EditorTools {
     if(Arg("-quests179"))Assert(Campaign163.GetInt("Colares.RiverPrint179")==2,"Comparar o clarão com o original");
     yield return K.Escape;yield return 9;
    }else if(id==5){
-    Face(new(0,.15f,174),new(-.54f,5.34f,179.41f));yield return 7;yield return K.T;
-    yield return 73;Trace("eco");Frame("eco");yield return 4;yield return K.T;yield return 10;
+    Face(new(0,.15f,174),new(0,1.54f,179.41f));yield return 7;yield return K.T;
+    yield return 73;Trace("eco");Frame("eco");yield return 4;
+     if(Arg("-thread12")){
+      Face(new(0,.15f,174),new(-.54f,5.34f,179.41f));yield return 5;Frame("sino");yield return 4;
+     }yield return K.T;yield return 10;
    }else if(id==6){
     Face(new(.18f,.1f,196.4f),new(0,1.53f,209));yield return 9;yield return K.T;yield return 42;
     Trace("atalho");Frame("ramal");yield return 6;

@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.2 — Paranormal Narrative Overhaul
+
+A passagem de capítulo aguarda as pistas do trecho e uma decisão de Miguel. Novo registro confidencial de seis moradores, ampliação do rio, ficha de 1969, manifestações na janela e na capela, ajustes na ambiência e legendas com pausa, avanço e velocidade regulável. [Validação](My%20project/QA/RC12.md).
+
 ## RC1.1 — Diálogos e recuperação
 
 Diálogos escritos, lembranças das entrevistas, retomada de checkpoint interrompido e preferência por Direct3D 11 no Windows. [Testes](My%20project/QA/RC11.md).

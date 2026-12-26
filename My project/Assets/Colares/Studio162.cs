@@ -311,7 +311,7 @@ namespace Colares {
     Paint(new(a.x,a.center.y-2,a.width,5),new(.386f,.333f,.25f));
     Paint(new(a.x,a.center.y-2,t*a.width,5),Folio176.Tea);
     Paint(new(a.x+t*a.width-5,a.center.y-9,11,18),cream);
-    string label=unitName!=null?Mathf.RoundToInt(current)+unitName:decimalValue?current.ToString("F2"):Mathf.RoundToInt(current*100)+"%";
+    string label=unitName!=null?(decimalValue?current.ToString("F1"):Mathf.RoundToInt(current).ToString())+unitName:decimalValue?current.ToString("F2"):Mathf.RoundToInt(current*100)+"%";
     Type(new(x+w*.85f,r.y,w*.13f,r.height),label,20,cream,Right);
     Hit(a,i,2);
    }
@@ -365,7 +365,7 @@ namespace Colares {
      break;
     case 4:
      Range(0,M("size"),size,1,1.4f);Toggle(1,"reduce",reduced);
-     Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);Toggle(6,"captions",draft.subtitles);Range(7,M("matte"),draft.subtitleBg);Toggle(8,"goals",draft.goals);break;
+     Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);Toggle(6,"captions",draft.subtitles);Range(7,M("matte"),draft.subtitleBg);Toggle(8,"goals",draft.goals);Range(9,M("reading"),draft.readingSpeed,.5f,1.5f,true,"×");break;
     case 5:Languages(x,top,w,(h-230)/5,false);break;
    }
    float bottom=y+h-52;w=width-2*x;

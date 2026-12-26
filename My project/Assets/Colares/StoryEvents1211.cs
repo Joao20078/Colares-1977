@@ -81,6 +81,8 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
  bool Answer(int count){
   if(Menu16.FreeExploration||count<1||count>=16||(count&1)==0||!main.Has(main.Latest)||!main.Item(main.Latest))return false;
   int chapter=count/2;
+  if(cinematic&&cinematic.NextFilm!=chapter+1)return false;
+  if(main.Latest!=CampaignDirector174.RouteItem(2*chapter)&&main.Latest!=CampaignDirector174.RouteItem(2*chapter+1))return false;
   if((Campaign163.GetInt(AnswerKey)&(1<<chapter))!=0)return false;
   // The memory belongs to this paper. Never replay a delayed reply behind
   // a visitor at the next address, including after loading an old save.
@@ -139,7 +141,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
    case 2: At(2.98f,Cue.Switch,origin,.28f,1.24f);break;
    case 3: At(3.61f,Cue.Shutters,behind+right*6,.41f,.73f);break;
    case 4: At(3.07f,Cue.CanopyReply,origin+Vector3.left*6+Vector3.up*3,.42f,.89f);break;
-   case 5: At(3.89f,Cue.Breath,behind,.27f,.74f);break;
+   case 5: At(3.89f,Cue.Wire,behind,.21f,.62f);break;
    case 6: At(3.61f,Cue.AnsweringSteps,behind-right*3,.42f,.88f);break;
    case 7:
     if(CampaignDirector174.Reply==1)At(3.12f,Cue.Costado,origin,.44f,.82f);
@@ -148,11 +150,13 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   }
   if(!glint||!glint.activeSelf)return;
   Color hue=i==0||i==5?new(1,.53f,.16f):i==3||i==6?new(.38f,.91f,.74f):new(.44f,.68f,1);
-  reflection.SetVector(Trace,new Vector4(i,u,power,AmbientSound130.ReduceFlashes?0:1));
+  // Early impressions could still be the paper curling in a draught.
+  float weight=i==0?.14f:i==1?.31f:i==4?.44f:.78f;
+  reflection.SetVector(Trace,new Vector4(i,u,power*weight,AmbientSound130.ReduceFlashes?0:1));
   reflection.SetColor(Hue,hue);
   var march=Mathf.Lerp(-.53f,.53f,Mathf.SmoothStep(0,1,u));
   returnLight.transform.position=origin+Vector3.up*(.31f+.26f*w)+right*(i==4?-march:march);
-  returnLight.color=hue;returnLight.intensity=power*(i==0?.62f:1.3f);
+  returnLight.color=hue;returnLight.intensity=power*weight*1.14f;
  }
  void Update(){
   if(!main||!player||Time.timeScale<=0)return;

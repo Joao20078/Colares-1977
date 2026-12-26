@@ -212,6 +212,9 @@ namespace Colares
             // A passing glint must not select a new track every time it flickers.
             if (!paused && !main && scene < 0 && AnomalyDirector.Mystery && !speaking && !study)
                 target = AnomalyDirector.MysteryScore ? Track.Suspense : Track.Silence;
+            // A bell in an empty chapel and an answering footstep need room.
+            if (!paused && !main && scene < 0 && !speaking && StoryEvents1211.Stillness > .66f)
+                target = Track.Silence;
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
@@ -237,6 +240,7 @@ namespace Colares
             float attenuation = paused ? 0 : talking ? .78f : important ? .39f : 1;
             if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
+            if (!paused && !talking && !important && film && film.WaitingForCut) attenuation *= .27f;
             if (!paused && film && film.Playing) attenuation *= film.ScoreRoom;
             duck = Mathf.MoveTowards(duck, attenuation, dt * (attenuation < duck ? 2.5f : .47f));
             if (paused && duck <= 0)

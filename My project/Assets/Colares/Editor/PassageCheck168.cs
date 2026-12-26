@@ -123,7 +123,7 @@ namespace Colares.EditorTools {
   static IEnumerator Report168(Menu16 menu){
    Assert(ControlsSession,"Perfil isolado");
    bool baseline=Arg("-prior168"),detour=Arg("-detour168");
-   int[] order={1,11,0,8,5,9,4,3,2,6,10,7,15,12,13,14};
+   int[] order={7,0,1,6,2,4,9,5,8,15,10,11,12,3,13,14};
    int headline=detour?0:1;
    var folder=Path.GetFullPath("QA/SlotTests");
    Directory.CreateDirectory(folder);
@@ -182,7 +182,8 @@ namespace Colares.EditorTools {
     Pose(changedRoute?lastSite+new Vector3(0,-.68f,1.12f):new(19,.39f,144),lastSite);yield return 8;
     Assert(InteractionFocus120.Target()==inv&&inv.Aim(eye)==lastDoc,"Última pista");
     yield return K.E;
-    for(int i=0;i<150&&!film.Playing;i++)yield return 1;
+    yield return 35;yield return K.Enter;
+    for(int i=0;i<220&&!film.Playing;i++)yield return 1;
     Assert(film.ActiveSequence==8&&inv.Total==16,"Retomar até a redação");
     Time.captureDeltaTime=.085f;
     yield return 21;
@@ -210,6 +211,10 @@ namespace Colares.EditorTools {
     Debug.Log($"RC168 última ficha={inv.Latest} próximo={inv.Suggestion()} respostas={Campaign163.GetInt("Colares.Answers168")}");
     Assert(string.IsNullOrEmpty(Read<string>(Object.FindAnyObjectByType<Arrival159>(),"hint")),"Tutorial após créditos");
     if(Arg("-horror173")&&!detour&&!Arg("-before173")){
+     if(Arg("-thread12")&&!detour){
+      Assert(Campaign163.GetInt("Colares.OffRecord12")==63&&Campaign163.GetInt("Colares.Afterimage12")!=0,"Confidências e ampliação na reabertura");
+      Debug.Log("RC12 seis confidências e ampliação preservadas");
+     }
      Debug.Log($"RC173 reabertura descobertas={StoryEvents1211.Recorded} acontecimentos={Campaign163.GetInt("Colares.Encounters173")} fotos={Campaign163.Photos().Count()}");
      Assert(StoryEvents1211.Recorded==255&&Campaign163.GetInt("Colares.Encounters173")==7&&Campaign163.Photos().Any(),"Fotos e notas na reabertura");
     }
@@ -301,7 +306,7 @@ namespace Colares.EditorTools {
     bool shot=false,late=false,desk=false,roll=false,main=false,finalCut=false;
     bool departure=false,returnShot=false,carbon=false,card=false,proof=false;
     bool story181=Arg("-story181");
-    int seen=0;
+    int seen=0;bool paused12=false;
     for(int a=0;a<3600&&film.Playing;a++){
      float t=Read<float>(film,"elapsed");
      if(story181){
@@ -318,6 +323,22 @@ namespace Colares.EditorTools {
        if(!carbon&&beatIndex==26&&Read<float>(film,"localTime")>.29f){carbon=true;Frame("carbono");}
        if(!card&&beatIndex==26&&Read<float>(film,"localTime")>.73f){card=true;Frame("cartela");}
       }
+     }
+     if(index==1&&!paused12&&t>1.4f){
+      paused12=true;yield return K.E;yield return 2;
+      var before=Read<float>(film,"elapsed");
+      Frame("pausa-legenda");yield return 6;
+      Assert(Read<bool>(film,"readingPaused")&&Read<float>(film,"elapsed")==before,"Pausa do plano");
+      if(Arg("-thread12")){
+       for(int lang=0;lang<Lex.Codes.Length;lang++){
+        Lex.Select(lang);yield return 2;Frame("legenda-"+Lex.Codes[lang]);yield return 3;
+       }
+       Lex.Select(0);yield return 2;
+       Assert(Read<float>(film,"elapsed")==before,"Manter a pausa ao trocar idioma");
+      }
+      yield return K.RightArrow;yield return 2;
+      Assert(!Read<bool>(film,"readingPaused")&&Read<int>(film,"beat")==4,"Avançar legenda");
+      Debug.Log("RC12 pausa e avanço OK");
      }
      if(t>1.68f&&!shot){shot=true;Frame(chapters[index]);if(index==8)yield return 4;}
      if(!main&&t>6.9f){
@@ -446,10 +467,20 @@ namespace Colares.EditorTools {
     Debug.Log($"RC174 segmentos no plano XZ entre 16 itens anterior={previous:F1} proposto={proposed:F1}");
     Assert(proposed<previous,"Reduzir deslocamento entre documentos");
    }
+    if(Arg("-thread12")){
+     var ready=typeof(Cinematic15).GetProperty("ReviewReady",Hidden);
+     inv.RestoreMask((1<<0)|(1<<13));
+     Assert(!(bool)ready.GetValue(film)&&inv.Destination()==7,"Pista distante não substitui o bilhete");
+     inv.RestoreMask(0);
+     var timing=typeof(Cinematic15).GetMethod("SecondsFor",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+     float Hold(int n,float speed)=>(float)timing.Invoke(null,new object[]{new string('A',n),false,speed});
+     Assert(Hold(90,1)>Hold(30,1)&&Hold(90,.5f)>Hold(90,1.5f),"Leitura adaptativa");
+     Debug.Log("RC12 desvios e duração adaptativa OK");
+    }
    int mask=0;
    for(int pair=0;pair<8;pair++){
     for(int side=0;side<2;side++){
-     int item=detour?order[2*pair+side]:DirectorRun?inv.Destination():inv.PairMember(pair,side);
+     int item=detour?order[2*pair+side]:inv.Destination();
      if(DirectorRun){
       Assert(item>=0&&!inv.Has(item)&&(detour||item==route174[pair*2+side]),"Rota "+pair+"/"+side);
       Debug.Log($"RC174 destino={inv.Destination()} coleta={item} orientação={Lex.Show(inv.NextStep())}");
@@ -541,6 +572,16 @@ namespace Colares.EditorTools {
      }
      Pose(new Vector3(-3,.14f,center.z),new Vector3(0,1,center.z));motor.enabled=true;
     }
+    yield return 38;
+    Assert(!film.Playing&&Read<float>(film,"settle")==0,"Aguardar decisão "+pair);
+    Frame("anotacao-"+(pair+1));yield return 4;
+    yield return K.Enter;
+    if(pair==4&&Arg("-thread12")){
+     yield return K.Tab;yield return 7;
+     var diary=Object.FindAnyObjectByType<Notebook107>();
+     diary.SendMessage("Section",2);yield return 16;Frame("ficha-1969");yield return 5;
+     yield return K.Escape;yield return 8;
+    }
     if(Arg("-story181")&&pair==1){
      for(int i=0;i<170&&Read<float>(film,"settle")<.85f&&!film.Playing;i++)yield return 1;
      Assert(!film.Playing&&Read<float>(film,"settle")>=.85f,"Pausa antes do corte");
@@ -562,8 +603,10 @@ namespace Colares.EditorTools {
       Debug.Log("RC181 reabertura com quatro pistas antes do terceiro filme");
      }
     }
+    if(Arg("-story181")&&pair==1){yield return 12;yield return K.Enter;}
     bool fade181=false;
     for(int n=0;n<500&&!film.Playing;n++){
+     if(n>0&&n%45==0&&Read<float>(film,"settle")==0)yield return K.Enter;
      if(Arg("-story181")&&!fade181&&Read<float>(film,"settle")>1.5f){
       fade181=true;
       if(pair==2)Frame("espera");

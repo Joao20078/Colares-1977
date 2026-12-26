@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.2 — Paranormal Narrative Overhaul
+
+Reproduzir a falha de captura externa em condições controladas no Windows. Revisar o ângulo da última folha na cabana e a conversa com Celina. Testar a outra edição do final, o controle físico e uma sessão longa com lanterna. [Detalhes da RC1.2](My%20project/QA/RC12.md).
+
 ## RC1.1 — Diálogos e recuperação
 
 Repetir o atalho físico relatado no trecho exato da campanha, alternando modo exclusivo e sem bordas. Comparar D3D11 e D3D12 em captura, perda de foco e retorno. Revisar a visada da pista 13 e as novas falas com leitores nativos.

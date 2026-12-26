@@ -290,7 +290,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(leading&&!speaking&&!signal){
    // Let Bento choose his way along the pier with the ordinary avoidance and footing tests.
    var goal=StoryEvents1211.PierGoal;
-   if(distance>6||Vector3.ProjectOnPlane(goal-transform.position,Vector3.up).sqrMagnitude<.16f){
+   if(Vector3.ProjectOnPlane(goal-transform.position,Vector3.up).sqrMagnitude<.16f){
     RoutineState="Esperando Miguel";Pose(0);return;
    }
    rain=returning=noticing=near=false;busy=true;wait=0;

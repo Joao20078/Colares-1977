@@ -61,6 +61,12 @@ public sealed class HouseDoor91:MonoBehaviour {
   return count==overlaps.Length;
  }
 
+ // The same arc and collision checks as a manual opening. No forced teleport,
+ // no change to an already open door or one in the player's path.
+ internal bool Drift(){
+  if(!isActiveAndEnabled||!panel||open||amount>.001f||ClearArc()<.92f)return false;
+  open=true;Campaign163.Request();return true;
+ }
  void Update(){
   if(Time.timeScale<=0)return;
 
@@ -71,7 +77,9 @@ public sealed class HouseDoor91:MonoBehaviour {
 #endif
    open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
-   AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,.247f,true,(open?.84f:.96f)+.064f*Mathf.Sin(transform.position.z));
+   float grain=Mathf.Sin(transform.position.z*.62f+transform.position.x*1.32f);
+   AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Efeitos,transform.position,
+    open?.225f:.192f,true,(open?.84f:.96f)+.108f*grain);
   }
   float target=open?1f:0f;
   if(amount==target)return;

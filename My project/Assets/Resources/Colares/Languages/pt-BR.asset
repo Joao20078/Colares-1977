@@ -3893,7 +3893,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 969
-    m_Localized: Ir com Seu Bento
+    m_Localized: Combinar um encontro no cais
     m_Metadata:
       m_Items: []
   - m_Id: 970
@@ -3913,11 +3913,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 974
-    m_Localized: Olhe para a origem do som
+    m_Localized: Escute
     m_Metadata:
       m_Items: []
   - m_Id: 975
-    m_Localized: Acompanhe Seu Bento pelo cais
+    m_Localized: Encontre Bento na ponta do trapiche
     m_Metadata:
       m_Items: []
   - m_Id: 976
@@ -4590,6 +4590,130 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1143
     m_Localized: "Desta vez deixei a pasta em casa. Pode conferir a agulha \xE0 vontade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1144
+    m_Localized: Velocidade de leitura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1145
+    m_Localized: Pausar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1146
+    m_Localized: Retomar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1147
+    m_Localized: Anotar e seguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148
+    m_Localized: "Dois endere\xE7os na mesma folha. Por que o barqueiro dobrou o papel entre os dois?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1149
+    m_Localized: "Discordam at\xE9 da margem. Mas os dois ouviram o motor parar antes do clar\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1150
+    m_Localized: "A curva no mapa fica longe do r\xE1dio. Quem marcou ali a hora em que a m\xFAsica parou?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1151
+    m_Localized: "A venda fica de frente pro nascente. No verso da foto, a l\xE1pis, est\xE1 escrito \u201Cpoente\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1152
+    m_Localized: "Na ficha antiga, a mesma letra. A data \xE9 da consulta. A fam\xEDlia j\xE1 ouvia passos fazia meses."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1153
+    m_Localized: "Da porta da capela n\xE3o se v\xEA o rio. No desenho, a canoa passa entre os bancos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154
+    m_Localized: "O risco que tomei por trilha \xE9 o igarap\xE9. Na outra folha, algu\xE9m desenhou a volta a p\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1155
+    m_Localized: "A \xFAltima folha n\xE3o tem hora nem assinatura. Vou guardar o nome e separar o que vi do que me contaram."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156
+    m_Localized: Encontre Bento na entrada do trapiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1157
+    m_Localized: Aguarde Bento aqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1158
+    m_Localized: "O remo s\xF3 aparece na minha c\xF3pia. Defeito do filme ou outra canoa?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1159
+    m_Localized: "Bento falou da rede. Na foto, s\xF3 um remo erguido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160
+    m_Localized: "No visor, s\xF3 vi o reflexo. De onde veio esse remo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1161
+    m_Localized: O que eu deixo fora do jornal?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1162
+    m_Localized: O nome do meu neto. Ele soltou a rede pra me acudir. Agora tem vergonha de pedir trabalho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163
+    m_Localized: "A janela da minha filha. Se disser a cor da cortina, amanh\xE3 tem curioso na porta dela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164
+    m_Localized: "Eu disse que o rel\xF3gio atrasou. Foi palpite. Acertei os ponteiros pelo r\xE1dio que eu mesmo estava consertando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1165
+    m_Localized: "N\xE3o escreva que a capela fechou por medo. Dei a chave \xE0 Celina pra ela fazer caf\xE9 pra quem passou a noite l\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166
+    m_Localized: "O caminho que meu irm\xE3o faz. Ele ainda leva farinha por ali. Quero que volte pra casa sem ningu\xE9m seguindo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1167
+    m_Localized: "A idade da menina. S\xF3 tem uma naquela turma. Deixe a data da consulta, que eu respondo por ela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168
+    m_Localized: "S\xF3 no meu caderno. Dei minha palavra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1169
+    m_Localized: "Posto \xB7 c\xF3pia fict\xEDcia, junho de 1969\n\u201CA fam\xEDlia ouve algu\xE9m caminhar h\xE1 meses. O pai fez um risco no vidro do rel\xF3gio. O ponteiro passou do risco duas vezes antes da \xFAltima batida.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1170
+    m_Localized: Na dobra do bilhete, dois destinos na letra do barqueiro. Um de cada lado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1171
+    m_Localized: "Na curva do rio, a l\xE1pis \xB7 \u201C18h12. A m\xFAsica parou.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172
+    m_Localized: "No verso, sob a marca da venda \xB7 \u201CPoente\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173
+    m_Localized: Um desenho no canto. Dois bancos da capela e a proa de uma canoa entre eles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174
+    m_Localized: "A tinta azul acompanha o igarap\xE9. A volta, a p\xE9, est\xE1 em carv\xE3o."
     m_Metadata:
       m_Items: []
   references:

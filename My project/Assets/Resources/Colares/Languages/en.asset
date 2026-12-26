@@ -3893,7 +3893,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 969
-    m_Localized: Walk with Seu Bento
+    m_Localized: Arrange a meeting on the pier
     m_Metadata:
       m_Items: []
   - m_Id: 970
@@ -3913,11 +3913,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 974
-    m_Localized: Face the source of the sound
+    m_Localized: Listen
     m_Metadata:
       m_Items: []
   - m_Id: 975
-    m_Localized: Follow Seu Bento along the pier
+    m_Localized: Meet Bento at the end of the pier
     m_Metadata:
       m_Items: []
   - m_Id: 976
@@ -4590,6 +4590,130 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1143
     m_Localized: Left my case at home this time. Check the needle all you like.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1144
+    m_Localized: Reading speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1145
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1146
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1147
+    m_Localized: Note and continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148
+    m_Localized: Two addresses on one sheet. Why did the boatman fold it between them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1149
+    m_Localized: They disagree even on the bank. Both heard the engine stop before the flash.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1150
+    m_Localized: The bend on the map is far from the radio. Who marked the time the music stopped there?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1151
+    m_Localized: "The shop faces east. On the back of the photo someone pencilled \u201Cwest\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1152
+    m_Localized: Same handwriting on the old card. The date is the visit. The family had heard steps for months.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1153
+    m_Localized: "You can\u2019t see the river from the chapel door. In the sketch the canoe passes between the pews."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154
+    m_Localized: The line I took for a trail is the creek. Someone drew the walk back on the other page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1155
+    m_Localized: "No time or signature on the last page. I\u2019ll protect the name and separate what I saw from what I was told."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156
+    m_Localized: Meet Bento at the entrance to the pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1157
+    m_Localized: Wait here for Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1158
+    m_Localized: The paddle only shows on my print. Bad film or another canoe?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1159
+    m_Localized: Bento mentioned the net. In the print, just a raised paddle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160
+    m_Localized: All I saw in the finder was the reflection. Where did that paddle come from?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1161
+    m_Localized: What should I leave out of the paper?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1162
+    m_Localized: "My grandson\u2019s name. He let the net go to help me. Now he\u2019s ashamed to ask for work."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163
+    m_Localized: "My daughter\u2019s window. Mention the curtain colour and she\u2019ll have people on her doorstep tomorrow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164
+    m_Localized: I said the clock ran slow. Just a guess. I set it by the very radio I was fixing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1165
+    m_Localized: "Don\u2019t say fear closed the chapel. I lent Celina the key so she could make coffee for those who stayed the night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166
+    m_Localized: "My brother\u2019s route. He still carries cassava flour that way. I want him to get home without being followed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1167
+    m_Localized: "The girl\u2019s age. She\u2019s the only one that age in the class. Keep the date of the visit. I can vouch for that."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168
+    m_Localized: For my notebook only. I gave my word.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1169
+    m_Localized: "Clinic \xB7 fictional copy, June 1969\n\u201CThe family has heard someone walking for months. The father marked the clock glass. The hand passed the mark twice before the last knock.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1170
+    m_Localized: "At the fold, two addresses in the boatman\u2019s hand. One on either side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1171
+    m_Localized: "Pencilled by the bend \xB7 \u201C6:12 pm. Music stopped.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172
+    m_Localized: "On the back, under the shop stamp \xB7 \u201CWest\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173
+    m_Localized: "A sketch in the corner. Two chapel pews, a canoe\u2019s bow between them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174
+    m_Localized: Blue ink follows the creek. The way back on foot is marked in charcoal.
     m_Metadata:
       m_Items: []
   references:

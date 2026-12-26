@@ -3893,7 +3893,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 969
-    m_Localized: Segui Seu Bento
+    m_Localized: Fissa un incontro al molo
     m_Metadata:
       m_Items: []
   - m_Id: 970
@@ -3913,11 +3913,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 974
-    m_Localized: Guarda verso il suono
+    m_Localized: Ascolta
     m_Metadata:
       m_Items: []
   - m_Id: 975
-    m_Localized: Segui Seu Bento lungo il molo
+    m_Localized: Incontra Bento in fondo al molo
     m_Metadata:
       m_Items: []
   - m_Id: 976
@@ -4590,6 +4590,130 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1143
     m_Localized: "Stavolta ho lasciato la cartella a casa. Controlli pure l\u2019ago."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1144
+    m_Localized: "Velocit\xE0 di lettura"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1145
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1146
+    m_Localized: Riprendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1147
+    m_Localized: Annota e prosegui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148
+    m_Localized: "Due indirizzi sullo stesso foglio. Perch\xE9 il barcaiolo l\u2019ha piegato proprio fra i due?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1149
+    m_Localized: Neanche la riva coincide. Entrambi hanno sentito il motore fermarsi prima del bagliore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1150
+    m_Localized: "La curva sulla mappa \xE8 lontana dalla radio. Chi ci ha segnato l\u2019ora in cui la musica si \xE8 interrotta?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1151
+    m_Localized: "La bottega guarda a est. Sul retro della foto, a matita, c\u2019\xE8 scritto \xABovest\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1152
+    m_Localized: "Stessa grafia sulla vecchia scheda. La data \xE8 della visita. La famiglia sentiva passi da mesi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1153
+    m_Localized: Dalla porta della cappella non si vede il fiume. Nel disegno la canoa passa tra i banchi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154
+    m_Localized: "La linea che credevo un sentiero \xE8 il torrente. Sull\u2019altro foglio qualcuno ha tracciato il ritorno a piedi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1155
+    m_Localized: "N\xE9 ora n\xE9 firma sull\u2019ultimo foglio. Tacer\xF2 il nome e distinguer\xF2 ci\xF2 che ho visto da ci\xF2 che mi hanno raccontato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156
+    m_Localized: "Incontra Bento all\u2019inizio del molo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1157
+    m_Localized: Aspetta Bento qui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1158
+    m_Localized: "La pagaia si vede solo sulla mia stampa. Difetto della pellicola o un\u2019altra canoa?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1159
+    m_Localized: Bento parlava della rete. Nella foto solo una pagaia alzata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160
+    m_Localized: Nel mirino vedevo solo il riflesso. Da dove spunta la pagaia?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1161
+    m_Localized: "Cosa lascio fuori dall\u2019articolo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1162
+    m_Localized: Il nome di mio nipote. Ha mollato la rete per aiutarmi. Adesso si vergogna di chiedere lavoro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163
+    m_Localized: "La finestra di mia figlia. Scriva il colore della tenda e domani avr\xE0 i curiosi alla porta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164
+    m_Localized: "Ho detto che l\u2019orologio ritardava. Tiravo a indovinare. L\u2019ho regolato sulla radio che stavo riparando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1165
+    m_Localized: "Non scriva che abbiamo chiuso la cappella per paura. Ho dato la chiave a Celina per fare il caff\xE8 a chi ha dormito l\xEC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166
+    m_Localized: La strada di mio fratello. Ci porta ancora la farina di manioca. Voglio che torni a casa senza essere seguito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1167
+    m_Localized: "L\u2019et\xE0 della bambina. \xC8 l\u2019unica di quell\u2019et\xE0 in classe. Lasci la data della visita. Di quella rispondo io."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168
+    m_Localized: Solo nel mio taccuino. Ho dato la mia parola.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1169
+    m_Localized: "Ambulatorio \xB7 copia di fantasia, giugno 1969\n\xABLa famiglia sente passi da mesi. Il padre ha inciso il vetro dell\u2019orologio. La lancetta ha superato il segno due volte prima dell\u2019ultimo colpo.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1170
+    m_Localized: Sulla piega, due indirizzi scritti dal barcaiolo. Uno per lato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1171
+    m_Localized: "A matita sull\u2019ansa \xB7 \xAB18:12. La musica \xE8 cessata\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172
+    m_Localized: "Sul retro, sotto il timbro della bottega \xB7 \xABPonente\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173
+    m_Localized: "Nell\u2019angolo, uno schizzo. Due panche della cappella e in mezzo la prua di una canoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174
+    m_Localized: "L\u2019inchiostro blu segue il ruscello. Il ritorno a piedi \xE8 a carboncino."
     m_Metadata:
       m_Items: []
   references:

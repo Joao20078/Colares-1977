@@ -24,6 +24,16 @@ namespace Colares
             return Mathf.Abs(p.x - middle.x) < 7.3f && Mathf.Abs(p.z - middle.z) < 5.2f;
         }
 
+        // Prove the actual threads in route order. A find made early still
+        // belongs to its own thread, including when resuming an older slot.
+        public static int RouteItem(int step) => route[step];
+        internal static bool ReadyToWrite(int chapter, Investigation11 book)
+        {
+            if (!book || chapter < 1 || chapter > 8 || book.Total < 2*chapter) return false;
+            for (int i=0;i<2*chapter;i++) if (!book.Has(route[i])) return false;
+            return true;
+        }
+        internal static string Note(int chapter) => Lex.Key("Thread."+chapter);
         internal static int Destination(Investigation11 book)
         {
             if (book.Length != route.Length || Menu16.FreeExploration) return book.Suggestion();

@@ -383,7 +383,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  }
  void Soundscape(float dt,bool signal){
   FollowSignal(dt);
-  if(signal||AnomalyDirector.Active||VillageDialogue10.Speaking||indoor||cinema&&cinema.Playing)
+  if(signal||StoryEvents1211.InField||AnomalyDirector.Active||VillageDialogue10.Speaking||indoor||cinema&&cinema.Playing)
    queuedAnswer=false;
   else if(Time.timeScale>0&&Phenomena12.Wildlife>.6f)Wildlife();
   if(Time.unscaledTime>nextOcclusion){
@@ -401,7 +401,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   room.maxDistance=2.65f;
   // Move the listener through the reverb zone's falloff while crossing a doorway.
   if(room.enabled)room.transform.position=listener.position+Vector3.up*(2.65f*(1-roomBlend));
-  if(menu||signal||AnomalyDirector.Active||VillageDialogue10.Speaking||cinema&&cinema.Playing&&cinema.ActiveSequence!=9)return;
+  if(menu||signal||StoryEvents1211.InField||AnomalyDirector.Active||VillageDialogue10.Speaking||cinema&&cinema.Playing&&cinema.ActiveSequence!=9)return;
   if(!cinema||!cinema.Playing)HouseholdSounds();
   delay-=dt;
   if(delay>0)return;
@@ -422,7 +422,22 @@ public sealed class AmbientSound130 : MonoBehaviour {
    Play(serial%2==0?Cue.Drip:Cue.Creak,Bus.Ambiente,new Vector3(238+side*1.8f,1.3f,36.8f),.32f,true);
    return;
   }
-  if(indoor){Play(serial%3==0?Cue.Wick:serial%2==0?Cue.Creak:Cue.Pot,Bus.Ambiente,p+Vector3.right*side*2,.19f,true);return;}
+  if(indoor){
+   bool chapel=p.z>178&&p.z<191&&Mathf.Abs(p.x)<5;
+   bool clinic=p.z>109&&p.z<124&&p.x< -5&&p.x> -21;
+   bool store=p.z>109&&p.z<124&&p.x>5&&p.x<21;
+   bool desk=p.z> -72&&p.z< -59&&p.x< -6&&p.x> -18;
+   // Keep the chapel wire, knocks and radio tuning exclusive to the investigation.
+   // Different physical materials, with the source on a sill or high in the rafters.
+   Cue tone=chapel?(serial%2==0?Cue.Creak:Cue.Wick):
+    clinic?(serial%2==0?Cue.Drip:Cue.Paper):
+    store?(serial%2==0?Cue.Ralador:Cue.Pot):
+    desk&&serial%3==0?Cue.Paper:serial%3==0?Cue.Wick:serial%2==0?Cue.Creak:Cue.Pot;
+   Vector3 here=p+new Vector3(1.78f*side,chapel?2.1f:-.53f,1.2f);
+   Play(tone,Bus.Ambiente,here,chapel?.142f:.18f,true,.89f+(serial%5)*.045f);
+   if(chapel)delay+=5.6f;
+   return;
+  }
   if(p.z>=94&&p.z<193&&Mathf.Abs(p.x)<53){
    bool night=weather&&weather.Evening;
    bool wet=weather&&weather.intensity>.44f;

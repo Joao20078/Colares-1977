@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.2 — Paranormal Narrative Overhaul
+
+RC1.2 em validação no Editor, sem novo executável. A campanha automatizada chegou aos créditos e reabriu o epílogo com 16 evidências, duas fotos e seis confidências. [Relatório](My%20project/QA/RC12.md) · [Capturas](My%20project/QA/RC12.html).
+
 ## RC1.1 — Diálogos e recuperação
 
 RC1.1 em validação no Editor, sem novo executável. [Relatório e evidências](My%20project/QA/RC11.md).

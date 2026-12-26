@@ -144,7 +144,17 @@ namespace Colares {
       sound=k==0?Cue.Grass:Cue.Leaves;break;
      case 42:
       p=from+(k==1?forward:-forward)*1.7f+side*(1-k);
-      sound=k==0?Cue.Wick:k==1?Cue.Shutters:Cue.Creak;break;
+      sound=k==0?Cue.Wick:k==1?Cue.Shutters:Cue.Creak;
+      if(k==2&&Campaign163.Active>=0&&!Menu16.FreeExploration&&Campaign163.GetInt("Colares.Drift12")==0){
+       foreach(var door in UnityEngine.Object.FindObjectsByType<HouseDoor91>()){
+        Vector3 offset=door.transform.position-from;
+        if(offset.sqrMagnitude<9||offset.sqrMagnitude>39||Vector3.Dot(offset,forward)>-.4f)continue;
+        if(!door.Drift())continue;
+        p=door.transform.position;
+        Campaign163.SetInt("Colares.Drift12",1);break;
+       }
+      }
+      break;
      case 43:
       if(k==2){sound=Cue.Bell;p=from-Vector3.up*1.3f;}
       break;

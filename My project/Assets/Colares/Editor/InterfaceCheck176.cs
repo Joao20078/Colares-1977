@@ -62,7 +62,7 @@ namespace Colares.EditorTools {
     new[]{"mix0","mix1","mix2","mix3","mix4","mix5","mix6","soft"},
     new[]{"sensitivity","motion","","padSpeed","invertPad","draft.invert"},
     new[]{"free","scale","hints","lesson","lesson","assist"},
-    new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals"}
+    new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals","draft.readingSpeed"}
    };
    if(Arg("-stability184"))Display184(menu);
    int count=0;

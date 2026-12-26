@@ -10,6 +10,67 @@ public sealed partial class StoryEvents1211 {
  MeshRenderer flock;
  readonly Vector3[] birds=new Vector3[9*7];
  Vector3 forward,side;
+ // Reuse the unlit flock material. A closed, uneven contour seen edge-on
+ // can read as three lengths of wet cloth or a coat hanging in an opening.
+ Mesh outlineMesh;
+ MeshRenderer outline;
+ Light aperture;
+ Transform shutter;
+ void Shade(Vector3 at,float time,float size){
+  if(!outline){
+   if(!PrepareFlock())return;
+   var o=new GameObject("Pano no vão");
+   o.transform.SetParent(transform,false);
+   outline=o.AddComponent<MeshRenderer>();
+   outline.sharedMaterial=feathers;
+   outline.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+   outline.receiveShadows=false;
+   var v=new System.Collections.Generic.List<Vector3>();
+   var tri=new System.Collections.Generic.List<int>();
+   void Band(float y,float x,float width,float depth){
+    int first=v.Count;
+    for(int n=0;n<8;n++){
+     float a=n*Mathf.PI*.25f;
+     v.Add(new Vector3(x+width*Mathf.Sin(a),y+(y==0?.092f*(n%3):0),depth*Mathf.Cos(a)));
+     if(first==0)continue;
+     int j=first+n,k=first+(n+1)%8;
+     tri.Add(j-8);tri.Add(k-8);tri.Add(j);tri.Add(k);tri.Add(j);tri.Add(k-8);
+    }
+   }
+   Band(0,0,.27f,.15f);Band(.46f,.018f,.16f,.112f);Band(.9f,-.03f,.208f,.108f);
+   Band(1.24f,-.02f,.237f,.126f);Band(1.36f,-.036f,.078f,.08f);
+   Band(1.5f,-.067f,.112f,.116f);Band(1.618f,-.087f,.095f,.101f);Band(1.668f,-.091f,0,0);
+   outlineMesh=new Mesh{name="Contorno dobrado"};
+   outlineMesh.SetVertices(v);outlineMesh.SetTriangles(tri,0);outlineMesh.RecalculateBounds();
+   o.AddComponent<MeshFilter>().sharedMesh=outlineMesh;
+  }
+  outline.enabled=true;
+  outline.transform.SetPositionAndRotation(at,Quaternion.Euler(0,21*Mathf.Sin(time*1.61f),2.8f*Mathf.Sin(time*2)));
+  outline.transform.localScale=Vector3.one*size;
+ }
+ void FindShutter(Vector3 p){
+  shutter=null;
+  var street=GameObject.Find("RC18 World Expansion");
+  if(!street)return;
+  float best=26*26;
+  foreach(Transform home in street.transform){
+   if(!home.name.StartsWith("Residencia norte ")||!home.Find("Floor"))continue;
+   Vector3 face=home.TransformPoint(new Vector3(1.66f,1.55f,-3.98f));
+   float distance=(face-p).sqrMagnitude;
+   if(distance<25||distance>=best||Vector3.Dot(p-face,home.forward)>0)continue;
+   bool occupied=false;
+   foreach(var person in VillageResident10.ActiveResidents)
+    if(person&&(person.transform.position-home.position).sqrMagnitude<28){occupied=true;break;}
+   if(occupied)continue;
+   best=distance;shutter=home;
+  }
+  if(shutter&&!aperture){
+   var fixture=new GameObject("Luz sem morador");
+   fixture.transform.SetParent(transform,false);
+   aperture=fixture.AddComponent<Light>();aperture.enabled=false;
+   aperture.shadows=LightShadows.None;aperture.range=3.8f;aperture.color=new Color(1,.58f,.24f);
+  }
+ }
  void ConsiderBeat(int count,Vector3 p){
   checkAt=Time.time+1.1f;
   if(sky&&sky.indoors||count>=16)return;
@@ -23,6 +84,7 @@ public sealed partial class StoryEvents1211 {
   forward=Vector3.ProjectOnPlane(lens.transform.forward,Vector3.up).normalized;
   if(forward.sqrMagnitude<.8f)return;
   if(which!=1&&!PrepareFlock())return;
+  if(which==1)FindShutter(p);
   side=Vector3.Cross(Vector3.up,forward);
   encounter=which;startAt=p;clock=0;
   signalAt=p+forward*13-side*5+Vector3.up*2;
@@ -39,6 +101,15 @@ public sealed partial class StoryEvents1211 {
   quiet=Mathf.SmoothStep(0,.94f,t/1.38f)*Mathf.SmoothStep(0,1,(length-t)/1.67f);
   if(encounter==1){
    staticLevel=.82f*quiet;
+   if(shutter&&aperture){
+    float glow=Mathf.SmoothStep(0,1,(t-.62f)*1.33f)*Mathf.SmoothStep(0,1,(5.6f-t)*.97f);
+    aperture.transform.position=shutter.TransformPoint(new Vector3(1.66f,1.81f,-3.86f));
+    aperture.enabled=glow>.01f;
+    aperture.intensity=glow*(AmbientSound130.ReduceFlashes?1.2f:3.75f);
+    if(t>1.65f&&t<4.76f)
+     Shade(shutter.TransformPoint(new Vector3(1.86f-.64f*Mathf.SmoothStep(0,1,(t-1.65f)/3.11f),.32f,-4.06f)),t,1.04f);
+    else if(outline)outline.enabled=false;
+   }
    if(prev<1.46f&&t>=1.46f)Chime(Cue.Veneziana,startAt+side*8+forward*5,.51f,1.13f);
    if(prev<3.18f&&t>=3.18f)Chime(Cue.Shutters,startAt-side*9,.43f,.86f);
    if(prev<5.46f&&t>=5.46f)Chime(Cue.Wick,startAt+side*5,.36f,.89f);
@@ -57,7 +128,13 @@ public sealed partial class StoryEvents1211 {
    float halo=Mathf.SmoothStep(0,1,(u-.17f)*6)*Mathf.SmoothStep(0,1,(.83f-u)*4);
    lights.ReelLight(signalAt+forward*1.92f-side*.43f+Vector3.up*.17f,halo*.94f,true,false);
   }
-  Flight(signalAt,u,t,day);
+  if(day)Flight(signalAt,u,t,true);
+  else if(u<.83f){
+   var feet=signalAt;
+   feet.y=startAt.y;
+   if(Physics.Raycast(feet+Vector3.up*1.5f,Vector3.down,out var soil,3,~0,QueryTriggerInteraction.Ignore))feet.y=soil.point.y;
+   Shade(feet,t,1.18f);
+  }else if(outline)outline.enabled=false;
  }
  bool PrepareFlock(){
   if(flock)return true;

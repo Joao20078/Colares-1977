@@ -238,6 +238,13 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    prompts.Add(CampaignDirector174.Topic(residentId,book));
    if(CampaignDirector174.Returned(residentId))visitedTopics|=1<<favourIndex;
   }
+  confidenceIndex=-1;
+  if(residentId>=0&&residentId<6&&book&&book.StoryChapter>=OpensAt[residentId]&&
+     Campaign163.Active>=0&&!Menu16.FreeExploration&&!Narrative121.Filed){
+   confidenceIndex=prompts.Count;
+   prompts.Add(Lex.Key("Thread.ask"));
+   if(InConfidence(residentId))visitedTopics|=1<<confidenceIndex;
+  }
   if(residentId>=0&&residentId<trade.Length)prompts.Add(trade[residentId].ask);
   prompts.Add(Lex.Key("VillageDialogue.107"));
   prompts.Add(Lex.Key("VillageDialogue.108"));
@@ -257,6 +264,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   pendingTopic=index<3?1<<index:0;
   choosing=false;
   secondTopic=index!=0;recordMargin=extraQuestion&&index==3;
+  confidence=index==confidenceIndex;
+  if(confidence){
+   lines=new[]{Lex.Key("Thread.trust"+residentId)};page=0;return;
+  }
   recordProof=index==proofIndex;
   if(recordProof){
    lines=new[]{Narrative121.Correction(residentId)};page=0;return;
@@ -285,7 +296,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   lines=secondTopic?new[]{recordMargin?Objectives1201.Margins[residentId].answer:index==1?followupAnswer:contextAnswer}:mainLines;
   page=secondTopic?0:1;
  }
- int pendingTopic,callbackId;
+ int pendingTopic,callbackId,confidenceIndex=-1;
+ bool confidence;
+ internal const string PrivateKey="Colares.OffRecord12";
+ static readonly int[] OpensAt={2,2,3,6,7,5};
+ internal static bool InConfidence(int id)=>id>=0&&id<6&&(Campaign163.GetInt(PrivateKey)&(1<<id))!=0;
  // Follow up once, after the second question was actually answered.
  // A more urgent greeting (a witness, an anomaly, publication) always wins.
  string FollowUp(string line){
@@ -321,7 +336,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   StartLine();
  instance=this;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
  heard=null;showing=trying=recordTide=recordProof=recordFavour=recordPrivate=false;
- callbackId=-1;pendingTopic=0;page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
+ callbackId=-1; confidence=false;pendingTopic=0;page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
  followup=Lex.Key("VillageDialogue.110");followupAnswer=Lex.Key("VillageDialogue.111");
  var inv=FindFirstObjectByType<Investigation11>();var extra=FindFirstObjectByType<StoryExpansion19>();int progress=(inv?inv.collected:0)+(extra?extra.progress:0);string key="Colares.Dialogue1212."+n.residentName;returningVisit=Campaign163.GetInt(key,0)>0;visitedTopics=Campaign163.GetInt("Topics."+residentId,0)&7;
@@ -462,6 +477,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(!secondTopic&&page==1&&Speaking){
    Objectives1201.Record(Speaking.residentName);
    Campaign163.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
+  }
+  if(confidence&&Speaking&&page==lines.Length-1){
+   Campaign163.SetInt(PrivateKey,Campaign163.GetInt(PrivateKey)|(1<<residentId));
+   confidence=false;
   }
   if(recordPrivate&&Speaking){
    CampaignDirector174.Listen(residentId,book);

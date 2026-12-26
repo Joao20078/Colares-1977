@@ -1,0 +1,173 @@
+Release185-rc12slots.log
+
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC185 diretórios de teste, novo, legado com backup e prioridade do perfil atual OK
+RC163 legado OK máscaras e contadores
+RC163 gravação 1 máscara=0000 cursor=1 objetos=105
+RC163 gravação 2 máscara=0081 cursor=2 objetos=105
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=105
+RC163 gravação 4 máscara=00D7 cursor=4 objetos=105
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=105
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=105
+RC163 gravação 7 máscara=8FF7 cursor=7 objetos=105
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=105
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=105
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+
+Release185-rc12open.log
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC11 menu slot=2 film=False recovered=True pending=True
+RC163 leitura 1 máscara=0000 posição=(0.00, 0.37, -95.01) cena seguinte=1
+RC163 leitura 2 máscara=0081 posição=(0.00, 0.37, -95.01) cena seguinte=2
+RC163 leitura 3 máscara=00C3 posição=(0.00, 0.37, -95.01) cena seguinte=3
+RC163 leitura 4 máscara=00D7 posição=(0.00, 0.37, -95.01) cena seguinte=4
+RC163 leitura 5 máscara=02F7 posição=(0.00, 0.37, -95.01) cena seguinte=5
+RC163 leitura 6 máscara=83F7 posição=(0.00, 0.37, -95.01) cena seguinte=6
+RC163 leitura 7 máscara=8FF7 posição=(0.00, 0.37, -95.01) cena seguinte=7
+RC163 leitura 8 máscara=9FFF posição=(0.00, 0.37, -95.01) cena seguinte=8
+RC163 leitura 9 máscara=FFFF posição=(0.00, 0.37, -95.01) cena seguinte=9
+RC11 recuperação após interrupção OK
+RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK
+RC159 saída 0
+
+Release185-rc12play.log
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 amostra cais frames=96 ms=1322.7 fps=72.58 mediana=13.47 p95=14.48 pico=0.085913 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC12 desvios e duração adaptativa OK
+RC168 amostra quarto frames=96 ms=852.2 fps=112.65 mediana=8.79 p95=9.76 pico=0.079647 luz=False dia=1.00 corte=176 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC12 pausa e avanço OK
+RC181 filme=1 três planos, controle e moradores liberados
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC173 guia até (-55.33, 0.32, -32.00) atividade=Caminhando
+RC173 fala Bento=True nota=1
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 caderno interrompe a espera do capítulo 3
+RC181 filme=2 três planos, controle e moradores liberados
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1353.5 fps=70.93 mediana=14.02 p95=14.85 pico=0.054094 luz=False dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1482.4 fps=64.76 mediana=14.90 p95=17.02 pico=0.083988 luz=True dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC181 filme=3 três planos, controle e moradores liberados
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=3
+RC12 janela Residencia norte 0 (UnityEngine.Transform) luz=True
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC181 filme=4 três planos, controle e moradores liberados
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC174 escuta avançou=2,39m luz=1,00 silêncio=0,94 chão=True
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC181 filme=5 três planos, controle e moradores liberados
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC181 filme=6 três planos, controle e moradores liberados
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=860.9 fps=111.51 mediana=8.84 p95=10.18 pico=0.050951 luz=True dia=0.00 corte=88 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC181 filme=7 três planos, controle e moradores liberados
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC12 sigilo Seu Bento
+RC179Q conclusão Seu Bento máscara=1
+RC12 sigilo Dona Celina
+RC179Q conclusão Dona Celina máscara=3
+RC12 sigilo Raimundo
+RC179Q conclusão Raimundo máscara=7
+RC12 sigilo Luzia
+RC179Q conclusão Luzia máscara=15
+RC12 sigilo Antonio
+RC179Q conclusão Antonio máscara=31
+RC12 sigilo Francisca
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC181 filme=8 três planos, controle e moradores liberados
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+Release185-rc12resume.log
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=13 próximo=-1 respostas=255
+RC12 seis confidências e ampliação preservadas
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+Release185-rc12ui.log
+
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC185 biblioteca=6 xícaras=13 matapis=2 mercado=1
+RC185 logo 1672x941, ícone 512, abertura pulável
+RC159 captura access 1216x624
+RC184 vídeo 20 tamanhos, 3 modos, 20 combinações com Hz no seletor
+RC177 qualidade limitada ao perfil único
+RC177 opções 41 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC176 mouse esperado=(598.97, 411.45) obtido=(0.00, 0.00) grão=0,7200001
+RC176 confirmação de vídeo revertida pelo relógio
+RC176 aplicação de FOV e distância
+RC185 remapeamento e restauração de 15 comandos
+RC185 cinco cartelas em dez idiomas e avisos de terceiros
+RC176 miniatura níveis de verde 204
+RC11 retornos verificados FF
+RC176 fim de percurso
+RC159 saída 0
+
+Importação de tabelas durante a rodada intermediária
+
+RC162 tabela pt-BR = 1174
+RC162 tabela en = 1174
+RC162 tabela es = 1174
+RC162 tabela fr = 1174
+RC162 tabela de = 1174
+RC162 tabela it = 1174
+RC162 tabela ru = 1174
+RC162 tabela zh-Hans = 1174
+RC162 tabela ja = 1174
+RC162 tabela ko = 1174
+
+Primeira tentativa das confidências, antes da correção do teste
+
+InvalidDataException: Anotar confidência 0
+RC159 saída 1

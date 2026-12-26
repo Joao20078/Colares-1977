@@ -82,12 +82,15 @@ public sealed partial class StoryEvents1211 {
  }
  void DisposeField(){
   if(field==this)field=null;
+  if(outlineMesh)Destroy(outlineMesh);
   if(wings)Destroy(wings);
   if(feathers)Destroy(feathers);
  }
  void StopField(){
   if(painting&&lights&&(!cinematic||!cinematic.Playing))lights.EndReel();
   if(flock)flock.enabled=false;
+  if(outline)outline.enabled=false;
+  if(aperture)aperture.enabled=false;
   painting=shotReady=echo=false;quiet=staticLevel=focus=clock=meter=0;
   task=encounter=-1;guide=null;receiver=null;prompt=null;
  }
@@ -187,7 +190,9 @@ public sealed partial class StoryEvents1211 {
    clock+=Time.deltaTime;Experiment(p);return task>=0;
   }
   // Give the existing one-shot paper impressions priority, also after a reload.
-  if(count%2==1&&(Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0&&main.Has(main.Latest)){
+  if(count%2==1&&count<16&&cinematic&&cinematic.NextFilm==count/2+1&&
+     (main.Latest==CampaignDirector174.RouteItem(count-1)||main.Latest==CampaignDirector174.RouteItem(count))&&
+     (Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0&&main.Has(main.Latest)){
     // A deliberate attempt to listen takes precedence over the ambient echo.
     if(count!=1||!Tap(Cmd.Tune)||Found(0)||(!main.Has(0)&&!main.Has(7))||
        !CampaignDirector174.InLodging(p,main))return false;
@@ -237,14 +242,16 @@ public sealed partial class StoryEvents1211 {
     float angle=Vector3.SignedAngle(facing,direction,Vector3.up);
     bool aimed=Centered(signalAt,.21f)||direction.sqrMagnitude<.72f||Mathf.Abs(angle)<23f;
     prompt=aimed?Lex.Key("Trail.listen"):(angle<0?"<   ":"")+Lex.Key("Trail.listen")+(angle>=0?"   >":"");
-    Accumulate(aimed,1.15f);break;
+    // A glance is enough. The knock can also be identified by ear.
+    Accumulate(aimed||clock>.84f,.45f);break;
    }
    case 1:{
-    if(!guide||GroundDistance(p,guide.transform.position)>10){StopField();break;}
+    if(!guide){StopField();break;}
     float walked=GroundDistance(signalAt,guide.transform.position);
-    prompt=Lex.Key("Trail.follow");meter=Mathf.Clamp01(walked/Mathf.Max(2,GroundDistance(signalAt,meeting)));
-    if(walked>2&&GroundDistance(p,startAt)>1.4f&&GroundDistance(p,guide.transform.position)<3.65f&&
-       GroundDistance(meeting,guide.transform.position)<.76f){
+    // Either traveller can get there first. No escort radius or walking speed check.
+    float remaining=GroundDistance(p,meeting);
+    prompt=Lex.Key(remaining<2.85f?"Thread.meet":meeting.x< -60?"Trail.follow":"Thread.land");
+    if(walked>1&&remaining<2.85f&&GroundDistance(meeting,guide.transform.position)<1.55f){
      Chime(Cue.Costado,meeting+Vector3.forward*2,.53f,.74f);Record(1);
     }
     break;
@@ -253,7 +260,7 @@ public sealed partial class StoryEvents1211 {
     if(!receiver||!receiver.Powered||Vector3.Distance(lens.transform.position,signalAt)>3.5f){StopField();break;}
     quiet=.79f;staticLevel=.36f+.53f*Mathf.Sin(clock*2.8f)*Mathf.Sin(clock*2.8f);
     if(clock>1.07f&&!echo){echo=true;Chime(Cue.Wire,signalAt,.36f,1.38f);}
-    prompt=Lex.Key("Trail.listen");Accumulate(Centered(signalAt,.21f),2.5f);break;
+    prompt=Lex.Key("Trail.listen");Accumulate(clock>1.12f,.49f);break;
    }
    case 3:{
     if(!PhotoArchive45.UsingCamera||p.x> -60.3f||Mathf.Abs(p.z+32)>3.1f){StopField();break;}
@@ -263,6 +270,10 @@ public sealed partial class StoryEvents1211 {
     if(!echo){echo=true;Chime(Cue.Undertow,new(-67,0,-31),.53f,.89f);}
     float intensity=Mathf.SmoothStep(0,1,(clock-1.6f)/1.1f)*Mathf.SmoothStep(0,1,(14-clock)/2);
     Glow(intensity,true);quiet=.86f*intensity;
+    // The wake moves against the current and answers before the lamp does.
+    var wake=new Vector3(-75.4f,-.17f,-27.6f-3.8f*Mathf.Sin(a*.68f+.6f));
+    lights.Countercurrent(wake,intensity);
+    if(clock>=3.6f&&clock-Time.deltaTime<3.6f)Chime(Cue.Costado,wake,.35f,.73f);
     var line=signalAt-lens.transform.position;
     bool centred=Centered(signalAt,.145f);
     bool visible=centred&&ClearPlate(line);
@@ -275,7 +286,14 @@ public sealed partial class StoryEvents1211 {
    case 5:{
     if(GroundDistance(p,startAt)>5){StopField();break;}
     quiet=Mathf.SmoothStep(0,1,clock/1.45f);
-    if(clock>=2&&!echo){echo=true;Chime(Cue.Bell,p+Vector3.back*6,.45f,.82f);}
+    // A shape slips behind the porch before the sound arrives from the opposite direction.
+    float across=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.72f,3.68f,clock));
+    // In front of the closed leaves, behind the outer posts. Suppress the
+    // silhouette if the player has already walked through its plane.
+    if(clock>.72f&&clock<3.68f&&p.z<176.35f)
+     Shade(new Vector3(Mathf.Lerp(-2.12f,2.15f,across),.31f,177.56f),clock,1.03f);
+    else if(outline)outline.enabled=false;
+    if(clock>=2&&!echo){echo=true;Chime(Cue.Bell,p+Vector3.back*6,.39f,.82f);}
     if(echo){
      prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.answer");meter=1-(clock-2)/2.7f;
      if(Tap(Cmd.Tune)){Chime(Cue.Bell,signalAt,.34f,1.12f);Record(5);}
@@ -290,10 +308,12 @@ public sealed partial class StoryEvents1211 {
     signalAt=new(Mathf.Lerp(1.25f,-.65f,along),1.49f+.22f*Mathf.Sin(clock*2),205+8*along);
     // Count sight along the walk, not a single frame directly over the light.
     // Walking underneath it with a narrow FOV must not discard the sighting.
-    if(Centered(signalAt,.48f))focus=Mathf.Min(1,focus+Time.deltaTime);
+    if(along<.7f&&clock>.56f)
+     Shade(new Vector3(1.84f-along*1.17f,.13f,206.3f+along*4),clock,1.06f);
+    else if(outline)outline.enabled=false;
     quiet=.85f;Glow(Mathf.SmoothStep(0,.87f,clock/1.2f),false);prompt=Lex.Key("Trail.path");
     if(along>.39f&&!echo){echo=true;Chime(Cue.Grass,new(-3,1,207),.45f,.7f);}
-    if(along>=1&&focus>.38f){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
+    if(along>=1){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
     break;
    }
    case 8:{
@@ -331,8 +351,8 @@ public sealed partial class StoryEvents1211 {
      ||hit.transform.IsChildOf(paper));
     prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.inspect");
     staticLevel=focus*.46f;
-    if(looking&&focus>.4f&&!echo){echo=true;Chime(Cue.Filament,signalAt,.27f,.81f);}
-    Accumulate(looking&&Held(Cmd.Tune),1.55f);break;
+    if(looking&&Tap(Cmd.Tune)){echo=true;Chime(Cue.Filament,signalAt,.27f,.81f);}
+    Accumulate(looking&&(Held(Cmd.Tune)||echo),.46f);break;
    }
   }
  }
@@ -349,7 +369,7 @@ public sealed partial class StoryEvents1211 {
   style.alignment=TextAnchor.MiddleCenter;style.wordWrap=true;
   width=Mathf.Min(width,style.CalcSize(new GUIContent(text)).x+28);
   float h=style.CalcHeight(new GUIContent(text),width-24)+16;
-  var rect=new Rect((Screen.width-width)*.5f,Screen.height*(main&&main.LeavingRoom?.7f:.185f),width,h);
+  var rect=new Rect((Screen.width-width)*.5f,Screen.height*(main&&(main.LeavingRoom||cinematic&&cinematic.ReviewReady)?.7f:.185f),width,h);
   RetroPrompt143.Ink(rect,new Color(.042f,.055f,.05f,.89f));
   GUI.Label(new(rect.x+12,rect.y,rect.width-24,h),text,style);
   if(meter>=0&&!note)RetroPrompt143.Ink(new Rect(rect.x,rect.yMax-2,width*Mathf.Clamp01(meter),2),shade);

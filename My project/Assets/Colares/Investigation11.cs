@@ -61,17 +61,19 @@ namespace Colares
             return -1;
         }
         public int Destination() => CampaignDirector174.Destination(this);
+        internal int StoryChapter=>cinema&&!Menu16.FreeExploration?Mathf.Clamp(cinema.NextFilm,1,8):Narrative121.Chapter(Total,0)+1;
         internal bool LeavingRoom=>cinema&&cinema.AtFirstRoom;
         public string Lead()
         {
             if(LeavingRoom)return Lex.Key("Dir.depart");
+            if(cinema&&cinema.ReviewReady)return cinema.ReviewHint;
             int id=Destination();
             return id<0?Lex.Key("Investigation.9"):Place(id);
         }
         public string NextStep()
         {
             int id=Destination();
-            if(LeavingRoom||id<0)return Lead();
+            if(LeavingRoom||id<0||cinema&&cinema.ReviewReady)return Lead();
             if(Total==0)return CampaignDirector174.Action(0,id,Lead());
             string place=Place(id);
             // Keep the exact room and surface in every language, even when the

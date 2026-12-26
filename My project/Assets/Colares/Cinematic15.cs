@@ -21,7 +21,6 @@ public sealed class Cinematic15 : MonoBehaviour {
  float elapsed;
  internal Camera Lens=>playing?cinematic:gameplay;
  public Transform Ears=>cinematic?cinematic.transform:gameplay.transform;
- bool initialized;
  CanoeMotion25 boat;
  Phenomena12 signals;
  CinematicAtmosphere133 atmosphere;
@@ -37,16 +36,18 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void DrawCrossing(){
   float u=elapsed/duration;
-  var style=RetroPrompt143.Style(Mathf.Clamp(Screen.height/38,15,24),new Color(.95f,.9f,.78f));
-  style.alignment=TextAnchor.MiddleCenter;
-  string caption=u<.23f?Lex.Key("Cinematic.0"):u<.38f?Lex.Key("Cinematic.1"):u<.65f?"":u<.82f?Lex.Key("Cinematic.2"):Lex.Key("Cinematic.3");
-  if(caption.Length>0&&View176.Active.subtitles){
-   RetroPrompt143.Ink(new Rect(0,Screen.height*.8f,Screen.width,Screen.height*.1f),new Color(.02f,.03f,.02f,.8f));
-   Lex.Label(new Rect(8,Screen.height*.8f,Screen.width-16,Screen.height*.1f),caption,style);
-  }
-  Lex.Label(new Rect(15,12,180,28),Lex.Key("Cinematic.4"),style);
   float fade=1-Mathf.Clamp01(Mathf.Min(u,1-u)*24);
   RetroPrompt143.Ink(new Rect(0,0,Screen.width,Screen.height),new Color(0,0,0,fade));
+  var style=RetroPrompt143.Style(Mathf.Clamp(Screen.height/38,15,24),new Color(.95f,.9f,.78f));
+  style.alignment=TextAnchor.MiddleCenter;
+  string caption=Caption();style.wordWrap=true;style.fontSize=TextPt(style.fontSize);
+  if(caption.Length>0&&View176.Active.subtitles){
+   float h=style.CalcHeight(Lex.Content(caption),Screen.width*.9f)+18;
+   RetroPrompt143.Ink(new Rect(0,Screen.height-h,Screen.width,h),new Color(.02f,.03f,.02f,.89f));
+   Lex.Label(new Rect(Screen.width*.05f,Screen.height-h,Screen.width*.9f,h),caption,style);
+  }
+  Lex.Label(new Rect(Screen.width*.65f,0,Screen.width*.34f,64),Lex.Key("Cinematic.4"),style);
+  DrawReader(Screen.width,64,style);
  }
  public bool Playing=>playing;
  public int ActiveSequence=>playing?sequence:-1;
@@ -74,14 +75,97 @@ public sealed class Cinematic15 : MonoBehaviour {
  float settle;
  // The chapter number changes on projection. Collecting a page alone does not
  // announce the next chapter or the epilogue. Keep the room's exit hint available.
- internal bool WaitingForCut=>!Menu16.FreeExploration&&next>0&&next<thresholds.Length&&
-    investigation&&investigation.Total>=thresholds[next]&&!AtFirstRoom;
+ internal bool WaitingForCut=>!playing&&settle>0;
+ internal bool ReviewReady=>!playing&&!Menu16.FreeExploration&&
+    CampaignDirector174.ReadyToWrite(next,investigation)&&!AtFirstRoom;
+ // A on a controller also opens doors. Reserve left on the D-pad for the diary.
+ internal static Cmd ReviewButton=>Pad?Cmd.Previous:Cmd.Confirm;
+ internal string ReviewHint=>CampaignDirector174.Note(next)+"\n"+Label(ReviewButton)+"   "+Lex.Key("Thread.write")+" · "+chapterNames[next];
  float ClosingIris=>next>0&&next<thresholds.Length?
     Mathf.SmoothStep(0,1,Mathf.InverseLerp(CampaignDirector174.PauseBefore(next)-.64f,
        CampaignDirector174.PauseBefore(next),settle)):0;
- internal bool AtFirstRoom=>next==1&&investigation&&investigation.Total==2&&investigation.Has(0)&&investigation.Has(7)&&!Menu16.FreeExploration;
- internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);initialized=true;nextTrip=0;}
- public void ResetStory(){Finish();settle=0;next=0;initialized=false;}
+ internal bool AtFirstRoom=>next==1&&!Menu16.FreeExploration&&investigation&&gameplay&&
+    investigation.Has(0)&&investigation.Has(7)&&CampaignDirector174.InLodging(gameplay.transform.position,investigation);
+ internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);nextTrip=0;}
+ public void ResetStory(){Finish();settle=0;next=0;}
+ bool readingPaused;
+ string cachedCaption;
+ int language=-1;
+ float readingTime;
+ // Work in shot time, never changing the game clock or the audio listener.
+ // A long translation slows the dolly and its synchronized effects together.
+ string Caption(){
+  if(sequence==9){
+   float u=elapsed/duration;
+   return u<.23f?Lex.Key("Cinematic.0"):u<.38f?Lex.Key("Cinematic.1"):u<.65f?"":u<.82f?Lex.Key("Cinematic.2"):Lex.Key("Cinematic.3");
+  }
+  if(!prologue&&sequence==8&&beat==24&&elapsed>=DeskAt&&!ReadingBack)return "";
+  string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
+  if(beat==19&&StoryEvents1211.Found(6))subtitle=Lex.Key("Trail.result6");
+  if(beat==23&&StoryEvents1211.Found(7))subtitle=Lex.Key("Trail.result7");
+  int memory=CampaignDirector174.Reply;
+  if(beat==8&&memory!=0)subtitle=CampaignDirector174.Line("dial");
+  if(beat==13)subtitle=Lex.Key("West.sheet");
+  if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
+  if(ReadingBack)subtitle=CampaignDirector174.ReturnLine;
+  if(sequence==8&&beat==25)subtitle=localTime<.33f?Lex.Key("Via.last"+lead):localTime<AnswerAt(memory)+.015f?"":
+   Narrative121.CrossingLine;
+  return subtitle;
+ }
+ static float SecondsFor(string text,bool asian,float speed){
+  if(string.IsNullOrEmpty(text))return 0;
+  float units=0;
+  foreach(char c in text){
+   if(char.IsLowSurrogate(c)||char.IsControl(c))continue;
+   units+=char.IsPunctuation(c)?2:char.IsWhiteSpace(c)?.45f:1;
+  }
+  return Mathf.Max(1.85f,.85f+units/((asian?7.4f:15.2f)*Mathf.Clamp(speed,.5f,1.5f)));
+ }
+ void ReadingWindow(out float start,out float end){
+  if(prologue){start=0;end=IntroSeconds;return;}
+  if(sequence==9){
+   float u=elapsed/duration;
+   start=duration*(u<.23f?0:u<.38f?.23f:u<.65f?.38f:u<.82f?.65f:.82f);
+   end=duration*(u<.23f?.23f:u<.38f?.38f:u<.65f?.65f:u<.82f?.82f:1);
+   return;
+  }
+  if(sequence==8){
+   float cut=duration*PressCut,span=duration*(LastCut-PressCut);
+   float first=cut+span*.33f,last=cut+span*(AnswerAt(CampaignDirector174.Reply)+.015f);
+   start=elapsed<DeskAt?0:elapsed<ReturnAt?DeskAt:elapsed<cut?ReturnAt:elapsed<first?cut:elapsed<last?first:elapsed<duration*LastCut?last:duration*LastCut;
+   end=elapsed<DeskAt?DeskAt:elapsed<ReturnAt?ReturnAt:elapsed<cut?cut:elapsed<first?first:elapsed<last?last:elapsed<duration*LastCut?duration*LastCut:duration;
+   return;
+  }
+  float a=duration*CampaignDirector174.Cut(sequence,false),b=duration*CampaignDirector174.Cut(sequence,true);
+  start=elapsed<a?0:elapsed<b?a:b;
+  end=elapsed<a?a:elapsed<b?b:duration;
+ }
+ float ReadStep(){
+  if(editingCopy)return 0;
+  if(Tap(Cmd.Use))readingPaused=!readingPaused;
+  ReadingWindow(out float from,out float until);
+  float now=prologue?prologueTime:elapsed;
+  if(Tap(Cmd.Next)){
+   readingPaused=false;
+   return Mathf.Max(0,until-now)+.001f;
+  }
+  if(readingPaused)return 0;
+  if(!View176.Active.subtitles)return Time.deltaTime;
+  string line=Caption();
+  if(line!=cachedCaption||language!=Lex.Language){
+   cachedCaption=line;language=Lex.Language;
+   readingTime=SecondsFor(Lex.Show(line),Lex.Asian,View176.Active.readingSpeed);
+  }
+  float span=until-from;
+  if(span<=0||readingTime<=0)return Time.deltaTime;
+  return Time.deltaTime*Mathf.Min(1,span/(readingTime+.55f));
+ }
+ void DrawReader(float width,float bar,GUIStyle style){
+  if(editingCopy||!readingPaused&&(!View176.Active.subtitles||!prologue&&elapsed>4.2f))return;
+  style.alignment=TextAnchor.MiddleLeft;
+  var text=Label(Cmd.Use)+"  "+Lex.Key(readingPaused?"Thread.resume":"Thread.pause")+"    "+Label(Cmd.Next)+Lex.Key("Cinematic.52");
+  Lex.Label(new Rect(width*.04f,0,width*.61f,bar),text,style);
+ }
  void Update(){
  if(!cinematic)return;
  if(Time.timeScale<=0){if(!playing)settle=0;return;}
@@ -96,7 +180,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   return;
  }
  if(prologue){
-  prologueTime+=Time.deltaTime;Opening();
+  prologueTime+=ReadStep();Opening();
 
   if(Tap(Cmd.Close)){Finish();return;}
   if(prologueTime>=IntroSeconds||prologueTime>.5f&&Tap(Cmd.Skip)){
@@ -105,6 +189,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   return;
  }
  if(Tap(Cmd.Close)){Finish();return;}
+ float step=ReadStep();
  if(sequence==8){
   if(Tap(Cmd.Skip)){Finish();return;}
   if(editingCopy){
@@ -119,11 +204,11 @@ public sealed class Cinematic15 : MonoBehaviour {
    }
    return;
   }
-  if(elapsed<DeskAt&&elapsed+Time.deltaTime>=DeskAt){
+  if(elapsed<DeskAt&&elapsed+step>=DeskAt){
    elapsed=DeskAt;editingCopy=true;EditShot();return;
   }
  }
- elapsed+=Time.deltaTime;
+ elapsed+=step;
  if(sequence==9){
   if(!boat||elapsed>=duration){
    if(boat&&signals&&!Menu16.FreeExploration)signals.RecordObservation(64);
@@ -184,6 +269,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  // Duck the score before a diegetic answer, without restarting the deck.
  internal float ScoreRoom {
   get {
+   if(playing&&readingPaused)return .14f;
    if(!playing||prologue||editingCopy)return 1;
    float t=localTime;
    if(ReadingBack||beat==26)return .18f;
@@ -584,22 +670,19 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(Menu16.FreeExploration){
    while(next<thresholds.Length&&total>=thresholds[next])next++;
    if(next==thresholds.Length&&!Narrative121.Filed)Narrative121.FileCopy(0);
-   initialized=true;
    return;
   }
-  if(!initialized){
-   initialized=true;
-   while(next+1<thresholds.Length&&total>=thresholds[next+1])next++;
-  }
+  // Loaded slots restore the projection cursor explicitly. Never infer a film from a count.
   if(next>=thresholds.Length||total<thresholds[next]){settle=0;return;}
   if(next>0){
-   // The second paper is on the other side of Miguel's room. Give the
-   // listener the whole room, even when the papers were found in reverse.
-   if(AtFirstRoom&&CampaignDirector174.InLodging(gameplay.transform.position,investigation)){
-    settle=0;return;
-   }
+   if(!ReviewReady){settle=0;return;}
    if(StoryEvents1211.InField||AnomalyDirector.Active||FoundationPlayer.Reaching||
       VillageDialogue10.ClosedFrame==Time.frameCount||PhotoArchive45.UsingCamera){settle=0;return;}
+   if(settle<=0){
+    if(!Tap(ReviewButton)||Investigation11.LastCollectionFrame==Time.frameCount||ClosedFrame==Time.frameCount)return;
+    AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.25f);
+    Phenomena12.Rest(8);
+   }
    settle+=Mathf.Min(.1f,Time.deltaTime);
    if(settle<CampaignDirector174.PauseBefore(next))return;
   }
@@ -607,7 +690,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  settle=0;sequence=index;elapsed=0;prologue=index==0;prologueTime=0;playing=true;
- editingCopy=false;lead=0;
+ editingCopy=false;lead=0;readingPaused=false;cachedCaption=null;language=-1;
  duration=index switch{9=>28,0=>15,8=>42,7=>17,6=>16.8f,5=>16.2f,4=>15.1f,3=>15.9f,2=>15.8f,_=>16};
  if(index==9){boat.CastOff();canBoard=false;Phenomena12.Rest(duration+10);}
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
@@ -791,21 +874,12 @@ public sealed class Cinematic15 : MonoBehaviour {
   detail.alignment=TextAnchor.MiddleLeft;
   void Ink(float x,float y,float width,float height,Color tone)=>RetroPrompt143.Ink(new Rect(x,y,width,height),tone);
   void Matte(float alpha)=>Ink(0,0,w,h,new Color(.007f,.012f,.01f,Mathf.Clamp01(alpha)));
-  string subtitle=prologue?Lex.Key("Cinematic.42"):beat>=0?reel[beat].text:"";
-  if(beat==19&&StoryEvents1211.Found(6))subtitle=Lex.Key("Trail.result6");
-  if(beat==23&&StoryEvents1211.Found(7))subtitle=Lex.Key("Trail.result7");
-  int memory=CampaignDirector174.Reply;
-  if(beat==8&&memory!=0)subtitle=CampaignDirector174.Line("dial");
-  if(beat==13)subtitle=Lex.Key("West.sheet");
-  if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
-  if(ReadingBack)subtitle=CampaignDirector174.ReturnLine;
-  if(sequence==8&&beat==25)subtitle=localTime<.33f?Lex.Key("Via.last"+lead):localTime<AnswerAt(memory)+.015f?"":
-   Narrative121.CrossingLine;
+  string subtitle=Caption();
   bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
   bool arriving=sequence==0&&!prologue&&beat==2;
   float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;
   float bars=bar*(1-handoff);
-  Ink(0,0,w,bars,black);Ink(0,h-bars,w,bars,new Color(0,0,0,View176.Active.subtitleBg));
+  Ink(0,0,w,bars,black);if(string.IsNullOrEmpty(subtitle)||!View176.Active.subtitles)Ink(0,h-bars,w,bars,new Color(0,0,0,View176.Active.subtitleBg));
   var old=GUI.color;
   if(prologue){
    float u=Mathf.Clamp01(prologueTime/IntroSeconds);
@@ -826,7 +900,6 @@ public sealed class Cinematic15 : MonoBehaviour {
    float noticeHeight=Mathf.Min(available,notice.CalcHeight(fiction,w*.82f)+14);
    Ink(.067f*w,.663f*h,.86f*w,noticeHeight,new Color(.01f,.019f,.016f,.84f));
    GUI.Label(new Rect(.082f*w,.663f*h+5,.82f*w,noticeHeight-9),fiction,notice);
-   if(View176.Active.subtitles)Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(ReadingBack){
    float u=Mathf.InverseLerp(ReturnAt,duration*PressCut,elapsed);
@@ -836,7 +909,6 @@ public sealed class Cinematic15 : MonoBehaviour {
      detail.alignment=TextAnchor.MiddleCenter;
      Lex.Label(new(0,0,w,bar),witness.residentName,detail);
     }
-    Lex.Label(new(w*.047f,h-bar,.906f*w,bar),subtitle,face);
    }
    Matte(1-fade);
   }else if(sequence==8&&beat==24&&elapsed>=DeskAt){
@@ -881,14 +953,22 @@ public sealed class Cinematic15 : MonoBehaviour {
   Lex.Label(new Rect(x,y+.073f*h,w*.745f,h*.117f),title,heading);
  }
    GUI.color=new Color(1,1,1,Mathf.Clamp01(Mathf.Min(localTime*16,(1-localTime)*12))*(1-handoff));
-   if(beat>=0&&View176.Active.subtitles)Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
    if(!arriving)Matte(Mathf.Max(1-elapsed*1.65f,1-(duration-elapsed)*1.75f));
    if(beat==25)Matte(Mathf.Clamp01(1-localTime*12));
   }
   GUI.color=old;
-  if(prologue||elapsed<2.65f){
+  // Composite legible type after the matte and PSX pass, including paused frames.
+  if(View176.Active.subtitles&&!string.IsNullOrEmpty(subtitle)){
+   float opacity=readingPaused?1:prologue||ReadingBack?1:1-handoff;
+   Ink(0,h-bar,w,bar,new Color(.016f,.015f,.012f,opacity*Mathf.Max(.66f,View176.Active.subtitleBg)));
+   GUI.color=new Color(1,1,1,opacity);
+   Lex.Label(new Rect(w*.047f,h-bar,.906f*w,bar),subtitle,face);
+   GUI.color=old;
+  }
+  DrawReader(w,bar,detail);
+  if(!prologue&&elapsed<2.65f){
    detail.alignment=TextAnchor.MiddleRight;
-   Lex.Label(new Rect(w*.663f,0,w*.297f,bar),prologue?Label(Cmd.Skip)+Lex.Key("Cinematic.52"):Label(Cmd.Close)+Lex.Key("Cinematic.53"),detail);
+   Lex.Label(new Rect(w*.663f,0,w*.297f,bar),Label(Cmd.Close)+Lex.Key("Cinematic.53"),detail);
   }
   GUI.depth=depth;
  }

@@ -54,8 +54,10 @@ namespace Colares.EditorTools {
      if(Arg("-tide164"))Campaign163.SetInt("Colares.Mare160",63);
      Debug.Log("RC164 entrevista e correção OK");
     }
-    Assert(inv.Register(i-1)&&inv.Register(i+7),"Pistas "+i);
-    for(int f=0;f<120&&!film.Playing;f++)yield return 1;
+    int[] sequence={0,7,6,1,4,2,5,9,15,8,11,10,3,12,14,13};
+    Assert(inv.Register(sequence[i*2-2])&&inv.Register(sequence[i*2-1]),"Pistas "+i);
+    yield return 5;yield return K.Enter;
+    for(int f=0;f<190&&!film.Playing;f++)yield return 1;
     Assert(film.Playing&&film.ActiveSequence==i,"Sequência "+i);
     if(i==8){
      Time.captureDeltaTime=1f/15;
@@ -241,7 +243,7 @@ namespace Colares.EditorTools {
    bool Ready()=>(bool)typeof(Menu16).GetMethod("Safe",Hidden).Invoke(menu,null);
    int Bits()=>Enumerable.Range(0,16).Aggregate(0,(bits,i)=>bits|(inv.Has(i)?1<<i:0));
    int mask=0;
-   int[] order={7,0,6,1,9,2,4,5,15,8,10,3,12,11,14,13};
+   int[] order={7,0,1,6,2,4,9,5,8,15,10,11,12,3,14,13};
    Lex.Select(0,true);
    if(Read<bool>(menu,"splash"))yield return K.Space;
    if(Read<int>(menu,"page")==6)yield return K.Enter;
@@ -367,7 +369,10 @@ namespace Colares.EditorTools {
     for(int i=0;i<=8;i++){
      if(i>0){
       for(int j=i*2-2;j<i*2;j++){Assert(inv.Register(order[j]),"Pista "+j);mask|=1<<order[j];}
-      for(int f=0;f<90&&!film.Playing;f++)yield return 1;
+      yield return 6;
+      Assert(!film.Playing,"Nenhum corte por contagem "+i);
+      yield return K.Enter;
+      for(int f=0;f<220&&!film.Playing;f++)yield return 1;
       Assert(film.Playing&&film.ActiveSequence==i&&!Ready(),"Cena "+i);
       yield return K.Escape;
      }

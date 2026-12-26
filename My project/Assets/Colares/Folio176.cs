@@ -28,12 +28,12 @@ namespace Colares {
 
  // Options are copied into a draft while a settings page is open.
  internal struct View176 {
-  public float fov,brightness,warp,distance,subtitleBg;
+  public float fov,brightness,warp,distance,subtitleBg,readingSpeed;
   public int shadows;
   public bool invert,subtitles,goals;
   public static View176 Active {get;private set;}
   const string Key="Colares.Print176";
-  public static View176 Standard=>new(){fov=67,brightness=1,warp=.15f,distance=180,shadows=2,subtitles=true,subtitleBg=1,goals=true};
+  public static View176 Standard=>new(){fov=67,brightness=1,warp=.15f,distance=180,shadows=2,subtitles=true,subtitleBg=1,readingSpeed=1,goals=true};
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
   static void Load(){
    var settings=Standard;
@@ -42,7 +42,10 @@ namespace Colares {
     try{
      var v=JsonUtility.FromJson<View176>(text);
      if(v.fov>=50&&v.fov<=95&&v.distance>=100&&v.distance<=280&&v.brightness>=.6f&&v.brightness<=1.4f)
+     {
+      if(!(v.readingSpeed>=.5f&&v.readingSpeed<=1.5f))v.readingSpeed=1;
       settings=v;
+     }
     }catch(System.ArgumentException){Debug.LogWarning("Preferências de exibição inválidas.");}
    }
    Active=settings;

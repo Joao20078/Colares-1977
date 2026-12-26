@@ -146,7 +146,8 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   };
   // Compensate for the extra wet contact layer and leave space under thunder.
   float gain=master*Mathf.Lerp(.49f,.63f,pace)*weight*(.957f+.074f*(float)tread.NextDouble());
-  gain*=Mathf.Lerp(1,.92f,wetBlend);
+  // Make the displaced footfalls audible without losing the player's own cadence.
+  gain*=Mathf.Lerp(1,.92f,wetBlend)*Mathf.Lerp(1,.78f,StoryEvents1211.FieldQuiet);
   feet.pitch+=side*.012f-(floor==MaterialUnderfoot.Mud?.046f:0);
   feet.PlayOneShot(soles[id],gain);
   AudioClip under=floor==MaterialUnderfoot.Timber?(shelter>.5f&&interiorStep?interiorStep:woodStep):
@@ -202,7 +203,12 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   var pos=player.position;
   bool byPier=pos.x< -44&&Mathf.Abs(pos.z+32)<6;
   bool byRadio=Mathf.Abs(pos.x-13)<5&&Mathf.Abs(pos.z+66)<5;
-  roofRain.pitch=Mathf.MoveTowards(roofRain.pitch,byPier?.72f:byRadio?1.32f:1,Time.deltaTime*.72f);
+  bool byBell=pos.z>176&&pos.z<191&&Mathf.Abs(pos.x)<5;
+  float hush=StoryEvents1211.FieldQuiet;
+  roofRain.volume*=1-.42f*hush;
+  weather.volume*=1-.27f*hush;
+  water.volume*=1-.35f*hush;
+  roofRain.pitch=Mathf.MoveTowards(roofRain.pitch,byBell?.62f:byPier?.72f:byRadio?1.32f:1,Time.deltaTime*.72f);
   roofRain.panStereo=Mathf.Lerp(roofRain.panStereo,Mathf.Sin(pos.z*.73f)*shelter*.14f,Time.deltaTime*3);
   // Keep the sound beside the listener as Miguel follows the riverbank.
   var wp=player.position;

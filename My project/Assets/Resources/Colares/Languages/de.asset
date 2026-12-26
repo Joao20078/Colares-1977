@@ -3891,7 +3891,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 969
-    m_Localized: Seu Bento begleiten
+    m_Localized: Am Steg verabreden
     m_Metadata:
       m_Items: []
   - m_Id: 970
@@ -3911,11 +3911,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 974
-    m_Localized: Zur Schallquelle blicken
+    m_Localized: "Hinh\xF6ren"
     m_Metadata:
       m_Items: []
   - m_Id: 975
-    m_Localized: Seu Bento am Steg folgen
+    m_Localized: Triff Bento am Ende des Stegs
     m_Metadata:
       m_Items: []
   - m_Id: 976
@@ -4588,6 +4588,130 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1143
     m_Localized: "Diesmal liegt meine Tasche zu Hause. Pr\xFCfen Sie die Nadel in Ruhe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1144
+    m_Localized: Lesetempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1145
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1146
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1147
+    m_Localized: Notieren und weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148
+    m_Localized: "Zwei Adressen auf einem Blatt. Warum hat der F\xE4hrmann es genau dazwischen gefaltet?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1149
+    m_Localized: "Sie nennen verschiedene Ufer. Beide h\xF6rten, wie der Motor vor dem Aufleuchten verstummte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1150
+    m_Localized: Die Flussbiegung liegt weit vom Radio entfernt. Wer hat dort die Zeit vermerkt, als die Musik abriss?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1151
+    m_Localized: "Der Laden zeigt nach Osten. Auf der R\xFCckseite des Fotos steht mit Bleistift \u201EWesten\u201C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1152
+    m_Localized: "Dieselbe Schrift auf der alten Karte. Das Datum geh\xF6rt zum Arztbesuch. Die Familie h\xF6rte seit Monaten Schritte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1153
+    m_Localized: "Von der Kapellent\xFCr sieht man den Fluss nicht. Auf der Skizze f\xE4hrt das Kanu zwischen den B\xE4nken hindurch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154
+    m_Localized: "Die vermeintliche Spur ist der Bach. Auf dem anderen Blatt hat jemand den R\xFCckweg zu Fu\xDF eingezeichnet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1155
+    m_Localized: "Das letzte Blatt tr\xE4gt weder Uhrzeit noch Unterschrift. Ich verschweige den Namen und trenne Gesehenes von Erz\xE4hltem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156
+    m_Localized: Triff Bento am Anfang des Stegs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1157
+    m_Localized: Warte hier auf Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1158
+    m_Localized: Das Paddel ist nur auf meinem Abzug. Filmfehler oder ein zweites Kanu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1159
+    m_Localized: Bento sprach vom Netz. Auf dem Bild nur ein erhobenes Paddel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160
+    m_Localized: Im Sucher sah ich nur den Widerschein. Woher kommt das Paddel?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1161
+    m_Localized: Was soll ich aus dem Artikel lassen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1162
+    m_Localized: "Den Namen meines Enkels. Er lie\xDF das Netz los, um mir zu helfen. Jetzt sch\xE4mt er sich, nach Arbeit zu fragen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163
+    m_Localized: "Das Fenster meiner Tochter. Nennen Sie die Farbe der Gardine, stehen morgen Neugierige vor ihrer T\xFCr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164
+    m_Localized: Ich sagte, die Uhr ginge nach. War geraten. Ich stellte sie nach dem Radio, das ich gerade reparierte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1165
+    m_Localized: "Schreiben Sie nicht, wir h\xE4tten aus Angst zugesperrt. Celina bekam den Schl\xFCssel, um Kaffee f\xFCr die \xDCbernachtungsg\xE4ste zu kochen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166
+    m_Localized: Den Weg meines Bruders. Er bringt da noch Maniokmehl hin. Er soll heimkommen, ohne dass ihm jemand folgt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1167
+    m_Localized: "Das Alter des M\xE4dchens. Kein anderes Kind in der Klasse ist so alt. F\xFCr das Datum des Besuchs kann ich einstehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168
+    m_Localized: "Nur f\xFCr mein Notizbuch. Ich habe mein Wort gegeben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1169
+    m_Localized: "Station \xB7 fiktive Kopie, Juni 1969\n\u201EDie Familie h\xF6rt seit Monaten Schritte. Der Vater ritzte eine Marke ins Uhrglas. Der Zeiger passierte sie zweimal vor dem letzten Klopfen.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1170
+    m_Localized: "An der Falte zwei Anschriften vom F\xE4hrmann. Auf jeder Seite eine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1171
+    m_Localized: "Mit Bleistift am Flussknick \xB7 \u201E18:12. Die Musik verstummte.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1172
+    m_Localized: "Hinten unter dem Ladenstempel \xB7 \u201EWesten\u201C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173
+    m_Localized: "Skizze am Rand. Zwei Kirchenb\xE4nke, dazwischen der Bug eines Kanus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1174
+    m_Localized: "Blaue Tinte folgt dem Bach. Der Fu\xDFweg zur\xFCck ist mit Kohle markiert."
     m_Metadata:
       m_Items: []
   references:

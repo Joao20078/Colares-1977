@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.2 — Paranormal Narrative Overhaul
+
+A causa do encerramento associado ao Print Screen segue aberta. A pista 13 precisou de duas tentativas no teste. O enquadramento de Celina ficou baixo no ponto automatizado. O P95 da amostra com lanterna chegou a 17,02 ms no Editor. [Limites dos testes](My%20project/QA/RC12.md).
+
 ## RC1.1 — Diálogos e recuperação
 
 A RC1 teve falha fatal em Present no D3D12. Não foi reproduzida via PrintWindow. A causa do acionamento pelo atalho e a eficácia da mitigação ainda dependem de teste presencial. A evidência 13 ainda pode exigir mudança de ângulo.

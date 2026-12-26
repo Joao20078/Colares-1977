@@ -206,7 +206,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  bool Pair(int a,int b)=>comparing&&((Plate(selected)==a&&Plate(partner)==b)||(Plate(selected)==b&&Plate(partner)==a));
  bool RiverPair=>Pair(4,5)||(StoryEvents1211.Found(3)&&Campaign163.GetInt("Colares.RiverPrint179")==0&&Pair(-1,5));
  string Finding()=>Pair(2,3)?Lex.Key("Polish.sight"):
-    RiverPair?Lex.Key("Trail.result4"):Lex.Key("Polish.unrelated");
+    RiverPair?Lex.Key(Campaign163.GetInt("Colares.Afterimage12")!=0?"Thread.double":"Trail.result4"):Lex.Key("Polish.unrelated");
  internal bool TwoPrints=>comparing;
  static Rect DevelopCard(Texture2D photo,Rect frame){
   var w=Mathf.Min(frame.width-18,(frame.height-18)*photo.width/photo.height);
@@ -298,10 +298,12 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    Compare();GUIUtility.ExitGUI();
   }
   if(attached)Lex.Line(story.Place(5),ink);
+  bool echo=Plate(selected)==4&&Campaign163.GetInt("Colares.Afterimage12")!=0;
+  if(echo)Lex.Line(Lex.Key((Campaign163.GetInt("Colares.Interviews1201")&1)!=0?"Thread.bento":"Thread.trace"),ink);
   if(house>=0)Lex.Line(FamilyCaption(house),ink);
   var print=attached?story.horizonPrint:preview;
   if(print){
-   float controls=(attached||house>=0?45:0)+(Prints>=2?56:0)+ink.lineHeight;
+   float controls=(echo?ink.lineHeight*3:attached||house>=0?45:0)+(Prints>=2?56:0)+ink.lineHeight;
    var r=GUILayoutUtility.GetRect(100,Mathf.Max(100,height-controls),GUILayout.ExpandWidth(true));
    Study(print,r,zoom);
   }
@@ -320,8 +322,46 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   }
   if(aiming&&!busy&&Time.frameCount!=aimFrame&&Tap(Cmd.Shutter))StartCoroutine(Capture(framing==Exposure.Ready?subject:-1));
  }
+ // In this single fictional negative, a second exposure of the river
+ // has left a broken streak and the outline of a hull in the emulsion.
+ // Work inside the cropped RGB buffer. Free photos and existing files remain untouched.
+ static void Afterimage(Texture2D negative,Vector2 aim){
+  int w=negative.width,h=negative.height;
+  if(w<64||h<40)return;
+  var bytes=negative.GetRawTextureData<byte>();
+  int col=Mathf.Clamp(Mathf.RoundToInt(w*(aim.x-.19f)),w/4,3*w/4);
+  int y0=Mathf.Clamp(Mathf.RoundToInt(h*(aim.y-.17f)),h/5,h*2/5);
+  int span=w/9;
+  void Expose(int x,int y,float f){
+   if((uint)x>=w||(uint)y>=h)return;
+   int k=(x+y*w)*3;
+   for(int c=0;c<3;c++){
+    int v=bytes[k+c];
+    bytes[k+c]=(byte)Mathf.Clamp(v*(1-Mathf.Abs(f))+Mathf.Max(0,f)*(c==2?175:c==1?210:226),0,255);
+   }
+  }
+  for(int j=0;j<h/6;j++){
+   float u=j/(h/6f),ripple=Mathf.Sin(j*1.91f)+Mathf.Sin(j*.183f);
+   int r=Mathf.Max(1,(int)((1.85f+ripple*.8f+u)*w*.018f));
+   int mid=col+(int)(ripple*w*.009f+u*span*.62f);
+   for(int x=-r;x<=r;x++)
+    Expose(mid+x,y0-j,(1-Mathf.Abs((float)x/r))*(1-u)*(.42f+.17f*ripple));
+  }
+  for(int x=-span;x<=span;x++){
+   float a=(float)x/span;
+   int lip=y0+Mathf.RoundToInt(h*(.011f+.032f*a*a+.008f*a));
+   int depth=Mathf.RoundToInt(h*.031f*(1-a*a));
+   for(int y=0;y<depth;y++)Expose(col+x,lip-y,-.76f);
+   Expose(col+x,lip+1,.36f);
+  }
+  for(int j=0;j<h/9;j++){
+   int dx=(int)(span*.12f+j*.51f);
+   for(int k=0;k<Mathf.Max(1,w/238);k++)Expose(col+dx+k,y0+j,-.87f);
+  }
+ }
  IEnumerator Capture(int plate){bool river=StoryEvents1211.Framed;
   if(river)plate=-1;
+  var glimmer=river?view.WorldToViewportPoint(StoryEvents1211.FieldPoint):Vector3.zero;
   int signal=plate<0&&!river?AnomalyDirector.Negative(view):-1;
   if(plate>=0&&(Campaign163.GetInt(Plates)&(1<<plate))!=0)yield break;
   string reason=StoryEvents1211.RiverPlate?Lex.Show(StoryEvents1211.RiverHint):
@@ -346,11 +386,12 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   int th=Mathf.Clamp(Mathf.RoundToInt(frame.height*h/Screen.height),1,h);
   image=new Texture2D(tw,th,TextureFormat.RGB24,false);
   image.ReadPixels(new Rect((w-tw)/2,(h-th)/2,tw,th),0,0,false);
+  if(river)Afterimage(image,new Vector2(.5f+(glimmer.x-.5f)*w/tw,.5f+(glimmer.y-.5f)*h/th));
   // Encode the CPU pixels directly. No full-resolution GPU upload is needed.
   string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());
  Campaign163.AddPhoto(file);
- if(river){StoryEvents1211.Exposed();message=Lex.T("Photo.stored")+"  ·  "+Lex.T("Dir.river");}
+ if(river){Campaign163.SetInt("Colares.Afterimage12",1);StoryEvents1211.Exposed();message=Lex.T("Photo.stored")+"  ·  "+Lex.T("Dir.river");}
  else if(signal>=0){
   AnomalyDirector.Developed(signal);
   var note=AnomalyDirector.SignalNote(signal);

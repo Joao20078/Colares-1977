@@ -62,6 +62,10 @@ public sealed class Narrative121:MonoBehaviour {
   Lex.Line(Account()+"  "+Lex.Key("Press.close"),ink);
   GUILayout.Space(10);
   Lex.Line(Lex.Key("Press.private"),small);
+  if(Campaign163.GetInt(VillageDialogue10.PrivateKey)!=0){
+   Lex.Line(Lex.Key("Thread.safe"),ink);
+   for(int i=0;i<6;i++)if(VillageDialogue10.InConfidence(i))Lex.Line(Objectives1201.ResidentName(i),small);
+  }
   if(Campaign163.GetInt("Colares.Copy181")!=0){
    int reader=CampaignDirector174.LastReader;
    if(reader>=0)Lex.Line(Objectives1201.ResidentName(reader),small);
@@ -118,8 +122,8 @@ public sealed class Narrative121:MonoBehaviour {
   // The same card is temporarily shown on arrival and pinned by the objective action.
   // Time spent in a dialogue, letter, pause or cinematic never eats the reading time.
   if(!ClearView())return;
-  int total=main.Total,next=main.LeavingRoom?0:Chapter(total,0);
-  bool end=main.Length>0&&total==main.Length;
+  int total=main.Total,next=cinematic&&!Menu16.FreeExploration?Mathf.Clamp(cinematic.NextFilm-1,0,7):Chapter(total,0);
+  bool end=main.Length>0&&total==main.Length&&(!cinematic||cinematic.NextFilm>=9);
   if(next!=chapter||end!=complete||total!=count){
    note=chapter==next&&count>=0&&total>count&&!end&&!main.LeavingRoom;
    lifetime=end?10:note?6:total==0?8:6.3f;
@@ -159,6 +163,18 @@ public sealed class Narrative121:MonoBehaviour {
   return style;
  }
  void OnGUI(){
+  bool ready=cinematic&&cinematic.ReviewReady;
+  if(ready&&ClearView()&&!StoryEvents1211.InField&&Event.current.type==EventType.Repaint){
+   float width12=Mathf.Min(Screen.width*.53f,620*TextScale),x12=Screen.width*.034f,y12=Screen.height*.052f;
+   var pen=Type(TextPt(Mathf.Clamp(Screen.height/53,15,23)),Ivory);
+   pen.wordWrap=true;
+   var prompt=Lex.Content(cinematic.ReviewHint);
+   float height=pen.CalcHeight(prompt,width12-28)+18;
+   RetroPrompt143.Ink(new Rect(x12,y12,width12,height),new Color(.046f,.04f,.024f,.92f));
+   RetroPrompt143.Ink(new Rect(x12,y12,3,height),Gold);
+   GUI.Label(new Rect(x12+14,y12+8,width12-28,height-14),prompt,pen);
+   return;
+  }
   if(!pinned&&!View176.Active.goals)return;
   if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading&&!main.LeavingRoom||StoryEvents1211.InField))||!ClearView())return;
   float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
