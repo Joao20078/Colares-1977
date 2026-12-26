@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.4 — Cinematic Storytelling · RC181
+
+Os testes utilizaram reposicionamento e entradas automatizadas. O ensaio com os seis relatos precedeu o ajuste de enquadramento de Raimundo e o acabamento visual da via em carbono. A revisão passou na rota alternativa. As outras cinco leituras pessoais do epílogo, traduções em tela e arquivos de jogadores antigos ainda precisam de teste.
+
 ## Beta 0.9.3 — Mystery & Horror Director · RC180
 
 A execução dos seis encontros teve início e horário controlados. O sorteio espontâneo foi um toque de metal do catálogo anterior. A rota alternativa precedeu o ajuste final de interpretação das cenas. Na rota sugerida, as amostras do cais e da vila à noite ficaram abaixo de 60 FPS no Editor. Faltam percursos contínuos, revisão auditiva e linguística, testes dos outros cinco negativos e releitura de saves antigos de jogadores.

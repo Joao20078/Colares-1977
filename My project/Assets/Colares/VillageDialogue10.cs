@@ -225,6 +225,12 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    prompts.Add(Lex.Key("Hull.follow"));
    if(Campaign163.GetInt("Colares.Bank174")!=0)visitedTopics|=1<<bankIndex;
   }
+  privateIndex=-1;
+  if(CampaignDirector174.CanListen(residentId,book)){
+   privateIndex=prompts.Count;
+   prompts.Add(Lex.Key("Via.ask"));
+   if(CampaignDirector174.Listened(residentId))visitedTopics|=1<<privateIndex;
+  }
   favourIndex=-1;
   if(CampaignDirector174.Offered(residentId,book)){
    favourIndex=prompts.Count;
@@ -254,6 +260,11 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(recordProof){
    lines=new[]{Narrative121.Correction(residentId)};page=0;return;
   }
+  if(index==privateIndex){
+   recordPrivate=true;
+   lines=new[]{Lex.Key("Via.voice"+residentId)};
+   page=0;return;
+  }
   if(index==favourIndex){
    recordFavour=CampaignDirector174.Ready(residentId,book);
    lines=CampaignDirector174.Exchange(residentId,book);
@@ -275,7 +286,8 @@ public sealed class VillageDialogue10 : MonoBehaviour {
  }
  bool choosing;
  int choice,bankIndex=-1,favourIndex=-1;
- bool recordFavour;
+ int privateIndex=-1;
+ bool recordFavour,recordPrivate;
  public static int ClosedFrame {get;private set;}=-1;
  void Close(){if(Speaking){ClosedFrame=Time.frameCount;Phenomena12.Rest(16);}Speaking=null;lines=null;choosing=showing=trying=askingHull=false;
   if(instance==this)instance=null;}
@@ -297,7 +309,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   Phenomena12.Rest(16);
   StartLine();
  instance=this;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
- heard=null;showing=trying=recordTide=recordProof=recordFavour=false;
+ heard=null;showing=trying=recordTide=recordProof=recordFavour=recordPrivate=false;
  page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
  followup=Lex.Key("VillageDialogue.110");followupAnswer=Lex.Key("VillageDialogue.111");
@@ -424,6 +436,10 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(!secondTopic&&page==1&&Speaking){
    Objectives1201.Record(Speaking.residentName);
    Campaign163.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);PlayerPrefs.Save();
+  }
+  if(recordPrivate&&Speaking){
+   CampaignDirector174.Listen(residentId,book);
+   recordPrivate=false;
   }
   if(recordFavour&&Speaking){
    CampaignDirector174.FinishExchange(residentId,book);

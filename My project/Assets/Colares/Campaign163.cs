@@ -226,9 +226,14 @@ namespace Colares {
    int at=json.IndexOf(checksum,StringComparison.Ordinal);
    return at>=0&&string.Equals(Digest(json.Remove(at,checksum.Length).Insert(at,Placeholder)),checksum,StringComparison.Ordinal);
   }
-  // Older v2 saves already assigned chapter two here. Accept both forms.
-  static bool AwaitingDeparture(Record d)=>d.chapter==1&&d.nextFilm==1&&d.evidence.Length==2&&
-   d.evidence.Contains(Evidence[0])&&d.evidence.Contains(Evidence[7])&&!d.exploration;
+  // Keep pre-181 saves, which used only the evidence count, including the
+  // RC179 exception for the room. A newer checkpoint can precede a pending reel.
+  static bool ValidChapter(Record d){
+   int count=d.evidence.Length;
+   if(d.chapter==Narrative121.Chapter(count,0)+1&&d.completed==(count==16))return true;
+   return !d.exploration&&!d.completed&&d.nextFilm>=1&&d.nextFilm<=8&&
+     d.nextFilm<=count/2&&d.chapter==d.nextFilm;
+  }
   static Record Read(string path,int index){
    if(!File.Exists(path))return null;
    try{
@@ -243,7 +248,7 @@ namespace Colares {
        !DateTime.TryParse(d.utc,out _)||d.photos.Any(n=>!SafeName(n))||d.journal.Any(e=>e==null||string.IsNullOrEmpty(e.key))||
        d.evidence.Distinct().Count()!=d.evidence.Length||d.evidence.Except(Evidence).Any()||
        d.documents.Except(Groups.SelectMany(g=>g.ids)).Any()||d.objects.Any(o=>o==null||string.IsNullOrEmpty(o.id))||
-       (d.chapter!=Narrative121.Chapter(d.evidence.Length,0)+1&&!AwaitingDeparture(d))||d.completed!=(d.evidence.Length==16)||
+       !ValidChapter(d)||
        !Intact(json,d.checksum))throw new InvalidDataException();
     return d;
    }catch(Exception e){Debug.LogWarning($"Colares {Path.GetFileName(path)} / {e.GetType().Name}");return null;}

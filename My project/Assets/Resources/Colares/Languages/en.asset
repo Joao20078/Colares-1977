@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: The engine stopped before we reached the pier.
+    m_Localized: Last time, I promised to keep a name secret. It made the front page.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -343,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82
-    m_Localized: Bento hauled in the net and froze with his hand in the air.
+    m_Localized: "Bento eyed my pencil. \u201CAlready know what you\u2019ll write?\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 83
@@ -355,11 +355,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: Raimundo took his hand off the dial.
+    m_Localized: "\u201CIf the song comes back, Miguel, listen for the word.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 86
-    m_Localized: The needle moved all the way across the dial by itself.
+    m_Localized: Same syllable. The needle was at the other end of the dial.
     m_Metadata:
       m_Items: []
   - m_Id: 87
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: I struck the time from the headline. The initials stayed in my notebook.
+    m_Localized: "In Bel\xE9m, I\u2019d crossed the name off the top sheet only."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: Luzia swore she had tied the rope.
+    m_Localized: "\u201CMy grandmother taught me this knot. Try undoing it.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: A plank gave way slightly under my foot.
+    m_Localized: "\u201CStep where I step. If you hear three footsteps, stop.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: I slid the carriage back. I covered the letters one by one.
+    m_Localized: That time, the paper printed the bottom copy.
     m_Metadata:
       m_Items: []
   - m_Id: 100
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: I slipped carbon paper between the two sheets.
+    m_Localized: This time I took out the carbon paper before writing down the names.
     m_Metadata:
       m_Items: []
   - m_Id: 102
@@ -1101,7 +1101,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: The boatman tapped twice on the hull. I opened my notebook on my lap. So far I have only written down my arrival time.
+    m_Localized: "I heard two knocks on the hull. I wrote \u201Cboatman\u201D. Crossed it out. I wasn\u2019t even looking."
     m_Metadata:
       m_Items: []
   - m_Id: 272
@@ -1129,7 +1129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "I struck the names from the copy bound for Bel\xE9m. I can still feel each letter with my fingertip on the sheet underneath."
+    m_Localized: I ran a nail over the back of the page. I could still feel the name. I started over on a clean sheet.
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -4414,6 +4414,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1099
     m_Localized: If they say it was the river, ask where they tied up the canoe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1100
+    m_Localized: What must I make sure to tell them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101
+    m_Localized: That I went back for the net. If all you say is I ran, my grandson will read that someday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1102
+    m_Localized: I used to set out two cups. My daughter could come home any minute.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103
+    m_Localized: "I\u2019ve fixed radios since I was a boy. Now when the music stops I\u2019m scared to open the case."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1104
+    m_Localized: I lit a candle for my neighbour. She was too shy to ask to stay at my place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1105
+    m_Localized: "I told my brother he\u2019d made it up. That\u2019s why he crossed the bridge alone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1106
+    m_Localized: I put a bench by the door. People at the clinic wanted to wait together, even in the rain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1107
+    m_Localized: "\u201CThis bit here. Read the boy the part where I went back.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1108
+    m_Localized: "\u201CShe\u2019s home, Miguel. Coffee? I\u2019ll get another cup.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1109
+    m_Localized: "\u201CWill you read it to me while I open the radio?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1110
+    m_Localized: "\u201CToday she brought her hammock. She didn\u2019t have to ask.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1111
+    m_Localized: "\u201CCan I borrow your pencil? I owe my brother an apology.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1112
+    m_Localized: "\u201CLeave the copy on the bench. We\u2019ll read it together.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1113
+    m_Localized: I left a folded copy at the clinic. Nobody saw me leave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114
+    m_Localized: "I stayed as they read. For the first time, I was afraid I\u2019d hear my own name."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115
+    m_Localized: As the boat turned, a window opened. Then another.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116
+    m_Localized: That same syllable on the boat radio. There were no batteries in it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117
+    m_Localized: My copy bore a deep impression. My name. Backwards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1118
+    m_Localized: The carbon copy
     m_Metadata:
       m_Items: []
   references:

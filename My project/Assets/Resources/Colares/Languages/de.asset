@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: Der Motor stoppte, bevor wir den Pier erreichten.
+    m_Localized: Das letzte Mal versprach ich, einen Namen zu verschweigen. Er stand auf Seite eins.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -343,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82
-    m_Localized: Bento im Netz geschleppt und mit der Hand in der Luft erstarrt.
+    m_Localized: "Bento sah auf meinen Stift. \u201EWissen Sie schon, was Sie schreiben?\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 83
@@ -355,11 +355,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: Raimundo Er nahm seine Hand vom Zifferblatt.
+    m_Localized: "\u201EWenn das Lied wieder einsetzt, Miguel, achten Sie auf das Wort.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 86
-    m_Localized: "Die Nadel bewegte sich von selbst \xFCber das Zifferblatt."
+    m_Localized: Dieselbe Silbe. Der Zeiger war schon am anderen Ende der Skala.
     m_Metadata:
       m_Items: []
   - m_Id: 87
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: Ich strich die Uhrzeit aus der Schlagzeile. Die Initialen blieben im Notizbuch.
+    m_Localized: "In Bel\xE9m hatte ich den Namen nur auf dem obersten Blatt gestrichen."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: Luzia schwor, dass sie das Seil gebunden hatte.
+    m_Localized: "\u201EDen Knoten hat mir meine Gro\xDFmutter gezeigt. Kriegen Sie ihn auf?\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: "Eine Planke gab leicht unter meinem Fu\xDF nach."
+    m_Localized: "\u201ETreten Sie in meine Fu\xDFspuren. Wenn Sie drei Schritte h\xF6ren, bleiben Sie stehen.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "Ich schob den Wagen zur\xFCck. Ich habe die Briefe einer nach dem anderen abgedeckt."
+    m_Localized: Damals druckte die Zeitung den unteren Durchschlag.
     m_Metadata:
       m_Items: []
   - m_Id: 100
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: "Ich legte Kohlepapier zwischen die beiden Bl\xE4tter."
+    m_Localized: Diesmal nahm ich das Kohlepapier heraus, bevor ich die Namen aufschrieb.
     m_Metadata:
       m_Items: []
   - m_Id: 102
@@ -1099,7 +1099,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: "Der Bootsf\xFChrer klopfte zweimal gegen den Rumpf. Ich schlug auf den Knien mein Notizbuch auf. Darin steht bisher nur meine Ankunftszeit."
+    m_Localized: "Zwei Schl\xE4ge am Rumpf. Ich schrieb \u201EBootsf\xFChrer\u201C. Strich es durch. Ich hatte gar nicht hingesehen."
     m_Metadata:
       m_Items: []
   - m_Id: 272
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "Auf der Kopie f\xFCr Bel\xE9m strich ich die Namen durch. Auf dem Blatt darunter sp\xFCre ich noch jeden Buchstaben mit der Fingerspitze."
+    m_Localized: "Ich fuhr mit dem Nagel \xFCber die R\xFCckseite. Der Name war noch sp\xFCrbar. Ich fing auf einem leeren Blatt neu an."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -4412,6 +4412,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1099
     m_Localized: "Wenn es der Fluss gewesen sein soll, fragen Sie, wo das Kanu vert\xE4ut war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1100
+    m_Localized: Was darf in meinem Bericht nicht fehlen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101
+    m_Localized: Dass ich das Netz geholt habe. Wenn da nur steht, ich sei weggerannt, liest mein Enkel das irgendwann.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1102
+    m_Localized: Ich stellte zwei Tassen auf den Tisch. Meine Tochter konnte jeden Moment heimkommen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103
+    m_Localized: "Seit meiner Kindheit repariere ich Radios. Jetzt habe ich Angst, das Geh\xE4use zu \xF6ffnen, wenn die Musik verstummt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1104
+    m_Localized: "Ich z\xFCndete eine Kerze f\xFCr meine Nachbarin an. Sie traute sich nicht zu fragen, ob sie bei mir schlafen darf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1105
+    m_Localized: "Ich sagte meinem Bruder, er h\xE4tte sich das ausgedacht. Deshalb ging er allein \xFCber die Br\xFCcke."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1106
+    m_Localized: Ich stellte eine Bank vor die Krankenstation. Die Leute wollten gemeinsam warten, auch im Regen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1107
+    m_Localized: "\u201EHier. Lesen Sie dem Jungen vor, dass ich zur\xFCckkam.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1108
+    m_Localized: "\u201ESie ist da, Miguel. Kaffee? Ich hole noch eine Tasse.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1109
+    m_Localized: "\u201ELesen Sie mir das vor, w\xE4hrend ich das Radio aufmache?\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1110
+    m_Localized: "\u201EHeute kam sie mit der H\xE4ngematte unterm Arm. Sie musste gar nicht fragen.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1111
+    m_Localized: "\u201ELeihen Sie mir den Stift? Ich muss mich bei meinem Bruder entschuldigen.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1112
+    m_Localized: "\u201ELassen Sie die Kopie auf der Bank. Wir lesen sie zusammen.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1113
+    m_Localized: "Ich lie\xDF eine gefaltete Kopie in der Krankenstation. Niemand sah mich gehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114
+    m_Localized: "Ich blieb, w\xE4hrend sie lasen. Zum ersten Mal hatte ich Angst, meinen Namen zu h\xF6ren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115
+    m_Localized: Als das Boot abdrehte, ging ein Fenster auf. Dann noch eins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116
+    m_Localized: Dieselbe Silbe im Bootsradio. Es waren keine Batterien drin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117
+    m_Localized: "Tief in meine Kopie gedr\xFCckt. Mein Name. Spiegelverkehrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1118
+    m_Localized: Der Durchschlag
     m_Metadata:
       m_Items: []
   references:

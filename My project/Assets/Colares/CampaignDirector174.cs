@@ -9,7 +9,7 @@ namespace Colares
         static readonly int[] route = { 0,7, 6,1, 4,2, 5,9, 15,8, 11,10, 3,12, 14,13 };
         // Dramatic targets, not a measurement of the player. The last entry
         // belongs to the return trip, after the sixteenth document.
-        static readonly float[] arc = { .15f, .25f, .45f, .55f, .75f, .85f, .90f, 1f, .35f };
+        static readonly float[] arc = { .11f, .23f, .40f, .61f, .46f, .72f, .86f, 1f, .23f };
         static readonly float[] secondCut = { .67f,.72f,.61f,.62f,.66f,.72f,.61f,.69f };
         static readonly float[] firstCut = { .30f,.27f,.29f,.24f,.33f,.25f,.23f,.32f };
 
@@ -84,8 +84,48 @@ namespace Colares
             }
         }
 
+        // These are private, optional interviews. A question counts only once the
+        // player has read the reply. The last reader is frozen when the story goes to press.
+        const string Interviews="Colares.Private181", Reader="Colares.Reader181";
+        internal static bool CanListen(int i,Investigation11 book) =>
+            i>=0&&i<6&&book&&book.Total>=2&&Campaign163.Active>=0&&!Menu16.FreeExploration&&
+            !Narrative121.Filed&&(Returned(i)||(Campaign163.GetInt("Colares.Interviews1201")&(1<<i))!=0);
+        internal static bool Listened(int i)=>i>=0&&i<6&&(Campaign163.GetInt(Interviews)&(1<<i))!=0;
+        internal static void Listen(int i,Investigation11 book){
+            if(!CanListen(i,book)||Listened(i))return;
+            Campaign163.SetInt(Interviews,Campaign163.GetInt(Interviews)|(1<<i));
+            Campaign163.SetInt(Reader,i+1);
+        }
+        internal static int LastReader {
+            get {
+                if(Campaign163.Active<0||Menu16.FreeExploration)return -1;
+                int i=Campaign163.GetInt(Reader)-1;
+                return Listened(i)?i:-1;
+            }
+        }
+        internal static string ReturnLine {
+            get {
+                int i=LastReader;
+                return Lex.Key(i>=0?"Via.back"+i:
+                    Campaign163.GetInt("Colares.Interviews1201")!=0||Campaign163.GetInt(Replies)!=0?
+                    "Via.bench":"Via.alone");
+            }
+        }
+        internal static void PrivateNotes(GUIStyle label,GUIStyle ink){
+            if(Campaign163.Active<0||Menu16.FreeExploration||Campaign163.GetInt(Interviews)==0)return;
+            Lex.Line(Lex.Key("Via.ask"),label);
+            for(int i=0;i<6;i++)if(Listened(i)){
+                Lex.Line(Objectives1201.ResidentName(i),label);
+                Lex.Line(Lex.Key("Via.voice"+i),ink);
+                GUILayout.Space(8);
+            }
+        }
+
+        // Time for the reader to look up. Only the end of this interval fades out.
+        static readonly float[] hold={0,2.15f,3.2f,2.85f,3.8f,3.5f,2.8f,3.45f,4.25f};
+        internal static float PauseBefore(int sequence)=>hold[Mathf.Clamp(sequence,0,8)];
         internal static float Recovery(int count) => Mathf.Lerp(31, 10, Pressure(count));
-        internal static float ResponseDelay(int count) => Mathf.Lerp(2.65f, .85f, Pressure(count));
+        internal static float ResponseDelay(int count) => Mathf.Lerp(4.2f, 1.65f, Pressure(count));
         internal static float RestInScore(int count) => Mathf.Lerp(36, 16, Pressure(count));
 
         // Remember Miguel's answer, not an objective truth about the crossing.

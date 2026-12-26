@@ -56,6 +56,21 @@ namespace Colares.EditorTools {
      Frame(early?"pedido-inicial":(step==0?"pedido-":"resposta-morador-")+i);yield return 5;
     }
     Assert(((Campaign163.GetInt("Colares.Replies179")&(1<<i))!=0)==!early,"Conclusão no momento correto "+i);
+    if(!early&&Arg("-story181")){
+     int index=Read<int>(talk,"privateIndex");
+     Assert(index>=0,"Pergunta pessoal "+i);
+     for(int j=0;j<14&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 3;}
+     Assert(Read<int>(talk,"choice")==index,"Foco da pergunta "+i);
+     if(i==0){Frame("pergunta-pessoal");yield return 4;}
+     yield return K.E;yield return 7;
+     float until=Time.unscaledTime+2f;
+     while(Time.unscaledTime<until)yield return 2;
+     Assert(Campaign163.GetInt("Colares.Private181")==((1<<i)-1),"Sem registro antes da leitura "+i);
+     Frame("voz-"+i);yield return 4;
+     for(int j=0;j<3&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 6;}
+     Assert(Campaign163.GetInt("Colares.Private181")==((2<<i)-1)&&Campaign163.GetInt("Colares.Reader181")==i+1,"Lembrança "+i);
+     Debug.Log("RC181 relato "+i+" "+actor.residentName);
+    }
     yield return K.Escape;yield return 9;
     Assert(!VillageDialogue10.Speaking&&visitor.enabled&&motor.enabled,"Retomar "+i);
     if(early)yield break;

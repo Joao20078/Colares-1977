@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Le moteur s'est arr\xEAt\xE9 avant d'atteindre la jet\xE9e."
+    m_Localized: "La derni\xE8re fois, j\u2019ai promis de taire un nom. Il a fait la une."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -343,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82
-    m_Localized: "Bento Il est sorti dans le filet et s'est fig\xE9 de la main dans l'air."
+    m_Localized: "Bento regardait mon crayon. \xAB Vous savez d\xE9j\xE0 quoi \xE9crire ? \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 83
@@ -355,11 +355,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "Raimundo Il a enlev\xE9 sa main du cadran."
+    m_Localized: "\xAB Si la chanson reprend, Miguel, \xE9coutez bien le mot. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 86
-    m_Localized: "L'aiguille s'est d\xE9plac\xE9e tout seul sur le cadran."
+    m_Localized: "La m\xEAme syllabe. L\u2019aiguille \xE9tait d\xE9j\xE0 \xE0 l\u2019autre bout du cadran."
     m_Metadata:
       m_Items: []
   - m_Id: 87
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "J\u2019ai ray\xE9 l\u2019heure du titre. Les initiales sont rest\xE9es dans mon carnet."
+    m_Localized: "\xC0 Bel\xE9m, j\u2019avais ray\xE9 le nom sur la premi\xE8re feuille seulement."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "Luzia J'ai jur\xE9 qu'elle avait attach\xE9 la corde."
+    m_Localized: "\xAB Ma grand-m\xE8re m\u2019a appris ce n\u0153ud. Essayez de le d\xE9faire. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: "Une planche s'est gliss\xE9e sous mon pied."
+    m_Localized: "\xAB Marchez dans mes pas. Si vous entendez un troisi\xE8me pas, arr\xEAtez-vous. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "J'ai gliss\xE9 la voiture. J'ai couvert les lettres une par une."
+    m_Localized: "Ce jour-l\xE0, le journal a imprim\xE9 le double du dessous."
     m_Metadata:
       m_Items: []
   - m_Id: 100
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: "J\u2019ai gliss\xE9 du papier carbone entre les deux feuilles."
+    m_Localized: "Cette fois, j\u2019ai retir\xE9 le carbone avant de noter les noms."
     m_Metadata:
       m_Items: []
   - m_Id: 102
@@ -1099,7 +1099,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: "Le batelier a frapp\xE9 deux fois sur la coque. J\u2019ai ouvert mon carnet sur mes genoux. Je n\u2019y ai not\xE9 que l\u2019heure de mon arriv\xE9e."
+    m_Localized: "Deux coups sur la coque. J\u2019ai \xE9crit \xAB batelier \xBB. J\u2019ai ratur\xE9. Je ne regardais m\xEAme pas."
     m_Metadata:
       m_Items: []
   - m_Id: 272
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "J\u2019ai ray\xE9 les noms sur l\u2019exemplaire pour Bel\xE9m. Sur la feuille du dessous, je sens encore chaque lettre du bout du doigt."
+    m_Localized: "J\u2019ai pass\xE9 l\u2019ongle au dos de la feuille. On sentait encore le nom. J\u2019ai repris sur une page vierge."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -4412,6 +4412,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1099
     m_Localized: "Si on vous dit que c\u2019\xE9tait le fleuve, demandez o\xF9 ils ont attach\xE9 la pirogue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1100
+    m_Localized: "Qu\u2019est-ce que je dois absolument raconter ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101
+    m_Localized: "Que je suis revenu chercher le filet. Si vous \xE9crivez juste que j\u2019ai fui, mon petit-fils finira par le lire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1102
+    m_Localized: "Je laissais deux tasses sur la table. Ma fille pouvait rentrer \xE0 tout moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103
+    m_Localized: "Je r\xE9pare des postes depuis tout petit. Maintenant, quand la musique s\u2019arr\xEAte, j\u2019ai peur d\u2019ouvrir le bo\xEEtier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1104
+    m_Localized: "J\u2019ai allum\xE9 un cierge pour ma voisine. Elle n\u2019osait pas me demander de dormir chez moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1105
+    m_Localized: "J\u2019ai dit \xE0 mon fr\xE8re qu\u2019il inventait tout. C\u2019est pour \xE7a qu\u2019il a travers\xE9 le pont seul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1106
+    m_Localized: "J\u2019ai mis un banc \xE0 l\u2019entr\xE9e du dispensaire. M\xEAme sous la pluie, les gens voulaient attendre ensemble."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1107
+    m_Localized: "\xAB L\xE0. Lisez au petit le passage o\xF9 je reviens. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1108
+    m_Localized: "\xAB Elle est rentr\xE9e, Miguel. Un caf\xE9 ? Je sors une autre tasse. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1109
+    m_Localized: "\xAB Vous me faites la lecture pendant que j\u2019ouvre le poste ? \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1110
+    m_Localized: "\xAB Aujourd\u2019hui elle est venue avec son hamac sous le bras. Sans avoir \xE0 demander. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1111
+    m_Localized: "\xAB Votre crayon, s\u2019il vous pla\xEEt ? Je dois des excuses \xE0 mon fr\xE8re. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1112
+    m_Localized: "\xAB Laissez le double sur le banc. On le lira ensemble. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1113
+    m_Localized: "J\u2019ai laiss\xE9 un double pli\xE9 au dispensaire. Personne ne m\u2019a vu partir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114
+    m_Localized: "Je suis rest\xE9 pendant la lecture. Pour la premi\xE8re fois, j\u2019ai eu peur d\u2019entendre mon nom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115
+    m_Localized: "Quand la barque a vir\xE9, une fen\xEAtre s\u2019est ouverte. Puis une autre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116
+    m_Localized: "La m\xEAme syllabe sur la radio de la barque. Elle n\u2019avait pas de piles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117
+    m_Localized: "Sur mon double, une empreinte profonde. Mon nom. \xC0 l\u2019envers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1118
+    m_Localized: Le double
     m_Metadata:
       m_Items: []
   references:

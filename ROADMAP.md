@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.4 — Cinematic Storytelling · RC181
+
+Comparar uma partida sem relatos pessoais com outra em que Miguel revisita os moradores antes de publicar. Medir o tempo de leitura em idiomas longos e testar a entrega da reportagem em diferentes pontos das rotinas.
+
 ## Beta 0.9.3 — Mystery & Horror Director · RC180
 
 A próxima rodada deve registrar em quais capítulos os jogadores encontram os sinais sem conhecer suas condições. Comparar períodos de silêncio e encontros interrompidos, além do tempo de quadro no cais e na vila à noite.

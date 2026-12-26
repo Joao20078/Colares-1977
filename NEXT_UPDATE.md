@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.4 — Cinematic Storytelling · RC181
+
+Rever a cena de entrega com Bento, Celina, Raimundo, Luzia e Antônio como últimos moradores ouvidos. Fazer um percurso completo sem reposicionar Miguel, conferir saves antigos em perfil de teste e repetir a noite no cais. Manter a Beta distribuída durante a rodada de observações.
+
 ## Beta 0.9.3 — Mystery & Horror Director · RC180
 
 Em um perfil de teste, continuar uma partida anterior, usar o visor em cada região e conferir as abas Sinais e Fotos depois de reabrir o jogo. Medir uma noite completa em ritmo normal, incluindo a mata depois da capela e os acessos às casas. Preservar a Beta já distribuída até encerrar o playtest.

@@ -353,6 +353,7 @@ public sealed class Notebook107:MonoBehaviour {
    if(investigation.Total==0)Lex.Line(Lex.Key("Dir.motive"),ink);
   }else if(tab==3){
    int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
+   CampaignDirector174.PrivateNotes(small,ink);
    CampaignDirector174.DrawCases(investigation,small,ink);
    if(interviews==0&&Campaign163.GetInt("Colares.Requests179")==0)Lex.Line(Lex.Key("Notebook.41"),ink);
    foreach(var person in VillageResident10.ActiveResidents){

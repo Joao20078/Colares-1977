@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.4 — Cinematic Storytelling · RC181
+
+O capítulo agora espera a passagem cinematográfica. O diretor reduz a pressão ao chegar ao posto e retoma a tensão na capela. Novos retratos, falas opcionais, anotações privadas e uma entrega da reportagem que varia conforme quem Miguel ouviu. As tabelas de dez idiomas têm 19 chaves novas e 11 revisadas.
+
 ## Beta 0.9.3 — Mystery & Horror Director · RC180
 
 A seleção considera o que Miguel já viu, como se desloca e quanto tempo passou em silêncio. Novos sinais no cais, nas casas, na vila e na mata usam luz, som e resposta ao olhar. O visor preserva o encontro ativo. O caderno guarda o relato depois do detalhe decisivo. As anotações e reações acrescentam 12 chaves aos dez idiomas.

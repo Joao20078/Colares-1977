@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: El motor se detuvo antes de llegar al muelle.
+    m_Localized: "La otra vez promet\xED guardar un nombre en secreto. Sali\xF3 en portada."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -343,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82
-    m_Localized: "Bento Llev\xF3 en la red y se congel\xF3 con su mano en el aire."
+    m_Localized: "Bento mir\xF3 mi l\xE1piz. \xAB\xBFYa sabe qu\xE9 va a escribir?\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 83
@@ -355,11 +355,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "Raimundo Se quit\xF3 la mano de la esfera."
+    m_Localized: "\xABSi vuelve la canci\xF3n, don Miguel, f\xEDjese en la palabra\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 86
-    m_Localized: "La aguja se movi\xF3 todo el camino a trav\xE9s de la esfera por s\xED misma."
+    m_Localized: "La misma s\xEDlaba. La aguja ya estaba en el otro extremo."
     m_Metadata:
       m_Items: []
   - m_Id: 87
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "Tach\xE9 la hora del titular. Las iniciales se quedaron en mi cuaderno."
+    m_Localized: "En Bel\xE9m solo tach\xE9 el nombre en la hoja de arriba."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "Luzia jur\xF3 que hab\xEDa atado la cuerda."
+    m_Localized: "\xABMi abuela me ense\xF1\xF3 ese nudo. A ver si lo desata\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: Una tabla me dio un poco debajo de mi pie.
+    m_Localized: "\xABPise donde piso yo. Si oye tres pasos, pare\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -411,7 +411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "Devolv\xED el carro. Cubr\xED las cartas una a una."
+    m_Localized: "Aquella vez el peri\xF3dico imprimi\xF3 la copia de abajo."
     m_Metadata:
       m_Items: []
   - m_Id: 100
@@ -419,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101
-    m_Localized: "Puse papel carb\xF3n entre las dos hojas."
+    m_Localized: "Esta vez quit\xE9 el papel carb\xF3n antes de apuntar los nombres."
     m_Metadata:
       m_Items: []
   - m_Id: 102
@@ -1099,7 +1099,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 271
-    m_Localized: "El barquero golpe\xF3 dos veces el casco. Abr\xED el cuaderno sobre las rodillas. Solo he apuntado la hora de llegada."
+    m_Localized: "O\xED dos golpes en el casco. Escrib\xED \xABbarquero\xBB. Lo tach\xE9. Ni siquiera estaba mirando."
     m_Metadata:
       m_Items: []
   - m_Id: 272
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 278
-    m_Localized: "Tach\xE9 los nombres de la copia para Bel\xE9m. A\xFAn siento cada letra con la yema del dedo en la hoja de abajo."
+    m_Localized: "Pas\xE9 la u\xF1a por el reverso. A\xFAn se notaba el nombre. Empec\xE9 de nuevo en una hoja limpia."
     m_Metadata:
       m_Items: []
   - m_Id: 279
@@ -4412,6 +4412,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1099
     m_Localized: "Si le dicen que era el r\xEDo, pregunte d\xF3nde amarraron la canoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1100
+    m_Localized: "\xBFQu\xE9 no puedo dejar de contar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1101
+    m_Localized: "Que volv\xED por la red. Si solo pone que corr\xED, un d\xEDa lo leer\xE1 mi nieto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1102
+    m_Localized: "Yo dejaba dos tazas en la mesa. Mi hija pod\xEDa volver en cualquier momento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1103
+    m_Localized: "Arreglo radios desde chico. Ahora, cuando para la m\xFAsica, me da miedo abrir la caja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1104
+    m_Localized: "Encend\xED una vela por mi vecina. Le daba verg\xFCenza pedirme dormir en mi casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1105
+    m_Localized: "Le dije a mi hermano que se lo hab\xEDa inventado. Por eso cruz\xF3 el puente solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1106
+    m_Localized: "Puse un banco en la puerta. La gente del puesto quer\xEDa esperar junta, hasta bajo la lluvia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1107
+    m_Localized: "\xABAqu\xED. L\xE9ale al ni\xF1o la parte en que volv\xED\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1108
+    m_Localized: "\xABYa lleg\xF3, don Miguel. \xBFUn caf\xE9? Traigo otra taza\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1109
+    m_Localized: "\xAB\xBFMe lo lee mientras abro la radio?\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1110
+    m_Localized: "\xABHoy vino con la hamaca bajo el brazo. Ni tuvo que pedirlo\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1111
+    m_Localized: "\xAB\xBFMe presta el l\xE1piz? Quiero pedirle perd\xF3n a mi hermano\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1112
+    m_Localized: "\xABDeje la copia en el banco. La leemos juntos\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1113
+    m_Localized: "Dej\xE9 una copia doblada en el puesto. Nadie me vio salir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1114
+    m_Localized: "Me qued\xE9 mientras le\xEDan. Por primera vez tem\xED o\xEDr mi nombre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115
+    m_Localized: "Al virar la barca, se abri\xF3 una ventana. Luego otra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1116
+    m_Localized: "La misma s\xEDlaba en la radio de la canoa. No ten\xEDa pilas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1117
+    m_Localized: "En mi copia, una marca profunda. Mi nombre. Al rev\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1118
+    m_Localized: La segunda copia
     m_Metadata:
       m_Items: []
   references:

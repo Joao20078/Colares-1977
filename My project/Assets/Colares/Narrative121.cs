@@ -42,6 +42,7 @@ public sealed class Narrative121:MonoBehaviour {
  internal static void FileCopy(int opening){
   if(Filed||Campaign163.Active<0)return;
   Campaign163.SetInt(Edition,1+Mathf.Clamp(opening,0,1)+2*Source);
+  if(!Menu16.FreeExploration)Campaign163.SetInt("Colares.Copy181",1);
  }
  internal static string Heading(int opening)=>Lex.Key("Press.head"+opening);
  internal static string Lead(int opening)=>Lex.Key("Press.lead"+opening);
@@ -60,6 +61,14 @@ public sealed class Narrative121:MonoBehaviour {
   Lex.Line(Account()+"  "+Lex.Key("Press.close"),ink);
   GUILayout.Space(10);
   Lex.Line(Lex.Key("Press.private"),small);
+  if(Campaign163.GetInt("Colares.Copy181")!=0){
+   int reader=CampaignDirector174.LastReader;
+   if(reader>=0)Lex.Line(Objectives1201.ResidentName(reader),small);
+   Lex.Line(CampaignDirector174.ReturnLine,ink);
+   Lex.Line(Lex.Key("Via.last"+Opening),ink);
+   Lex.Line(Lex.Key("Via.name"),ink);
+   GUILayout.Space(10);
+  }
   int witness=Campaign163.GetInt("Colares.Confidant179")-1;
   if(CampaignDirector174.Returned(witness)){
    Lex.Line(Objectives1201.ResidentName(witness),small);
@@ -100,7 +109,7 @@ public sealed class Narrative121:MonoBehaviour {
   if(wash)Destroy(wash);
   if(headline)Destroy(headline);
  }
- bool ClearView()=>main&&Time.timeScale>0&&!(cinematic&&cinematic.Playing)&&!StoryEvents1211.Active&&
+ bool ClearView()=>main&&Time.timeScale>0&&!(cinematic&&(cinematic.Playing||cinematic.WaitingForCut))&&!StoryEvents1211.Active&&
   !VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!FoundationPlayer.Reaching&&!InteractionFocus120.Blocked()&&InteractionFocus120.View();
  internal void RestorePage(){chapter=count=-1;pinned=false;note=false;remaining=0;}
  void LateUpdate(){

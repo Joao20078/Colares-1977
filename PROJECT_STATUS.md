@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.4 — Cinematic Storytelling · RC181
+
+Em A segunda via, o erro de Miguel em Belém volta à tona enquanto os moradores leem a reportagem. A RC181 passou por duas campanhas guiadas em Play Mode, uma com seis relatos pessoais e outra sem eles. [Relatório e 41 capturas](My%20project/QA/Story181.md). Nenhum executável novo.
+
 ## Beta 0.9.3 — Mystery & Horror Director · RC180
 
 A RC180 acrescenta seis encontros noturnos opcionais, registros fotográficos e comentários de testemunhas. O Editor completou duas rotas guiadas por manchetes diferentes. O ensaio de interrupção verificou que Miguel não antecipa o sino no caderno. [Relatório, medições e 31 capturas](My%20project/QA/Mystery180.md). Revisão local sem build.

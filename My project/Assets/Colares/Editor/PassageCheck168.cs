@@ -297,9 +297,26 @@ namespace Colares.EditorTools {
    IEnumerator Film(int index){
     Time.captureDeltaTime=.112f;
     bool shot=false,late=false,desk=false,roll=false,main=false,finalCut=false;
-    bool departure=false;
+    bool departure=false,returnShot=false,carbon=false,card=false,proof=false;
+    bool story181=Arg("-story181");
+    int seen=0;
     for(int a=0;a<3600&&film.Playing;a++){
      float t=Read<float>(film,"elapsed");
+     if(story181){
+      int beatIndex=Read<int>(film,"beat");
+      if(beatIndex>=0)seen|=1<<(beatIndex%3);
+      if(index==8){
+       if(!proof&&t>11){proof=true;Frame("prova");}
+       if(!returnShot&&t>19){
+        returnShot=true;Frame("leitura");
+        bool privateReply=Arg("-quests179");
+        Assert(Campaign163.GetInt("Colares.Copy181")==1&&Campaign163.GetInt("Colares.Private181")== (privateReply?63:0),"Vozes e segunda via");
+        Debug.Log($"RC181 leitura pessoa={Campaign163.GetInt("Colares.Reader181")} plano={Read<VillageResident10>(film,"witness")} manchete={Read<int>(film,"lead")}");
+       }
+       if(!carbon&&beatIndex==26&&Read<float>(film,"localTime")>.29f){carbon=true;Frame("carbono");}
+       if(!card&&beatIndex==26&&Read<float>(film,"localTime")>.73f){card=true;Frame("cartela");}
+      }
+     }
      if(t>1.68f&&!shot){shot=true;Frame(chapters[index]);if(index==8)yield return 4;}
      if(!main&&t>6.9f){
       main=true;
@@ -334,6 +351,11 @@ namespace Colares.EditorTools {
     Debug.Log($"RC168 filme {index} ativo={film.Playing} jogador={visitor.enabled} motor={motor.enabled} créditos={Read<float>(menu,"creditTime")}");
     Assert(shot&&!film.Playing&&visitor.enabled&&motor.enabled,"Filme "+index);
     if(index==8)Assert(desk&&roll&&(!DirectorRun||departure),"Encerramento");
+    if(story181){
+     Assert(seen==7&&!Object.FindObjectsByType<VillageResident10>().Any(r=>r&&Read<bool>(r,"Recounting")),"Fim dos planos "+index);
+     if(index==8)Assert(proof&&returnShot&&carbon&&card,"Via completa");
+     Debug.Log($"RC181 filme={index} três planos, controle e moradores liberados");
+    }
     yield return 14;
    }
    var intro=Film(0);while(intro.MoveNext())yield return intro.Current;
@@ -517,7 +539,35 @@ namespace Colares.EditorTools {
      }
      Pose(new Vector3(-3,.14f,center.z),new Vector3(0,1,center.z));motor.enabled=true;
     }
-    for(int n=0;n<500&&!film.Playing;n++)yield return 2;
+    if(Arg("-story181")&&pair==1){
+     for(int i=0;i<170&&Read<float>(film,"settle")<.85f&&!film.Playing;i++)yield return 1;
+     Assert(!film.Playing&&Read<float>(film,"settle")>=.85f,"Pausa antes do corte");
+     yield return K.Tab;yield return 8;
+     Assert(Notebook107.IsOpen&&!film.Playing&&Read<float>(film,"settle")==0,"Suspender passagem");
+     yield return K.Escape;yield return 10;
+     Assert(!film.Playing,"Volta ao controle antes da passagem");
+     Debug.Log("RC181 caderno interrompe a espera do capítulo 3");
+     if(detour){
+      for(int i=0;i<50&&Campaign163.Pending&&!film.Playing;i++)yield return 1;
+      Assert(!film.Playing&&!Campaign163.Pending,"Salvar antes do corte");
+      Campaign163.Scan();
+      var hold=Campaign163.Slot(0);
+      Assert(hold!=null&&hold.nextFilm==2&&hold.chapter==2&&hold.evidence.Length==4&&
+        !Campaign163.Recovered(0)&&!hold.completed,"Disco aguarda capítulo 3");
+      typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+      menu.SendMessage("Load");yield return 12;
+      Assert(!film.Playing&&inv.Total==4&&visitor.enabled&&Read<int>(film,"next")==2,"Recuperar pausa de capítulo");
+      Debug.Log("RC181 reabertura com quatro pistas antes do terceiro filme");
+     }
+    }
+    bool fade181=false;
+    for(int n=0;n<500&&!film.Playing;n++){
+     if(Arg("-story181")&&!fade181&&Read<float>(film,"settle")>1.5f){
+      fade181=true;
+      if(pair==2)Frame("espera");
+     }
+     yield return 2;
+    }
     Assert(film.ActiveSequence==pair+1,"Cena esperada "+(pair+1)+" real="+film.ActiveSequence);
     var roll=Film(pair+1);while(roll.MoveNext())yield return roll.Current;
     for(int n=0;n<420&&Campaign163.Pending;n++)yield return 2;
@@ -554,6 +604,7 @@ namespace Colares.EditorTools {
     }
     if(pair==7&&Arg("-quests179")){
      Assert(Campaign163.GetInt("Colares.Requests179")==63&&Campaign163.GetInt("Colares.Replies179")==63,"Restaurar pedidos");
+     if(Arg("-story181"))Assert(Campaign163.GetInt("Colares.Private181")==63&&Campaign163.GetInt("Colares.Reader181")==6,"Preservar seis relatos no epílogo");
      Debug.Log("RC179Q seis pedidos preservados no epílogo");
     }
     if(pair==5){
