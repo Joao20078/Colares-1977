@@ -1,0 +1,681 @@
+
+Release185-rc16antes.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC16 casa Casa 0 centro=(-13.00, 0.00, -65.00) acesso=(-6.72, 0.00, -65.00)
+RC16 casa Casa 1 centro=(13.00, 0.00, -65.00) acesso=(6.72, 0.00, -65.00)
+RC16 casa Casa 2 centro=(-13.00, 0.00, -47.00) acesso=(-6.72, 0.00, -47.00)
+RC16 casa Casa 3 centro=(13.04, 0.00, -47.65) acesso=(6.76, 0.00, -47.65)
+RC16 casa Casa 5 centro=(13.40, 0.00, -28.65) acesso=(7.12, 0.00, -28.65)
+RC16 casa Casa 6 centro=(-13.00, 0.00, -11.00) acesso=(-6.72, 0.00, -11.00)
+RC16 casa Casa 7 centro=(13.95, 0.00, -10.97) acesso=(7.67, 0.00, -10.97)
+RC16 casa Casa 8 centro=(-13.00, 0.00, 7.00) acesso=(-6.72, 0.00, 7.00)
+RC16 casa Casa 9 centro=(14.09, 0.00, 6.60) acesso=(7.81, 0.00, 6.60)
+RC16 casa Casa 10 centro=(-13.23, 0.00, 24.37) acesso=(-6.95, 0.00, 24.37)
+RC16 casa Casa 11 centro=(13.66, 0.00, 25.68) acesso=(7.38, 0.00, 25.68)
+RC16 casa Casa 12 centro=(-13.80, 0.00, 43.32) acesso=(-7.52, 0.00, 43.32)
+RC16 casa Casa 13 centro=(13.13, 0.00, 42.17) acesso=(6.85, 0.00, 42.17)
+RC16 pessoa Seu Bento início=(-59.00, 0.32, -32.00) rumo=(-64.00, 0.32, -32.00)
+RC16 pessoa Dona Celina início=(5.00, -0.03, -49.00) rumo=(2.00, 0.08, -42.00)
+RC16 pessoa Raimundo início=(4.00, -0.03, -64.00) rumo=(2.00, 0.08, -60.00)
+RC16 pessoa Luzia início=(-2.00, 0.08, 171.00) rumo=(1.00, 0.08, 175.00)
+RC16 pessoa Antonio início=(8.00, -0.03, 1.00) rumo=(16.00, -0.03, 0.00)
+RC16 pessoa Francisca início=(-9.00, -0.03, 109.00) rumo=(-3.00, -0.03, 108.00)
+RC16 pessoa Joana Sales início=(4.36, -0.05, -33.43) rumo=(4.32, 0.00, -29.86)
+RC16 pessoa Nilo Pires início=(18.68, 0.04, -0.60) rumo=(26.14, 0.05, -0.40)
+RC159 captura casa-1 1920x1080
+RC159 captura casa-3 1920x1080
+RC159 captura casa-9 1920x1080
+RC16 dia id=0 posição=(-59.13, 0.32, -32.00) percurso=42,7 salto=0,13 ações=Pescando/Voltando/Caminhando
+RC16 dia id=1 posição=(4.95, -0.03, -48.88) percurso=58,8 salto=0,18 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Cuidando da varanda
+RC16 dia id=2 posição=(3.95, -0.03, -63.86) percurso=38,0 salto=0,19 ações=Verificando o rádio/Caminhando/Aguardando na rua/Voltando/Descansando
+RC16 dia id=3 posição=(-0.15, 0.03, 173.56) percurso=29,0 salto=0,13 ações=Descansando/Caminhando/Observando a rua/Voltando/Arrumando as fitas
+RC16 dia id=4 posição=(12.62, -0.03, 0.34) percurso=49,1 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo o caminho/Aguardando na rua
+RC16 dia id=5 posição=(-4.09, 0.00, 108.81) percurso=55,6 salto=0,27 ações=Indo à venda/Buscando mantimentos/Voltando/Sentada/Caminhando/Verificando o rádio/Descansando
+RC16 dia id=6 posição=(4.36, -0.05, -33.31) percurso=29,6 salto=0,14 ações=Voltando/Descansando/Caminhando/Separando encomendas
+RC16 dia id=7 posição=(18.78, 0.04, -0.60) percurso=46,0 salto=0,17 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima dia sol=1,00 chuva=0,05 contatos=0 movimento=FF
+RC159 captura dia-0 1920x1080
+RC159 captura dia-1 1920x1080
+RC159 captura dia-6 1920x1080
+RC16 tarde id=0 posição=(-59.12, 0.32, -32.00) percurso=20,4 salto=0,13 ações=Pescando/Caminhando/Voltando
+RC16 tarde id=1 posição=(4.29, -0.03, -47.35) percurso=18,7 salto=0,13 ações=Arrumando a varanda/Descansando/Caminhando/Cuidando da varanda/Voltando
+RC16 tarde id=2 posição=(3.94, -0.03, -63.89) percurso=22,2 salto=0,19 ações=Voltando/Descansando/Caminhando/Verificando o rádio
+RC16 tarde id=3 posição=(0.10, 0.03, 173.80) percurso=20,1 salto=0,13 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Observando a rua
+RC16 tarde id=4 posição=(8.13, -0.03, 0.98) percurso=20,9 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo o caminho
+RC16 tarde id=5 posição=(-7.35, -0.01, 108.72) percurso=13,0 salto=0,14 ações=Arrumando a varanda/Voltando/Sentada/Caminhando/Descansando
+RC16 tarde id=6 posição=(4.35, -0.05, -32.61) percurso=13,9 salto=0,14 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Separando encomendas
+RC16 tarde id=7 posição=(22.20, 0.04, -0.51) percurso=17,0 salto=0,17 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima tarde sol=0,47 chuva=0,05 contatos=0 movimento=FF
+RC159 captura tarde-3 1920x1080
+RC159 captura tarde-5 1920x1080
+RC16 noite id=0 posição=(-62.06, 0.32, -32.00) percurso=14,6 salto=0,09 ações=Observando o rio/Ronda noturna/Voltando
+RC16 noite id=1 posição=(6.67, -0.03, -47.04) percurso=7,4 salto=0,10 ações=Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=2 posição=(6.60, -0.03, -65.64) percurso=9,0 salto=0,11 ações=Recolhendo as coisas/Escutando o sinal/Voltando para casa/Olhando a rua
+RC16 noite id=3 posição=(-0.41, 0.03, 173.12) percurso=16,0 salto=0,09 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Ronda noturna
+RC16 noite id=4 posição=(7.82, -0.03, 7.19) percurso=18,4 salto=0,12 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=5 posição=(-6.28, -0.01, 108.55) percurso=15,2 salto=0,10 ações=Recolhendo as coisas/Voltando/Sentada/Ronda noturna/Conferindo o caminho
+RC16 noite id=6 posição=(6.46, -0.05, -29.25) percurso=20,0 salto=0,11 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=7 posição=(13.80, 0.04, -3.92) percurso=28,2 salto=0,12 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 clima noite sol=0,00 chuva=0,05 contatos=0 movimento=FF
+RC159 captura noite-2 1920x1080
+RC159 captura noite-4 1920x1080
+RC16 chuva id=0 posição=(-59.14, 0.32, -32.00) percurso=2,9 salto=0,15 ações=Retornando ao ponto inicial/Aguardando a chuva
+RC16 chuva id=1 posição=(5.09, -0.03, -48.89) percurso=2,4 salto=0,16 ações=Aguardando a chuva/Retornando ao ponto inicial
+RC16 chuva id=2 posição=(4.10, -0.03, -64.07) percurso=3,0 salto=0,17 ações=Aguardando a chuva/Retornando ao ponto inicial
+RC16 chuva id=3 posição=(-1.93, 0.02, 171.10) percurso=2,5 salto=0,16 ações=Aguardando a chuva/Retornando ao ponto inicial
+RC16 chuva id=4 posição=(8.00, -0.03, 1.13) percurso=6,1 salto=0,20 ações=Aguardando a chuva/Retornando ao ponto inicial
+RC16 chuva id=5 posição=(-8.96, 0.01, 108.99) percurso=1,5 salto=0,17 ações=Retornando ao ponto inicial/Aguardando a chuva
+RC16 chuva id=6 posição=(4.37, -0.05, -33.29) percurso=6,7 salto=0,17 ações=Aguardando a chuva/Retornando ao ponto inicial
+RC16 chuva id=7 posição=(18.58, 0.04, -0.67) percurso=3,5 salto=0,20 ações=Retornando ao ponto inicial/Aguardando a chuva
+RC16 clima chuva sol=1,00 chuva=0,94 contatos=0 movimento=FF
+RC159 captura chuva-0 1920x1080
+RC159 captura chuva-1 1920x1080
+RC159 captura chuva-5 1920x1080
+RC16 fim
+RC159 saída 0
+
+Release185-rc16rotas.log
+
+RC16 malhas=7
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC16 casa Casa 0 centro=(-13.00, 0.00, -65.00) acesso=(-6.72, 0.00, -65.00)
+RC16 casa Casa 1 centro=(13.00, 0.00, -65.00) acesso=(6.72, 0.00, -65.00)
+RC16 casa Casa 2 centro=(-13.00, 0.00, -47.00) acesso=(-6.72, 0.00, -47.00)
+RC16 casa Casa 3 centro=(13.04, 0.00, -47.65) acesso=(6.76, 0.00, -47.65)
+RC16 casa Casa 5 centro=(13.40, 0.00, -28.65) acesso=(7.12, 0.00, -28.65)
+RC16 casa Casa 6 centro=(-13.00, 0.00, -11.00) acesso=(-6.72, 0.00, -11.00)
+RC16 casa Casa 7 centro=(13.95, 0.00, -10.97) acesso=(7.67, 0.00, -10.97)
+RC16 casa Casa 8 centro=(-13.00, 0.00, 7.00) acesso=(-6.72, 0.00, 7.00)
+RC16 casa Casa 9 centro=(14.09, 0.00, 6.60) acesso=(7.81, 0.00, 6.60)
+RC16 casa Casa 10 centro=(-13.23, 0.00, 24.37) acesso=(-6.95, 0.00, 24.37)
+RC16 casa Casa 11 centro=(13.66, 0.00, 25.68) acesso=(7.38, 0.00, 25.68)
+RC16 casa Casa 12 centro=(-13.80, 0.00, 43.32) acesso=(-7.52, 0.00, 43.32)
+RC16 casa Casa 13 centro=(13.13, 0.00, 42.17) acesso=(6.85, 0.00, 42.17)
+RC16 pessoa Seu Bento início=(-59.00, 0.32, -32.00) rumo=(-64.00, 0.32, -32.00)
+RC16 pessoa Dona Celina início=(5.00, -0.03, -49.00) rumo=(2.00, 0.08, -42.00)
+RC16 pessoa Raimundo início=(4.00, -0.03, -64.00) rumo=(2.00, 0.08, -60.00)
+RC16 pessoa Luzia início=(-2.00, 0.08, 171.00) rumo=(1.00, 0.08, 175.00)
+RC16 pessoa Antonio início=(8.00, -0.03, 1.00) rumo=(16.00, -0.03, 0.00)
+RC16 pessoa Francisca início=(-9.00, -0.03, 109.00) rumo=(-3.00, -0.03, 108.00)
+RC16 pessoa Joana Sales início=(4.36, -0.05, -33.43) rumo=(4.32, 0.00, -29.86)
+RC16 pessoa Nilo Pires início=(18.68, 0.04, -0.60) rumo=(26.14, 0.05, -0.40)
+RC159 captura casa-1 1920x1080
+RC159 captura casa-3 1920x1080
+RC159 captura casa-9 1920x1080
+RC159 captura vizinhos 1920x1080
+RC16 dia id=0 posição=(-61.42, 0.32, -32.00) percurso=45,0 salto=0,13 ações=Pescando/Voltando/Caminhando
+RC16 dia id=1 posição=(4.95, -0.03, -48.86) percurso=55,3 salto=0,18 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Cuidando da varanda/Conversando com Joana Sales
+RC16 dia id=2 posição=(3.95, -0.03, -63.89) percurso=36,2 salto=0,19 ações=Verificando o rádio/Caminhando/Aguardando na rua/Voltando/Descansando
+RC16 dia id=3 posição=(-1.44, 0.03, 171.80) percurso=28,4 salto=0,12 ações=Voltando/Descansando/Caminhando/Observando a rua/Arrumando as fitas
+RC16 dia id=4 posição=(14.06, -0.03, 0.14) percurso=47,1 salto=0,19 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo o caminho/Conversando com Nilo Pires
+RC16 dia id=5 posição=(-4.61, -0.02, 108.33) percurso=55,8 salto=0,27 ações=Indo à venda/Buscando mantimentos/Voltando/Sentada/Caminhando/Verificando o rádio/Descansando
+RC16 dia id=6 posição=(4.36, -0.05, -33.30) percurso=28,2 salto=0,15 ações=Voltando/Descansando/Caminhando/Separando encomendas/Conversando com Dona Celina
+RC16 dia id=7 posição=(16.23, 0.04, 0.08) percurso=48,7 salto=0,17 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo a bússola/Conversando com Antonio
+RC16 clima dia sol=1,00 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura dia-0 1920x1080
+RC159 captura dia-1 1920x1080
+RC159 captura dia-6 1920x1080
+RC16 tarde id=0 posição=(-59.14, 0.32, -32.00) percurso=24,8 salto=0,13 ações=Voltando/Pescando/Caminhando
+RC16 tarde id=1 posição=(4.95, -0.03, -48.88) percurso=21,5 salto=0,14 ações=Voltando/Descansando/Caminhando/Cuidando da varanda
+RC16 tarde id=2 posição=(2.42, 0.08, -60.84) percurso=17,1 salto=0,19 ações=Arrumando a varanda/Descansando/Caminhando/Verificando o rádio/Voltando
+RC16 tarde id=3 posição=(0.10, 0.03, 173.80) percurso=19,9 salto=0,12 ações=Voltando/Descansando/Caminhando/Observando a rua
+RC16 tarde id=4 posição=(8.10, -0.03, 0.99) percurso=24,3 salto=0,19 ações=Voltando/Descansando/Caminhando/Conferindo o caminho
+RC16 tarde id=5 posição=(-8.97, 0.01, 109.00) percurso=14,2 salto=0,14 ações=Arrumando a varanda/Voltando/Sentada/Caminhando/Descansando
+RC16 tarde id=6 posição=(4.32, -0.05, -29.98) percurso=16,5 salto=0,15 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Separando encomendas
+RC16 tarde id=7 posição=(19.90, 0.04, -0.57) percurso=17,2 salto=0,17 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima tarde sol=0,47 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura tarde-3 1920x1080
+RC159 captura tarde-5 1920x1080
+RC16 noite id=0 posição=(-61.47, 0.32, -32.00) percurso=15,3 salto=0,10 ações=Observando o rio/Ronda noturna/Voltando
+RC16 noite id=1 posição=(6.33, -0.03, -48.18) percurso=6,8 salto=0,10 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=2 posição=(6.68, -0.03, -65.60) percurso=7,9 salto=0,16 ações=Voltando/Escutando o sinal/Voltando para casa/Olhando a rua
+RC16 noite id=3 posição=(-0.95, 0.03, 172.40) percurso=15,6 salto=0,09 ações=Voltando/Conferindo o caminho/Ronda noturna
+RC16 noite id=4 posição=(7.77, -0.03, 7.20) percurso=9,2 salto=0,14 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=5 posição=(-7.19, -0.01, 108.70) percurso=14,4 salto=0,10 ações=Recolhendo as coisas/Voltando/Sentada/Ronda noturna/Conferindo o caminho
+RC16 noite id=6 posição=(5.77, -0.05, -29.64) percurso=20,1 salto=0,11 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=7 posição=(11.71, 0.04, -5.35) percurso=25,4 salto=0,12 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 clima noite sol=0,00 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura noite-2 1920x1080
+RC159 captura noite-4 1920x1080
+RC16 chuva id=0 posição=(-55.00, 0.32, -32.00) percurso=4,7 salto=0,16 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=1 posição=(6.14, -0.03, -46.88) percurso=1,6 salto=0,17 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=2 posição=(6.20, -0.03, -65.83) percurso=0,3 salto=0,14 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=3 posição=(-1.37, 0.22, 176.61) percurso=5,0 salto=0,23 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=4 posição=(7.27, -0.03, 7.47) percurso=0,6 salto=0,15 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=5 posição=(-8.97, 0.01, 108.99) percurso=0,1 salto=0,08 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=6 posição=(4.42, -0.05, -29.83) percurso=2,5 salto=0,17 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=7 posição=(7.73, 0.04, -10.02) percurso=8,3 salto=0,20 ações=Procurando abrigo/Aguardando a chuva
+RC16 clima chuva sol=1,00 chuva=0,94 contatos=D2 movimento=FF
+RC159 captura chuva-0 1920x1080
+RC159 captura chuva-1 1920x1080
+RC159 captura chuva-5 1920x1080
+RC16 fim
+RC159 saída 0
+
+Release185-rc16vida.log
+
+RC162 tabela pt-BR = 1253
+RC162 tabela en = 1253
+RC162 tabela es = 1253
+RC162 tabela fr = 1253
+RC162 tabela de = 1253
+RC162 tabela it = 1253
+RC162 tabela ru = 1253
+RC162 tabela zh-Hans = 1253
+RC162 tabela ja = 1253
+RC162 tabela ko = 1253
+RC16 malhas=8
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC16 casa Casa 0 centro=(-13.00, 0.00, -65.00) acesso=(-6.72, 0.00, -65.00)
+RC16 casa Casa 1 centro=(13.00, 0.00, -65.00) acesso=(6.72, 0.00, -65.00)
+RC16 casa Casa 2 centro=(-13.00, 0.00, -47.00) acesso=(-6.72, 0.00, -47.00)
+RC16 casa Casa 3 centro=(13.04, 0.00, -47.65) acesso=(6.76, 0.00, -47.65)
+RC16 casa Casa 5 centro=(13.40, 0.00, -28.65) acesso=(7.12, 0.00, -28.65)
+RC16 casa Casa 6 centro=(-13.00, 0.00, -11.00) acesso=(-6.72, 0.00, -11.00)
+RC16 casa Casa 7 centro=(13.95, 0.00, -10.97) acesso=(7.67, 0.00, -10.97)
+RC16 casa Casa 8 centro=(-13.00, 0.00, 7.00) acesso=(-6.72, 0.00, 7.00)
+RC16 casa Casa 9 centro=(14.09, 0.00, 6.60) acesso=(7.81, 0.00, 6.60)
+RC16 casa Casa 10 centro=(-13.23, 0.00, 24.37) acesso=(-6.95, 0.00, 24.37)
+RC16 casa Casa 11 centro=(13.66, 0.00, 25.68) acesso=(7.38, 0.00, 25.68)
+RC16 casa Casa 12 centro=(-13.80, 0.00, 43.32) acesso=(-7.52, 0.00, 43.32)
+RC16 casa Casa 13 centro=(13.13, 0.00, 42.17) acesso=(6.85, 0.00, 42.17)
+RC16 pessoa Seu Bento início=(-59.00, 0.32, -32.00) rumo=(-64.00, 0.32, -32.00)
+RC16 pessoa Dona Celina início=(5.00, -0.03, -49.00) rumo=(2.00, 0.08, -42.00)
+RC16 pessoa Raimundo início=(4.00, -0.03, -64.00) rumo=(2.00, 0.08, -60.00)
+RC16 pessoa Luzia início=(-2.00, 0.08, 171.00) rumo=(1.00, 0.08, 175.00)
+RC16 pessoa Antonio início=(8.00, -0.03, 1.00) rumo=(16.00, -0.03, 0.00)
+RC16 pessoa Francisca início=(-9.00, -0.03, 109.00) rumo=(-3.00, -0.03, 108.00)
+RC16 pessoa Joana Sales início=(4.36, -0.05, -33.43) rumo=(4.32, 0.00, -29.86)
+RC16 pessoa Nilo Pires início=(18.68, 0.04, -0.60) rumo=(26.14, 0.05, -0.40)
+RC159 captura casa-1 1920x1080
+RC159 captura casa-3 1920x1080
+RC159 captura casa-9 1920x1080
+RC159 captura casa-2 1920x1080
+RC159 captura casa-6 1920x1080
+RC159 captura casa-12 1920x1080
+RC159 captura vizinhos 1920x1080
+RC16 dia id=0 posição=(-60.26, 0.32, -32.00) percurso=43,0 salto=0,13 ações=Pescando/Voltando/Caminhando
+RC16 dia id=1 posição=(4.96, -0.03, -48.88) percurso=63,1 salto=0,18 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Cuidando da varanda/Conversando com Joana Sales
+RC16 dia id=2 posição=(2.67, 0.08, -57.26) percurso=45,4 salto=0,19 ações=Verificando o rádio/Caminhando/Aguardando na rua/Voltando/Descansando
+RC16 dia id=3 posição=(-0.96, 0.03, 172.45) percurso=31,7 salto=0,13 ações=Descansando/Caminhando/Observando a rua/Voltando/Arrumando as fitas
+RC16 dia id=4 posição=(14.05, -0.03, 0.14) percurso=51,0 salto=0,18 ações=Voltando/Descansando/Caminhando/Conferindo o caminho/Aguardando na rua/Conversando com Nilo Pires
+RC16 dia id=5 posição=(-7.69, 0.00, 108.86) percurso=55,8 salto=0,27 ações=Indo à venda/Buscando mantimentos/Voltando/Sentada/Caminhando/Verificando o rádio/Descansando
+RC16 dia id=6 posição=(4.36, -0.05, -33.29) percurso=26,3 salto=0,14 ações=Descansando/Caminhando/Separando encomendas/Voltando/Conversando com Dona Celina
+RC16 dia id=7 posição=(16.69, 0.04, -0.04) percurso=48,1 salto=0,17 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo a bússola/Conversando com Antonio
+RC16 clima dia sol=1,00 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura dia-0 1920x1080
+RC159 captura dia-1 1920x1080
+RC159 captura dia-6 1920x1080
+RC16 foco dia Seu Bento Seu Bento (Colares.VillageResident10)
+RC159 captura escolha-0 1920x1080
+RC16 fala dia 0 Life16.start0
+RC159 captura conversa-0 1920x1080
+RC16 decisão dia id=0 estado=1
+RC16 foco dia Luzia Luzia (Colares.VillageResident10)
+RC159 captura escolha-3 1920x1080
+RC16 fala dia 3 Life16.start1
+RC159 captura conversa-3 1920x1080
+RC16 decisão dia id=3 estado=5
+RC16 tarde id=0 posição=(-60.14, 0.32, -32.00) percurso=19,4 salto=0,13 ações=Pescando/Caminhando/Voltando
+RC16 tarde id=1 posição=(4.95, -0.03, -48.88) percurso=20,6 salto=0,14 ações=Arrumando a varanda/Descansando/Caminhando/Cuidando da varanda/Voltando
+RC16 tarde id=2 posição=(3.94, -0.03, -63.88) percurso=21,5 salto=0,19 ações=Voltando/Descansando/Caminhando/Verificando o rádio
+RC16 tarde id=3 posição=(0.12, 0.03, 173.82) percurso=18,0 salto=0,13 ações=Voltando/Descansando/Caminhando/Observando a rua
+RC16 tarde id=4 posição=(11.52, -0.03, 0.56) percurso=23,3 salto=0,18 ações=Voltando/Descansando/Caminhando/Conferindo o caminho
+RC16 tarde id=5 posição=(-7.35, -0.01, 108.73) percurso=27,7 salto=0,14 ações=Arrumando a varanda/Voltando/Sentada/Caminhando/Descansando
+RC16 tarde id=6 posição=(4.33, -0.05, -30.73) percurso=18,0 salto=0,14 ações=Voltando/Descansando/Caminhando/Separando encomendas
+RC16 tarde id=7 posição=(18.82, 0.04, -0.60) percurso=20,8 salto=0,17 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima tarde sol=0,47 chuva=0,05 contatos=0 movimento=FF
+RC159 captura tarde-3 1920x1080
+RC159 captura tarde-5 1920x1080
+RC16 foco tarde Francisca Francisca (Colares.VillageResident10)
+RC159 captura escolha-5 1920x1080
+RC16 fala tarde 5 Life16.start2
+RC159 captura conversa-5 1920x1080
+RC16 decisão tarde id=5 estado=21
+RC16 foco tarde Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura escolha-1 1920x1080
+RC16 fala tarde 1 Life16.one0
+RC159 captura conversa-1 1920x1080
+RC16 decisão tarde id=1 estado=22
+RC16 noite id=0 posição=(-61.95, 0.32, -32.00) percurso=14,7 salto=0,09 ações=Observando o rio/Ronda noturna/Voltando
+RC16 noite id=1 posição=(6.72, -0.03, -47.05) percurso=6,3 salto=0,10 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=2 posição=(6.19, -0.03, -64.19) percurso=7,7 salto=0,11 ações=Recolhendo as coisas/Escutando o sinal/Voltando para casa/Olhando a rua
+RC16 noite id=3 posição=(-1.57, 0.02, 171.58) percurso=14,1 salto=0,10 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Ronda noturna
+RC16 noite id=4 posição=(7.78, -0.03, 7.21) percurso=9,2 salto=0,13 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=5 posição=(-7.33, -0.01, 108.72) percurso=14,7 salto=0,10 ações=Recolhendo as coisas/Voltando/Sentada/Ronda noturna/Conferindo o caminho
+RC16 noite id=6 posição=(7.33, -0.05, -28.72) percurso=19,3 salto=0,11 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=7 posição=(18.45, 0.04, -0.76) percurso=33,9 salto=0,12 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 clima noite sol=0,00 chuva=0,05 contatos=0 movimento=FF
+RC159 captura noite-2 1920x1080
+RC159 captura noite-4 1920x1080
+RC16 foco noite Raimundo Raimundo (Colares.VillageResident10)
+RC159 captura escolha-2 1920x1080
+RC16 fala noite 2 Life16.two1
+RC159 captura conversa-2 1920x1080
+RC16 decisão noite id=2 estado=30
+RC16 chuva id=0 posição=(-54.99, 0.32, -32.00) percurso=4,1 salto=0,15 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=1 posição=(6.15, -0.03, -46.87) percurso=0,8 salto=0,16 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=2 posição=(6.10, -0.03, -65.81) percurso=1,6 salto=0,18 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=3 posição=(-1.32, 0.22, 176.61) percurso=3,7 salto=0,23 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=4 posição=(7.23, -0.03, 7.39) percurso=0,4 salto=0,20 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=5 posição=(-8.96, 0.01, 108.99) percurso=0,0 salto=0,00 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=6 posição=(4.46, -0.05, -29.81) percurso=3,1 salto=0,17 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=7 posição=(7.70, 0.04, -10.04) percurso=10,5 salto=0,20 ações=Procurando abrigo/Aguardando a chuva
+RC16 clima chuva sol=1,00 chuva=0,94 contatos=0 movimento=DF
+RC159 captura chuva-0 1920x1080
+RC159 captura chuva-1 1920x1080
+RC159 captura chuva-5 1920x1080
+RC16 foco chuva Antonio Antonio (Colares.VillageResident10)
+RC159 captura escolha-4 1920x1080
+RC16 fala chuva 4 Life16.one2
+RC159 captura conversa-4 1920x1080
+RC16 decisão chuva id=4 estado=46
+RC16 foco chuva Seu Bento Seu Bento (Colares.VillageResident10)
+RC16 fala chuva 0 Life16.rain0
+RC159 captura chuva-fala-0 1920x1080
+RC16 decisão chuva id=0 estado=46
+RC16 fim salvo=True slot=0
+RC159 saída 0
+
+Release185-rc16retorno.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC16 reabertura 46
+RC159 captura caderno 1920x1080
+RC159 captura caderno-1 1920x1080
+RC159 captura caderno-2 1920x1080
+RC159 captura caderno-3 1920x1080
+RC159 captura caderno-4 1920x1080
+RC159 captura caderno-5 1920x1080
+RC159 saída 0
+
+Release185-rc16pauta.log
+
+RC162 tabela pt-BR = 1262
+RC162 tabela en = 1262
+RC162 tabela es = 1262
+RC162 tabela fr = 1262
+RC162 tabela de = 1262
+RC162 tabela it = 1262
+RC162 tabela ru = 1262
+RC162 tabela zh-Hans = 1262
+RC162 tabela ja = 1262
+RC162 tabela ko = 1262
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC16 exploração livre False
+RC16 casa Casa 0 centro=(-13.00, 0.00, -65.00) acesso=(-6.72, 0.00, -65.00)
+RC16 casa Casa 1 centro=(13.00, 0.00, -65.00) acesso=(6.72, 0.00, -65.00)
+RC16 casa Casa 2 centro=(-13.00, 0.00, -47.00) acesso=(-6.72, 0.00, -47.00)
+RC16 casa Casa 3 centro=(13.04, 0.00, -47.65) acesso=(6.76, 0.00, -47.65)
+RC16 casa Casa 5 centro=(13.40, 0.00, -28.65) acesso=(7.12, 0.00, -28.65)
+RC16 casa Casa 6 centro=(-13.00, 0.00, -11.00) acesso=(-6.72, 0.00, -11.00)
+RC16 casa Casa 7 centro=(13.95, 0.00, -10.97) acesso=(7.67, 0.00, -10.97)
+RC16 casa Casa 8 centro=(-13.00, 0.00, 7.00) acesso=(-6.72, 0.00, 7.00)
+RC16 casa Casa 9 centro=(14.09, 0.00, 6.60) acesso=(7.81, 0.00, 6.60)
+RC16 casa Casa 10 centro=(-13.23, 0.00, 24.37) acesso=(-6.95, 0.00, 24.37)
+RC16 casa Casa 11 centro=(13.66, 0.00, 25.68) acesso=(7.38, 0.00, 25.68)
+RC16 casa Casa 12 centro=(-13.80, 0.00, 43.32) acesso=(-7.52, 0.00, 43.32)
+RC16 casa Casa 13 centro=(13.13, 0.00, 42.17) acesso=(6.85, 0.00, 42.17)
+RC16 pessoa Seu Bento início=(-59.00, 0.32, -32.00) rumo=(-64.00, 0.32, -32.00)
+RC16 pessoa Dona Celina início=(5.00, -0.03, -49.00) rumo=(2.00, 0.08, -42.00)
+RC16 pessoa Raimundo início=(4.00, -0.03, -64.00) rumo=(2.00, 0.08, -60.00)
+RC16 pessoa Luzia início=(-2.00, 0.08, 171.00) rumo=(1.00, 0.08, 175.00)
+RC16 pessoa Antonio início=(8.00, -0.03, 1.00) rumo=(16.00, -0.03, 0.00)
+RC16 pessoa Francisca início=(-9.00, -0.03, 109.00) rumo=(-3.00, -0.03, 108.00)
+RC16 pessoa Joana Sales início=(4.36, -0.05, -33.43) rumo=(4.32, 0.00, -29.86)
+RC16 pessoa Nilo Pires início=(18.68, 0.04, -0.60) rumo=(26.14, 0.05, -0.40)
+RC159 captura casa-1 1920x1080
+RC159 captura casa-3 1920x1080
+RC159 captura casa-9 1920x1080
+RC159 captura casa-2 1920x1080
+RC159 captura casa-6 1920x1080
+RC159 captura casa-12 1920x1080
+RC159 captura vizinhos 1920x1080
+RC16 dia id=0 posição=(-61.81, 0.32, -32.00) percurso=44,5 salto=0,13 ações=Pescando/Voltando/Caminhando
+RC16 dia id=1 posição=(4.78, -0.03, -49.34) percurso=58,5 salto=0,18 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Cuidando da varanda/Conversando com Joana Sales
+RC16 dia id=2 posição=(2.98, 0.08, -58.83) percurso=42,1 salto=0,20 ações=Verificando o rádio/Caminhando/Aguardando na rua/Voltando/Descansando
+RC16 dia id=3 posição=(0.61, 0.03, 173.68) percurso=33,0 salto=0,12 ações=Descansando/Caminhando/Observando a rua/Voltando/Arrumando as fitas
+RC16 dia id=4 posição=(14.03, -0.03, 0.14) percurso=53,5 salto=0,17 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo o caminho/Conversando com Nilo Pires
+RC16 dia id=5 posição=(-8.97, 0.01, 108.99) percurso=55,7 salto=0,27 ações=Indo à venda/Buscando mantimentos/Voltando/Sentada/Caminhando/Verificando o rádio/Descansando
+RC16 dia id=6 posição=(4.32, -0.05, -30.17) percurso=29,8 salto=0,15 ações=Descansando/Caminhando/Separando encomendas/Voltando/Conversando com Dona Celina
+RC16 dia id=7 posição=(16.73, 0.04, -0.05) percurso=47,3 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo a bússola/Conversando com Antonio
+RC16 clima dia sol=1,00 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura dia-0 1920x1080
+RC159 captura dia-1 1920x1080
+RC159 captura dia-6 1920x1080
+RC16 foco dia Seu Bento Seu Bento (Colares.VillageResident10)
+RC159 captura escolha-0 1920x1080
+RC16 fala dia 0 Meu neto escondeu a rede que rasgou. A Celina sabe ensinar sem dar bronca.
+RC159 captura conversa-0 1920x1080
+RC16 decisão dia id=0 estado=1
+RC16 foco dia Luzia Luzia (Colares.VillageResident10)
+RC159 captura escolha-3 1920x1080
+RC16 fala dia 3 Minha irmã perde a estação da novela. Será que o Raimundo marca o ponto sem estragar o rádio?
+RC159 captura conversa-3 1920x1080
+RC16 decisão dia id=3 estado=5
+RC16 tarde id=0 posição=(-63.86, 0.32, -32.00) percurso=30,1 salto=0,13 ações=Caminhando/Pescando/Voltando
+RC16 tarde id=1 posição=(2.75, 0.08, -43.44) percurso=38,8 salto=0,18 ações=Voltando/Descansando/Caminhando/Conversando com Joana Sales/Cuidando da varanda
+RC16 tarde id=2 posição=(3.34, 0.08, -60.65) percurso=22,4 salto=0,20 ações=Descansando/Caminhando/Verificando o rádio/Voltando/Aguardando na rua
+RC16 tarde id=3 posição=(-2.02, 0.02, 171.13) percurso=18,0 salto=0,12 ações=Arrumando as fitas/Voltando/Descansando/Caminhando/Observando a rua
+RC16 tarde id=4 posição=(14.06, -0.03, 0.14) percurso=29,8 salto=0,17 ações=Descansando/Caminhando/Conferindo o caminho/Voltando/Aguardando na rua
+RC16 tarde id=5 posição=(-8.98, 0.01, 109.00) percurso=30,4 salto=0,27 ações=Voltando/Sentada/Indo à venda/Caminhando/Verificando o rádio/Descansando
+RC16 tarde id=6 posição=(4.33, -0.05, -30.71) percurso=17,4 salto=0,15 ações=Caminhando/Separando encomendas/Voltando/Descansando/Conversando com Dona Celina
+RC16 tarde id=7 posição=(21.51, 0.04, -0.52) percurso=30,9 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima tarde sol=1,00 chuva=0,05 contatos=42 movimento=FF
+RC159 captura tarde-3 1920x1080
+RC159 captura tarde-5 1920x1080
+RC16 foco tarde Francisca Francisca (Colares.VillageResident10)
+RC159 captura escolha-5 1920x1080
+RC16 fala tarde 5 O sal já está dividido. E se a chuva molhar os embrulhos? Antônio conhece os atalhos.
+RC159 captura conversa-5 1920x1080
+RC16 decisão tarde id=5 estado=21
+RC16 foco tarde Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura escolha-1 1920x1080
+RC16 fala tarde 1 Vou pedir ao Bento que erre o primeiro nó. O menino vai querer corrigir.
+RC159 captura conversa-1 1920x1080
+RC16 decisão tarde id=1 estado=23
+RC16 noite id=0 posição=(-59.14, 0.32, -32.00) percurso=28,4 salto=0,13 ações=Pescando/Caminhando/Voltando
+RC16 noite id=1 posição=(3.45, 0.08, -35.89) percurso=32,0 salto=0,18 ações=Caminhando/Aguardando na rua/Voltando/Descansando/Cuidando da varanda/Conversando com Joana Sales
+RC16 noite id=2 posição=(3.77, -0.03, -63.54) percurso=23,8 salto=0,20 ações=Voltando/Descansando/Caminhando/Verificando o rádio/Aguardando na rua
+RC16 noite id=3 posição=(0.53, 0.02, 174.72) percurso=19,8 salto=0,12 ações=Arrumando as fitas/Voltando/Descansando/Caminhando/Observando a rua
+RC16 noite id=4 posição=(14.04, -0.03, 0.14) percurso=31,5 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo o caminho/Aguardando na rua
+RC16 noite id=5 posição=(-5.15, -0.03, 112.98) percurso=44,9 salto=0,27 ações=Sentada/Indo à venda/Buscando mantimentos/Voltando/Caminhando/Verificando o rádio
+RC16 noite id=6 posição=(4.36, -0.05, -33.30) percurso=16,6 salto=0,15 ações=Separando encomendas/Voltando/Descansando/Caminhando/Conversando com Dona Celina
+RC16 noite id=7 posição=(26.02, 0.06, -0.40) percurso=35,7 salto=0,17 ações=Caminhando/Conferindo a bússola/Voltando/Descansando
+RC16 clima noite sol=1,00 chuva=0,05 contatos=2 movimento=FF
+RC159 captura noite-2 1920x1080
+RC159 captura noite-4 1920x1080
+RC16 foco noite Raimundo Raimundo (Colares.VillageResident10)
+RC159 captura escolha-2 1920x1080
+RC16 fala noite 2 Tenho uma solta na gaveta. Ponho bem em cima da risca.
+RC159 captura conversa-2 1920x1080
+RC16 decisão noite id=2 estado=27
+RC16 chuva id=0 posição=(-55.02, 0.32, -32.00) percurso=7,1 salto=0,16 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=1 posição=(6.09, -0.03, -46.63) percurso=8,1 salto=0,16 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=2 posição=(6.01, -0.03, -65.80) percurso=6,0 salto=0,22 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=3 posição=(-1.37, 0.22, 176.60) percurso=5,2 salto=0,22 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=4 posição=(7.21, -0.03, 7.41) percurso=6,7 salto=0,20 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=5 posição=(-8.98, 0.01, 109.02) percurso=0,0 salto=0,00 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=6 posição=(4.32, -0.05, -29.99) percurso=0,0 salto=0,00 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=7 posição=(7.71, 0.04, -10.06) percurso=15,7 salto=0,20 ações=Aguardando a chuva/Procurando abrigo
+RC16 clima chuva sol=1,00 chuva=0,94 contatos=0 movimento=9F
+RC16 cobertura 0 True
+RC16 cobertura 1 True
+RC16 cobertura 2 True
+RC16 cobertura 4 True
+RC16 cobertura 5 True
+RC159 captura chuva-0 1920x1080
+RC159 captura chuva-1 1920x1080
+RC159 captura chuva-5 1920x1080
+RC16 foco chuva Antonio Antonio (Colares.VillageResident10)
+RC159 captura escolha-4 1920x1080
+RC16 fala chuva 4 Boa. Eles voltam juntos da pesca. Deixo os dois pacotes com meu irmão.
+RC159 captura conversa-4 1920x1080
+RC16 decisão chuva id=4 estado=59
+RC16 foco chuva Seu Bento Seu Bento (Colares.VillageResident10)
+RC16 lembrança Errei o nó e o menino pegou a rede da minha mão. Agora é ele que me ensina.
+RC159 captura lembranca 1920x1080
+RC16 fala chuva 0 Chuva no rio engana a ponta da vara. Hoje eu remendo a tarrafa.
+RC159 captura chuva-fala-0 1920x1080
+RC16 decisão chuva id=0 estado=59
+RC16 fim salvo=True slot=0
+RC159 saída 0
+
+Release185-rc16notas.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC16 reabertura 59
+RC159 captura caderno 1920x1080
+RC159 captura caderno-1 1920x1080
+RC159 captura caderno-2 1920x1080
+RC159 captura caderno-3 1920x1080
+RC159 captura caderno-4 1920x1080
+RC159 captura caderno-5 1920x1080
+RC159 saída 0
+
+Release185-rc16familias.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC16 exploração livre True
+RC16 casa Casa 0 centro=(-13.00, 0.00, -65.00) acesso=(-6.72, 0.00, -65.00)
+RC16 casa Casa 1 centro=(13.00, 0.00, -65.00) acesso=(6.72, 0.00, -65.00)
+RC16 casa Casa 2 centro=(-13.00, 0.00, -47.00) acesso=(-6.72, 0.00, -47.00)
+RC16 casa Casa 3 centro=(13.04, 0.00, -47.65) acesso=(6.76, 0.00, -47.65)
+RC16 casa Casa 5 centro=(13.40, 0.00, -28.65) acesso=(7.12, 0.00, -28.65)
+RC16 casa Casa 6 centro=(-13.00, 0.00, -11.00) acesso=(-6.72, 0.00, -11.00)
+RC16 casa Casa 7 centro=(13.95, 0.00, -10.97) acesso=(7.67, 0.00, -10.97)
+RC16 casa Casa 8 centro=(-13.00, 0.00, 7.00) acesso=(-6.72, 0.00, 7.00)
+RC16 casa Casa 9 centro=(14.09, 0.00, 6.60) acesso=(7.81, 0.00, 6.60)
+RC16 casa Casa 10 centro=(-13.23, 0.00, 24.37) acesso=(-6.95, 0.00, 24.37)
+RC16 casa Casa 11 centro=(13.66, 0.00, 25.68) acesso=(7.38, 0.00, 25.68)
+RC16 casa Casa 12 centro=(-13.80, 0.00, 43.32) acesso=(-7.52, 0.00, 43.32)
+RC16 casa Casa 13 centro=(13.13, 0.00, 42.17) acesso=(6.85, 0.00, 42.17)
+RC16 pessoa Seu Bento início=(-59.00, 0.32, -32.00) rumo=(-64.00, 0.32, -32.00)
+RC16 pessoa Dona Celina início=(5.00, -0.03, -49.00) rumo=(2.00, 0.08, -42.00)
+RC16 pessoa Raimundo início=(4.00, -0.03, -64.00) rumo=(2.00, 0.08, -60.00)
+RC16 pessoa Luzia início=(-2.00, 0.08, 171.00) rumo=(1.00, 0.08, 175.00)
+RC16 pessoa Antonio início=(8.00, -0.03, 1.00) rumo=(16.00, -0.03, 0.00)
+RC16 pessoa Francisca início=(-9.00, -0.03, 109.00) rumo=(-3.00, -0.03, 108.00)
+RC16 pessoa Joana Sales início=(4.36, -0.05, -33.43) rumo=(4.32, 0.00, -29.86)
+RC16 pessoa Nilo Pires início=(18.68, 0.04, -0.60) rumo=(26.14, 0.05, -0.40)
+RC159 captura casa-1 1920x1080
+RC159 captura casa-3 1920x1080
+RC159 captura casa-9 1920x1080
+RC159 captura casa-2 1920x1080
+RC159 captura casa-6 1920x1080
+RC159 captura casa-12 1920x1080
+RC159 captura vizinhos 1920x1080
+RC16 dia id=0 posição=(-59.13, 0.32, -32.00) percurso=42,0 salto=0,12 ações=Pescando/Voltando/Caminhando
+RC16 dia id=1 posição=(4.15, -0.03, -47.18) percurso=57,5 salto=0,18 ações=Voltando/Descansando/Caminhando/Cuidando da varanda/Aguardando na rua/Conversando com Joana Sales
+RC16 dia id=2 posição=(2.67, 0.08, -57.27) percurso=44,4 salto=0,19 ações=Verificando o rádio/Caminhando/Aguardando na rua/Voltando/Descansando
+RC16 dia id=3 posição=(0.12, 0.03, 173.34) percurso=32,0 salto=0,12 ações=Descansando/Caminhando/Observando a rua/Voltando/Arrumando as fitas
+RC16 dia id=4 posição=(14.07, -0.03, 0.13) percurso=52,1 salto=0,17 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo o caminho/Conversando com Nilo Pires
+RC16 dia id=5 posição=(-8.98, 0.01, 108.99) percurso=53,4 salto=0,27 ações=Indo à venda/Buscando mantimentos/Voltando/Sentada/Caminhando/Verificando o rádio/Descansando
+RC16 dia id=6 posição=(4.32, -0.05, -29.98) percurso=29,6 salto=0,15 ações=Descansando/Caminhando/Separando encomendas/Voltando/Conversando com Dona Celina
+RC16 dia id=7 posição=(16.59, 0.04, -0.01) percurso=47,1 salto=0,16 ações=Aguardando na rua/Voltando/Descansando/Caminhando/Conferindo a bússola/Conversando com Antonio
+RC16 clima dia sol=1,00 chuva=0,05 contatos=D2 movimento=FF
+RC159 captura dia-0 1920x1080
+RC159 captura dia-1 1920x1080
+RC159 captura dia-6 1920x1080
+RC16 foco dia Seu Bento Seu Bento (Colares.VillageResident10)
+RC159 captura escolha-0 1920x1080
+RC16 fala dia 0 Meu neto escondeu a rede que rasgou. A Celina sabe ensinar sem dar bronca.
+RC159 captura conversa-0 1920x1080
+RC16 decisão dia id=0 estado=1
+RC16 foco dia Luzia Luzia (Colares.VillageResident10)
+RC159 captura escolha-3 1920x1080
+RC16 fala dia 3 Minha irmã perde a estação da novela. Será que o Raimundo marca o ponto sem estragar o rádio?
+RC159 captura conversa-3 1920x1080
+RC16 decisão dia id=3 estado=5
+RC16 tarde id=0 posição=(-59.13, 0.32, -32.00) percurso=20,3 salto=0,12 ações=Pescando/Caminhando/Voltando
+RC16 tarde id=1 posição=(4.95, -0.03, -48.88) percurso=20,7 salto=0,13 ações=Voltando/Descansando/Caminhando/Cuidando da varanda
+RC16 tarde id=2 posição=(2.42, 0.08, -60.84) percurso=19,8 salto=0,19 ações=Voltando/Descansando/Caminhando/Verificando o rádio
+RC16 tarde id=3 posição=(0.12, 0.03, 173.82) percurso=17,0 salto=0,12 ações=Arrumando a varanda/Descansando/Caminhando/Observando a rua/Voltando
+RC16 tarde id=4 posição=(8.96, -0.03, 0.88) percurso=20,5 salto=0,17 ações=Voltando/Descansando/Caminhando/Conferindo o caminho
+RC16 tarde id=5 posição=(-7.37, -0.01, 108.73) percurso=19,4 salto=0,15 ações=Voltando/Sentada/Caminhando/Descansando
+RC16 tarde id=6 posição=(4.32, -0.05, -30.01) percurso=16,6 salto=0,15 ações=Arrumando a varanda/Voltando/Descansando/Caminhando/Separando encomendas
+RC16 tarde id=7 posição=(22.21, 0.04, -0.51) percurso=21,6 salto=0,16 ações=Voltando/Descansando/Caminhando/Conferindo a bússola
+RC16 clima tarde sol=0,47 chuva=0,05 contatos=0 movimento=FF
+RC159 captura tarde-3 1920x1080
+RC159 captura tarde-5 1920x1080
+RC16 foco tarde Francisca Francisca (Colares.VillageResident10)
+RC159 captura escolha-5 1920x1080
+RC16 fala tarde 5 O sal já está dividido. E se a chuva molhar os embrulhos? Antônio conhece os atalhos.
+RC159 captura conversa-5 1920x1080
+RC16 decisão tarde id=5 estado=21
+RC16 foco tarde Dona Celina Dona Celina (Colares.VillageResident10)
+RC159 captura escolha-1 1920x1080
+RC16 fala tarde 1 Estico a rede nos encostos. Ele escolhe a cor da linha.
+RC159 captura conversa-1 1920x1080
+RC16 decisão tarde id=1 estado=22
+RC16 noite id=0 posição=(-62.07, 0.32, -32.00) percurso=17,0 salto=0,09 ações=Voltando/Observando o rio/Ronda noturna
+RC16 noite id=1 posição=(6.24, -0.03, -48.46) percurso=8,6 salto=0,10 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=2 posição=(6.68, -0.03, -65.60) percurso=9,6 salto=0,16 ações=Recolhendo as coisas/Voltando/Escutando o sinal/Voltando para casa/Olhando a rua
+RC16 noite id=3 posição=(-0.40, 0.03, 173.13) percurso=12,6 salto=0,09 ações=Conferindo o caminho/Ronda noturna/Voltando
+RC16 noite id=4 posição=(7.64, -0.03, 6.81) percurso=10,2 salto=0,13 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=5 posição=(-8.17, 0.00, 108.86) percurso=15,5 salto=0,11 ações=Recolhendo as coisas/Voltando/Sentada/Ronda noturna/Conferindo o caminho
+RC16 noite id=6 posição=(4.98, -0.05, -30.96) percurso=18,2 salto=0,11 ações=Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 noite id=7 posição=(17.05, 0.04, -1.67) percurso=29,1 salto=0,12 ações=Recolhendo as coisas/Voltando/Conferindo o caminho/Voltando para casa/À porta de casa/Olhando a rua
+RC16 clima noite sol=0,00 chuva=0,05 contatos=0 movimento=FF
+RC159 captura noite-2 1920x1080
+RC159 captura noite-4 1920x1080
+RC16 foco noite Raimundo Raimundo (Colares.VillageResident10)
+RC159 captura escolha-2 1920x1080
+RC16 fala noite 2 Boa. Com o nó pra cima entra a novela. Pro lado, o futebol.
+RC159 captura conversa-2 1920x1080
+RC16 decisão noite id=2 estado=30
+RC16 chuva id=0 posição=(-55.00, 0.32, -32.00) percurso=4,1 salto=0,15 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=1 posição=(6.26, -0.03, -46.81) percurso=0,5 salto=0,11 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=2 posição=(6.20, -0.03, -65.85) percurso=0,4 salto=0,13 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=3 posição=(-1.34, 0.22, 176.61) percurso=3,7 salto=0,22 ações=Procurando abrigo/Aguardando a chuva
+RC16 chuva id=4 posição=(7.30, -0.03, 7.45) percurso=0,5 salto=0,14 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=5 posição=(-8.97, 0.01, 109.00) percurso=2,7 salto=0,18 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=6 posição=(4.44, -0.05, -29.82) percurso=3,1 salto=0,18 ações=Aguardando a chuva/Procurando abrigo
+RC16 chuva id=7 posição=(7.71, 0.04, -10.06) percurso=7,8 salto=0,19 ações=Procurando abrigo/Aguardando a chuva
+RC16 clima chuva sol=1,00 chuva=0,94 contatos=0 movimento=FF
+RC16 cobertura 0 True
+RC16 cobertura 1 True
+RC16 cobertura 2 True
+RC16 cobertura 4 True
+RC16 cobertura 5 True
+RC159 captura chuva-0 1920x1080
+RC159 captura chuva-1 1920x1080
+RC159 captura chuva-5 1920x1080
+RC16 foco chuva Antonio Antonio (Colares.VillageResident10)
+RC159 captura escolha-4 1920x1080
+RC16 fala chuva 4 Ele passa pelas duas casas. Vou embrulhar tudo em folha de bananeira.
+RC159 captura conversa-4 1920x1080
+RC16 decisão chuva id=4 estado=46
+RC16 foco chuva Seu Bento Seu Bento (Colares.VillageResident10)
+RC16 lembrança Meu neto já perguntou se tenho outra rede furada. Imagine só.
+RC159 captura lembranca 1920x1080
+RC16 fala chuva 0 Chuva no rio engana a ponta da vara. Hoje eu remendo a tarrafa.
+RC159 captura chuva-fala-0 1920x1080
+RC16 decisão chuva id=0 estado=46
+RC16 fim salvo=True slot=0
+RC159 saída 0
+
+Release185-rc16folhas2.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC16 reabertura 46
+RC159 captura caderno 1920x1080
+RC159 captura caderno-1 1920x1080
+RC159 captura caderno-2 1920x1080
+RC159 captura caderno-3 1920x1080
+RC159 captura caderno-4 1920x1080
+RC159 captura caderno-5 1920x1080
+RC159 saída 0
+
+Release185-rc16faixa.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC16 reabertura 46
+RC159 captura caderno 1920x1080
+RC159 captura caderno-1 1920x1080
+RC159 captura caderno-2 1920x1080
+RC159 captura caderno-3 1920x1080
+RC159 captura caderno-4 1920x1080
+RC159 captura caderno-5 1920x1080
+RC16 faixa RC05 Natural forest/Forest ground plants GroundPlants vértices=0 centro=(0.01, 0.83, 0.11) tamanho=(104.77, 1.76, 172.74)
+RC16 faixa RC081 Natural terrain/RC081 Natural terrain Combined Mesh (root: scene) 8 vértices=-1 centro=(0.00, 0.52, 0.00) tamanho=(110.00, 1.15, 180.00)
+RC16 faixa Campos e margens/Beira Beira vértices=776 centro=(0.15, 0.91, -66.81) tamanho=(11.67, 1.93, 22.09)
+RC16 porta (3.97, -0.03, -63.86) Escutando o sinal
+RC159 captura caminho 1920x1080
+RC16 encontro
+RC159 captura revisita 1920x1080
+RC159 saída 0
+
+Release185-rc16casa.log
+
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC16 reabertura 46
+RC159 captura caderno 1920x1080
+RC159 captura caderno-1 1920x1080
+RC159 captura caderno-2 1920x1080
+RC159 captura caderno-3 1920x1080
+RC159 captura caderno-4 1920x1080
+RC159 captura caderno-5 1920x1080
+RC16 faixa RC05 Natural forest/Forest ground plants GroundPlants vértices=0 centro=(0.01, 0.83, 0.11) tamanho=(104.77, 1.76, 172.74)
+RC16 faixa Campos e margens/Beira Beira vértices=0 centro=(0.15, 0.91, -66.81) tamanho=(11.67, 1.93, 22.09)
+RC16 faixa RC081 Natural terrain/RC081 Natural terrain Combined Mesh (root: scene) 8 vértices=-1 centro=(0.00, 0.52, 0.00) tamanho=(110.00, 1.15, 180.00)
+RC16 porta (6.60, -0.03, -65.65) Voltando para casa
+RC159 captura caminho 1920x1080
+RC16 encontro Raimundo (Colares.VillageResident10)
+RC159 captura revisita 1920x1080
+RC159 saída 0
+
+SHA-256 · projeto e perfil do Editor · verificação de arquivos
+a3455c12ed98e0b26ecf06e914917076399feb8e1c544b3c59afe7a79b7b2d3b a3455c12ed98e0b26ecf06e914917076399feb8e1c544b3c59afe7a79b7b2d3b Assets\Colares\AtmosphericWeather26.cs
+0d6280d0cc5e48a456ce55957aea26987fd99d532bf5aad5c1c0b6492023e996 0d6280d0cc5e48a456ce55957aea26987fd99d532bf5aad5c1c0b6492023e996 Assets\Colares\Editor\ControlsCheck159.cs
+a66fd29c4deeea90bae728ccf1c3c5e8ea7ce1a14da32bdd0f10bfc98665357e a66fd29c4deeea90bae728ccf1c3c5e8ea7ce1a14da32bdd0f10bfc98665357e Assets\Colares\Editor\DayCheck159.cs
+683d9efe48763aa0ff6e5fdcd13de82689f59b1afcee7b541b728cfc4f62b9ac 683d9efe48763aa0ff6e5fdcd13de82689f59b1afcee7b541b728cfc4f62b9ac Assets\Colares\Editor\PassageCheck168.cs
+d059710febf16e06fe63b1af6146947acc61b9a9042bd9c486d844447dc77f8f d059710febf16e06fe63b1af6146947acc61b9a9042bd9c486d844447dc77f8f Assets\Colares\Editor\Porto162.cs
+d5c06557f4d908757ba21f1b5993e5e98c4eb89afac7fa21483a0838f1e06cb4 d5c06557f4d908757ba21f1b5993e5e98c4eb89afac7fa21483a0838f1e06cb4 Assets\Colares\Notebook107.cs
+1f210bc3b11482ee77049851d7213cde5bdc55ef02b55049531bf76fac2fddcc 1f210bc3b11482ee77049851d7213cde5bdc55ef02b55049531bf76fac2fddcc Assets\Colares\ResidentAnimation14.cs
+eb73d30419c4e759278a4221f4b5ca74f458314d9dc595c1b88f440a520836bd eb73d30419c4e759278a4221f4b5ca74f458314d9dc595c1b88f440a520836bd Assets\Colares\VillageDialogue10.cs
+362ad311a683db283465f69d498a6b6d65946ae5d09f6d09ff4ff62ab48821a8 362ad311a683db283465f69d498a6b6d65946ae5d09f6d09ff4ff62ab48821a8 Assets\Colares\VillageResident10.cs
+5d3cc05e11e706a8c474897aa53c6eaf7479bfb0e168aa1095e7dd57242822cb 5d3cc05e11e706a8c474897aa53c6eaf7479bfb0e168aa1095e7dd57242822cb Assets\Colares\VillageSet159.cs
+895aa649fb1132ea4db846ca20afe83f0408ef72baf013dbd1d10c8ca9ec528f 895aa649fb1132ea4db846ca20afe83f0408ef72baf013dbd1d10c8ca9ec528f Assets\Resources\Colares\Languages\Colares.asset
+11c76ad8683a7e84d2d1d1a3f9a8aa152c362afb0409e250705e7c7d9af2756a 11c76ad8683a7e84d2d1d1a3f9a8aa152c362afb0409e250705e7c7d9af2756a Assets\Resources\Colares\Languages\de.asset
+4987d8ad033ec597f0ad2e6d52ee421c0d2a25e378a1815ce12e14f1ef80c632 4987d8ad033ec597f0ad2e6d52ee421c0d2a25e378a1815ce12e14f1ef80c632 Assets\Resources\Colares\Languages\en.asset
+803741a2df1446e4668c28aff2e290b3713f7eb14574e2bb3d5dd72a1a2fbf80 803741a2df1446e4668c28aff2e290b3713f7eb14574e2bb3d5dd72a1a2fbf80 Assets\Resources\Colares\Languages\es.asset
+f64d52684205432d68fb132a3d10bbbeddf83754f7ce5396810fe6435fbe696a f64d52684205432d68fb132a3d10bbbeddf83754f7ce5396810fe6435fbe696a Assets\Resources\Colares\Languages\fr.asset
+c4e77d291c695c47e48b1f5295d5d0e41d6dc6744c6fdd2dd1cb124f6fc46363 c4e77d291c695c47e48b1f5295d5d0e41d6dc6744c6fdd2dd1cb124f6fc46363 Assets\Resources\Colares\Languages\it.asset
+4d8aeda614c311dd340724c5864c013b373f3da2a59c4a96d0b1b140e19d1b98 4d8aeda614c311dd340724c5864c013b373f3da2a59c4a96d0b1b140e19d1b98 Assets\Resources\Colares\Languages\ja.asset
+3ac120b7721e021d4f640f84971107938f3a29a8e41f4f80319e767297e074cf 3ac120b7721e021d4f640f84971107938f3a29a8e41f4f80319e767297e074cf Assets\Resources\Colares\Languages\ko.asset
+436be093e05ea902c80ad375bb1b227ca0f0938dbbcdc193e890f71ad444bfdf 436be093e05ea902c80ad375bb1b227ca0f0938dbbcdc193e890f71ad444bfdf Assets\Resources\Colares\Languages\pt-BR.asset
+686e969b6b635a335e719fd8837364414a6591e7a470867653f41c2e2a2bbc43 686e969b6b635a335e719fd8837364414a6591e7a470867653f41c2e2a2bbc43 Assets\Resources\Colares\Languages\ru.asset
+393faf85f552a2d6dd41aa220fe0ed6d5f5ec80b4e9c221c41e5361e1bdd41de 393faf85f552a2d6dd41aa220fe0ed6d5f5ec80b4e9c221c41e5361e1bdd41de Assets\Resources\Colares\Languages\zh-Hans.asset
+65c95fe5f2919b5993740b2b8ca60ab4cd2d979352a5010b0eb0b24f2be1d6d8 904ea10db170fccc21ae37c72bf464f0b427778003a280d2afed9c8640487efd Assets\Resources\Colares\Porto162.asset
+ef68bccc4290795cdeb39235817a2d8150cc7e739a568bce278799bcd8103353 ef68bccc4290795cdeb39235817a2d8150cc7e739a568bce278799bcd8103353 Localization\Colares.tsv
+ad14fad1f4b2631222a7297171e0f4cb13f2bb36cecd9a9added9062218f522b ad14fad1f4b2631222a7297171e0f4cb13f2bb36cecd9a9added9062218f522b Assets\Colares\Editor\NeighborsCheck16.cs
+53e2906602268220f56f68e3585a02942701b7b332c028f586e186504d0fe348 14c5cc7ff5d9c0de723a7da485bf05785a7e4720b0784e35435b4bba79620a0d Assets\Colares\Editor\NeighborsCheck16.cs.meta
+6520b19f38f039eecaa118b69310a19f69eb010c3278cde0933517319d8371cb 6520b19f38f039eecaa118b69310a19f69eb010c3278cde0933517319d8371cb Assets\Colares\Editor\Porches16.cs
+523ad5c9eff35f22ad49355d47ae190efc70524a4ac7e6bf39b1662912840268 1696b2d181e09e260deaeed801cd67c9029d64cddbe223714d13fcb50f9a0437 Assets\Colares\Editor\Porches16.cs.meta
+49741e08f7dbbd2895b3bfb9b47bf8c831028b4ddf37c8adc955f84d78126c8b 49741e08f7dbbd2895b3bfb9b47bf8c831028b4ddf37c8adc955f84d78126c8b Assets\Colares\VillageDialogue10.Neighbors16.cs
+c8a318ea0a6d5152ffe1c0adcab847019e3e43a7fd6deb167acaebc5a6025ff4 010c5898c4d84ee93ef51e4eeab0d8847939b84d012dfa89d527efe731e3b3de Assets\Colares\VillageDialogue10.Neighbors16.cs.meta
+5a83cbb4a0556f7b36cbf5e74836f8b34344548c1c4187458e90a7bf14f4608d 2ab1b69574fe63e240ebe0884839b9bd3057ade01e9c33084d3ec711fa9482a8 Assets\Resources\Colares\Varandas16.asset
+ec1900e94cd5fe2edc935679d76668935aa2d93b897a077a0bcea2ff271e1162 41c58fd9442b412068de0a3d7e32ff584721e68e6a5155e9fdd1936b58830bde Assets\Resources\Colares\Varandas16.asset.meta
+4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58 4515d9741d8ccad0e77ab2b90b6e608dff506c4f23e044bfe970d08ce77a0c58 Assets\Scenes\Colares_RC149.unity
+824697cc64586bdfad6cf8a883b36fcaea7bf04b96060beebd103b0fbfb967bb 824697cc64586bdfad6cf8a883b36fcaea7bf04b96060beebd103b0fbfb967bb Packages\manifest.json
+0db9b74c4fc02854c6344f112c0646e4661cece61f2655ade4c16ff6d59c1d4e 0db9b74c4fc02854c6344f112c0646e4661cece61f2655ade4c16ff6d59c1d4e ProjectSettings\ProjectVersion.txt
+
+Ensaio interrompido ou malsucedido · rc16folhas
+Sem entrada no Play Mode nem resultado final no registro.
+
+Ensaio interrompido ou malsucedido · rc16angulo
+NullReferenceException: Object reference not set to an instance of an object
+RC159 saída 1
+
+Ensaio interrompido ou malsucedido · rc16limpo
+RC16 porta (3.97, -0.03, -63.87) Escutando o sinal
+RC16 encontro
+InvalidDataException: E na entrada de casa
+RC159 saída 1

@@ -123,6 +123,13 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   if(localId==3)center.z+=.018f;
   tool.localPosition=center;
   tool.localRotation=Quaternion.Euler(localId==5?20:localId==2?-5:4*sway,localId==1?12*sway:0,localId==1?9*sway:3*sway);
+  // Follow the line between the wrists when stretching cloth or wrapping a parcel.
+  if(localId==1||localId==6){
+   var span=right-left;
+   if(span.x<0)span=-span;
+   var grip=Quaternion.FromToRotation(Vector3.right,span);
+   tool.localRotation=Quaternion.RotateTowards(Quaternion.identity,grip,28)*Quaternion.Euler(localId==6?5:7*sway,0,0);
+  }
   if(localId==7)tool.localRotation=Quaternion.Euler(23+4*sway,18*sway,-4);
   if(localId==4)tool.localRotation=Quaternion.Euler(-8,18*sway,-6);
   tool.localScale=Vector3.one*Mathf.SmoothStep(0,1,toolBlend);
@@ -337,8 +344,13 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    Pose(leftElbow,le,-104);
   }
   if(activity=="Aguardando a chuva"){
-   Pose(resident.leftArm,la,-28,15,-8);
-   Pose(leftElbow,le,-58);
+   float tuck=Mathf.Sin(idlePhase*.89f)*4;
+   Pose(resident.leftArm,la,-25+tuck,27,6);
+   Pose(leftElbow,le,-62-tuck);
+   if(resident.rightArm&&rightElbow){
+    Pose(resident.rightArm,ra,-18-tuck,-34,-9);
+    Pose(rightElbow,re,-72+tuck);
+   }
   }
  }
  if(resident&&resident.rightArm&&rightElbow&&lift>.01f){
@@ -392,20 +404,23 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   pole.localScale=new Vector3(1,Mathf.SmoothStep(0,1,castBlend),1);
   resident.rightArm.localRotation=Quaternion.Slerp(resident.rightArm.localRotation,ra*Quaternion.Euler(-41-8*pull,-12,-4),castBlend);
   rightElbow.localRotation=Quaternion.Slerp(rightElbow.localRotation,re*Quaternion.Euler(-46-14*pull,0,0),castBlend);
-  resident.leftArm.localRotation=Quaternion.Slerp(resident.leftArm.localRotation,la*Quaternion.Euler(-46,32,10),castBlend);
-  leftElbow.localRotation=Quaternion.Slerp(leftElbow.localRotation,le*Quaternion.Euler(-38,0,0),castBlend);
+  resident.leftArm.localRotation=Quaternion.Slerp(resident.leftArm.localRotation,la*Quaternion.Euler(-46-5*pull,32-6*pull,10),castBlend);
+  leftElbow.localRotation=Quaternion.Slerp(leftElbow.localRotation,le*Quaternion.Euler(-38-16*pull,0,0),castBlend);
   fishingLine.enabled=castBlend>.97f&&!showing;
   if(showing)resident.rightArm.localRotation*=Quaternion.Euler(-23,27,0);
   if(fishingLine.enabled){
    var tip=pole.TransformPoint(new Vector3(0,-2.5f,.13f));
-   var surface=tip+transform.forward*.75f;
+   var surface=tip+transform.forward*(.75f-.23f*pull)+transform.right*(Mathf.Sin(idlePhase*.71f)*.12f);
    surface.y=-.23f;
-   fishingLine.SetPosition(0,tip);fishingLine.SetPosition(1,(tip+surface)*.5f-Vector3.up*.12f);
+   fishingLine.SetPosition(0,tip);fishingLine.SetPosition(1,(tip+surface)*.5f-Vector3.up*Mathf.Lerp(.17f,.026f,pull));
    fishingLine.SetPosition(2,surface);
   }
  }
  if(resident&&resident.leftLeg&&resident.rightLeg&&leftKnee&&rightKnee){
-  seatBlend=Mathf.MoveTowards(seatBlend,resident.AtSeat&&activity=="Sentada"&&!talking&&alertBlend<.1f?1:0,dt*1.55f);
+  // Sitting is a posture. A greeting or sheltering from rain must not
+  // stand Francisca up through the fixed stool in front of the clinic.
+  bool seated=resident.AtSeat&&(activity is "Sentada" or "Aguardando a chuva" or "Observando o visitante"||talking||showing);
+  seatBlend=Mathf.MoveTowards(seatBlend,seated&&alertBlend<.1f?1:0,dt*1.55f);
   float seat=Mathf.SmoothStep(0,1,seatBlend);
   walkingHem=fitted?wave*blend:0;
   if(fitted){

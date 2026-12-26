@@ -2637,11 +2637,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 655
-    m_Localized: Your report can say the accounts disagree. You do not have to choose an explanation without evidence.
+    m_Localized: At the clinic I hear each one separately. Why must they agree in print?
     m_Metadata:
       m_Items: []
   - m_Id: 656
-    m_Localized: Write down how well each witness could see.
+    m_Localized: Before you ask about the light, ask where they were.
     m_Metadata:
       m_Items: []
   - m_Id: 657
@@ -4874,6 +4874,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1214
     m_Localized: The sketch locates a sound. Only Luzia reported the sand. I never saw it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1215
+    m_Localized: My grandson hid the net he tore. Celina can teach without scolding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1216
+    m_Localized: "How can we teach Bento\u2019s grandson to mend a net?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1217
+    m_Localized: "He\u2019s afraid of getting it wrong in public. Where do we start?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1218
+    m_Localized: On the porch, between two chairs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1219
+    m_Localized: On the bank, just him and Grandpa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1220
+    m_Localized: "I\u2019ll stretch it over the chair backs. He can pick the thread colour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221
+    m_Localized: "I\u2019ll ask Bento to tie the first knot wrong. The boy will want to fix it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1222
+    m_Localized: I left my camera in the bag. He had enough of an audience.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1223
+    m_Localized: "My grandson\u2019s already asking if I have another torn net. Imagine that."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1224
+    m_Localized: My sister keeps losing the serial. Could Raimundo mark the dial without damaging it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1225
+    m_Localized: "Can we mark Luzia\u2019s sister\u2019s station?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1226
+    m_Localized: "It\u2019s dark by airtime. She\u2019ll need to feel it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1227
+    m_Localized: A wooden bead on the rim?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228
+    m_Localized: A knotted thread on the knob?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1229
+    m_Localized: "I\u2019ve one in the drawer. I\u2019ll put it right above the line."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1230
+    m_Localized: Good. Knot up for the serial, sideways for football.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231
+    m_Localized: Every night a family gathers around a voice with no face.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1232
+    m_Localized: My sister caught the opening. Now she wants to tell me the ending.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1233
+    m_Localized: "The salt\u2019s divided. What if the parcels get wet? Ant\xF4nio knows the shortcuts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1234
+    m_Localized: "How can we keep Francisca\u2019s salt dry on the way?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1235
+    m_Localized: "The low path floods. My brother\u2019s leaving the shop now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1236
+    m_Localized: Could he take the high path?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237
+    m_Localized: Could they meet under the pier roof?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1238
+    m_Localized: "He passes both houses. I\u2019ll wrap the parcels in banana leaves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1239
+    m_Localized: "Good. They come back from fishing together. I\u2019ll leave both parcels with my brother."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1240
+    m_Localized: "I meant to note the distance. Ant\xF4nio gave me the name of every neighbour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1241
+    m_Localized: The salt reached both homes dry. I even kept the paper to use again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242
+    m_Localized: "Rain fools the rod tip. I\u2019ll mend my cast net today."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1243
+    m_Localized: I left a shirt out. It can stay there till tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244
+    m_Localized: I switched the radio off. Under this roof even the announcer gets drowned out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1245
+    m_Localized: I put a basin under the leak. If only it would drip into it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246
+    m_Localized: Walk along the edge. The mud in the middle takes your sandals.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1247
+    m_Localized: "If this list gets wet, I\u2019ll have to guess at my own writing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1248
+    m_Localized: Where can I get a better view of the bank?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1249
+    m_Localized: How much did you see for yourself?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250
+    m_Localized: When the sound cuts out, what do you do?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1251
+    m_Localized: Anything to help place that night?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1252
+    m_Localized: Did you follow the glow?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1253
+    m_Localized: How do I tell this story fairly?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1254
+    m_Localized: "I botched the knot and the boy took the net from me. Now he\u2019s teaching me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1255
+    m_Localized: She left the knot sideways. We ended up cheering for the same team.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1256
+    m_Localized: The fishermen brought the salt back from the pier. They sent two fish to the clinic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1257
+    m_Localized: I come back earlier now. Lost two customers, but my grandson sleeps better.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1258
+    m_Localized: I wait with my neighbour now. Nobody has to wait alone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1259
+    m_Localized: "People want news. All I can tell them is I heard static. I couldn\u2019t make out a word."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1260
+    m_Localized: They want me to ring the bell if I see anything. What if I wake everyone for nothing?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1261
+    m_Localized: "Even my brother, who used to laugh, waits at the bridge. Says it\u2019s to share the load."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1262
+    m_Localized: Two people came just to sit for a while today. I left the forms in the drawer.
     m_Metadata:
       m_Items: []
   references:

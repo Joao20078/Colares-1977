@@ -2635,11 +2635,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 655
-    m_Localized: "Su informe puede decir que las cuentas no est\xE1n de acuerdo. No tienes que elegir una explicaci\xF3n sin pruebas."
+    m_Localized: "En el puesto los escucho por separado. \xBFPor qu\xE9 tienen que coincidir en el diario?"
     m_Metadata:
       m_Items: []
   - m_Id: 656
-    m_Localized: "Escribe qu\xE9 tan bien pod\xEDa ver cada testigo."
+    m_Localized: "Antes de preguntar por la luz, pregunte d\xF3nde estaban."
     m_Metadata:
       m_Items: []
   - m_Id: 657
@@ -4872,6 +4872,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1214
     m_Localized: "El dibujo ubica un sonido. Solo Luzia habl\xF3 de la arena. Yo no la vi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1215
+    m_Localized: "Mi nieto escondi\xF3 la red que rompi\xF3. Celina sabe ense\xF1ar sin rega\xF1ar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1216
+    m_Localized: "\xBFC\xF3mo ense\xF1amos al nieto de Bento a remendar la red?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1217
+    m_Localized: "Le da miedo fallar en p\xFAblico. \xBFD\xF3nde empezamos?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1218
+    m_Localized: En el porche, entre dos sillas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1219
+    m_Localized: En la orilla, a solas con el abuelo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1220
+    m_Localized: "La tiendo entre los respaldos. \xC9l elige el color del hilo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221
+    m_Localized: "Le dir\xE9 a Bento que haga mal el primer nudo. El chico querr\xE1 arreglarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1222
+    m_Localized: "Dej\xE9 la c\xE1mara guardada. Ya ten\xEDa bastante p\xFAblico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1223
+    m_Localized: "Mi nieto ya me pide otra red rota. C\xF3mo le parece."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1224
+    m_Localized: "Mi hermana pierde la emisora de la novela. \xBFPodr\xE1 Raimundo marcar el dial sin da\xF1arlo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1225
+    m_Localized: "\xBFPodemos marcar la emisora de la hermana de Luzia?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1226
+    m_Localized: "A esa hora ya oscureci\xF3. Tendr\xE1 que encontrarla al tacto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1227
+    m_Localized: "\xBFUna cuenta de madera en el borde?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228
+    m_Localized: "\xBFUn hilo con nudo en la perilla?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1229
+    m_Localized: "Tengo una en el caj\xF3n. La pongo sobre la raya."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1230
+    m_Localized: "Bien. Nudo arriba, novela. Al lado, f\xFAtbol."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231
+    m_Localized: "Cada noche la familia se re\xFAne en torno a una voz sin rostro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1232
+    m_Localized: "Mi hermana la oy\xF3 desde el principio. Ahora quiere contarme el final."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1233
+    m_Localized: "La sal est\xE1 repartida. \xBFY si se mojan los paquetes? Ant\xF4nio conoce los atajos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1234
+    m_Localized: "\xBFC\xF3mo llevamos la sal de Francisca sin mojarla?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1235
+    m_Localized: El camino bajo se inunda. Mi hermano ya sale de la tienda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1236
+    m_Localized: "\xBFY si toma el camino alto?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237
+    m_Localized: "\xBFSe pueden reunir en el cobertizo del muelle?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1238
+    m_Localized: "Pasa por las dos casas. Lo envolver\xE9 en hojas de pl\xE1tano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1239
+    m_Localized: Vuelven juntos de pescar. Le dejo los dos paquetes a mi hermano.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1240
+    m_Localized: "Iba a anotar la distancia. Ant\xF4nio me dio los nombres de los vecinos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1241
+    m_Localized: "La sal lleg\xF3 seca a las dos casas. Hasta guard\xE9 el papel para otra vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242
+    m_Localized: "La lluvia enga\xF1a a la ca\xF1a. Hoy remiendo la atarraya."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1243
+    m_Localized: "Dej\xE9 una camisa tendida. Ah\xED queda hasta ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244
+    m_Localized: "Apagu\xE9 la radio. Bajo este techo ni al locutor se le oye."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1245
+    m_Localized: Puse la palangana bajo la gotera. A ver si acierta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246
+    m_Localized: Pise el borde. En el centro el barro se queda con las sandalias.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1247
+    m_Localized: "Si se moja la lista, tendr\xE9 que adivinar mi propia letra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1248
+    m_Localized: "\xBFDesde d\xF3nde se ve mejor la orilla?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1249
+    m_Localized: "\xBFQu\xE9 vio usted misma?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250
+    m_Localized: "\xBFQu\xE9 haces si se corta el sonido?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1251
+    m_Localized: "\xBFAlgo que te recuerde aquella noche?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1252
+    m_Localized: "\xBFSeguiste el resplandor?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1253
+    m_Localized: "\xBFC\xF3mo lo cuento sin ser injusto?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1254
+    m_Localized: "Hice mal el nudo y el chico me quit\xF3 la red. Ahora \xE9l me ense\xF1a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1255
+    m_Localized: "Dej\xF3 el nudo de lado. Acabamos animando al mismo equipo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1256
+    m_Localized: Los pescadores trajeron la sal del muelle. Mandaron dos pescados al puesto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1257
+    m_Localized: "Ahora vuelvo antes. Perd\xED dos clientes, pero mi nieto duerme mejor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1258
+    m_Localized: "Ahora espero con mi vecina. Nadie tiene por qu\xE9 esperar solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1259
+    m_Localized: "Piden noticias. Digo que hubo est\xE1tica. Lo que se dijo entre el ruido ya no lo s\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1260
+    m_Localized: "Quieren que toque si veo algo. \xBFY si despierto al pueblo por error?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1261
+    m_Localized: "Hasta mi hermano, que se re\xEDa, me espera en el puente. Dice que es para repartir el peso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1262
+    m_Localized: "Hoy vinieron dos personas solo a sentarse. Dej\xE9 las fichas en el caj\xF3n."
     m_Metadata:
       m_Items: []
   references:

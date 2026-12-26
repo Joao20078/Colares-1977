@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.6 — Living Amazon & Character Depth
+
+A RC1.6 não recebeu um percurso integral dos oito capítulos. Faltam revisão linguística humana, teste prolongado de desvios sob chuva e verificação das novas reações tardias em campanha. O ensaio da campanha respeitou a luz do capítulo 1 mesmo quando o roteiro solicitou outros horários. [Condições](My%20project/QA/RC16.md).
+
 ## RC1.5 — Deep Investigation & Equipment
 
 A leitura do recorte fotográfico ainda sincroniza com a GPU. Falta medir especificamente o disparo e reproduzir a falha relatada com captura externa. Fitas não são retroativas. A verificação visual dos novos textos cobriu 1080p na escala do ensaio. [Limites da RC1.5](My%20project/QA/RC15.md).

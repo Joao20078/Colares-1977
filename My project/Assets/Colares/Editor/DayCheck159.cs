@@ -35,6 +35,11 @@ namespace Colares.EditorTools {
     Debug.Log("RC11 Windows "+string.Join(",",PlayerSettings.GetGraphicsAPIs(windows)));
    }
    if(Arg("-import162"))Atlas162.Import();
+   if(ControlsSession&&Arg("-bake16")){
+    Village151.Bake16();
+    Village151.ReplantLanding16();
+   }
+   else if(ControlsSession&&Arg("-beira16"))Village151.ReplantLanding16();
    if(Arg("-mesh165"))Village151.Bake165();
    if(Arg("-bake168"))Village151.Bake168();
    if(Arg("-bakePort"))Village151.BakeLanding();

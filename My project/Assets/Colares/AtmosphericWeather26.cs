@@ -131,7 +131,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  if(cam&&elapsed>=nextRoof){nextRoof=elapsed+.09f;indoors=Sheltered(cam.transform.position+Vector3.up*.15f);}
  if(rain){
   if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;
-  bool covered=indoors||(cam&&UnderBridgeRoof(cam.transform.position));
+  bool covered=indoors||(cam&&(UnderBridgeRoof(cam.transform.position)||village!=null&&village.UnderCover(cam.transform.position)));
   if(covered!=wasCovered){
    nextRainSettings=0;
    if(covered)rain.Clear();

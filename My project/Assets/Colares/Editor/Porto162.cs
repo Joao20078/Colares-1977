@@ -23,6 +23,14 @@ namespace Colares.EditorTools {
    AssetDatabase.SaveAssets();
    Debug.Log("RC162 porto 5 malhas, triângulos "+triangles);
   }
+  internal static void ReplantLanding16(){
+   var edge=AssetDatabase.LoadAllAssetsAtPath("Assets/Resources/Colares/Porto162.asset")
+    .OfType<Mesh>().Single(m=>m.name=="Beira");
+   edge.Clear(false);
+   Shoulder(false).WriteMesh(edge);
+   EditorUtility.SetDirty(edge);
+   AssetDatabase.SaveAssetIfDirty(edge);
+  }
   static CastMesh Stall(bool shop){
    var m=shop?new CastMesh():Shelter161();
    Color dark=C158("#492E22"),cedar=C158("#854127"),timber=C158("#AB7545"),paint=C158("#18524B"),
@@ -189,6 +197,13 @@ namespace Colares.EditorTools {
     for(int i=0;i<24;i++){
      float z=i<5?N(-77.35f,-75.04f):i<16?N(-67.17f,-64.66f):N(-61.91f,-56.69f);
      float size=i%4==0?N(.71f,1.23f):N(.19f,.53f);
+     // This combined verge is added after Doorstep169. Leave both sightlines
+     // at z=-65 open, including the spread of the blades above the path.
+     // Do not consume extra random samples or displace the tracks and stalls.
+     if(i>=5&&i<16){
+      if(i%4==0)z=-62.02f+.34f*(i-8)+side*.15f;
+      else if(z> -66.91f)size=Mathf.Min(.23f,size*.55f);
+     }
      var p=new Vector3(side*N(3.77f,5.09f),.016f,z);
      var heart=p+new Vector3(N(-.1f,.1f),size*.54f,N(-.1f,.1f));
      m.Rod(stem,p,heart,.044f*size,-1,5);

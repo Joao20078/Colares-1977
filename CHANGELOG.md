@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.6 — Living Amazon & Character Depth
+
+Três histórias opcionais ligam os ofícios às escolhas de Miguel e às lembranças no caderno. Os moradores buscam abrigo, conversam na rua e ajustam as saídas ao capítulo. A vegetação no acesso à casa de Raimundo foi corrigida. [Galeria](My%20project/QA/RC16.html).
+
 ## RC1.5 — Deep Investigation & Equipment
 
 O caderno ganhou três pautas investigativas, fitas de campo e horários comparáveis. Voltar a Seu Bento, Raimundo ou Luzia com novas informações abre uma pergunta. O visor e o álbum registram o contexto de cada novo negativo. [Relatório e controles](My%20project/QA/RC15.md).

@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.6 — Living Amazon & Character Depth
+
+RC1.6 em Play Mode. As três histórias tiveram as duas soluções exercitadas em perfis separados. A exploração livre cobriu dia, entardecer, noite e chuva. O ensaio na campanha permaneceu no capítulo 1. Sem build. [Relatório](My%20project/QA/RC16.md) · [30 capturas](My%20project/QA/RC16.html).
+
 ## RC1.5 — Deep Investigation & Equipment
 
 RC1.5 validada em dois percursos automatizados no Editor. Ambos passaram pelos oito capítulos, epílogo, checkpoints e reabertura de progresso, com quantidades diferentes de documentos e entrevistas. Sem build. [Relatório](My%20project/QA/RC15.md) · [34 capturas](My%20project/QA/RC15.html).

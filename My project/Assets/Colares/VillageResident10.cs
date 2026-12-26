@@ -24,7 +24,8 @@ public sealed class VillageResident10 : MonoBehaviour {
  bool Grounded(Vector3 pos,out RaycastHit ground){return Physics.Raycast(pos+Vector3.up*.65f,Vector3.down,out ground,1.4f,~0,QueryTriggerInteraction.Ignore)&&ground.normal.y>.65f;}
  static readonly string[] Jobs={"Pescando","Cuidando da varanda","Verificando o rádio","Observando a rua","Conferindo o caminho","Buscando mantimentos","Separando encomendas","Conferindo a bússola"};
  static readonly string[] Reactions={"Recolhendo a linha","Protegendo os olhos","Escutando o sinal","Procurando a origem","Apontando para a mata","Chamando os vizinhos","Protegendo a mercadoria","Marcando a direção"};
- bool wasNight,wasEvening,market,meeting,hasReachedDoor;
+ internal bool Raining=>weather&&weather.intensity>(wasRain?.59f:.7f);
+ bool wasRain,wasNight,wasEvening,market,meeting,hasReachedDoor;
  internal bool OnAlert {get;private set;}
  internal Vector3 AlertPoint {get;private set;}
  float exchangeStart;
@@ -80,15 +81,21 @@ public sealed class VillageResident10 : MonoBehaviour {
    Pose(0);return true;
   }
   if(partner)LeaveConversation();
-  if(socialCooldown>0&&!(meeting&&returning&&wait>0))return false;
-  socialCooldown=Random.Range(22f,39f);
+  if(socialCooldown>0)return false;
+  // Retry a missed rendezvous during the actual stop. A failed search
+  // must not count as a completed conversation for either participant.
+  socialCooldown=meeting?.42f:1.7f+.08f*personality;
   foreach(var other in neighbors){
    if(!other||other==this||!other.isActiveAndEnabled||other.partner||other.OnAlert||other.Recounting||
-     other.unease>.42f||other.socialCooldown>0&&!other.meeting||VillageDialogue10.Speaking==other)continue;
+     other.Raining||other.AfterDark||StoryEvents1211.Guiding(other)||
+     other.unease>.42f||other.socialCooldown>2.4f||VillageDialogue10.Speaking==other)continue;
    var d=other.transform.position-transform.position;d.y=0;
    float distance=d.magnitude;
-   if(distance<1.16f||distance>2.75f||!Clear(d.normalized,distance-.5f))continue;
-   BeginExchange(other);break;
+   if(distance<1.16f||distance>2.75f||Mathf.Abs(other.transform.position.y-transform.position.y)>.56f)continue;
+   var chest=Vector3.up*1.25f;
+   if(Physics.Linecast(transform.position+chest,other.transform.position+chest,out var hit,~0,QueryTriggerInteraction.Ignore)
+     &&!hit.transform.IsChildOf(other.transform))continue;
+   BeginExchange(other);Pose(0);return true;
   }
   return false;
  }
@@ -178,7 +185,18 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(homes)porch=homes.transform.Find(lot);
  }
  Investigation11 dossier;
- int Evidence=>dossier&&!Menu16.FreeExploration?dossier.Total:0;
+ int Evidence=>dossier&&!Menu16.FreeExploration?dossier.Pace:0;
+ internal bool ShortRound=>dossier&&!Menu16.FreeExploration&&dossier.StoryChapter>=5;
+ Vector3 RainStop(){
+  if(porch&&personality<6)return porch.TransformPoint(personality==2?.91f:-.91f,0,-6.91f);
+  return personality switch{
+   0=>new Vector3(-54.875f,origin.y,-32),
+   3=>new Vector3(-1.36f,origin.y,176.75f),
+   6=>destination,
+   7 when porch=>porch.TransformPoint(-.82f,0,-6.28f),
+   _=>origin
+  };
+ }
  void ChooseRoutine(bool night){
   var axis=destination-origin;axis.y=0;
   market=!night&&personality==5&&visits%4==0;
@@ -188,9 +206,9 @@ public sealed class VillageResident10 : MonoBehaviour {
   Vector3 candidate=destination;
   // A radio visit after the signal, then shorter, less social rounds.
   // Reuse the existing footing and obstacle tests for every destination.
-  if(!night&&Evidence>=4&&Evidence<10&&personality==5&&visits%2==1&&origin.z>98){
+  if(!night&&Evidence>=4&&!ShortRound&&personality==5&&visits%2==1&&origin.z>98){
    meeting=market=false;candidate=new Vector3(-5.12f,origin.y,113.01f);
-  }else if(!night&&Evidence>=10&&personality!=3){
+  }else if(!night&&ShortRound&&personality!=3){
    meeting=market=false;candidate=origin+Vector3.ClampMagnitude(axis,personality==4||personality==7?4.1f:1.98f);
   }else if(!night&&weather&&weather.Evening){
    // Short errands near the doorway instead of a long outing at sundown.
@@ -222,7 +240,7 @@ public sealed class VillageResident10 : MonoBehaviour {
  internal static readonly System.Collections.Generic.List<VillageResident10> ActiveResidents = new System.Collections.Generic.List<VillageResident10>();
  void OnEnable(){ActiveResidents.Add(this);}
  void OnDisable(){LeaveConversation();ActiveResidents.Remove(this);}
- void Start(){dossier=FindAnyObjectByType<Investigation11>();ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindFirstObjectByType<Phenomena12>();weather=FindFirstObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
+ void Start(){dossier=FindAnyObjectByType<Investigation11>();ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
  // Let the first visit read like a workday, including the wait before the first route.
  if(personality>0&&(!weather||weather.Daylight>=.26f)){
   activity=Jobs[personality];wait=Random.Range(4f,8f);
@@ -273,9 +291,10 @@ public sealed class VillageResident10 : MonoBehaviour {
   bool signal=OnAlert;
   bool leading=StoryEvents1211.Guiding(this);
   bool night=AfterDark;
-  bool rain=weather&&weather.intensity>.7f;
+  bool rain=Raining;
   bool evening=weather&&weather.Evening;
-  if(wasNight!=night||wasEvening!=evening){
+  if(wasNight!=night||wasEvening!=evening||wasRain!=rain){
+   wasRain=rain;
    wasNight=night;wasEvening=evening;StartReturn();
    activity=night?"Recolhendo as coisas":evening?"Arrumando a varanda":"Começando o dia";
   }
@@ -327,18 +346,23 @@ public sealed class VillageResident10 : MonoBehaviour {
    wait=Mathf.Max(0,wait-Time.deltaTime);routeDeadline=0;Pose(0);return;
   }
   // Resume the interrupted routine after looking away.
-  if(near||noticing||wait>0||speed<=.05f){routeDeadline=0;RoutineState=near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){
+  if(near||noticing||wait>0||speed<=.05f){routeDeadline=0;RoutineState=near||noticing?"Observando o visitante":rain?"Aguardando a chuva":activity;activityClock+=Time.deltaTime;if(!near&&!noticing&&wait>0&&rain){
+   var facing=porch?-porch.forward:personality==0?Vector3.forward:Vector3.back;
+   transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*71);
+  }else if(!near&&!noticing&&wait>0&&(activity=="Pescando"||activity=="Sentada")){
    transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(personality==0?Vector3.forward:Vector3.back),Time.deltaTime*3);
   }else if(!near&&!noticing&&wait>0&&(activity=="Arrumando as fitas"||activity=="Verificando o rádio"&&personality==5)){
    var point=personality==3?new Vector3(-3.33f,transform.position.y,174.54f):new Vector3(-6.22f,transform.position.y,113.74f);
    var toWork=point-transform.position;
    if(toWork.sqrMagnitude>.02f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(toWork),Time.deltaTime*4);
   }else if(!near&&!noticing&&wait>0){idleLook+=Time.deltaTime;transform.Rotate(0,Mathf.Sin(idleLook*.7f)*Time.deltaTime*(activityClock<3?9:2),0);}if((near||noticing)&&cam){var facing=cam.transform.position-transform.position;facing.y=0;if(facing.sqrMagnitude>.01f)transform.rotation=Quaternion.Slerp(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*4);}wait=Mathf.Max(0,wait-Time.deltaTime);Pose(0);return;}
-  RoutineState=leading?"Mostrando o cais":rain?"Retornando ao ponto inicial":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
+  RoutineState=leading?"Mostrando o cais":rain?"Procurando abrigo":returning?"Voltando":night?(porch?"Voltando para casa":"Ronda noturna"):market?"Indo à venda":"Caminhando";
   // A long pause at the door is followed by a short return, including on long campaign nights.
   if(night&&returning&&hasReachedDoor)RoutineState="Olhando a rua";
   if(!returning&&!rain&&!hasRoutineTarget)ChooseRoutine(night);
-  Vector3 target=returning||rain?origin:routineTarget;
+  Vector3 target=rain?RainStop():returning?origin:routineTarget;
+  if(!rain&&night&&returning&&hasReachedDoor&&personality<6)
+   target=porch.TransformPoint(personality==2?-.94f:.94f,0,-6.85f);
   Vector3 delta=target-transform.position;delta.y=0;
   if(delta.magnitude<(personality==5?.055f:.15f)){
    if(rain)returning=false;

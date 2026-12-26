@@ -2635,11 +2635,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 655
-    m_Localized: "Ihr Bericht kann sagen, dass die Konten nicht einverstanden sind. Sie m\xFCssen keine Erkl\xE4rung ohne Beweise w\xE4hlen."
+    m_Localized: "In der Station h\xF6re ich beide einzeln an. Warum m\xFCssen sie sich in der Zeitung einig sein?"
     m_Metadata:
       m_Items: []
   - m_Id: 656
-    m_Localized: Schreiben Sie auf, wie gut jeder Zeuge sehen konnte.
+    m_Localized: Fragen Sie zuerst, wo sie waren, dann erst nach dem Licht.
     m_Metadata:
       m_Items: []
   - m_Id: 657
@@ -4872,6 +4872,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1214
     m_Localized: "Die Skizze verortet ein Ger\xE4usch. Nur Luzia erw\xE4hnt Sand. Ich sah ihn nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1215
+    m_Localized: "Mein Enkel hat das zerrissene Netz versteckt. Celina erkl\xE4rt, ohne zu schimpfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1216
+    m_Localized: Wie zeigen wir Bentos Enkel das Netzflicken?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1217
+    m_Localized: Er hat Angst, vor anderen zu scheitern. Wo fangen wir an?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1218
+    m_Localized: "Auf der Veranda zwischen zwei St\xFChlen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1219
+    m_Localized: Am Ufer, allein mit Opa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1220
+    m_Localized: "Ich spanne es \xFCber die Lehnen. Er sucht die Garnfarbe aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221
+    m_Localized: Bento soll den ersten Knoten falsch binden. Der Junge wird ihn verbessern wollen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1222
+    m_Localized: Die Kamera blieb in der Tasche. Er hatte genug Zuschauer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1223
+    m_Localized: "Mein Enkel fragt schon nach dem n\xE4chsten kaputten Netz. Stell dir vor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1224
+    m_Localized: "Meine Schwester findet den H\xF6rspielsender nie. Kann Raimundo die Stelle schonend markieren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1225
+    m_Localized: "K\xF6nnen wir den Sender f\xFCr Luzias Schwester markieren?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1226
+    m_Localized: "Da ist es schon dunkel. Sie muss die Stelle ertasten k\xF6nnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1227
+    m_Localized: Eine Holzperle am Rand?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228
+    m_Localized: Ein Faden mit Knoten am Knopf?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1229
+    m_Localized: "Eine liegt in der Schublade. Die setze ich \xFCber den Strich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1230
+    m_Localized: "Gut. Knoten oben, H\xF6rspiel. Zur Seite, Fu\xDFball."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231
+    m_Localized: Jeden Abend versammelt sich die Familie um eine Stimme ohne Gesicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1232
+    m_Localized: "Meine Schwester hat von Anfang an zugeh\xF6rt. Jetzt will sie mir das Ende verraten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1233
+    m_Localized: "Das Salz ist aufgeteilt. Was, wenn es nass wird? Ant\xF4nio kennt die Abk\xFCrzungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1234
+    m_Localized: Wie kommt Franciscas Salz trocken an?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1235
+    m_Localized: "Der untere Weg l\xE4uft voll. Mein Bruder geht gleich vom Laden los."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1236
+    m_Localized: Kann er oben gehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237
+    m_Localized: "K\xF6nnen sie sich am \xFCberdachten Steg treffen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1238
+    m_Localized: "Er kommt an beiden H\xE4usern vorbei. Ich wickle alles in Bananenbl\xE4tter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1239
+    m_Localized: "Sie kommen zusammen vom Fischen. Ich gebe meinem Bruder beide P\xE4ckchen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1240
+    m_Localized: "Ich wollte die Strecke notieren. Ant\xF4nio nannte mir jeden Nachbarn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1241
+    m_Localized: "Das Salz kam in beiden H\xE4usern trocken an. Sogar das Papier ist noch gut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242
+    m_Localized: "Regen t\xE4uscht an der Rutenspitze. Heute flicke ich das Wurfnetz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1243
+    m_Localized: "Ein Hemd h\xE4ngt noch drau\xDFen. Es bleibt bis morgen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244
+    m_Localized: "Radio aus. Unter dem Dach h\xF6rt man nicht mal den Sprecher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1245
+    m_Localized: "Die Sch\xFCssel steht unter dem Leck. Jetzt muss es nur noch treffen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246
+    m_Localized: Am Rand bleiben. In der Mitte frisst der Schlamm die Sandalen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1247
+    m_Localized: Wird die Liste nass, muss ich meine eigene Schrift erraten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1248
+    m_Localized: Von wo sieht man das Ufer besser?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1249
+    m_Localized: Was haben Sie selbst gesehen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250
+    m_Localized: Was machen Sie bei Tonausfall?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1251
+    m_Localized: Was hilft Ihnen, die Nacht einzuordnen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1252
+    m_Localized: Sind Sie dem Licht gefolgt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1253
+    m_Localized: Wie bleibe ich beim Schreiben fair?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1254
+    m_Localized: Der Knoten ging daneben und er nahm mir das Netz ab. Jetzt bringt er es mir bei.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1255
+    m_Localized: "Der Knoten stand seitlich. Am Ende jubelten wir f\xFCr dieselbe Mannschaft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1256
+    m_Localized: Die Fischer brachten das Salz vom Steg mit und schickten zwei Fische zur Station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1257
+    m_Localized: "Ich komme fr\xFCher heim. Zwei Kunden weniger, aber mein Enkel schl\xE4ft besser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1258
+    m_Localized: Jetzt warte ich mit meiner Nachbarin. Niemand soll allein warten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1259
+    m_Localized: "Alle wollen Nachrichten. Ich h\xF6rte nur Rauschen. Kein Wort zu verstehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1260
+    m_Localized: "Ich soll l\xE4uten, wenn ich etwas sehe. Und wenn ich alle umsonst wecke?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1261
+    m_Localized: "Sogar mein Bruder, der dar\xFCber lachte, wartet an der Br\xFCcke. Er will mir tragen helfen, sagt er."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1262
+    m_Localized: "Zwei Leute wollten heute nur etwas sitzen. Die B\xF6gen blieben in der Schublade."
     m_Metadata:
       m_Items: []
   references:

@@ -13,6 +13,23 @@ namespace Colares {
   // The resource holds only shared meshes. Transforms and timers belong to the current scene.
   internal sealed class Houses {
    readonly List<Transform> linen=new();
+   readonly List<Transform> shades=new();
+   Transform jetty,clinicShade;
+   public bool UnderCover(Vector3 eye){
+    if(clinicShade){
+     var pos=eye-clinicShade.position;
+     if(Mathf.Abs(pos.x)<1.43f&&pos.z>-.98f&&pos.z<1.48f&&pos.y<2.45f)return true;
+    }
+    if(jetty){
+     var at=jetty.InverseTransformPoint(eye);
+     if(Mathf.Abs(at.x)<1.52f&&Mathf.Abs(at.z)<1.57f&&at.y<2.65f)return true;
+    }
+    foreach(var home in shades){
+     var local=home.InverseTransformPoint(eye);
+     if(local.y<2.91f&&Mathf.Abs(local.x)<1.7f&&local.z>=-7.43f&&local.z<=-3.1f)return true;
+    }
+    return false;
+   }
    readonly List<Quaternion> bindings=new();
    readonly List<MeshRenderer> fires=new();
    readonly List<float> seeds=new();
@@ -28,7 +45,7 @@ namespace Colares {
    Transform net;
    Quaternion hung;
    Material flood;
-   public void Dispose(){if(flood)UnityEngine.Object.Destroy(flood);}
+   public void Dispose(){if(clinicShade)UnityEngine.Object.Destroy(clinicShade.gameObject);if(jetty)UnityEngine.Object.Destroy(jetty.gameObject);if(flood)UnityEngine.Object.Destroy(flood);}
    Transform ribbon;
    float nextTap,replyTap;
    void Clappers(float gust,Camera eye){
@@ -435,6 +452,12 @@ namespace Colares {
      }
     }
     bool append=book&&book.documents.Length==8&&book.titles.Length==8&&book.notes.Length==8;
+    var textiles=new Dictionary<string,Mesh>();
+    foreach(var piece in Resources.LoadAll<Mesh>("Colares/Varandas16"))textiles[piece.name]=piece;
+    if(textiles.TryGetValue("Posto",out var shade16))
+     clinicShade=Place(null,"Lona do posto",shade16,new Vector3(-9,0,109),set.paint).transform;
+    if(textiles.TryGetValue("Cais",out var roof16))
+     jetty=Place(null,"Abrigo das linhas",roof16,new Vector3(-54.875f,.32f,-32),set.paint).transform;
     var extras=new Transform[3];
     foreach(Transform home in street){
      Transform room=home.Find("RC06 Interior");
@@ -442,6 +465,13 @@ namespace Colares {
      int kind=id==2||id==6||id==12?0:id==3||id%3==1?1:2;
      int side=home.Find("RC82 Period props/1970s bicycle")||id==2?-1:id%2==0?1:-1;
      Tailor169.Porch(home,id,side);
+     int style=id==1?2:id==3?0:id==9?1:-1;
+     if(style>=0&&textiles.TryGetValue(style==0?"Varandas16":"Pano"+style,out var cloth)){
+      Place(home,"Toldo de lona",cloth,Vector3.zero,set.paint);
+      shades.Add(home);
+     }
+     if((kind==0||style>=0)&&!home.Find("RC82 Period props/1970s bicycle")&&textiles.TryGetValue("Cesto"+(style>=0?style:id==2?0:id==6?1:2),out var basket))
+      Place(home,"Banco com cesto e ervas",basket,new Vector3(-side*2.35f,.788f,-4.16f),set.paint);
      Place(home,"Varanda em uso",set.tables[kind],new Vector3(1.97f*side,.788f,kind==0?-4.43f:-4.14f),set.paint);
      var chain=new Vector3(-1.21f*side,2.305f,-4.539f);
      // Reuse the porch light and its existing shadow budget. The old glass is a solid cube.

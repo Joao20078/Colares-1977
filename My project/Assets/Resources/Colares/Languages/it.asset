@@ -2637,11 +2637,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 655
-    m_Localized: "Il suo rapporto pu\xF2 dire che i conti non sono d'accordo. Non devi scegliere una spiegazione senza prove."
+    m_Localized: "All\u2019ambulatorio li ascolto separatamente. Perch\xE9 sul giornale devono concordare?"
     m_Metadata:
       m_Items: []
   - m_Id: 656
-    m_Localized: Scrivi quanto bene ogni testimone possa vedere.
+    m_Localized: "Prima della luce, chieda dov\u2019erano."
     m_Metadata:
       m_Items: []
   - m_Id: 657
@@ -4874,6 +4874,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1214
     m_Localized: "Il disegno colloca un suono. Solo Luzia parla della sabbia. Io non l\u2019ho vista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1215
+    m_Localized: Mio nipote ha nascosto la rete che ha rotto. Celina sa insegnare senza sgridare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1216
+    m_Localized: Come insegniamo al nipote di Bento a rammendare la rete?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1217
+    m_Localized: Ha paura di sbagliare davanti a tutti. Dove cominciamo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1218
+    m_Localized: In veranda, tra due sedie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1219
+    m_Localized: Sulla riva, da solo col nonno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1220
+    m_Localized: "La tendo sugli schienali. Sceglier\xE0 il colore del filo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221
+    m_Localized: "Dir\xF2 a Bento di sbagliare il primo nodo. Il piccolo vorr\xE0 correggerlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1222
+    m_Localized: "Ho lasciato la macchina nella borsa. Aveva gi\xE0 troppo pubblico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1223
+    m_Localized: "Mio nipote mi ha gi\xE0 chiesto un\u2019altra rete bucata. Figurati."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1224
+    m_Localized: "Mia sorella perde la stazione dello sceneggiato. Raimundo sapr\xE0 segnarla senza rovinare la radio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1225
+    m_Localized: Segniamo la stazione per la sorella di Luzia?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1226
+    m_Localized: "A quell\u2019ora \xE8 buio. Deve trovarla al tatto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1227
+    m_Localized: Una perlina di legno sul bordo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228
+    m_Localized: Un filo annodato sulla manopola?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1229
+    m_Localized: Ne ho una nel cassetto. La metto sopra la tacca.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1230
+    m_Localized: Bene. Nodo in alto, sceneggiato. Di lato, calcio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231
+    m_Localized: Ogni sera la famiglia si riunisce intorno a una voce senza volto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1232
+    m_Localized: "Mia sorella l\u2019ha sentito dall\u2019inizio. Ora vuole raccontarmi il finale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1233
+    m_Localized: "Il sale \xE8 diviso. E se i pacchetti si bagnano? Ant\xF4nio conosce le scorciatoie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1234
+    m_Localized: Come portiamo il sale di Francisca al riparo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1235
+    m_Localized: Il sentiero basso si allaga. Mio fratello sta uscendo dal negozio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1236
+    m_Localized: "Pu\xF2 passare di sopra?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237
+    m_Localized: Possono vedersi sotto la tettoia del molo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1238
+    m_Localized: Passa davanti a entrambe le case. Avvolgo tutto in foglie di banano.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1239
+    m_Localized: Tornano insieme dalla pesca. Lascio i pacchetti a mio fratello.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1240
+    m_Localized: "Volevo annotare la distanza. Ant\xF4nio mi ha detto i nomi dei vicini."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1241
+    m_Localized: "Il sale \xE8 arrivato asciutto in entrambe le case. Ho conservato perfino la carta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242
+    m_Localized: La pioggia inganna la canna. Oggi rammendo la rete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1243
+    m_Localized: "Ho lasciato una camicia stesa. Ora resta l\xEC fino a domani."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244
+    m_Localized: Ho spento la radio. Sotto questo tetto non si sente neppure la voce dello speaker.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1245
+    m_Localized: Ho messo la bacinella sotto la perdita. Ora deve solo centrarla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246
+    m_Localized: Cammini sul bordo. In mezzo il fango si prende i sandali.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1247
+    m_Localized: "Se si bagna la lista dovr\xF2 indovinare la mia stessa scrittura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1248
+    m_Localized: Da dove si vede meglio la riva?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1249
+    m_Localized: Che cosa ha visto di persona?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250
+    m_Localized: Che fai quando salta il suono?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1251
+    m_Localized: Qualcosa che aiuti a ricordare quella notte?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1252
+    m_Localized: Hai seguito il chiarore?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1253
+    m_Localized: Come lo racconto senza fare torto a nessuno?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1254
+    m_Localized: Ho sbagliato il nodo e il piccolo mi ha tolto la rete di mano. Ora insegna lui.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1255
+    m_Localized: Ha lasciato il nodo di lato. Abbiamo finito per tifare la stessa squadra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1256
+    m_Localized: "I pescatori hanno portato il sale dal molo. Ci hanno mandato due pesci all\u2019ambulatorio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1257
+    m_Localized: Ora torno prima. Ho perso due clienti, ma mio nipote dorme meglio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1258
+    m_Localized: Ora aspetto con la vicina. Nessuno deve aspettare da solo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1259
+    m_Localized: Vogliono notizie. Ho sentito fruscii. Non ho capito una parola.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1260
+    m_Localized: Mi chiedono di suonare se vedo qualcosa. E se sveglio tutti per errore?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1261
+    m_Localized: "Persino mio fratello, che ne rideva, mi aspetta al ponte. Dice che \xE8 per dividere il carico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1262
+    m_Localized: Oggi sono venuti in due solo per sedersi. Ho lasciato le schede nel cassetto.
     m_Metadata:
       m_Items: []
   references:

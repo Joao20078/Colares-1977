@@ -27,7 +27,7 @@ public sealed partial class Notebook107:MonoBehaviour {
    if(archive)for(int i=0;i<archive.documents.Length;i++)if(archive.Has(i))rows.Add(investigation.Length+i);
   }
   if(tab==3){
-   int visits=Campaign163.GetInt(VillageDialogue10.PrivateKey)|Campaign163.GetInt("Colares.Interviews1201")|Campaign163.GetInt("Colares.Requests179")|
+   int visits=VillageDialogue10.NeighborsVisited()|Campaign163.GetInt(VillageDialogue10.PrivateKey)|Campaign163.GetInt("Colares.Interviews1201")|Campaign163.GetInt("Colares.Requests179")|
               Campaign163.GetInt("Colares.Private181");
    // Open requests first, followed by completed ones and ordinary interviews.
    for(int n=0;n<witnesses.Length;n++)if(Mark(Replies,n))visits|=1<<witnesses[n];
@@ -434,6 +434,7 @@ public sealed partial class Notebook107:MonoBehaviour {
    if(investigation.Total==0)Lex.Line(Lex.Key("Dir.motive"),ink);
   }else if(tab==3){
    int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
+   VillageDialogue10.PersonalNotes(entry,ink,small);
    CampaignDirector174.DrawCase(entry,investigation,small,ink);
    if(CampaignDirector174.CasePhoto(entry)>=0&&photos&&Stamp(Label(Cmd.Camera)+"  "+tabsText[Photos])){
     OpenCasePhoto();GUIUtility.ExitGUI();
@@ -448,7 +449,7 @@ public sealed partial class Notebook107:MonoBehaviour {
     Lex.Line(Lex.Key("Thread.safe"),small);
     Lex.Line(Lex.Key("Thread.trust"+entry),ink);
    }
-   if(interviews==0&&(follow<0||!Mark(Replies,follow))&&!VillageDialogue10.InConfidence(entry)&&Campaign163.GetInt("Colares.Requests179")==0)Lex.Line(Lex.Key("Notebook.41"),ink);
+   if(interviews==0&&(VillageDialogue10.NeighborsVisited()&(1<<entry))==0&&(follow<0||!Mark(Replies,follow))&&!VillageDialogue10.InConfidence(entry)&&Campaign163.GetInt("Colares.Requests179")==0)Lex.Line(Lex.Key("Notebook.41"),ink);
    foreach(var person in VillageResident10.ActiveResidents){
     int id=Objectives1201.ResidentIndex(person.residentName);
     if(id!=entry||id<0||(interviews&(1<<id))==0)continue;

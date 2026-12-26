@@ -2635,11 +2635,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 655
-    m_Localized: "Votre rapport peut dire que les comptes ne sont pas d'accord. Vous n'avez pas \xE0 choisir une explication sans preuve."
+    m_Localized: "Au dispensaire je les \xE9coute s\xE9par\xE9ment. Pourquoi doivent-ils \xEAtre d\u2019accord dans le journal ?"
     m_Metadata:
       m_Items: []
   - m_Id: 656
-    m_Localized: "\xC9cris \xE0 quel point chaque t\xE9moin pouvait voir."
+    m_Localized: "Avant de parler de la lumi\xE8re, demandez o\xF9 ils \xE9taient."
     m_Metadata:
       m_Items: []
   - m_Id: 657
@@ -4872,6 +4872,198 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1214
     m_Localized: "Le croquis situe un bruit. Seule Luzia parle de sable. Je ne l\u2019ai pas vu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1215
+    m_Localized: "Mon petit-fils a cach\xE9 le filet d\xE9chir\xE9. Celina sait expliquer sans gronder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1216
+    m_Localized: "Comment apprendre au petit-fils de Bento \xE0 r\xE9parer le filet ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1217
+    m_Localized: "Il a peur de se tromper devant les autres. On commence o\xF9 ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1218
+    m_Localized: "Sur la v\xE9randa, entre deux chaises."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1219
+    m_Localized: "Sur la rive, seul avec son grand-p\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1220
+    m_Localized: Je la tends entre les dossiers. Il choisira la couleur du fil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221
+    m_Localized: "Je dirai \xE0 Bento de rater le premier n\u0153ud. Le petit voudra le refaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1222
+    m_Localized: "J\u2019ai laiss\xE9 l\u2019appareil dans le sac. Il avait assez de public."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1223
+    m_Localized: "Mon petit-fils me demande d\xE9j\xE0 un autre filet trou\xE9. Tu te rends compte ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1224
+    m_Localized: "Ma s\u0153ur perd la station du feuilleton. Raimundo saurait marquer le cadran sans l\u2019ab\xEEmer ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1225
+    m_Localized: "Un rep\xE8re pour la station de la s\u0153ur de Luzia ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1226
+    m_Localized: "\xC0 cette heure il fait nuit. Il faut un rep\xE8re au toucher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1227
+    m_Localized: Une perle en bois sur le bord ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228
+    m_Localized: "Un fil nou\xE9 sur le bouton ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1229
+    m_Localized: "J\u2019en ai une dans le tiroir. Je la place juste au-dessus du trait."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1230
+    m_Localized: "Bien vu. N\u0153ud en haut, feuilleton. Sur le c\xF4t\xE9, foot."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1231
+    m_Localized: "Chaque soir, la famille se r\xE9unit autour d\u2019une voix sans visage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1232
+    m_Localized: "Ma s\u0153ur a tout entendu depuis le d\xE9but. Elle veut me raconter la fin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1233
+    m_Localized: "Le sel est partag\xE9. Et si les paquets prennent l\u2019eau ? Ant\xF4nio conna\xEEt les raccourcis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1234
+    m_Localized: Comment livrer le sel de Francisca au sec ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1235
+    m_Localized: "Le chemin du bas est inondable. Mon fr\xE8re quitte la boutique."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1236
+    m_Localized: "S\u2019il passait par le haut ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1237
+    m_Localized: "Ils peuvent se retrouver sous l\u2019abri du quai ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1238
+    m_Localized: Il passe devant les deux maisons. Je vais envelopper le tout de feuilles de bananier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1239
+    m_Localized: "Ils rentrent ensemble de la p\xEAche. Je laisse les deux paquets \xE0 mon fr\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1240
+    m_Localized: "Je voulais noter la distance. Ant\xF4nio m\u2019a nomm\xE9 chaque voisin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1241
+    m_Localized: "Le sel est arriv\xE9 sec des deux c\xF4t\xE9s. J\u2019ai m\xEAme gard\xE9 le papier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1242
+    m_Localized: "La pluie fait trembler la canne. Je vais r\xE9parer mon filet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1243
+    m_Localized: "Une chemise est rest\xE9e dehors. Elle attendra demain."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244
+    m_Localized: "J\u2019ai \xE9teint la radio. Sous ce toit, m\xEAme le pr\xE9sentateur ne s\u2019entend plus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1245
+    m_Localized: "J\u2019ai mis la bassine sous la fuite. Reste \xE0 viser juste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1246
+    m_Localized: Restez au bord. Au milieu la boue vous prend les sandales.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1247
+    m_Localized: "Si la liste prend l\u2019eau, il faudra d\xE9chiffrer ma propre \xE9criture."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1248
+    m_Localized: "D\u2019o\xF9 voit-on mieux la rive ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1249
+    m_Localized: "Qu\u2019avez-vous vu vous-m\xEAme ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1250
+    m_Localized: Que faites-vous quand le son coupe ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1251
+    m_Localized: "Un rep\xE8re pour situer cette nuit ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1252
+    m_Localized: Vous avez suivi la lueur ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1253
+    m_Localized: "Comment raconter \xE7a sans faire de tort ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1254
+    m_Localized: "J\u2019ai rat\xE9 le n\u0153ud et le petit m\u2019a pris le filet. C\u2019est lui le ma\xEEtre maintenant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1255
+    m_Localized: "Elle a laiss\xE9 le n\u0153ud de c\xF4t\xE9. On a fini par soutenir la m\xEAme \xE9quipe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1256
+    m_Localized: "Les p\xEAcheurs ont rapport\xE9 le sel du quai. Ils ont envoy\xE9 deux poissons au dispensaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1257
+    m_Localized: "Je rentre plus t\xF4t. J\u2019ai perdu deux clients, mais mon petit-fils dort mieux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1258
+    m_Localized: "J\u2019attends avec ma voisine. Personne ne devrait attendre seul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1259
+    m_Localized: "On veut des nouvelles. J\u2019ai entendu des parasites. Pas un mot de plus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1260
+    m_Localized: "On me demande de sonner si je vois quelque chose. Et si je r\xE9veille tout le monde pour rien ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1261
+    m_Localized: "M\xEAme mon fr\xE8re qui en riait m\u2019attend au pont. Pour partager la charge, dit-il."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1262
+    m_Localized: "Deux personnes sont venues juste s\u2019asseoir aujourd\u2019hui. J\u2019ai laiss\xE9 les fiches dans le tiroir."
     m_Metadata:
       m_Items: []
   references:

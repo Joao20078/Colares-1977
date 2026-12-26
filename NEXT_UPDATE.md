@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.6 — Living Amazon & Character Depth
+
+Percorrer a transição dos capítulos 4 e 5 com histórias em aberto. Conferir a ordem entre recados e revelações, tempestade durante uma rota longa, abrigo de Luzia, Joana e Nilo e carregamento de um save anterior. Revisar o caderno nos dez idiomas. [Registros da RC1.6](My%20project/QA/RC16-testes.txt).
+
 ## RC1.5 — Deep Investigation & Equipment
 
 Testar migração de campanhas antigas e troca de slot durante a gravação. Medir o disparo em disco lento, testar captura externa e revisar as páginas com texto ampliado em 720p. Manter o teste da outra edição do jornal e a revisão linguística. [Ensaios da RC1.5](My%20project/QA/RC15-testes.txt).
