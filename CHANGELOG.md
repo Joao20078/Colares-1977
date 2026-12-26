@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.6 — World Polish · RC183
+
+Conjuntos domésticos ligados aos ofícios, floreiras, três interiores remotos, cabana da mata, estrutura da peixaria, 308 troncos, vegetação e reflexos do igarapé. Corrigidos o fim da rampa de madeira, baixadas inundadas pela água global, peças sobrepostas e proteção contra chuva.
+
 ## Beta 0.9.5 — Gameplay Polish · RC182
 
 Novo índice por morador, oito pedidos, resposta imediata para quem já reuniu as provas, comparação em duas páginas e objetivo fixado com ação e local. A anotação do clarão exige um par compatível. Há 1.132 entradas em cada uma das dez tabelas.

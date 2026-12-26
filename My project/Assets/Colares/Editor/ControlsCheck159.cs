@@ -40,6 +40,7 @@ namespace Colares.EditorTools {
    if(Arg("-story181"))path="QA/Screenshots/Story181/"+(Arg("-detour168")?"Desvio/":"Campanha/");
    if(Arg("-polish182"))path="QA/Screenshots/Polish182/"+(Arg("-first178")?"Fotos/":"Campanha/");
    if(Arg("-mystery180"))path="QA/Screenshots/Mystery180/";
+   if(Arg("-world183"))path="QA/Screenshots/World183/"+(Arg("-prior183")?"Antes/":Arg("-walk183")?"Caminhos/":"Depois/");
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

@@ -39,12 +39,41 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
    name.Contains("lantern")||name.Contains("lamp")||name=="luz da entrada"||name=="luz de leitura";
  }
  float[] entryPower;
+ Renderer bridgeRoof;
+ bool UnderBridgeRoof(Vector3 eye){
+  if(!bridgeRoof||!bridgeRoof.enabled||!bridgeRoof.gameObject.activeInHierarchy)return false;
+  var roof=bridgeRoof.bounds;
+  return eye.y<roof.max.y&&eye.y>roof.min.y-3&&
+   Mathf.Abs(eye.x-roof.center.x)<roof.extents.x-.17f&&Mathf.Abs(eye.z-roof.center.z)<roof.extents.z-.14f;
+ }
  public static float Period(int documents)=>documents<2?1:documents<4?.52f:0;
  void Start(){
+ // The covered bridge has no roof collider. Block rain without making
+ // its open sides count as a room for the story, exposure or ambience.
+ bridgeRoof=GameObject.Find("Caminhos 157/Ponte do igarapé/Ponte157-Telha155")?.GetComponent<Renderer>();
  cinema=FindAnyObjectByType<Cinematic15>();
  var prior=FindFirstObjectByType<AmazonWeather082>();
  if(prior&&prior.rain==rain&&prior.moon==moon)prior.enabled=false;
- oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);if(rain){var m=rain.main;m.startSize3D=true;m.startSizeX=new ParticleSystem.MinMaxCurve(.009f,.018f);m.startSizeY=new ParticleSystem.MinMaxCurve(.12f,.24f);m.startSizeZ=.012f;var pr=rain.GetComponent<ParticleSystemRenderer>();if(pr){pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.1f;pr.velocityScale=.025f;}}oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.264f,.341f,.418f);RenderSettings.ambientEquatorColor=new Color(.153f,.198f,.214f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
+ oldFogMode=RenderSettings.fogMode;oldFogColor=RenderSettings.fogColor;oldFogDensity=RenderSettings.fogDensity;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogColor=new Color(.095f,.145f,.165f);
+ if(rain){
+  var m=rain.main;
+  m.simulationSpace=ParticleSystemSimulationSpace.World;
+  m.startSize3D=true;
+  m.startSizeX=new ParticleSystem.MinMaxCurve(.0065f,.014f);
+  m.startSizeY=new ParticleSystem.MinMaxCurve(.071f,.164f);
+  m.startSizeZ=.012f;
+  var pr=rain.GetComponent<ParticleSystemRenderer>();
+  if(pr){
+   pr.renderMode=ParticleSystemRenderMode.Stretch;pr.lengthScale=1.09f;
+   pr.velocityScale=.011f;pr.maxParticleSize=.046f;
+  }
+  var fade=rain.colorOverLifetime;
+  var mist=new Gradient();
+  mist.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},
+   new[]{new GradientAlphaKey(0,0),new GradientAlphaKey(1,.14f),new GradientAlphaKey(.82f,.76f),new GradientAlphaKey(0,1)});
+  fade.enabled=true;fade.color=mist;
+ }
+ oldAmbientMode=RenderSettings.ambientMode;oldSky=RenderSettings.ambientSkyColor;oldEquator=RenderSettings.ambientEquatorColor;oldGround=RenderSettings.ambientGroundColor;oldAmbientIntensity=RenderSettings.ambientIntensity;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Trilight;RenderSettings.ambientSkyColor=new Color(.264f,.341f,.418f);RenderSettings.ambientEquatorColor=new Color(.153f,.198f,.214f);RenderSettings.ambientGroundColor=new Color(.09f,.10f,.09f);RenderSettings.ambientIntensity=1;originalMoon=moon?moon.intensity:0;
  if(moon){nightLight=moon.color;initialDirection=moon.transform.rotation;}
  var street=GameObject.Find("Village homes");
  if(street&&street.transform.Find("Casa 3/RC06 Interior")){
@@ -63,8 +92,22 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  entries=lights.ToArray();entryPower=lights.ConvertAll(l=>l.intensity).ToArray();
  if(street)air=new NightAir159(transform,entries);
  originalFogStart=RenderSettings.fogStartDistance;originalFogEnd=RenderSettings.fogEndDistance;signal=FindFirstObjectByType<Phenomena12>();investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();initialized=true;weatherTarget=.15f;nextWeather=25;}
- bool Sheltered(Vector3 pos){foreach(var hit in Physics.RaycastAll(pos,Vector3.up,12,roofMask,QueryTriggerInteraction.Ignore)){string n=hit.collider.name.ToLowerInvariant();if(n.Contains("roof")||n.Contains("telhado")||n.Contains("ceiling")||n.Contains("canopy")&&hit.collider.transform.parent&&hit.collider.transform.parent.name.StartsWith("Casa ")||n.Contains("awning")||n.Contains("porch canopy"))return true;}return false;}
- float nextRainSettings; bool wasIndoors;
+ readonly RaycastHit[] roofHits=new RaycastHit[24];
+ static bool Cover(Collider hit){
+  string label=hit.name;
+  bool Contains(string part)=>label.IndexOf(part,System.StringComparison.OrdinalIgnoreCase)>=0;
+  return label=="Cobertura da peixaria"||Contains("roof")||Contains("telhado")||Contains("ceiling")||Contains("awning")||Contains("porch canopy")||
+   Contains("canopy")&&hit.transform.parent&&hit.transform.parent.name.StartsWith("Casa ",System.StringComparison.Ordinal);
+ }
+ bool Sheltered(Vector3 pos){
+  int count=Physics.RaycastNonAlloc(pos,Vector3.up,roofHits,12,roofMask,QueryTriggerInteraction.Ignore);
+  for(int i=0;i<count;i++)if(Cover(roofHits[i].collider))return true;
+  if(count==roofHits.Length)
+   foreach(var hit in Physics.RaycastAll(pos,Vector3.up,12,roofMask,QueryTriggerInteraction.Ignore))
+    if(Cover(hit.collider))return true;
+  return false;
+ }
+  float nextRainSettings; bool wasCovered;
  void Update(){
  float dt=Time.deltaTime;if(dt<=0)return;elapsed+=dt;
  if(elapsed>=nextWeather){weatherTarget=Random.value<.35f?Random.Range(0f,.2f):Random.Range(.35f,1f);nextWeather=elapsed+Random.Range(45f,Mathf.Max(46,cycleSeconds*.5f));}
@@ -86,7 +129,30 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  village?.Tick(Daylight,windStrength,cam);
  float progress=Mathf.Clamp01(((investigation?investigation.collected:0)+(expansion?expansion.progress:0))/16f);if(elapsed>=nextQuiet){quietUntil=elapsed+Random.Range(5f,12f);nextQuiet=quietUntil+Random.Range(35f,85f);}quiet=Mathf.MoveTowards(quiet,elapsed<quietUntil?1:0,dt*.25f);riverMist=Mathf.MoveTowards(riverMist,cam&&!indoors?Mathf.Clamp01((-cam.transform.position.x-30)/25f):0,dt*.35f);
  if(cam&&elapsed>=nextRoof){nextRoof=elapsed+.09f;indoors=Sheltered(cam.transform.position+Vector3.up*.15f);}
- if(rain){if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;if(indoors!=wasIndoors){nextRainSettings=0;if(indoors)rain.Clear();}wasIndoors=indoors;if(elapsed>=nextRainSettings){nextRainSettings=elapsed+.15f;float quality=QualitySettings.GetQualityLevel()/(float)Mathf.Max(1,QualitySettings.names.Length-1);var main=rain.main;main.maxParticles=Mathf.RoundToInt(Mathf.Lerp(1000,2200,quality));main.startColor=new Color(.46f,.56f,.63f,.22f);var em=rain.emission;em.rateOverTime=indoors?0:intensity*Mathf.Lerp(350,650,quality)*(1-quiet*.65f);var velocity=rain.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(windStrength*3.1f);velocity.z=new ParticleSystem.MinMaxCurve(windStrength*.7f);}}
+ if(rain){
+  if(cam)rain.transform.position=cam.transform.position+Vector3.up*9;
+  bool covered=indoors||(cam&&UnderBridgeRoof(cam.transform.position));
+  if(covered!=wasCovered){
+   nextRainSettings=0;
+   if(covered)rain.Clear();
+   wasCovered=covered;
+  }
+  if(elapsed>=nextRainSettings){
+   nextRainSettings=elapsed+.15f;
+   float quality=QualitySettings.GetQualityLevel()/(float)Mathf.Max(1,QualitySettings.count-1);
+   var main=rain.main;
+   main.maxParticles=Mathf.RoundToInt(Mathf.Lerp(1000,2200,quality));
+   Color tint=Color.Lerp(new Color(.345f,.451f,.542f),new Color(.598f,.664f,.683f),Daylight);
+   tint.a=Mathf.Lerp(.126f,.237f,intensity);
+   main.startColor=tint;
+   var em=rain.emission;
+   em.rateOverTime=covered?0:intensity*Mathf.Lerp(350,650,quality)*(1-quiet*.65f);
+   var velocity=rain.velocityOverLifetime;
+   velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;
+   velocity.x=new ParticleSystem.MinMaxCurve(windStrength*3.1f);
+   velocity.z=new ParticleSystem.MinMaxCurve(windStrength*(.7f+.41f*Mathf.Sin(elapsed*.71f)));
+  }
+ }
 
  // Denser humid air underneath the canopy. Smooth transitions at the edge of the clearing.
  float canopy=cam&&!indoors?Mathf.SmoothStep(0,1,Mathf.InverseLerp(23,70,cam.transform.position.x)):0;
@@ -142,6 +208,13 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
   RenderSettings.ambientSkyColor=Color.Lerp(RenderSettings.ambientSkyColor,new(.176f,.276f,.412f),night);
   RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new(.113f+.035f*room,.161f,.219f),night);
   RenderSettings.ambientGroundColor=Color.Lerp(RenderSettings.ambientGroundColor,new(.078f+.046f*room,.081f+.016f*room,.094f),night);
+  // Diffuse light from the yard, with a warmer bounce under the eaves.
+  // Do not change the wattage or switch state of any household lamp.
+  var reflected=Color.Lerp(new Color(.033f,.027f,.021f),new Color(.075f,.062f,.047f),day);
+  RenderSettings.ambientEquatorColor+=reflected*shelter;
+  RenderSettings.ambientGroundColor+=reflected*(shelter*.82f);
+  RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.25f,.367f,.388f),
+   riverMist*(.116f+.21f*intensity)*(1-.78f*night));
   if(disturbance>0){
    RenderSettings.ambientEquatorColor=Color.Lerp(RenderSettings.ambientEquatorColor,new Color(.37f,.58f,.54f),disturbance*.45f);
    RenderSettings.fogColor=Color.Lerp(RenderSettings.fogColor,new Color(.19f,.34f,.37f),disturbance*.36f);

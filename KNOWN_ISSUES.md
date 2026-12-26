@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.6 — World Polish · RC183
+
+A medição do ramal foi feita no Editor com saída em 1080p e câmera PSX interna de 853 × 480. As rotas e as vistas fixas cobrem trechos definidos, sem garantir todo ponto fora da trilha. Ainda há avisos de APIs antigas. O teste da ponte verifica a supressão das partículas e o estado de exterior, sem medir a saída de áudio.
+
 ## Beta 0.9.5 — Gameplay Polish · RC182
 
 As rotas de QA usam controle de tempo e reposicionamento. Faltam a revisão linguística em tela nos outros idiomas e o teste com acervos reais anteriores ao identificador do negativo do cais.

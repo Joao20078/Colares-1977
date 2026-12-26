@@ -160,6 +160,8 @@ namespace Colares {
    }
 
    var root=Place(room,"Enxoval da casa",linens[(kind+id)%linens.Length]).transform;
+   var pegRail=District172.Finish("Palha • "+kind);
+   if(pegRail)Place(root,pegRail.name,pegRail);
    Place(root,"Copa",stove);
    Place(root,"Lavatório e prateleira",frame);
    Place(root,"Gravura do rio",prints[(id/2+kind)%prints.Length],new(-3.12f,1.58f,1.12f));

@@ -1,0 +1,350 @@
+=== 0.9.5 · referência ===
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 3050 (ID=0x2507)
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 partida (0.00, 0.37, -96.61) câmera=935x480 step=0,3 slope=45 raio=0,32
+RC159 OK Sem plantas nos três interiores da mata
+RC159 OK Trilhas de acesso desenhadas no solo sem faixas suspensas
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC159 OK Junções sem degrau e uma superfície por amostra
+RC159 OK Sondagem de solo dos moradores
+RC172 luz 11-rua 0,000/0,000
+RC159 OK Lampião ao longo do dia 11-rua
+RC172 luz 30-rua-noite 1,422/1,426
+RC159 OK Lampião ao longo do dia 30-rua-noite
+RC183 tempo 40-porto interior=False gotas=355 luz=0,63
+RC183 tempo 41-igarape interior=False gotas=378 luz=0,70
+RC183 tempo 42-chuva interior=False gotas=378 luz=0,51
+RC183 tempo 43-noite interior=False gotas=378 luz=0,08
+RC183 tempo 44-mata interior=False gotas=378 luz=0,65
+RC183 tempo 45-ponte interior=False gotas=378 luz=1,00
+RC183 tempo 46-varzea interior=False gotas=378 luz=1,00
+RC183 interior 0 seco=True gotas=0 câmera=(-12.12, 2.39, -64.64)
+RC183 interior 1 seco=True gotas=0 câmera=(12.12, 2.39, -65.36)
+RC183 interior 10 seco=True gotas=0 câmera=(-12.35, 2.39, 24.73)
+RC183 interior 11 seco=True gotas=0 câmera=(12.78, 2.39, 25.32)
+RC183 interior 12 seco=True gotas=0 câmera=(-12.92, 2.39, 43.68)
+RC183 interior 13 seco=True gotas=0 câmera=(12.25, 2.39, 41.81)
+RC183 interior 2 seco=True gotas=0 câmera=(-12.12, 2.39, -46.64)
+RC183 interior 3 seco=True gotas=0 câmera=(12.16, 2.39, -48.01)
+RC183 interior 5 seco=True gotas=0 câmera=(12.52, 2.39, -29.01)
+RC183 interior 6 seco=True gotas=0 câmera=(-12.12, 2.39, -10.64)
+RC183 interior 7 seco=True gotas=0 câmera=(13.07, 2.39, -11.33)
+RC183 interior 8 seco=True gotas=0 câmera=(-12.12, 2.39, 7.36)
+RC183 interior 9 seco=True gotas=0 câmera=(13.21, 2.39, 6.24)
+RC183 casas secas 13/13, renderizadores=21729
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC172 fim
+RC159 saída 0
+
+=== 0.9.6 · inspeção anterior ao ajuste da chuva na ponte ===
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 3050 (ID=0x2507)
+RC183 modelos 16
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 partida (0.00, 0.37, -96.61) câmera=935x480 step=0,3 slope=45 raio=0,32
+RC159 OK Sem plantas nos três interiores da mata
+RC159 OK Trilhas de acesso desenhadas no solo sem faixas suspensas
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC159 OK Junções sem degrau e uma superfície por amostra
+RC159 OK Sondagem de solo dos moradores
+RC172 luz 11-rua 0,000/0,000
+RC159 OK Lampião ao longo do dia 11-rua
+RC172 luz 30-rua-noite 1,413/1,410
+RC159 OK Lampião ao longo do dia 30-rua-noite
+RC183 lotes=3 casas=13 floreiras=8 cabana=1 estiva=1 árvores=308 ilhas=30 sobreposições=0 água=Colares/River25
+RC159 OK Conjuntos artesanais
+RC159 OK Peças substituídas e vegetação
+RC159 OK Material compartilhado no igarapé
+RC183 solo Western sculpted terrain min=-0,1128 vértices=27993
+RC159 OK Western sculpted terrain fora da maré
+RC183 solo Eastern sculpted terrain min=-0,1136 vértices=33411
+RC159 OK Eastern sculpted terrain fora da maré
+RC183 passarela amostras=102 erro=0,0051
+RC159 OK Pranchas alinhadas à colisão
+RC159 OK Colares/River25
+RC159 OK Colares/Mata171
+RC159 OK Colares/Elenco158
+RC183 tempo 40-porto interior=False gotas=347 luz=0,63
+RC183 tempo 41-igarape interior=False gotas=378 luz=0,70
+RC183 tempo 42-chuva interior=False gotas=378 luz=0,51
+RC183 tempo 43-noite interior=False gotas=378 luz=0,08
+RC183 tempo 44-mata interior=False gotas=378 luz=0,65
+RC183 tempo 45-ponte interior=False gotas=378 luz=1,00
+RC183 tempo 46-varzea interior=False gotas=378 luz=1,00
+RC183 interior 0 seco=True gotas=0 câmera=(-12.12, 2.39, -64.64)
+RC183 interior 1 seco=True gotas=0 câmera=(12.12, 2.39, -65.36)
+RC183 interior 10 seco=True gotas=0 câmera=(-12.35, 2.39, 24.73)
+RC183 interior 11 seco=True gotas=0 câmera=(12.78, 2.39, 25.32)
+RC183 interior 12 seco=True gotas=0 câmera=(-12.92, 2.39, 43.68)
+RC183 interior 13 seco=True gotas=0 câmera=(12.25, 2.39, 41.81)
+RC183 interior 2 seco=True gotas=0 câmera=(-12.12, 2.39, -46.64)
+RC183 interior 3 seco=True gotas=0 câmera=(12.16, 2.39, -48.01)
+RC183 interior 5 seco=True gotas=0 câmera=(12.52, 2.39, -29.01)
+RC183 interior 6 seco=True gotas=0 câmera=(-12.12, 2.39, -10.64)
+RC183 interior 7 seco=True gotas=0 câmera=(13.07, 2.39, -11.33)
+RC183 interior 8 seco=True gotas=0 câmera=(-12.12, 2.39, 7.36)
+RC183 interior 9 seco=True gotas=0 câmera=(13.21, 2.39, 6.24)
+RC183 casas secas 13/13, renderizadores=21763
+RC159 OK Chuva fora das residências
+RC183 abrigo 47-caderno coberto=True gotas=0
+RC159 OK Abrigo 47-caderno
+RC183 abrigo 48-estiva coberto=False gotas=243
+RC183 abrigo 49-mercado coberto=True gotas=0
+RC159 OK Abrigo 49-mercado
+RC183 abrigo 50-baixada coberto=False gotas=260
+RC183 abrigo 51-cabana coberto=True gotas=0
+RC159 OK Abrigo 51-cabana
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC177 qualidade inicial=PC medida=PC
+RC171 medição 1920x1080 com câmera 853x480
+RC177 duração noite=False acima25ms=0 coletas=2
+RC177 recursos noite=False alocadoMiB=1145 monoMiB=100 texturasMiB=71
+RC159 OK Travessia a 1080p dia
+RC171 FullHD noite=False frames=1360 t=10.70s FPS=127.12 mediana=7.65 p95=9.32 p99=10.91 máx=17.72 ms acima16.67=1
+RC177 duração noite=True acima25ms=0 coletas=2
+RC177 recursos noite=True alocadoMiB=1145 monoMiB=104 texturasMiB=71
+RC159 OK Travessia a 1080p chuva noturna
+RC171 FullHD noite=True frames=1326 t=10.72s FPS=123.70 mediana=7.92 p95=9.22 p99=11.03 máx=19.04 ms acima16.67=2
+RC172 fim
+RC159 saída 0
+
+=== 0.9.6 · rota principal e travessia leste ===
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 3050 (ID=0x2507)
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 partida (0.00, 0.37, -96.61) câmera=935x480 step=0,3 slope=45 raio=0,32
+RC159 OK Sem plantas nos três interiores da mata
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC159 OK Junções sem degrau e uma superfície por amostra
+RC159 OK Sondagem de solo dos moradores
+RC172 viagem ida fim=(22.00, 0.55, 215.48) m=338,43 corrida=0,00 salto=0 ar=0,000 desnível=0,099
+RC159 OK Percurso ida
+RC172 viagem volta fim=(0.00, 0.14, -57.08) m=300,42 corrida=205,46 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso volta
+RC172 morador Nilo Pires (16.24, 0.04, 0.08) até (18.82, 0.04, -0.60) m=45,8
+RC172 morador Joana Sales (4.32, -0.05, -30.00) até (4.36, -0.05, -33.29) m=23,0
+RC172 morador Antonio (14.02, -0.03, 0.14) até (8.13, -0.03, 0.98) m=46,4
+RC172 morador Luzia (-2.49, -0.02, 174.14) até (-1.89, 0.02, 171.10) m=22,9
+RC172 morador Francisca (-3.01, 0.00, 108.82) até (-8.95, 0.01, 109.00) m=53,3
+RC172 morador Seu Bento (-60.70, 0.32, -32.00) até (-59.15, 0.32, -32.00) m=36,1
+RC172 morador Raimundo (2.37, 0.08, -68.21) até (3.93, -0.03, -63.87) m=34,3
+RC172 morador Dona Celina (2.70, 0.08, -55.06) até (4.98, -0.03, -48.86) m=47,1
+RC159 OK Rotina Nilo Pires
+RC159 OK Rotina Joana Sales
+RC159 OK Rotina Antonio
+RC159 OK Rotina Luzia
+RC159 OK Rotina Francisca
+RC159 OK Rotina Seu Bento
+RC159 OK Rotina Raimundo
+RC159 OK Rotina Dona Celina
+RC172 viagem ida-leste fim=(21.62, 0.55, 216.05) m=302,42 corrida=187,86 salto=0 ar=0,033 desnível=0,114
+RC159 OK Percurso ida-leste
+RC159 OK Checkpoint na varanda
+RC159 OK Restaurar varanda do arquivo
+RC172 viagem volta-leste fim=(0.00, 0.14, -57.08) m=301,85 corrida=0,00 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso volta-leste
+RC172 viagem igarape fim=(234.08, 0.03, 29.07) m=306,46 corrida=206,05 salto=0 ar=0,033 desnível=0,135
+RC159 OK Percurso igarape
+RC172 luz 11-rua 0,000/0,000
+RC159 OK Lampião ao longo do dia 11-rua
+RC172 luz 30-rua-noite 1,509/1,507
+RC159 OK Lampião ao longo do dia 30-rua-noite
+RC183 lotes=3 casas=13 floreiras=8 cabana=1 estiva=1 árvores=308 ilhas=30 sobreposições=0 água=Colares/River25
+RC159 OK Conjuntos artesanais
+RC159 OK Peças substituídas e vegetação
+RC159 OK Material compartilhado no igarapé
+RC183 solo Western sculpted terrain min=-0,1128 vértices=27993
+RC159 OK Western sculpted terrain fora da maré
+RC183 solo Eastern sculpted terrain min=-0,1136 vértices=33411
+RC159 OK Eastern sculpted terrain fora da maré
+RC183 passarela amostras=102 erro=0,0051
+RC159 OK Pranchas alinhadas à colisão
+RC159 OK Colares/River25
+RC159 OK Colares/Mata171
+RC159 OK Colares/Elenco158
+RC183 tempo 40-porto interior=False gotas=347 luz=0,63
+RC183 tempo 41-igarape interior=False gotas=0 luz=0,70
+RC183 tempo 42-chuva interior=False gotas=378 luz=0,51
+RC183 tempo 43-noite interior=False gotas=378 luz=0,08
+RC183 tempo 44-mata interior=False gotas=378 luz=0,65
+RC183 tempo 45-ponte interior=False gotas=378 luz=1,00
+RC183 tempo 46-varzea interior=False gotas=378 luz=1,00
+RC183 interior 0 seco=True gotas=0 câmera=(-12.12, 2.39, -64.64)
+RC183 interior 1 seco=True gotas=0 câmera=(12.12, 2.39, -65.36)
+RC183 interior 10 seco=True gotas=0 câmera=(-12.35, 2.39, 24.73)
+RC183 interior 11 seco=True gotas=0 câmera=(12.78, 2.39, 25.32)
+RC183 interior 12 seco=True gotas=0 câmera=(-12.92, 2.39, 43.68)
+RC183 interior 13 seco=True gotas=0 câmera=(12.25, 2.39, 41.81)
+RC183 interior 2 seco=True gotas=0 câmera=(-12.12, 2.39, -46.64)
+RC183 interior 3 seco=True gotas=0 câmera=(12.16, 2.39, -48.01)
+RC183 interior 5 seco=True gotas=0 câmera=(12.52, 2.39, -29.01)
+RC183 interior 6 seco=True gotas=0 câmera=(-12.12, 2.39, -10.64)
+RC183 interior 7 seco=True gotas=0 câmera=(13.07, 2.39, -11.33)
+RC183 interior 8 seco=True gotas=0 câmera=(-12.12, 2.39, 7.36)
+RC183 interior 9 seco=True gotas=0 câmera=(13.21, 2.39, 6.24)
+RC183 casas secas 13/13, renderizadores=21763
+RC159 OK Chuva fora das residências
+RC183 abrigo 47-caderno interior=True gotas=0
+RC159 OK Abrigo 47-caderno
+RC183 abrigo 48-estiva interior=False gotas=122
+RC159 OK Chuva de volta na passarela
+RC183 abrigo 49-mercado interior=True gotas=0
+RC159 OK Abrigo 49-mercado
+RC183 abrigo 50-baixada interior=False gotas=0
+RC159 OK Ponte seca com som externo
+RC183 abrigo 51-cabana interior=True gotas=0
+RC159 OK Abrigo 51-cabana
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC177 qualidade inicial=PC medida=PC
+RC171 medição 1920x1080 com câmera 853x480
+RC177 duração noite=False acima25ms=0 coletas=4
+RC177 recursos noite=False alocadoMiB=1155 monoMiB=79 texturasMiB=71
+RC159 OK Travessia a 1080p dia
+RC171 FullHD noite=False frames=1367 t=10.70s FPS=127.82 mediana=7.62 p95=9.15 p99=11.05 máx=17.18 ms acima16.67=1
+RC177 duração noite=True acima25ms=0 coletas=3
+RC177 recursos noite=True alocadoMiB=1155 monoMiB=81 texturasMiB=71
+RC159 OK Travessia a 1080p chuva noturna
+RC171 FullHD noite=True frames=1347 t=10.72s FPS=125.67 mediana=7.79 p95=9.10 p99=11.36 máx=18.88 ms acima16.67=3
+RC172 fim
+RC159 saída 0
+
+=== 0.9.6 · caminhos secundários ===
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 3050 (ID=0x2507)
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 partida (0.00, 0.37, -96.61) câmera=935x480 step=0,3 slope=45 raio=0,32
+RC159 OK Sem plantas nos três interiores da mata
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC159 OK Junções sem degrau e uma superfície por amostra
+RC159 OK Sondagem de solo dos moradores
+RC172 viagem cais fim=(-58.04, 0.39, -32.00) m=122,52 corrida=0,00 salto=0 ar=0,000 desnível=0,156
+RC159 OK Percurso cais
+RC172 viagem margem fim=(0.00, 0.09, 102.81) m=192,62 corrida=139,48 salto=0 ar=0,067 desnível=0,088
+RC159 OK Percurso margem
+RC172 viagem moradia fim=(-37.00, 0.32, 112.37) m=45,72 corrida=0,00 salto=0 ar=0,000 desnível=0,084
+RC159 OK Percurso moradia
+RC172 viagem saída-moradia fim=(0.00, 0.09, 126.07) m=70,55 corrida=58,94 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-moradia
+RC172 viagem oratorio fim=(36.00, 0.32, 146.77) m=49,27 corrida=35,76 salto=0 ar=0,000 desnível=0,103
+RC159 OK Percurso oratorio
+RC172 viagem saída-oratorio fim=(-6.33, 0.09, 171.67) m=98,36 corrida=0,00 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-oratorio
+RC172 viagem vigia fim=(-36.00, 0.32, 179.11) m=39,45 corrida=0,00 salto=0 ar=0,000 desnível=0,091
+RC159 OK Percurso vigia
+RC172 viagem saída-vigia fim=(-0.91, 0.07, 206.84) m=77,39 corrida=63,80 salto=0 ar=0,033 desnível=0,078
+RC159 OK Percurso saída-vigia
+RC172 fim dos caminhos secundários
+RC159 saída 0
+
+=== Integridade das imagens · SHA-256 ===
+5b6b03e0bebabc3d0bef9c08d8a02d9d217d08074ea3f9b6ec8e1217e36da2a2  Screenshots/World183/Antes/01-vila.png
+aa74c514d1dea6e0060fd150716a87d293125f02a957cde8ad2f271bba5f17dc  Screenshots/World183/Antes/02-cais.png
+560018e6af2bd87c8e84e83546fb58bf7f607b9e9be7a19f73db25f10ad5a503  Screenshots/World183/Antes/08-casas.png
+4aa6588075fcad1629694aee0154a75cbb9ee30f3d16d3f83d0c34c4d4d85833  Screenshots/World183/Antes/09-casa.png
+292f532bb427ac432768e02192c04b3c1ea039e2807b8b51a074344f7553daf4  Screenshots/World183/Antes/10-quintal.png
+615ec74b2548bed11b0d14587a95a4f702bb7a884065dee87713cf7dcb7a6082  Screenshots/World183/Antes/15-emenda.png
+680dfa5e78e0a6a8a0da24c24672fb416975f7aa1b1336bda6aa1d0c9052a3bd  Screenshots/World183/Antes/16-norte.png
+3ce635f12e8d5b38208bda9fb086432bc4189f1aeda0d457497b693b153bc6b9  Screenshots/World183/Antes/18-ramal.png
+cf235912ff1a266ead935a5cac8998428b455972e4d4a7495995214ad5e2b7c9  Screenshots/World183/Antes/19-rio.png
+dc4b9ee875b22fbe0e5f6a6fd4088e653b6a5ee9acdb6f1f40f5f67819ceeae0  Screenshots/World183/Antes/20-leste.png
+cc74c7744a8de9158c444121602caa2095048c03e9334abaaa765849585b2f60  Screenshots/World183/Antes/21-mata.png
+18b2b654d73ceec877ba6b4a0be55ac6c4a34ff6299212e99660ef43304b7763  Screenshots/World183/Antes/22-igarape.png
+89397174b899ef3539875a989c61e6af102027727c876a59f7bbfd45b7e740e9  Screenshots/World183/Antes/23-clareira.png
+689820c10f60d92fb443114296c9347f9c5eda8066c2fa196f5d3d5fa6ae3958  Screenshots/World183/Antes/25-oratorio.png
+c2bb86bf60df63ed7552aa83362d59a0330d5b46a6936d63ac34dbaf2582e170  Screenshots/World183/Antes/30-rua-noite.png
+79120d2de699cd95f33de20d4a628068eaf13389f8827609d947b1f28165b661  Screenshots/World183/Antes/33-sino.png
+c0ddf2934aa3c71e1ff457df0484bdd949aabd87c717a072bc1fd82c32670d90  Screenshots/World183/Antes/34-estacao.png
+2fd05ab9d16bd7b455a61af520b6a7ed57358838c3cf9975e1928a0b28cda819  Screenshots/World183/Antes/35-trama.png
+e1baecf3e59ec74710a9960ef6899c3a5213681cfb95cd147d70e823d9c3f322  Screenshots/World183/Antes/36-nave.png
+543cf02564a82cdfcf81713764891e6da1a00a239a6c12d3b85adc034e5934f1  Screenshots/World183/Antes/37-luneta.png
+35e624b30b3d2a0d856213998e036f21902ef2ca42291ab14abe56ef87b5cd2a  Screenshots/World183/Antes/39-esteio-noite.png
+22d6193d92165da86016a8ee8bd5d9ce6cae964792560c11adde27ee057121b4  Screenshots/World183/Antes/41-igarape.png
+77e5dfbbc72bb7bce5f277ab0d2c83da79a0ec8a2830cd8455f30d2fc2731d0f  Screenshots/World183/Antes/42-chuva.png
+80f639993891c32f268762fcffd2191c510d05b747c7b340605d6a1ad927e1c9  Screenshots/World183/Antes/43-noite.png
+910b1d71abc0013fcf532fe7a24269b8b479e99d803757bb43b9641f1304e11a  Screenshots/World183/Antes/44-mata.png
+12b329430835ba8fc419a8d2b70ec80b44bdfeb8f80683817b0e363f136aa5be  Screenshots/World183/Antes/45-ponte.png
+d2b1060133c94dc9f4b2131926fafa9c6d7b3e08a3ce1468550ec835e3511076  Screenshots/World183/Antes/casa-0.png
+e3705d0e659bff8b005d892c6e003c6d5b7cc17c3fb3b42a787c63f5c538c377  Screenshots/World183/Antes/casa-1.png
+94b816546bf066041fba9255526f627ef4060ba9aedaa27f012f4e975ff42b29  Screenshots/World183/Antes/casa-2.png
+b9ef9c4519e4cb84534c8885e424a8f40d2ed7b407e2923771bc3e7417cac6ed  Screenshots/World183/Antes/casa-5.png
+273c57724bba12c527ea4e82fa9ec4275601b055ec421adae959a6264a90cc25  Screenshots/World183/Depois/01-vila.png
+65b051111a97a8b36c6dcdc029056829ab16b4a87b4d595974c099108d827036  Screenshots/World183/Depois/02-cais.png
+0b834f7a3d4f0052d67db5074692e16cbd1ce0ac069f253e92bf1059fdb6b967  Screenshots/World183/Depois/08-casas.png
+ae21ed8ed6ec843e4139abcfea3b9f13dc73c3dc6bdd0c5576570ff3d923a08e  Screenshots/World183/Depois/09-casa.png
+f721cce82f150c2f2d8dbd12ab7aae31ed392da3a0f9b4f996f8ef569a9456eb  Screenshots/World183/Depois/10-quintal.png
+2b7c59ff465895b273b99cb457be39f46d700bb921a7add3620f06171e4f6e1d  Screenshots/World183/Depois/1080-chuva.png
+54e551985675498b87b10c4cca57325574ee4a2be5d49eb95ab47e56162d9440  Screenshots/World183/Depois/1080-dia.png
+4d2699755e4cb8ee3a8be716c2d8a0064e3a795da4cbf0e4b389ebb113fb2433  Screenshots/World183/Depois/15-emenda.png
+5e1bab956386516196dcd26f6dbf6cc4d53d351a5a236629cc6275d38cb1f4f1  Screenshots/World183/Depois/16-norte.png
+95e9ed1e2c90e2b4a698792f94076a6a6b62e415896d0da3300e9403bd38fc78  Screenshots/World183/Depois/18-ramal.png
+85faae57ee179fed5218ffad8d53498e994e7647d12f41b54a631a75c367fcd4  Screenshots/World183/Depois/19-rio.png
+d8c4b32bf7ad3a86021881892fa374e84911c7304e6b4532b4939782379bc0ba  Screenshots/World183/Depois/20-leste.png
+db16c2bebe598d811cf55fefec4b3d65dac0e7d812722c98d121b26ed4a0ca1d  Screenshots/World183/Depois/21-mata.png
+a16ebcaa7858380353a4e72a56bbcce42d0edb55df643747217440c1e2e72c2c  Screenshots/World183/Depois/22-igarape.png
+36c6e1e6cca3b38fd8107937a74c888212259bc2a5df49ac6713b508f6f34ff0  Screenshots/World183/Depois/23-clareira.png
+f6413966d170bdd94f64f8a90786f2e706e42415dd6e14cb54a20e9232e89a8f  Screenshots/World183/Depois/25-oratorio.png
+bec46a862841e75999fc65ee04b2e34913aaca17826bb93c234e14bb92cd1b5d  Screenshots/World183/Depois/30-rua-noite.png
+0c600581f243dbb4a16a501781b3822f5711ba3cafccff2744ecb378d5ee09f6  Screenshots/World183/Depois/33-sino.png
+4963a0eee8916a86a597144fe7f2e184de2d95d9ed40cf5ce58f859a025e0923  Screenshots/World183/Depois/34-estacao.png
+51cceed0d381fb5211e2701da7a712c52c7375c776724dcc8241d848ef4e2587  Screenshots/World183/Depois/35-trama.png
+0da25bc72582c5ce885757b8204d34d166fc92d821c926967b73717e30ab1e9c  Screenshots/World183/Depois/36-nave.png
+f6092d1d217a3dfb11a45892d10352112121dfb477638748fe3e5fb98bd007d8  Screenshots/World183/Depois/37-luneta.png
+08b283b3e40e1348e082f0dc6a90acbccd82b8c8e19e5067574bf11e97a3d546  Screenshots/World183/Depois/39-esteio-noite.png
+c63866b16d974b52a72b0d9214912c1b05ce0fbffbaa4b9daad0de96609c74d8  Screenshots/World183/Depois/41-igarape.png
+eade8faa2abd2f570949201a84664e817c95e7a053c94ed1917d445d73b08284  Screenshots/World183/Depois/42-chuva.png
+6dff494da51f41fbe840e198c545356b40a39d594586077e62e54a0927ed44aa  Screenshots/World183/Depois/43-noite.png
+6324e1b586fbb5756cf15d24c977d4b634e22581f838c6940b72767f0d13f5da  Screenshots/World183/Depois/44-mata.png
+9778c2fd9416386e5cb3ac99352933d00b6211c45e257c43f4829a340fc3f426  Screenshots/World183/Depois/45-ponte.png
+02a1c0d5a848798b743a73cb5dc147319be3e06f767c10d1339bcf73aa8a7abf  Screenshots/World183/Depois/47-caderno.png
+be6b3c28d46232d6afdb3fb80976ff2e301cb88b62f0bcb161ed9807346b58b8  Screenshots/World183/Depois/48-estiva.png
+56b90c218ecbbbfc69aafae271efca0200c616760c6828eac0af17f9f1abc641  Screenshots/World183/Depois/49-mercado.png
+584ae8b433543d1ff3da0236b546ff7af540bc38d50660ee8dbbe9b1b71a6ac8  Screenshots/World183/Depois/50-baixada.png
+bcae3c0740aa09a9e52feb9a766d051f7b27feae7a366c748e37a2a891bbf46c  Screenshots/World183/Depois/51-cabana.png
+3c57d68a15e1ce1422b1681f023eb9c25458d6730421ff67c6648f2eb3740d6f  Screenshots/World183/Depois/casa-0.png
+1e01cd6468dde10dcb68ee396d5fbf4fb29fcf096e71adf593f2d4da75221494  Screenshots/World183/Depois/casa-1.png
+3a0bc2d155e24cda1d246bc9597b5050bdfa6b5cde6db1e0b58693c6820d20d3  Screenshots/World183/Depois/casa-2.png
+5eb8f7e332574b6b9bd3e1b5a3b18313d9972d70419e193dd28d3461d44bce1b  Screenshots/World183/Depois/casa-5.png
+afd2caa098bec9663f4c4c802243a0b171f94c20f8994678705d8e8baf479f77  Screenshots/World183/Percurso/caminho-cais.png
+07ed508090b9d62d773b2012f5b976eec0118ed0439cf0c4a6f0c3215b572391  Screenshots/World183/Percurso/caminho-margem.png
+c38117d6787d0a4a7f928063dc563f042e16e3a62ac15577b31a68f30b6baede  Screenshots/World183/Percurso/caminho-moradia.png
+bc9195aedeec52cf3f39be6a675786bbdf6cd2a4a9b13c242b81293016689f12  Screenshots/World183/Percurso/caminho-oratorio.png
+9e54f1c4ed6527141e150f620f5e794f89a403872e68d86294b822031f7c0646  Screenshots/World183/Percurso/caminho-vigia.png

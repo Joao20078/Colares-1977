@@ -11,6 +11,7 @@ Shader "Colares/Mata171" {
    float _Mode;
   CBUFFER_END
   float _ColaresWind, _ColaresDay, _ColaresSnap;
+  float4 _ColaresNight;
   struct V {
    float4 pos:POSITION;
    float3 normal:NORMAL;
@@ -89,9 +90,19 @@ Shader "Colares/Mata171" {
     half3 c=f.ink.rgb*lit*dappling*(.81+.27*fine+.13*broad);
     if(soil){
      half wet=1-f.ink.a;
+     c*=1-.19*_ColaresNight.y*(1-wet)*(.41+.59*shade);
      half wave=sin(w.z*27+w.x*8+_Time.y*1.5)*.025;
      half rim=pow(1.-saturate(view.y+wave),3);
      c=lerp(c,c*.33+unity_FogColor.rgb*(.13+rim*.83)+.016*fine,wet);
+    }
+    else {
+     // Cool undersides and warm new growth. Rain picks out the ridges.
+     half crown=saturate(w.y*.118);
+     half sky=saturate(.21+.79*n.y);
+     c*=lerp(half3(.73,.86,.91),half3(1.12,1.05,.81),.56*sky+.44*crown);
+     half coat=saturate(dot(reflect(-view,n),key.direction));
+     coat*=coat; coat*=coat; coat*=coat;
+     c+=key.color*key.shadowAttenuation*coat*_ColaresNight.y*(.019+.064*broad)*sky;
     }
     return half4(MixFog(c,f.fog),1);
    }

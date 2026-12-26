@@ -169,6 +169,107 @@ namespace Colares.EditorTools {
     var bench=FullHd171(motor,sky,track);while(bench.MoveNext())yield return bench.Current;
    }
   }
+  static IEnumerator Rooms183(AtmosphericWeather26 sky){
+   var daylight=typeof(AtmosphericWeather26).GetProperty("Daylight");
+   var target=typeof(AtmosphericWeather26).GetField("weatherTarget",Hidden);
+   var renderers=Object.FindObjectsByType<MeshRenderer>();
+   var records=new List<string>();
+   foreach(var r in renderers){
+    if(!r.enabled)continue;
+    var mesh=r.GetComponent<MeshFilter>();
+    var m=r.sharedMaterial;
+    records.Add($"{Name172(r.transform)}|{r.bounds.center:F3}|{r.bounds.size:F3}|{(mesh&&mesh.sharedMesh?mesh.sharedMesh.vertexCount:0)}|{(m?m.name:"-")}|{(m&&m.shader?m.shader.name:"-")}");
+   }
+   File.WriteAllLines("QA/World183-"+Arg("-prior183")+".txt",records);
+   if(!Arg("-prior183")){
+    var active=renderers.Where(r=>r.enabled).ToArray();
+    int Count(string prefix)=>active.Count(r=>r.name.StartsWith(prefix,StringComparison.Ordinal));
+    int crafts=Count("Oficios183")+Count("Ofícios • "),sills=Count("Floreira • "),rails=Count("Palha • ");
+    int trees=active.Count(r=>(r.name is "Deep forest trunk" or "Village tropical trunk")&&
+     r.GetComponent<MeshFilter>().sharedMesh.name.StartsWith("Sapopema • ",StringComparison.Ordinal));
+    var creek=GameObject.Find("RC117 Deep Amazon/Creek surface").GetComponent<MeshRenderer>();
+    int duplicate=active.Count(r=>r.transform.parent&&r.transform.parent.name=="RC1194 Interior"&&
+     r.name is ("Pillow" or "Folded blanket" or "Pew backrest" or "Pew support" or "Wall cross arm" or "Wall cross upright"));
+    Debug.Log($"RC183 lotes={crafts} casas={rails} floreiras={sills} cabana={Count("Cabana da mata")} estiva={Count("Longarinas")} árvores={trees} ilhas={Count("Mururé")} sobreposições={duplicate} água={creek.sharedMaterial.shader.name}");
+    Verify(crafts==3&&sills==8&&rails==13&&Count("Cabana da mata")==1&&Count("Longarinas")==1,"Conjuntos artesanais");
+    Verify(duplicate==0&&trees==308&&Count("Mururé")==30,"Peças substituídas e vegetação");
+    Verify(creek.sharedMaterial.shader.name=="Colares/River25","Material compartilhado no igarapé");
+    foreach(var bank in new[]{"Western sculpted terrain","Eastern sculpted terrain"}){
+     var ground=GameObject.Find("RC117 Deep Amazon/RC1172 Natural terrain/"+bank);
+     var model=ground.GetComponent<MeshFilter>().sharedMesh;
+     var height=ground.GetComponent<Renderer>().bounds.min.y;
+     Debug.Log($"RC183 solo {bank} min={height:F4} vértices={model.vertexCount}");
+     Verify(ground.GetComponent<MeshCollider>().sharedMesh==model&&height>-.121f,bank+" fora da maré");
+    }
+    var deck=GameObject.Find("Ribeira 156/Estiva156").GetComponent<MeshFilter>();
+    var slope=GameObject.Find("Ribeira 156/Passagem de madeira").GetComponent<Collider>();
+    float error=0;int samples=0;
+    foreach(var p in deck.sharedMesh.vertices){
+     if(Mathf.Abs(p.x+42.48f)>.001f||p.z< -30.62f||p.z> -25.9f)continue;
+     var at=deck.transform.TransformPoint(p);
+     if(!slope.Raycast(new Ray(new(-43.5f,2,at.z),Vector3.down),out var h,3)||at.y<h.point.y-.04f)continue;
+     error=Mathf.Max(error,Mathf.Abs(at.y-h.point.y));samples++;
+    }
+    Debug.Log($"RC183 passarela amostras={samples} erro={error:F4}");
+    Verify(samples>=90&&error<.022f,"Pranchas alinhadas à colisão");
+    foreach(string shader in new[]{"Colares/River25","Colares/Mata171","Colares/Elenco158"}){
+     var effect=Shader.Find(shader);
+     Verify(effect&&effect.isSupported&&!UnityEditor.ShaderUtil.ShaderHasError(effect),shader);
+    }
+   }
+   float rain=.72f;
+   target.SetValue(sky,rain);sky.intensity=rain;
+   foreach(var v in new (string,Vector3,Vector3,float)[]{
+    ("40-porto",new(-51,1.77f,-32),new(-68,.25f,-29),.56f),
+    ("41-igarape",new(194,1.93f,8),new(191,.25f,0),.63f),
+    ("42-chuva",new(0,1.67f,-86),new(2,1.74f,-63),.44f),
+    ("43-noite",new(-49,1.94f,-31),new(-64,.35f,-34),.01f),
+    ("44-mata",new(145,1.69f,.7f),new(157,1.05f,2),.58f),
+    ("45-ponte",new(181,1.8f,8),new(201,1.26f,8),1f),
+    ("46-varzea",new(-60,2.02f,-31),new(-60,.25f,-41),1f)
+   }){
+    Position(v.Item2-Vector3.up*1.65f,v.Item3);
+    daylight.SetValue(sky,v.Item4);
+    yield return 38; Frame(v.Item1);yield return 5;
+    Debug.Log($"RC183 tempo {v.Item1} interior={sky.indoors} gotas={sky.rain.particleCount} luz={sky.Daylight:F2}");
+   }
+   int dry=0;
+   var homes=GameObject.Find("Village homes").transform.Cast<Transform>()
+    .Where(t=>t.name.StartsWith("Casa ")&&t.Find("RC06 Interior")).OrderBy(t=>t.name).ToArray();
+   Assert(homes.Length==13,"Inventário dos interiores principais");
+   foreach(var home in homes){
+    int id=int.Parse(home.name.Substring(5));
+    var r=home.Find("RC06 Interior");
+    Position(r.TransformPoint(.36f,-.03f,-.88f),r.TransformPoint(-2.49f,1.03f,1.06f));
+    daylight.SetValue(sky,id%3==0?.03f:1f);
+    yield return 14;Frame("casa-"+id);yield return 4;
+    if(sky.indoors&&sky.rain.particleCount==0)dry++;
+    Debug.Log($"RC183 interior {id} seco={sky.indoors} gotas={sky.rain.particleCount} câmera={eye.transform.position}");
+    if(id==1||id==0||id==9){
+     Position(r.TransformPoint(-.85f,-.018f,.33f),r.TransformPoint(2.4f,.97f,-.22f));
+     yield return 13;Frame("sala-"+id);yield return 5;
+    }
+   }
+   Debug.Log($"RC183 casas secas {dry}/13, renderizadores={records.Count}");
+   Verify(dry==13,"Chuva fora das residências");
+   if(!Arg("-prior183")){
+    foreach(var view in new (string,Vector3,Vector3,bool)[]{
+     ("47-caderno",new(-36,1.83f,178.61f),new(-36,1.559f,180.167f),true),
+     ("48-estiva",new(-43.45f,1.76f,-31.8f),new(-43.63f,.49f,-25.83f),false),
+     ("49-mercado",new(-57.49f,2.391f,-23.65f),new(-57.55f,1.992f,-20.31f),true),
+     ("50-baixada",new(194.55f,1.89f,7.2f),new(194.35f,-.08f,2.31f),false),
+     ("51-cabana",new(238,1.821f,33.91f),new(238,2.19f,37.06f),true)
+    }){
+     Position(view.Item2-Vector3.up*1.65f,view.Item3);
+     daylight.SetValue(sky,1f);yield return 24;Frame(view.Item1);yield return 5;
+     Debug.Log($"RC183 abrigo {view.Item1} interior={sky.indoors} gotas={sky.rain.particleCount}");
+     if(view.Item1=="50-baixada")Verify(!sky.indoors&&sky.rain.particleCount==0,"Ponte seca com som externo");
+     if(view.Item1=="48-estiva")Verify(!sky.indoors&&sky.rain.particleCount>0,"Chuva de volta na passarela");
+     if(view.Item4)Verify(sky.indoors&&sky.rain.particleCount==0,"Abrigo "+view.Item1);
+    }
+   }
+   target.SetValue(sky,.06f);sky.intensity=.06f;daylight.SetValue(sky,1f);
+  }
   static IEnumerator Crossing172(Menu16 menu){
    Assert(ControlsSession,"Perfil QA de Colares");
    bool old=Arg("-old172");
@@ -382,6 +483,9 @@ namespace Colares.EditorTools {
      Position(extra.Item2-Vector3.up*1.65f,extra.Item3);
      typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(sky,extra.Item1.Contains("noite")?.014f:1);
      yield return 18;Frame(extra.Item1);yield return 4;
+    }
+    if(Arg("-world183")){
+     var tour=Rooms183(sky);while(tour.MoveNext())yield return tour.Current;
     }
     var doors=Doors172();while(doors.MoveNext())yield return doors.Current;
     if(Arg("-fullhd172")&&!Arg("-resident172")){

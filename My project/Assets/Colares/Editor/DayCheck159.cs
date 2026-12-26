@@ -18,6 +18,10 @@ namespace Colares.EditorTools {
   static bool ControlsSession=>(Arg("-controls")||Arg("-controlsBefore"))&&Application.productName=="ControlsQA159";
   public static void Run(){
    Assert(Application.isBatchMode||ControlsSession,"Validação em lote");
+   if(ControlsSession&&Arg("-world172")&&Arg("-bake183")){
+    try{Village151.Bake183();}
+    catch(System.Exception e){Debug.LogException(e);EditorApplication.Exit(1);return;}
+   }
    if(ControlsSession&&Arg("-bake178"))Village151.BakeLanding178();
    if(Arg("-icons166"))Icon166();
    if(Arg("-import162"))Atlas162.Import();

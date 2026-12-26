@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colares — 1977 · World Polish</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#ede0bb;--brass:#e1ae59}
+body{margin:auto;width:min(1200px,94vw);background:#141512;color:var(--paper);font:1rem/1.5 system-ui}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+header{margin:1.6rem 0 1rem}
+h1{font:clamp(1.5rem,3vw,2.3rem) Georgia,serif;letter-spacing:.08em;margin:0}
+small{font:.81rem monospace;color:var(--brass);letter-spacing:.13em}
+nav{margin:1.25rem 0}
+select,button{border:1px solid #6e644d;border-radius:.23rem;background:#25251f;color:var(--paper);padding:.68rem;font:inherit;cursor:pointer}
+select{flex:1;min-width:0;max-width:100%}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--brass);color:white}
+figure{--cut:50%;position:relative;margin:0;overflow:hidden;background:#080806;aspect-ratio:1216/624}
+img{position:absolute;inset:0;width:100%;height:auto}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--paper);box-shadow:0 0 4px black;pointer-events:none}
+input{width:100%;height:2rem;cursor:ew-resize;accent-color:var(--brass);margin:.25rem 0}
+a{color:var(--paper);text-underline-offset:.25rem}
+footer,p{font-size:.9rem;color:#b8b5a5}
+#info{color:var(--brass)}
+#compare{margin:.6rem auto;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:630px){select{flex-basis:100%;order:-1}#info{font-size:.84rem}body{font-size:.91rem}}
+</style>
+<header><div><small>SOMBRA GAMES &nbsp; / &nbsp; PLAY MODE</small><h1>COLARES — 1977</h1></div>
+<small>WORLD POLISH · BETA 0.9.6</small></header>
+<nav><button id="prev">← Anterior</button><select id="scene" aria-label="Local da comparação"></select><button id="next">Próxima →</button></nav>
+<div id="compare"><a id="left">Antes · 0.9.5</a><span id="info" aria-live="polite"></span><a id="right">Depois · 0.9.6</a></div>
+<figure id="picture"><img id="current" alt=""><img id="old" alt=""></figure>
+<input type="range" min="0" max="100" value="50" id="divider" aria-label="Porcentagem da captura anterior visível">
+<footer><span>Arraste a divisão ou use as setas no controle. Os links acima abrem os PNGs originais.</span><a href="World183.md">Relatório técnico</a></footer>
+<p>As câmeras usam posições de referência. A iluminação, os moradores, o tempo e os avisos da interface podem variar. As vistas gerais ajudam a conferir a continuidade do cenário.</p>
+<noscript>Abra a tabela de imagens do relatório técnico para comparar sem JavaScript.</noscript>
+<script>
+const pairs=[
+ [
+  "35-trama",
+  "Casa desocupada, cama e cerâmica"
+ ],
+ [
+  "36-nave",
+  "Oratório, talha e bancos"
+ ],
+ [
+  "37-luneta",
+  "Posto, instrumento óptico"
+ ],
+ [
+  "09-casa",
+  "Floreira lateral"
+ ],
+ [
+  "23-clareira",
+  "Cabana da floresta"
+ ],
+ [
+  "25-oratorio",
+  "Oratório visto do caminho"
+ ],
+ [
+  "casa-0",
+  "Interior da casa 0"
+ ],
+ [
+  "casa-1",
+  "Interior da casa 1"
+ ],
+ [
+  "casa-2",
+  "Interior da casa 2"
+ ],
+ [
+  "casa-5",
+  "Interior da casa 5"
+ ],
+ [
+  "01-vila",
+  "Vila"
+ ],
+ [
+  "02-cais",
+  "Acesso à estiva"
+ ],
+ [
+  "19-rio",
+  "Estrutura da peixaria"
+ ],
+ [
+  "08-casas",
+  "Bairro norte"
+ ],
+ [
+  "10-quintal",
+  "Quintal"
+ ],
+ [
+  "15-emenda",
+  "Junção da trilha da capela"
+ ],
+ [
+  "16-norte",
+  "Caminho além da capela"
+ ],
+ [
+  "18-ramal",
+  "Ramal da mata"
+ ],
+ [
+  "20-leste",
+  "Entrada leste"
+ ],
+ [
+  "21-mata",
+  "Floresta"
+ ],
+ [
+  "22-igarape",
+  "Ponte a partir da margem"
+ ],
+ [
+  "41-igarape",
+  "Água sob a ponte"
+ ],
+ [
+  "42-chuva",
+  "Chuva na chegada"
+ ],
+ [
+  "43-noite",
+  "Cais à noite"
+ ],
+ [
+  "44-mata",
+  "Picada"
+ ],
+ [
+  "45-ponte",
+  "Travessia"
+ ],
+ [
+  "30-rua-noite",
+  "Rua à noite"
+ ],
+ [
+  "39-esteio-noite",
+  "Varanda à noite"
+ ],
+ [
+  "33-sino",
+  "Sino da capela esquecida"
+ ],
+ [
+  "34-estacao",
+  "Posto visto de fora"
+ ]
+];
+const byId=id=>document.getElementById(id);
+const scene=byId('scene'),divider=byId('divider');
+pairs.forEach(([name,title],i)=>scene.add(new Option(title,String(i))));
+function show(index){
+ const i=(index+pairs.length)%pairs.length;
+ scene.selectedIndex=i;
+ const [name,title]=pairs[i];
+ for(const [side,link,img] of [['Antes','left','old'],['Depois','right','current']]){
+  const url='Screenshots/World183/'+side+'/'+name+'.png';
+  byId(img).src=url;
+  byId(img).alt=title+' · '+side;
+  byId(link).href=url;
+ }
+ byId('info').textContent=(i+1)+' / '+pairs.length;
+}
+scene.onchange=()=>show(scene.selectedIndex);
+byId('prev').onclick=()=>show(scene.selectedIndex-1);
+byId('next').onclick=()=>show(scene.selectedIndex+1);
+divider.oninput=()=>byId('picture').style.setProperty('--cut',divider.value+'%');
+divider.oninput();
+show(0);
+</script>
+</html>

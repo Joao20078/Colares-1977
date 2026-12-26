@@ -99,6 +99,24 @@ if(_ColaresNight.x>.001){
  float glaze=lane*(.034+.43*facets*reach)*wash;
  col=lerp(col,col*float3(.53,.68,.86)+float3(.46,.77,.91)*glaze*_ColaresMoon.w,_ColaresNight.x);
 }
+// The igarapé runs N–S. Break the reflection of the trees and the bridge
+// into bands of open sky and shade. Both water meshes share these coordinates.
+if(abs(p.x-194.5)<4.5 && abs(p.y)<76){
+ float across=abs(p.x-194.5+.16*eddy+.038*fine);
+ float shore=smoothstep(1.64,3.59,across);
+ float bridge=1-smoothstep(1.43,2.41,abs(p.y-8+.087*fine));
+ float mirror=sin(p.y*.83+2*reflection.x+.48*eddy+.33*fine);
+ float opening=smoothstep(.1,.62,reflection.y+.23*mirror-.39*shore);
+ float3 leaf=float3(.038,.076,.048)*(.5+.37*mirror+.15*fine);
+ float3 sky=lerp(float3(.164,.25,.252),float3(.32,.183,.092),dusk);
+ float3 canopy=lerp(leaf,sky*(.74+.27*ripple),opening);
+ float3 creek=lerp(float3(.061,.047,.027),canopy,.43+.49*fres);
+ creek+=float3(.055,.067,.055)*crest*(.39+opening);
+ creek*=lerp(float3(.17,.24,.34),float3(1,1,1),_ColaresDay);
+ creek+=.27*col;
+ creek*=1-.52*bridge-.28*shore;
+ col=lerp(col,creek,(1-smoothstep(3.49,4.47,across))*(1-smoothstep(72,76,abs(p.y))));
+}
 if(_ColaresWake.w>.001){
  float radius=length(p-_ColaresWake.xy)+.23*fine;
  float bands=.5+.5*cos(radius*5-_ColaresWake.z);

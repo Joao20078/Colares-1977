@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.6 — World Polish · RC183
+
+Conferir os pontos de entrada das residências e a leitura dos documentos em uma partida contínua. Testar salvamentos antigos feitos fora das trilhas da mata leste e medir o tempo de preparação das duas malhas de terreno numa partida fria.
+
 ## Beta 0.9.5 — Gameplay Polish · RC182
 
 Conferir a câmera em outros formatos de tela, controles físicos e acervos antigos. Repetir a caminhada até os pontos de campo sem reposicionamento. Preservar a versão distribuída até o fim do playtest.

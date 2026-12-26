@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.6 — World Polish · RC183
+
+A vila, o ramal norte, a mata leste e o cais receberam revisão de geometria, relevo, luz e chuva em Play Mode. [Comparar 30 vistas](My%20project/QA/World183.html) · [Relatório técnico](My%20project/QA/World183.md). A build anterior segue intacta.
+
 ## Beta 0.9.5 — Gameplay Polish · RC182
 
 O visor agora delimita o negativo, o caderno cruza imagens e os pedidos têm acompanhamento individual. Joana e Nilo receberam investigações opcionais. [Relatório e capturas](My%20project/QA/Polish182.md). Sem build ou envio remoto.

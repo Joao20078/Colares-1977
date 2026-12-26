@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.6 — World Polish · RC183
+
+Priorizar uma travessia livre em diferentes níveis de qualidade, com saves anteriores à revisão de terreno. Comparar variações de tempo de quadro nas transições da mata para o porto.
+
 ## Beta 0.9.5 — Gameplay Polish · RC182
 
 Observar se os jogadores encontram o registro das taquaras e a linha de visão da capela sem instrução externa. Acompanhar o uso do índice e o tempo para escolher os dois negativos em álbuns longos.
