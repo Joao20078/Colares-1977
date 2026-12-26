@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.3 — Engagement, Pacing & Gameplay Variety
+
+A média com lanterna variou de 38,53 a 67,45 FPS entre amostras curtas de 96 quadros do Editor. A pista 13 ainda precisou de um segundo ângulo no ensaio. Persistem avisos de APIs obsoletas e variáveis sem uso. O problema relatado com captura externa segue aberto. [Análise da RC1.3](My%20project/QA/RC13.md).
+
 ## RC1.2 — Paranormal Narrative Overhaul
 
 A causa do encerramento associado ao Print Screen segue aberta. A pista 13 precisou de duas tentativas no teste. O enquadramento de Celina ficou baixo no ponto automatizado. O P95 da amostra com lanterna chegou a 17,02 ms no Editor. [Limites dos testes](My%20project/QA/RC12.md).

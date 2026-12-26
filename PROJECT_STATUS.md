@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.3 — Engagement, Pacing & Gameplay Variety
+
+RC1.3 testada em Play Mode sem gerar build. Duas campanhas automatizadas chegaram ao epílogo e reabriram o progresso, uma com oito documentos e uma com dezesseis. As verificações de campo não substituem uma sessão humana de 30 minutos. [Testes e tempos](My%20project/QA/RC13.md) · [34 capturas](My%20project/QA/RC13.html).
+
 ## RC1.2 — Paranormal Narrative Overhaul
 
 RC1.2 em validação no Editor, sem novo executável. A campanha automatizada chegou aos créditos e reabriu o epílogo com 16 evidências, duas fotos e seis confidências. [Relatório](My%20project/QA/RC12.md) · [Capturas](My%20project/QA/RC12.html).

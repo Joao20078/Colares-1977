@@ -62,6 +62,18 @@ namespace Colares
         }
         public int Destination() => CampaignDirector174.Destination(this);
         internal int StoryChapter=>cinema&&!Menu16.FreeExploration?Mathf.Clamp(cinema.NextFilm,1,8):Narrative121.Chapter(Total,0)+1;
+        // Progress for sound, lighting and encounters. It cannot be raised by
+        // collecting unrelated papers and is independent of inventory size.
+        internal int Pace {
+            get {
+                if(!cinema||Menu16.FreeExploration||Campaign163.Active<0)return Total;
+                int chapter=cinema.NextFilm;
+                if(chapter<1)return 0;
+                if(chapter>8)return 16;
+                int step=2*(chapter-1);
+                return step+(Has(CampaignDirector174.RouteItem(step))?1:0)+(Has(CampaignDirector174.RouteItem(step+1))?1:0);
+            }
+        }
         internal bool LeavingRoom=>cinema&&cinema.AtFirstRoom;
         public string Lead()
         {
@@ -75,6 +87,15 @@ namespace Colares
             int id=Destination();
             if(LeavingRoom||id<0||cinema&&cinema.ReviewReady)return Lead();
             if(Total==0)return CampaignDirector174.Action(0,id,Lead());
+            if(cinema&&!Menu16.FreeExploration&&cinema.NextFilm is >=1 and <=8){
+                int chapter=cinema.NextFilm,anchor=CampaignDirector174.Anchor(chapter);
+                // An absent negative is not a reason to send Miguel back across the island.
+                if(chapter==5&&Has(anchor)&&!StoryEvents1211.Found(3))
+                    return Title(15)+"  /  "+Place(15);
+                if(Has(anchor))return CampaignDirector174.FieldHint(chapter)+"\n"+
+                    Lex.Key("Pace.or")+"  "+Place(CampaignDirector174.Supplement(chapter));
+                if(chapter==5||chapter==6)return Title(anchor)+"  /  "+Place(anchor);
+            }
             string place=Place(id);
             // Keep the exact room and surface in every language, even when the
             // route changes after collecting an item out of order.
@@ -83,6 +104,31 @@ namespace Colares
             if(id==7||id==8||id==3||id==11||id==12||id==14)
                 return Title(id)+"  /  "+place;
             return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+place;
+        }
+        // Use the same branch for the notebook map and the on-foot objective.
+        // No map pin for a decision, a conversation without a fixed address or the album.
+        internal bool ChartLead(out Vector3 world,out string label){
+            world=default;label=null;
+            if(cinema&&!Menu16.FreeExploration&&(LeavingRoom||cinema.ReviewReady||cinema.NextFilm>=9))return false;
+            int id=Destination();
+            if(cinema&&!Menu16.FreeExploration&&cinema.NextFilm is >=1 and <=8){
+                int c=cinema.NextFilm;
+                id=CampaignDirector174.Anchor(c);
+                if(Has(id)){
+                    if(c==5&&!StoryEvents1211.Found(3))id=15;
+                    else{
+                        if(c==5||c==8)return false;
+                        world=c switch{
+                            1=>Item(7).position,2=>new(-56,0,-32),3=>new(-11,0,-45),
+                            4=>new(-64,0,-32),6=>new(0,0,174),_=>new(0,0,196)
+                        };
+                        label=CampaignDirector174.FieldHint(c);
+                        return true;
+                    }
+                }
+            }
+            if(id<0||!Item(id))return false;
+            world=Item(id).position;label=Title(id);return true;
         }
         public string Reflection()
         {

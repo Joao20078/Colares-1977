@@ -64,8 +64,8 @@ public sealed class Phenomena12 : MonoBehaviour {
  if(!investigation||!apparition||Time.timeScale<=0)return;
  if(!running){
  if(stage>=thresholds.Length)return;
- int progress=investigation.collected+(expansion?expansion.progress:0);
- if(progress<thresholds[stage]||Time.time<RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active||(!Menu16.FreeExploration&&(investigation.Total>=16||investigation.LeavingRoom)))return;
+ int progress=investigation.Pace;
+ if(progress<thresholds[stage]||Time.time<RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active||(!Menu16.FreeExploration&&(progress>=16||investigation.LeavingRoom)))return;
  if(weather&&weather.Daylight>.65f)return;
  if(delay<0)delay=Random.Range(Mathf.Lerp(12,5,progress/16f),Mathf.Lerp(24,12,progress/16f));
  if((cinematic&&cinematic.Playing)||Cinematic15.ClosedFrame==Time.frameCount||StoryEvents1211.Active||StoryEvents1211.InField||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!cam)return;
@@ -97,7 +97,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  internal void RestoreEvents(){
   GetComponent<AnomalyDirector>()?.ResetSession(false);
   if(running)Restore();
-  running=false;delay=-1;stage=0;thoughtUntil=0;RestUntil=Time.time+5;
+  running=false;delay=-1;stage=0;thoughtUntil=0;RestUntil=Time.time+18;
   seen=Campaign163.GetInt(SeenKey);
   while(stage<thresholds.Length&&(seen&(1<<stage))!=0)stage++;
  }

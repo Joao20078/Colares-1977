@@ -214,7 +214,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
    if(TideCase160.Heard(residentId))visitedTopics|=1<<tideIndex;
   }
   proofIndex=-1;
-  if(book&&book.Total>=8&&book.Total<book.Length&&residentId>=0&&residentId<8&&
+  if(book&&book.Pace>=8&&book.Pace<book.Length&&residentId>=0&&residentId<8&&
     !Narrative121.Filed&&(Campaign163.GetInt("Colares.Interviews1201")&(1<<residentId))!=0){
    proofIndex=prompts.Count;
    prompts.Add(Lex.Key("Copy.ask"));
@@ -252,6 +252,7 @@ public sealed class VillageDialogue10 : MonoBehaviour {
   if(extraQuestion&&Objectives1201.Annotated(residentId))visitedTopics|=1<<3;
   choosing=true;
   choice=favourIndex>=0&&CampaignDirector174.Ready(residentId,book)&&!CampaignDirector174.Returned(residentId)?favourIndex:
+   confidenceIndex>=0&&CampaignDirector174.Returned(residentId)&&!InConfidence(residentId)?confidenceIndex:
    proofIndex>=0&&!Narrative121.Corrected(residentId)?proofIndex:extraQuestion&&(visitedTopics&8)==0?3:(visitedTopics&1)==0?0:(visitedTopics&2)==0?1:(visitedTopics&4)==0?2:topics.Length-1;
  }
  void SelectTopic(int index){

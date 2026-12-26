@@ -55,8 +55,8 @@ namespace Colares {
    data.nextFilm=cinema?cinema.NextFilm:Mathf.Min(9,investigation.Total/2+1);
    // A player can save between closing a document and seeing the new chapter.
    if(cinema&&!FreeExploration){
-    data.chapter=Mathf.Clamp(data.nextFilm,1,data.chapter);
-    data.completed=data.completed&&data.nextFilm>=9;
+    data.chapter=Mathf.Clamp(data.nextFilm,1,8);
+    data.completed=data.nextFilm>=9&&Narrative121.Filed;
    }
    data.clock=sky?sky.Clock:0;data.exploration=FreeExploration;
    RefreshSaveObjects();

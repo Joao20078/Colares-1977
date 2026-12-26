@@ -3927,7 +3927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: "Halten, um das Bild zu pr\xFCfen"
+    m_Localized: Foto untersuchen
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4303,7 +4303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "Mein Junge will nicht mehr fischen. Gehen Sie mit mir \xFCber den Steg. Lesen Sie meinen Zettel an der Kiste. Sind das seine Schritte?"
+    m_Localized: Mein Junge will nicht mehr fischen. Wir treffen uns am Steg. Lies, was ich auf die Kiste schrieb. Sind das seine Schritte?
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4712,6 +4712,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: "Blaue Tinte folgt dem Bach. Der Fu\xDFweg zur\xFCck ist mit Kohle markiert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: "Oder pr\xFCfen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: Szene ansehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: Hilf jemandem und frag, was nicht in die Zeitung soll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: "Der Zettel war trocken. Zwei Schl\xE4ge im Haus, wie am Bootsrumpf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: "Bento blieb am Rand stehen. Auf den Planken z\xE4hlte ich noch zwei Schritte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: Ich wechselte den Sender. Das Pfeifen blieb. Ich markierte meinen Standort auf der Karte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: Auf dem entwickelten Film war zwischen Licht und Steg ein Paddel, das ich im Sucher nicht sah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: "Die Fotos widersprechen sich. Ich pr\xFCfte noch einmal das Datum auf der Patientenkarte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: Ich blickte zum Turm. Der erste Schlag kam von hinten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: "Das Licht wich auf dem Pfad zur\xFCck. Die Schritte kehrten zur Kapelle um."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: Ich habe den Brief und gab mein Wort. Das Vertrauliche bleibt aus dem Artikel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: "Frag Seu Bento, woher das Ger\xE4usch kam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: Schalte im Haus bei der Karte das Radio ein und wechsle den Sender.
     m_Metadata:
       m_Items: []
   references:

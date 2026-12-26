@@ -3929,7 +3929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: Segure para examinar a foto
+    m_Localized: Examinar a foto
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4305,7 +4305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "Meu rapaz n\xE3o quer mais sair pra pesca. Ande comigo no cais e confira o que escrevi na caixa. \xC9 o passo dele que bate ali?"
+    m_Localized: "Meu rapaz n\xE3o quer mais sair pra pesca. A gente se encontra no cais. Confira o que escrevi na caixa. \xC9 o passo dele que bate ali?"
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4714,6 +4714,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: "A tinta azul acompanha o igarap\xE9. A volta, a p\xE9, est\xE1 em carv\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: Ou confira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: Ver cena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: Ajude um morador e pergunte o que deixar fora do jornal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: Bento parou na borda. Contei mais duas passadas na madeira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: "Mudei de esta\xE7\xE3o. O assobio ficou. No mapa, marquei onde eu estava."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: "Revelei o filme. Entre o clar\xE3o e o cais surgiu um remo que n\xE3o vi no visor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: "As fotos n\xE3o batem. A ficha do posto me fez voltar \xE0 data da consulta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: "De frente para a torre, ouvi o primeiro toque atr\xE1s de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: A luz recuou pelo ramal. Os passos voltaram para a capela.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: "Tenho a carta e dei minha palavra. A confid\xEAncia fica fora da mat\xE9ria."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: Pergunte a Seu Bento de onde veio o som.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: "Na casa ao lado do mapa, ligue o r\xE1dio e mude de esta\xE7\xE3o."
     m_Metadata:
       m_Items: []
   references:

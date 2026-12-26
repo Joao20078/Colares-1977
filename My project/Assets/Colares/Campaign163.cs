@@ -331,6 +331,22 @@ namespace Colares {
   // Keep pre-181 saves, which used only the evidence count, including the
   // RC179 exception for the room. A newer checkpoint can precede a pending reel.
   static bool ValidChapter(Record d){
+   int Value(string key)=>d.journal.FirstOrDefault(e=>e.key==key)?.value??0;
+   int signed=Value(CampaignDirector174.FieldRoute);
+   if(signed!=0){
+    if(d.exploration||d.nextFilm<2||signed<0||signed>=(1<<(d.nextFilm-1))||
+       d.chapter!=Mathf.Min(8,d.nextFilm)||d.completed!=(d.nextFilm==9))return false;
+    // Validate the saved slot against its own entries, never the live slot.
+    int evidence=EvidenceMask(d);
+    for(int c=1;c<d.nextFilm;c++){
+     if((evidence&(1<<CampaignDirector174.Anchor(c)))==0)return false;
+     if((signed&(1<<(c-1)))==0){
+      if((evidence&(1<<CampaignDirector174.Supplement(c)))==0)return false;
+     }else if(!CampaignDirector174.FieldSource(c,Value("Colares.Field173"),Value("Colares.Replies179"),
+       Value(VillageDialogue10.PrivateKey),Value("Colares.FieldWitness173")))return false;
+    }
+    return true;
+   }
    int count=d.evidence.Length;
    if(d.chapter==Narrative121.Chapter(count,0)+1&&d.completed==(count==16))return true;
    return !d.exploration&&!d.completed&&d.nextFilm>=1&&d.nextFilm<=8&&

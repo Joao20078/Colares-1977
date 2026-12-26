@@ -3929,7 +3929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: Tieni premuto per esaminare la foto
+    m_Localized: Esamina la foto
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4305,7 +4305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "Mio figlio non esce pi\xF9 a pesca. Venga sul molo e legga la nota sulla cassa. Sono i suoi passi?"
+    m_Localized: "Mio figlio non vuole pi\xF9 pescare. Ci vediamo al molo. Guarda cosa ho scritto sulla cassa. Sono i suoi passi?"
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4714,6 +4714,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: "L\u2019inchiostro blu segue il ruscello. Il ritorno a piedi \xE8 a carboncino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: Oppure controlla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: Vedi scena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: "Aiuta un abitante e chiedi cosa omettere dall\u2019articolo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: Il biglietto era asciutto. Due colpi in casa, come sullo scafo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: "Bento si \xE8 fermato sul bordo. Ho contato altri due passi sulle assi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: "Ho cambiato stazione. Il fischio \xE8 rimasto. Ho segnato sulla mappa dov\u2019ero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: "Ho sviluppato il rullino. Tra la luce e il molo \xE8 apparso un remo che non avevo visto nel mirino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: Le foto non combaciano. Ho ricontrollato la data della visita sulla scheda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: "Guardavo il campanile. Il primo rintocco \xE8 arrivato da dietro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: "La luce \xE8 arretrata sul sentiero. I passi sono tornati alla cappella."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: "Ho la lettera e ho dato la mia parola. La confidenza rester\xE0 fuori dall\u2019articolo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: Chiedi a Seu Bento da dove veniva il rumore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: Nella casa vicino alla mappa accendi la radio e cambia stazione.
     m_Metadata:
       m_Items: []
   references:

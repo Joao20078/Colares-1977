@@ -142,7 +142,7 @@ namespace Colares
             bool light = signal && signal.SignalActive || CinematicAtmosphere133.Visible;
             bool incident = StoryEvents1211.Active || AnomalyDirector.Noise>.08f;
             int scene = film ? film.ActiveSequence : -1;
-            int total = journal ? journal.Total : 0;
+            int total = journal ? journal.Pace : 0;
             if (main || total < 16) ended = false;
             // Ordinary interviews leave both decks and the environmental bed in place.
             if (main || scene >= 0) returnToLandscape = 0;

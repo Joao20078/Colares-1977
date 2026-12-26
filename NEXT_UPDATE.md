@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.3 — Engagement, Pacing & Gameplay Variety
+
+Observar a primeira meia hora sem reposicionamento. Acompanhar a escolha de fontes no cais, no rádio e no posto. Exercitar a opção de ver cena em uma passagem de campo, a outra edição da reportagem e campanhas antigas em ordem livre. Traçar o custo noturno com a lanterna e repetir o teste de captura externa. [Critérios e amostras](My%20project/QA/RC13.md).
+
 ## RC1.2 — Paranormal Narrative Overhaul
 
 Reproduzir a falha de captura externa em condições controladas no Windows. Revisar o ângulo da última folha na cabana e a conversa com Celina. Testar a outra edição do final, o controle físico e uma sessão longa com lanterna. [Detalhes da RC1.2](My%20project/QA/RC12.md).

@@ -32,7 +32,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
  static void Install(){Active=false;Passage=-1;Exposure=0;Stillness=0;if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<StoryEvents1211>())new GameObject("RC1211 Story events").AddComponent<StoryEvents1211>();}
  void Start(){InitField();main=FindFirstObjectByType<Investigation11>();extra=FindFirstObjectByType<StoryExpansion19>();phenomena=FindFirstObjectByType<Phenomena12>();cinematic=FindFirstObjectByType<Cinematic15>();player=FindFirstObjectByType<FoundationPlayer>();mask=Campaign163.GetInt(Key,0);source=gameObject.AddComponent<AudioSource>();AmbientSound130.Route(source,AmbientSound130.Bus.Fenomenos);source.playOnAwake=false;source.volume=.12f;source.spatialBlend=0;var samples=new float[22050*2];var rng=new System.Random(1977);for(int i=0;i<samples.Length;i++){float t=i/22050f;samples[i]=((float)rng.NextDouble()*2-1)*Mathf.Sin(t*Mathf.PI/2)*(.2f+.15f*Mathf.Sin(t*37));}clip=AudioClip.Create("Brief interference",samples.Length,1,22050,false);clip.SetData(samples,0);}
  bool Busy()=>Time.timeScale<=0||!InteractionFocus120.View()||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||(cinematic&&cinematic.Playing)||(phenomena&&phenomena.SignalActive);
- // The first paper in each chapter leaves a brief impression where it was lying.
+ // Selected papers can leave a brief impression where they were lying.
  // Read from the evidence mask, so loose routes and mid-chapter reloads also work.
  const string AnswerKey="Colares.Answers168";
  static readonly Cue[] call={Cue.Wood,Cue.Paddle,Cue.Switch,Cue.Drip,Cue.Paper,Cue.Wire,Cue.Grass,Cue.Switch};
@@ -81,6 +81,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
  bool Answer(int count){
   if(Menu16.FreeExploration||count<1||count>=16||(count&1)==0||!main.Has(main.Latest)||!main.Item(main.Latest))return false;
   int chapter=count/2;
+  if(!CampaignDirector174.EchoChapter(chapter)||StoryEvents1211.Found(chapter))return false;
   if(cinematic&&cinematic.NextFilm!=chapter+1)return false;
   if(main.Latest!=CampaignDirector174.RouteItem(2*chapter)&&main.Latest!=CampaignDirector174.RouteItem(2*chapter+1))return false;
   if((Campaign163.GetInt(AnswerKey)&(1<<chapter))!=0)return false;
@@ -160,7 +161,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
  }
  void Update(){
   if(!main||!player||Time.timeScale<=0)return;
-  int count=main.Total;
+  int count=main.Pace;
   if(FieldUpdate(count))return;
   // Do not release a suspended paper impression on the first frame
   // after a conversation. A later paper still gets its own delay.
@@ -182,9 +183,20 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
    return;
   }
   if(Answer(count)||Time.time<Phenomena12.RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active)return;
+  // A delayed answer belongs to its own place, even on an abbreviated
+  // route. Never let a queued dock sound occupy the chapel or the north path.
+  if(cinematic&&cinematic.ReviewReady||FieldReading||FoundationPlayer.Reaching)return;
+  var point=player.transform.position;
   for(int i=0;i<thresholds.Length;i++){
    if(count<thresholds[i]||(mask&(1<<i))!=0)continue;
    if(i==0&&!main.Has(1)||i==1&&!main.Has(2)||i==2&&!main.Has(6)||i==3&&!main.Has(12))continue;
+   bool local=i switch{
+    0=>point.x< -32&&point.z<0,
+    1=>point.z< -34&&Mathf.Abs(point.x)<26,
+    2=>point.x< -39&&Mathf.Abs(point.z+32)<25,
+    _=>point.x>40&&Mathf.Abs(point.z)<38
+   };
+   if(!local)continue;
    if((wait-=Time.deltaTime)<=0)Begin(i);
    break;
   }

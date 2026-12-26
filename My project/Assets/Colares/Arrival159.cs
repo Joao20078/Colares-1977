@@ -68,7 +68,7 @@ namespace Colares {
    if(!Hints||Skipped||Time.timeScale<=0||!story)return;
    // The last page already tells the reader how to open the printed story.
    // Respect an explicit tutorial restart from the settings even after filing.
-   if(!practice&&!Menu16.FreeExploration&&Narrative121.Filed&&story.Length>0&&story.Total==story.Length)return;
+   if(!practice&&!Menu16.FreeExploration&&Narrative121.Filed&&story.Pace==16)return;
    if(VillageDialogue10.Speaking){Done(Lesson.Talk);return;}
    if(Notebook107.IsOpen){Done(Lesson.Book);return;}
    if(generation!=revision){

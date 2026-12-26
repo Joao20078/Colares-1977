@@ -115,9 +115,11 @@ public sealed class Locations1213:MonoBehaviour {
   if(story)for(int i=0;i<story.Length;i++)if(story.Has(i)&&story.Item(i)){
    var p=P(story.Item(i).position);Box(p.x-7,p.y-7,14,14,ink);Box(p.x-4,p.y-4,8,8,Folio176.Tea);
   }
-  int lead=story&&(View176.Active.goals||Objectives1201.Pinned)?story.Destination():-1;
-  if(lead>=0&&story.Item(lead)){
-   var p=P(story.Item(lead).position);
+  Vector3 destination=default;
+  string caption=null;
+  bool lead=story&&(View176.Active.goals||Objectives1201.Pinned)&&story.ChartLead(out destination,out caption);
+  if(lead){
+   var p=P(destination);
    for(int i=0;i<53;i++){
     float a=i*.12f;Box(p.x+24*Mathf.Cos(a)-2,p.y+19*Mathf.Sin(a)-2,5,5,rust);
    }
@@ -145,7 +147,7 @@ public sealed class Locations1213:MonoBehaviour {
   }
   Paper(28,838,432,71);
   Text(43,838,402,70,Label(Cmd.Map)+"  /  "+Label(Cmd.Close)+"    ·    "+Label(Cmd.Use)+"   "+Lex.T("Chart.zoom")+"  "+Mathf.RoundToInt(enlargement*100)+"%    ·    "+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right),22);
-  if(lead>=0){Paper(935,27,503,70);Text(950,31,470,61,Lex.T("Chart.target")+"   ·   "+story.Title(lead),22);}
+  if(lead){Paper(935,27,503,70);Text(950,31,470,61,Lex.T("Chart.target")+"   ·   "+caption,22);}
   // Keep the original findings and tasks available beneath the key on demand.
   if((done|seen)!=0){
    Paper(923,856,292,53);Text(936,856,267,51,Label(Cmd.Tune)+"   "+Lex.Key("Notebook.18"),21);

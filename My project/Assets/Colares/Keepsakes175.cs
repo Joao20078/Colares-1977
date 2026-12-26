@@ -55,7 +55,7 @@ namespace Colares {
      bulb=room.Find("Interior lamp")?.GetComponent<Light>()});
    }
    internal void Advance(Investigation11 story,Camera eye){
-    int count=story&&!Menu16.FreeExploration?story.Total:0;
+    int count=story&&!Menu16.FreeExploration?story.Pace:0;
     if(stage==count&&slot==Campaign163.Active)return;
     foreach(var h in homes){
      int threshold=absence[h.number];

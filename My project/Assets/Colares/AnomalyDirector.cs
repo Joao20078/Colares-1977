@@ -271,7 +271,7 @@ namespace Colares
                 wait=Mathf.Min(wait,UnityEngine.Random.Range(18f,28f));
             wasDark=dark>=.8f;
             float rain=weather?weather.intensity:0;
-            int total=evidence.Total;
+            int total=evidence.Pace;
             if(!Menu16.FreeExploration&&(total>=16||total<2||evidence.LeavingRoom))return;
             TrackWalk(cam.transform.position);
             float pressure=CampaignDirector174.Pressure(total);

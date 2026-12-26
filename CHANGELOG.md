@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.3 — Engagement, Pacing & Gameplay Variety
+
+Cada capítulo admite uma investigação de campo ou uma fonte documental complementar. Miguel pode confirmar a anotação sem corte no cais, na saída do rio e na capela. Objetivo compacto, mapa contextual, confidências, ecos locais e progressão do clima e da música foram integrados às decisões. O diário registra as fontes em cada slot. [Relatório](My%20project/QA/RC13.md).
+
 ## RC1.2 — Paranormal Narrative Overhaul
 
 A passagem de capítulo aguarda as pistas do trecho e uma decisão de Miguel. Novo registro confidencial de seis moradores, ampliação do rio, ficha de 1969, manifestações na janela e na capela, ajustes na ambiência e legendas com pausa, avanço e velocidade regulável. [Validação](My%20project/QA/RC12.md).

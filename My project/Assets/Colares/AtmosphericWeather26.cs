@@ -113,7 +113,7 @@ public sealed class AtmosphericWeather26:MonoBehaviour {
  if(elapsed>=nextWeather){weatherTarget=Random.value<.35f?Random.Range(0f,.2f):Random.Range(.35f,1f);nextWeather=elapsed+Random.Range(45f,Mathf.Max(46,cycleSeconds*.5f));}
  intensity=Mathf.MoveTowards(intensity,weatherTarget,dt*.025f);windStrength=Mathf.Lerp(.15f,1f,intensity)*(.8f+.2f*Mathf.PerlinNoise(elapsed*.3f,0));
  cam=cinema&&cinema.Playing?cinema.Lens:InteractionFocus120.View();if(!cam)cam=Camera.main;
- int count=investigation?investigation.Total:0;
+ int count=investigation?investigation.Pace:0;
  bool free=Menu16.FreeExploration;
  if(!periodSet){Daylight=free?1:Period(count);periodSet=true;}
  // Advance the campaign clock across a cut too. A river scene must not inherit daylight

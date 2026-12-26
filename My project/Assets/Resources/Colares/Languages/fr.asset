@@ -3927,7 +3927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: Maintenir pour examiner la photo
+    m_Localized: Examiner la photo
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4303,7 +4303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "Mon fils ne veut plus p\xEAcher. Venez sur le ponton et lisez mon mot sur la caisse. Ce sont ses pas ?"
+    m_Localized: "Mon gar\xE7on ne veut plus p\xEAcher. Rendez-vous au quai. Lisez ce que j\u2019ai \xE9crit sur la caisse. Ce sont ses pas ?"
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4712,6 +4712,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: "L\u2019encre bleue suit le ruisseau. Le retour \xE0 pied est trac\xE9 au fusain."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: "Ou v\xE9rifier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: "Voir la sc\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: Aidez un habitant et demandez-lui quoi omettre dans le journal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: "Le mot \xE9tait sec. Deux coups dans la maison, comme sur la coque."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: "Bento s\u2019est arr\xEAt\xE9 au bord. J\u2019ai compt\xE9 encore deux pas sur les planches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: "J\u2019ai chang\xE9 de station. Le sifflement persistait. J\u2019ai marqu\xE9 ma position sur la carte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: "Sur le film d\xE9velopp\xE9, entre la lueur et le quai, une pagaie absente du viseur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: "Les photos se contredisent. J\u2019ai rev\xE9rifi\xE9 la date de consultation sur la fiche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: "Face au clocher, j\u2019ai entendu le premier coup derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: "La lumi\xE8re a recul\xE9 sur le sentier. Les pas sont revenus vers la chapelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: "J\u2019ai la lettre et j\u2019ai donn\xE9 ma parole. La confidence restera hors de l\u2019article."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: "Demandez \xE0 Seu Bento d\u2019o\xF9 venait le bruit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: "Allumez la radio dans la maison pr\xE8s de la carte et changez de station."
     m_Metadata:
       m_Items: []
   references:

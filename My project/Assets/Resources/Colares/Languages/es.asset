@@ -3927,7 +3927,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: "Mant\xE9n para examinar la foto"
+    m_Localized: Examinar la foto
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4303,7 +4303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "Mi hijo ya no sale a pescar. Camine conmigo por el muelle y lea mi nota en la caja. \xBFSon sus pasos?"
+    m_Localized: "Mi hijo ya no quiere pescar. Nos vemos en el muelle. Mira lo que escrib\xED en la caja. \xBFSon sus pasos?"
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4712,6 +4712,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: "La tinta azul sigue el arroyo. La vuelta a pie est\xE1 marcada con carb\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: O revisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: Ver escena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: "Ayuda a un vecino y preg\xFAntale qu\xE9 omitir en el diario."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: La nota estaba seca. Dos golpes dentro de la casa, como en el casco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: "Bento se detuvo al borde. Cont\xE9 dos pasos m\xE1s en la madera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: "Cambi\xE9 de emisora. El silbido sigui\xF3. Marqu\xE9 mi posici\xF3n en el mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: "Revel\xE9 la pel\xEDcula. Entre la luz y el muelle sali\xF3 un remo que no vi por el visor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: "Las fotos no coinciden. Volv\xED a mirar la fecha de la consulta en la ficha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: "Miraba la torre. El primer toque vino de atr\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: "La luz retrocedi\xF3 por la senda. Los pasos volvieron a la capilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: Tengo la carta y di mi palabra. La confidencia no se publica.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: "Pregunta a Seu Bento de d\xF3nde vino el sonido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: En la casa junto al mapa, enciende la radio y cambia de emisora.
     m_Metadata:
       m_Items: []
   references:

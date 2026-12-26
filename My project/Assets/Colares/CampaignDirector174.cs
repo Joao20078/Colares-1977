@@ -24,31 +24,59 @@ namespace Colares
             return Mathf.Abs(p.x - middle.x) < 7.3f && Mathf.Abs(p.z - middle.z) < 5.2f;
         }
 
-        // Prove the actual threads in route order. A find made early still
-        // belongs to its own thread, including when resuming an older slot.
+        // The charge sheet belongs to a chapter, not a document count. An
+        // accepted observation never adds an unread document to the inventory.
+        internal const string FieldRoute="Colares.FieldRoute13";
+        static int Written=>Campaign163.Active<0||Menu16.FreeExploration?0:Campaign163.GetInt(FieldRoute);
         public static int RouteItem(int step) => route[step];
-        internal static bool ReadyToWrite(int chapter, Investigation11 book)
-        {
-            if (!book || chapter < 1 || chapter > 8 || book.Total < 2*chapter) return false;
-            for (int i=0;i<2*chapter;i++) if (!book.Has(route[i])) return false;
-            return true;
+        internal static int Anchor(int chapter)=>chapter switch{5=>8,6=>10,_=>route[2*chapter-2]};
+        internal static int Supplement(int chapter){
+            int a=route[2*chapter-2];
+            return a==Anchor(chapter)?route[2*chapter-1]:a;
         }
-        internal static string Note(int chapter) => Lex.Key("Thread."+chapter);
+        static bool Signed(int chapter)=>(Written&(1<<(chapter-1)))!=0;
+        internal static bool FieldSource(int chapter,int findings,int replies,int permissions,int heard)=>
+            chapter==8?(replies&permissions&63)!=0:
+            (findings&(1<<(chapter-1)))!=0&&(chapter!=2||(heard&1)!=0);
+        static bool FieldSource(int chapter)=>FieldSource(chapter,StoryEvents1211.Recorded,
+            Campaign163.GetInt(Replies),Campaign163.GetInt(VillageDialogue10.PrivateKey),Campaign163.GetInt("Colares.FieldWitness173"));
+        internal static bool ByField(int chapter,Investigation11 book)=>Signed(chapter)||
+            (book.Has(Anchor(chapter))&&!book.Has(Supplement(chapter))&&FieldSource(chapter));
+        internal static bool ReadyToWrite(int chapter,Investigation11 book){
+            if(!book||chapter<1||chapter>8||Menu16.FreeExploration)return false;
+            return book.Has(Anchor(chapter))&&(book.Has(Supplement(chapter))||FieldSource(chapter));
+        }
+        internal static void Sign(int chapter,Investigation11 book){
+            if(ByField(chapter,book))Campaign163.SetInt(FieldRoute,Written|(1<<(chapter-1)));
+        }
+        internal static string Note(int chapter)=>Lex.Key((Signed(chapter)?"Pace.note":"Thread.")+chapter);
+        internal static string FieldHint(int chapter){
+            if(chapter==2&&StoryEvents1211.Found(1))return Controls159.Label(Cmd.Use)+"   "+Lex.Key("Pace.hear");
+            if(chapter==3)return Controls159.Label(Cmd.Use)+" / "+Controls159.Label(Cmd.Tune)+"   "+Lex.Key("Pace.radio");
+            string input=chapter switch{
+                4=>Controls159.Label(Cmd.Camera),5=>Controls159.Label(Cmd.Book),
+                8=>Controls159.Label(Cmd.Use),_=>Controls159.Label(Cmd.Tune)
+            };
+            return input+"   "+Lex.Key(chapter==8?"Pace.trust":"Trail.where"+(chapter-1));
+        }
         internal static int Destination(Investigation11 book)
         {
             if (book.Length != route.Length || Menu16.FreeExploration) return book.Suggestion();
-            foreach (int id in route) if (!book.Has(id)) return id;
+            int accepted=Written;
+            for(int i=0;i<route.Length;i++){
+                if((accepted&(1<<(i/2)))!=0&&route[i]==Supplement(i/2+1))continue;
+                if(!book.Has(route[i]))return route[i];
+            }
             return -1;
         }
-
-        internal static string Action(int count, int next, string fallback)
-        {
-            // An early discovery can put a different document at the front.
-            // Never describe an event as having happened in that case.
-            if (Menu16.FreeExploration || count < 0 || count >= route.Length || route[count] != next)
-                return fallback;
-            return Lex.Key("Route.step" + count);
+        internal static string Action(int count,int next,string fallback){
+            if(Menu16.FreeExploration)return fallback;
+            int step=System.Array.IndexOf(route,next);
+            return step>=0?Lex.Key("Route.step"+step):fallback;
         }
+        // Leave some clues completely ordinary. At the other locations the
+        // paper can still answer Miguel, but a field action takes priority.
+        internal static bool EchoChapter(int index)=>index is 1 or 3 or 5 or 7;
 
         // A favour has two independent sources. Old fieldwork counts even if
         // Miguel had not met the person yet. The two masks are local to a slot.
@@ -59,7 +87,7 @@ namespace Colares
         internal static bool Asked(int i)=>i>=0&&i<8&&(Campaign163.GetInt(Requests)&(1<<i))!=0;
         internal static bool Returned(int i)=>Asked(i)&&(Campaign163.GetInt(Replies)&(1<<i))!=0;
         internal static bool Offered(int i,Investigation11 book)=>Campaign163.Active>=0&&book&&
-            !Menu16.FreeExploration&&i>=0&&i<8&&(i>=6||Asked(i)||book.Total>=observation[i]*2);
+            !Menu16.FreeExploration&&i>=0&&i<8&&(i>=6||Asked(i)||book.Pace>=observation[i]*2);
 
         // The market comparison and Nilo's wind test don't consume a campaign document.
         internal static void CompareMarket()=>Campaign163.SetInt(Market,1);
@@ -141,7 +169,7 @@ namespace Colares
         // player has read the reply. The last reader is frozen when the story goes to press.
         const string Interviews="Colares.Private181", Reader="Colares.Reader181";
         internal static bool CanListen(int i,Investigation11 book) =>
-            i>=0&&i<6&&book&&book.Total>=2&&Campaign163.Active>=0&&!Menu16.FreeExploration&&
+            i>=0&&i<6&&book&&book.Pace>=2&&Campaign163.Active>=0&&!Menu16.FreeExploration&&
             !Narrative121.Filed&&(Returned(i)||(Campaign163.GetInt("Colares.Interviews1201")&(1<<i))!=0);
         internal static bool Listened(int i)=>i>=0&&i<6&&(Campaign163.GetInt(Interviews)&(1<<i))!=0;
         internal static void Listen(int i,Investigation11 book){

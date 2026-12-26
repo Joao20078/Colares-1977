@@ -125,7 +125,7 @@ public sealed partial class StoryEvents1211 {
   field.Chime(Cue.Tuning,field.signalAt,.32f,.74f);
  }
  bool CanStart(int n)=>main&&player&&Campaign163.Active>=0&&!Menu16.FreeExploration&&
-  main.Total>=n*2&&!Found(n)&&!InField&&!Active&&!Busy()&&!AnomalyDirector.Active&&!CinematicAtmosphere133.Visible;
+  main.Pace>=n*2&&!Found(n)&&!InField&&!Active&&!Busy()&&!AnomalyDirector.Active&&!CinematicAtmosphere133.Visible;
  static float GroundDistance(Vector3 a,Vector3 b){
   float x=a.x-b.x,z=a.z-b.z;return Mathf.Sqrt(x*x+z*z);
  }
@@ -189,15 +189,8 @@ public sealed partial class StoryEvents1211 {
    if((task!=3&&(camera||clock>36))||GroundDistance(startAt,p)>24){StopField();return false;}
    clock+=Time.deltaTime;Experiment(p);return task>=0;
   }
-  // Give the existing one-shot paper impressions priority, also after a reload.
-  if(count%2==1&&count<16&&cinematic&&cinematic.NextFilm==count/2+1&&
-     (main.Latest==CampaignDirector174.RouteItem(count-1)||main.Latest==CampaignDirector174.RouteItem(count))&&
-     (Campaign163.GetInt(AnswerKey)&(1<<(count/2)))==0&&main.Has(main.Latest)){
-    // A deliberate attempt to listen takes precedence over the ambient echo.
-    if(count!=1||!Tap(Cmd.Tune)||Found(0)||(!main.Has(0)&&!main.Has(7))||
-       !CampaignDirector174.InLodging(p,main))return false;
-    Campaign163.SetInt(AnswerKey,Campaign163.GetInt(AnswerKey)|1);
-   }
+  // Never defer the radio, camera or listening prompt to a pending echo.
+  // A completed field action already supplies the beat for this location.
   if(!camera&&InteractionFocus120.Target() is RadioInteraction29 receiverInView&&receiverInView.CanTune)return false;
   if(!camera||p.x< -61)Seek(count,p);
   if(task<0&&prompt==null&&!camera&&Time.time>=checkAt&&Time.time>=restAt&&Time.time>=Phenomena12.RestUntil)
@@ -352,7 +345,9 @@ public sealed partial class StoryEvents1211 {
     prompt=Label(Cmd.Tune)+"   "+Lex.Key("Trail.inspect");
     staticLevel=focus*.46f;
     if(looking&&Tap(Cmd.Tune)){echo=true;Chime(Cue.Filament,signalAt,.27f,.81f);}
-    Accumulate(looking&&(Held(Cmd.Tune)||echo),.46f);break;
+    // Only the shutter moment requires line of sight. No holding the key or the view.
+    if(echo)Record(7);
+    break;
    }
   }
  }

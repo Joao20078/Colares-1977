@@ -1,0 +1,326 @@
+Colares — 1977 · RC1.3 · Trechos do Unity Editor
+
+Campo · Release185-rc13short.log
+--------------------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC13 filme=0 real=3.707 jogo=23.296 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC181 filme=0 três planos, controle e moradores liberados
+RC178 desembarque 853x480 câmera=Player camera amostragem=Point
+RC168 amostra cais frames=96 ms=1378.3 fps=69.65 mediana=13.97 p95=16.58 pico=0.107308 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC12 desvios e duração adaptativa OK
+RC174 destino=0 coleta=0 orientação=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC168 amostra quarto frames=96 ms=952.3 fps=100.81 mediana=9.56 p95=11.31 pico=0.105355 luz=False dia=1.00 corte=160 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC13 campo=1 real=5.547
+RC179Q volta ao quarto no primeiro capítulo
+RC159 captura legenda-pt-BR 1920x1080
+RC159 captura legenda-en 1920x1080
+RC159 captura legenda-es 1920x1080
+RC159 captura legenda-fr 1920x1080
+RC159 captura legenda-de 1920x1080
+RC159 captura legenda-it 1920x1080
+RC159 captura legenda-ru 1920x1080
+RC159 captura legenda-zh-Hans 1920x1080
+RC159 captura legenda-ja 1920x1080
+RC159 captura legenda-ko 1920x1080
+RC12 pausa e avanço OK
+RC13 filme=1 real=3.819 jogo=23.968 natural=False
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC181 filme=1 três planos, controle e moradores liberados
+RC13 trecho=1 real=19.872 campo=True
+RC168 passagem 1 acervo=1 salvo=1 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=1 destino=6 fotos=0 notas=1 próximoFilme=2
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Cais oeste • primeira caixa de pesca, junto às cordas de Seu Bento
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,77 visível=True memória=2
+RC173 fala Bento=True nota=1
+RC13 campo=2 real=7.617
+RC12 sigilo Seu Bento
+RC179Q conclusão Seu Bento máscara=1
+RC13 controle contínuo 2
+RC13 trecho=2 real=21.143 campo=True
+RC168 passagem 2 acervo=2 salvo=2 filme=3 pendente=False ponto=(-53.18, 0.39, -32.00)
+RC177 disco 2 acervo=2 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1771.7 fps=54.19 mediana=18.14 p95=26.69 pico=0.082679 luz=False dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1423.3 fps=67.45 mediana=14.42 p95=17.39 pico=0.112970 luz=True dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal • atrás da segunda casa à esquerda
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC13 campo=3 real=2.701
+RC13 filme=3 real=1.885 jogo=15.904 natural=False
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC181 filme=3 três planos, controle e moradores liberados
+RC13 trecho=3 real=9.294 campo=True
+RC168 passagem 3 acervo=3 salvo=3 filme=4 pendente=False ponto=(-10.87, 0.84, -46.35)
+RC177 disco 3 acervo=3 destino=5 fotos=0 notas=7 próximoFilme=4
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio • na cômoda ao sul da encruzilhada da mata
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,77 visível=True memória=10
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=3
+RC13 campo=4 real=5.312
+RC13 controle contínuo 4
+RC13 trecho=4 real=9.082 campo=True
+RC168 passagem 4 acervo=4 salvo=4 filme=5 pendente=False ponto=(0.00, 0.09, 135.00)
+RC177 disco 4 acervo=4 destino=15 fotos=2 notas=15 próximoFilme=5
+RC174 destino=15 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC182 foto livre rejeitada, negativo do cais aceito
+RC13 campo=5 real=1.921
+RC13 filme=5 real=2.224 jogo=17.920 natural=False
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC181 filme=5 três planos, controle e moradores liberados
+RC13 trecho=5 real=9.741 campo=True
+RC168 passagem 5 acervo=5 salvo=5 filme=6 pendente=False ponto=(-17.18, 0.09, 102.25)
+RC177 disco 5 acervo=5 destino=11 fotos=2 notas=31 próximoFilme=6
+RC174 destino=11 coleta=10 orientação=Caderno da capela  /  Capela do norte • mesa lateral
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC168 resposta 6 fase=5 luz=0,83 visível=True memória=42
+RC13 campo=6 real=1.505
+RC13 controle contínuo 6
+RC13 trecho=6 real=4.517 campo=True
+RC168 passagem 6 acervo=6 salvo=6 filme=7 pendente=False ponto=(0.00, 0.09, 174.00)
+RC177 disco 6 acervo=6 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=867.0 fps=110.73 mediana=8.93 p95=9.78 pico=0.059299 luz=True dia=0.00 corte=112 pos=(190.50, 0.25, 8.00)
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC182 fim do ramal W restaurado=60 conclusão=True
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC13 campo=7 real=4.212
+RC13 filme=7 real=1.874 jogo=17.024 natural=False
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC181 filme=7 três planos, controle e moradores liberados
+RC13 trecho=7 real=8.856 campo=True
+RC168 passagem 7 acervo=7 salvo=7 filme=8 pendente=False ponto=(113.00, 0.11, 0.00)
+RC177 disco 7 acervo=7 destino=14 fotos=2 notas=127 próximoFilme=8
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,83 visível=True memória=170
+RC181 leitura pessoa=1 plano=Seu Bento (Colares.VillageResident10) manchete=1
+RC13 filme=8 real=40.570 jogo=277.424 natural=False
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,01131
+RC181 filme=8 três planos, controle e moradores liberados
+RC13 trecho=8 real=46.338 campo=True
+RC168 passagem 8 acervo=8 salvo=8 filme=9 pendente=False ponto=(19.97, 0.32, 143.24)
+RC177 disco 8 acervo=8 destino=-1 fotos=2 notas=127 próximoFilme=9
+RC13 pedidos preservados no epílogo=1
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+RC159 captura objetivo-1 1920x1080
+RC159 captura escuta 1920x1080
+RC159 captura anotacao-1 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura sigilo-0 1920x1080
+RC159 captura anotacao-2 1920x1080
+RC159 captura andando-2 1920x1080
+RC159 captura mapa-radio 1920x1080
+RC159 captura sintonia 1920x1080
+RC159 captura luz-rio 1920x1080
+RC159 captura anotacao-4 1920x1080
+RC159 captura andando-4 1920x1080
+RC159 captura contato 1920x1080
+RC159 captura ficha-1969 1920x1080
+RC159 captura eco 1920x1080
+RC159 captura andando-6 1920x1080
+RC159 captura ramal 1920x1080
+RC159 captura anotacao-7 1920x1080
+RC159 captura sinais13 1920x1080
+RC159 captura anotacao-8 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura leitura 1920x1080
+RC159 captura carbono 1920x1080
+RC159 captura restaurado-8 1920x1080
+
+Campo · reabertura · Release185-rc13read.log
+--------------------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 8/8 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=14 próximo=13 respostas=170
+RC13 confidências=1 e ampliação preservadas
+RC173 reabertura descobertas=127 acontecimentos=7 fotos=2
+RC13 reabertura de oito conclusões independentes
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+Arquivo · cenas em tempo normal · Release185-rc13cinema.log
+--------------------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC13 filme=0 real=23.145 jogo=23.137 natural=True
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC181 filme=0 três planos, controle e moradores liberados
+RC178 desembarque 853x480 câmera=Player camera amostragem=Point
+RC168 amostra cais frames=96 ms=1364.2 fps=70.37 mediana=13.77 p95=15.31 pico=0.101953 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC12 desvios e duração adaptativa OK
+RC174 destino=0 coleta=0 orientação=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC168 amostra quarto frames=96 ms=879.7 fps=109.13 mediana=8.74 p95=10.35 pico=0.059546 luz=False dia=1.00 corte=176 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC13 campo=1 real=5.500
+RC174 destino=7 coleta=7 orientação=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC179Q volta ao quarto no primeiro capítulo
+RC13 filme=1 real=17.061 jogo=17.065 natural=True
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC181 filme=1 três planos, controle e moradores liberados
+RC13 trecho=1 real=29.032 campo=False
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Cais oeste • primeira caixa de pesca, junto às cordas de Seu Bento
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 resposta 2 fase=1 luz=0,83 visível=True memória=2
+RC173 fala Bento=True nota=1
+RC13 campo=2 real=6.703
+RC174 destino=1 coleta=1 orientação=Bento parou na borda. Contei mais duas passadas na madeira.
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 caderno interrompe a espera do capítulo 3
+RC13 filme=2 real=16.373 jogo=16.381 natural=True
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC181 filme=2 três planos, controle e moradores liberados
+RC13 trecho=2 real=28.040 campo=False
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1779.6 fps=53.95 mediana=18.15 p95=27.07 pico=0.122284 luz=False dia=0.00 corte=96 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=2491.3 fps=38.53 mediana=23.82 p95=43.03 pico=0.094921 luz=True dia=0.00 corte=96 pos=(0.00, 0.11, -75.00)
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal • atrás da segunda casa à esquerda
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC13 campo=3 real=3.849
+RC174 destino=2 coleta=2 orientação=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC13 filme=3 real=15.892 jogo=15.900 natural=True
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC181 filme=3 três planos, controle e moradores liberados
+RC13 trecho=3 real=24.450 campo=False
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio • na cômoda ao sul da encruzilhada da mata
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 resposta 4 fase=3 luz=0,77 visível=True memória=10
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=3
+RC13 campo=4 real=6.235
+RC174 destino=9 coleta=9 orientação=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor.
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC13 filme=4 real=15.090 jogo=15.089 natural=True
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC181 filme=4 três planos, controle e moradores liberados
+RC13 trecho=4 real=26.091 campo=False
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.32, 117.12)
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC174 destino=15 coleta=15 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC182 foto livre rejeitada, negativo do cais aceito
+RC13 campo=5 real=2.504
+RC174 destino=8 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC13 filme=5 real=17.827 jogo=17.827 natural=True
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC181 filme=5 três planos, controle e moradores liberados
+RC13 trecho=5 real=26.797 campo=False
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC174 destino=11 coleta=11 orientação=Caderno da capela  /  Capela do norte • mesa lateral
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 resposta 6 fase=5 luz=0,77 visível=True memória=42
+RC13 campo=6 real=1.521
+RC174 destino=10 coleta=10 orientação=Caderno da capela  /  Capela do norte • mesa lateral
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC13 filme=6 real=17.528 jogo=17.526 natural=True
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC181 filme=6 três planos, controle e moradores liberados
+RC13 trecho=6 real=23.307 campo=False
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.32, 185.12)
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=1135.4 fps=84.55 mediana=11.42 p95=16.36 pico=0.108457 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC182 fim do ramal W restaurado=60 conclusão=True
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC13 campo=7 real=4.827
+RC174 destino=12 coleta=12 orientação=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC13 filme=7 real=16.993 jogo=17.026 natural=True
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC181 filme=7 três planos, controle e moradores liberados
+RC13 trecho=7 real=26.087 campo=False
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC12 sigilo Seu Bento
+RC179Q conclusão Seu Bento máscara=1
+RC12 sigilo Dona Celina
+RC179Q conclusão Dona Celina máscara=3
+RC12 sigilo Raimundo
+RC179Q conclusão Raimundo máscara=7
+RC12 sigilo Luzia
+RC179Q conclusão Luzia máscara=15
+RC12 sigilo Antonio
+RC179Q conclusão Antonio máscara=31
+RC12 sigilo Francisca
+RC179Q conclusão Francisca máscara=63
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 resposta 8 fase=7 luz=0,77 visível=True memória=170
+RC13 campo=8 real=1.231
+RC174 destino=13 coleta=13 orientação=Tenho a carta e dei minha palavra. A confidência fica fora da matéria.
+RC177 penúltimo checkpoint 15/16 preservado para recuperação
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC13 filme=8 real=80.358 jogo=80.361 natural=True
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00357
+RC181 filme=8 três planos, controle e moradores liberados
+RC13 trecho=8 real=85.222 campo=False
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC13 pedidos preservados no epílogo=63
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+RC159 captura plano-01 1920x1080
+RC159 captura plano-02 1920x1080
+RC159 captura plano-03 1920x1080
+RC159 captura plano-04 1920x1080
+RC159 captura plano-05 1920x1080
+RC159 captura plano-06 1920x1080
+RC159 captura plano-07 1920x1080
+RC159 captura plano-08 1920x1080
+RC159 captura ampliacao 1920x1080
+RC159 captura cartela 1920x1080
+
+Arquivo · reabertura · Release185-rc13classicread.log
+--------------------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=13 próximo=-1 respostas=170
+RC13 confidências=63 e ampliação preservadas
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+Campo · nova reabertura e combinações · Release185-rc13matrix.log
+--------------------------------------------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 8/8 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=14 próximo=13 respostas=170
+RC13 confidências=1 e ampliação preservadas
+RC173 reabertura descobertas=127 acontecimentos=7 fotos=2
+RC13 reabertura de oito conclusões independentes
+RC13 validação isolada de rotas válidas=510 incompletas recusadas=7354
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0

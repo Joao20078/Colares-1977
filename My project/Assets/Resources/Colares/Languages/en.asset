@@ -3929,7 +3929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 978
-    m_Localized: Hold to examine the print
+    m_Localized: Inspect the photograph
     m_Metadata:
       m_Items: []
   - m_Id: 979
@@ -4305,7 +4305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1072
-    m_Localized: "My boy won\u2019t fish anymore. Walk the pier with me and check my note on the crate. Are those his steps?"
+    m_Localized: "My boy won\u2019t go fishing anymore. Meet me at the pier. Check what I wrote on the crate. Are those his footsteps?"
     m_Metadata:
       m_Items: []
   - m_Id: 1073
@@ -4714,6 +4714,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1174
     m_Localized: Blue ink follows the creek. The way back on foot is marked in charcoal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1175
+    m_Localized: Or check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1176
+    m_Localized: Watch scene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177
+    m_Localized: Help a resident and ask what to leave out of the paper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1178
+    m_Localized: The note was dry. Two knocks from inside the house, just like on the hull.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1179
+    m_Localized: Bento stopped at the edge. I counted two more steps on the boards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1180
+    m_Localized: I changed stations. The whistle stayed. I marked my position on the map.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181
+    m_Localized: I developed the film. Between the light and the pier was a paddle I never saw in the finder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1182
+    m_Localized: The prints disagree. The clinic record made me check the date of the visit again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1183
+    m_Localized: I faced the tower. The first toll came from behind me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1184
+    m_Localized: The light drew back along the trail. The steps went back to the chapel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1185
+    m_Localized: I have the letter. I gave my word. What I was told in confidence stays out of print.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1186
+    m_Localized: Ask Seu Bento where the sound came from.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187
+    m_Localized: Turn on the radio in the house by the map and tune to another station.
     m_Metadata:
       m_Items: []
   references:

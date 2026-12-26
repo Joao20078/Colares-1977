@@ -123,7 +123,7 @@ public sealed class Narrative121:MonoBehaviour {
   // Time spent in a dialogue, letter, pause or cinematic never eats the reading time.
   if(!ClearView())return;
   int total=main.Total,next=cinematic&&!Menu16.FreeExploration?Mathf.Clamp(cinematic.NextFilm-1,0,7):Chapter(total,0);
-  bool end=main.Length>0&&total==main.Length&&(!cinematic||cinematic.NextFilm>=9);
+  bool end=cinematic&&!Menu16.FreeExploration?cinematic.NextFilm>=9:main.Length>0&&total==main.Length;
   if(next!=chapter||end!=complete||total!=count){
    note=chapter==next&&count>=0&&total>count&&!end&&!main.LeavingRoom;
    lifetime=end?10:note?6:total==0?8:6.3f;
@@ -176,6 +176,22 @@ public sealed class Narrative121:MonoBehaviour {
    return;
   }
   if(!pinned&&!View176.Active.goals)return;
+  // Once the larger card fades, retain just the next action. It yields to
+  // local prompts, the lens, dialogue and the user's HUD preference.
+  if(!pinned&&!complete&&remaining<=0&&!Menu16.FreeExploration&&chapter>=0&&
+     Event.current.type==EventType.Repaint&&ClearView()&&!StoryEvents1211.InField){
+   var line=Type(TextPt(Mathf.Clamp(Screen.height/58,14,21)),Ivory);
+   line.wordWrap=true;
+   var content=Lex.Content(main.NextStep());
+   float limit=Mathf.Min(Screen.width*.46f,546*TextScale);
+   float span=Mathf.Min(limit,line.CalcSize(content).x+26);
+   float tall=line.CalcHeight(content,span-24)+14;
+   float x0=Screen.width*.034f,y0=Screen.height*.052f;
+   RetroPrompt143.Ink(new Rect(x0,y0,span,tall),new Color(.037f,.033f,.019f,.82f));
+   RetroPrompt143.Ink(new Rect(x0,y0,2,tall),Gold);
+   GUI.Label(new Rect(x0+12,y0+7,span-24,tall-12),content,line);
+   return;
+  }
   if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading&&!main.LeavingRoom||StoryEvents1211.InField))||!ClearView())return;
   float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
   float scale=Mathf.Clamp(Screen.height/960f,.83f,1.25f)*TextScale;
