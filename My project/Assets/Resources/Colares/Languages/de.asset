@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: Das letzte Mal versprach ich, einen Namen zu verschweigen. Er stand auf Seite eins.
+    m_Localized: "Ich wollte einen Namen sch\xFCtzen. Tags darauf stand er auf Seite eins."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Er zeigte landeinw\xE4rts. Mein Pfeil zeigte schon zum Fluss."
+    m_Localized: "Bento zeigte landeinw\xE4rts. Ich radierte meinen Pfeil zum Fluss weg."
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\u201EWenn das Lied wieder einsetzt, Miguel, achten Sie auf das Wort.\u201C"
+    m_Localized: "\u201EAchten Sie auf den Text, Miguel. Da, wo ihm die Luft ausgeht.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "Das Licht war weg. Seine Reflexion r\xFCckte immer n\xE4her."
+    m_Localized: "Der Himmel war wieder dunkel. Auf dem Wasser kam der Widerschein n\xE4her."
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "In Bel\xE9m hatte ich den Namen nur auf dem obersten Blatt gestrichen."
+    m_Localized: "Mir fiel die Streichung in Bel\xE9m ein. Nur auf dem obersten Blatt."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\u201EDen Knoten hat mir meine Gro\xDFmutter gezeigt. Kriegen Sie ihn auf?\u201C"
+    m_Localized: "\u201EVersuchen Sie es zu l\xF6sen, Miguel. So band Oma unsere H\xE4ngematte fest.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Der zweite Schritt kam von der gegen\xFCberliegenden Bank."
+    m_Localized: Ich blieb stehen. Noch ein Schritt am anderen Ufer des Bachs.
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Eine Seite. Ich musste mich noch f\xFCr einen Einstieg entscheiden."
+    m_Localized: Ich schlug mein Notizbuch auf. Der erste Satz war noch immer eine Frage.
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Ein Exemplar blieb im Dorf. Das andere nahm ich mit nach Bel\xE9m."
+    m_Localized: "Eine Kopie blieb bei ihnen. Auf dem R\xFCckweg nach Bel\xE9m las ich meine noch mal."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2383,7 +2383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: "War der Shop ge\xF6ffnet?"
+    m_Localized: "Joana, wollten Sie gerade den Laden schlie\xDFen?"
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2407,7 +2407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: Was messen Sie?
+    m_Localized: Nilo, sehe ich den Punkt auch von woanders?
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2431,11 +2431,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: Wie war das Licht?
+    m_Localized: Bento, woran erinnerte Sie das Licht?
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: Gab es noch andere Boote?
+    m_Localized: Kam noch jemand im Kanu vorbei?
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2455,7 +2455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: "Wie haben sich die N\xE4chte ver\xE4ndert?"
+    m_Localized: Celina, was fiel Ihnen am Fenster auf?
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2479,7 +2479,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: Wann haben Sie das Signal verloren?
+    m_Localized: Raimundo, wo im Lied setzte das Radio aus?
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2503,7 +2503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: Was geschah in der Kapelle?
+    m_Localized: Luzia, war das Glockenseil lose?
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2527,7 +2527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: "Was war zwischen den B\xE4umen?"
+    m_Localized: "Ant\xF4nio, konnten Sie zwischen den B\xE4umen gut sehen?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2551,7 +2551,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: Was haben Sie zuerst notiert?
+    m_Localized: Keine Namen, Francisca. Was haben Sie zuerst notiert?
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4556,6 +4556,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: "Spielstand gel\xF6scht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: "Denken Sie noch an das Kanu, Miguel? Wer drin sa\xDF, war vor mir zu Hause."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: "Ich habe mit der Nachbarin gesprochen, Miguel. Sie wei\xDF es auch nur vom H\xF6rensagen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: "Ich hab die alte Batterie ausprobiert. Rauschen, klar. Der Tisch r\xFChrte sich nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: "Ich hab noch mal gefragt. Alle h\xF6rten die Glocke. Niemand zog am Seil."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: "Erinnern Sie sich an Bento? Sagen Sie mir zuerst, wo er stand. Das Licht kommt sp\xE4ter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: "Haben Sie die Kopie noch? Sehen Sie nach, ob sich der Name durchgedr\xFCckt hat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: "Sie fragten, wer bei mir war. Wissen Sie was? Ich hab nachgesehen, wer an dem Abend anschreiben lie\xDF."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: "Diesmal liegt meine Tasche zu Hause. Pr\xFCfen Sie die Nadel in Ruhe."
     m_Metadata:
       m_Items: []
   references:

@@ -28,6 +28,12 @@ namespace Colares.EditorTools {
    }
    if(ControlsSession&&Arg("-bake178"))Village151.BakeLanding178();
    if(Arg("-icons166"))Icon166();
+   if(ControlsSession&&Arg("-graphics11")){
+    const BuildTarget windows=BuildTarget.StandaloneWindows64;
+    Assert(!PlayerSettings.GetUseDefaultGraphicsAPIs(windows)&&PlayerSettings.GetGraphicsAPIs(windows).SequenceEqual(
+     new[]{UnityEngine.Rendering.GraphicsDeviceType.Direct3D11,UnityEngine.Rendering.GraphicsDeviceType.Direct3D12}),"Ordem das APIs Windows");
+    Debug.Log("RC11 Windows "+string.Join(",",PlayerSettings.GetGraphicsAPIs(windows)));
+   }
    if(Arg("-import162"))Atlas162.Import();
    if(Arg("-mesh165"))Village151.Bake165();
    if(Arg("-bake168"))Village151.Bake168();

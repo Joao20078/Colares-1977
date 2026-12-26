@@ -334,8 +334,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
  Texture2D image=null;
  var previous=RenderTexture.active;
  try{
+  if(!view||(!Application.isEditor&&!Application.isFocused)||Screen.width<1||Screen.height<1)
+   throw new System.InvalidOperationException("Photo surface unavailable");
   Directory.CreateDirectory(Folder);
   var target=view.targetTexture;
+  if(target&&!target.IsCreated())throw new System.InvalidOperationException("Photo surface lost");
   RenderTexture.active=target;
   int w=target?target.width:Screen.width,h=target?target.height:Screen.height;
   var frame=BrightFrame(Screen.width,Screen.height);
@@ -343,7 +346,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   int th=Mathf.Clamp(Mathf.RoundToInt(frame.height*h/Screen.height),1,h);
   image=new Texture2D(tw,th,TextureFormat.RGB24,false);
   image.ReadPixels(new Rect((w-tw)/2,(h-th)/2,tw,th),0,0,false);
-  image.Apply(false);
+  // Encode the CPU pixels directly. No full-resolution GPU upload is needed.
   string file=Path.Combine(Folder,Campaign163.PhotoName+(signal>=0?"-signal"+signal:river?"-river":portrait>=0?"-home"+portrait:plate<0?"":"-field"+plate)+".png");
  File.WriteAllBytes(file,image.EncodeToPNG());
  Campaign163.AddPhoto(file);

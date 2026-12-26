@@ -165,6 +165,7 @@ namespace Colares {
    // The first valid checkpoint can precede the first rendered gameplay frame.
    yield return new WaitForEndOfFrame();
    var record=Campaign163.Slot(index);
+   if(!Application.isEditor&&(!Application.isFocused||Screen.width<1||Screen.height<1))yield break;
    if(paused||record==null||Stamp(record)!=expected||!Safe())yield break;
    var frame=gameplay?gameplay.targetTexture:null;
    if(!gameplay||!gameplay.isActiveAndEnabled||frame&&!frame.IsCreated())yield break;
@@ -285,11 +286,16 @@ namespace Colares {
   }
   void Saved(int index,bool automatic){
    if(paused)SaveContact(index);
-   else StartCoroutine(ExposeContact(index,Stamp(Campaign163.Slot(index))));
+   else if(Application.isEditor||Application.isFocused)StartCoroutine(ExposeContact(index,Stamp(Campaign163.Slot(index))));
    if(automatic){
     if(toastUntil<=Time.unscaledTime)Notice("auto",1.35f);
    }else{saveUntil=Time.unscaledTime+2.5f;toastUntil=0;}
   }
+  void OnApplicationFocus(bool focused){
+   if(focused||Application.isEditor||page!=0||paused||!Campaign163.Pending||Campaign163.Writing||!Safe())return;
+   Campaign163.Store(Campaign163.Active,investigation,Capture,true);
+  }
+  void OnApplicationQuit(){Campaign163.FinishWrite();}
   void CheckpointTick(){
    if(Campaign163.Ready){
     if(Campaign163.FinishWrite()){

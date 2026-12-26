@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.1 — Diálogos e recuperação
+
+A RC1 teve falha fatal em Present no D3D12. Não foi reproduzida via PrintWindow. A causa do acionamento pelo atalho e a eficácia da mitigação ainda dependem de teste presencial. A evidência 13 ainda pode exigir mudança de ângulo.
+
 ## RC1 — Candidata para testes internos
 
 Meta de 60 FPS ainda sem confirmação. A execução simultânea de Play Mode e player afeta as amostras. A pista 13 exigiu duas tentativas. O carregador PE mostra a versão da Unity. [Pendências da RC1](My%20project/QA/RC1.md).

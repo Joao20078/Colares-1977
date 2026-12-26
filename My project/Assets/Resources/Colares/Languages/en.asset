@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: Last time, I promised to keep a name secret. It made the front page.
+    m_Localized: I promised to keep a name secret. Next day I read it on the front page.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: He pointed inland. I had already drawn an arrow toward the river.
+    m_Localized: Bento pointed inland. I rubbed out my arrow toward the river.
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\u201CIf the song comes back, Miguel, listen for the word.\u201D"
+    m_Localized: "\u201CListen to the words, Miguel. Right where he runs out of breath.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: The light was gone. Its reflection kept coming closer.
+    m_Localized: The sky was dark again. On the water the reflection kept coming toward me.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "In Bel\xE9m, I\u2019d crossed the name off the top sheet only."
+    m_Localized: "I remembered the crossing-out in Bel\xE9m. Only on the top sheet."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\u201CMy grandmother taught me this knot. Try undoing it.\u201D"
+    m_Localized: "\u201CTry undoing it, Miguel. Grandma tied our hammock like that.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: The second footstep came from the opposite bank.
+    m_Localized: I stopped. One more footstep across the creek.
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: One page. I still had to decide where to start.
+    m_Localized: I opened my notebook. The first line was still a question.
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "One copy stayed in the village. I took the other to Bel\xE9m."
+    m_Localized: "I left them a copy. On the way back to Bel\xE9m I read mine again."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2385,7 +2385,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: Was the shop open?
+    m_Localized: Joana, were you closing up shop?
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2409,7 +2409,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: What are you measuring?
+    m_Localized: Nilo, can I still see the spot if I move?
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2433,11 +2433,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: What was the light like?
+    m_Localized: Bento, what did the light remind you of?
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: Were there any other boats?
+    m_Localized: Did anyone else paddle past?
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2457,7 +2457,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: How have the nights changed?
+    m_Localized: Celina, what did you notice by the window?
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2481,7 +2481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: When did you lose the signal?
+    m_Localized: Raimundo, where in the song did the radio cut out?
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2505,7 +2505,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: What happened at the chapel?
+    m_Localized: Luzia, was the bell rope loose?
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2529,7 +2529,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: What was between the trees?
+    m_Localized: "Ant\xF4nio, could you see clearly through the trees?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2553,7 +2553,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: What did you write down first?
+    m_Localized: No names, Francisca. What did you write down first?
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4558,6 +4558,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: Save deleted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: Still thinking about that canoe, Miguel? Whoever was in it got home before I did.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: I spoke to my neighbor, Miguel. She heard it from someone else too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: "I tried the old battery. Static, sure. The table didn\u2019t budge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: I asked again. Everybody heard the bell. Nobody pulled the rope.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: "Remember Bento? Tell me where he stood first. We\u2019ll get to the light."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: Still have the copy? Check the sheet underneath for the imprint of the name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: "You asked who was here with me. Know what I did? I checked that night\u2019s credit sales."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: Left my case at home this time. Check the needle all you like.
     m_Metadata:
       m_Items: []
   references:

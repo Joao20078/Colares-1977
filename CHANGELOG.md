@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.1 — Diálogos e recuperação
+
+Diálogos escritos, lembranças das entrevistas, retomada de checkpoint interrompido e preferência por Direct3D 11 no Windows. [Testes](My%20project/QA/RC11.md).
+
 ## RC1 — Candidata para testes internos
 
 Compilação Windows x64 a partir da Beta 0.9.9, identificação 1.0.0-rc.1, símbolo oficial, sem ferramentas de depuração na interface nem os seis WAV locais de vozes. Nova partida, retomada e saída testadas no executável.

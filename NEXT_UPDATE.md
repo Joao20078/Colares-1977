@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.1 — Diálogos e recuperação
+
+Repetir o atalho físico relatado no trecho exato da campanha, alternando modo exclusivo e sem bordas. Comparar D3D11 e D3D12 em captura, perda de foco e retorno. Revisar a visada da pista 13 e as novas falas com leitores nativos.
+
 ## RC1 — Candidata para testes internos
 
 Perfilar o player isoladamente em 1080p, revisar a interação da evidência 13 e executar a campanha em máquina limpa. Fechar pendências de procedência de assets antes de distribuir.

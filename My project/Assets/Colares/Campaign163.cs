@@ -210,9 +210,28 @@ namespace Colares {
     var file=FileFor(i);
     recovered[i]=damaged[i]=future[i]=false;
     slots[i]=Read(file,i);
-    if(slots[i]!=null||future[i])continue;
-    bool exists=File.Exists(file)||File.Exists(file+".bak")||File.Exists(file+".tmp");
-    slots[i]=Read(file+".bak",i)??Read(file+".tmp",i);
+    if(future[i])continue;
+    string tmp=file+".tmp";
+    var primary=slots[i];
+    var previous=primary??Read(file+".bak",i);
+    if(future[i])continue;
+    // A crash can occur after Flush(true) but before Replace. Only finish a
+    // verified write from the same campaign, never a stale cross-slot overwrite.
+    var next=Read(tmp,i);
+    if(!future[i]&&next!=null&&(previous==null||
+       next.id==previous.id&&string.CompareOrdinal(next.utc,previous.utc)>0)){
+     try{
+      if(File.Exists(file))File.Replace(tmp,file,primary!=null?file+".bak":null);
+      else File.Move(tmp,file);
+      recovered[i]=true;slots[i]=next;continue;
+     }catch(Exception e)when(e is IOException||e is UnauthorizedAccessException){
+      Debug.LogWarning("Colares / recovery "+e.GetType().Name);
+      if(previous==null){slots[i]=next;recovered[i]=true;continue;}
+     }
+    }
+    if(primary!=null)continue;
+    bool exists=File.Exists(file)||File.Exists(file+".bak")||File.Exists(tmp);
+    slots[i]=previous;
     if(slots[i]!=null)recovered[i]=true;
     else if(exists)damaged[i]=true;
     else if(i==0&&!File.Exists(file+".empty")&&(PlayerPrefs.HasKey("Colares.Progress")||PlayerPrefs.HasKey("Colares.Documents150")||PlayerPrefs.HasKey("Colares.Expansion19"))){
@@ -387,6 +406,11 @@ namespace Colares {
     Directory.CreateDirectory(Path.GetDirectoryName(file));
     string tmp=file+".tmp",backup=file+".bak";
     var bytes=Encoding.UTF8.GetBytes(json);
+    // Preserve the only surviving checkpoint if promotion failed on startup.
+    if(recovered[index]&&File.Exists(tmp)&&Read(file,index)==null&&Read(backup,index)==null&&Read(tmp,index)!=null){
+     if(future[index])throw new IOException("Save from a newer version");
+     File.Copy(tmp,backup,true);
+    }
     using(var stream=new FileStream(tmp,FileMode.Create,FileAccess.Write,FileShare.None)){
      stream.Write(bytes,0,bytes.Length);stream.Flush(true);
     }

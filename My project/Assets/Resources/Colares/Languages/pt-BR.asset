@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: Da outra vez, prometi guardar um nome. Saiu na capa.
+    m_Localized: Prometi guardar um nome. No dia seguinte, li na capa.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Ele apontou pra terra. Eu j\xE1 tinha desenhado uma seta pro rio."
+    m_Localized: Bento apontou pra terra. Apaguei a seta que fiz pro rio.
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\u201CSe a m\xFAsica voltar, seu Miguel, repare na palavra.\u201D"
+    m_Localized: "\u201CEscute a letra, seu Miguel. Bem onde ele perde o f\xF4lego.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "A luz j\xE1 tinha sumido. O reflexo continuou vindo."
+    m_Localized: "O c\xE9u j\xE1 estava escuro. Na \xE1gua, o reflexo vinha na minha dire\xE7\xE3o."
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "Em Bel\xE9m, risquei o nome s\xF3 na folha de cima."
+    m_Localized: "Lembrei da rasura em Bel\xE9m. S\xF3 risquei a folha de cima."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\u201CMinha av\xF3 me ensinou esse n\xF3. Quer ver se o senhor solta?\u201D"
+    m_Localized: "\u201CTente soltar, seu Miguel. Vov\xF3 amarrava assim a nossa rede.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: O segundo passo veio da outra margem.
+    m_Localized: "Parei. Do outro lado do igarap\xE9, mais um passo."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Uma p\xE1gina. Faltava escolher por onde come\xE7ar."
+    m_Localized: Abri o caderno. A primeira frase ainda era uma pergunta.
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Deixei uma via na vila. Levei a outra pra Bel\xE9m."
+    m_Localized: "Deixei uma via com eles. Na volta pra Bel\xE9m, reli a minha."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2385,7 +2385,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: A venda estava aberta?
+    m_Localized: "Joana, a senhora j\xE1 ia fechar a venda?"
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2409,7 +2409,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: "O que est\xE1 medindo?"
+    m_Localized: Nilo, se eu sair daqui, ainda vejo o ponto?
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2433,11 +2433,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: Como era a luz?
+    m_Localized: "Bento, a luz lembrava o qu\xEA?"
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: "Havia outras embarca\xE7\xF5es?"
+    m_Localized: "Passou mais algu\xE9m de canoa?"
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2457,7 +2457,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: O que mudou nas noites?
+    m_Localized: Celina, o que a senhora percebeu da janela?
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2481,7 +2481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: Quando perdeu o sinal?
+    m_Localized: "Raimundo, em que parte da m\xFAsica o r\xE1dio calou?"
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2505,7 +2505,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: O que aconteceu na capela?
+    m_Localized: Luzia, a corda do sino estava solta?
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2529,7 +2529,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: "O que havia entre as \xE1rvores?"
+    m_Localized: "Ant\xF4nio, dava pra ver direito no meio da mata?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2553,7 +2553,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: O que a senhora anotou primeiro?
+    m_Localized: Sem citar nomes, Francisca. O que anotou primeiro?
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4558,6 +4558,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: "Partida exclu\xEDda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: Ainda pensando na canoa, seu Miguel? Quem ia nela chegou em casa antes de mim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: "Falei com a vizinha, seu Miguel. Ela tamb\xE9m ouviu de outra pessoa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: Fiz o teste com a pilha velha. Chiou, claro. A mesa nem mexeu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: "Perguntei de novo. Todo mundo ouviu o sino. Ningu\xE9m puxou a corda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: Lembra do Bento? Primeiro me diga onde ele estava. Da luz a gente fala depois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: "Ainda tem a c\xF3pia? Confira se o nome n\xE3o ficou marcado no papel de baixo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: O senhor perguntou quem ficou comigo. Sabe o que eu fiz? Conferi o fiado daquela noite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: "Desta vez deixei a pasta em casa. Pode conferir a agulha \xE0 vontade."
     m_Metadata:
       m_Items: []
   references:

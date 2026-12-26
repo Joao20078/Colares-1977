@@ -331,6 +331,42 @@ namespace Colares.EditorTools {
    }
    yield return 52;Frame("conversa");yield return 5;
    yield return K.E;yield return 38;Frame("escolha");yield return 6;yield return K.Escape;yield return 7;
+   if(Arg("-dialogue11")){
+    Assert(Application.productName=="ControlsQA159"&&Campaign163.Active>=0,"Perfil isolado");
+    int checkedResidents=0;
+    foreach(var person in Object.FindObjectsByType<VillageResident10>()){
+     int id=Objectives1201.ResidentIndex(person.residentName);
+     if(id<0||id>=8||(checkedResidents&(1<<id))!=0)continue;
+     string key="Topics."+id;
+     int before=Campaign163.GetInt(key);
+     Campaign163.SetInt(key,0);
+     talk.SendMessage("Open",person);
+     talk.SendMessage("SelectTopic",1);
+     talk.SendMessage("Close");
+     Assert(Campaign163.GetInt(key)==0,"Resposta interrompida "+id);
+     talk.SendMessage("Open",person);
+     talk.SendMessage("SelectTopic",1);
+     talk.SendMessage("AdvancePage");
+     talk.SendMessage("Close");
+     Assert(Campaign163.GetInt(key)==2,"Resposta lida "+id);
+     talk.SendMessage("Open",person);
+     int callback=Read<int>(talk,"callbackId");
+     if(callback!=id)Debug.LogWarning($"RC11 saudação prioritária {id} {Lex.Show(Read<string[]>(talk,"mainLines")[0])}");
+     if(callback==id){
+      Assert(Read<string[]>(talk,"mainLines")[0]==Lex.Key("Retorno11."+id),"Retorno "+id);
+      for(int lang=0;lang<10;lang++){
+       Lex.Select(lang);
+       Assert(!string.IsNullOrWhiteSpace(Lex.T("Retorno11."+id)),"Idioma "+lang);
+      }
+      Lex.Select(0);
+      checkedResidents|=1<<id;
+     }
+     talk.SendMessage("Close");
+     Campaign163.SetInt(key,before);
+    }
+    Debug.Log($"RC11 retornos verificados {checkedResidents:X2}");
+    Assert(checkedResidents==255,"Oito retornos");
+   }
    var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();sky.enabled=false;
    typeof(AtmosphericWeather26).GetProperty("Daylight").SetValue(sky,.01f);
    Position(new(0,.07f,-74),new(-7,1.65f,-62));

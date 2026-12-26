@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "La otra vez promet\xED guardar un nombre en secreto. Sali\xF3 en portada."
+    m_Localized: "Promet\xED guardar un nombre. Al d\xEDa siguiente lo le\xED en portada."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Se\xF1al\xF3 tierra adentro. Yo ya hab\xEDa dibujado una flecha hacia el r\xEDo."
+    m_Localized: "Bento se\xF1al\xF3 tierra adentro. Borr\xE9 mi flecha hacia el r\xEDo."
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\xABSi vuelve la canci\xF3n, don Miguel, f\xEDjese en la palabra\xBB."
+    m_Localized: "\xABF\xEDjese en la letra, don Miguel. Justo donde le falta el aire\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "La luz se hab\xEDa ido. Su reflexi\xF3n se acercaba."
+    m_Localized: "El cielo ya estaba oscuro. En el agua el reflejo segu\xEDa acerc\xE1ndose."
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "En Bel\xE9m solo tach\xE9 el nombre en la hoja de arriba."
+    m_Localized: "Record\xE9 el tach\xF3n en Bel\xE9m. Solo tach\xE9 la hoja de arriba."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\xABMi abuela me ense\xF1\xF3 ese nudo. A ver si lo desata\xBB."
+    m_Localized: "\xABIntente desatarlo, don Miguel. As\xED ataba la abuela nuestra hamaca\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: El segundo paso vino del banco opuesto.
+    m_Localized: "Me detuve. Un paso m\xE1s al otro lado del arroyo."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Una p\xE1gina. Faltaba elegir por d\xF3nde empezar."
+    m_Localized: "Abr\xED mi cuaderno. La primera frase segu\xEDa siendo una pregunta."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Dej\xE9 una copia en el pueblo. Llev\xE9 la otra a Bel\xE9m."
+    m_Localized: "Les dej\xE9 una copia. De vuelta a Bel\xE9m rele\xED la m\xEDa."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2383,7 +2383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: "\xBFLa tienda estaba abierta?"
+    m_Localized: "Joana, \xBFya iba a cerrar la tienda?"
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2407,7 +2407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: "\xBFQu\xE9 est\xE1s midiendo?"
+    m_Localized: "Nilo, \xBFsi me muevo seguir\xE9 viendo el punto?"
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2431,11 +2431,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: "\xBFC\xF3mo era la luz?"
+    m_Localized: "Bento, \xBFa qu\xE9 le recordaba la luz?"
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: "\xBFHab\xEDa otros barcos?"
+    m_Localized: "\xBFPas\xF3 alguien m\xE1s en canoa?"
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2455,7 +2455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: "\xBFC\xF3mo han cambiado las noches?"
+    m_Localized: "Celina, \xBFqu\xE9 not\xF3 junto a la ventana?"
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2479,7 +2479,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: "\xBFCu\xE1ndo perdiste la se\xF1al?"
+    m_Localized: "Raimundo, \xBFen qu\xE9 parte de la canci\xF3n se cort\xF3 la radio?"
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2503,7 +2503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: "\xBFQu\xE9 pas\xF3 en la capilla?"
+    m_Localized: "Luzia, \xBFestaba suelta la cuerda de la campana?"
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2527,7 +2527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: "\xBFQu\xE9 hab\xEDa entre los \xE1rboles?"
+    m_Localized: "Ant\xF4nio, \xBFse ve\xEDa bien entre los \xE1rboles?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2551,7 +2551,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: "\xBFQu\xE9 anot\xF3 primero?"
+    m_Localized: "Sin nombres, Francisca. \xBFQu\xE9 anot\xF3 primero?"
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4556,6 +4556,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: Partida eliminada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: "\xBFSigue pensando en la canoa, don Miguel? Quien iba en ella lleg\xF3 a casa antes que yo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: "Habl\xE9 con la vecina, don Miguel. A ella tambi\xE9n se lo contaron."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: "Prob\xE9 la pila vieja. Hubo ruido, claro. La mesa ni se movi\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: "Volv\xED a preguntar. Todos oyeron la campana. Nadie tir\xF3 de la cuerda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: "\xBFRecuerda a Bento? D\xEDgame primero d\xF3nde estaba. Luego hablamos de la luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: "\xBFA\xFAn tiene la copia? Mire si el nombre qued\xF3 marcado en la hoja de abajo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: "Me pregunt\xF3 qui\xE9n estaba conmigo. \xBFSabe qu\xE9 hice? Revis\xE9 lo fiado esa noche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: "Esta vez dej\xE9 el malet\xEDn en casa. Mire la aguja cuanto quiera."
     m_Metadata:
       m_Items: []
   references:

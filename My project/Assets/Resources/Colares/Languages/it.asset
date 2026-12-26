@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "L\u2019altra volta promisi di tacere un nome. Fin\xEC in prima pagina."
+    m_Localized: "Promisi di tacere un nome. L\u2019indomani lo lessi in prima pagina."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Indic\xF2 l\u2019entroterra. Avevo gi\xE0 tracciato una freccia verso il fiume."
+    m_Localized: "Bento indic\xF2 l\u2019entroterra. Cancellai la freccia verso il fiume."
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\xABSe riprende la canzone, Miguel, faccia caso alla parola.\xBB"
+    m_Localized: "\xABAscolti le parole, Miguel. Proprio dove gli manca il fiato.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: La luce era sparita. La sua riflessione continuava ad avvicinarsi.
+    m_Localized: "Il cielo era di nuovo buio. Sull\u2019acqua il riflesso mi veniva incontro."
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "A Bel\xE9m avevo cancellato il nome solo sul primo foglio."
+    m_Localized: "Ripensai alla cancellatura a Bel\xE9m. Solo sul primo foglio."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\xABQuesto nodo me l\u2019ha insegnato mia nonna. Provi a scioglierlo.\xBB"
+    m_Localized: "\xABProvi a scioglierlo, Miguel. La nonna legava cos\xEC la nostra amaca.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Il secondo passo \xE8 venuto dalla banca opposta."
+    m_Localized: Mi fermai. Un altro passo oltre il torrente.
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: Una pagina. Dovevo ancora decidere da dove cominciare.
+    m_Localized: Aprii il taccuino. La prima frase era ancora una domanda.
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Lasciai una copia in paese. Portai l\u2019altra a Bel\xE9m."
+    m_Localized: "Lasciai loro una copia. Tornando a Bel\xE9m rilessi la mia."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2385,7 +2385,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: Il negozio era aperto?
+    m_Localized: Joana, stava per chiudere bottega?
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2409,7 +2409,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: Cosa stai misurando?
+    m_Localized: "Nilo, se mi sposto vedr\xF2 ancora il punto?"
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2433,11 +2433,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: Com'era la luce?
+    m_Localized: Bento, cosa le ricordava la luce?
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: C'erano altre barche?
+    m_Localized: "\xC8 passato qualcun altro in canoa?"
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2457,7 +2457,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: Come sono cambiate le notti?
+    m_Localized: Celina, cosa ha notato alla finestra?
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2481,7 +2481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: Quando hai perso il segnale?
+    m_Localized: "Raimundo, a che punto della canzone \xE8 mancato il segnale?"
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2505,7 +2505,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: Cos'e' successo alla cappella?
+    m_Localized: Luzia, la corda della campana era sciolta?
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2529,7 +2529,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: Cosa c'era tra gli alberi?
+    m_Localized: "Ant\xF4nio, si vedeva bene fra gli alberi?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2553,7 +2553,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: Cosa ha annotato per prima cosa?
+    m_Localized: "Niente nomi, Francisca. Cos\u2019ha annotato per prima cosa?"
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4558,6 +4558,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: Salvataggio eliminato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: "Pensa ancora alla canoa, Miguel? Chi era a bordo \xE8 tornato a casa prima di me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: "Ho parlato con la vicina, Miguel. Anche a lei l\u2019ha detto qualcun altro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: "Ho provato la pila vecchia. Fruscio, certo. Il tavolo non si \xE8 mosso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: Ho chiesto di nuovo. Tutti hanno sentito la campana. Nessuno ha tirato la corda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: "Ricorda Bento? Mi dica prima dov\u2019era. Della luce parliamo dopo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: "Ha ancora la copia? Controlli se il nome \xE8 rimasto impresso sul foglio sotto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: "Mi ha chiesto chi c\u2019era con me. Sa che ho fatto? Ho controllato i conti in sospeso di quella sera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: "Stavolta ho lasciato la cartella a casa. Controlli pure l\u2019ago."
     m_Metadata:
       m_Items: []
   references:

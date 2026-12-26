@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.1 — Diálogos e recuperação
+
+RC1.1 em validação no Editor, sem novo executável. [Relatório e evidências](My%20project/QA/RC11.md).
+
 ## RC1 — Candidata para testes internos
 
 A primeira candidata Windows x64 está em `My project/Builds/Colares_1977_RC1`. [Relatório](My%20project/QA/RC1.md) · [Capturas do player](My%20project/QA/RC1.html). Uso interno até fechar os riscos de desempenho e distribuição.

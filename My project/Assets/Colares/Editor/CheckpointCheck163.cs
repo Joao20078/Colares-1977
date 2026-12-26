@@ -402,6 +402,8 @@ namespace Colares.EditorTools {
     yield return K.DownArrow;yield return K.Enter;yield return 14;
     Frame("recovery");yield return 5;
     Set("selection",2);yield return K.Enter;yield return 58;
+    Debug.Log($"RC11 menu slot={Campaign163.Active} film={film.Playing} recovered={Campaign163.Recovered(2)} pending={Campaign163.Pending}");
+    for(int wait=0;wait<180&&Campaign163.Recovered(2)&&Campaign163.Pending;wait++)yield return 1;
     Assert(Campaign163.Active==2&&!film.Playing&&!Campaign163.Recovered(2),"Recuperação no menu");
     Frame("restored");yield return 5;
     for(int i=0;i<=8;i++){
@@ -447,6 +449,22 @@ namespace Colares.EditorTools {
     Campaign163.Scan();
     Assert(Campaign163.Recovered(0)&&Campaign163.Slot(0).completed,"Substituição de conteúdo");
     Assert(Campaign163.Damaged(1)&&Campaign163.Slot(1)==null&&Campaign163.Protected(2),"Bloquear dados ilegíveis e versões futuras");
+    Campaign163.TestRoot=Path.Combine(session,"interrupt-"+Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(Campaign163.Root);
+    File.Copy(proof(3),file(0));File.Copy(proof(4),file(0)+".tmp");
+    Campaign163.Scan();
+    Assert(Campaign163.Recovered(0)&&File.ReadAllText(file(0))==File.ReadAllText(proof(4))&&
+     File.ReadAllText(file(0)+".bak")==File.ReadAllText(proof(3)),"Promover gravação interrompida");
+    File.WriteAllText(file(0)+".tmp","{");
+    Campaign163.Scan();
+    Assert(Campaign163.Slot(0).nextFilm==5&&!Campaign163.Recovered(0),"Ignorar escrita parcial");
+    File.Copy(proof(1),file(0)+".tmp",true);
+    Campaign163.Scan();
+    Assert(Campaign163.Slot(0).nextFilm==5,"Não regredir");
+    File.WriteAllText(file(0),"{");
+    Campaign163.Scan();
+    Assert(Campaign163.Recovered(0)&&Campaign163.Slot(0).nextFilm==4,"Recuperar cópia");
+    Debug.Log("RC11 recuperação após interrupção OK");
     Debug.Log("RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK");
    }
   }

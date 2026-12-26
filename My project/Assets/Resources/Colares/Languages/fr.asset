@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "La derni\xE8re fois, j\u2019ai promis de taire un nom. Il a fait la une."
+    m_Localized: "J\u2019avais promis de taire un nom. Le lendemain, il \xE9tait \xE0 la une."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,11 +351,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Il a montr\xE9 l\u2019int\xE9rieur des terres. J\u2019avais d\xE9j\xE0 trac\xE9 une fl\xE8che vers le fleuve."
+    m_Localized: "Bento a montr\xE9 les terres. J\u2019ai effac\xE9 ma fl\xE8che vers le fleuve."
     m_Metadata:
       m_Items: []
   - m_Id: 85
-    m_Localized: "\xAB Si la chanson reprend, Miguel, \xE9coutez bien le mot. \xBB"
+    m_Localized: "\xAB \xC9coutez les paroles, Miguel. L\xE0 o\xF9 il manque de souffle. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 86
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "La lumi\xE8re a disparu. Sa r\xE9flexion s'approchait."
+    m_Localized: "Le ciel \xE9tait redevenu sombre. Sur l\u2019eau, le reflet avan\xE7ait vers moi."
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -383,11 +383,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 92
-    m_Localized: "\xC0 Bel\xE9m, j\u2019avais ray\xE9 le nom sur la premi\xE8re feuille seulement."
+    m_Localized: "J\u2019ai repens\xE9 \xE0 ma rature \xE0 Bel\xE9m. Sur la premi\xE8re feuille seulement."
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\xAB Ma grand-m\xE8re m\u2019a appris ce n\u0153ud. Essayez de le d\xE9faire. \xBB"
+    m_Localized: "\xAB Essayez de le d\xE9faire, Miguel. Mamie attachait notre hamac comme \xE7a. \xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Le deuxi\xE8me pas venait de la banque oppos\xE9e."
+    m_Localized: "Je me suis arr\xEAt\xE9. Un pas de plus de l\u2019autre c\xF4t\xE9 du ruisseau."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -415,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Une page. Restait \xE0 choisir par o\xF9 commencer."
+    m_Localized: "J\u2019ai ouvert mon carnet. La premi\xE8re phrase \xE9tait toujours une question."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "J\u2019ai laiss\xE9 un exemplaire au village. J\u2019ai emport\xE9 l\u2019autre \xE0 Bel\xE9m."
+    m_Localized: "Je leur ai laiss\xE9 un exemplaire. En rentrant \xE0 Bel\xE9m, j\u2019ai relu le mien."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -2383,7 +2383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 592
-    m_Localized: "La boutique \xE9tait ouverte ?"
+    m_Localized: Joana, vous alliez fermer boutique ?
     m_Metadata:
       m_Items: []
   - m_Id: 593
@@ -2407,7 +2407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 598
-    m_Localized: Qu'est-ce que tu mesures ?
+    m_Localized: Nilo, si je bouge, je verrai encore le point ?
     m_Metadata:
       m_Items: []
   - m_Id: 599
@@ -2431,11 +2431,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 604
-    m_Localized: "Comment \xE9tait la lumi\xE8re ?"
+    m_Localized: "Bento, \xE0 quoi vous faisait penser la lumi\xE8re ?"
     m_Metadata:
       m_Items: []
   - m_Id: 605
-    m_Localized: Il y avait d'autres bateaux ?
+    m_Localized: "Quelqu\u2019un d\u2019autre est pass\xE9 en pirogue ?"
     m_Metadata:
       m_Items: []
   - m_Id: 606
@@ -2455,7 +2455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610
-    m_Localized: "Comment les nuits ont-elles chang\xE9 ?"
+    m_Localized: "Celina, qu\u2019avez-vous remarqu\xE9 pr\xE8s de la fen\xEAtre ?"
     m_Metadata:
       m_Items: []
   - m_Id: 611
@@ -2479,7 +2479,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 616
-    m_Localized: Quand avez-vous perdu le signal ?
+    m_Localized: "Raimundo, \xE0 quel moment de la chanson le son s\u2019est coup\xE9 ?"
     m_Metadata:
       m_Items: []
   - m_Id: 617
@@ -2503,7 +2503,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 622
-    m_Localized: "Que s'est-il pass\xE9 \xE0 la chapelle ?"
+    m_Localized: "Luzia, la corde de la cloche \xE9tait d\xE9tach\xE9e ?"
     m_Metadata:
       m_Items: []
   - m_Id: 623
@@ -2527,7 +2527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 628
-    m_Localized: Qu'y avait-il entre les arbres ?
+    m_Localized: "Ant\xF4nio, vous y voyiez clair entre les arbres ?"
     m_Metadata:
       m_Items: []
   - m_Id: 629
@@ -2551,7 +2551,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 634
-    m_Localized: "Qu\u2019avez-vous not\xE9 en premier ?"
+    m_Localized: "Sans donner de noms, Francisca. Qu\u2019avez-vous not\xE9 en premier ?"
     m_Metadata:
       m_Items: []
   - m_Id: 635
@@ -4556,6 +4556,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1135
     m_Localized: "Partie supprim\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1136
+    m_Localized: "Vous pensez encore \xE0 la pirogue, Miguel ? Celui qui la menait est rentr\xE9 avant moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1137
+    m_Localized: "J\u2019ai parl\xE9 \xE0 ma voisine, Miguel. Elle aussi le tient de quelqu\u2019un d\u2019autre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1138
+    m_Localized: "J\u2019ai essay\xE9 la vieille pile. Des parasites, oui. La table n\u2019a pas boug\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1139
+    m_Localized: "J\u2019ai redemand\xE9. Tout le monde a entendu la cloche. Personne n\u2019a tir\xE9 la corde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1140
+    m_Localized: "Vous vous souvenez de Bento ? Dites-moi o\xF9 il \xE9tait. La lumi\xE8re, on verra apr\xE8s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1141
+    m_Localized: "Vous avez encore la copie ? V\xE9rifiez si le nom a laiss\xE9 une trace sur la feuille du dessous."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1142
+    m_Localized: "Vous m\u2019avez demand\xE9 qui \xE9tait l\xE0. Vous savez ce que j\u2019ai fait ? J\u2019ai v\xE9rifi\xE9 les ardoises de ce soir-l\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1143
+    m_Localized: "Cette fois, j\u2019ai laiss\xE9 ma serviette \xE0 la maison. Regardez l\u2019aiguille tant que vous voudrez."
     m_Metadata:
       m_Items: []
   references:
