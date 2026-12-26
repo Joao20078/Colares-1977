@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.8 — Cinematic, Audio & Final Quality Overhaul
+
+Código local 2eb7d9f sobre a RC1.7. Oito capítulos e epílogo concluídos no roteiro assistido de 16 evidências. Reabertura em outro processo e recuperação de uma cópia da RC1.7 testadas em slots de QA. Nenhuma build gerada. [Relatório técnico](My%20project/QA/RC18.md).
+
 ## RC1.7 — Choices, Consequences & Story Depth
 
 RC1.7 sobre a RC1.6. Dois percursos automatizados passaram pelos oito capítulos e pelo epílogo no Editor, com releitura dos checkpoints. O teste incluiu uma edição antiga. Sem build. [Percursos e limitações](My%20project/QA/RC17.md) · [Registros](My%20project/QA/RC17-testes.txt).

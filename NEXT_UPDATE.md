@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.8 — Cinematic, Audio & Final Quality Overhaul
+
+Preparar a RC2. Verificar captura externa e perda de foco nas APIs e modos de janela disponíveis, repetir o diagnóstico de alocações temporárias e medir uma sessão contínua nos trechos do cais e da rua. Revisar a mixagem em fones, a leitura em ultrawide e a travessia com espera manual. [Registros](My%20project/QA/RC18-testes.txt).
+
 ## RC1.7 — Choices, Consequences & Story Depth
 
 Fazer um playtest sem atalhos com acordos em ordem diferente. Observar se o jogador descobre a segunda decisão na prova do jornal e entende a diferença entre uma confidência e uma frase autorizada. Revisar a tradução e as quebras de linha com escala ampliada. [Referência da RC1.7](My%20project/QA/RC17.html).

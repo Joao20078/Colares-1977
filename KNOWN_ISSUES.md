@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.8 — Cinematic, Audio & Final Quality Overhaul
+
+O encerramento durante captura externa em Direct3D 12 continua sem reprodução. Houve um aviso de JobTempAlloc na tentativa interrompida com mudança de tamanho da janela. O p95 excedeu 16,67 ms no cais e na rua. Na porta, o pior quadro coincidiu com a coleta de lixo. A redução de alocações no checkpoint não basta para declarar o engasgo resolvido. [Amostras](My%20project/QA/RC18-portas.csv).
+
 ## RC1.7 — Choices, Consequences & Story Depth
 
 O teste de campanha da RC1.7 usou movimentação assistida e relógio de teste. Faltam percurso manual contínuo, revisão linguística e avaliação do texto ampliado em resoluções menores. A seleção da informação autorizada foi verificada isoladamente em 5.103 combinações. [Escopo](My%20project/QA/RC17.md).

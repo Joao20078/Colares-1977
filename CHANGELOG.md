@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.8 — Cinematic, Audio & Final Quality Overhaul
+
+Legendas com tempo por fala, pausa opcional em cada trecho e controle de tamanho nos dez idiomas. Ajustes de enquadramento, gestos, sons dos passos, interiores e música. Duas novas peças de mesa, luz nas folhas e redução de alocações nos checkpoints. [Galeria em Play Mode](My%20project/QA/RC18.html).
+
 ## RC1.7 — Choices, Consequences & Story Depth
 
 Miguel combina o que pode publicar com seis moradores. Abertura, interpretação das pistas e sigilo mudam o jornal, as reações e a folha de carbono no epílogo. A atualização inclui 51 novas chaves em dez idiomas. [Galeria](My%20project/QA/RC17.html).
