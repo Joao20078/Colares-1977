@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC2 — Paranormal Edition
+
+A RC2 está disponível para testes internos. Antes de decidir sobre distribuição, repetir captura externa, concluir um percurso no player, confirmar desempenho contínuo, revisar idiomas e direitos dos recursos. [Acompanhar a validação](My%20project/QA/RC2.md).
+
 ## RC1 — Candidata para testes internos
 
 A RC1 entrou em teste interno. Próxima decisão após validação de desempenho do executável, compatibilidade e procedência dos recursos.

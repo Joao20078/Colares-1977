@@ -158,9 +158,17 @@ namespace Colares {
       break;
      case 47:
       if(i==1)continue; // no answering step until the walker is already gone
-      if(i==2){p=from-forward*4;cue=Cue.AnsweringSteps;}
+      if(i==2){
+       // A step falls just beyond the opposite shoulder. Stay behind a moving listener.
+       p=eye.transform.position-eye.transform.forward*2.9f-eye.transform.right*(handedness*1.4f);
+       cue=Cue.AnsweringSteps;
+      }
       break;
-     case 48:cue=i==1?Cue.Paddle:Cue.Undertow;break;
+     case 48:
+      // Oar and wake cross in opposite directions, then the river falls quiet.
+      if(i==2)continue;
+      p=center+right*handedness*(i==0?4:-4);
+      cue=i==1?Cue.Paddle:Cue.Undertow;break;
      case 49:p.y-=.5f;cue=i==1?Cue.Drip:Cue.Costado;break;
      case 50:cue=i==1?Cue.Pot:i==2?Cue.Shutters:Cue.Veneziana;break;
      case 51:
@@ -202,6 +210,11 @@ namespace Colares {
      point=knot+Vector3.forward*.66f;
      power=tide*4.5f;light=amber;
      if(show&&elapsed>timing.y&&InSight(knot))witnessed=true;
+     // As the figure clears the porch, leave its shadow sliding the other way.
+     float late=Phase(u,.53f,.83f);
+     float echo=late*(1-Phase(u,.84f,.98f));
+     var shade=center+Vector3.right*handedness*(2.1f*late-1.05f);
+     Shader.SetGlobalVector("_ColaresShadow",new Vector4(shade.x,0,shade.z,echo*soften*.8f));
      break;
     }
     case 47:{ // An unmoving outline, then the backlight walks through it.
@@ -219,6 +232,7 @@ namespace Colares {
      break;
     }
     case 48:{ // Two glints in the sky, three courses of light in the river.
+     hush=Phase(u,.29f,.62f)*(1-Phase(u,.88f,1));
      float travel=Phase(u,.19f,.78f);
      var at=center+side*(4-8*travel);
      float split=Phase(u,.27f,.59f);

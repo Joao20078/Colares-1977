@@ -287,6 +287,21 @@ namespace Colares.EditorTools
         public static void BuildBeta091() =>
             BuildTestPlayer("Beta-0.9.1-RC178-r2", "Beta-0.9.1-RC178-r2", "0.9.1");
 
+        public static void BuildRC2()
+        {
+            var apis = PlayerSettings.GetGraphicsAPIs(BuildTarget.StandaloneWindows64);
+            if (PlayerSettings.GetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64) ||
+                apis.Length == 0 || apis[0] != UnityEngine.Rendering.GraphicsDeviceType.Direct3D11)
+                throw new InvalidDataException("Confira a API padrão desta candidata.");
+            if (Directory.Exists("Assets/Resources/Colares/Voices") ||
+                Resources.LoadAll<Mesh>("Colares/Pouso18").Length != 2 ||
+                Resources.LoadAll<Mesh>("Colares/Ribeira185").Length != 6 ||
+                !Resources.Load<Texture2D>("Colares/SombraGames") ||
+                !PlayerSettings.GetIconsForTargetGroup(BuildTargetGroup.Unknown).Any(icon => icon && icon.name == "SombraIcon166"))
+                throw new InvalidDataException("Confira vozes, malhas, marca e ícone antes da RC2.");
+            BuildTestPlayer("Colares_1977_RC2_Paranormal_Edition", "RC2", "1.0.0-rc.2");
+        }
+
         public static void BuildRC1()
         {
             if (Directory.Exists("Assets/Resources/Colares/Voices") ||
@@ -301,7 +316,7 @@ namespace Colares.EditorTools
         {
             string root = Path.Combine("Builds", folder);
             string output = Path.Combine(root, $"Colares1977-{label}-Win64", "Colares1977.exe");
-            bool candidate = label == "RC1";
+            bool candidate = label == "RC1" || label == "RC2";
             if (candidate)
             {
                 root = Path.GetFullPath(Application.productName == "ControlsQA159" ? "../../../Builds" : "Builds");
@@ -339,6 +354,7 @@ namespace Colares.EditorTools
             string version = PlayerSettings.bundleVersion;
             var platform = UnityEditor.Build.NamedBuildTarget.Standalone;
             string id = PlayerSettings.GetApplicationIdentifier(platform);
+            var graphics = PlayerSettings.GetGraphicsAPIs(target);
             bool development = EditorUserBuildSettings.development, debugging = EditorUserBuildSettings.allowDebugging;
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             try
@@ -351,6 +367,10 @@ namespace Colares.EditorTools
                     PlayerSettings.SetApplicationIdentifier(platform, "com.sombragames.colares1977");
                 }
                 PlayerSettings.bundleVersion = versionName;
+                // The RC1 incident was a D3D12 swap-chain presentation failure.
+                // Keep this candidate on the tested API without changing the project defaults.
+                if (label == "RC2")
+                    PlayerSettings.SetGraphicsAPIs(target, new[] { UnityEngine.Rendering.GraphicsDeviceType.Direct3D11 });
                 Debug.Log($"{label} {scenes[0]} {Application.unityVersion} {target} backend={PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)}");
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                     scenes = scenes, locationPathName = output, target = target, options = BuildOptions.CleanBuildCache
@@ -358,12 +378,13 @@ namespace Colares.EditorTools
                 var result = report.summary;
                 string summary = $"{label} {result.result} {result.platform} {result.options} errors={result.totalErrors} warnings={result.totalWarnings} bytes={result.totalSize} elapsed={result.totalTime}";
                 Debug.Log(summary);
-                File.WriteAllText(Path.Combine(root, candidate ? "RC1-BuildReport.txt" : "BuildReport.txt"),summary + Environment.NewLine);
+                File.WriteAllText(Path.Combine(root, candidate ? label + "-BuildReport.txt" : "BuildReport.txt"),summary + Environment.NewLine);
                 if (result.result != BuildResult.Succeeded || result.totalErrors != 0 || !File.Exists(output))
                     throw new InvalidOperationException(summary);
             }
             finally
             {
+                if (label == "RC2") PlayerSettings.SetGraphicsAPIs(target, graphics);
                 PlayerSettings.companyName = company;
                 PlayerSettings.productName = product;
                 PlayerSettings.bundleVersion = version;

@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: Prometi guardar um nome. No dia seguinte, li na capa.
+    m_Localized: Uma vez prometi sigilo. No dia seguinte, o nome dela saiu na capa.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: A corda parou. A madeira ainda batia no mesmo compasso.
+    m_Localized: "A corda j\xE1 estava parada. As batidas agora vinham de tr\xE1s da capela."
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Parei. Do outro lado do igarap\xE9, mais um passo."
+    m_Localized: "Paramos os dois. Um passo na outra margem. Depois, um bem atr\xE1s de mim."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: Naquela vez, o jornal imprimiu a via de baixo.
+    m_Localized: "Virei a folha. At\xE9 a for\xE7a que eu fazia no l\xE1pis dava pra ver."
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: Abri o caderno. A primeira frase ainda era uma pergunta.
+    m_Localized: "Onde eu tinha escrito \u201Ca vila viu\u201D, risquei \u201Ca vila\u201D. Cada um viu uma coisa."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sou Miguel Almeida. Em Bel\xE9m, prometi proteger uma fonte e falhei. Em Colares, quero ouvir antes de escrever."
+    m_Localized: "Sou Miguel Almeida. O jornal de Bel\xE9m quer uma manchete. Vim a Colares ouvir quem passou a noite em claro."
     m_Metadata:
       m_Items: []
   - m_Id: 105

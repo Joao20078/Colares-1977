@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "J\u2019avais promis de taire un nom. Le lendemain, il \xE9tait \xE0 la une."
+    m_Localized: "Un jour, j\u2019ai promis de taire son nom. Le lendemain, il \xE9tait \xE0 la une."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: "La corde s\u2019est immobilis\xE9e. Le bois battait toujours au m\xEAme rythme."
+    m_Localized: "La corde ne bougeait plus. Les coups venaient maintenant de derri\xE8re la chapelle."
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Je me suis arr\xEAt\xE9. Un pas de plus de l\u2019autre c\xF4t\xE9 du ruisseau."
+    m_Localized: "On s\u2019est arr\xEAt\xE9s tous les deux. Un pas sur l\u2019autre rive. Puis un autre, juste derri\xE8re moi."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "Ce jour-l\xE0, le journal a imprim\xE9 le double du dessous."
+    m_Localized: "J\u2019ai retourn\xE9 la feuille. On voyait m\xEAme \xE0 quel point j\u2019avais appuy\xE9 sur le crayon."
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "J\u2019ai ouvert mon carnet. La premi\xE8re phrase \xE9tait toujours une question."
+    m_Localized: "J\u2019avais \xE9crit \xAB le village a vu \xBB. J\u2019ai ray\xE9 \xAB le village \xBB. Chacun avait vu autre chose."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Je suis Miguel Almeida. \xC0 Bel\xE9m j\u2019ai mal prot\xE9g\xE9 une source. \xC0 Colares j\u2019\xE9couterai avant d\u2019\xE9crire."
+    m_Localized: "Je suis Miguel Almeida. Le journal de Bel\xE9m veut un titre. \xC0 Colares, je veux \xE9couter ceux qui ont pass\xE9 une nuit blanche."
     m_Metadata:
       m_Items: []
   - m_Id: 105

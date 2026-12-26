@@ -576,6 +576,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  withdraw=Mathf.MoveTowards(withdraw,signal?1:AnomalyDirector.Hush,dt*(signal?3.8f:.68f));
  float quiet=1-.92f*withdraw;float inside=Mathf.Lerp(1,.36f,shade);float pause=Time.timeScale<=0 ? .8f : 1f;quiet*=pause;
  if(StoryEvents1211.Passage>=0)quiet*=Mathf.Lerp(1,.035f,StoryEvents1211.Stillness);
+  if(cinema&&cinema.Playing)quiet*=Mathf.Lerp(1,.28f,cinema.ListeningGap);
   quiet*=Mathf.Lerp(1,.72f,AnomalyDirector.Noise);
   if(AnomalyDirector.Current==35)quiet*=1-Mathf.SmoothStep(0,.94f,AnomalyDirector.Hush);
  // Let the riverside follow the listener along the shore, not across the channel.

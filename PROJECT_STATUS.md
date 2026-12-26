@@ -1,5 +1,9 @@
 # Estado
 
+## RC2 — Paranormal Edition
+
+RC2 interna em `My project/Builds/Colares_1977_RC2_Paranormal_Edition/Colares1977.exe`, versão `1.0.0-rc.2`. Oito capítulos e epílogo concluídos em Play Mode assistido, incluindo as seis histórias opcionais. A versão Windows abriu no menu com áudio. Print Screen e campanha no player pendentes. [Relatório](My%20project/QA/RC2.md).
+
 ## RC1.8 — Cinematic, Audio & Final Quality Overhaul
 
 Código local 2eb7d9f sobre a RC1.7. Oito capítulos e epílogo concluídos no roteiro assistido de 16 evidências. Reabertura em outro processo e recuperação de uma cópia da RC1.7 testadas em slots de QA. Nenhuma build gerada. [Relatório técnico](My%20project/QA/RC18.md).

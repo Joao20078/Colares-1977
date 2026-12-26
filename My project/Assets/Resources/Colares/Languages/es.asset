@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Promet\xED guardar un nombre. Al d\xEDa siguiente lo le\xED en portada."
+    m_Localized: "Una vez promet\xED guardar el secreto. Al d\xEDa siguiente, su nombre sali\xF3 en portada."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: "La cuerda se detuvo. La madera segu\xEDa golpeando al mismo ritmo."
+    m_Localized: "La cuerda ya no se mov\xEDa. Ahora los golpes ven\xEDan de detr\xE1s de la capilla."
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: "Me detuve. Un paso m\xE1s al otro lado del arroyo."
+    m_Localized: "Los dos paramos. Un paso en la otra orilla. Luego otro justo detr\xE1s de m\xED."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "Aquella vez el peri\xF3dico imprimi\xF3 la copia de abajo."
+    m_Localized: "Le di la vuelta a la hoja. Se notaba hasta la fuerza que hab\xEDa hecho con el l\xE1piz."
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: "Abr\xED mi cuaderno. La primera frase segu\xEDa siendo una pregunta."
+    m_Localized: "Hab\xEDa escrito \xABel pueblo vio\xBB. Tach\xE9 \xABel pueblo\xBB. Cada cual vio algo distinto."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Soy Miguel Almeida. En Bel\xE9m le fall\xE9 a una fuente. En Colares escuchar\xE9 antes de escribir."
+    m_Localized: "Soy Miguel Almeida. El diario de Bel\xE9m quiere un titular. Vine a Colares a escuchar a quienes pasaron la noche en vela."
     m_Metadata:
       m_Items: []
   - m_Id: 105

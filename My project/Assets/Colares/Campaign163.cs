@@ -360,13 +360,7 @@ namespace Colares {
    return !d.exploration&&!d.completed&&d.nextFilm>=1&&d.nextFilm<=8&&
      d.nextFilm<=count/2&&d.chapter==d.nextFilm;
   }
-  static Record Read(string path,int index){
-   if(!File.Exists(path))return null;
-   try{
-    if(new FileInfo(path).Length>8*1024*1024)throw new InvalidDataException();
-    var json=File.ReadAllText(path,Encoding.UTF8);
-    var d=JsonUtility.FromJson<Record>(json);
-    if(d!=null&&d.version>Version){future[index]=true;return null;}
+  static void Validate(Record d,int index){
     if(d==null||d.version!=Version||d.slot!=index+1||!Guid.TryParseExact(d.id,"N",out _)||
        d.evidence==null||d.documents==null||d.journal==null||d.photos==null||d.objects==null||d.inventory==null||
        !float.IsFinite(d.position.sqrMagnitude)||!float.IsFinite(d.yaw)||!float.IsFinite(d.pitch)||!float.IsFinite(d.clock)||
@@ -374,8 +368,35 @@ namespace Colares {
        !DateTime.TryParse(d.utc,out _)||d.photos.Any(n=>!SafeName(n))||d.journal.Any(e=>e==null||string.IsNullOrEmpty(e.key))||
        d.evidence.Distinct().Count()!=d.evidence.Length||d.evidence.Except(Evidence).Any()||
        d.documents.Except(Groups.SelectMany(g=>g.ids)).Any()||d.objects.Any(o=>o==null||string.IsNullOrEmpty(o.id))||
-       !ValidChapter(d)||
-       !Intact(json,d.checksum))throw new InvalidDataException();
+       !ValidChapter(d))throw new InvalidDataException();
+  }
+  // Single writer. Only cache the last promoted buffer, never a live Record.
+  // A changed primary must still pass the legacy version and checksum reader.
+  static byte[] lastPublished;
+  static string lastFile;
+  static bool MatchesFile(string path,byte[] expected){
+   using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read,4096);
+   if(stream.Length!=expected.Length)return false;
+   var scratch=System.Buffers.ArrayPool<byte>.Shared.Rent(8192);
+   try{
+    int pos=0;
+    while(pos<expected.Length){
+     int n=stream.Read(scratch,0,Math.Min(scratch.Length,expected.Length-pos));
+     if(n<=0||!new ReadOnlySpan<byte>(scratch,0,n).SequenceEqual(new ReadOnlySpan<byte>(expected,pos,n)))return false;
+     pos+=n;
+    }
+    return true;
+   }finally{System.Buffers.ArrayPool<byte>.Shared.Return(scratch,true);}
+  }
+  static Record Read(string path,int index){
+   if(!File.Exists(path))return null;
+   try{
+    if(new FileInfo(path).Length>8*1024*1024)throw new InvalidDataException();
+    var json=File.ReadAllText(path,Encoding.UTF8);
+    var d=JsonUtility.FromJson<Record>(json);
+    if(d!=null&&d.version>Version){future[index]=true;return null;}
+    Validate(d,index);
+    if(!Intact(json,d.checksum))throw new InvalidDataException();
     return d;
    }catch(Exception e){Debug.LogWarning($"Colares {Path.GetFileName(path)} / {e.GetType().Name}");return null;}
   }
@@ -421,12 +442,14 @@ namespace Colares {
   }
   // Only detached serializable data and resolved paths cross the thread boundary.
   static Record Commit(int index,string file,Record data){
+    Validate(data,index);
     data.checksum=Placeholder;
     // Keep the exact-byte checksum and reader for both legacy indented and compact files.
     string json=JsonUtility.ToJson(data);
     int start=json.IndexOf(Placeholder,StringComparison.Ordinal);
     if(start<0)throw new InvalidDataException();
     var bytes=Encoding.UTF8.GetBytes(json);
+    if(bytes.Length>8*1024*1024)throw new InvalidDataException();
     data.checksum=Digest(bytes);
     if(data.checksum.Length!=Placeholder.Length)throw new InvalidDataException();
     Encoding.ASCII.GetBytes(data.checksum,0,data.checksum.Length,bytes,Encoding.UTF8.GetByteCount(json,0,start));
@@ -440,13 +463,17 @@ namespace Colares {
     using(var stream=new FileStream(tmp,FileMode.Create,FileAccess.Write,FileShare.None)){
      stream.Write(bytes,0,bytes.Length);stream.Flush(true);
     }
-    if(Read(tmp,index)==null)throw new InvalidDataException();
+    // Validate the complete flushed payload against the signed bytes, including
+    // any multibyte text. Avoid allocating two extra deserialized object graphs.
+    if(!MatchesFile(tmp,bytes))throw new InvalidDataException();
     // Never rotate a corrupt primary over a known-good backup.
     if(File.Exists(file)){
-     bool healthy=Read(file,index)!=null;
+     bool healthy=lastFile==file&&lastPublished!=null&&MatchesFile(file,lastPublished);
+     if(!healthy)healthy=Read(file,index)!=null;
      if(future[index])throw new IOException("Save from a newer version");
      File.Replace(tmp,file,healthy?backup:null);
     }else File.Move(tmp,file);
+    lastFile=file;lastPublished=bytes.Length<=512*1024?bytes:null;
     if(!File.Exists(backup))File.Copy(file,backup);
     return data;
   }

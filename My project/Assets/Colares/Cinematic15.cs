@@ -319,9 +319,19 @@ public sealed class Cinematic15 : MonoBehaviour {
    float t=localTime;
    if(ReadingBack||beat==26)return .18f;
    if(beat==25)return Mathf.Lerp(1,.11f,Mathf.SmoothStep(0,1,(t-.13f)*6));
-   if(beat==8||beat==16||beat==19||beat==12)
+   if(beat==16||beat==19||beat==10)
+    return Mathf.Lerp(1,.055f,ListeningGap);
+   if(beat==8||beat==17||beat==12)
     return 1-.79f*Mathf.SmoothStep(0,1,t*5)*Mathf.SmoothStep(0,1,(1-t)*5);
    return 1;
+  }
+ }
+ // These intervals follow shot time, so a paused reader never triggers an echo.
+ internal float ListeningGap {
+  get {
+   if(!playing||prologue||sequence==9||beat is not (10 or 16 or 19))return 0;
+   float t=localTime;
+   return Mathf.SmoothStep(0,1,(t-.11f)*4)*Mathf.SmoothStep(0,1,(.96f-t)*6);
   }
  }
  Vector3 indexRest,carriageRest;
@@ -595,9 +605,17 @@ public sealed class Cinematic15 : MonoBehaviour {
    case 15:Frame(new(.18f,1.564f,180.54f),new(.023f,1.393f,182.39f),new(-.43f,1.55f,187),new(-2.5f,1.22f,186.8f),44,-5);break;
    case 16:{
     point=new(-1.21f,1.42f,179.274f);
-    if(bellPull)bellPull.localRotation=pullRest*Quaternion.Euler(0,0,19*Mathf.Sin(11*t)*Mathf.Exp(-2.2f*t));
+    // The shadow travels on, though the rope has come to rest.
+    float tension=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.26f,.53f,t));
+    if(bellPull)bellPull.localRotation=pullRest*Quaternion.Euler(0,0,(Reduced?6:18)*Mathf.Sin(13*t)*tension);
+    if(phase==0&&t>.62f){
+     phase=1;
+     AmbientSound130.Play(Cue.Wood,AmbientSound130.Bus.Fenomenos,new(-2.3f,1.7f,185.6f),.32f,true,.71f);
+    }
     Frame(new(-.155f,1.574f,180.54f),new(-.47f,1.536f,180.379f),point-Vector3.up*.08f,point+Vector3.up*.07f,40,1);
-    if(atmosphere)atmosphere.ReelLight(new(-2.38f+1.38f*t,1.13f+1.12f*t,179.98f),pulse,false,false);
+    float sweep=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.94f,t));
+    if(atmosphere)atmosphere.ReelLight(new(-2.51f+1.85f*sweep,1.05f+1.25f*sweep,179.98f),
+      pulse*(AmbientSound130.ReduceFlashes?.32f:.76f),false,false);
     break;
    }
    case 17:{
@@ -612,16 +630,28 @@ public sealed class Cinematic15 : MonoBehaviour {
    }
    case 18:Frame(new(189.07f,.769f,7.8f),new(192.28f,1.12f,8),new(192.3f,.23f,8.2f),new(199,.93f,8),56,-5,.36f);break;
    case 19:{
+    // Stop at the bank. The second step sounds on dry land behind the lens.
+    float halt=Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.34f,t));
+    float turnBack=Reduced?0:Mathf.SmoothStep(0,1,Mathf.InverseLerp(.73f,.98f,t));
     point=new(197.5f-1.86f*Mathf.Sin(t*3.14f),1.36f,16+t*6);
     if(phase==0&&t>.32f){
      phase=1;AmbientSound130.Play(Cue.AnsweringSteps,AmbientSound130.Bus.Fenomenos,new(197,1,14),.5f,true,.83f);
     }
-    Frame(new(194.2f,1.57f,8),new(194.94f,1.66f,8),new(197,.6f,17),new(197,1.316f,20),47,-6);
+    if(phase==1&&t>.76f){
+     phase=2;
+     AmbientSound130.Play(Cue.Grass,AmbientSound130.Bus.Fenomenos,new(193.43f,.19f,6.33f),.24f,true,.76f);
+    }
+    Vector3 bank=new(194.2f+.66f*halt,1.57f+.09f*halt,8);
+    var stare=new Vector3(197-1.46f*turnBack,.64f+.56f*halt,17+2*halt);
+    Frame(bank,bank,stare,stare,47,-4);
     if(atmosphere)atmosphere.ReelLight(point,pulse*Mathf.SmoothStep(0,1,(.71f-t)*8),true,false);
     break;
    }
    case 20:{
-    if(hangingPrint)hangingPrint.localRotation=printRest*Quaternion.Euler(17*Mathf.Sin(t*9)*pulse,18*Mathf.Sin(13*t)*pulse,0);
+    if(hangingPrint){
+     float pendulum=(Reduced?.25f:1)*Mathf.Exp(-2.1f*t)*Mathf.SmoothStep(0,1,t*9)*(1-Mathf.SmoothStep(0,1,(t-.75f)*4));
+     hangingPrint.localRotation=printRest*Quaternion.Euler(14*Mathf.Sin(t*9)*pendulum,19*Mathf.Sin(12*t)*pendulum,0);
+    }
     Frame(new(237.24f,1.81f,35.32f),new(237.98f,1.94f,36.26f),new(238.13f,1.891f,37),new(238,1.92f,37),38,-5);break;
    }
    case 21:Frame(new(238.1f,1.464f,35.17f),new(237.78f,1.34f,34.86f),new(238,1.33f,32.33f),new(238,1.44f,30),49,-4);break;
@@ -692,7 +722,8 @@ public sealed class Cinematic15 : MonoBehaviour {
    phase=1;
    AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Efeitos,cinematic.transform.position+cinematic.transform.forward*.42f,.28f,true,.76f);
   }
-  if(changed){
+  // Let the chapel and creek start in silence. No stock sting on the cut.
+  if(changed&&id!=19&&id!=17&&id!=10){
    var sound=reel[id].cue;
    AmbientSound130.Play(sound,AmbientSound130.Bus.Efeitos,point==default?cinematic.transform.position+cinematic.transform.forward*2:point,
     id==26?.09f:.34f,true,sequence==5?.69f:1);

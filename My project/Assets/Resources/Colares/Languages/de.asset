@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Ich wollte einen Namen sch\xFCtzen. Tags darauf stand er auf Seite eins."
+    m_Localized: "Einmal versprach ich ihr, ihren Namen zu verschweigen. Am n\xE4chsten Tag stand er auf der Titelseite."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: Das Seil hing still. Das Holz klopfte im selben Takt weiter.
+    m_Localized: Das Seil hing still. Jetzt kam das Klopfen von hinter der Kapelle.
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: Ich blieb stehen. Noch ein Schritt am anderen Ufer des Bachs.
+    m_Localized: Wir blieben beide stehen. Ein Schritt am anderen Ufer. Dann einer direkt hinter mir.
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: Damals druckte die Zeitung den unteren Durchschlag.
+    m_Localized: "Ich drehte das Blatt um. Man sah sogar, wie fest ich mit dem Bleistift aufgedr\xFCckt hatte."
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: Ich schlug mein Notizbuch auf. Der erste Satz war noch immer eine Frage.
+    m_Localized: "Ich hatte \u201Edas Dorf sah\u201C geschrieben. \u201EDas Dorf\u201C strich ich durch. Jeder hatte etwas anderes gesehen."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Ich bin Miguel Almeida. In Bel\xE9m lie\xDF ich eine Quelle im Stich. In Colares h\xF6re ich erst zu."
+    m_Localized: "Ich bin Miguel Almeida. Die Zeitung in Bel\xE9m will eine Schlagzeile. In Colares will ich denen zuh\xF6ren, die die ganze Nacht wach lagen."
     m_Metadata:
       m_Items: []
   - m_Id: 105

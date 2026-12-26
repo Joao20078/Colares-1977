@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC2 — Paranormal Edition
+
+Com o Windows desbloqueado, verificar Print Screen no menu, no cais e durante o visor em janela, tela sem bordas e exclusiva. Conferir recuperação de foco, áudio, backup, retomada e saída. Cronometrar uma campanha sem atalhos e medir o custo das portas, do cais e da lanterna no player. [Pontos de atenção](My%20project/QA/RC2.md).
+
 ## RC1.8 — Cinematic, Audio & Final Quality Overhaul
 
 Preparar a RC2. Verificar captura externa e perda de foco nas APIs e modos de janela disponíveis, repetir o diagnóstico de alocações temporárias e medir uma sessão contínua nos trechos do cais e da rua. Revisar a mixagem em fones, a leitura em ultrawide e a travessia com espera manual. [Registros](My%20project/QA/RC18-testes.txt).

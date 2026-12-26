@@ -187,6 +187,7 @@ namespace Colares.EditorTools {
     headline=field13?0:1;
    }
    if(Arg("-finish18")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"frames18.txt":"film18.txt");
+   if(Arg("-rc2")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"atlasRC2.txt":Arg("-regional14")?"regionsRC2.txt":field13?"fieldRC2.txt":"storyRC2.txt");
    if(Arg("-vila16"))marker=Path.Combine(folder,"vila16.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
@@ -399,6 +400,7 @@ namespace Colares.EditorTools {
     bool shot=false,late=false,desk=false,roll=false,main=false,finalCut=false;
     bool departure=false,returnShot=false,carbon=false,card=false,proof=false;
     bool story181=Arg("-story181");
+    bool gapShot=false,answerShot=false;
     int seen=0;bool paused12=false;
     for(int a=0;a<24000&&film.Playing;a++){
      float t=Read<float>(film,"elapsed");
@@ -416,6 +418,23 @@ namespace Colares.EditorTools {
        }
        if(!carbon&&beatIndex==26&&Read<float>(film,"localTime")>.29f){carbon=true;Frame("carbono");}
        if(!card&&beatIndex==26&&Read<float>(film,"localTime")>.73f){card=true;Frame("cartela");}
+      }
+     }
+     if(Arg("-rc2")&&index is 3 or 5 or 6&&Read<int>(film,"beat")==index*3+1){
+      var p=Read<float>(film,"localTime");
+      if(!gapShot&&p>.44f){
+       gapShot=true;
+       var gap=(float)typeof(Cinematic15).GetProperty("ListeningGap",Hidden).GetValue(film);
+       Assert(gap>.83f,"Intervalo de escuta "+index);
+       Debug.Log($"RC2 escuta capítulo {index+1} intensidade={gap} fase={p}");
+       Frame($"silencio-{index+1}");
+      }
+      if(!answerShot&&p>.82f){
+       answerShot=true;
+       int answer=Read<int>(film,"phase");
+       Assert(answer>=(index==6?2:1),"Resposta no plano "+index);
+       Frame($"resposta-no-plano-{index+1}");
+       Debug.Log($"RC2 resposta capítulo {index+1} sinais={answer} fase={p}");
       }
      }
      if(index==1&&!realtime13&&!paused12&&t>1.4f){

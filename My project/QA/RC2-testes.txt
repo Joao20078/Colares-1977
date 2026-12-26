@@ -1,0 +1,988 @@
+Colares — 1977  /  RC2 • Paranormal Edition
+Unity Editor em Direct3D 11. Trechos dos registros locais, sem dados de perfil.
+Séries completas das portas em RC2-portas.csv. As linhas RC18 som medem picos em uma janela curta.
+
+Release185-rc2historia.log
+SHA-256  c17ae29a088f37ef11ad374fca73a5d72dce2fdbe20454fcda7ec266be912df5
+179 capturas registradas
+
+RC162 tabela pt-BR = 1315
+RC162 tabela en = 1315
+RC162 tabela es = 1315
+RC162 tabela fr = 1315
+RC162 tabela de = 1315
+RC162 tabela it = 1315
+RC162 tabela ru = 1315
+RC162 tabela zh-Hans = 1315
+RC162 tabela ja = 1315
+RC162 tabela ko = 1315
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC159 captura 01 1920x1080
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-0 ouvinte=0.06649 fontes=0
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC13 filme=0 real=4.849 jogo=36.064 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 captura chegada 1920x1080
+RC159 captura trapiche 1920x1080
+RC159 captura mapa-do-porto 1920x1080
+RC168 amostra cais frames=96 ms=1374.8 fps=69.83 mediana=13.72 p95=17.25 pico=0.079661 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC159 captura esquina 1920x1080
+RC159 captura fachada 1920x1080
+RC174 destino=0 coleta=0 orientação=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC168 amostra quarto frames=96 ms=917.7 fps=104.61 mediana=9.16 p95=11.27 pico=0.049611 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC159 captura pista-01 1920x1080
+RC159 captura escuta 1920x1080
+RC159 captura hipoteses 1920x1080
+RC173 evento 0 ocorrido=True em=(0.00, 0.12, 43.00) silêncio=0,94 memória=1
+RC159 captura distrito-0 1920x1080
+RC159 captura caderno 1920x1080
+RC174 destino=7 coleta=7 orientação=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC159 captura quarto-antes-de-sair 1920x1080
+RC159 captura retomada-quarto 1920x1080
+RC159 captura anotacao-1 1920x1080
+RC159 captura pausa-legenda 1920x1080
+RC159 captura legenda-pt-BR 1920x1080
+RC159 captura legenda-en 1920x1080
+RC159 captura legenda-es 1920x1080
+RC159 captura legenda-fr 1920x1080
+RC159 captura legenda-de 1920x1080
+RC159 captura legenda-it 1920x1080
+RC159 captura legenda-ru 1920x1080
+RC159 captura legenda-zh-Hans 1920x1080
+RC159 captura legenda-ja 1920x1080
+RC159 captura legenda-ko 1920x1080
+RC12 pausa e avanço OK
+RC159 captura 02 1920x1080
+RC178 cena 1 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-1 ouvinte=0.03902 fontes=11 Forest ambience=0.0224 Wind=0.0142 Fishing canoe 0=0.0200 River=0.0103 Creek ambience=0.0006 Forest=0.0003 Voz ambiental 0=0.0005 Fishing canoe 1=0.0044 River ambience=0.0150 Rain ambience=0.0183 Rain texture=0.0051
+RC159 captura plano-02 1920x1080
+RC13 filme=1 real=3.618 jogo=23.968 natural=False
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC181 filme=1 três planos, controle e moradores liberados
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC17 disco capítulo=1 acordo=0 evidências=2
+RC159 captura restaurado-1 1920x1080
+RC174 destino=6 coleta=6 orientação=De que lado veio o som?  /  Cais oeste • primeira caixa de pesca, junto às cordas de Seu Bento
+RC159 captura pista-02 1920x1080
+RC159 captura resposta-02 1920x1080
+RC159 captura acompanhar 1920x1080
+RC159 captura passos 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura pergunta 1920x1080
+RC159 captura lembranca 1920x1080
+RC174 destino=1 coleta=1 orientação=Bento parou na borda. Contei mais duas passadas na madeira.
+RC159 captura anotacao-2 1920x1080
+RC159 captura 03 1920x1080
+RC178 cena 2 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-2 ouvinte=0.04227 fontes=11 Forest ambience=0.0178 Wind=0.0033 Música 2=0.0222 Grilos da rua=0.0251 River=0.0106 Creek ambience=0.0002 Forest=0.0007 Voz ambiental 0=0.0251 Night insects=0.0030 Rain ambience=0.0113 Rain texture=0.0049
+RC159 captura plano-03 1920x1080
+RC159 captura corte-03 1920x1080
+RC13 filme=2 real=2.301 jogo=16.576 natural=False
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC181 filme=2 três planos, controle e moradores liberados
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC17 disco capítulo=2 acordo=0 evidências=4
+RC159 captura restaurado-2 1920x1080
+RC159 captura escuro 1920x1080
+RC168 amostra noite frames=96 ms=1363.3 fps=70.42 mediana=14.06 p95=15.34 pico=0.060091 luz=False dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC159 captura feixe 1920x1080
+RC168 amostra lanterna frames=96 ms=1431.3 fps=67.07 mediana=14.78 p95=16.13 pico=0.076449 luz=True dia=0.00 corte=128 pos=(0.00, 0.11, -75.00)
+RC174 destino=4 coleta=4 orientação=Localizar a curva do rio no mapa  /  Oficina no quintal • atrás da segunda casa à esquerda
+RC159 captura pista-03 1920x1080
+RC159 captura sintonia 1920x1080
+RC174 destino=2 coleta=2 orientação=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC159 captura anotacao-3 1920x1080
+RC159 captura espera 1920x1080
+RC159 captura 04 1920x1080
+RC2 escuta capítulo 4 intensidade=1 fase=0,4634392
+RC159 captura silencio-4 1920x1080
+RC178 cena 3 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-3 ouvinte=0.04208 fontes=10 Wind=0.0006 Música 2=0.0019 Fishing canoe 0=0.0010 Fishing canoe 2=0.0272 River=0.0013 Creek ambience=0.0001 Fishing canoe 1=0.0027 River ambience=0.0338 Rain ambience=0.0065 Rain texture=0.0002
+RC159 captura plano-04 1920x1080
+RC159 captura resposta-no-plano-4 1920x1080
+RC2 resposta capítulo 4 sinais=1 fase=0,834178
+RC159 captura corte-04 1920x1080
+RC13 filme=3 real=1.593 jogo=16.128 natural=False
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC181 filme=3 três planos, controle e moradores liberados
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC17 disco capítulo=3 acordo=0 evidências=6
+RC159 captura restaurado-3 1920x1080
+RC174 destino=5 coleta=5 orientação=Examinar o verso da fotografia  /  Casa de frente para o rio • na cômoda ao sul da encruzilhada da mata
+RC159 captura pista-04 1920x1080
+RC159 captura resposta-04 1920x1080
+RC159 captura camera 1920x1080
+RC159 captura luz-rio 1920x1080
+RC159 captura filme-rio 1920x1080
+RC173 evento 1 ocorrido=True em=(0.00, 0.09, 135.00) silêncio=0,94 memória=1
+RC159 captura distrito-1 1920x1080
+RC159 captura janela 1920x1080
+RC174 destino=9 coleta=9 orientação=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor.
+RC159 captura anotacao-4 1920x1080
+RC159 captura 05 1920x1080
+RC178 cena 4 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-4 ouvinte=0.02384 fontes=17 Atmospheric tone=0.0011 Forest ambience=0.0065 Wind=0.0013 Música 2=0.0048 Distant events=0.0062 Voz ambiental 3=0.0036 Grilos da rua=0.0018 River=0.0025 Creek ambience=0.0002 Forest=0.0000 Voz ambiental 0=0.0217 Música 1=0.0005 Voz ambiental 2=0.0007 River ambience=0.0118 Rain ambience=0.0138 Rain texture=0.0014 Voz ambiental 1=0.0053
+RC159 captura plano-05 1920x1080
+RC159 captura corte-05 1920x1080
+RC13 filme=4 real=1.826 jogo=15.232 natural=False
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC181 filme=4 três planos, controle e moradores liberados
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC17 disco capítulo=4 acordo=0 evidências=8
+RC159 captura restaurado-4 1920x1080
+RC174 destino=15 coleta=15 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC159 captura pista-05 1920x1080
+RC159 captura album 1920x1080
+RC159 captura sem-vinculo 1920x1080
+RC182 foto livre rejeitada, negativo do cais aceito
+RC159 captura contato 1920x1080
+RC159 captura oeste 1920x1080
+RC159 captura mata 1920x1080
+RC159 captura passo-extra 1920x1080
+RC174 destino=8 coleta=8 orientação=Registro do posto  /  Posto de atendimento • mesa de registros, a oeste do comércio
+RC159 captura anotacao-5 1920x1080
+RC159 captura ficha-1969 1920x1080
+RC159 captura 06 1920x1080
+RC178 cena 5 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-5 ouvinte=0.06784 fontes=13 Atmospheric tone=0.0035 Wind=0.0062 Distant events=0.0003 Grilos da rua=0.0003 Creek ambience=0.0003 Forest=0.0014 Voz ambiental 0=0.0193 Música 1=0.0002 Voz ambiental 2=0.0923 River ambience=0.0003 Rain ambience=0.0068 Roof rain=0.0088 Rain texture=0.0025
+RC159 captura plano-06 1920x1080
+RC2 escuta capítulo 6 intensidade=1 fase=0,4413054
+RC159 captura silencio-6 1920x1080
+RC159 captura resposta-no-plano-6 1920x1080
+RC2 resposta capítulo 6 sinais=1 fase=0,82376
+RC159 captura corte-06 1920x1080
+RC13 filme=5 real=2.359 jogo=18.592 natural=False
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC181 filme=5 três planos, controle e moradores liberados
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC17 disco capítulo=5 acordo=0 evidências=10
+RC159 captura restaurado-5 1920x1080
+RC174 destino=11 coleta=11 orientação=Caderno da capela  /  Capela do norte • mesa lateral
+RC159 captura pista-06 1920x1080
+RC159 captura resposta-06 1920x1080
+RC159 captura eco 1920x1080
+RC159 captura sino 1920x1080
+RC174 destino=10 coleta=10 orientação=Caderno da capela  /  Capela do norte • mesa lateral
+RC159 captura anotacao-6 1920x1080
+RC159 captura 07 1920x1080
+RC2 escuta capítulo 7 intensidade=1 fase=0,456156
+RC159 captura silencio-7 1920x1080
+RC178 cena 6 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-6 ouvinte=0.03413 fontes=9 Atmospheric tone=0.0010 Wind=0.0012 Música 2=0.0002 Grilos da rua=0.0008 Igarapé=0.0076 Creek ambience=0.0371 Forest=0.0001 Rain ambience=0.0160 Rain texture=0.0014
+RC159 captura plano-07 1920x1080
+RC159 captura resposta-no-plano-7 1920x1080
+RC2 resposta capítulo 7 sinais=2 fase=0,8421217
+RC159 captura corte-07 1920x1080
+RC13 filme=6 real=1.901 jogo=17.472 natural=False
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC181 filme=6 três planos, controle e moradores liberados
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC17 disco capítulo=6 acordo=0 evidências=12
+RC159 captura restaurado-6 1920x1080
+RC159 captura ponte 1920x1080
+RC168 amostra ponte frames=96 ms=924.0 fps=103.90 mediana=9.50 p95=11.19 pico=0.087377 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC174 destino=3 coleta=3 orientação=Bilhete da capela  /  Capela do norte • junto ao altar
+RC159 captura pista-07 1920x1080
+RC159 captura ramal 1920x1080
+RC173 evento 2 ocorrido=True em=(113.00, 0.11, 0.00) silêncio=0,94 memória=7
+RC159 captura distrito-2 1920x1080
+RC174 destino=12 coleta=12 orientação=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC159 captura anotacao-7 1920x1080
+RC159 captura 08 1920x1080
+RC178 cena 7 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-7 ouvinte=0.02121 fontes=13 Forest ambience=0.0087 Wind=0.0030 Voz ambiental 3=0.0001 Grilos da rua=0.0005 River=0.0030 Forest=0.0001 Música 1=0.0130 River ambience=0.0033 Night insects=0.0020 Rain ambience=0.0007 Roof rain=0.0019 Rain texture=0.0002 Voz ambiental 1=0.0127
+RC159 captura plano-08 1920x1080
+RC159 captura corte-08 1920x1080
+RC13 filme=7 real=2.118 jogo=18.368 natural=False
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC181 filme=7 três planos, controle e moradores liberados
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC17 disco capítulo=7 acordo=0 evidências=14
+RC159 captura restaurado-7 1920x1080
+RC15 negativo cap=4 local=1 rio=True pixels=518x346
+RC15 negativo cap=4 local=1 rio=False pixels=518x346
+RC15 fita=0 intervalo=10356ms fonte=Paddle tocando=True
+RC159 captura gravador-0 1920x1080
+RC159 captura mapa-pauta 1920x1080
+RC159 captura apurar-0 1920x1080
+RC15 fita=1 intervalo=1100ms fonte=Tuning tocando=True
+RC159 captura gravador-1 1920x1080
+RC159 captura apurar-1 1920x1080
+RC15 fita=2 intervalo=2033ms fonte=Wire tocando=True
+RC159 captura gravador-2 1920x1080
+RC159 captura apurar-2 1920x1080
+RC159 captura pedido-0 1920x1080
+RC159 captura resposta-morador-0 1920x1080
+RC159 captura pergunta-pessoal 1920x1080
+RC159 captura voz-0 1920x1080
+RC159 captura sigilo-0 1920x1080
+RC159 captura pergunta-0 1920x1080
+RC159 captura depoimento-0 1920x1080
+RC15 depoimento=0 máscara=1
+RC159 captura acordo-0 1920x1080
+RC159 captura resposta-0 1920x1080
+RC17 entrevista=0 reserva=False estado=1 leitor=1
+RC179Q conclusão Seu Bento máscara=1
+RC159 captura pedido-1 1920x1080
+RC159 captura resposta-morador-1 1920x1080
+RC159 captura voz-1 1920x1080
+RC159 captura sigilo-1 1920x1080
+RC159 captura acordo-1 1920x1080
+RC159 captura resposta-1 1920x1080
+RC17 entrevista=1 reserva=True estado=9 leitor=2
+RC179Q conclusão Dona Celina máscara=3
+RC159 captura pedido-2 1920x1080
+RC159 captura resposta-morador-2 1920x1080
+RC159 captura voz-2 1920x1080
+RC159 captura sigilo-2 1920x1080
+RC159 captura pergunta-1 1920x1080
+RC159 captura depoimento-1 1920x1080
+RC15 depoimento=2 máscara=3
+RC159 captura acordo-2 1920x1080
+RC159 captura resposta-2 1920x1080
+RC17 entrevista=2 reserva=False estado=25 leitor=3
+RC179Q conclusão Raimundo máscara=7
+RC159 captura pedido-3 1920x1080
+RC159 captura resposta-morador-3 1920x1080
+RC159 captura voz-3 1920x1080
+RC159 captura sigilo-3 1920x1080
+RC159 captura pergunta-2 1920x1080
+RC159 captura depoimento-2 1920x1080
+RC15 depoimento=3 máscara=7
+RC159 captura acordo-3 1920x1080
+RC159 captura resposta-3 1920x1080
+RC17 entrevista=3 reserva=True estado=153 leitor=4
+RC179Q conclusão Luzia máscara=15
+RC159 captura pedido-4 1920x1080
+RC159 captura resposta-morador-4 1920x1080
+RC159 captura voz-4 1920x1080
+RC159 captura sigilo-4 1920x1080
+RC159 captura acordo-4 1920x1080
+RC159 captura resposta-4 1920x1080
+RC17 entrevista=4 reserva=True estado=665 leitor=5
+RC179Q conclusão Antonio máscara=31
+RC159 captura pedido-5 1920x1080
+RC159 captura resposta-morador-5 1920x1080
+RC159 captura voz-5 1920x1080
+RC159 captura sigilo-5 1920x1080
+RC159 captura acordo-5 1920x1080
+RC159 captura resposta-5 1920x1080
+RC17 entrevista=5 reserva=False estado=1689 leitor=6
+RC179Q conclusão Francisca máscara=63
+RC174 destino=14 coleta=14 orientação=Carta de uma testemunha  /  Distrito norte • segunda casa à direita, na sala
+RC159 captura pista-08 1920x1080
+RC159 captura resposta-08 1920x1080
+RC159 captura ampliacao 1920x1080
+RC159 captura negativo 1920x1080
+RC174 destino=13 coleta=13 orientação=Tenho a carta e dei minha palavra. A confidência fica fora da matéria.
+RC159 captura anotacao-8 1920x1080
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura moradores 1920x1080
+RC159 captura redacao-pt-BR 1920x1080
+RC159 captura redacao-en 1920x1080
+RC159 captura redacao-es 1920x1080
+RC159 captura redacao-fr 1920x1080
+RC159 captura redacao-de 1920x1080
+RC159 captura redacao-it 1920x1080
+RC159 captura redacao-ru 1920x1080
+RC159 captura redacao-zh-Hans 1920x1080
+RC159 captura redacao-ja 1920x1080
+RC159 captura redacao-ko 1920x1080
+RC178 cena 8 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-8 ouvinte=0.05488 fontes=14 Forest ambience=0.0071 Wind=0.0040 Grilos da rua=0.0003 Voz ambiental 4=0.0027 River=0.0043 Creek ambience=0.0001 Forest=0.0001 Voz ambiental 0=0.0000 Música 1=0.0501 Voz ambiental 2=0.0030 Rain ambience=0.0122 Roof rain=0.0530 Rain texture=0.0030 Voz ambiental 1=0.0504
+RC159 captura plano-epilogo 1920x1080
+RC159 captura prova 1920x1080
+RC159 captura leitura 1920x1080
+RC17 leitura acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC159 captura casco 1920x1080
+RC159 captura carbono 1920x1080
+RC159 captura cartela 1920x1080
+RC159 captura creditos 1920x1080
+RC13 filme=8 real=45.238 jogo=315.952 natural=False
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34
+RC181 filme=8 três planos, controle e moradores liberados
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC17 disco capítulo=8 acordo=1689 evidências=16
+RC17 checkpoint acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC159 captura restaurado-8 1920x1080
+RC13 pedidos preservados no epílogo=63
+RC159 captura retorno 1920x1080
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+Release185-rc2retorno.log
+SHA-256  64a7d7d7a797086ad2c36e9e09ecc1fe4cd3ae2ac9c0f91709cb72ce4bec5698
+7 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC17 reabertura acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC159 captura reabertura 1920x1080
+RC159 captura acervo 1920x1080
+RC15 negativo cap=4 local=1 rio=True pixels=518x346
+RC15 negativo cap=4 local=1 rio=False pixels=518x346
+RC15 reabertura comparações=7 respostas=7
+RC159 captura conclusao-0 1920x1080
+RC159 captura conclusao-1 1920x1080
+RC159 captura conclusao-2 1920x1080
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 captura limite 1920x1080
+RC159 captura bento 1920x1080
+RC159 saída 0
+
+Release185-rc2regioes.log
+SHA-256  08ad469cb18659273e3d4f1c59400d3a39b8e101eab2b814150256a186d06597
+29 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC159 captura 01 1920x1080
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-0 ouvinte=0.05376 fontes=0
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC13 filme=0 real=5.282 jogo=36.064 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 captura chegada 1920x1080
+RC14 referências interiores=RC17 Interactions (Colares.Interaction17) norte=Residencia norte 2 (UnityEngine.Transform) rádios=13 casa=Casa 1 (UnityEngine.Transform)
+RC14 condições de capítulo 56/56
+RC14 primeira visita=1 dentro=True quadro=Porta-retrato de cedro (UnityEngine.Transform) endereço=(11.35, 2.44, -65.05)
+RC14 interrupção antes do sino sem anotação
+RC14 local=46 candidatos=96/96 escuro=1,00 interior=False ponto=(0.00, 1.74, 164.00) casa=-1 retorno=False
+RC159 captura antes-46 1920x1080
+RC159 captura sinal-46 1920x1080
+RC159 captura depois-46 1920x1080
+RC14 sinal=46 duração=15.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.103354 saída=0.078903 retrato=0
+RC14 local=47 candidatos=96/96 escuro=1,00 interior=False ponto=(32.00, 1.83, 0.00) casa=-1 retorno=False
+RC159 captura antes-47 1920x1080
+RC159 captura sinal-47 1920x1080
+RC159 captura depois-47 1920x1080
+RC14 sinal=47 duração=17.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.027035 saída=0.027810 retrato=0
+RC14 local=48 candidatos=96/96 escuro=1,00 interior=False ponto=(-64.00, 2.04, -32.00) casa=-1 retorno=False
+RC159 captura antes-48 1920x1080
+RC159 captura sinal-48 1920x1080
+RC159 captura visor 1920x1080
+RC14 visor=48 ativo=True
+RC159 captura depois-48 1920x1080
+RC14 sinal=48 duração=18.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.022699 saída=0.063028 retrato=0
+RC14 local=49 candidatos=96/96 escuro=0,57 interior=False ponto=(-60.70, 2.04, -31.36) casa=-1 retorno=False
+RC159 captura antes-49 1920x1080
+RC159 captura sinal-49 1920x1080
+RC159 captura depois-49 1920x1080
+RC14 sinal=49 duração=13.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.054249 saída=0.116329 retrato=0
+RC14 local=50 candidatos=96/96 escuro=1,00 interior=False ponto=(-5.90, 1.70, 145.65) casa=-1 retorno=False
+RC159 captura antes-50 1920x1080
+RC159 captura sinal-50 1920x1080
+RC159 captura depois-50 1920x1080
+RC14 sinal=50 duração=16.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.051916 saída=0.052280 retrato=0
+RC14 visita quadro=(14.12, 2.35, -61.88) piso=(13.00, 0.77, -65.00) olho=(13.92, 2.49, -64.05) visível=True
+RC14 local=51 candidatos=96/96 escuro=1,00 interior=True ponto=(13.92, 2.49, -64.05) casa=1 retorno=True
+RC159 captura antes-51 1920x1080
+RC159 captura sinal-51 1920x1080
+RC159 captura depois-51 1920x1080
+RC14 portas deslocadas=1 inclinação=-26,0
+RC14 sinal=51 duração=14.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.062161 saída=0.056667 retrato=2
+RC14 local=52 candidatos=96/96 escuro=1,00 interior=True ponto=(13.14, 2.49, -65.46) casa=1 retorno=True
+RC159 captura antes-52 1920x1080
+RC159 captura sinal-52 1920x1080
+RC159 captura depois-52 1920x1080
+RC14 sinal=52 duração=12.0 anotado=True silêncio=0.85 interferência=0.54 efeito=0.062032 saída=0.260413 retrato=2
+RC14 controles completos=7 página=1FC000 fotos=1 pendente=False
+RC14 disco página=1FC000 foto=1 ângulo=-26,0
+RC14 porta preservada pelo checkpoint
+RC159 captura sinais 1920x1080
+RC159 captura negativo 1920x1080
+RC159 saída 0
+
+Release185-rc2reserva.log
+SHA-256  f822254be338c71e45b6a658081741af16f5330156bfd45724c467c5de649774
+15 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC159 captura recuperado 1920x1080
+RC159 captura epilogo 1920x1080
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC159 captura previa 1920x1080
+RC159 captura prova-pt-BR 1920x1080
+RC159 captura prova-en 1920x1080
+RC159 captura prova-es 1920x1080
+RC159 captura prova-fr 1920x1080
+RC159 captura prova-de 1920x1080
+RC159 captura prova-it 1920x1080
+RC159 captura prova-ru 1920x1080
+RC159 captura prova-zh-Hans 1920x1080
+RC159 captura prova-ja 1920x1080
+RC159 captura prova-ko 1920x1080
+RC159 captura leitor 1920x1080
+RC17 prova revista texto=9 acordo=1689 idiomas=10
+RC17 recuperação publicação=9 controle=True próximo=9
+RC159 captura jornal 1920x1080
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc2ui.log
+SHA-256  be93394f0e34969e32a34adf6bf4e9550dbebcc64870944c1b9d1b330b6a9bac
+56 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC159 captura sombra 1216x624
+RC185 logo 1672x941, ícone 512, abertura pulável
+RC159 captura inicio 1216x624
+RC162 tabela pt-BR = 1315
+RC162 tabela en = 1315
+RC162 tabela es = 1315
+RC162 tabela fr = 1315
+RC162 tabela de = 1315
+RC162 tabela it = 1315
+RC162 tabela ru = 1315
+RC162 tabela zh-Hans = 1315
+RC162 tabela ja = 1315
+RC162 tabela ko = 1315
+RC159 captura inicio-pt-BR 1216x624
+RC159 captura inicio-en 1216x624
+RC159 captura inicio-es 1216x624
+RC159 captura inicio-fr 1216x624
+RC159 captura inicio-de 1216x624
+RC159 captura inicio-it 1216x624
+RC159 captura inicio-ru 1216x624
+RC159 captura inicio-zh-Hans 1216x624
+RC159 captura inicio-ja 1216x624
+RC159 captura inicio-ko 1216x624
+RC159 captura video 1216x624
+RC159 captura audio 1216x624
+RC159 captura controls 1216x624
+RC159 captura game 1216x624
+RC159 captura access 1216x624
+RC159 captura language 1216x624
+RC177 opções 43 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC159 captura video-2 1216x624
+RC159 captura reverter 1216x624
+RC176 confirmação de vídeo revertida pelo relógio
+RC159 captura ler 1216x624
+RC18 opções de leitura gravadas
+RC176 aplicação de FOV e distância
+RC159 captura teclas 1216x624
+RC159 captura creditos 1216x624
+RC159 captura licencas 1216x624
+RC159 captura ficha-0 1216x624
+RC159 captura ficha-1 1216x624
+RC159 captura ficha-2 1216x624
+RC159 captura ficha-3 1216x624
+RC159 captura ficha-4 1216x624
+RC159 captura confirmar 1216x624
+RC159 captura vazios 1216x624
+RC159 captura carregamento 1216x624
+RC159 captura chegada 1216x624
+RC159 captura pausa 1216x624
+RC159 captura slots 1216x624
+RC159 captura capitulos 1216x624
+RC159 captura caderno-pausa 1216x624
+RC159 captura mapa-pausa 1216x624
+RC159 captura visor 1216x624
+RC159 captura aba-0 1216x624
+RC159 captura aba-1 1216x624
+RC159 captura aba-2 1216x624
+RC159 captura carta 1216x624
+RC159 captura lupa 1216x624
+RC159 captura leitura 1216x624
+RC159 captura caderno-de 1216x624
+RC159 captura aba-3 1216x624
+RC159 captura aba-4 1216x624
+RC159 captura aba-5 1216x624
+RC159 captura aba-6 1216x624
+RC159 captura mapa 1216x624
+RC159 captura mapa-zoom 1216x624
+RC159 captura fala 1216x624
+RC159 captura conversa 1216x624
+RC159 captura escolha 1216x624
+RC159 captura noite 1216x624
+RC176 fim de percurso
+RC159 saída 0
+
+Release185-rc2idiomas.log
+SHA-256  2ec81f03d5897b36664fa0fe4b4c48baf02a5e82c25a704b7138317b4f1da4b2
+42 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC18 preset 0 0x0
+RC18 preset 1 16x9
+RC18 preset 2 16x10
+RC159 captura inicio-998x624-pt-BR 998x624
+RC159 captura inicio-998x624-en 998x624
+RC159 captura inicio-998x624-es 998x624
+RC159 captura inicio-998x624-fr 998x624
+RC159 captura inicio-998x624-de 998x624
+RC159 captura inicio-998x624-it 998x624
+RC159 captura inicio-998x624-ru 998x624
+RC159 captura inicio-998x624-zh-Hans 998x624
+RC159 captura inicio-998x624-ja 998x624
+RC159 captura inicio-998x624-ko 998x624
+RC18 preset 3 1920x1080
+RC159 captura inicio-1920x1080-pt-BR 1920x1080
+RC159 captura inicio-1920x1080-en 1920x1080
+RC159 captura inicio-1920x1080-es 1920x1080
+RC159 captura inicio-1920x1080-fr 1920x1080
+RC159 captura inicio-1920x1080-de 1920x1080
+RC159 captura inicio-1920x1080-it 1920x1080
+RC159 captura inicio-1920x1080-ru 1920x1080
+RC159 captura inicio-1920x1080-zh-Hans 1920x1080
+RC159 captura inicio-1920x1080-ja 1920x1080
+RC159 captura inicio-1920x1080-ko 1920x1080
+RC18 preset 4 1366x768
+RC159 captura inicio-1366x768-pt-BR 1366x768
+RC159 captura inicio-1366x768-en 1366x768
+RC159 captura inicio-1366x768-es 1366x768
+RC159 captura inicio-1366x768-fr 1366x768
+RC159 captura inicio-1366x768-de 1366x768
+RC159 captura inicio-1366x768-it 1366x768
+RC159 captura inicio-1366x768-ru 1366x768
+RC159 captura inicio-1366x768-zh-Hans 1366x768
+RC159 captura inicio-1366x768-ja 1366x768
+RC159 captura inicio-1366x768-ko 1366x768
+RC18 preset 5 2560x1440
+RC159 captura inicio-2560x1440-pt-BR 2560x1440
+RC159 captura inicio-2560x1440-en 2560x1440
+RC159 captura inicio-2560x1440-es 2560x1440
+RC159 captura inicio-2560x1440-fr 2560x1440
+RC159 captura inicio-2560x1440-de 2560x1440
+RC159 captura inicio-2560x1440-it 2560x1440
+RC159 captura inicio-2560x1440-ru 2560x1440
+RC159 captura inicio-2560x1440-zh-Hans 2560x1440
+RC159 captura inicio-2560x1440-ja 2560x1440
+RC159 captura inicio-2560x1440-ko 2560x1440
+RC18 preset 6 3840x2160
+RC159 captura pausa-chegada 1920x1080
+RC18 legendas=40 pausa automática, manual, avanço e retorno OK
+RC159 saída 0
+
+Release185-rc18louca.log
+SHA-256  e27cdf4e88cb1f736dfea01a52c8f19ef1072b22a7d9af552b8fa1e2328618a2
+20 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC159 captura 01 1920x1080
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-0 ouvinte=0.07609 fontes=0
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC13 filme=0 real=5.055 jogo=35.840 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 captura chegada 1920x1080
+RC178 01-primeiro-passo filtro=True alvo=853x480 escala=1
+RC159 captura 01-primeiro-passo 1920x1080
+RC159 captura 26-retomada 1920x1080
+RC159 captura 27-mapa-no-porto 1920x1080
+RC18 som trilha ouvinte=0.07465 fontes=12 Fishing canoe Sul poente=0.0005 Forest ambience=0.0172 River=0.0114 Wind=0.0125 Rain ambience=0.0028 River ambience=0.0552 Música 2=0.0010 Voz ambiental 0=0.0125 Fishing canoe Sul nascente=0.0092 Forest=0.0003 Canopy calls=0.0050 Rain texture=0.0009
+RC178 02-caminho filtro=True alvo=853x480 escala=1
+RC159 captura 02-caminho 1920x1080
+RC178 03-caderno filtro=True alvo=853x480 escala=1
+RC159 captura 03-caderno 1920x1080
+RC178 04-mapa filtro=True alvo=853x480 escala=1
+RC159 captura 04-mapa 1920x1080
+RC178 05-visor filtro=True alvo=853x480 escala=1
+RC159 captura 05-visor 1920x1080
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC178 a pé até 0,97 -59,35 obtido (0.97, 0.14, -59.36) chão=True
+RC178 a pé até 1,48 -58,74 obtido (1.47, 0.14, -58.74) chão=True
+RC178 06-antes filtro=True alvo=853x480 escala=1
+RC159 captura 06-antes 1920x1080
+RC18 som conversa ouvinte=0.03662 fontes=12 Voz ambiental 1=0.0001 Forest ambience=0.0195 River=0.0179 Música 1=0.0222 Creek ambience=0.0002 Night insects=0.0003 Wind=0.0192 Rain ambience=0.0029 River ambience=0.0330 Voz ambiental 0=0.0008 Forest=0.0006 Rain texture=0.0010
+RC178 07-conversa filtro=True alvo=853x480 escala=1
+RC159 captura 07-conversa 1920x1080
+RC178 08-depois filtro=True alvo=853x480 escala=1
+RC159 captura 08-depois 1920x1080
+RC18 modo=1 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,865373 hora=64,97334 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=1 alvoMantido=True retro=True analógico=False relógio=1
+RC18 modo=2 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,865373 hora=66,14 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=2 alvoMantido=True retro=False analógico=False relógio=1
+RC18 modo=0 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,865373 hora=67,30666 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=0 alvoMantido=True retro=True analógico=True relógio=1
+RC178 a pé até 0,00 -64,98 obtido (0.00, 0.14, -64.97) chão=True
+RC159 captura 28-pouso 1920x1080
+RC178 a pé até -8,16 -64,97 obtido (-8.20, 0.83, -64.97) chão=True
+RC159 captura 29-porta 1920x1080
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1178 monoMiB=98
+RC184 instantâneo 0 folha=1975 objetos=105 bytes=14665
+RC184 ciclo 1 alocadoMiB=1178 monoMiB=99
+RC184 instantâneo 1 folha=15 objetos=105 bytes=14675
+RC184 ciclo 2 alocadoMiB=1179 monoMiB=101
+RC184 instantâneo 2 folha=1975 objetos=105 bytes=14666
+RC184 ciclo 3 alocadoMiB=1179 monoMiB=104
+RC184 instantâneo 3 folha=20 objetos=105 bytes=14676
+RC184 ciclo 4 alocadoMiB=1178 monoMiB=98
+RC184 instantâneo 4 folha=1975 objetos=105 bytes=14665
+RC178 a pé até -11,45 -64,97 obtido (-11.50, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.79, 0.84, -66.34) chão=True
+RC18 som casa ouvinte=0.01501 fontes=10 Forest ambience=0.0038 Left foot=0.0111 River=0.0010 Creek ambience=0.0006 Wind=0.0067 Rain ambience=0.0012 River ambience=0.0000 Música 2=0.0017 Forest=0.0009 Rain texture=0.0003
+RC178 30-carta filtro=True alvo=853x480 escala=1
+RC159 captura 30-carta 1920x1080
+RC18 cômodas com conjunto de mesa 13
+RC18 carta local (0.24, 1.00, 0.00) tampo=True louça=(-11.26, 1.76, -67.66)
+RC159 captura 31-descoberta 1920x1080
+RC159 captura 32-pista 1920x1080
+RC159 saída 0
+
+Release185-rc2base.log
+SHA-256  5a7b7e8f41be4ae0bdee1ca9856497c2bc172798480353f8c505a3bce63077af
+20 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC159 captura 01 1920x1080
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-0 ouvinte=0.06300 fontes=0
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC13 filme=0 real=4.880 jogo=35.840 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 captura chegada 1920x1080
+RC178 01-primeiro-passo filtro=True alvo=853x480 escala=1
+RC159 captura 01-primeiro-passo 1920x1080
+RC159 captura 26-retomada 1920x1080
+RC159 captura 27-mapa-no-porto 1920x1080
+RC18 som trilha ouvinte=0.11362 fontes=12 Forest ambience=0.0233 Voz ambiental 0=0.0132 Rain texture=0.0050 Wind=0.0099 Música 2=0.0029 Forest=0.0003 River ambience=0.0507 Rain ambience=0.0170 Fishing canoe Sul poente=0.0000 River=0.0067 Fishing canoe Sul nascente=0.0001 Canopy calls=0.0006
+RC178 02-caminho filtro=True alvo=853x480 escala=1
+RC159 captura 02-caminho 1920x1080
+RC178 03-caderno filtro=True alvo=853x480 escala=1
+RC159 captura 03-caderno 1920x1080
+RC178 04-mapa filtro=True alvo=853x480 escala=1
+RC159 captura 04-mapa 1920x1080
+RC178 05-visor filtro=True alvo=853x480 escala=1
+RC159 captura 05-visor 1920x1080
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC178 a pé até 0,97 -59,24 obtido (0.97, 0.14, -59.26) chão=True
+RC178 a pé até 1,44 -58,71 obtido (1.39, 0.14, -58.76) chão=True
+RC178 06-antes filtro=True alvo=853x480 escala=1
+RC159 captura 06-antes 1920x1080
+RC18 som conversa ouvinte=0.05478 fontes=11 Forest ambience=0.0138 Voz ambiental 0=0.0182 Rain texture=0.0052 Wind=0.0223 Forest=0.0006 Night insects=0.0002 River ambience=0.0303 Rain ambience=0.0160 Creek ambience=0.0002 River=0.0139 Música 1=0.0284
+RC178 07-conversa filtro=True alvo=853x480 escala=1
+RC159 captura 07-conversa 1920x1080
+RC178 08-depois filtro=True alvo=853x480 escala=1
+RC159 captura 08-depois 1920x1080
+RC18 modo=1 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931287 hora=65,00667 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=1 alvoMantido=True retro=True analógico=False relógio=1
+RC18 modo=2 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931287 hora=66,17333 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=2 alvoMantido=True retro=False analógico=False relógio=1
+RC18 modo=0 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931287 hora=67,34 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=0 alvoMantido=True retro=True analógico=True relógio=1
+RC178 a pé até 0,00 -64,98 obtido (-0.01, 0.14, -65.01) chão=True
+RC159 captura 28-pouso 1920x1080
+RC178 a pé até -8,16 -64,97 obtido (-8.21, 0.83, -64.97) chão=True
+RC159 captura 29-porta 1920x1080
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1177 monoMiB=87
+RC184 instantâneo 0 folha=1975 objetos=105 bytes=14677
+RC184 ciclo 1 alocadoMiB=1177 monoMiB=88
+RC184 instantâneo 1 folha=15 objetos=105 bytes=14676
+RC184 ciclo 2 alocadoMiB=1178 monoMiB=89
+RC184 instantâneo 2 folha=1981 objetos=105 bytes=14678
+RC184 ciclo 3 alocadoMiB=1178 monoMiB=90
+RC184 instantâneo 3 folha=12 objetos=105 bytes=14677
+RC184 ciclo 4 alocadoMiB=1178 monoMiB=92
+RC184 instantâneo 4 folha=1981 objetos=105 bytes=14676
+RC178 a pé até -11,45 -64,97 obtido (-11.41, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.78, 0.84, -66.32) chão=True
+RC18 som casa ouvinte=0.01956 fontes=12 Forest ambience=0.0056 Voz ambiental 0=0.0171 Rain texture=0.0002 Wind=0.0083 Música 2=0.0031 Forest=0.0003 Night insects=0.0001 River ambience=0.0001 Rain ambience=0.0006 Creek ambience=0.0005 River=0.0004 Left foot=0.0080
+RC178 30-carta filtro=True alvo=853x480 escala=1
+RC159 captura 30-carta 1920x1080
+RC18 cômodas com conjunto de mesa 13
+RC18 carta local (0.24, 1.00, 0.00) tampo=True louça=(-11.26, 1.76, -67.66)
+RC159 captura 31-descoberta 1920x1080
+RC159 captura 32-pista 1920x1080
+RC159 saída 0
+
+Release185-rc2porta.log
+SHA-256  dfb3b67c2a96c6ca1cce61e65c065263dd33ee8b61d599fbf56183ba4cba3fde
+20 capturas registradas
+
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+RC159 captura 01 1920x1080
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC18 som plano-0 ouvinte=0.06558 fontes=0
+RC159 captura plano-01 1920x1080
+RC159 captura passagem 1920x1080
+RC13 filme=0 real=4.806 jogo=36.064 natural=False
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 captura chegada 1920x1080
+RC178 01-primeiro-passo filtro=True alvo=853x480 escala=1
+RC159 captura 01-primeiro-passo 1920x1080
+RC159 captura 26-retomada 1920x1080
+RC159 captura 27-mapa-no-porto 1920x1080
+RC18 som trilha ouvinte=0.08720 fontes=10 Fishing canoe Sul nascente=0.0019 Wind=0.0218 Rain texture=0.0050 Forest=0.0003 Música 2=0.0038 Fishing canoe Sul poente=0.0166 Rain ambience=0.0190 River ambience=0.0466 River=0.0168 Forest ambience=0.0183
+RC178 02-caminho filtro=True alvo=853x480 escala=1
+RC159 captura 02-caminho 1920x1080
+RC178 03-caderno filtro=True alvo=853x480 escala=1
+RC159 captura 03-caderno 1920x1080
+RC178 04-mapa filtro=True alvo=853x480 escala=1
+RC159 captura 04-mapa 1920x1080
+RC178 05-visor filtro=True alvo=853x480 escala=1
+RC159 captura 05-visor 1920x1080
+RC178 a pé até 0,56 -69,91 obtido (0.55, 0.14, -69.95) chão=True
+RC178 a pé até 0,97 -59,23 obtido (0.97, 0.14, -59.26) chão=True
+RC178 a pé até 1,44 -58,71 obtido (1.39, 0.14, -58.76) chão=True
+RC178 06-antes filtro=True alvo=853x480 escala=1
+RC159 captura 06-antes 1920x1080
+RC18 som conversa ouvinte=0.05113 fontes=11 Wind=0.0100 Rain texture=0.0064 Música 1=0.0350 Forest=0.0007 Night insects=0.0015 Rain ambience=0.0234 River ambience=0.0266 Voz ambiental 0=0.0074 Creek ambience=0.0002 River=0.0060 Forest ambience=0.0150
+RC178 07-conversa filtro=True alvo=853x480 escala=1
+RC159 captura 07-conversa 1920x1080
+RC178 08-depois filtro=True alvo=853x480 escala=1
+RC159 captura 08-depois 1920x1080
+RC18 modo=1 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931024 hora=65,23067 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=1 alvoMantido=True retro=True analógico=False relógio=1
+RC18 modo=2 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931024 hora=66,39733 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=2 alvoMantido=True retro=False analógico=False relógio=1
+RC18 modo=0 alvo=Raimundo (Colares.VillageResident10) pessoa=Raimundo distância=1,931024 hora=67,564 pausa=1
+RC18 conversa=Raimundo (Colares.VillageResident10) modo=0 alvoMantido=True retro=True analógico=True relógio=1
+RC178 a pé até 0,00 -64,98 obtido (-0.01, 0.14, -65.01) chão=True
+RC159 captura 28-pouso 1920x1080
+RC178 a pé até -8,16 -64,97 obtido (-8.21, 0.83, -64.97) chão=True
+RC159 captura 29-porta 1920x1080
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1180 monoMiB=87
+RC184 instantâneo 0 folha=1981 objetos=105 bytes=14677
+RC184 ciclo 1 alocadoMiB=1181 monoMiB=89
+RC184 instantâneo 1 folha=12 objetos=105 bytes=14674
+RC184 ciclo 2 alocadoMiB=1181 monoMiB=91
+RC184 instantâneo 2 folha=1981 objetos=105 bytes=14676
+RC184 ciclo 3 alocadoMiB=1180 monoMiB=88
+RC184 instantâneo 3 folha=9 objetos=105 bytes=14673
+RC184 ciclo 4 alocadoMiB=1180 monoMiB=88
+RC184 instantâneo 4 folha=1981 objetos=105 bytes=14676
+RC178 a pé até -11,45 -64,97 obtido (-11.41, 0.84, -64.97) chão=True
+RC178 a pé até -11,79 -66,34 obtido (-11.78, 0.84, -66.32) chão=True
+RC18 som casa ouvinte=0.02434 fontes=11 Wind=0.0060 Rain texture=0.0024 Forest=0.0004 Left foot=0.0155 Música 2=0.0061 Rain ambience=0.0109 River ambience=0.0000 Creek ambience=0.0005 River=0.0015 Forest ambience=0.0073 Canopy calls=0.0056
+RC178 30-carta filtro=True alvo=853x480 escala=1
+RC159 captura 30-carta 1920x1080
+RC18 cômodas com conjunto de mesa 13
+RC18 carta local (0.24, 1.00, 0.00) tampo=True louça=(-11.26, 1.76, -67.66)
+RC159 captura 31-descoberta 1920x1080
+RC159 captura 32-pista 1920x1080
+RC159 saída 0
+RC159 OK Restaurar o checkpoint do trapiche sem repetir o prólogo
+RC159 OK Caminhar desde a chegada
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Abrir visor
+RC159 OK Conversar com E
+RC159 OK Sair da conversa
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Foco na porta do quarto
+RC159 OK Quatro fontes prontas antes da maçaneta
+RC159 OK Porta em foco 0
+RC159 OK Reutilização de fontes 0
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Intenção da porta no checkpoint 0
+RC159 OK Porta em foco 1
+RC159 OK Reutilização de fontes 1
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Intenção da porta no checkpoint 1
+RC159 OK Porta em foco 2
+RC159 OK Reutilização de fontes 2
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Intenção da porta no checkpoint 2
+RC159 OK Porta em foco 3
+RC159 OK Reutilização de fontes 3
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Intenção da porta no checkpoint 3
+RC159 OK Porta em foco 4
+RC159 OK Reutilização de fontes 4
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Intenção da porta no checkpoint 4
+RC159 OK Abrir a porta do quarto
+RC159 OK Duas variações de louça
+RC159 OK Louça junto à carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+
+Incidente antes da correção • rc2sinais
+41201e6f07208f0de8e2bab698701bb14cc864786b823c8c896c6f9df9ffc1d3
+InvalidDataException: Limpeza 46
+RC159 saída 1
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+Repetição corrigida em rc2regioes.
+
+Build
+88dfea8734edb112a23a310f8a9f3ef3de57c73a94ad50f11ec7952face66071
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC162 tabela pt-BR = 1315
+RC162 tabela en = 1315
+RC162 tabela es = 1315
+RC162 tabela fr = 1315
+RC162 tabela de = 1315
+RC162 tabela it = 1315
+RC162 tabela ru = 1315
+RC162 tabela zh-Hans = 1315
+RC162 tabela ja = 1315
+RC162 tabela ko = 1315
+RC2 Assets/Scenes/Colares_RC149.unity 6000.6.11f1 StandaloneWindows64 backend=Mono2x
+RC2 Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CleanBuildCache errors=0 warnings=73 bytes=339588484 elapsed=00:07:00.5496140
+
+Player Windows x64 • amostra até 201,1 s no menu. Hash parcial do log em curso.
+
+Janela.log
+SHA-256  89a730729cbca6425b90bde4d081f109c21a442c3375992b60cc49f366d29d2f
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+Version:  Direct3D 11.0 [level 11.1]
+Renderer: NVIDIA GeForce RTX 3050 (ID=0x2507)
+Amostras do processo 609 · intervalo observado 201.1 s · pico residente 725.34 MiB · máximo de bytes privados amostrados 1395.71 MiB
+Ocorrências na busca de falhas 0
+Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+Medidor da sessão de áudio • PID 19236 • pico=0,07440185546875 • 80/80 amostras positivas
+PrintWindow • 1920x1080 • Principal.png • menu. Print Screen não enviado, Windows bloqueado.
+Arquivos da RC1 verificados 201/201. RC2 com 201 arquivos e 339359168 bytes.

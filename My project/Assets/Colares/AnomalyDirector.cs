@@ -184,7 +184,7 @@ namespace Colares
             if(id>=Regional)ReleasePlace();
             if(tracing)tracing.enabled=false;
             if(id<6||id==26||id==28||id==32||id==33||id==40||id==44||id==48)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
-            if(id==9||id==34||id==35||id==41||id==45||id==47)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
+            if(id==9||id==34||id==35||id==41||id==45||id==46||id==47)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
             foreach(var r in sparks)if(r)r.enabled=false;
             if(spill)spill.enabled=false;
             id=-1;hush=noise=retreat=0;visibleNow=false;
@@ -256,13 +256,18 @@ namespace Colares
             }
             return pick;
         }
+        int lastQuietFrame=-2;
         void Update(){
             if(!story||!evidence||Time.timeScale<=0)return;
             var cam=InteractionFocus120.View();
             // A voluntary action always wins over an optional impression.
             bool collecting=Investigation11.LastCollectionFrame>=Time.frameCount-1;
-            if(collecting||VillageDialogue10.ClosedFrame>=Time.frameCount-1)
+            // Sample the rest once per interaction, independent of script execution order.
+            int quietFrame=Mathf.Max(Investigation11.LastCollectionFrame,VillageDialogue10.ClosedFrame);
+            if(quietFrame>=Time.frameCount-1&&quietFrame!=lastQuietFrame){
+                lastQuietFrame=quietFrame;
                 calmUntil=Mathf.Max(calmUntil,Time.time+Random.Range(13f,21f));
+            }
             if(id>=0&&(collecting||Controls159.Tap(Cmd.Tune))){
                 EndEncounter(true);return;
             }

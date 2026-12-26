@@ -1,5 +1,9 @@
 # Changelog
 
+## RC2 — Paranormal Edition
+
+Nova direção de som e câmera para o rio, a capela e o igarapé. O compromisso de Miguel com o sigilo volta ao texto final. Seis falas revistas nos dez idiomas, correção de sombra persistente, verificação de checkpoints com menos desserializações e candidata Windows x64 em Direct3D 11. [Galeria](My%20project/QA/RC2.html).
+
 ## RC1.8 — Cinematic, Audio & Final Quality Overhaul
 
 Legendas com tempo por fala, pausa opcional em cada trecho e controle de tamanho nos dez idiomas. Ajustes de enquadramento, gestos, sons dos passos, interiores e música. Duas novas peças de mesa, luz nas folhas e redução de alocações nos checkpoints. [Galeria em Play Mode](My%20project/QA/RC18.html).

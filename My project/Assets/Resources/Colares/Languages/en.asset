@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: I promised to keep a name secret. Next day I read it on the front page.
+    m_Localized: I once promised to keep a name out of print. The next day it was on the front page.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: The rope came to rest. The wood kept tapping in time.
+    m_Localized: The rope had stopped moving. Now the knocks came from behind the chapel.
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: I stopped. One more footstep across the creek.
+    m_Localized: We both stopped. A step on the far bank. Then one right behind me.
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: That time, the paper printed the bottom copy.
+    m_Localized: I turned the page over. You could even tell how hard I'd pressed the pencil.
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: I opened my notebook. The first line was still a question.
+    m_Localized: "I'd written \u201Cthe village saw.\u201D I crossed out \u201Cthe village.\u201D Each person saw something different."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "I\u2019m Miguel Almeida. In Bel\xE9m I failed to protect a source. In Colares I\u2019ll listen before I write."
+    m_Localized: "I'm Miguel Almeida. The paper in Bel\xE9m wants a headline. I came to Colares to hear from those who lay awake all night."
     m_Metadata:
       m_Items: []
   - m_Id: 105

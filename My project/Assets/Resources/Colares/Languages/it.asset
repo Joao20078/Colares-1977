@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Promisi di tacere un nome. L\u2019indomani lo lessi in prima pagina."
+    m_Localized: "Una volta le promisi l\u2019anonimato. Il giorno dopo il suo nome era in prima pagina."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 94
-    m_Localized: "La corda si ferm\xF2. Il legno continu\xF2 a battere allo stesso ritmo."
+    m_Localized: La corda era ferma. Ora i colpi venivano da dietro la cappella.
     m_Metadata:
       m_Items: []
   - m_Id: 95
@@ -399,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 96
-    m_Localized: Mi fermai. Un altro passo oltre il torrente.
+    m_Localized: "Ci fermammo entrambi. Un passo sull\u2019altra riva. Poi un altro, proprio dietro di me."
     m_Metadata:
       m_Items: []
   - m_Id: 97
@@ -411,11 +411,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 99
-    m_Localized: "Quella volta il giornale stamp\xF2 la copia di sotto."
+    m_Localized: Girai il foglio. Si vedeva perfino quanto avevo premuto con la matita.
     m_Metadata:
       m_Items: []
   - m_Id: 100
-    m_Localized: Aprii il taccuino. La prima frase era ancora una domanda.
+    m_Localized: "Avevo scritto \xABil paese ha visto\xBB. Cancellai \xABil paese\xBB. Ognuno aveva visto qualcosa di diverso."
     m_Metadata:
       m_Items: []
   - m_Id: 101
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sono Miguel Almeida. A Bel\xE9m ho tradito una fonte. A Colares ascolter\xF2 prima di scrivere."
+    m_Localized: "Sono Miguel Almeida. Il giornale di Bel\xE9m vuole un titolo. Sono venuto a Colares per ascoltare chi ha passato la notte in bianco."
     m_Metadata:
       m_Items: []
   - m_Id: 105

@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC2 — Paranormal Edition
+
+O registro antigo mostra falha de apresentação Direct3D 12. A RC2 abriu em Direct3D 11, mas o Windows estava bloqueado e o modo exclusivo recuou para sem bordas. Falta reproduzir Print Screen. Um quadro de 400 no teste final da porta levou 17,815 ms com coleta de lixo. Rever os avisos da compilação, os shaders de Terrain e as alocações temporárias ao interromper testes. [Evidências](My%20project/QA/RC2-testes.txt).
+
 ## RC1.8 — Cinematic, Audio & Final Quality Overhaul
 
 O encerramento durante captura externa em Direct3D 12 continua sem reprodução. Houve um aviso de JobTempAlloc na tentativa interrompida com mudança de tamanho da janela. O p95 excedeu 16,67 ms no cais e na rua. Na porta, o pior quadro coincidiu com a coleta de lixo. A redução de alocações no checkpoint não basta para declarar o engasgo resolvido. [Amostras](My%20project/QA/RC18-portas.csv).
