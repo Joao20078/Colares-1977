@@ -29,6 +29,23 @@ namespace Colares {
    if(!album)album=FindAnyObjectByType<PhotoArchive45>();
    if(!sky)sky=FindAnyObjectByType<AtmosphericWeather26>();
   }
+  // Reuse the scene lookup, never the record handed to the disk worker.
+  // Activation changes and late procedural spawns invalidate membership.
+  static int sceneRevision;
+  internal static void InvalidateSaveObjects()=>sceneRevision++;
+  int capturedRevision=-1;
+  HouseDoor91[] savedDoors;
+  InteractiveProp17[] savedProps;
+  RadioBroadcast29[] savedRadios;
+  Television106 television;
+  readonly List<Item> stagedItems=new(128);
+  void RefreshSaveObjects(){
+   if(capturedRevision==sceneRevision&&savedDoors!=null)return;
+   savedDoors=FindObjectsByType<HouseDoor91>();
+   savedProps=FindObjectsByType<InteractiveProp17>();
+   savedRadios=FindObjectsByType<RadioBroadcast29>();
+   capturedRevision=sceneRevision;
+  }
   void Capture(Data data){
 
 #if UNITY_EDITOR
@@ -42,10 +59,12 @@ namespace Colares {
     data.completed=data.completed&&data.nextFilm>=9;
    }
    data.clock=sky?sky.Clock:0;data.exploration=FreeExploration;
-   var items=new List<Item>();
-   foreach(var door in FindObjectsByType<HouseDoor91>())
+   RefreshSaveObjects();
+   var items=stagedItems;
+   items.Clear();
+   foreach(var door in savedDoors)
     items.Add(new Item{id=WorldId("door",door.transform),state=door.SavedState});
-   foreach(var prop in FindObjectsByType<InteractiveProp17>()){
+   foreach(var prop in savedProps){
     if(prop.kind==InteractiveProp17.Kind.Crank)continue;
     var item=new Item{id=prop.PersistId,state=prop.IsOpen?1:0};
     if(prop.kind==InteractiveProp17.Kind.Pickup){
@@ -53,10 +72,12 @@ namespace Colares {
     }
     items.Add(item);
    }
-   foreach(var radio in FindObjectsByType<RadioBroadcast29>())
+   foreach(var radio in savedRadios)
     items.Add(new Item{id=WorldId("radio",radio.transform),state=radio.SavedStation});
-   FindAnyObjectByType<Television106>()?.SaveSets(items);
+   if(!television)television=FindAnyObjectByType<Television106>();
+   if(television&&television.gameObject.activeInHierarchy)television.SaveSets(items);
    data.objects=items.ToArray();
+   items.Clear();
   }
   void ApplyItems(Data data){
    var items=new Dictionary<string,Item>();
@@ -125,43 +146,56 @@ namespace Colares {
    var saved=RenderTexture.active;
    var small=RenderTexture.GetTemporary(288,162,0);
    try{
-    if(!frame){
-     // Native mode has no intermediate render texture. Read only on an
-     // end-of-frame save, never from the back buffer in Update.
-     if(!atFrameEnd)return false;
-     var display=RenderTexture.GetTemporary(Screen.width,Screen.height,0);
-     try{ScreenCapture.CaptureScreenshotIntoRenderTexture(display);Graphics.Blit(display,small);}
-     finally{RenderTexture.ReleaseTemporary(display);}
-    }else Graphics.Blit(frame,small);
+    if(!frame&&!atFrameEnd)return false;
+    BlitContact(frame,small);
     RenderTexture.active=small;
     if(!pausedScene)pausedScene=new Texture2D(288,162,TextureFormat.RGB24,false);
     pausedScene.ReadPixels(new Rect(0,0,288,162),0,0,false);pausedScene.Apply(false);return true;
    }finally{RenderTexture.active=saved;RenderTexture.ReleaseTemporary(small);}
   }
   bool hasPrint;
+  byte[] previewPixels;
+  static void BlitContact(RenderTexture frame,RenderTexture target){
+   if(frame){Graphics.Blit(frame,target);return;}
+   var display=RenderTexture.GetTemporary(Screen.width,Screen.height,0);
+   try{ScreenCapture.CaptureScreenshotIntoRenderTexture(display);Graphics.Blit(display,target);}
+   finally{RenderTexture.ReleaseTemporary(display);}
+  }
   System.Collections.IEnumerator ExposeContact(int index,string expected){
    // The first valid checkpoint can precede the first rendered gameplay frame.
    yield return new WaitForEndOfFrame();
    var record=Campaign163.Slot(index);
    if(paused||record==null||Stamp(record)!=expected||!Safe())yield break;
    var frame=gameplay?gameplay.targetTexture:null;
-   if(!frame||!frame.IsCreated()||!SystemInfo.supportsAsyncGPUReadback){
+   if(!gameplay||!gameplay.isActiveAndEnabled||frame&&!frame.IsCreated())yield break;
+   if(!SystemInfo.supportsAsyncGPUReadback){
     SaveContact(index);yield break;
    }
    var small=RenderTexture.GetTemporary(288,162,0,RenderTextureFormat.ARGB32);
-   Graphics.Blit(frame,small);
-   UnityEngine.Rendering.AsyncGPUReadback.Request(small,0,TextureFormat.RGBA32,async request=>{
-    RenderTexture.ReleaseTemporary(small);
-    if(!this||request.hasError||Campaign163.Slot(index)!=record)return;
-    try{
-     // The request owns its buffer for this frame only. Copy before dispatch,
-     // then discard a late JPEG if a newer save has landed.
-     var pixels=request.GetData<byte>().ToArray();
-     var image=await System.Threading.Tasks.Task.Run(()=>ImageConversion.EncodeArrayToJPG(pixels,
-      UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,288,162,0,87));
-     if(this&&Campaign163.Slot(index)==record)WriteContact(index,record,image);
-    }catch(Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
-   });
+   var previous=RenderTexture.active;
+   bool queued=false;
+   try{
+    BlitContact(frame,small);
+    UnityEngine.Rendering.AsyncGPUReadback.Request(small,0,TextureFormat.RGBA32,async request=>{
+     RenderTexture.ReleaseTemporary(small);
+     if(!this||request.hasError||Campaign163.Slot(index)!=record)return;
+     // The request expires at the end of this frame. Lease a buffer until the
+     // worker returns, even if a second slot is saved before encoding ends.
+     var pixels=previewPixels??new byte[288*162*4];
+     previewPixels=null;
+     try{
+      request.GetData<byte>().CopyTo(pixels);
+      var image=await System.Threading.Tasks.Task.Run(()=>ImageConversion.EncodeArrayToJPG(pixels,
+       UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,288,162,0,87));
+      if(this&&Campaign163.Slot(index)==record)WriteContact(index,record,image);
+     }catch(Exception ex){Debug.LogWarning("Miniatura indisponível. "+ex.Message);}
+     finally{if(this)previewPixels=pixels;}
+    });
+    queued=true;
+   }finally{
+    RenderTexture.active=previous;
+    if(!queued)RenderTexture.ReleaseTemporary(small);
+   }
   }
   void SaveContact(int index){
    try{

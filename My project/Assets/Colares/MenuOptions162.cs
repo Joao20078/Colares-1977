@@ -166,6 +166,9 @@ namespace Colares {
     return;
    }
    if(pending!=0){
+    // LateUpdate publishes the completed checkpoint. Keep rendering the
+    // transition instead of blocking Update on a slow flush to disk.
+    if(Campaign163.Writing)return;
     if(Time.unscaledTime>=startAt){int action=pending;pending=0;if(action==1)NewGame();else Load();}
     return;
    }

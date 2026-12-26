@@ -11,6 +11,43 @@ namespace Colares.EditorTools {
   static string InterfaceFolder=>"QA/Screenshots/Remastered/"+(Arg("-scout176")?"Scout/":Arg("-old176")?"Before/":Arg("-draft176")?"Draft/":Arg("-proof176")?"Proof/":"After/");
   // Work on the real draft in the isolated profile. Read every edited field
   // before discarding, so a visible but unbound control fails the test.
+  static void Display184(Menu16 menu){
+   var sizes=Read<System.Collections.Generic.List<Vector2Int>>(menu,"sizes");
+   var resolutions=Read<Resolution[]>(menu,"supported");
+   var cycle=typeof(Menu16).GetMethod("CycleOutput",Hidden);
+   void Next(int row)=>cycle.Invoke(menu,new object[]{row,1});
+   T Current<T>(string name){
+    var output=Read<object>(menu,"proposed");
+    return (T)output.GetType().GetField(name).GetValue(output);
+   }
+   var visited=new System.Collections.Generic.HashSet<Vector2Int>();
+   int tested=0;
+   for(int i=0;i<sizes.Count;i++){
+    Next(0);
+    int w=Current<int>("w"),h=Current<int>("h");
+    Assert(visited.Add(new(w,h))&&sizes.Contains(new(w,h)),"Resolução repetida ou inválida");
+    var modes=new System.Collections.Generic.HashSet<FullScreenMode>();
+    for(int j=0;j<3;j++){
+     Next(1);
+     var mode=Current<FullScreenMode>("mode");
+     Assert(modes.Add(mode),"Janela repetida");
+     var rates=resolutions.Where(r=>r.width==w&&r.height==h&&r.refreshRateRatio.denominator>0)
+       .Select(r=>r.refreshRateRatio).Distinct().ToArray();
+     var initial=Current<RefreshRate>("hz");
+     if(mode!=FullScreenMode.ExclusiveFullScreen){
+      Next(2);Assert(Current<RefreshRate>("hz").Equals(initial),"Hz da área de trabalho");continue;
+     }
+     var seen=new System.Collections.Generic.HashSet<RefreshRate>();
+     foreach(var rate in rates){
+      Next(2);var value=Current<RefreshRate>("hz");
+      Assert(rates.Contains(value)&&seen.Add(value),"Frequência inválida ou repetida");
+      tested++;
+     }
+    }
+   }
+   menu.SendMessage("ReadOptions",false);
+   Debug.Log($"RC184 vídeo {visited.Count} tamanhos, 3 modos, {tested} combinações com Hz no seletor");
+  }
   static IEnumerator Options177(Menu16 menu){
    var method=typeof(Menu16).GetMethod("Adjust",Hidden);
    object Value(string field){
@@ -27,6 +64,7 @@ namespace Colares.EditorTools {
     new[]{"free","scale","hints","lesson","lesson","assist"},
     new[]{"size","reduced","soft","flash","toggleRun","contrast","draft.subtitles","draft.subtitleBg","draft.goals"}
    };
+   if(Arg("-stability184"))Display184(menu);
    int count=0;
    for(int group=0;group<fields.Length;group++){
     menu.SendMessage("SwitchTab",group);
@@ -90,9 +128,10 @@ namespace Colares.EditorTools {
    }
    yield return 65;Frame("inicio");yield return 5;
    if(!Arg("-old176")){
-    for(int lang=1;lang<10;lang++){
+    if(Arg("-stability184"))Atlas162.Check();
+    for(int lang=Arg("-stability184")?0:1;lang<10;lang++){
      Lex.Select(lang);yield return 3;InspectType(menu,Lex.Codes[lang]);
-     if(lang==4||lang>=7){Frame("inicio-"+Lex.Codes[lang]);yield return 4;}
+     if(Arg("-stability184")||lang==4||lang>=7){Frame("inicio-"+Lex.Codes[lang]);yield return 4;}
     }
     Lex.Select(0,true);
    }

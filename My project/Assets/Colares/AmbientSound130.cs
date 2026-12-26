@@ -458,6 +458,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static void Boot(){if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<AmbientSound130>())new GameObject("RC130 Ambient Sound").AddComponent<AmbientSound130>();}
  void Start(){
  Prepare();
+ InteractionFeedback1203.Prepare();
  phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();clips=new[]{Make(0),Make(1),Make(2),Make(3),Make(4),Make(5),Make(6),Make(7)};
  river=Layer("River",clips[0],new Vector3(-65,1,-32),true,100);
  forest=Layer("Forest",clips[1],new Vector3(145,2,20),true,150);

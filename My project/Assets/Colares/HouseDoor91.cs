@@ -2,6 +2,12 @@ using UnityEngine;
 using static Colares.Controls159;
 namespace Colares {
 public sealed class HouseDoor91:MonoBehaviour {
+ void OnEnable()=>Menu16.InvalidateSaveObjects();
+ void OnDisable()=>Menu16.InvalidateSaveObjects();
+ void OnDestroy()=>Menu16.InvalidateSaveObjects();
+#if UNITY_EDITOR
+ static readonly Unity.Profiling.ProfilerMarker ArcSample=new("Door179.Arc"),UseSample=new("Door179.Use");
+#endif
  bool open;
  float amount, velocity;
  Quaternion rest;
@@ -37,7 +43,7 @@ public sealed class HouseDoor91:MonoBehaviour {
  bool Obstructed(float next){
 
 #if UNITY_EDITOR
-   using var probeArc=new Unity.Profiling.ProfilerMarker("Door179.Arc").Auto();
+   using var probeArc=ArcSample.Auto();
 #endif
    if(!panel) return false;
   // Start a little inside the timber so touching the sill does not jam it.
@@ -61,7 +67,7 @@ public sealed class HouseDoor91:MonoBehaviour {
   if((Tap(Cmd.Use))&&InteractionFocus120.Target()==this){
 
 #if UNITY_EDITOR
-   using var probeUse=new Unity.Profiling.ProfilerMarker("Door179.Use").Auto();
+   using var probeUse=UseSample.Auto();
 #endif
    open=!open;Campaign163.Request();Arrival159.Done(Lesson.Use);
    InteractionFeedback1203.Play(transform.position,0);
@@ -72,17 +78,22 @@ public sealed class HouseDoor91:MonoBehaviour {
   float next=Mathf.SmoothDamp(amount,target,ref velocity,.22f,3f);
   if(Mathf.Abs(next-target)<.001f)next=target;
   // Sample the arc even on a long frame. Keep the last clear angle.
-  while(amount!=next){
-   float step=Mathf.MoveTowards(amount,next,.03f);
+  // Obstructed projects from the current pose. Commit only the last clear
+  // sample so the physics scene sees one transform change per moving frame.
+  float clear=amount;
+  while(clear!=next){
+   float step=Mathf.MoveTowards(clear,next,.03f);
    if(Obstructed(step)){velocity=0;break;}
-   amount=step;
-   transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
+   clear=step;
   }
+  if(clear==amount)return;
+  amount=clear;
+  transform.localRotation=rest*Quaternion.Euler(0,swing*amount,0);
   if(!open&&amount==0){
    InteractionFeedback1203.Play(transform.position,2);
    AmbientSound130.Play(AmbientSound130.Cue.Wood,AmbientSound130.Bus.Efeitos,transform.position,.338f,true,.86f+.096f*Mathf.Cos(transform.position.x));
   }
  }
- void OnGUI(){if(InteractionFocus120.Target()!=this||VillageDialogue10.Speaking)return;RetroPrompt143.Draw(Label(Cmd.Use),open?Lex.Key("HouseDoor.1"):Lex.Key("HouseDoor.2"));}
+ internal void DrawPrompt()=>RetroPrompt143.Draw(Label(Cmd.Use),open?Lex.Key("HouseDoor.1"):Lex.Key("HouseDoor.2"));
 }
 }

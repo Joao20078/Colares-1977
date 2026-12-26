@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.7 — Performance & Stability · RC184
+
+Medir as portas restantes sob chuva e com a lanterna, incluindo entrada obstruída e discos mais lentos. Repetir o percurso sem reposicionamento e conferir as opções reais de vídeo quando uma build for autorizada. Manter o perfil de testes isolado dos dados dos jogadores.
+
 ## Beta 0.9.6 — World Polish · RC183
 
 Conferir os pontos de entrada das residências e a leitura dos documentos em uma partida contínua. Testar salvamentos antigos feitos fora das trilhas da mata leste e medir o tempo de preparação das duas malhas de terreno numa partida fria.

@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.7 — Performance & Stability · RC184
+
+No Unity Editor, a Beta 0.9.7 passou pela rota principal até o epílogo, com retomadas por disco e ensaios de recuperação nos três slots. [Perfil e capturas](My%20project/QA/Stability184.html) · [Relatório técnico](My%20project/QA/Stability184.md). A build existente permanece intacta.
+
 ## Beta 0.9.6 — World Polish · RC183
 
 A vila, o ramal norte, a mata leste e o cais receberam revisão de geometria, relevo, luz e chuva em Play Mode. [Comparar 30 vistas](My%20project/QA/World183.html) · [Relatório técnico](My%20project/QA/World183.md). A build anterior segue intacta.

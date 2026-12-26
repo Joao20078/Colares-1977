@@ -1,0 +1,374 @@
+--- probe ---
+Sondagem adicional before, quadro do pico em µs e bytes
+RC179F 0 17 83452 83239 32251 0 22 0 0 0 0
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC184 marcadores WaitForJobGroupID Camera.Render BehaviourUpdate PlayerLoop Shader.CreateGPUProgram GC.Collect Gfx.WaitForRenderThread Gfx.WaitForPresentOnGfxThread Physics.Simulate EditorLoop
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1148 monoMiB=104
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Intenção da porta no checkpoint 0
+RC184 instantâneo 0 folha=1947 objetos=105 bytes=38680
+RC184 ciclo 1 alocadoMiB=1147 monoMiB=99
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Intenção da porta no checkpoint 1
+RC184 instantâneo 1 folha=42 objetos=105 bytes=38679
+RC184 ciclo 2 alocadoMiB=1147 monoMiB=101
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Intenção da porta no checkpoint 2
+RC184 instantâneo 2 folha=1947 objetos=105 bytes=38681
+RC184 ciclo 3 alocadoMiB=1147 monoMiB=102
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Intenção da porta no checkpoint 3
+RC184 instantâneo 3 folha=33 objetos=105 bytes=38680
+RC184 ciclo 4 alocadoMiB=1147 monoMiB=104
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Intenção da porta no checkpoint 4
+RC184 instantâneo 4 folha=1975 objetos=105 bytes=38681
+RC159 saída 0
+Capturas registradas no log = 20
+
+--- after ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC184 marcadores WaitForJobGroupID Camera.Render BehaviourUpdate PlayerLoop Shader.CreateGPUProgram GC.Collect Gfx.WaitForRenderThread Gfx.WaitForPresentOnGfxThread Physics.Simulate EditorLoop
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1148 monoMiB=90
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Intenção da porta no checkpoint 0
+RC184 instantâneo 0 folha=1959 objetos=105 bytes=14678
+RC184 ciclo 1 alocadoMiB=1148 monoMiB=91
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Intenção da porta no checkpoint 1
+RC184 instantâneo 1 folha=12 objetos=105 bytes=14674
+RC184 ciclo 2 alocadoMiB=1148 monoMiB=92
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Intenção da porta no checkpoint 2
+RC184 instantâneo 2 folha=1947 objetos=105 bytes=14676
+RC184 ciclo 3 alocadoMiB=1148 monoMiB=95
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Intenção da porta no checkpoint 3
+RC184 instantâneo 3 folha=20 objetos=105 bytes=14677
+RC184 ciclo 4 alocadoMiB=1148 monoMiB=92
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Intenção da porta no checkpoint 4
+RC184 instantâneo 4 folha=1981 objetos=105 bytes=14677
+RC159 saída 0
+Capturas registradas no log = 20
+
+--- final ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC184 marcadores WaitForJobGroupID Camera.Render BehaviourUpdate PlayerLoop Shader.CreateGPUProgram GC.Collect Gfx.WaitForRenderThread Gfx.WaitForPresentOnGfxThread Physics.Simulate EditorLoop
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC159 OK Reutilização de fontes 0
+RC184 ciclo 0 alocadoMiB=1147 monoMiB=94
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Intenção da porta no checkpoint 0
+RC184 instantâneo 0 folha=1981 objetos=105 bytes=14677
+RC159 OK Reutilização de fontes 1
+RC184 ciclo 1 alocadoMiB=1147 monoMiB=95
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Intenção da porta no checkpoint 1
+RC184 instantâneo 1 folha=20 objetos=105 bytes=14675
+RC159 OK Reutilização de fontes 2
+RC184 ciclo 2 alocadoMiB=1147 monoMiB=96
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Intenção da porta no checkpoint 2
+RC184 instantâneo 2 folha=1981 objetos=105 bytes=14677
+RC159 OK Reutilização de fontes 3
+RC184 ciclo 3 alocadoMiB=1148 monoMiB=97
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Intenção da porta no checkpoint 3
+RC184 instantâneo 3 folha=12 objetos=105 bytes=14676
+RC159 OK Reutilização de fontes 4
+RC184 ciclo 4 alocadoMiB=1148 monoMiB=100
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Intenção da porta no checkpoint 4
+RC184 instantâneo 4 folha=1975 objetos=105 bytes=14678
+RC159 saída 0
+Capturas registradas no log = 20
+
+--- options ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC162 tabela pt-BR = 1132
+RC162 tabela en = 1132
+RC162 tabela es = 1132
+RC162 tabela fr = 1132
+RC162 tabela de = 1132
+RC162 tabela it = 1132
+RC162 tabela ru = 1132
+RC162 tabela zh-Hans = 1132
+RC162 tabela ja = 1132
+RC162 tabela ko = 1132
+RC184 vídeo 20 tamanhos, 3 modos, 20 combinações com Hz no seletor
+RC177 qualidade limitada ao perfil único
+RC177 opções 40 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC176 mouse esperado=(598.97, 411.45) obtido=(0.00, 0.00) grão=0,7200001
+RC176 confirmação de vídeo revertida pelo relógio
+RC176 aplicação de FOV e distância
+RC176 miniatura níveis de verde 205
+RC176 fim de percurso
+RC159 saída 0
+Capturas registradas no log = 48
+
+--- story ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 amostra cais frames=96 ms=1529.0 fps=62.79 mediana=15.08 p95=22.67 pico=0.091797 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 amostra quarto frames=96 ms=944.7 fps=101.62 mediana=9.44 p95=10.69 pico=0.077024 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC181 filme=1 três planos, controle e moradores liberados
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC178 retomada 1 853x480 câmera=Player camera amostragem=Point
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC177 abertura escrita Seu Bento
+RC177 resposta escrita de Bento
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 filme=2 três planos, controle e moradores liberados
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC178 retomada 2 853x480 câmera=Player camera amostragem=Point
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1328.8 fps=72.24 mediana=13.67 p95=15.57 pico=0.079283 luz=False dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1597.6 fps=60.09 mediana=15.36 p95=19.27 pico=0.091957 luz=True dia=0.00 corte=112 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC181 filme=3 três planos, controle e moradores liberados
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC178 retomada 3 853x480 câmera=Player camera amostragem=Point
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC181 filme=4 três planos, controle e moradores liberados
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC178 retomada 4 853x480 câmera=Player camera amostragem=Point
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC181 filme=5 três planos, controle e moradores liberados
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.32, 117.12)
+RC178 retomada 5 853x480 câmera=Player camera amostragem=Point
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC181 filme=6 três planos, controle e moradores liberados
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC178 retomada 6 853x480 câmera=Player camera amostragem=Point
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=972.9 fps=98.67 mediana=9.84 p95=11.43 pico=0.062271 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC182 fim do ramal W restaurado=60 conclusão=True
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC181 filme=7 três planos, controle e moradores liberados
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC178 retomada 7 853x480 câmera=Player camera amostragem=Point
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC181 relato 0 Seu Bento
+RC181 relato 1 Dona Celina
+RC181 relato 2 Raimundo
+RC181 relato 3 Luzia
+RC181 relato 4 Antonio
+RC181 relato 5 Francisca
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC177 penúltimo checkpoint 15/16 preservado para recuperação
+RC177 aproximação 13 em (241.48, 1.68, 36.20) foco= obstáculo=Side wall distância=0,47/1,43
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC181 filme=8 três planos, controle e moradores liberados
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC178 retomada 8 853x480 câmera=Player camera amostragem=Point
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+Capturas registradas no log = 112
+
+--- slots ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 11116, rodada 1e57c0e54bdb4a7a9be5849bc9df0e5a, reabertura=False
+RC184 JSON anterior objetos=105 capítulo=1
+RC163 legado OK máscaras e contadores
+RC184 miniatura nativa 288x162 e carimbo do slot OK
+RC163 gravação 1 máscara=0000 cursor=1 objetos=105
+RC163 gravação 2 máscara=0081 cursor=2 objetos=105
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=105
+RC163 gravação 4 máscara=02C7 cursor=4 objetos=105
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=105
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=105
+RC163 gravação 7 máscara=87FF cursor=7 objetos=105
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=105
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=105
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+Capturas registradas no log = 16
+
+--- round ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 17940, rodada e29eb08fcf644565a108213598586593, reabertura=False
+RC184 JSON anterior objetos=105 capítulo=1
+RC163 legado OK máscaras e contadores
+RC184 miniatura nativa 288x162 e carimbo do slot OK
+RC163 gravação 1 máscara=0000 cursor=1 objetos=105
+RC163 gravação 2 máscara=0081 cursor=2 objetos=105
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=105
+RC163 gravação 4 máscara=02C7 cursor=4 objetos=105
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=105
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=105
+RC163 gravação 7 máscara=87FF cursor=7 objetos=105
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=105
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=105
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+Capturas registradas no log = 16
+
+--- reopen ---
+Primeira tentativa open, falha de verificação antiga corrigida e repetida
+InvalidDataException: Objetivo da próxima pista
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC163 processo 5872, rodada e29eb08fcf644565a108213598586593, reabertura=True
+RC184 destino 0 salvo=arrival.letter ativo=0 par=0
+RC163 leitura 1 máscara=0000 posição=(0.00, 0.37, -95.01) cena seguinte=1
+RC184 destino 1 salvo=pier.account ativo=6 par=1
+RC163 leitura 2 máscara=0081 posição=(0.00, 0.37, -95.01) cena seguinte=2
+RC184 destino 2 salvo=forest.map ativo=4 par=2
+RC163 leitura 3 máscara=00C3 posição=(0.00, 0.37, -95.01) cena seguinte=3
+RC184 destino 3 salvo=forest.map ativo=4 par=5
+RC163 leitura 4 máscara=02C7 posição=(0.00, 0.37, -95.01) cena seguinte=4
+RC184 destino 4 salvo=article.draft ativo=15 par=8
+RC163 leitura 5 máscara=02F7 posição=(0.00, 0.37, -95.01) cena seguinte=5
+RC184 destino 5 salvo=family.note ativo=11 par=3
+RC163 leitura 6 máscara=83F7 posição=(0.00, 0.37, -95.01) cena seguinte=6
+RC184 destino 6 salvo=family.note ativo=11 par=11
+RC163 leitura 7 máscara=87FF posição=(0.00, 0.37, -95.01) cena seguinte=7
+RC184 destino 7 salvo=witness.letter ativo=14 par=13
+RC163 leitura 8 máscara=9FFF posição=(0.00, 0.37, -95.01) cena seguinte=8
+RC184 destino 8 salvo=article.delivered ativo=-1 par=-1
+RC163 leitura 9 máscara=FFFF posição=(0.00, 0.37, -95.01) cena seguinte=9
+RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK
+RC159 saída 0
+Capturas registradas no log = 6
+
+--- backup ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC168 backup 15/16 última=14 próximo=13 respostas=255
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+Capturas registradas no log = 2
+
+--- campaign ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 amostra cais frames=96 ms=1300.9 fps=73.80 mediana=13.47 p95=14.24 pico=0.089689 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 amostra quarto frames=96 ms=898.0 fps=106.91 mediana=9.31 p95=10.24 pico=0.064088 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC181 filme=1 três planos, controle e moradores liberados
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC178 retomada 1 853x480 câmera=Player camera amostragem=Point
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC177 abertura escrita Seu Bento
+RC177 resposta escrita de Bento
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC181 filme=2 três planos, controle e moradores liberados
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC178 retomada 2 853x480 câmera=Player camera amostragem=Point
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1295.6 fps=74.10 mediana=13.37 p95=15.12 pico=0.084284 luz=False dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1383.7 fps=69.38 mediana=14.01 p95=16.31 pico=0.068122 luz=True dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC181 filme=3 três planos, controle e moradores liberados
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC178 retomada 3 853x480 câmera=Player camera amostragem=Point
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC181 filme=4 três planos, controle e moradores liberados
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC178 retomada 4 853x480 câmera=Player camera amostragem=Point
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC181 filme=5 três planos, controle e moradores liberados
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.32, 117.12)
+RC178 retomada 5 853x480 câmera=Player camera amostragem=Point
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC181 filme=6 três planos, controle e moradores liberados
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC178 retomada 6 853x480 câmera=Player camera amostragem=Point
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=897.4 fps=106.98 mediana=9.27 p95=10.11 pico=0.091676 luz=True dia=0.00 corte=104 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC182 fim do ramal W restaurado=60 conclusão=True
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC181 filme=7 três planos, controle e moradores liberados
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC178 retomada 7 853x480 câmera=Player camera amostragem=Point
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC181 relato 0 Seu Bento
+RC181 relato 1 Dona Celina
+RC181 relato 2 Raimundo
+RC181 relato 3 Luzia
+RC181 relato 4 Antonio
+RC181 relato 5 Francisca
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC177 penúltimo checkpoint 15/16 preservado para recuperação
+RC177 aproximação 13 em (241.48, 1.68, 36.20) foco= obstáculo=Side wall distância=0,47/1,43
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC181 filme=8 três planos, controle e moradores liberados
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC178 retomada 8 853x480 câmera=Player camera amostragem=Point
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+Capturas registradas no log = 112
+
+--- reload ---
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC159 conflitos rejeitados 300
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=13 próximo=-1 respostas=255
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC177 abertura escrita Seu Bento
+RC159 saída 0
+Capturas registradas no log = 4

@@ -41,6 +41,8 @@ namespace Colares.EditorTools {
    if(Arg("-polish182"))path="QA/Screenshots/Polish182/"+(Arg("-first178")?"Fotos/":"Campanha/");
    if(Arg("-mystery180"))path="QA/Screenshots/Mystery180/";
    if(Arg("-world183"))path="QA/Screenshots/World183/"+(Arg("-prior183")?"Antes/":Arg("-walk183")?"Caminhos/":"Depois/");
+   if(Arg("-stability184"))path="QA/Screenshots/Stability184/"+(Arg("-door179")?(Arg("-base184")?"Antes":"Depois"):
+    Arg("-reload168")?"Retomada":Arg("-backup168")?"Backup":Arg("-campaign168")?"Campanha":Arg("-atlas")?"Idiomas":Arg("-ui176")?"Opcoes":"Slots")+"/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

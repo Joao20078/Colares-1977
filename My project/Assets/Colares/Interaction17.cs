@@ -63,6 +63,14 @@ public sealed class Interaction17 : MonoBehaviour {
  void Release(){if(held){Campaign163.Request();held.useGravity=oldGravity;held.linearDamping=oldDrag;held.linearVelocity=Vector3.ClampMagnitude(held.linearVelocity,2f);held=null;}}
  void OnDisable(){Release();}
  void OnDestroy(){if(click)Destroy(click);}
- void OnGUI(){if(Blocked()||InteractionFocus120.Blocked())return;if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?Lex.Key("Interaction.4"):focus.kind==InteractiveProp17.Kind.Pickup?Lex.Key("Interaction.5")+focus.label:focus.ActionLabel);}
+ // One repaint for the focused interaction instead of an IMGUI handler
+ // on every hinge in the village, including doors outside the camera.
+ void OnGUI(){
+  if(Event.current.type!=EventType.Repaint||Blocked()||InteractionFocus120.Blocked())return;
+  if(!held&&InteractionFocus120.Target() is HouseDoor91 door&&door&&door.isActiveAndEnabled){
+   door.DrawPrompt();return;
+  }
+  if(held||focus)RetroPrompt143.Draw(Label(Cmd.Use),held?Lex.Key("Interaction.4"):focus.kind==InteractiveProp17.Kind.Pickup?Lex.Key("Interaction.5")+focus.label:focus.ActionLabel);
+ }
 }
 }

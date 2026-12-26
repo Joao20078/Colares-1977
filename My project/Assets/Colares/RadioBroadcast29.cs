@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class RadioBroadcast29 : MonoBehaviour {
+ void OnEnable()=>Menu16.InvalidateSaveObjects();
+ void OnDisable()=>Menu16.InvalidateSaveObjects();
+ void OnDestroy()=>Menu16.InvalidateSaveObjects();
  public AudioClip[] broadcasts;
  public AudioClip staticNoise;
  AudioSource voice,noise;

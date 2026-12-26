@@ -120,13 +120,14 @@ namespace Colares {
    return -1;
   }
   static Record Snapshot(int slot,int mask,int lead){
-   int count=Expand(Evidence,mask).Length;
+   var found=Expand(Evidence,mask);
+   int count=found.Length;
    return new Record{
     slot=slot+1,id=campaign,seconds=Seconds,utc=DateTime.UtcNow.ToString("O"),
     chapter=Narrative121.Chapter(count,0)+1,completed=count==16,
     objective=lead>=0&&lead<Evidence.Length?Evidence[lead]:"article.delivered",
     inventory=new[]{"flashlight","camera","field-notebook"},
-    evidence=Expand(Evidence,mask),documents=Groups.SelectMany(g=>Expand(g.ids,GetInt(g.key))).ToArray(),
+    evidence=found,documents=Groups.SelectMany(g=>Expand(g.ids,GetInt(g.key))).ToArray(),
     photos=photos.ToArray(),objects=Array.Empty<Item>(),
     journal=flags.Where(p=>!Groups.Any(g=>g.key==p.Key)).OrderBy(p=>p.Key,StringComparer.Ordinal)
      .Select(p=>new Entry{key=p.Key,value=p.Value}).ToArray()
@@ -284,7 +285,7 @@ namespace Colares {
     var data=Snapshot(index,mask,book.Destination());
     capture(data);
     string file=FileFor(index);
-    if(automatic&&index==Active&&slots[index]!=null&&!NeedsImport){
+    if(automatic&&index==Active&&!NeedsImport){
      writing=Task.Run(()=>Commit(index,file,data));
     }else Publish(Commit(index,file,data));
     dirty=false;
@@ -296,7 +297,8 @@ namespace Colares {
   // Only detached serializable data and resolved paths cross the thread boundary.
   static Record Commit(int index,string file,Record data){
     data.checksum=Placeholder;
-    string json=JsonUtility.ToJson(data,true);
+    // Keep the exact-byte checksum and reader for both legacy indented and compact files.
+    string json=JsonUtility.ToJson(data);
     int start=json.IndexOf(Placeholder,StringComparison.Ordinal);
     data.checksum=Digest(json);
     json=json.Remove(start,Placeholder.Length).Insert(start,data.checksum);

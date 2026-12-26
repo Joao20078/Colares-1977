@@ -26,6 +26,7 @@ namespace Colares.EditorTools {
     Directory.CreateDirectory(path);
     if(Arg("-ui176"))path=InterfaceFolder;
     if(Arg("-beta177"))path=BetaFolder;
+    if(Arg("-stability184"))path="QA/Screenshots/Stability184/Opcoes/";
     Directory.CreateDirectory(path);
     File.WriteAllBytes(path+name+w+"x"+h+".png",pixels.EncodeToPNG());
     InspectType(menu,name+w);

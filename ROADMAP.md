@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.7 — Performance & Stability · RC184
+
+Verificação automatizada no Editor registrada na [RC184](My%20project/QA/Stability184.md). A próxima rodada de estabilidade deve incluir uma partida contínua, as outras escolhas de encerramento e um ensaio longo de memória com vários ciclos de carregar, salvar e retornar ao menu.
+
 ## Beta 0.9.6 — World Polish · RC183
 
 Priorizar uma travessia livre em diferentes níveis de qualidade, com saves anteriores à revisão de terreno. Comparar variações de tempo de quadro nas transições da mata para o porto.

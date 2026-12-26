@@ -149,7 +149,7 @@ namespace Colares.EditorTools {
    Time.captureDeltaTime=1f/30;
    string root=Path.GetFullPath("QA/SlotTests");
    Directory.CreateDirectory(root);
-   string recent=Path.Combine(root,"round.txt");
+   string recent=Path.Combine(root,Arg("-stability184")?"round184.txt":"round.txt");
    var round=reopen?Guid.ParseExact(File.ReadAllText(recent),"N"):Guid.NewGuid();
    if(!reopen)File.WriteAllText(recent,round.ToString("N"));
    string session=Path.Combine(root,round.ToString("N"));
@@ -171,6 +171,15 @@ namespace Colares.EditorTools {
    if(Read<int>(menu,"page")==6)yield return K.Enter;
    yield return 12;
    if(!reopen){
+    if(Arg("-stability184")&&File.Exists(Path.Combine(root,"reference184.json"))){
+     Campaign163.TestRoot=Path.Combine(session,"indented");
+     Directory.CreateDirectory(Campaign163.Root);
+     File.Copy(Path.Combine(root,"reference184.json"),file(0));
+     Campaign163.Scan();
+     var old=Campaign163.Slot(0);
+     Assert(old!=null&&!Campaign163.Recovered(0)&&old.objects.Length>0,"Leitura direta de JSON anterior");
+     Debug.Log($"RC184 JSON anterior objetos={old.objects.Length} capítulo={old.chapter}");
+    }
     Campaign163.TestRoot=Path.Combine(session,"legacy");
     PlayerPrefs.SetInt("Colares.Progress",2);
     PlayerPrefs.SetInt("Colares.Expansion19",1);
@@ -220,6 +229,32 @@ namespace Colares.EditorTools {
     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 12;
     yield return K.Escape;yield return 20;
     Assert(Campaign163.Slot(0).photos.Length==1&&Campaign163.Photos().Any(),"Foto persistente");
+    if(Arg("-stability184")){
+     var display=Object.FindAnyObjectByType<RetroDisplay36>();
+     display.SetFilter(2);yield return 5;
+     var camera=InteractionFocus120.View();
+     Assert(camera&&!camera.targetTexture,"Modo nativo sem textura intermediária");
+     var previous=Campaign163.Slot(0);
+     Campaign163.Request();
+     for(int tick=0;tick<140&&Campaign163.Pending;tick++)yield return 1;
+     var latest=Campaign163.Slot(0);
+     Assert(latest!=previous&&!Campaign163.Pending,"Checkpoint em modo nativo");
+     var filename=file(0)+".preview";
+     bool matches=false;
+     for(int tick=0;tick<100&&!matches;tick++){
+      yield return 1;
+      if(!File.Exists(filename))continue;
+      using var reader=new BinaryReader(File.Open(filename,FileMode.Open,FileAccess.Read,FileShare.Read|FileShare.Delete));
+      if(reader.ReadString()!=latest.id+"|"+latest.utc)continue;
+      var tex=new Texture2D(2,2);
+      matches=tex.LoadImage(reader.ReadBytes(524288))&&tex.width==288&&tex.height==162&&
+       tex.GetPixels32().Select(pixel=>pixel.g).Distinct().Count()>8;
+      Object.Destroy(tex);
+     }
+     Assert(matches,"Miniatura nativa do checkpoint mais recente");
+     Debug.Log("RC184 miniatura nativa 288x162 e carimbo do slot OK");
+     display.SetFilter(0);yield return 4;
+    }
     var drawer=Object.FindObjectsByType<InteractiveProp17>().First(v=>v.kind==InteractiveProp17.Kind.Drawer);
     drawer.Toggle();
     var radio=Object.FindAnyObjectByType<RadioBroadcast29>();
@@ -293,7 +328,12 @@ namespace Colares.EditorTools {
      Assert(Campaign163.GetInt("Colares.Dialogue1212.Seu Bento")==1&&Campaign163.GetInt("Colares.Ilha156")==9,"Relato e anomalias");
      Assert((Campaign163.GetInt("Colares.Edition164")!=0)==(i==8),"Restaurar edição "+i);
      Assert(d.inventory.Length==3&&Math.Abs(d.seconds-Campaign163.Seconds)<3,"Equipamento e tempo");
-     Assert(inv.Suggestion()<0?d.completed:Campaign163.Evidence[inv.Suggestion()]==d.objective,"Objetivo da próxima pista");
+     // The campaign follows the director. Suggestion tracks unfinished pairs
+     // and can legitimately disagree with the active destination after a detour.
+     int lead=inv.Destination();
+     Assert(lead<0?d.completed&&d.objective=="article.delivered":
+      !d.completed&&!inv.Has(lead)&&Campaign163.Evidence[lead]==d.objective,"Objetivo da próxima pista "+i);
+     if(Arg("-stability184"))Debug.Log($"RC184 destino {i} salvo={d.objective} ativo={lead} par={inv.Suggestion()}");
      Debug.Log($"RC163 leitura {i+1} máscara={Bits():X4} posição={visitor.transform.position} cena seguinte={i+1}");
      if(i==0||i==4||i==7||i==8){yield return K.Tab;yield return 9;Frame("chapter-"+(i+1));yield return 5;yield return K.Escape;yield return 4;}
     }

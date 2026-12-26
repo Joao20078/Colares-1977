@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Colares {
 public sealed class InteractiveProp17 : MonoBehaviour {
+ void OnEnable()=>Menu16.InvalidateSaveObjects();
+ void OnDisable()=>Menu16.InvalidateSaveObjects();
+ void OnDestroy()=>Menu16.InvalidateSaveObjects();
  public enum Kind { Door, Drawer, Switch, Pickup, Lid, Crank }
  internal AmbientSound130.Cue crankSound;
  float remaining;

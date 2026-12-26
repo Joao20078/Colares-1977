@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.7 — Performance & Stability · RC184
+
+A primeira interação usa áudio preparado no carregamento. A porta aplica uma rotação por quadro e usa o aviso de interação compartilhado. Os checkpoints usam JSON compacto compatível, referências de cena reaproveitadas e miniaturas assíncronas também no modo nativo. Os ensaios do Editor conferem objetivos pelo diretor de campanha, dez idiomas, modos de tela e tempo real de quadro.
+
 ## Beta 0.9.6 — World Polish · RC183
 
 Conjuntos domésticos ligados aos ofícios, floreiras, três interiores remotos, cabana da mata, estrutura da peixaria, 308 troncos, vegetação e reflexos do igarapé. Corrigidos o fim da rampa de madeira, baixadas inundadas pela água global, peças sobrepostas e proteção contra chuva.

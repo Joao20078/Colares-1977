@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.7 — Performance & Stability · RC184
+
+Na primeira residência, o P95 passou de 16,031 para 13,301 ms em 400 quadros por rodada. Um pico inicial isolado de 83,45 ms não se repetiu nas séries instrumentadas e ficou sem causa comprovada. As amostras do Editor não comprovam 60 FPS sustentados. Resta validar os modos físicos de vídeo e outras rotas do final. O perfil PC é o único disponível. Permanecem avisos de APIs obsoletas.
+
 ## Beta 0.9.6 — World Polish · RC183
 
 A medição do ramal foi feita no Editor com saída em 1080p e câmera PSX interna de 853 × 480. As rotas e as vistas fixas cobrem trechos definidos, sem garantir todo ponto fora da trilha. Ainda há avisos de APIs antigas. O teste da ponte verifica a supressão das partículas e o estado de exterior, sem medir a saída de áudio.
