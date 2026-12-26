@@ -190,6 +190,13 @@ namespace Colares.EditorTools {
     var creek=GameObject.Find("RC117 Deep Amazon/Creek surface").GetComponent<MeshRenderer>();
     int duplicate=active.Count(r=>r.transform.parent&&r.transform.parent.name=="RC1194 Interior"&&
      r.name is ("Pillow" or "Folded blanket" or "Pew backrest" or "Pew support" or "Wall cross arm" or "Wall cross upright"));
+    if(Arg("-release185")){
+     int traps=active.Count(r=>r.name=="Matapi");
+     Debug.Log($"RC185 xícaras={Count("Café na louça")} matapis={traps} peixaria={Count("Ribeira185")}");
+     Assert(Count("Café na louça")==13&&traps==2&&Count("Matapis da chegada")==1&&Count("Ribeira185")==1,"Objetos de época da RC185");
+     Assert(Count("Pescado156")+Count("Nadadeiras156")+Count("Escamas156")==0,"Bancada sem malhas sobrepostas");
+     Debug.Log("RC185 balcão sem duplicatas, dois matapis, 13 armários com louça");
+    }
     Debug.Log($"RC183 lotes={crafts} casas={rails} floreiras={sills} cabana={Count("Cabana da mata")} estiva={Count("Longarinas")} árvores={trees} ilhas={Count("Mururé")} sobreposições={duplicate} água={creek.sharedMaterial.shader.name}");
     Verify(crafts==3&&sills==8&&rails==13&&Count("Cabana da mata")==1&&Count("Longarinas")==1,"Conjuntos artesanais");
     Verify(duplicate==0&&trees==308&&Count("Mururé")==30,"Peças substituídas e vegetação");

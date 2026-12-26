@@ -1,0 +1,261 @@
+RC185 / Primeira inspeção após gerar as malhas (falhou)
+-------------------------------------------------------
+RC185 malha Ribeira185 vértices=28686 triângulos=9562
+RC185 malha Matapi vértices=8064 triângulos=2688
+RC185 malha Matapis da chegada vértices=660 triângulos=220
+RC185 malha Ágata • 0 vértices=1344 triângulos=448
+RC185 malha Ágata • 1 vértices=1344 triângulos=448
+RC185 malha Ágata • 2 vértices=1344 triângulos=448
+InvalidDataException: Objetos de época da RC185
+RC159 saída 1
+
+locations / Unity Editor
+------------------------
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 amostras=8704 falhas=0 duplicações=0 sem apoio NPC=0 maior delta por 12,5 cm=0,0295
+RC185 xícaras=13 matapis=2 peixaria=1
+RC185 balcão sem duplicatas, dois matapis, 13 armários com louça
+RC183 lotes=3 casas=13 floreiras=8 cabana=1 estiva=1 árvores=308 ilhas=30 sobreposições=0 água=Colares/River25
+RC183 passarela amostras=102 erro=0,0051
+RC183 casas secas 13/13, renderizadores=21779
+RC159 OK Vão de entrada Residencia norte 0
+RC159 OK Vão de entrada Residencia norte 1
+RC159 OK Vão de entrada Residencia norte 2
+RC159 OK Vão de entrada Residencia norte 3
+RC159 OK Vão de entrada Residencia norte 4
+RC159 OK Vão de entrada Residencia norte 5
+RC159 OK Vão de entrada Residencia norte 6
+RC159 OK Vão de entrada Residencia norte 7
+RC159 OK Vão de entrada Posto de investigacao
+RC159 OK Vão de entrada Comercio local
+RC159 OK Vão de entrada Capela secundaria
+RC159 saída 0
+
+campaign / Unity Editor
+-----------------------
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC178 cena 0 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=0 três planos, controle e moradores liberados
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC178 desembarque 853x480 câmera=Player camera amostragem=Point
+RC168 amostra cais frames=96 ms=1540.5 fps=62.32 mediana=15.62 p95=18.36 pico=0.079226 luz=False dia=1.00 corte=0 pos=(0.00, 0.37, -96.61)
+RC168 amostra quarto frames=96 ms=1007.0 fps=95.33 mediana=9.95 p95=12.90 pico=0.084868 luz=False dia=1.00 corte=0 pos=(-11.79, 0.84, -66.53)
+RC168 E=True id=0 tentativas=1 ponto=(-11.79, 0.84, -66.53)
+RC168 E=True id=7 tentativas=1 ponto=(-12.21, 0.84, -63.04)
+RC178 cena 1 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=1 três planos, controle e moradores liberados
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 E=True id=6 tentativas=1 ponto=(-50.00, 0.31, -31.53)
+RC168 E=True id=1 tentativas=1 ponto=(-46.19, 0.49, -14.26)
+RC178 cena 2 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=2 três planos, controle e moradores liberados
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 amostra noite frames=96 ms=1358.1 fps=70.69 mediana=13.70 p95=16.67 pico=0.077359 luz=False dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 amostra lanterna frames=96 ms=1529.0 fps=62.79 mediana=15.30 p95=19.12 pico=0.079637 luz=True dia=0.00 corte=104 pos=(0.00, 0.11, -75.00)
+RC168 E=True id=4 tentativas=1 ponto=(-18.60, -0.05, -46.29)
+RC168 E=True id=2 tentativas=1 ponto=(13.05, 0.76, -65.92)
+RC178 cena 3 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=3 três planos, controle e moradores liberados
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 E=True id=5 tentativas=1 ponto=(-11.39, 0.76, -12.53)
+RC168 E=True id=9 tentativas=1 ponto=(13.32, 0.24, 117.12)
+RC178 cena 4 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=4 três planos, controle e moradores liberados
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 E=True id=15 tentativas=1 ponto=(-6.49, -0.05, 115.12)
+RC168 E=True id=8 tentativas=1 ponto=(-11.31, 0.24, 117.12)
+RC178 cena 5 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=5 três planos, controle e moradores liberados
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 E=True id=11 tentativas=1 ponto=(-19.00, 0.24, 134.43)
+RC168 E=True id=10 tentativas=1 ponto=(0.68, 0.24, 185.12)
+RC178 cena 6 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=6 três planos, controle e moradores liberados
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 amostra ponte frames=96 ms=1055.9 fps=90.91 mediana=10.89 p95=13.69 pico=0.056786 luz=True dia=0.00 corte=96 pos=(190.50, 0.25, 8.00)
+RC168 E=True id=3 tentativas=1 ponto=(-0.01, 0.24, 186.23)
+RC168 E=True id=12 tentativas=1 ponto=(19.00, 0.24, 168.44)
+RC178 cena 7 853x480 câmera=Cinematic camera amostragem=Point
+RC181 filme=7 três planos, controle e moradores liberados
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC179Q conclusão Seu Bento máscara=1
+RC179Q conclusão Dona Celina máscara=3
+RC179Q conclusão Raimundo máscara=7
+RC179Q conclusão Luzia máscara=15
+RC179Q conclusão Antonio máscara=31
+RC179Q conclusão Francisca máscara=63
+RC168 E=True id=14 tentativas=1 ponto=(19.97, 0.24, 143.24)
+RC168 E=True id=13 tentativas=2 ponto=(240.26, 0.16, 35.08)
+RC178 cena 8 853x480 câmera=Cinematic camera amostragem=Point
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC174 partida resposta=1 fase=3
+RC181 filme=8 três planos, controle e moradores liberados
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC179Q seis pedidos preservados no epílogo
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+reload / Unity Editor
+---------------------
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC168 última ficha=13 próximo=-1 respostas=255
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC168 limite (-64.00, 0.39, -32.00) até (-69.35, 0.39, -32.00) chão=True
+RC168 recuperação da queda de (-69.35, -5.61, -32.00) para (-69.35, 0.35, -32.00)
+RC159 saída 0
+
+round2 / Unity Editor
+---------------------
+RC163 processo 2008, rodada d75c651c5ef54d7e8286e74846ca26d4, reabertura=False
+RC185 diretórios de teste, novo, legado com backup e prioridade do perfil atual OK
+RC184 JSON anterior objetos=105 capítulo=1
+RC163 legado OK máscaras e contadores
+RC184 miniatura nativa 288x162 e carimbo do slot OK
+RC163 gravação 1 máscara=0000 cursor=1 objetos=105
+RC163 gravação 2 máscara=0081 cursor=2 objetos=105
+RC163 gravação 3 máscara=00C3 cursor=3 objetos=105
+RC163 gravação 4 máscara=02C7 cursor=4 objetos=105
+RC163 gravação 5 máscara=02F7 cursor=5 objetos=105
+RC163 gravação 6 máscara=83F7 cursor=6 objetos=105
+RC163 gravação 7 máscara=87FF cursor=7 objetos=105
+RC163 gravação 8 máscara=9FFF cursor=8 objetos=105
+RC163 gravação 9 máscara=FFFF cursor=9 objetos=105
+RC163 encerramento com três slots independentes, principal 3 truncado
+RC159 saída 0
+
+reopen2 / Unity Editor
+----------------------
+RC163 processo 10724, rodada d75c651c5ef54d7e8286e74846ca26d4, reabertura=True
+RC184 destino 0 salvo=arrival.letter ativo=0 par=0
+RC163 leitura 1 máscara=0000 posição=(0.00, 0.37, -95.01) cena seguinte=1
+RC184 destino 1 salvo=pier.account ativo=6 par=1
+RC163 leitura 2 máscara=0081 posição=(0.00, 0.37, -95.01) cena seguinte=2
+RC184 destino 2 salvo=forest.map ativo=4 par=2
+RC163 leitura 3 máscara=00C3 posição=(0.00, 0.37, -95.01) cena seguinte=3
+RC184 destino 3 salvo=forest.map ativo=4 par=5
+RC163 leitura 4 máscara=02C7 posição=(0.00, 0.37, -95.01) cena seguinte=4
+RC184 destino 4 salvo=article.draft ativo=15 par=8
+RC163 leitura 5 máscara=02F7 posição=(0.00, 0.37, -95.01) cena seguinte=5
+RC184 destino 5 salvo=family.note ativo=11 par=3
+RC163 leitura 6 máscara=83F7 posição=(0.00, 0.37, -95.01) cena seguinte=6
+RC184 destino 6 salvo=family.note ativo=11 par=11
+RC163 leitura 7 máscara=87FF posição=(0.00, 0.37, -95.01) cena seguinte=7
+RC184 destino 7 salvo=witness.letter ativo=14 par=13
+RC163 leitura 8 máscara=9FFF posição=(0.00, 0.37, -95.01) cena seguinte=8
+RC184 destino 8 salvo=article.delivered ativo=-1 par=-1
+RC163 leitura 9 máscara=FFFF posição=(0.00, 0.37, -95.01) cena seguinte=9
+RC163 reabertura concluída, oito capítulos, final, terreno, colisão e integridade OK
+RC159 saída 0
+
+arrival / Unity Editor
+----------------------
+RC178 01-primeiro-passo filtro=True alvo=853x480 escala=1
+RC178 26-retomada filtro=True alvo=853x480 escala=1
+RC178 27-mapa-no-porto filtro=True alvo=853x480 escala=1
+RC178 02-caminho filtro=True alvo=853x480 escala=1
+RC178 03-caderno filtro=True alvo=853x480 escala=1
+RC178 04-mapa filtro=True alvo=853x480 escala=1
+RC178 05-visor filtro=True alvo=853x480 escala=1
+RC178 06-antes filtro=True alvo=853x480 escala=1
+RC159 OK Conversar com E
+RC178 07-conversa filtro=True alvo=853x480 escala=1
+RC178 08-depois filtro=True alvo=853x480 escala=1
+RC178 28-pouso filtro=True alvo=853x480 escala=1
+RC178 29-porta filtro=True alvo=853x480 escala=1
+RC184 janela 1920x1080, câmera 853x480, passo=0,03333334 GPU=NVIDIA GeForce RTX 3050 CPU=AMD Ryzen 5 4600G with Radeon Graphics
+RC184 ciclo 0 alocadoMiB=1148 monoMiB=95
+RC159 OK Terminar checkpoint 0
+RC159 OK Giro e batente 0
+RC159 OK Intenção da porta no checkpoint 0
+RC184 instantâneo 0 folha=1981 objetos=105 bytes=14678
+RC184 ciclo 1 alocadoMiB=1148 monoMiB=96
+RC159 OK Terminar checkpoint 1
+RC159 OK Giro e batente 1
+RC159 OK Intenção da porta no checkpoint 1
+RC184 instantâneo 1 folha=33 objetos=105 bytes=14676
+RC184 ciclo 2 alocadoMiB=1148 monoMiB=97
+RC159 OK Terminar checkpoint 2
+RC159 OK Giro e batente 2
+RC159 OK Intenção da porta no checkpoint 2
+RC184 instantâneo 2 folha=1981 objetos=105 bytes=14677
+RC184 ciclo 3 alocadoMiB=1149 monoMiB=98
+RC159 OK Terminar checkpoint 3
+RC159 OK Giro e batente 3
+RC159 OK Intenção da porta no checkpoint 3
+RC184 instantâneo 3 folha=12 objetos=105 bytes=14677
+RC184 ciclo 4 alocadoMiB=1149 monoMiB=101
+RC159 OK Terminar checkpoint 4
+RC159 OK Giro e batente 4
+RC159 OK Intenção da porta no checkpoint 4
+RC184 instantâneo 4 folha=1975 objetos=105 bytes=14677
+RC178 30-carta filtro=True alvo=853x480 escala=1
+RC178 31-descoberta filtro=True alvo=853x480 escala=1
+RC178 32-pista filtro=True alvo=853x480 escala=1
+RC159 saída 0
+
+ui2 / Unity Editor
+------------------
+RC162 tabela pt-BR = 1135
+RC162 tabela en = 1135
+RC162 tabela es = 1135
+RC162 tabela fr = 1135
+RC162 tabela de = 1135
+RC162 tabela it = 1135
+RC162 tabela ru = 1135
+RC162 tabela zh-Hans = 1135
+RC162 tabela ja = 1135
+RC162 tabela ko = 1135
+RC159 conflitos rejeitados 300
+RC185 biblioteca=6 xícaras=13 matapis=2 mercado=1
+RC185 logo 1672x941, ícone 512, abertura pulável
+RC162 tabela pt-BR = 1135
+RC162 tabela en = 1135
+RC162 tabela es = 1135
+RC162 tabela fr = 1135
+RC162 tabela de = 1135
+RC162 tabela it = 1135
+RC162 tabela ru = 1135
+RC162 tabela zh-Hans = 1135
+RC162 tabela ja = 1135
+RC162 tabela ko = 1135
+RC184 vídeo 20 tamanhos, 3 modos, 20 combinações com Hz no seletor
+RC177 qualidade limitada ao perfil único
+RC177 opções 40 ajustes no rascunho, dez idiomas, padrões e cancelamento
+RC176 confirmação de vídeo revertida pelo relógio
+RC176 aplicação de FOV e distância
+RC185 remapeamento e restauração de 15 comandos
+RC185 cinco cartelas em dez idiomas e avisos de terceiros
+RC176 fim de percurso
+RC159 saída 0
+
+erase2 / Unity Editor
+---------------------
+RC163 processo 1532, rodada dedd65278a3943d9b183b5564985c11b, reabertura=False
+RC159 captura excluir 1216x624
+RC159 captura excluir-ampliado 1216x624
+RC159 captura confirmar-exclusao 1216x624
+RC159 captura excluido 1216x624
+RC185 exclusão pelo menu, mouse, Cancelar, Esc, Delete, setas, confirmação, miniaturas, legado, slot ativo, vazio e dois vizinhos intactos
+RC159 saída 0
+
+empty2 / Unity Editor
+---------------------
+RC163 processo 1488, rodada dedd65278a3943d9b183b5564985c11b, reabertura=True
+RC185 exclusão persistiu em outro processo, sem retorno pelo legado ou backup
+RC159 saída 0
+
+Tools/release185.py / código de saída 1
+---------------------------------------
+2082 arquivos alcançados {'Voz antiga': 6}
+problema	arquivo	primeira referência
+Voz antiga	Assets/Resources/Colares/Voices/antonio.wav	Resources
+Voz antiga	Assets/Resources/Colares/Voices/dona_celina.wav	Resources
+Voz antiga	Assets/Resources/Colares/Voices/francisca.wav	Resources
+Voz antiga	Assets/Resources/Colares/Voices/luzia.wav	Resources
+Voz antiga	Assets/Resources/Colares/Voices/raimundo.wav	Resources
+Voz antiga	Assets/Resources/Colares/Voices/seu_bento.wav	Resources

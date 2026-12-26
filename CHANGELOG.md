@@ -1,5 +1,9 @@
 # Changelog
 
+## Beta 0.9.9 — Release Preparation · RC185
+
+Peixaria e matapis remodelados, louça nas casas, desembarque e segunda via revistos, abertura e pausa ajustadas. Os slots oferecem exclusão com confirmação em dez idiomas, respeitam a partida ativa e preservam o álbum compartilhado. Nome, empresa, versão e perfil legado ajustados para a Beta.
+
 ## Beta 0.9.7 — Performance & Stability · RC184
 
 A primeira interação usa áudio preparado no carregamento. A porta aplica uma rotação por quadro e usa o aviso de interação compartilhado. Os checkpoints usam JSON compacto compatível, referências de cena reaproveitadas e miniaturas assíncronas também no modo nativo. Os ensaios do Editor conferem objetivos pelo diretor de campanha, dez idiomas, modos de tela e tempo real de quadro.

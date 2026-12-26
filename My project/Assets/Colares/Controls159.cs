@@ -17,8 +17,9 @@ namespace Colares {
    (Lex.Key("Controls.15"),Key.Escape),(Lex.Key("Controls.16"),Key.Enter),(Lex.Key("Controls.17"),Key.UpArrow),(Lex.Key("Controls.18"),Key.DownArrow),
    (Lex.Key("Controls.19"),Key.LeftArrow),(Lex.Key("Controls.20"),Key.RightArrow)
   };
+  // F10 and -colaresBenchmark are opt-in outside the Editor.
   // Keep the enum order and saved action names stable across player and Editor.
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || COLARES_DIAGNOSTICS
   public const int Editable=(int)Cmd.Close;
 #else
   public const int Editable=(int)Cmd.Stats;

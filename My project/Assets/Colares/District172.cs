@@ -33,6 +33,7 @@ namespace Colares {
    if(finishes==null){
     finishes=new();
     foreach(var model in Resources.LoadAll<Mesh>("Colares/Oficios183"))finishes[model.name]=model;
+    foreach(var model in Resources.LoadAll<Mesh>("Colares/Ribeira185"))finishes[model.name]=model;
    }
    finishes.TryGetValue(label,out var mesh);
    return mesh;
@@ -75,6 +76,17 @@ namespace Colares {
     }
    }
    var planks=GameObject.Find("Ribeira 156");
+   var catchMesh=Finish("Ribeira185");
+   var counter=planks?planks.transform.Find("Pescado156"):null;
+   if(counter&&catchMesh&&!planks.transform.Find(catchMesh.name)){
+    var display=Mount(planks.transform,catchMesh,new[]{detailMaterial});
+    display.transform.localPosition=counter.localPosition;
+    foreach(string legacy in new[]{"Pescado156","Escamas156","Nadadeiras156"}){
+     var old=planks.transform.Find(legacy);
+     if(old&&old.TryGetComponent<Renderer>(out var renderer))renderer.enabled=false;
+    }
+    Lod(display,.061f);
+   }
    var supports=Finish("Longarinas");
    if(planks&&supports&&!planks.transform.Find(supports.name))
     Lod(Mount(planks.transform,supports,new[]{detailMaterial}),.069f);

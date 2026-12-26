@@ -46,6 +46,7 @@ public sealed class Narrative121:MonoBehaviour {
  }
  internal static string Heading(int opening)=>Lex.Key("Press.head"+opening);
  internal static string Lead(int opening)=>Lex.Key("Press.lead"+opening);
+ internal static string CrossingLine=>CampaignDirector174.Reply==0?Lex.Key("Press.knock"):CampaignDirector174.Line("end");
  internal static string Account(){
   int id=Campaign163.GetInt("Colares.LastProof164")-1;
   if(Corrected(id)){
@@ -66,6 +67,7 @@ public sealed class Narrative121:MonoBehaviour {
    if(reader>=0)Lex.Line(Objectives1201.ResidentName(reader),small);
    Lex.Line(CampaignDirector174.ReturnLine,ink);
    Lex.Line(Lex.Key("Via.last"+Opening),ink);
+   Lex.Line(CrossingLine,ink);
    Lex.Line(Lex.Key("Via.name"),ink);
    GUILayout.Space(10);
   }

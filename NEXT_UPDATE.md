@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Beta 0.9.9 — Release Preparation · RC185
+
+Preparar a RC1 a partir do índice limpo com Git LFS. Repetir Tools/release185.py e Tools/notices166.py na pasta do projeto. Conferir as licenças, jogar 30 minutos sem reposicionamento, testar os outros finais e a migração com dados descartáveis. Preservar a build anterior.
+
 ## Beta 0.9.7 — Performance & Stability · RC184
 
 Medir as portas restantes sob chuva e com a lanterna, incluindo entrada obstruída e discos mais lentos. Repetir o percurso sem reposicionamento e conferir as opções reais de vídeo quando uma build for autorizada. Manter o perfil de testes isolado dos dados dos jogadores.

@@ -353,8 +353,17 @@ public sealed class Cinematic15 : MonoBehaviour {
     bool south=VillageSet159.AtLanding(eye.position);
    var aim=Quaternion.LookRotation((south?new Vector3(-2.46f,.13f,-92.72f):new Vector3(-9.9f,1.95f,-65))-start);
    float pass=Reduced?1:u;
-   cinematic.transform.SetPositionAndRotation(Vector3.Lerp(start,eye.position,pass),
-    Quaternion.Slerp(aim,eye.rotation,pass));
+   var at=Vector3.Lerp(start,eye.position,pass);
+   // The mooring gives way to the sale on the left, then the player's axis.
+   // End on the actual gameplay pose, even at an accessibility-adjusted FOV.
+   var direction=Quaternion.Slerp(aim,eye.rotation,pass);
+   if(south&&!Reduced){
+    var sale=Quaternion.LookRotation(new Vector3(-5.38f,1.64f,-71.19f)-at);
+    float glance=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,.57f,t))*
+     (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.61f,.96f,t)));
+    direction=Quaternion.Slerp(direction,sale,glance*.84f);
+   }
+   cinematic.transform.SetPositionAndRotation(at,direction);
    cinematic.fieldOfView=Mathf.Lerp(49,playerFov,pass);
    if(phase==0&&t>.34f){
     phase=1;
@@ -522,7 +531,7 @@ public sealed class Cinematic15 : MonoBehaviour {
      var lens=cinematic.transform;
      if(phase<1&&t>.315f){phase=1;SoundAtHull(lens,false);}
      if(phase<2&&t>.361f){phase=2;SoundAtHull(lens,false);}
-     if(phase<3&&t>(memory==2?.735f:.612f)){
+     if(phase<3&&t>AnswerAt(memory)){
       phase=3;
       if(memory==1){
        var answer=lens.position+lens.forward*5+Vector3.down;
@@ -531,6 +540,7 @@ public sealed class Cinematic15 : MonoBehaviour {
      }
      float wake=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.36f,.53f,t))*
         Mathf.SmoothStep(0,1,Mathf.InverseLerp(.76f,.62f,t));
+     if(AmbientSound130.ReduceFlashes)wake*=.22f;
      if(atmosphere&&wake>0){
       if(memory==1)atmosphere.Countercurrent(new Vector3(-70-12*t,-.19f,-31+5*t),wake);
       else atmosphere.ReelLight(new(-69-7*t,.51f,-30+4*t),wake*.83f,memory==0,true);
@@ -550,6 +560,9 @@ public sealed class Cinematic15 : MonoBehaviour {
     id==26?.09f:.34f,true,sequence==5?.69f:1);
   }
  }
+ // The unanswered crossing has a longer silence. The subtitle must not
+ // reveal the reply before Miguel hears it.
+ static float AnswerAt(int memory)=>memory==2?.735f:.612f;
  const float DeskAt=4.4f,ReturnAt=15.8f,PressCut=.535f,LastCut=.766f;
  bool ReadingBack=>sequence==8&&beat==24&&elapsed>=ReturnAt;
  bool readerShot;
@@ -660,7 +673,10 @@ public sealed class Cinematic15 : MonoBehaviour {
   }
   Fill(x+space*1.8f,y+space*1.5f,width,height,new(.021f,.031f,.035f,.91f));
   Fill(x-space*.6f,y+space*.7f,width,height,new(.34f,.284f,.21f));
-  Fill(x,y,width,height,new(.886f,.803f,.644f));
+  GUI.color=new(1,1,1,reveal);
+  Folio176.Paper(new(x,y,width,height),true);
+  GUI.color=old;
+  Fill(x,y,width,height,new(.961f,.855f,.69f,.36f));
   Fill(x+width*.485f,y,1,height,new(.39f,.22f,.14f,.12f));
   Fill(x+width*.485f+1,y,2,height,new(1,1,.88f,.18f));
   x+=pad;y+=space*2.5f;
@@ -716,6 +732,14 @@ public sealed class Cinematic15 : MonoBehaviour {
    Lex.Label(new(x+.14f*width,y+.048f*height,.58f*width,height*.14f),Lex.Key("Via.copy"),label);
    label.alignment=TextAnchor.MiddleRight;
    Lex.Label(new(x+.68f*width,y+.048f*height,.27f*width,height*.14f),"COLARES   /   1977",label);
+   // A sheet folded into thirds and the two staple holes from the copy.
+   for(int fold=1;fold<=2;fold++){
+    float at=.34f*fold;
+    Paper(.005f,at,.99f,.004f,new(.28f,.184f,.11f,.21f));
+    Paper(.005f,at+.004f,.99f,.003f,new(1,.95f,.82f,.45f));
+   }
+   Paper(.041f,.092f,.007f,.013f,new(.17f,.11f,.074f,.82f));
+   Paper(.041f,.158f,.007f,.013f,new(.17f,.11f,.074f,.82f));
    float glow=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.17f,.49f,t));
    // Reflect along the page's own fold, after camera rotation.
    GUI.matrix*=Matrix4x4.TRS(new Vector3(2*pivot.x,0,0),Quaternion.identity,new Vector3(-1,1,1));
@@ -775,8 +799,8 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(beat==13)subtitle=Lex.Key("West.sheet");
   if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
   if(ReadingBack)subtitle=CampaignDirector174.ReturnLine;
-  if(sequence==8&&beat==25)subtitle=localTime<.33f?Lex.Key("Via.last"+lead):localTime<.62f?"":
-   memory!=0?CampaignDirector174.Line("end"):Lex.Key("Press.knock");
+  if(sequence==8&&beat==25)subtitle=localTime<.33f?Lex.Key("Via.last"+lead):localTime<AnswerAt(memory)+.015f?"":
+   Narrative121.CrossingLine;
   bar=Mathf.Max(bar,face.CalcHeight(Lex.Content(subtitle),w*.906f)+12);
   bool arriving=sequence==0&&!prologue&&beat==2;
   float handoff=arriving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.79f,.99f,localTime)):0;
@@ -794,10 +818,14 @@ public sealed class Cinematic15 : MonoBehaviour {
    Lex.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
    Lex.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),Lex.Key("Cinematic.47"),detail);
    Ink(.082f*w,.64f*h,.232f*w,2,brass);
-   var notice=RetroPrompt143.Style(Mathf.Clamp(Mathf.RoundToInt(h/43),15,28),paper);
+   var notice=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/43),15,28)),paper);
  notice.alignment=TextAnchor.MiddleLeft;notice.wordWrap=true;
- Ink(.067f*w,.663f*h,.86f*w,.172f*h,new Color(.01f,.019f,.016f,.79f));
- Lex.Label(new Rect(.082f*w,.669f*h,.82f*w,.16f*h),Lex.Key("Menu.inspired"),notice);
+   var fiction=Lex.Content(Lex.Key("Menu.inspired"));
+   float available=Mathf.Max(h*.105f,h*.328f-bar);
+   while(notice.fontSize>12&&notice.CalcHeight(fiction,w*.82f)>available-14)notice.fontSize--;
+   float noticeHeight=Mathf.Min(available,notice.CalcHeight(fiction,w*.82f)+14);
+   Ink(.067f*w,.663f*h,.86f*w,noticeHeight,new Color(.01f,.019f,.016f,.84f));
+   GUI.Label(new Rect(.082f*w,.663f*h+5,.82f*w,noticeHeight-9),fiction,notice);
    if(View176.Active.subtitles)Lex.Label(new Rect(.047f*w,h-bar,.906f*w,bar),subtitle,face);
    Matte(Mathf.Max(1-prologueTime*1.5f,(u-.93f)/.07f));
   }else if(ReadingBack){

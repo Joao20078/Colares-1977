@@ -102,7 +102,22 @@ namespace Colares.EditorTools {
    Campaign163.TestRoot=Path.GetFullPath("QA/SlotTests/"+System.Guid.NewGuid().ToString("N"));
    Campaign163.Scan();Lex.Select(0,true);
    Time.captureDeltaTime=1f/30;
-   if(Read<bool>(menu,"splash"))yield return K.Space;
+   if(Arg("-release185")){
+    var pieces=Resources.LoadAll<Mesh>("Colares/Ribeira185");
+    var all=Object.FindObjectsByType<MeshRenderer>();
+    Debug.Log($"RC185 biblioteca={pieces.Length} xícaras={all.Count(o=>o.name=="Café na louça")} matapis={all.Count(o=>o.name=="Matapi")} mercado={all.Count(o=>o.name=="Ribeira185")}");
+    var mark=Read<Texture2D>(menu,"mark");
+    Assert(mark&&mark==Resources.Load<Texture2D>("Colares/SombraGames")&&mark.width>=1024,"Logo original");
+    var icon=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Colares/Art/SombraIcon166.png");
+    Assert(icon&&icon.width==512&&icon.height==512,"Ícone oficial 512");
+    typeof(Menu16).GetField("splash",Hidden).SetValue(menu,true);
+    typeof(Menu16).GetField("elapsed",Hidden).SetValue(menu,0f);
+    yield return 36;Frame("sombra");yield return 4;
+    Assert(Read<bool>(menu,"splash"),"Abertura em curso");
+    yield return K.Space;yield return 4;
+    Assert(!Read<bool>(menu,"splash"),"Pular abertura");
+    Debug.Log($"RC185 logo {mark.width}x{mark.height}, ícone {icon.width}, abertura pulável");
+   }else if(Read<bool>(menu,"splash"))yield return K.Space;
    if(Read<int>(menu,"page")==6)yield return K.Enter;
    if(Arg("-scout176")){
     yield return 23;
@@ -199,10 +214,38 @@ namespace Colares.EditorTools {
     yield return K.RightArrow;yield return K.RightArrow;yield return K.DownArrow;yield return K.DownArrow;yield return K.DownArrow;
     yield return K.Enter;yield return 15;
     Assert(Read<int>(menu,"page")==5,"Página de teclas");Frame("teclas");yield return 5;
+    if(Arg("-release185")){
+     for(int c=0;c<Controls159.Editable;c++){
+      var cmd=(Cmd)c;
+      var key=c%2==0?K.Digit1:K.Q;
+      Controls159.Begin(cmd);yield return 2;yield return key;
+      Assert(Controls159.Listening<0&&Controls159.Binding(cmd)==key,"Remapeamento "+cmd);
+      Controls159.Reset();yield return 2;
+     }
+     Debug.Log($"RC185 remapeamento e restauração de {Controls159.Editable} comandos");
+    }
     yield return K.Escape;
    }
    yield return K.Escape;yield return K.DownArrow;yield return K.Enter;yield return 65;
-   Frame("creditos");yield return 4;yield return K.Escape;yield return 6;
+   Frame("creditos");yield return 4;
+   if(Arg("-release185")){
+    Assert(Read<int>(menu,"page")==4,"Créditos no menu");
+    yield return K.Tab;yield return 5;
+    Assert(Read<int>(menu,"noticePage")==0,"Avisos externos");
+    Frame("licencas");yield return 5;yield return K.Escape;yield return 4;
+    for(int card=0;card<5;card++){
+     for(int lang=0;lang<Lex.Codes.Length;lang++){
+      Lex.Select(lang);
+      typeof(Menu16).GetField("creditTime",Hidden).SetValue(menu,card*6.8f+2);
+      yield return 3;
+      InspectType(menu,"cartela-"+card+"/"+Lex.Codes[lang]);
+      if(lang==0){Frame("ficha-"+card);yield return 4;}
+     }
+    }
+    Lex.Select(0,true);
+    Debug.Log("RC185 cinco cartelas em dez idiomas e avisos de terceiros");
+   }
+   yield return K.Escape;yield return 6;
    yield return K.DownArrow;yield return K.Enter;yield return 12;Frame("confirmar");yield return 4;yield return K.Escape;
    yield return K.DownArrow;yield return K.Enter;yield return 16;
    Frame("vazios");yield return 4;yield return K.Enter;yield return 3;Frame("carregamento");yield return 5;

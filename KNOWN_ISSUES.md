@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Beta 0.9.9 — Release Preparation · RC185
+
+O verificador de distribuição encontrou seis WAV locais em Resources/Colares/Voices. Ainda faltam confirmações de procedência, validação da troca de perfil e preferências do Windows, desempenho prolongado e revisão linguística. A evidência 13 exigiu duas aproximações no percurso do Editor. [Detalhes](My%20project/QA/Release185.md).
+
 ## Beta 0.9.7 — Performance & Stability · RC184
 
 Na primeira residência, o P95 passou de 16,031 para 13,301 ms em 400 quadros por rodada. Um pico inicial isolado de 83,45 ms não se repetiu nas séries instrumentadas e ficou sem causa comprovada. As amostras do Editor não comprovam 60 FPS sustentados. Resta validar os modos físicos de vídeo e outras rotas do final. O perfil PC é o único disponível. Permanecem avisos de APIs obsoletas.

@@ -11,7 +11,7 @@ namespace Colares {
   bool invertPad;
   int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>9,_=>10};
   void Go(int target,int row=0){
-   recap=-1;page=target;selection=row;transition=1;confirmation=0;drag=-1;
+   eraseFocus=false;recap=-1;page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
   void ReadOptions(bool reset){
    draft=reset?View176.Standard:View176.Active;videoStart=0;
@@ -108,9 +108,10 @@ namespace Colares {
      return;
     }
     if(!accept)return;
-    if(action==1)Begin(1);
+    if(action==EraseSlot)ConfirmErase();
+    else if(action==1)Begin(1);
     else if(action==3)ManualSave();
-    else {if(page==2&&Safe()&&!WriteSlot(Campaign163.Active,false))return;Application.Quit();}
+    else if(action==2){if(page==2&&Safe()&&!WriteSlot(Campaign163.Active,false))return;Application.Quit();}
     return;
    }
    switch(page){
@@ -230,6 +231,13 @@ namespace Colares {
     if(v!=0)selection=(selection+v+10)%10;
     if(h!=0)selection=(selection+5)%10;
    }else{
+    if(page==7){
+     if(!Pad&&Keyboard.current?.deleteKey.wasPressedThisFrame==true){
+      AskErase(selection);Consume();return;
+     }
+     if(v!=0||h<0||!CanEraseSlot(selection))eraseFocus=false;
+     else if(h>0)eraseFocus=true;
+    }
     int count=page==1?5:page==2?9:page==7?4:1;
     selection=(selection+count+v)%count;
    }

@@ -50,6 +50,24 @@ namespace Colares {
     mud.GetComponent<Renderer>().SetPropertyBlock(block);
    }
    lamp(new(-.81f,2.34f,-88.64f),.83f,true);
+   void Detail(string name,Vector3 origin,float scale){
+    var mesh=District172.Finish(name);
+    if(!mesh)return;
+    var prop=new GameObject(name);
+    prop.transform.SetParent(quay,false);
+    prop.transform.localPosition=origin;
+    prop.transform.localScale=Vector3.one*scale;
+    prop.AddComponent<MeshFilter>().sharedMesh=mesh;
+    prop.AddComponent<MeshRenderer>().sharedMaterial=set.paint;
+    int layer=LayerMask.NameToLayer("Detalhes da vila");
+    if(layer>=0)prop.layer=layer;
+   }
+   Detail("Matapis da chegada",Vector3.zero,1);
+   foreach(var spot in new[]{new Vector3(-2.46f,2,-80.75f),new Vector3(-3.18f,2,-80.39f)}){
+    if(!surface.Raycast(new Ray(spot,Vector3.down),out var hit,3))continue;
+    Detail("Matapi",hit.point-Vector3.up*.026f,spot.x> -3?1.24f:.92f);
+    plant("Samambaia",hit.point+new Vector3(-.25f,-.065f,-.49f),spot.x*37,.76f);
+   }
    // Retain the outer fences, open only the stretch reached by the new soil.
    foreach(var c in Physics.OverlapBox(new(0,1,-89),new(.2f,1,.2f),Quaternion.identity,~0,QueryTriggerInteraction.Ignore)){
     if(c.name!="Map boundary"||!(c is BoxCollider)||c.bounds.size.x<109||Mathf.Abs(c.bounds.center.z+89)>.1f)continue;

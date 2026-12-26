@@ -40,7 +40,7 @@ public sealed partial class Menu16 : MonoBehaviour {
  snap=PlayerPrefs.GetInt("Colares.Snap",1)>0;grain=PlayerPrefs.GetFloat("Colares.Grain",.15f);
  scale=PlayerPrefs.GetFloat("Colares.Scale",1);
  filter=Mathf.Clamp(PlayerPrefs.GetInt("Colares.Filter",0),0,2);
- display=FindFirstObjectByType<RetroDisplay36>();
+ display=FindAnyObjectByType<RetroDisplay36>();
  AudioListener.volume=1;QualitySettings.SetQualityLevel(Mathf.Clamp(PlayerPrefs.GetInt("Colares.Quality",QualitySettings.GetQualityLevel()),0,QualitySettings.names.Length-1),true);StartVideo();
  if(gameplay){gameplay.fieldOfView=View176.Active.fov;gameplay.farClipPlane=View176.Active.distance;}
  Pause();
@@ -62,7 +62,7 @@ public sealed partial class Menu16 : MonoBehaviour {
  backdrop.transform.LookAt(new Vector3(-59.4f,1.56f,-26.5f+.32f*Mathf.Sin(t*.83f)));
  }
  void Pause(){if(paused)return;AmbientSound130.Play(AmbientSound130.Cue.Pause,AmbientSound130.Bus.Interface);paused=true;oldTime=Time.timeScale;oldLock=Cursor.lockState;oldVisible=Cursor.visible;Time.timeScale=0;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
- void Resume(){if(!paused)return;var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}paused=false;page=0;splash=false;if(screen)screen.enabled=false;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
+ void Resume(){if(!paused)return;var player=FindAnyObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}paused=false;page=0;splash=false;if(screen)screen.enabled=false;Time.timeScale=oldTime;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
  void Update(){
   if(page==8){
    if(!Notebook107.IsOpen){Desk=false;Go(2,editedBack);Consume();}
@@ -75,7 +75,7 @@ public sealed partial class Menu16 : MonoBehaviour {
   }
  }
  void LateUpdate(){CheckpointTick();if(page!=audiblePage){transition=1;audiblePage=page;audibleSelection=selection;}else if(page!=0&&selection!=audibleSelection){audibleSelection=selection;if(menuAudio&&tick)menuAudio.PlayOneShot(tick);}transition=Mathf.MoveTowards(transition,0,Time.unscaledDeltaTime*3);UpdateBackdrop();if(EndingRoll)Present();else if(paused&&page!=8){Present();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}}
- void Begin(int action){pending=action;travelDuration=Reduced?.14f:.44f;startAt=Time.unscaledTime+travelDuration;confirmation=0;}
+ void Begin(int action){pending=action;travelDuration=Reduced?.32f:.86f;startAt=Time.unscaledTime+travelDuration;confirmation=0;}
  internal static bool Desk {get;private set;}
  void OpenDesk(bool sketch){
   if(!Notebook107.FromPause(sketch))return;
@@ -90,7 +90,7 @@ public sealed partial class Menu16 : MonoBehaviour {
   PlayerPrefs.SetFloat("Colares.Grain",grain);PlayerPrefs.SetInt("Colares.Snap",snap?1:0);
   StoreVideo();if(display)display.SetFilter(filter);
   PlayerPrefs.SetInt("Colares.Filter",filter);
-  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindFirstObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}AmbientSound130.Store();PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.Save();}
+  PlayerPrefs.SetFloat("Colares.Sensitivity",sensitivity);PlayerPrefs.SetFloat("Colares.CameraMotion",motion);var player=FindAnyObjectByType<FoundationPlayer>();if(player){player.sensitivity=sensitivity;player.cameraMotion=Reduced?0:motion;}AmbientSound130.Store();PlayerPrefs.SetInt("Colares.Quality",QualitySettings.GetQualityLevel());PlayerPrefs.SetFloat("Colares.Scale",scale);PlayerPrefs.Save();}
  void OnDisable(){Desk=false;RevertDisplay();if(editing)Discard();Cancel();ReleaseBackdrop();Resume();}
 }
 }

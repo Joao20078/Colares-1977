@@ -145,6 +145,13 @@ namespace Colares {
    var toggle=station.Find("Switch");
    if(!leaf||!pull||!baseUnit||!parcel||!toggle)return;
    Replace(baseUnit,"Guarda-louça",carcass);
+   var cup=District172.Finish("Ágata • "+id%3);
+   var topBoard=baseUnit.Find("Guarda-louça");
+   if(cup&&topBoard){
+    float side=id%2==0?1:-1;
+    var china=Place(topBoard,"Café na louça",cup,new(.171f*side,.457f,.051f));
+    china.transform.localRotation=Quaternion.Euler(0,side<0?158:21,0);
+   }
    Replace(leaf,"Porta almofadada",cupboards[kind]);
    Replace(pull,"Gaveta de talheres",drawer);
    Replace(parcel,"Caixote de feira",box);
@@ -152,7 +159,7 @@ namespace Colares {
    var lever=toggle.GetComponent<InteractiveProp17>();
    if(lever)lever.BindCabinet();
    if(lever&&lever.targetLight){
-    lever.targetLight.color=new Color(1,.69f,.39f);
+    lever.targetLight.color=kind%2==0?new Color(1,.734f,.466f):new Color(1,.674f,.368f);
     lever.targetLight.transform.localPosition=new(0,1.33f,.26f);
     var flame=Place(station,"Luz de leitura",wick,new(0,1.35f,.08f));
     flame.GetComponent<Renderer>().sharedMaterial=fire;

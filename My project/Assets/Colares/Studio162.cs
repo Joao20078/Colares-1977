@@ -76,7 +76,7 @@ namespace Colares {
    txt.fontStyle=display?FontStyle.Bold:FontStyle.Normal;
    txt.horizontalOverflow=HorizontalWrapMode.Wrap;txt.verticalOverflow=VerticalWrapMode.Truncate;
    txt.resizeTextForBestFit=true;
-   int size=display?pt:Mathf.RoundToInt(pt*Mathf.Clamp(TextScale,1,1.32f));
+   int size=display?pt:Mathf.RoundToInt(pt*Mathf.Clamp(TextScale,1,1.4f));
    size=Mathf.Max(1,Mathf.RoundToInt(size*unit));
    txt.fontSize=size;txt.resizeTextMinSize=Mathf.Min(Mathf.Max(1,Mathf.RoundToInt(13*unit)),size);txt.resizeTextMaxSize=size;
    txt.text=Lex.Show(words);
@@ -98,6 +98,12 @@ namespace Colares {
    for(int i=targets.Count-1;i>=0;i--){
     var (box,row,kind)=targets[i];
     if(drag>=0?kind!=2||row!=drag:!box.Contains(pos))continue;
+    if(kind==8){
+     selection=row;eraseFocus=true;
+     if(click)AskErase(row);
+     return;
+    }
+    eraseFocus=false;
     if(kind==7){if(click)Review(row);return;}
     if(kind==6){if(click)VideoLeaf(row);return;}
     if(kind==1){if(click)SwitchTab(row);return;}
@@ -118,7 +124,9 @@ namespace Colares {
    float pixels=surface?surface.width:Screen.width,lines=surface?surface.height:Screen.height;
    if(!surface&&(lastOutput.x!=Screen.width||lastOutput.y!=Screen.height)){
     lastOutput=new Vector2Int(Screen.width,Screen.height);
+#if UNITY_EDITOR
     Debug.Log($"Colares / UI {lastOutput.x}x{lastOutput.y} {screen.renderMode}, cenário {backdropTexture?.width}x{backdropTexture?.height}");
+#endif
    }
    unit=Mathf.Min(pixels/1280f,lines/720f)*Mathf.Clamp(scale,.80f,1.3f);
    unit=Mathf.Max(.01f,unit);screen.scaleFactor=1;
@@ -128,9 +136,21 @@ namespace Colares {
    sheet.alpha=1;
    if(splash){
     Paint(new(0,0,width,height),Color.black);
-    float opacity=Mathf.SmoothStep(0,1,elapsed/.69f)*Mathf.SmoothStep(0,1,(3-elapsed)/.63f);
-    float h=height*(Reduced?.60f:.585f+.023f*elapsed/3);
-    Logo((height-h)*.5f,h,opacity);
+    // Let the door emerge before the lettering. Both crops use the original
+    // artwork at a common, stationary pixel boundary. No flash or camera zoom.
+    float fade=Mathf.SmoothStep(0,1,(3-elapsed)/.68f);
+    float opacity=Mathf.SmoothStep(0,1,elapsed/.82f)*fade;
+    float h=Mathf.Min(height*.68f,width*.53f);
+    if(mark){
+     float w=h*mark.width/mark.height;
+     var top=new Rect((width-w)*.5f,(height-h)*.5f,w,h*.608f);
+     Paint(top,new Color(1,1,1,opacity),mark);
+     ((RawImage)pool[used-1]).uvRect=new Rect(0,.392f,1,.608f);
+     float signature=Reduced||AmbientSound130.ReduceFlashes?opacity:
+      Mathf.SmoothStep(0,1,(elapsed-.36f)/.72f)*fade;
+     Paint(new Rect(top.x,top.yMax,w,h-top.height),new Color(1,1,1,signature),mark);
+     ((RawImage)pool[used-1]).uvRect=new Rect(0,0,1,.392f);
+    }
     }else{
     if((InTitle||ShowingCredits||pending!=0)&&backdropTexture){
      if(nightPrint){
@@ -153,7 +173,10 @@ namespace Colares {
     else if(page==6)Pick();
     else if(page==7)SlotsPanel();
     else Settings();
-    if(!Reduced&&transition>.001f)Paint(new(0,0,width,height),new(0,0,0,.44f*transition));
+    if(!Reduced&&transition>.001f){
+     float cut=Mathf.SmoothStep(0,1,transition);
+     Paint(new(0,0,width,height),new(0,0,0,(AmbientSound130.ReduceFlashes?.14f:.31f)*cut));
+    }
    }
    for(int i=used;i<pool.Count;i++)pool[i].enabled=false;
   }
@@ -164,7 +187,7 @@ namespace Colares {
    Type(label,"S O M B R A    G A M E S",Mathf.RoundToInt(18*k),cream,Left,true,0);
    if(home&&Folio176.Head)
     Paint(new(x,height*.155f,393*k,199*k),Color.white,Folio176.Head);
-   else Type(new(x,height*.103f,width*.62f,height*.125f),home?"COLARES  —  1977":M("pause"),Mathf.RoundToInt(59*k),cream,Left,true);
+   else Type(new(x,height*.103f,width*.62f,height*.125f),home?"COLARES — 1977":M("pause"),Mathf.RoundToInt(59*k),cream,Left,true);
    int index=Campaign163.Latest;
    bool saved=index>=0;
    var items=home?homeKeys:pauseKeys;
@@ -172,12 +195,26 @@ namespace Colares {
    float RowY(int row)=>top+row*h+(row>1&&home&&saved?16*k:0);
    if(cursor<0||Reduced||transition>.92f)cursor=RowY(selection);
    cursor=Mathf.Lerp(cursor,RowY(selection),1-Mathf.Exp(-Time.unscaledDeltaTime*20));
-   Paint(new(x,cursor+h*.12f,5*k,h*.76f),gold);
+   float keyHeight=h*.68f;
+   float rail=x+3*k;
+   Paint(new(rail,top+h*.16f,Mathf.Max(1/unit,k),RowY(items.Length-1)-top+keyHeight),
+    new Color(gold.r,gold.g,gold.b,.19f));
+   Paint(new(x,cursor+h*.16f,6*k,keyHeight),gold);
+   if(!home&&Campaign163.Active>=0){
+    var progress=Campaign163.Slot(Campaign163.Active);
+    if(progress!=null){
+     var chapter=progress.completed?S("end"):Narrative121.Chapters[progress.chapter-1];
+     Type(new(x,height*.205f,width*.77f,31*k),Lex.Show(chapter)+"    ·    "+Lex.T(progress.location),
+      Mathf.RoundToInt(k*17),gold);
+    }
+   }
    for(int i=0;i<items.Length;i++){
     var rect=new Rect(x,RowY(i),Mathf.Min(493*k,width*.54f),h);
     bool on=selection==i;
     var name=items[i]=="chart"?Lex.T("Controls.9"):M(items[i]);
-    var text=new Rect(x+21*k,rect.y,rect.width-21*k,h);
+    float inset=(on?26:21)*k;
+    if(!Reduced)inset=(21+5*Mathf.SmoothStep(0,1,1-Mathf.Abs(cursor-rect.y)/h))*k;
+    var text=new Rect(x+inset,rect.y,rect.width-inset,h);
     Type(text,name,Mathf.RoundToInt(k*(home?27:24)),i==1&&!saved?ash:on?new Color(1,.911f,.748f):cream,Left,true);
     ((Text)pool[used-1]).fontStyle=on?FontStyle.Bold:FontStyle.Normal;
     Hit(rect,i);
@@ -200,8 +237,12 @@ namespace Colares {
   void Dialog(){
    float x=(width-665)*.5f,y=height*.5f-121;
    Paint(new(x,y,665,242),coal);Edge(new(x+7,y+7,651,228),Folio176.Amber);
-   Type(new(x+28,y+23,609,101),confirmation==3?S("overwrite"):M(confirmation==1?"replace":"leave"),30,cream,Middle,true);
-   Action(new(x+60,y+151,262,51),M("yes"),0);
+   bool erase=confirmation==EraseSlot;
+   if(erase){
+    Type(new(x+25,y+14,615,42),S("erase")+"    /    "+(chosen+1).ToString("00"),25,gold,Middle,true);
+    Type(new(x+30,y+57,605,80),S("eraseAsk"),21,cream,Middle);
+   }else Type(new(x+28,y+23,609,101),confirmation==3?S("overwrite"):M(confirmation==1?"replace":"leave"),30,cream,Middle,true);
+   Action(new(x+60,y+151,262,51),erase?S("erase"):M("yes"),0);
    Action(new(x+342,y+151,262,51),M("cancel"),1);
   }
   void Languages(float x,float y,float w,float h,bool first){

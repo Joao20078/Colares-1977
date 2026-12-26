@@ -43,6 +43,8 @@ namespace Colares.EditorTools {
    if(Arg("-world183"))path="QA/Screenshots/World183/"+(Arg("-prior183")?"Antes/":Arg("-walk183")?"Caminhos/":"Depois/");
    if(Arg("-stability184"))path="QA/Screenshots/Stability184/"+(Arg("-door179")?(Arg("-base184")?"Antes":"Depois"):
     Arg("-reload168")?"Retomada":Arg("-backup168")?"Backup":Arg("-campaign168")?"Campanha":Arg("-atlas")?"Idiomas":Arg("-ui176")?"Opcoes":"Slots")+"/";
+   if(Arg("-release185"))path="QA/Screenshots/Release185/"+(Arg("-world183")?"Mundo":Arg("-ui176")?"Menus":
+    Arg("-slots163")||Arg("-open163")?"Slots":Arg("-first178")?"Chegada":Arg("-reload168")?"Retorno":"Campanha")+"/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

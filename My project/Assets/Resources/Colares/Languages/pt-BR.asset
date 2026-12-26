@@ -4548,6 +4548,18 @@ MonoBehaviour:
     m_Localized: Deixar de acompanhar
     m_Metadata:
       m_Items: []
+  - m_Id: 1133
+    m_Localized: Excluir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134
+    m_Localized: "Excluir esta partida e sua c\xF3pia de seguran\xE7a? Esta a\xE7\xE3o n\xE3o pode ser desfeita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135
+    m_Localized: "Partida exclu\xEDda."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

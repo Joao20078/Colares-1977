@@ -1,5 +1,9 @@
 # Estado
 
+## Beta 0.9.9 — Release Preparation · RC185
+
+A rota principal chegou ao epílogo e reabriu com 16 evidências e duas fotos. A exclusão de um slot foi confirmada em outro processo, com os dois vizinhos intactos. [Relatório e limites](My%20project/QA/Release185.md) · [Galeria](My%20project/QA/Release185.html). Sem build.
+
 ## Beta 0.9.7 — Performance & Stability · RC184
 
 No Unity Editor, a Beta 0.9.7 passou pela rota principal até o epílogo, com retomadas por disco e ensaios de recuperação nos três slots. [Perfil e capturas](My%20project/QA/Stability184.html) · [Relatório técnico](My%20project/QA/Stability184.md). A build existente permanece intacta.

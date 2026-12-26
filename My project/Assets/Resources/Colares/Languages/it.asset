@@ -4548,6 +4548,18 @@ MonoBehaviour:
     m_Localized: Smetti di seguire
     m_Metadata:
       m_Items: []
+  - m_Id: 1133
+    m_Localized: Elimina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1134
+    m_Localized: "Eliminare questo salvataggio e la sua copia di sicurezza? L\u2019azione \xE8 irreversibile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1135
+    m_Localized: Salvataggio eliminato.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

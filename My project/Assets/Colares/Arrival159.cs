@@ -34,7 +34,8 @@ namespace Colares {
   internal static void Done(Lesson id){
    if(!Hints||!Needs(id))return;
    learned|=1<<(int)id;
-   Campaign163.SetInt(Progress,learned);PlayerPrefs.Save();
+   Campaign163.SetInt(Progress,learned);
+   if(Campaign163.Active<0)PlayerPrefs.Save();
   }
   internal static void Motion(float meters,float degrees){
    if(!Hints||Skipped)return;
@@ -47,7 +48,8 @@ namespace Colares {
   AtmosphericWeather26 sky;
   FoundationPlayer reporter;
   Cinematic15 film;
-  float since,next;
+  float since,next,orientAfter;
+  readonly float[] remindAt=new float[(int)Lesson.Light+1];
   bool offeredAtNight,offeredDirections;
   float directionUntil;
   VillageResident10 greeter;
@@ -69,7 +71,15 @@ namespace Colares {
    if(!practice&&!Menu16.FreeExploration&&Narrative121.Filed&&story.Length>0&&story.Total==story.Length)return;
    if(VillageDialogue10.Speaking){Done(Lesson.Talk);return;}
    if(Notebook107.IsOpen){Done(Lesson.Book);return;}
-   if(generation!=revision){generation=revision;next=since=directionUntil=0;offeredAtNight=offeredDirections=false;greeter=null;}
+   if(generation!=revision){
+    generation=revision;next=since=directionUntil=orientAfter=0;
+    System.Array.Clear(remindAt,0,remindAt.Length);
+    offeredAtNight=offeredDirections=false;greeter=null;
+   }
+   // Give the player a moment to find the village before the first prompt.
+   // Observe movement during the handoff so an experienced player sees no stale hint.
+   if(story.Total==0&&!practice&&film&&film.Playing)orientAfter=Time.time+.95f;
+   if(Time.time<orientAfter)return;
    if((film&&film.Playing)||StoryEvents1211.Active||InteractionFocus120.Blocked()||!InteractionFocus120.View())return;
    if(!Needs(current)&&since>0){next=Time.time+.25f;since=0;}
    var target=InteractionFocus120.Target();
@@ -77,7 +87,7 @@ namespace Colares {
    // Respect contextual actions and restart an interrupted reminder when control returns.
    if((sky&&!sky.Night)||Cinematic15.ClosedFrame==Time.frameCount)offeredAtNight=false;
    bool dark=!target&&Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit;
-   if(dark&&!offeredAtNight){offeredAtNight=true;since=next=0;}
+   if(dark&&!offeredAtNight){offeredAtNight=true;since=next=0;remindAt[(int)Lesson.Light]=0;}
    if(Time.time<next)return;
    if(dark){Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));return;}
    // The key in the lower-left prompt already names the action and target.
@@ -93,8 +103,8 @@ namespace Colares {
    }
    if(hint!=null||target||PhotoArchive45.UsingCamera)return;
    if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
-   else if(Needs(Lesson.Walk))Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
-   else if(Needs(Lesson.Look))Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
+   else if(Needs(Lesson.Walk)&&Time.time>=remindAt[(int)Lesson.Walk])Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
+   else if(Needs(Lesson.Look)&&Time.time>=remindAt[(int)Lesson.Look])Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
    else if(Needs(Lesson.Talk)&&story.Total==0&&!Menu16.FreeExploration&&reporter&&
            (reporter.transform.position-new Vector3(0,0,-72)).sqrMagnitude<85&&NearNets()){
     Show(Lesson.Talk,Lex.Key("Arrival.fisher"));
@@ -115,18 +125,19 @@ namespace Colares {
    return greeter&&Time.time<directionUntil&&(greeter.transform.position-new Vector3(3,0,-70)).sqrMagnitude<18;
   }
   void Show(Lesson lesson,string text){
-   if(hint!=null)return;
+   if(hint!=null||Time.time<remindAt[(int)lesson])return;
    if(current!=lesson||since==0){current=lesson;since=Time.time;}
-   if(Time.time-since>9){next=Time.time+35;since=0;return;}
+   // A timed-out walking lesson should never suppress a letter, lamp or interview.
+   if(Time.time-since>7){remindAt[(int)lesson]=Time.time+35;since=0;return;}
    hint=text;
   }
   void OnGUI(){
    if(StoryEvents1211.FieldReading||hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
    var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Screen.height/46,14,21)),new Color(.99f,.91f,.73f));
-   style.alignment=TextAnchor.MiddleLeft;
+   style.alignment=TextAnchor.MiddleLeft;style.wordWrap=true;
    float w=Mathf.Min(Screen.width*.56f,style.CalcSize(Lex.Content(hint)).x+33);
    float h=style.CalcHeight(Lex.Content(hint),w-26)+12;
-   var r=new Rect(Screen.width*.035f,Screen.height*.855f-h,w,h);
+   var r=new Rect(Mathf.Round(Screen.width*.035f),Mathf.Round(Screen.height*.855f-h),Mathf.Ceil(w),Mathf.Ceil(h));
    RetroPrompt143.Ink(r,new Color(.024f,.053f,.048f,.93f));
    RetroPrompt143.Ink(new Rect(r.x,r.y,3,h),new Color(.96f,.62f,.26f));
    Lex.Label(new Rect(r.x+14,r.y+5,w-26,h-10),hint,style);

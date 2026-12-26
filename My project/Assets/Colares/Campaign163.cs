@@ -62,13 +62,49 @@ namespace Colares {
   public static double Seconds;
   public static bool Migrated {get;private set;}
   public static bool NeedsImport=>Active==0&&Migrated;
+  // Unity derives persistentDataPath from the studio and product strings.
+  // Pick a single established profile for both JSON and photographs. Never
+  // merge slots from separate campaigns or read a player's files in Play Mode.
+  static string profile;
+  static string ResolveProfile(string current,string legacy){
+   bool HasCampaign(string directory){
+    if(string.IsNullOrEmpty(directory))return false;
+    for(int i=1;i<=Slots;i++){
+     var file=Path.Combine(directory,"Campaigns","campaign-"+i+".json");
+     if(File.Exists(file)||File.Exists(file+".bak")||File.Exists(file+".tmp")||File.Exists(file+".empty"))return true;
+    }
+    return false;
+   }
+   return !HasCampaign(current)&&HasCampaign(legacy)?legacy:current;
+  }
+  static string Profile{
+   get{
+    if(profile!=null)return profile;
+    string current=Application.persistentDataPath,old=null;
+#if UNITY_EDITOR
+    if(Application.productName=="ControlsQA159")return profile=current;
+#endif
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+    if(Application.companyName=="Sombra Games"&&Application.productName=="Colares — 1977"){
+     var studio=Directory.GetParent(current);
+#if UNITY_EDITOR
+     if(studio?.Parent!=null)old=Path.Combine(studio.Parent.FullName,"DefaultCompany","My project");
+     current=Path.Combine(current,"Editor");
+#else
+     if(studio!=null)old=Path.Combine(studio.FullName,"Colares 1977 Beta");
+#endif
+    }
+#endif
+    return profile=ResolveProfile(current,old);
+   }
+  }
 #if UNITY_EDITOR
   public static string TestRoot {private get;set;}
-  public static string Root=>Application.productName=="ControlsQA159"&&TestRoot!=null?TestRoot:Path.Combine(Application.persistentDataPath,"Campaigns");
+  public static string Root=>Application.productName=="ControlsQA159"&&TestRoot!=null?TestRoot:Path.Combine(Profile,"Campaigns");
 #else
-  public static string Root=>Path.Combine(Application.persistentDataPath,"Campaigns");
+  public static string Root=>Path.Combine(Profile,"Campaigns");
 #endif
-  public static string Album=>Path.Combine(Application.persistentDataPath,"Photographs");
+  public static string Album=>Path.Combine(Profile,"Photographs");
   public static string FileFor(int slot){
    if(slot<0||slot>=Slots)throw new ArgumentOutOfRangeException(nameof(slot));
    return Path.Combine(Root,"campaign-"+(slot+1)+".json");
@@ -162,7 +198,7 @@ namespace Colares {
   }
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
   static void Reset(){
-   Close();
+   Close();profile=null;
 #if UNITY_EDITOR
    // The Play Mode tests use a different company, product and storage root.
    TestRoot=Application.productName=="ControlsQA159"?Path.GetFullPath("QA/SessionSaves"):null;
@@ -179,11 +215,57 @@ namespace Colares {
     slots[i]=Read(file+".bak",i)??Read(file+".tmp",i);
     if(slots[i]!=null)recovered[i]=true;
     else if(exists)damaged[i]=true;
-    else if(i==0&&(PlayerPrefs.HasKey("Colares.Progress")||PlayerPrefs.HasKey("Colares.Documents150")||PlayerPrefs.HasKey("Colares.Expansion19"))){
+    else if(i==0&&!File.Exists(file+".empty")&&(PlayerPrefs.HasKey("Colares.Progress")||PlayerPrefs.HasKey("Colares.Documents150")||PlayerPrefs.HasKey("Colares.Expansion19"))){
      try{slots[i]=Legacy();Migrated=true;}catch(Exception e){Debug.LogWarning(e.Message);damaged[i]=true;}
      finally{Close();}
     }
    }
+  }
+  internal static bool CanErase(int index)=>index>=0&&index<Slots&&index!=Active&&!Writing&&
+   !future[index]&&(slots[index]!=null||damaged[index]);
+
+  // Keep the shared album. Manual saves in two slots can refer to the same photo.
+  // Stage just the known files for one slot. Never rescan the entire profile here:
+  // Scan would close a different campaign while the player is in the pause menu.
+  internal static bool Erase(int index,Record expected){
+   if(!CanErase(index)||slots[index]!=expected)return false;
+   string file=FileFor(index),marker=file+".empty";
+   string suffix=".removed-"+Guid.NewGuid().ToString("N");
+   var moved=new List<string>(5);
+   bool created=false;
+   try{
+    Directory.CreateDirectory(Root);
+    // A last-slot deletion must not reactivate legacy PlayerPrefs or a previous
+    // product directory on restart. Real saves always take priority over this flag.
+    if(!File.Exists(marker)){
+     using(File.Open(marker,FileMode.CreateNew,FileAccess.Write,FileShare.None)){}
+     created=true;
+    }
+    foreach(string ext in new[]{".preview.tmp",".preview",".tmp",".bak",""}){
+     string path=file+ext;
+     if(!File.Exists(path))continue;
+     File.Move(path,path+suffix);
+     moved.Add(path);
+    }
+   }catch(Exception e){
+    for(int i=moved.Count-1;i>=0;i--){
+     try{File.Move(moved[i]+suffix,moved[i]);}
+     catch(IOException rollback){Debug.LogWarning(rollback.Message);}
+     catch(UnauthorizedAccessException rollback){Debug.LogWarning(rollback.Message);}
+    }
+    if(created)RemoveResidue(marker);
+    Debug.LogWarning("Colares / "+e.GetType().Name);
+    return false;
+   }
+   slots[index]=null;recovered[index]=damaged[index]=false;
+   if(index==0)Migrated=false;
+   foreach(string path in moved)RemoveResidue(path+suffix);
+   return true;
+  }
+  static void RemoveResidue(string file){
+   try{File.Delete(file);}
+   catch(IOException e){Debug.LogWarning(e.Message);}
+   catch(UnauthorizedAccessException e){Debug.LogWarning(e.Message);}
   }
   public static void Open(int index,bool fresh){
    FinishWrite();

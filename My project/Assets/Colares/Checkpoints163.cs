@@ -329,7 +329,26 @@ namespace Colares {
    if(action==3)row=Campaign163.Active;
    Go(7,Mathf.Max(0,row));
   }
+  const int EraseSlot=185;
+  bool eraseFocus;
+  Data eraseRecord;
+  bool CanEraseSlot(int row)=>Campaign163.CanErase(row)&&contacts[row]==null;
+  void AskErase(int row){
+   if(page!=7||confirmation!=0||recap>=0||pending!=0||!CanEraseSlot(row))return;
+   chosen=selection=row;eraseRecord=Campaign163.Slot(row);eraseFocus=false;
+   Ask(EraseSlot);
+  }
+  void ConfirmErase(){
+   if(page!=7||selection!=chosen||!CanEraseSlot(chosen)||!Campaign163.Erase(chosen,eraseRecord)){
+    Notice("failed");return;
+   }
+   eraseRecord=null;
+   if(negatives[chosen])Destroy(negatives[chosen]);
+   negatives[chosen]=null;stamps[chosen]=null;
+   Notice("erased");
+  }
   void PickSlot(){
+   if(eraseFocus){AskErase(selection);return;}
    if(selection==3){Go(returnPage,editedBack);return;}
    chosen=selection;
    if(Campaign163.Protected(chosen)){Notice("future");return;}
@@ -386,8 +405,19 @@ namespace Colares {
     if(hot)Paint(new(box.x,box.y,4,box.height),gold);
     float col=box.x+100,line=box.height*.5f;
     Type(new(box.x+6,box.y,84,box.height),(i+1).ToString("00"),33,hot?gold:ash,Middle,true,0);
+    float right=box.xMax-25;
+    if(CanEraseSlot(i)){
+     var button=new Rect(box.xMax-145,box.center.y-22,126,44);
+     bool focus=hot&&eraseFocus;
+     var accent=focus?new Color(1,.84f,.64f):new Color(.91f,.68f,.52f);
+     Paint(button,focus?new Color(.47f,.15f,.086f):new Color(.16f,.087f,.058f));
+     Edge(button,accent,focus?2:1);
+     Type(new(button.x+5,button.y,button.width-10,button.height),S("erase"),17,accent,Middle);
+     Hit(button,i,8);
+     right=button.x-17;
+    }
     if(d==null){
-     Type(new(col,box.y,box.width-145,box.height),S(Campaign163.Protected(i)?"future":Campaign163.Damaged(i)?"damaged":"empty"),21,ash);
+     Type(new(col,box.y,right-col,box.height),S(Campaign163.Protected(i)?"future":Campaign163.Damaged(i)?"damaged":"empty"),21,ash);
      continue;
     }
     if(negatives[i]){
@@ -404,11 +434,12 @@ namespace Colares {
     string duration=$"{(long)(d.seconds/3600):00}:{(int)(d.seconds/60%60):00}:{(int)(d.seconds%60):00}";
     if(Campaign163.Recovered(i))place+="   •   "+S("recovered");
     if(i==Campaign163.Active)chapter+="   •   "+S("active");
-    float content=box.xMax-col-25;
-    Type(new(col,box.y+7,content*.69f,line-6),chapter,23,hot?gold:cream,Left,true);
-    Type(new(col,box.y+line,content*.69f,line-7),place,17,ash);
-    Type(new(col+.69f*content,box.y+5,content*.31f,line-5),date,16,ash,Right);
-    Type(new(col+.69f*content,box.y+line,content*.31f,line-6),duration+"     •     "+d.evidence.Length+" / 16",17,cream,Right);
+    float content=right-col;
+    float meta=Mathf.Min(content*.49f,190*Mathf.Clamp(Controls159.TextScale,1,1.35f));
+    Type(new(col,box.y+7,content-meta-10,line-6),chapter,23,hot?gold:cream,Left,true);
+    Type(new(col,box.y+line,content-meta-10,line-7),place,17,ash);
+    Type(new(right-meta,box.y+5,meta,line-5),date,16,ash,Right);
+    Type(new(right-meta,box.y+line,meta,line-6),duration+"  •  "+d.evidence.Length+"/16",17,cream,Right);
     Paint(new(col,box.yMax-5,content,2),lit);
     Paint(new(col,box.yMax-5,content*d.evidence.Length/16f,2),gold);
    }

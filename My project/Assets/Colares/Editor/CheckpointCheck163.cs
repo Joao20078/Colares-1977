@@ -144,12 +144,88 @@ namespace Colares.EditorTools {
     Debug.Log("RC164 oito correções independentes e texto sem nomes OK");
    }
   }
+  // Work on disposable copies only. Never remove a file from a round-trip fixture.
+  static IEnumerator Erase185(Menu16 menu,string session,bool reopen){
+   Assert(ControlsSession&&Arg("-release185"),"Teste de exclusão isolado");
+   var root=Path.GetFullPath("QA/SlotTests");
+   var prior=Path.Combine(root,Guid.ParseExact(File.ReadAllText(Path.Combine(root,"round185.txt")),"N").ToString("N"));
+   Assert(session!=prior&&Path.GetDirectoryName(session)==root,"Diretório independente");
+   Campaign163.TestRoot=session;
+   string Target(int i)=>Campaign163.FileFor(i);
+   if(!reopen){
+    foreach(var name in Directory.GetFiles(prior,"campaign-*.json*"))
+     File.Copy(name,Path.Combine(session,Path.GetFileName(name)));
+    File.Copy(Target(0),Target(0)+".tmp");
+    File.Copy(Target(0)+".preview",Target(0)+".preview.tmp");
+   }
+   PlayerPrefs.SetInt("Colares.Progress",2);
+   Campaign163.Scan();
+   var others=Directory.GetFiles(prior,"campaign-*.json*").Where(p=>!Path.GetFileName(p).StartsWith("campaign-1.")).ToArray();
+   bool SameOthers()=>others.Length>=4&&others.All(p=>File.ReadAllBytes(p).SequenceEqual(File.ReadAllBytes(Path.Combine(session,Path.GetFileName(p)))));
+   bool Empty()=>Campaign163.Slot(0)==null&&!Campaign163.Migrated&&File.Exists(Target(0)+".empty")&&
+    Directory.GetFiles(session,"campaign-1.json*").Length==1;
+   bool Asked()=>Read<int>(menu,"confirmation")==185&&Read<int>(menu,"selection")==1;
+   if(reopen){
+    Assert(Empty()&&SameOthers()&&Campaign163.Latest>0,"Persistência da exclusão");
+    Debug.Log("RC185 exclusão persistiu em outro processo, sem retorno pelo legado ou backup");
+    yield break;
+   }
+   Assert(Campaign163.Slot(0).completed&&SameOthers(),"Cópias dos slots");
+   var original=File.ReadAllBytes(Target(0));
+   yield return K.DownArrow;yield return K.Enter;yield return 10;
+   typeof(Menu16).GetField("selection",Hidden).SetValue(menu,0);
+   yield return 3;Frame("excluir");yield return 5;
+   for(int lang=0;lang<10;lang++){
+    Lex.Select(lang);Controls159.Accessibility(1.4f,false);yield return 3;
+    InspectType(menu,"lista-"+Lex.Codes[lang]);
+    var counts=Read<Canvas>(menu,"screen").GetComponentsInChildren<UnityEngine.UI.Text>()
+     .Where(o=>o.enabled&&o.text.EndsWith("/16")).ToArray();
+    Assert(counts.Length==3&&counts.All(o=>o.cachedTextGenerator.lineCount==1),"Contador na mesma linha "+Lex.Codes[lang]);
+    if(lang==4){Frame("excluir-ampliado");yield return 5;}
+   }
+   Lex.Select(0);Controls159.Accessibility(1,false);yield return 4;
+   var box=Read<System.Collections.Generic.List<(Rect,int,int)>>(menu,"targets").Single(x=>x.Item2==0&&x.Item3==8).Item1;
+   var pos=box.center*Read<float>(menu,"unit");
+   pos.y=Screen.height-pos.y;
+   for(int tries=0;tries<3&&!Asked();tries++){
+    mouse.MakeCurrent();
+    InputSystem.QueueStateEvent(mouse,new MouseState{position=pos});yield return 2;
+    InputSystem.QueueStateEvent(mouse,new MouseState{position=pos}.WithButton(MouseButton.Left));yield return 2;
+    InputSystem.QueueStateEvent(mouse,new MouseState{position=pos});yield return 3;
+   }
+   Assert(Asked(),"Clique abre confirmação em cancelar");
+   Frame("confirmar-exclusao");yield return 5;
+   for(int i=0;i<10;i++){
+    Lex.Select(i);Controls159.Accessibility(1.4f,false);yield return 3;
+    Assert(!Lex.T("Save.erase").StartsWith("Save.")&&!Lex.T("Save.eraseAsk").StartsWith("Save."),"Exclusão localizada");
+    InspectType(menu,"excluir-"+Lex.Codes[i]);
+   }
+   Lex.Select(0);Controls159.Accessibility(1,false);
+   yield return K.Enter;yield return 3;
+   Assert(!Asked()&&original.SequenceEqual(File.ReadAllBytes(Target(0))),"Cancelar");
+   yield return K.Delete;yield return 3;Assert(Asked(),"Atalho Delete");
+   yield return K.Escape;yield return 3;
+   Assert(!Asked()&&SameOthers()&&original.SequenceEqual(File.ReadAllBytes(Target(0))),"Esc");
+   yield return K.RightArrow;yield return K.Enter;yield return 3;Assert(Asked(),"Navegação lateral");
+   yield return K.LeftArrow;yield return K.Enter;yield return 6;
+   Assert(Empty()&&SameOthers()&&Campaign163.Latest>0,"Exclusão seletiva");
+   Frame("excluido");yield return 4;
+   yield return K.Delete;yield return 3;Assert(!Asked(),"Espaço vazio");
+   Campaign163.Scan();
+   Assert(Empty()&&SameOthers(),"Revarrer sem reimportação");
+   Campaign163.Open(1,false);
+   menu.SendMessage("AskErase",1);
+   Assert(!Asked()&&Campaign163.Active==1&&SameOthers(),"Bloquear slot ativo");
+   Campaign163.Close();
+   Debug.Log("RC185 exclusão pelo menu, mouse, Cancelar, Esc, Delete, setas, confirmação, miniaturas, legado, slot ativo, vazio e dois vizinhos intactos");
+  }
   static IEnumerator Slots163(Menu16 menu,bool reopen){
    Assert(Application.productName=="ControlsQA159","Somente dados isolados");
    Time.captureDeltaTime=1f/30;
    string root=Path.GetFullPath("QA/SlotTests");
    Directory.CreateDirectory(root);
-   string recent=Path.Combine(root,Arg("-stability184")?"round184.txt":"round.txt");
+   string recent=Path.Combine(root,Arg("-release185")?"round185.txt":Arg("-stability184")?"round184.txt":"round.txt");
+   if(Arg("-delete185"))recent=Path.Combine(root,"erase185.txt");
    var round=reopen?Guid.ParseExact(File.ReadAllText(recent),"N"):Guid.NewGuid();
    if(!reopen)File.WriteAllText(recent,round.ToString("N"));
    string session=Path.Combine(root,round.ToString("N"));
@@ -170,7 +246,25 @@ namespace Colares.EditorTools {
    if(Read<bool>(menu,"splash"))yield return K.Space;
    if(Read<int>(menu,"page")==6)yield return K.Enter;
    yield return 12;
+   if(Arg("-delete185")){
+    var check=Erase185(menu,session,reopen);
+    while(check.MoveNext())yield return check.Current;
+    yield break;
+   }
    if(!reopen){
+    if(Arg("-release185")){
+     string old=Path.Combine(session,"Beta"),now=Path.Combine(session,"Current");
+     string Resolve()=>(string)typeof(Campaign163).GetMethod("ResolveProfile",System.Reflection.BindingFlags.NonPublic|
+       System.Reflection.BindingFlags.Static).Invoke(null,new object[]{now,old});
+     Assert(Resolve()==now,"Novo perfil 185");
+     Directory.CreateDirectory(Path.Combine(old,"Campaigns"));
+     File.WriteAllText(Path.Combine(old,"Campaigns","campaign-3.json.bak"),"{}");
+     Assert(Resolve()==old,"Preservar backup legado isolado");
+     Directory.CreateDirectory(Path.Combine(now,"Campaigns"));
+     File.WriteAllText(Path.Combine(now,"Campaigns","campaign-1.json"),"{}");
+     Assert(Resolve()==now,"Não misturar duas campanhas");
+     Debug.Log("RC185 diretórios de teste, novo, legado com backup e prioridade do perfil atual OK");
+    }
     if(Arg("-stability184")&&File.Exists(Path.Combine(root,"reference184.json"))){
      Campaign163.TestRoot=Path.Combine(session,"indented");
      Directory.CreateDirectory(Campaign163.Root);

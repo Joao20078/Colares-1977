@@ -136,6 +136,7 @@ namespace Colares.EditorTools {
    if(Arg("-mystery180"))marker=Path.Combine(folder,"mystery180.txt");
    if(Arg("-legacy174"))marker=Path.Combine(folder,"prior174.txt");
    if(Arg("-stability184"))marker=Path.Combine(folder,detour?"detour184.txt":"story184.txt");
+   if(Arg("-release185"))marker=Path.Combine(folder,detour?"detour185.txt":"story185.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);

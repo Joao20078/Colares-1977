@@ -47,7 +47,8 @@ namespace Colares {
   void Travel(){
    float u=Mathf.Clamp01(1-(startAt-Time.unscaledTime)/travelDuration);
    var slot=pending==1?null:Campaign163.Slot(chosen);
-   float x=.066f*width,y=height*.545f,w=Mathf.Min(width*.59f,678);
+   float rise=Reduced?0:14*(1-Mathf.SmoothStep(0,1,u*3));
+   float x=.066f*width,y=Mathf.Min(height*.545f,height-219)+rise,w=Mathf.Min(width*.67f,678);
    Paint(new(0,0,width,height),new(.029f,.022f,.015f,.53f));
    Paint(new(x-8,y-19,w+24,205),Color.white,Folio176.Page);
    string place=slot==null?"COLARES   /   PARÁ":Lex.T(slot.location);
@@ -56,8 +57,10 @@ namespace Colares {
    Type(new(x+21,y+43,w-48,64),M(pending==1?"cross":"opening"),34,Folio176.Coal,Left,true);
    string chapter=slot==null?Narrative121.Chapters[0]:slot.completed?S("end"):Narrative121.Chapters[slot.chapter-1];
    Type(new(x+24,y+108,w-85,42),chapter,21,Folio176.Coal);
+   Paint(new(x+26,y+158,68,3),Folio176.Wood);
+   Type(new(x+w-242,y+142,208,32),"COLARES — 1977",15,Folio176.Wood,Right,true,0);
    Paint(new(x+w-51,y-27,37,75),Color.white,Folio176.Clip);
-   // Slot retrieval is synchronous. The fade is a cut, never a progress bar.
+   // This is a timed cut, independent of the time required for a pending save.
    Paint(new(0,0,width,height),new(0,0,0,Mathf.SmoothStep(0,1,(u-.6f)*2.5f)));
   }
   // The player also has the complete, unpaginated copy in StreamingAssets.
@@ -114,13 +117,14 @@ namespace Colares {
    if(ReadingNotices){NoticeSheet();return;}
    float t=creditTime-Card*CardSeconds;
    float fade=Mathf.SmoothStep(0,1,t/.58f)*Mathf.SmoothStep(0,1,(CardSeconds-t)/.64f);
-   float x=width*.091f,w=Mathf.Min(width*.7f,868),y=height*.5f;
+   float ease=Mathf.SmoothStep(0,1,t/1.18f);
+   float x=width*.083f+(Reduced?0:12*(1-ease)),w=Mathf.Min(width*.775f,908),y=height*.5f;
    Paint(new(0,0,width,height),new(.007f,.019f,.018f,.29f));
    Paint(new(0,0,width,height*.085f),Color.black);
    Paint(new(0,height*.915f,width,height*.085f),Color.black);
    void Heading(string title){
     Type(new(x-3,y-179,w,78),title,49,cream,Left,true);
-    Paint(new(x,y-85,98,2),gold);
+    Paint(new(x,y-85,Reduced?124:36+88*ease,2),gold);
    }
    void Entry(float dy,string role,string person){
     Type(new(x,y+dy,w,36),M(role),19,gold);
@@ -147,11 +151,11 @@ namespace Colares {
      Type(new(x,y-66,w,47),"Unity 6  /  URP     ·     Blender     ·     Python     ·     FFmpeg",24,cream);
      Type(new(x,y-19,w,49),"OpenAI Codex     ·     ElevenLabs     ·     Argos Translate",24,cream);
      Type(new(x,y+63,w,42),M("notices"),19,gold);
-     Type(new(x,y+104,w,48),"StreamingAssets/ThirdPartyNotices.txt",21,cream);
+     Type(new(x,y+104,w,48),"OPUS-MT    ·    Jörg Tiedemann  /  Santhosh Thottingal",21,cream);
      break;
     case 4:
      Paint(new(0,0,width,height),Color.black);
-     Logo(.076f*height,.33f*height);
+     Logo(.051f*height,.353f*height);
      Type(new(0,.423f*height,width,.103f*height),"COLARES — 1977",42,cream,Middle,true,0);
      Type(new(.08f*width,.534f*height,.84f*width,.062f*height),M("production"),22,gold,Middle);
      Type(new(.135f*width,.61f*height,.73f*width,.142f*height),M("fiction"),20,cream,Middle);

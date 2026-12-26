@@ -1,5 +1,9 @@
 # Roadmap
 
+## Beta 0.9.9 — Release Preparation · RC185
+
+Antes da RC1, validar o conjunto de distribuição sem os WAV locais, documentar procedência dos recursos pendentes, revisar desfechos alternativos e repetir a chegada com um jogador novo. A avaliação de ambiente Windows instalado fica para a próxima etapa autorizada.
+
 ## Beta 0.9.7 — Performance & Stability · RC184
 
 Verificação automatizada no Editor registrada na [RC184](My%20project/QA/Stability184.md). A próxima rodada de estabilidade deve incluir uma partida contínua, as outras escolhas de encerramento e um ensaio longo de memória com vários ciclos de carregar, salvar e retornar ao menu.
