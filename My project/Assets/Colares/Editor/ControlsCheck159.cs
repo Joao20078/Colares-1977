@@ -48,6 +48,7 @@ namespace Colares.EditorTools {
    if(Arg("-desk15"))path="QA/Screenshots/Desk15/"+(Arg("-reload168")?"Retorno/":Arg("-variety13")?"Campo/":"Acervo/");
    if(Arg("-lang15"))path="QA/Screenshots/Desk15/Idiomas/";
    if(Arg("-regional14"))path="QA/Screenshots/Regional14/";
+   if(Arg("-print17"))path="QA/Screenshots/RC17/"+(Arg("-backup168")?(Arg("-renew17")?"Retomada":Arg("-skip17")?"Pulo":Arg("-old17")?"SemAcordo":"Revisao"):Arg("-old17")?"Anterior":Arg("-variety13")?"Reserva":"Comunidade")+(Arg("-reload168")?"Salvo/":"/");
    if(Arg("-vila16"))path="QA/Screenshots/Vila16/"+(Arg("-passo16")?(Arg("-limpo16")?"Acesso":"Folhas"):Arg("-antes16")?"Antes":Arg("-alt16")?"Outras":Arg("-reload168")?"Retorno":"Depois")+"/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");

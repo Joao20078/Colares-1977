@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC1.7 — Choices, Consequences & Story Depth
+
+Fazer um playtest sem atalhos com acordos em ordem diferente. Observar se o jogador descobre a segunda decisão na prova do jornal e entende a diferença entre uma confidência e uma frase autorizada. Revisar a tradução e as quebras de linha com escala ampliada. [Referência da RC1.7](My%20project/QA/RC17.html).
+
 ## RC1.6 — Living Amazon & Character Depth
 
 Percorrer a transição dos capítulos 4 e 5 com histórias em aberto. Conferir a ordem entre recados e revelações, tempestade durante uma rota longa, abrigo de Luzia, Joana e Nilo e carregamento de um save anterior. Revisar o caderno nos dez idiomas. [Registros da RC1.6](My%20project/QA/RC16-testes.txt).

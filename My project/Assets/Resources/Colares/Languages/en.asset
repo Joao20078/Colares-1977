@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "I'm Miguel Almeida, a reporter from Bel\xE9m. My paper sent me to Colares to talk to the people who saw the lights."
+    m_Localized: "I\u2019m Miguel Almeida. In Bel\xE9m I failed to protect a source. In Colares I\u2019ll listen before I write."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -5066,6 +5066,210 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1262
     m_Localized: Two people came just to sit for a while today. I left the forms in the drawer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263
+    m_Localized: What can I take back to the paper?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1264
+    m_Localized: Before you close that notebook, tell me. What will you print?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1265
+    m_Localized: No names. Is there one detail I can share?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1266
+    m_Localized: This conversation stays between us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267
+    m_Localized: Cleared without a name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1268
+    m_Localized: Off the record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269
+    m_Localized: What changed in the village
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1270
+    m_Localized: What I could verify
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1271
+    m_Localized: "The time on the form is when they arrived at the clinic. It doesn\u2019t tell us when the light appeared."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272
+    m_Localized: From the pier I saw light on the water. I could not measure its distance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1273
+    m_Localized: At dusk the paths empty. From the porches you can still see people coming home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1274
+    m_Localized: Say I went back for the net. The rest stays here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1275
+    m_Localized: Say someone was home. No need to say which house.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1276
+    m_Localized: "Say the sound came back on its own. I can\u2019t swear to the time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1277
+    m_Localized: Say we gave people shelter. No list of who came.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1278
+    m_Localized: "Say I moved to see better. I won\u2019t give you the route."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1279
+    m_Localized: Explain the time column. Then nobody needs to see the forms.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1280
+    m_Localized: Put the pencil away, then. Help me fold the net.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281
+    m_Localized: Stay for coffee, then. My turn to ask.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282
+    m_Localized: "Good. They\u2019re already saying I timed it to the minute."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1283
+    m_Localized: "I\u2019ll tell the ones who slept here. Some dreaded seeing it in print."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1284
+    m_Localized: Then I can tell my brother before he reads it somewhere.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285
+    m_Localized: Thank you. People need to trust me to close this drawer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286
+    m_Localized: That night a fisherman went back to the bank for his net.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1287
+    m_Localized: One house that appeared empty was occupied.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1288
+    m_Localized: A resident said the sound returned without anyone touching the dial.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1289
+    m_Localized: The chapel sheltered residents overnight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1290
+    m_Localized: A witness moved to see between the trees.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291
+    m_Localized: The clinic clock records when families arrive. For each, the night began much earlier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1292
+    m_Localized: "\u201CI looked for what I told you. It\u2019s not here. You kept your word.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293
+    m_Localized: "\u201CThis part is mine. May I read it aloud?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1294
+    m_Localized: "\u201CNo room for my bit? Sit down. I\u2019ll tell it again, without the pencil.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1295
+    m_Localized: I signed alone. My name was already on the back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1296
+    m_Localized: I kept their names safe. Only mine showed through, backwards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297
+    m_Localized: I came looking for a signature. On the back I found only mine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298
+    m_Localized: "In Bel\xE9m I crossed out a name too late. I came to hear these families before writing a line."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299
+    m_Localized: I almost set my watch by the radio. Raimundo made me keep both times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300
+    m_Localized: "In Bel\xE9m I struck out the name. I forgot the sheet underneath."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301
+    m_Localized: "Before I hand it in, I\u2019ll check both copies. Line by line this time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1302
+    m_Localized: I knew who should have the first copy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1303
+    m_Localized: I cut my explanation to make room for the line they entrusted to me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1304
+    m_Localized: "I counted the lit windows. I didn\u2019t guess why they were shut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1305
+    m_Localized: "The light I saw fits on a line. Its cause doesn\u2019t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1306
+    m_Localized: I nearly made two nights into one. The record began when the family arrived.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307
+    m_Localized: Halfway through a refrain, the radio went quiet. There is a time pencilled in. Nobody wrote down how long the silence lasted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308
+    m_Localized: "\u201CI\u2019m glad you heard me out. There are things you only tell once the notebook\u2019s shut.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1309
+    m_Localized: If my daughter opens the paper, will she recognize our window?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1310
+    m_Localized: "Miguel, you wrote that time in pencil, didn\u2019t you?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1311
+    m_Localized: Some people only came here for a quiet night. What if someone reads about them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312
+    m_Localized: My brother still goes that way. Will the route be in the paper?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1313
+    m_Localized: "I\u2019ve locked the drawer, Miguel. What about the records you copied?"
     m_Metadata:
       m_Items: []
   references:

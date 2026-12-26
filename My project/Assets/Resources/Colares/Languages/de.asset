@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Ich bin Miguel Almeida, Reporter aus Bel\xE9m. Meine Zeitung schickt mich nach Colares zu den Leuten, die die Lichter sahen."
+    m_Localized: "Ich bin Miguel Almeida. In Bel\xE9m lie\xDF ich eine Quelle im Stich. In Colares h\xF6re ich erst zu."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -5064,6 +5064,210 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1262
     m_Localized: "Zwei Leute wollten heute nur etwas sitzen. Die B\xF6gen blieben in der Schublade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263
+    m_Localized: "Was darf ich der Redaktion erz\xE4hlen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1264
+    m_Localized: Bevor Sie das Heft zuklappen, was kommt in die Zeitung?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1265
+    m_Localized: "Ohne Namen. Darf ich ein Detail erw\xE4hnen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1266
+    m_Localized: "Das Gespr\xE4ch bleibt unter uns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267
+    m_Localized: Anonym freigegeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1268
+    m_Localized: Vertraulich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269
+    m_Localized: "Was sich im Dorf \xE4nderte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1270
+    m_Localized: "Was ich pr\xFCfen konnte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1271
+    m_Localized: Die Uhrzeit auf dem Bogen vermerkt die Ankunft in der Station. Wann das Licht erschien, bleibt offen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272
+    m_Localized: Vom Steg sah ich Licht auf dem Wasser. Die Entfernung konnte ich nicht messen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1273
+    m_Localized: "In der D\xE4mmerung leeren sich die Wege. Von den Veranden sieht man die Heimkehrer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1274
+    m_Localized: Schreiben Sie, ich holte das Netz. Mehr nicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1275
+    m_Localized: Sagen Sie, dass jemand da war. Lassen Sie offen, wo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1276
+    m_Localized: "Der Ton kam von selbst wieder. F\xFCr die Uhrzeit b\xFCrge ich nicht."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1277
+    m_Localized: Wir haben Menschen aufgenommen. Keine Namensliste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1278
+    m_Localized: Ich wechselte den Standort. Den Weg verrate ich nicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1279
+    m_Localized: "Erkl\xE4ren Sie die Zeitspalte. Die B\xF6gen muss niemand sehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1280
+    m_Localized: Stift weg. Helfen Sie mir mit dem Netz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281
+    m_Localized: Dann bleiben Sie zum Kaffee. Jetzt frage ich.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282
+    m_Localized: "Gut. Es hei\xDFt schon, ich h\xE4tte die genaue Uhrzeit notiert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1283
+    m_Localized: "Ich sage es den \xDCbernachtungsg\xE4sten. Manche f\xFCrchteten die Zeitung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1284
+    m_Localized: So kann ich es meinem Bruder selbst sagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285
+    m_Localized: "Danke. Man muss darauf vertrauen k\xF6nnen, dass ich diese Schublade schlie\xDFe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286
+    m_Localized: In jener Nacht holte ein Fischer sein Netz vom Ufer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1287
+    m_Localized: In einem scheinbar leeren Haus war jemand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1288
+    m_Localized: "Laut einem Anwohner kam der Ton ohne Zutun zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1289
+    m_Localized: Die Kapelle bot nachts Schutz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1290
+    m_Localized: "Ein Zeuge wechselte den Standort, um zwischen den B\xE4umen hindurchzusehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291
+    m_Localized: "Die Station vermerkt die Ankunft der Familien. Ihre Nacht begann viel fr\xFCher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1292
+    m_Localized: "\u201EIch habe nach meiner Geschichte gesucht. Sie fehlt. Sie haben Wort gehalten.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293
+    m_Localized: "\u201EDas hier ist von mir. Darf ich es vorlesen?\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1294
+    m_Localized: "\u201EKein Platz f\xFCr mich? Setzen Sie sich. Ich erz\xE4hle es noch mal, ohne Stift.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1295
+    m_Localized: Nur ich unterschrieb. Hinten stand mein Name schon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1296
+    m_Localized: Ihre Namen blieben geheim. Auf dem Durchschlag nur meiner, spiegelverkehrt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297
+    m_Localized: Ich suchte eine Unterschrift. Hinten fand ich nur meine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298
+    m_Localized: "In Bel\xE9m strich ich einen Namen zu sp\xE4t. Hier h\xF6re ich erst den Familien zu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299
+    m_Localized: Fast stellte ich die Uhr nach dem Radio. Dank Raimundo behielt ich beide Zeiten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300
+    m_Localized: "In Bel\xE9m strich ich den Namen. Das Blatt darunter verga\xDF ich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301
+    m_Localized: "Vor der Abgabe pr\xFCfe ich beide Exemplare. Diesmal Zeile f\xFCr Zeile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1302
+    m_Localized: Ich wusste, wem die erste Kopie zustand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1303
+    m_Localized: "Ich strich meine Erkl\xE4rung, damit Platz f\xFCr den anvertrauten Satz blieb."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1304
+    m_Localized: "Ich z\xE4hlte die erleuchteten Fenster. Warum sie zu waren, lie\xDF ich offen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1305
+    m_Localized: Das Licht passt in eine Zeile. Seine Ursache bleibt offen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1306
+    m_Localized: "Fast machte ich aus zwei N\xE4chten eine. Die Aufzeichnung beginnt mit der Ankunft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307
+    m_Localized: Mitten im Refrain verstummte das Radio. Eine Uhrzeit steht da, mit Bleistift vermerkt. Wie lange die Stille dauerte, schrieb niemand auf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308
+    m_Localized: "\u201EGut, dass Sie bis zum Ende zugeh\xF6rt haben. Manches erz\xE4hlt man erst, wenn das Heft zu ist.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1309
+    m_Localized: "Wird meine Tochter unser Fenster wiedererkennen, wenn sie die Zeitung aufschl\xE4gt?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1310
+    m_Localized: Miguel, die Uhrzeit haben Sie doch mit Bleistift notiert, oder?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1311
+    m_Localized: Manche wollten hier nur in Ruhe schlafen. Und wenn jemand davon liest?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312
+    m_Localized: Mein Bruder geht da immer noch lang. Kommt der Weg in die Zeitung?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1313
+    m_Localized: Die Schublade ist zu, Miguel. Und die abgeschriebenen Karteikarten?
     m_Metadata:
       m_Items: []
   references:

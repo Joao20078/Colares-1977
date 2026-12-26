@@ -1,5 +1,9 @@
 # Changelog
 
+## RC1.7 — Choices, Consequences & Story Depth
+
+Miguel combina o que pode publicar com seis moradores. Abertura, interpretação das pistas e sigilo mudam o jornal, as reações e a folha de carbono no epílogo. A atualização inclui 51 novas chaves em dez idiomas. [Galeria](My%20project/QA/RC17.html).
+
 ## RC1.6 — Living Amazon & Character Depth
 
 Três histórias opcionais ligam os ofícios às escolhas de Miguel e às lembranças no caderno. Os moradores buscam abrigo, conversam na rua e ajustam as saídas ao capítulo. A vegetação no acesso à casa de Raimundo foi corrigida. [Galeria](My%20project/QA/RC16.html).

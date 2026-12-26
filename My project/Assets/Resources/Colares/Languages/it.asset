@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sono Miguel Almeida, cronista di Bel\xE9m. Il giornale mi ha mandato a Colares a sentire chi ha visto le luci."
+    m_Localized: "Sono Miguel Almeida. A Bel\xE9m ho tradito una fonte. A Colares ascolter\xF2 prima di scrivere."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -5066,6 +5066,210 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1262
     m_Localized: Oggi sono venuti in due solo per sedersi. Ho lasciato le schede nel cassetto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263
+    m_Localized: Cosa posso portare in redazione?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1264
+    m_Localized: "Prima di chiudere il taccuino, mi dica cosa pubblicher\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1265
+    m_Localized: Niente nomi. Posso raccontare un particolare?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1266
+    m_Localized: Resta tutto fra noi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267
+    m_Localized: Consenso senza nome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1268
+    m_Localized: Confidenziale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269
+    m_Localized: "Cosa \xE8 cambiato in paese"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1270
+    m_Localized: Cosa ho potuto verificare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1271
+    m_Localized: "L\u2019ora sulla scheda \xE8 quella di arrivo all\u2019ambulatorio. Non dice quando apparve il bagliore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272
+    m_Localized: "Dal molo vidi una luce sull\u2019acqua. Non riuscii a misurarne la distanza."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1273
+    m_Localized: Al tramonto i sentieri si svuotano. Dalle verande si vede ancora chi torna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1274
+    m_Localized: Dica che sono tornato per la rete. Il resto rimane qui.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1275
+    m_Localized: "Dica che in casa c\u2019era qualcuno. Senza dire quale casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1276
+    m_Localized: "Il suono \xE8 tornato da solo. Sull\u2019ora non garantisco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1277
+    m_Localized: "Abbiamo dato riparo. Niente elenco di chi \xE8 venuto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1278
+    m_Localized: Mi sono spostato per vedere meglio. Il percorso non lo dico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1279
+    m_Localized: Spieghi la colonna degli orari. Nessuno deve vedere le schede.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1280
+    m_Localized: Metta via la matita. Mi aiuti a piegare la rete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281
+    m_Localized: "Allora resti per il caff\xE8. Ora chiedo io."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282
+    m_Localized: "Meglio cos\xEC. Gi\xE0 dicono che ho segnato l\u2019ora esatta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1283
+    m_Localized: Avviso chi ha dormito qui. Temevano di finire sul giornale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1284
+    m_Localized: "Cos\xEC lo dico io a mio fratello prima che lo legga in giro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285
+    m_Localized: Grazie. Chi viene qui deve fidarsi che io chiuda il cassetto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286
+    m_Localized: "Quella notte un pescatore torn\xF2 a riva per la rete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1287
+    m_Localized: Una delle case che sembravano vuote era abitata.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1288
+    m_Localized: "Secondo un abitante, il suono torn\xF2 senza toccare la manopola."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1289
+    m_Localized: La cappella diede riparo agli abitanti per la notte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1290
+    m_Localized: "Un testimone si spost\xF2 per vedere tra gli alberi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291
+    m_Localized: "Si annota l\u2019arrivo delle famiglie in ambulatorio. La loro notte era iniziata molto prima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1292
+    m_Localized: "\xABHo cercato quello che le ho detto. Non c\u2019\xE8. Ha mantenuto la parola.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293
+    m_Localized: "\xABQuesta parte \xE8 mia. Posso leggerla ad alta voce?\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1294
+    m_Localized: "\xABNiente posto per me? Si sieda. Glielo racconto senza matita.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1295
+    m_Localized: "Firmai da solo. Sul retro c\u2019era gi\xE0 il mio nome."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1296
+    m_Localized: Ho protetto i nomi. Sulla copia solo il mio, al contrario.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297
+    m_Localized: Cercavo una firma. Sul retro trovai solo la mia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298
+    m_Localized: "A Bel\xE9m cancellai un nome troppo tardi. Qui ascolter\xF2 le famiglie prima di scrivere."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299
+    m_Localized: "Stavo regolando l\u2019orologio sulla radio. Raimundo mi fece tenere entrambi gli orari."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300
+    m_Localized: "A Bel\xE9m cancellai il nome. Dimenticai il foglio sotto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301
+    m_Localized: "Prima di consegnare l\u2019articolo controller\xF2 entrambe le copie. Stavolta riga per riga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1302
+    m_Localized: Sapevo a chi dare la prima copia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1303
+    m_Localized: Ho tolto la mia spiegazione per fare posto alla frase che mi hanno affidato.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1304
+    m_Localized: "Ho contato le finestre illuminate senza indovinare perch\xE9 fossero chiuse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1305
+    m_Localized: La luce sta in una riga. La causa no.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1306
+    m_Localized: "Quasi confondevo due notti. La scheda comincia all\u2019arrivo della famiglia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307
+    m_Localized: "A met\xE0 ritornello la radio tacque. C\u2019\xE8 un\u2019ora scritta a matita. Nessuno segn\xF2 quanto dur\xF2 il silenzio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308
+    m_Localized: "\xABGrazie di avermi ascoltato fino in fondo. Certe cose si raccontano solo a taccuino chiuso.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1309
+    m_Localized: "Se mia figlia apre il giornale, riconoscer\xE0 la nostra finestra?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1310
+    m_Localized: "Miguel, l\u2019ora l\u2019ha segnata a matita, vero?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1311
+    m_Localized: "Qualcuno \xE8 venuto qui solo per dormire in pace. E se lo leggessero?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312
+    m_Localized: "Mio fratello passa ancora di l\xEC. Scriver\xE0 del sentiero sul giornale?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1313
+    m_Localized: Ho chiuso il cassetto, Miguel. E le schede che ha copiato?
     m_Metadata:
       m_Items: []
   references:

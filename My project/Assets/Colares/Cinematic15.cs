@@ -114,7 +114,10 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(beat==8&&memory!=0)subtitle=CampaignDirector174.Line("dial");
   if(beat==13)subtitle=Lex.Key("West.sheet");
   if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
-  if(ReadingBack)subtitle=CampaignDirector174.ReturnLine;
+  if(beat==14)subtitle=Narrative121.Word("carbon");
+  if(beat==22&&Campaign163.GetInt("Colares.OffRecord12")!=0)subtitle=Narrative121.Word("promiseNote");
+  if(beat==23&&(VillageDialogue10.AnyHelp||Campaign163.GetInt("Colares.Replies179")!=0)&&!StoryEvents1211.Found(7))subtitle=Narrative121.Word("community");
+  if(ReadingBack)subtitle=Narrative121.Return17;
   if(sequence==8&&beat==25)subtitle=localTime<.33f?Lex.Key("Via.last"+lead):localTime<AnswerAt(memory)+.015f?"":
    Narrative121.CrossingLine;
   return subtitle;
@@ -200,13 +203,17 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(sequence==8){
   if(Tap(Cmd.Skip)){Finish();return;}
   if(editingCopy){
-   if(Tap(Cmd.Up)||Tap(Cmd.Down)||Tap(Cmd.Previous)||Tap(Cmd.Next)){
+   if(Tap(Cmd.Up)||Tap(Cmd.Down)){
     lead=1-lead;
     AmbientSound130.Play(Cue.Switch,AmbientSound130.Bus.Interface,default,.18f);
    }
+   if(Tap(Cmd.Previous)||Tap(Cmd.Next)){
+    community=!community;
+    AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.21f);
+   }
    if(Tap(Cmd.Confirm)||Tap(Cmd.Use)){
     editingCopy=false;
-    Narrative121.FileCopy(lead);
+    Narrative121.FileCopy(lead,community);
     AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Efeitos,default,.38f);
    }
    return;
@@ -406,7 +413,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(changed&&witness&&part>0&&id!=4)ReleaseWitness();
   if(ReadingBack&&!readerShot){
    readerShot=true;
-   FindWitness(CampaignDirector174.LastReader);
+   FindWitness(Narrative121.Reader17);
    AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Efeitos,default,.25f);
   }
   if(bounce){
@@ -661,6 +668,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  bool readerShot;
  bool editingCopy;
  int lead;
+ bool community;
  static void SoundAtHull(Transform lens,bool answer){
   var where=lens.position+ (answer?-lens.forward*.52f-lens.right*.46f:lens.right*.89f+ lens.forward*.73f)-Vector3.up*.37f;
   AmbientSound130.Play(answer?Cue.Wood:Cue.Costado,AmbientSound130.Bus.Efeitos,where,answer?.49f:.32f,true,answer?.72f:.96f);
@@ -706,7 +714,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  void Begin(int index){
  settle=0;sequence=index;elapsed=0;prologue=index==0;prologueTime=0;playing=true;
- editingCopy=false;lead=0;readingPaused=false;cachedCaption=null;language=-1;
+ editingCopy=false;lead=0;community=false;readingPaused=false;cachedCaption=null;language=-1;
  duration=index switch{9=>28,0=>15,8=>42,7=>17,6=>16.8f,5=>16.2f,4=>15.1f,3=>15.9f,2=>15.8f,_=>16};
  if(index==9){boat.CastOff();canBoard=false;Phenomena12.Rest(duration+10);}
  originalCamera=gameplay.enabled;originalListener=listener&&listener.enabled;
@@ -724,6 +732,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  if(!playing)return;
  clearAt=sequence>0&&sequence<9&&elapsed>=duration-.35f?Time.unscaledTime+.43f:0;
  if(titles)titles.EndRoll();
+ // Skipping the proof never grants permission to publish the preview.
  if(sequence==8&&investigation&&next>=9)Narrative121.FileCopy(lead);
  editingCopy=false;
  if(sequence>=0&&sequence<8&&!Menu16.FreeExploration)
@@ -744,7 +753,8 @@ public sealed class Cinematic15 : MonoBehaviour {
   float unit=Mathf.Min(h/700f,w/1250f);
   var ink=new Color(.106f,.083f,.066f);
   var oxide=new Color(.43f,.133f,.07f);
-  var body=RetroPrompt143.Style(face.fontSize,ink);
+  var body=Lex.Style(RetroPrompt143.Style(face.fontSize,ink));
+  body.wordWrap=true;
   var title=RetroPrompt143.Style(Mathf.RoundToInt(face.fontSize*1.46f),ink);
   if(!masthead)masthead=Font.CreateDynamicFontFromOSFont(new[]{"Georgia","Cambria","Times New Roman"},70);
   if(!Lex.Asian)title.font=masthead;
@@ -752,14 +762,20 @@ public sealed class Cinematic15 : MonoBehaviour {
   string a=editingCopy?Lex.Key("Press.people"):Narrative121.Lead(lead);
   string b=editingCopy?Lex.Key("Press.radio"):Narrative121.Account();
   string headline=editingCopy?Lex.Key("Press.question"):Narrative121.Heading(lead);
-  float ht=0,ha=0,hb=0,hc=0,height=0,space=14*unit;
+  var margin=new GUIStyle(body){alignment=TextAnchor.MiddleCenter};
+  margin.normal.textColor=oxide;
+  string guide=editingCopy?Label(Cmd.Previous)+"  "+Narrative121.Word(community?"neighbors":"check")+"  "+Label(Cmd.Next):"";
+  string lower=editingCopy?Narrative121.Preview(community):Lex.Key("Press.close");
+  float ht=0,ha=0,hb=0,hc=0,height=0,hg=0,space=12*unit;
   float column=inner-2*space;
   for(int i=0;i<20;i++){
    ht=title.CalcHeight(Lex.Content(headline),inner)+space;
    ha=body.CalcHeight(Lex.Content(a),column)+2*space;
    hb=body.CalcHeight(Lex.Content(b),column)+2*space;
-   hc=editingCopy?0:body.CalcHeight(Lex.Content(Lex.Key("Press.close")),column)+2*space;
-   height=ht+ha+hb+hc+byline.lineHeight+space*8;
+   margin.fontSize=Mathf.Max(12,body.fontSize-2);
+   hg=editingCopy?margin.CalcHeight(Lex.Content(guide),column)+space*2:0;
+   hc=body.CalcHeight(Lex.Content(lower),column)+2*space;
+   height=ht+ha+hb+hg+hc+byline.lineHeight+space*8;
    if(height<=h-2*bar||body.fontSize<=12)break;
    title.fontSize--;body.fontSize--;
   }
@@ -794,7 +810,13 @@ public sealed class Cinematic15 : MonoBehaviour {
    Lex.Label(new(x+space,y+space,column,size-space),text,body);y+=size;
   }
   Line(0,a,ha);Line(1,b,hb);
-  if(!editingCopy)Line(2,Lex.Key("Press.close"),hc);
+  if(editingCopy){
+   Fill(x,y+space*.45f,inner,1,oxide);
+   Lex.Label(new(x+space,y+space,column,hg-space),guide,margin);
+   y+=hg;
+   Fill(x,y,space*.27f,hc,oxide);
+  }
+  Line(2,lower,hc);
   if(editingCopy){
    detail.alignment=TextAnchor.MiddleCenter;detail.normal.textColor=brass;
    Lex.Label(new(w*.035f,h-bar,w*.93f,bar),Label(Cmd.Up)+" "+Label(Cmd.Down)+Lex.Key("VillageDialogue.202")+
@@ -856,9 +878,9 @@ public sealed class Cinematic15 : MonoBehaviour {
    GUI.Label(line,"MIGUEL ALMEIDA",type);
   }finally{GUI.matrix=matrix;GUI.color=old;}
   if(View176.Active.subtitles&&t>.18f){
-   float line=Mathf.Max(h*.09f,face.CalcHeight(Lex.Content(Lex.Key("Via.name")),w*.88f)+10);
+   float line=Mathf.Max(h*.09f,face.CalcHeight(Lex.Content(Narrative121.LastLine),w*.88f)+10);
    RetroPrompt143.Ink(new(0,h-line,w,line),new(.012f,.013f,.008f,.89f));
-   Lex.Label(new(w*.06f,h-line,w*.88f,line),Lex.Key("Via.name"),face);
+   Lex.Label(new(w*.06f,h-line,w*.88f,line),Narrative121.LastLine,face);
   }
  }
  Font masthead;

@@ -434,6 +434,7 @@ public sealed partial class Notebook107:MonoBehaviour {
    if(investigation.Total==0)Lex.Line(Lex.Key("Dir.motive"),ink);
   }else if(tab==3){
    int interviews=Campaign163.GetInt("Colares.Interviews1201",0);
+   Narrative121.Margin(entry,small,ink);
    VillageDialogue10.PersonalNotes(entry,ink,small);
    CampaignDirector174.DrawCase(entry,investigation,small,ink);
    if(CampaignDirector174.CasePhoto(entry)>=0&&photos&&Stamp(Label(Cmd.Camera)+"  "+tabsText[Photos])){
@@ -484,7 +485,7 @@ public sealed partial class Notebook107:MonoBehaviour {
   else if(entry>=0){
    Lex.Line(categories[entry],small);
    if(tab==1)StoryEvents1211.FieldNotes(entry,ink,small);
-   Lex.Line(tab==1?alternatives[entry]:Narrative121.Reflections[entry],ink);
+   Lex.Line(tab==1?alternatives[entry]:Narrative121.Reflection17(entry),ink);
    GUILayout.Space(17);Lex.Line(Narrative121.Questions[entry],ink);
   }
   GUILayout.Space(8);GUILayout.EndVertical();

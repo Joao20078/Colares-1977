@@ -1,7 +1,7 @@
 using UnityEngine;
 using static Colares.Controls159;
 namespace Colares {
-public sealed class Narrative121:MonoBehaviour {
+public sealed partial class Narrative121:MonoBehaviour {
  public static readonly string[] Chapters={Lex.Key("Narrative.0"),Lex.Key("Narrative.1"),Lex.Key("Narrative.2"),Lex.Key("Narrative.3"),Lex.Key("Narrative.4"),Lex.Key("Narrative.5"),Lex.Key("Narrative.6"),Lex.Key("Narrative.7")};
  public static readonly string[] Reflections={
   Lex.Key("Narrative.8"),
@@ -39,15 +39,20 @@ public sealed class Narrative121:MonoBehaviour {
  }
  internal static int Source=>Filed?Mathf.Clamp((Campaign163.GetInt(Edition)-1)/2,0,2):
   TideCase160.ComparedNotes?2:Campaign163.GetInt("Colares.Interviews1201")!=0?1:0;
- internal static void FileCopy(int opening){
+ internal static void FileCopy(int opening,bool community=false){
   if(Filed||Campaign163.Active<0)return;
+  if(!Menu16.FreeExploration){
+   Campaign163.SetInt(Article,Passage(community));
+   if(VillageDialogue10.AnyHelp||Campaign163.GetInt("Colares.Replies179")!=0)Campaign163.SetInt("Colares.Help17",1);
+  }
   Campaign163.SetInt(Edition,1+Mathf.Clamp(opening,0,1)+2*Source);
   if(!Menu16.FreeExploration)Campaign163.SetInt("Colares.Copy181",1);
  }
  internal static string Heading(int opening)=>Lex.Key("Press.head"+opening);
- internal static string Lead(int opening)=>Lex.Key("Press.lead"+opening);
+ internal static string Lead(int opening)=>NewCopy&&opening==1?Word("radio"):Lex.Key("Press.lead"+opening);
  internal static string CrossingLine=>CampaignDirector174.Reply==0?Lex.Key("Press.knock"):CampaignDirector174.Line("end");
  internal static string Account(){
+  if(NewCopy)return Paragraph(Published);
   int id=Campaign163.GetInt("Colares.LastProof164")-1;
   if(Corrected(id)){
    var corrected=Lex.Key("Press.fact"+id);
@@ -67,12 +72,16 @@ public sealed class Narrative121:MonoBehaviour {
    for(int i=0;i<6;i++)if(VillageDialogue10.InConfidence(i))Lex.Line(Objectives1201.ResidentName(i),small);
   }
   if(Campaign163.GetInt("Colares.Copy181")!=0){
-   int reader=CampaignDirector174.LastReader;
+   if(NewCopy){
+    Lex.Line(Reading,ink);
+    if(Campaign163.GetInt("Colares.Help17")!=0)Lex.Line(Word("community"),ink);
+   }
+   int reader=Reader17;
    if(reader>=0)Lex.Line(Objectives1201.ResidentName(reader),small);
-   Lex.Line(CampaignDirector174.ReturnLine,ink);
+   Lex.Line(Return17,ink);
    Lex.Line(Lex.Key("Via.last"+Opening),ink);
    Lex.Line(CrossingLine,ink);
-   Lex.Line(Lex.Key("Via.name"),ink);
+   Lex.Line(LastLine,ink);
    GUILayout.Space(10);
   }
   int witness=Campaign163.GetInt("Colares.Confidant179")-1;
@@ -88,8 +97,8 @@ public sealed class Narrative121:MonoBehaviour {
   if(CampaignDirector174.Reply!=0){
    Lex.Line(CampaignDirector174.Line("note"),ink);
    if(Campaign163.GetInt("Colares.Bank174")!=0)Lex.Line("Dona Celina   /   "+CampaignDirector174.Line("celina"),ink);
-   Lex.Line(CampaignDirector174.Line("end"),ink);
-  }else Lex.Line(Lex.Key("Press.knock"),ink);
+   if(Campaign163.GetInt("Colares.Copy181")==0)Lex.Line(CampaignDirector174.Line("end"),ink);
+  }else if(Campaign163.GetInt("Colares.Copy181")==0)Lex.Line(Lex.Key("Press.knock"),ink);
   GUILayout.Space(16);
  }
  Investigation11 main;

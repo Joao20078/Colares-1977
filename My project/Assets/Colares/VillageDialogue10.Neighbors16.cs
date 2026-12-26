@@ -52,6 +52,28 @@ public sealed partial class VillageDialogue10 {
   }
   GUILayout.Space(9);
  }
+ internal static bool Helped(int id){
+  int pair=Link(id);
+  return pair>=0&&State(pair)>=2;
+ }
+ internal static bool AnyHelp=>Helped(0)||Helped(3)||Helped(5);
+
+ // This uses the normal topic list, key bindings, text reveal and cancellation.
+ int termsIndex=-1,pendingTerms;
+ bool discussing;
+ void Discuss(){
+  normalVisits=visitedTopics;visitedTopics=0;
+  discussing=choosing=true;choice=0;
+  offer=Narrative121.Word(residentId==0?"offer":"offer"+residentId);
+  topics=new[]{Narrative121.Word("ask"),Narrative121.Word("hold"),Lex.Key("VillageDialogue.105")};
+ }
+ void ChooseTerms(int index){
+  discussing=false;visitedTopics=normalVisits;
+  if(index==2){Questions();return;}
+  pendingTerms=index+1;
+  lines=new[]{Narrative121.Response(residentId,pendingTerms)};
+  choosing=false;secondTopic=true;page=0;recordMargin=false;
+ }
  static string Familiar(int id){
   int pair=Link(id);
   if(pair<0)return null;

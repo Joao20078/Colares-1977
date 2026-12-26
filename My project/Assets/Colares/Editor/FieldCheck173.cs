@@ -34,7 +34,18 @@ namespace Colares.EditorTools {
      var at=actor.transform.position;
      Position(at+Quaternion.Euler(0,45*turn,0)*Vector3.right*1.85f+Vector3.up*.08f,at+Vector3.up*1.37f);
      motor.enabled=true;Physics.SyncTransforms();yield return 4;
-     if(InteractionFocus120.Target()==actor)break;
+     if(InteractionFocus120.Target()!=actor)continue;
+     if(Arg("-renew17")){
+      // An offset landing on the market counter puts the actor below the text.
+      // Try another approach at street level before starting the interview.
+      yield return 10;
+      if(Mathf.Abs(visitor.transform.position.y-at.y)>.42f)continue;
+      eye.transform.LookAt(actor.transform.position+Vector3.up*1.1f);
+      typeof(FoundationPlayer).GetField("pitch",Hidden).SetValue(visitor,Mathf.DeltaAngle(0,eye.transform.localEulerAngles.x));
+      yield return 3;
+      if(InteractionFocus120.Target()!=actor)continue;
+     }
+     break;
     }
     Debug.Log($"RC179Q aproximação {actor.residentName} {InteractionFocus120.Target()}");
     Assert(InteractionFocus120.Target()==actor,"Foco "+actor.residentName);
@@ -45,6 +56,12 @@ namespace Colares.EditorTools {
      Assert(Read<bool>(talk,"choosing"),"Assuntos "+i);
     }
     var topics=Topics();while(topics.MoveNext())yield return topics.Current;
+    if(Arg("-renew17")){
+     var revisit=Promise17(talk,i);while(revisit.MoveNext())yield return revisit.Current;
+     yield return K.Escape;yield return 9;
+     Assert(!VillageDialogue10.Speaking&&visitor.enabled&&motor.enabled,"Retomar a visita "+i);
+     continue;
+    }
     bool requested=(Campaign163.GetInt("Colares.Requests179")&(1<<i))!=0;
     int index=Read<int>(talk,"favourIndex");
     Assert(index>=0,"Pedido disponível "+i);
@@ -102,6 +119,9 @@ namespace Colares.EditorTools {
       if(Arg("-desk15")&&i is 0 or 2 or 3){
        var interview=Ask15(talk,i);while(interview.MoveNext())yield return interview.Current;
       }
+      if(Arg("-print17")){
+       var pact=Promise17(talk,i);while(pact.MoveNext())yield return pact.Current;
+      }
      }
     }
     yield return K.Escape;yield return 9;
@@ -121,6 +141,7 @@ namespace Colares.EditorTools {
    }
    Assert(InteractionFocus120.Target()==bento,"Visita a Bento");
    var greeting=Written177(bento);while(greeting.MoveNext())yield return greeting.Current;
+   if(Arg("-print17"))yield return 48;
    yield return 6;Frame("bento");yield return 6;
    if(DirectorRun&&Arg("-detour168")&&!Arg("-reload168")){
     var response=Reply174(2);while(response.MoveNext())yield return response.Current;

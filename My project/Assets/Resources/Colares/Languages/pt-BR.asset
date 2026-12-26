@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sou Miguel Almeida, rep\xF3rter em Bel\xE9m. O jornal me mandou a Colares ouvir quem viu as luzes."
+    m_Localized: "Sou Miguel Almeida. Em Bel\xE9m, prometi proteger uma fonte e falhei. Em Colares, quero ouvir antes de escrever."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -5066,6 +5066,210 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1262
     m_Localized: "Hoje vieram duas pessoas s\xF3 pra sentar um pouco. Deixei a ficha na gaveta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263
+    m_Localized: "O que posso levar \xE0 reda\xE7\xE3o?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1264
+    m_Localized: Antes de fechar o caderno, me diga uma coisa. O que vai sair no jornal?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1265
+    m_Localized: "Sem nomes. H\xE1 algum detalhe que posso contar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1266
+    m_Localized: "Nossa conversa fica aqui, entre n\xF3s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267
+    m_Localized: Liberado sem nome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1268
+    m_Localized: Conversa reservada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269
+    m_Localized: O que mudou na vila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1270
+    m_Localized: O que pude verificar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1271
+    m_Localized: "A hora na ficha \xE9 a da chegada ao posto. Ela n\xE3o d\xE1 a hora do clar\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272
+    m_Localized: "Do trapiche vi a luz na \xE1gua. N\xE3o pude medir a dist\xE2ncia at\xE9 ela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1273
+    m_Localized: "Ao anoitecer, os caminhos esvaziam. Das varandas ainda se v\xEA quem volta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1274
+    m_Localized: Pode dizer que voltei pela rede. O resto fica aqui.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1275
+    m_Localized: "Diga que a casa tinha gente. N\xE3o precisa dizer qual casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1276
+    m_Localized: "Escreva que o som voltou sozinho. De hora eu n\xE3o garanto nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1277
+    m_Localized: "Pode contar que a gente deu abrigo. N\xE3o precisa listar quem veio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1278
+    m_Localized: "Pode escrever que mudei de lugar pra ver. O caminho eu n\xE3o dou."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1279
+    m_Localized: "Explique a coluna da hora. Assim ningu\xE9m precisa ver as fichas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1280
+    m_Localized: "Ent\xE3o guarde o l\xE1pis. Me ajude a dobrar a rede."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281
+    m_Localized: "Pode ficar pro caf\xE9, ent\xE3o. Agora eu pergunto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282
+    m_Localized: "Ainda bem. J\xE1 est\xE3o dizendo que eu marquei a hora exata."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1283
+    m_Localized: Vou avisar quem dormiu aqui. Tinha gente com medo de sair no jornal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1284
+    m_Localized: "Assim eu mesmo conto pro meu irm\xE3o, antes que ele leia por a\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285
+    m_Localized: Obrigada. Quem vem ao posto precisa confiar que eu fecho essa gaveta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286
+    m_Localized: "Naquela noite, um pescador voltou \xE0 beira para buscar a rede."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1287
+    m_Localized: "Uma das casas que pareciam vazias tinha gente l\xE1 dentro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1288
+    m_Localized: Segundo um morador, o som voltou sem que tocassem no seletor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1289
+    m_Localized: A capela acolheu moradores durante a noite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1290
+    m_Localized: "Uma testemunha mudou de posi\xE7\xE3o para enxergar entre as \xE1rvores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291
+    m_Localized: "No posto, o rel\xF3gio marca a chegada das fam\xEDlias. A noite de cada uma come\xE7ara bem antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1292
+    m_Localized: "\u201CProcurei o que lhe contei. N\xE3o achei. O senhor cumpriu a palavra.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293
+    m_Localized: "\u201CEssa parte aqui \xE9 minha. Posso ler em voz alta?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1294
+    m_Localized: "\u201CN\xE3o coube a minha parte? Ent\xE3o senta. Conto de novo, sem o l\xE1pis.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1295
+    m_Localized: "Assinei sozinho. No verso, meu nome j\xE1 estava l\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1296
+    m_Localized: "Guardei os nomes. No carbono, de tr\xE1s pra frente, s\xF3 o meu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297
+    m_Localized: "Vim atr\xE1s de uma assinatura. No verso s\xF3 encontrei a minha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298
+    m_Localized: "Em Bel\xE9m, risquei um nome tarde demais. Vim ouvir as fam\xEDlias de Colares antes de escrever a primeira linha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299
+    m_Localized: "Eu ia acertar meu rel\xF3gio pelo r\xE1dio. Raimundo me fez guardar os dois hor\xE1rios."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300
+    m_Localized: "Em Bel\xE9m, risquei o nome. Esqueci a folha de baixo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301
+    m_Localized: "Antes de entregar a mat\xE9ria, vou conferir as duas vias. Desta vez, linha por linha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1302
+    m_Localized: "Eu j\xE1 sabia a quem devolver a primeira via."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1303
+    m_Localized: "Cortei uma explica\xE7\xE3o minha para caber a frase que me confiaram."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1304
+    m_Localized: "Contei as janelas acesas. N\xE3o presumi por que estavam fechadas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1305
+    m_Localized: "A luz que eu vi cabe numa linha. A causa, n\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1306
+    m_Localized: "Quase fiz duas noites virarem uma s\xF3. A ficha come\xE7ou quando a fam\xEDlia chegou ao posto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307
+    m_Localized: "No meio de um refr\xE3o, o r\xE1dio emudeceu. H\xE1 uma hora escrita a l\xE1pis. Ningu\xE9m anotou quanto tempo durou o sil\xEAncio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308
+    m_Localized: "\u201CAinda bem que me escutou at\xE9 o fim. Tem coisa que a gente s\xF3 conta depois de fechar o caderno.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1309
+    m_Localized: Se minha filha abrir o jornal, vai reconhecer a nossa janela?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1310
+    m_Localized: "Seu Miguel, o senhor anotou a hora a l\xE1pis, n\xE3o foi?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1311
+    m_Localized: "Tem gente que veio aqui s\xF3 pra dormir em paz. E se algu\xE9m ler?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312
+    m_Localized: "Meu irm\xE3o ainda passa por ali. O senhor vai p\xF4r o caminho no jornal?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1313
+    m_Localized: Fechei a gaveta, Miguel. E as fichas que o senhor copiou?
     m_Metadata:
       m_Items: []
   references:

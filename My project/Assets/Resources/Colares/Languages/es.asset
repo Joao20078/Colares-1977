@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Soy Miguel Almeida, periodista de Bel\xE9m. El peri\xF3dico me envi\xF3 a Colares a hablar con quienes vieron las luces."
+    m_Localized: "Soy Miguel Almeida. En Bel\xE9m le fall\xE9 a una fuente. En Colares escuchar\xE9 antes de escribir."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -5064,6 +5064,210 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1262
     m_Localized: "Hoy vinieron dos personas solo a sentarse. Dej\xE9 las fichas en el caj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1263
+    m_Localized: "\xBFQu\xE9 puedo llevar a la redacci\xF3n?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1264
+    m_Localized: "Antes de cerrar la libreta, d\xEDgame, \xBFqu\xE9 va a publicar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1265
+    m_Localized: "Sin nombres. \xBFPuedo contar alg\xFAn detalle?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1266
+    m_Localized: Lo nuestro queda entre nosotros.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1267
+    m_Localized: Autorizado sin nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1268
+    m_Localized: "Conversaci\xF3n reservada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269
+    m_Localized: Cambios en la aldea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1270
+    m_Localized: Lo que pude verificar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1271
+    m_Localized: La hora de la ficha es la de llegada al puesto. No indica la del destello.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1272
+    m_Localized: Desde el muelle vi luz en el agua. No pude medir la distancia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1273
+    m_Localized: "Al anochecer se vac\xEDan los caminos. Desde los porches a\xFAn se ve qui\xE9n vuelve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1274
+    m_Localized: "Diga que volv\xED por la red. Lo dem\xE1s queda aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1275
+    m_Localized: "Diga que hab\xEDa gente en casa. Sin decir en cu\xE1l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1276
+    m_Localized: "Diga que el sonido volvi\xF3 solo. De la hora no respondo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1277
+    m_Localized: "Diga que dimos refugio. No haga lista de qui\xE9n vino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1278
+    m_Localized: "Diga que me mov\xED para ver mejor. No le doy la ruta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1279
+    m_Localized: Explique la columna de la hora. Nadie necesita ver las fichas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1280
+    m_Localized: "Guarde el l\xE1piz. Ay\xFAdeme a doblar la red."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1281
+    m_Localized: "Qu\xE9dese a tomar caf\xE9. Ahora pregunto yo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282
+    m_Localized: "Menos mal. Ya dicen que anot\xE9 la hora exacta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1283
+    m_Localized: "Avisar\xE9 a quienes durmieron aqu\xED. Tem\xEDan salir en el diario."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1284
+    m_Localized: "As\xED se lo cuento a mi hermano antes de que lo lea por ah\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1285
+    m_Localized: "Gracias. Quien viene al puesto conf\xEDa en que cierre este caj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286
+    m_Localized: "Esa noche un pescador volvi\xF3 a la orilla por su red."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1287
+    m_Localized: "En una casa que parec\xEDa vac\xEDa hab\xEDa gente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1288
+    m_Localized: "Seg\xFAn un vecino, el sonido volvi\xF3 sin tocar el dial."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1289
+    m_Localized: La capilla dio refugio a vecinos durante la noche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1290
+    m_Localized: "Un testigo cambi\xF3 de posici\xF3n para ver entre los \xE1rboles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1291
+    m_Localized: "El puesto registra la llegada de las familias. Su noche empez\xF3 mucho antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1292
+    m_Localized: "\xABBusqu\xE9 lo que le cont\xE9. No est\xE1. Cumpli\xF3 su palabra.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1293
+    m_Localized: "\xABEsta parte es m\xEDa. \xBFPuedo leerla en voz alta?\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1294
+    m_Localized: "\xAB\xBFNo cupo lo m\xEDo? Si\xE9ntese. Se lo cuento sin el l\xE1piz.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1295
+    m_Localized: "Firm\xE9 solo. Al dorso ya estaba mi nombre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1296
+    m_Localized: "Guard\xE9 sus nombres. En el carb\xF3n, solo el m\xEDo, al rev\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297
+    m_Localized: "Vine buscando una firma. Al dorso solo encontr\xE9 la m\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298
+    m_Localized: "En Bel\xE9m tach\xE9 un nombre demasiado tarde. Vine a escuchar a las familias antes de escribir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299
+    m_Localized: Iba a ajustar el reloj con la radio. Raimundo me hizo guardar las dos horas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300
+    m_Localized: "En Bel\xE9m tach\xE9 el nombre. Olvid\xE9 la hoja de abajo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301
+    m_Localized: "Antes de entregar la cr\xF3nica revisar\xE9 las dos copias. Esta vez, l\xEDnea por l\xEDnea."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1302
+    m_Localized: "Ya sab\xEDa a qui\xE9n devolver la primera copia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1303
+    m_Localized: "Quit\xE9 mi explicaci\xF3n para dejar sitio a la frase que me confiaron."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1304
+    m_Localized: "Cont\xE9 las ventanas encendidas. No supuse por qu\xE9 estaban cerradas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1305
+    m_Localized: "La luz que vi cabe en una l\xEDnea. La causa, no."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1306
+    m_Localized: "Casi junt\xE9 dos noches en una. La ficha empez\xF3 al llegar la familia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307
+    m_Localized: "A mitad del estribillo, la radio enmudeci\xF3. Hay una hora escrita a l\xE1piz. Nadie apunt\xF3 cu\xE1nto dur\xF3 el silencio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1308
+    m_Localized: "\xABGracias por escucharme hasta el final. Hay cosas que solo se cuentan cuando se cierra el cuaderno\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1309
+    m_Localized: "Si mi hija abre el peri\xF3dico, \xBFreconocer\xE1 nuestra ventana?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1310
+    m_Localized: "Don Miguel, apunt\xF3 la hora a l\xE1piz, \xBFverdad?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1311
+    m_Localized: "Hay gente que vino solo para dormir en paz. \xBFY si alguien lo lee?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312
+    m_Localized: "Mi hermano a\xFAn pasa por ah\xED. \xBFVa a poner el camino en el peri\xF3dico?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1313
+    m_Localized: "Cerr\xE9 el caj\xF3n, Miguel. \xBFY las fichas que copi\xF3?"
     m_Metadata:
       m_Items: []
   references:

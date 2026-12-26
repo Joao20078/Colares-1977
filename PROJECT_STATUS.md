@@ -1,5 +1,9 @@
 # Estado
 
+## RC1.7 — Choices, Consequences & Story Depth
+
+RC1.7 sobre a RC1.6. Dois percursos automatizados passaram pelos oito capítulos e pelo epílogo no Editor, com releitura dos checkpoints. O teste incluiu uma edição antiga. Sem build. [Percursos e limitações](My%20project/QA/RC17.md) · [Registros](My%20project/QA/RC17-testes.txt).
+
 ## RC1.6 — Living Amazon & Character Depth
 
 RC1.6 em Play Mode. As três histórias tiveram as duas soluções exercitadas em perfis separados. A exploração livre cobriu dia, entardecer, noite e chuva. O ensaio na campanha permaneceu no capítulo 1. Sem build. [Relatório](My%20project/QA/RC16.md) · [30 capturas](My%20project/QA/RC16.html).

@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## RC1.7 — Choices, Consequences & Story Depth
+
+O teste de campanha da RC1.7 usou movimentação assistida e relógio de teste. Faltam percurso manual contínuo, revisão linguística e avaliação do texto ampliado em resoluções menores. A seleção da informação autorizada foi verificada isoladamente em 5.103 combinações. [Escopo](My%20project/QA/RC17.md).
+
 ## RC1.6 — Living Amazon & Character Depth
 
 A RC1.6 não recebeu um percurso integral dos oito capítulos. Faltam revisão linguística humana, teste prolongado de desvios sob chuva e verificação das novas reações tardias em campanha. O ensaio da campanha respeitou a luz do capítulo 1 mesmo quando o roteiro solicitou outros horários. [Condições](My%20project/QA/RC16.md).

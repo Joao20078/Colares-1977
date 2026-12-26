@@ -1,0 +1,295 @@
+Colares — 1977   /   Sombra Games   /   RC1.7
+Trechos dos logs de Play Mode em ordem de execução. Cada bloco corresponde a um processo do Editor.
+Os totais incluem quadros auxiliares. A galeria contém uma seleção de capturas.
+
+Release185-rc17antigo.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC17 reabertura acordo=0 texto=0 entrada=2 confidências=63
+RC15 reabertura comparações=7 respostas=7
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 saída 0
+
+Release185-rc17reserva.log
+134 capturas registradas
+RC162 tabela pt-BR = 1306
+RC162 tabela en = 1306
+RC162 tabela es = 1306
+RC162 tabela fr = 1306
+RC162 tabela de = 1306
+RC162 tabela it = 1306
+RC162 tabela ru = 1306
+RC162 tabela zh-Hans = 1306
+RC162 tabela ja = 1306
+RC162 tabela ko = 1306
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 passagem 1 acervo=1 salvo=1 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC17 disco capítulo=1 acordo=0 evidências=1
+RC177 disco 1 acervo=1 destino=6 fotos=0 notas=1 próximoFilme=2
+RC181 relato 0 Seu Bento
+RC12 sigilo Seu Bento
+RC15 depoimento=0 máscara=1
+RC17 entrevista=0 reserva=True estado=2 leitor=1
+RC168 passagem 2 acervo=2 salvo=2 filme=3 pendente=False ponto=(-57.29, 0.39, -32.06)
+RC17 disco capítulo=2 acordo=2 evidências=2
+RC177 disco 2 acervo=2 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 passagem 3 acervo=3 salvo=3 filme=4 pendente=False ponto=(-10.87, 0.84, -46.35)
+RC17 disco capítulo=3 acordo=2 evidências=3
+RC177 disco 3 acervo=3 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 passagem 4 acervo=4 salvo=4 filme=5 pendente=False ponto=(0.00, 0.09, 135.00)
+RC17 disco capítulo=4 acordo=2 evidências=4
+RC177 disco 4 acervo=4 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 passagem 5 acervo=5 salvo=5 filme=6 pendente=False ponto=(-17.18, 0.09, 102.25)
+RC17 disco capítulo=5 acordo=2 evidências=5
+RC177 disco 5 acervo=5 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 passagem 6 acervo=6 salvo=6 filme=7 pendente=False ponto=(0.00, 0.09, 174.00)
+RC17 disco capítulo=6 acordo=2 evidências=6
+RC177 disco 6 acervo=6 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 passagem 7 acervo=7 salvo=7 filme=8 pendente=False ponto=(113.00, 0.11, 0.00)
+RC17 disco capítulo=7 acordo=2 evidências=7
+RC177 disco 7 acervo=7 destino=14 fotos=2 notas=127 próximoFilme=8
+RC17 leitura acordo=2 texto=2 entrada=1 confidências=1
+RC17 texto=Do trapiche vi a luz na água. Não pude medir a distância até ela. retorno=“Procurei o que lhe contei. Não achei. O senhor cumpriu a palavra.” carbono=Guardei os nomes. No carbono, de trás pra frente, só o meu.
+RC181 leitura pessoa=1 plano=Seu Bento (Colares.VillageResident10) manchete=0
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,01267
+RC168 passagem 8 acervo=8 salvo=8 filme=9 pendente=False ponto=(19.97, 0.32, 143.24)
+RC17 disco capítulo=8 acordo=2 evidências=8
+RC17 checkpoint acordo=2 texto=2 entrada=1 confidências=1
+RC17 texto=Do trapiche vi a luz na água. Não pude medir a distância até ela. retorno=“Procurei o que lhe contei. Não achei. O senhor cumpriu a palavra.” carbono=Guardei os nomes. No carbono, de trás pra frente, só o meu.
+RC177 disco 8 acervo=8 destino=-1 fotos=2 notas=127 próximoFilme=9
+RC13 pedidos preservados no epílogo=1
+RC168 edição 1 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+Release185-rc17reservada.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 8/8 edição=1
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=127 acontecimentos=7 fotos=2
+RC17 reabertura acordo=2 texto=2 entrada=1 confidências=1
+RC17 texto=Do trapiche vi a luz na água. Não pude medir a distância até ela. retorno=“Procurei o que lhe contei. Não achei. O senhor cumpriu a palavra.” carbono=Guardei os nomes. No carbono, de trás pra frente, só o meu.
+RC15 reabertura comparações=7 respostas=1
+RC13 reabertura de oito conclusões independentes
+RC13 validação isolada de rotas válidas=510 incompletas recusadas=7354
+RC159 saída 0
+
+Release185-rc17vila.log
+173 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 passagem 1 acervo=2 salvo=2 filme=2 pendente=False ponto=(-3.00, 0.14, -64.97)
+RC17 disco capítulo=1 acordo=0 evidências=2
+RC177 disco 1 acervo=2 destino=6 fotos=0 notas=1 próximoFilme=2
+RC168 passagem 2 acervo=4 salvo=4 filme=3 pendente=False ponto=(-46.19, 0.49, -14.26)
+RC17 disco capítulo=2 acordo=0 evidências=4
+RC177 disco 2 acervo=4 destino=4 fotos=0 notas=3 próximoFilme=3
+RC168 passagem 3 acervo=6 salvo=6 filme=4 pendente=False ponto=(13.05, 0.76, -65.92)
+RC17 disco capítulo=3 acordo=0 evidências=6
+RC177 disco 3 acervo=6 destino=5 fotos=0 notas=7 próximoFilme=4
+RC168 passagem 4 acervo=8 salvo=8 filme=5 pendente=False ponto=(13.32, 0.24, 117.12)
+RC17 disco capítulo=4 acordo=0 evidências=8
+RC177 disco 4 acervo=8 destino=15 fotos=2 notas=15 próximoFilme=5
+RC168 passagem 5 acervo=10 salvo=10 filme=6 pendente=False ponto=(-11.31, 0.24, 117.12)
+RC17 disco capítulo=5 acordo=0 evidências=10
+RC177 disco 5 acervo=10 destino=11 fotos=2 notas=31 próximoFilme=6
+RC168 passagem 6 acervo=12 salvo=12 filme=7 pendente=False ponto=(0.68, 0.24, 185.12)
+RC17 disco capítulo=6 acordo=0 evidências=12
+RC177 disco 6 acervo=12 destino=3 fotos=2 notas=63 próximoFilme=7
+RC168 passagem 7 acervo=14 salvo=14 filme=8 pendente=False ponto=(19.00, 0.24, 168.44)
+RC17 disco capítulo=7 acordo=0 evidências=14
+RC177 disco 7 acervo=14 destino=14 fotos=2 notas=127 próximoFilme=8
+RC181 relato 0 Seu Bento
+RC12 sigilo Seu Bento
+RC15 depoimento=0 máscara=1
+RC17 entrevista=0 reserva=False estado=1 leitor=1
+RC181 relato 1 Dona Celina
+RC12 sigilo Dona Celina
+RC17 entrevista=1 reserva=True estado=9 leitor=2
+RC181 relato 2 Raimundo
+RC12 sigilo Raimundo
+RC15 depoimento=2 máscara=3
+RC17 entrevista=2 reserva=False estado=25 leitor=3
+RC181 relato 3 Luzia
+RC12 sigilo Luzia
+RC15 depoimento=3 máscara=7
+RC17 entrevista=3 reserva=True estado=153 leitor=4
+RC181 relato 4 Antonio
+RC12 sigilo Antonio
+RC17 entrevista=4 reserva=True estado=665 leitor=5
+RC181 relato 5 Francisca
+RC12 sigilo Francisca
+RC17 entrevista=5 reserva=False estado=1689 leitor=6
+RC17 leitura acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC181 leitura pessoa=6 plano=Francisca (Colares.VillageResident10) manchete=1
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00294
+RC168 passagem 8 acervo=16 salvo=16 filme=9 pendente=False ponto=(240.26, 0.16, 35.08)
+RC17 disco capítulo=8 acordo=1689 evidências=16
+RC17 checkpoint acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC177 disco 8 acervo=16 destino=-1 fotos=2 notas=255 próximoFilme=9
+RC13 pedidos preservados no epílogo=63
+RC168 edição 2 desvio=False
+RC168 campanha completa por E, 8 passagens e epílogo
+RC159 saída 0
+
+Release185-rc17jornal.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC17 reabertura acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC15 reabertura comparações=7 respostas=7
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 saída 0
+
+Release185-rc17revisao.log
+15 capturas registradas
+RC162 tabela pt-BR = 1313
+RC162 tabela en = 1313
+RC162 tabela es = 1313
+RC162 tabela fr = 1313
+RC162 tabela de = 1313
+RC162 tabela it = 1313
+RC162 tabela ru = 1313
+RC162 tabela zh-Hans = 1313
+RC162 tabela ja = 1313
+RC162 tabela ko = 1313
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 prova revista texto=9 acordo=1689 idiomas=10
+RC17 recuperação publicação=9 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17omissao.log
+6 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 prova revista texto=3 acordo=0 idiomas=1
+RC17 recuperação publicação=3 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17pulo.log
+4 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 recuperação publicação=1 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17retomada.log
+27 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 entrevista=0 reserva=False estado=1 leitor=1
+RC17 entrevista=1 reserva=True estado=9 leitor=2
+RC17 entrevista=2 reserva=False estado=25 leitor=3
+RC17 entrevista=3 reserva=True estado=153 leitor=4
+RC17 entrevista=4 reserva=True estado=665 leitor=5
+RC17 entrevista=5 reserva=False estado=1689 leitor=6
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 prova revista texto=9 acordo=1689 idiomas=10
+RC17 recuperação publicação=9 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17reler.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC17 reabertura acordo=1689 texto=9 entrada=2 confidências=63
+RC17 texto=No posto, o relógio marca a chegada das famílias. A noite de cada uma começara bem antes. retorno=“Essa parte aqui é minha. Posso ler em voz alta?” carbono=Assinei sozinho. No verso, meu nome já estava lá.
+RC15 reabertura comparações=7 respostas=7
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 saída 0
+
+Release185-rc17arquivo.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 8/8 edição=1
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=127 acontecimentos=7 fotos=2
+RC17 reabertura acordo=2 texto=2 entrada=1 confidências=1
+RC17 texto=Do trapiche vi a luz na água. Não pude medir a distância até ela. retorno=“Procurei o que lhe contei. Não achei. O senhor cumpriu a palavra.” carbono=Guardei os nomes. No carbono, de trás pra frente, só o meu.
+RC15 reabertura comparações=7 respostas=1
+RC13 reabertura de oito conclusões independentes
+RC13 validação isolada de rotas válidas=510 incompletas recusadas=7354
+RC159 saída 0
+
+Release185-rc17classico.log
+7 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 reabertura 16/16 edição=2
+RC174 reabertura casco=1 ramal=1 contraponto=0
+RC173 reabertura descobertas=255 acontecimentos=7 fotos=2
+RC17 reabertura acordo=0 texto=0 entrada=2 confidências=63
+RC15 reabertura comparações=7 respostas=7
+RC174 destinos físicos validados em todas as 65536 máscaras
+RC168 65536 máscaras de acervo, 262144 escolhas recentes com par aberto
+RC159 saída 0
+
+Release185-rc17rua.log
+27 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 entrevista=0 reserva=False estado=1 leitor=1
+RC17 entrevista=1 reserva=True estado=9 leitor=2
+RC17 entrevista=2 reserva=False estado=25 leitor=3
+RC17 entrevista=3 reserva=True estado=153 leitor=4
+RC17 entrevista=4 reserva=True estado=665 leitor=5
+RC17 entrevista=5 reserva=False estado=1689 leitor=6
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 prova revista texto=9 acordo=1689 idiomas=10
+RC17 recuperação publicação=9 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17resguardo.log
+6 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 prova revista texto=3 acordo=0 idiomas=1
+RC17 recuperação publicação=3 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
+
+Release185-rc17semtexto.log
+4 capturas registradas
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 backup 15/16 última=14 próximo=13 respostas=170
+RC17 seleção isolada 729 combinações x 7 leitores = 5103 verificações
+RC17 recuperação publicação=1 controle=True próximo=9
+RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final
+RC159 saída 0
