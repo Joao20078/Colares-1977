@@ -47,24 +47,21 @@ public sealed class Objectives1201:MonoBehaviour {
   if(id<0||id>=Margins.Length||Annotated(id))return;
   Campaign163.SetInt(FollowUpKey,Campaign163.GetInt(FollowUpKey,0)|(1<<id));
   PlayerPrefs.Save();
-  if(instance)instance.Notify(Lex.Key("Objectives.32")+Names[id]);
  }
  static Objectives1201 instance;
- int mask;float noticeUntil;string notice;bool visible;
+ int mask;bool visible;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<Objectives1201>())new GameObject("RC1201 Objectives").AddComponent<Objectives1201>();}
  void Awake(){instance=this;mask=Campaign163.GetInt(Key,0);}
  void OnDestroy(){if(instance==this)instance=null;}
  internal static void RestoreLog(){
-  if(instance){instance.mask=Campaign163.GetInt(Key);instance.visible=false;instance.noticeUntil=0;}
+  if(instance){instance.mask=Campaign163.GetInt(Key);instance.visible=false;}
  }
  public static void ResetLog(){
   foreach(var actor in VillageResident10.ActiveResidents)if(actor)actor.SharedWork=false;
-  Campaign163.DeleteKey(Key);Campaign163.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.visible=false;instance.noticeUntil=0;}}
+  Campaign163.DeleteKey(Key);Campaign163.DeleteKey(FollowUpKey);if(instance){instance.mask=0;instance.visible=false;}}
  public static int ResidentIndex(string name)=>System.Array.IndexOf(Names,name=="Antônio"?"Antonio":name);
- public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=Campaign163.GetInt(Key,0),next=old|(1<<i);if(next==old)return;Campaign163.SetInt(Key,next);PlayerPrefs.Save();if(instance){instance.mask=next;instance.Notify(Lex.Key("Objectives.34")+name);}}
- internal static void DismissNotice(){if(instance)instance.noticeUntil=0;}
- void Notify(string s){notice=s;noticeUntil=Time.unscaledTime+4;}
+ public static void Record(string name){int i=ResidentIndex(name);if(i<0)return;int old=Campaign163.GetInt(Key,0),next=old|(1<<i);if(next==old)return;Campaign163.SetInt(Key,next);PlayerPrefs.Save();if(instance)instance.mask=next;}
  int Count(){int n=0;for(int i=0;i<Names.Length;i++)if((mask&(1<<i))!=0)n++;return n;}
  internal static bool Pinned=>instance&&instance.visible;
  internal static string ResidentName(int index)=>index==4?"Antônio":Names[index];
@@ -72,16 +69,6 @@ public sealed class Objectives1201:MonoBehaviour {
  void Update(){
   if(!VillageDialogue10.Speaking&&!StoryEvents1211.Active&&Tap(Cmd.Goal)&&
      !InteractionFocus120.Blocked()&&InteractionFocus120.View())visible=!visible;
- }
- void OnGUI(){
-  if(Time.unscaledTime>=noticeUntil||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;
-  var style=RetroPrompt143.Style(TextPt(15),new Color(.97f,.89f,.71f));
-  style.alignment=TextAnchor.MiddleCenter;
-  float w=Mathf.Min(TextPt(374),Screen.width-24);
-  float h=style.CalcHeight(Lex.Content(notice),w-20)+12;
-  var r=new Rect(Screen.width-w-14,Screen.height*.052f,w,h);
-  RetroPrompt143.Ink(r,new(.022f,.054f,.047f,.94f));
-  Lex.Label(new Rect(r.x+10,r.y,w-20,h),notice,style);
  }
 }
 }

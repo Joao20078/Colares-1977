@@ -9,29 +9,35 @@ public sealed class Locations1213:MonoBehaviour {
  static readonly string[] Findings={Lex.Key("Locations.8"),Lex.Key("Locations.9"),Lex.Key("Locations.10"),Lex.Key("Locations.11")};
  static readonly Vector3[] Centers={new Vector3(-37,0,112),new Vector3(36,0,145),new Vector3(-36,0,178),new Vector3(238,0,35)};
  Investigation11 story;
- FoundationPlayer player;AbandonedInvestigation1192 abandoned;ForestSecrets1174 forest;int seen,previous;float until;string notice;
+ FoundationPlayer player;AbandonedInvestigation1192 abandoned;ForestSecrets1174 forest;int seen;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Install(){IsOpen=false;ClosedFrame=-1;if(Object.FindFirstObjectByType<FoundationPlayer>()&&!Object.FindFirstObjectByType<Locations1213>())new GameObject("RC1213 Location investigation").AddComponent<Locations1213>();}
- void Start(){story=FindFirstObjectByType<Investigation11>();player=FindFirstObjectByType<FoundationPlayer>();abandoned=FindFirstObjectByType<AbandonedInvestigation1192>();forest=FindFirstObjectByType<ForestSecrets1174>();seen=Campaign163.GetInt("Colares.Locations1213",0);previous=Completed();}
+ void Start(){story=FindFirstObjectByType<Investigation11>();player=FindFirstObjectByType<FoundationPlayer>();abandoned=FindFirstObjectByType<AbandonedInvestigation1192>();forest=FindFirstObjectByType<ForestSecrets1174>();seen=Campaign163.GetInt("Colares.Locations1213",0);}
  bool Available(int i)=>i<3?abandoned&&abandoned.documents!=null&&i<abandoned.documents.Length&&abandoned.documents[i]:forest&&forest.clues!=null&&forest.clues.Length>0&&forest.clues[0];
  int Completed()=> (Campaign163.GetInt("Colares.Abandoned1192",0)&7)|((Campaign163.GetInt("Colares.Forest1174",0)&1)<<3);
  void Close(){IsOpen=false;ClosedFrame=Time.frameCount;}
  void OnDisable(){if(IsOpen)Close();}
- void Update(){if(!player)return;if(IsOpen){NavigateChart();if(Time.timeScale<=0||(Tap(Cmd.Map)||Tap(Cmd.Close)))Close();return;}if(InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;if(Tap(Cmd.Map)){ResetChart();IsOpen=true;return;}int complete=Completed();for(int i=0;i<4;i++){if(!Available(i))continue;if((complete&(1<<i))!=0&&(previous&(1<<i))==0){notice=Names[i]+Lex.Key("Locations.12");until=Time.unscaledTime+3;}if(Vector3.Distance(player.transform.position,Centers[i])<12&&(seen&(1<<i))==0){seen|=1<<i;Campaign163.SetInt("Colares.Locations1213",seen);PlayerPrefs.Save();notice=Names[i]+Lex.Key("Locations.13");until=Time.unscaledTime+3;}}previous=complete;}
- internal void RestoreVisits(){ResetVisits();seen=Campaign163.GetInt("Colares.Locations1213");previous=Completed();}
- internal void ResetVisits(){seen=previous=0;until=0;}
- void OnGUI(){
-  if(Time.timeScale<=0)return;
-  if(!IsOpen){
-   if(Time.unscaledTime<until&&!StoryEvents1211.Active&&InteractionFocus120.View()&&!InteractionFocus120.Blocked()&&!VillageDialogue10.Speaking){
-    var style=RetroPrompt143.Style(TextPt(15),Color.white);style.alignment=TextAnchor.MiddleCenter;
-    var r=new Rect(Screen.width*.2f,Screen.height*.66f,Screen.width*.6f,38);
-    RetroPrompt143.Ink(r,new Color(.02f,.05f,.042f,.87f));
-    Lex.Label(r,notice+"   ["+Label(Cmd.Map)+"]",style);
-   }
+ void Update(){
+  if(!player)return;
+  if(IsOpen){
+   NavigateChart();
+   if(Time.timeScale<=0||Tap(Cmd.Map)||Tap(Cmd.Close))Close();
    return;
   }
-  DrawMap();
+  if(InteractionFocus120.Blocked()||VillageDialogue10.Speaking||!InteractionFocus120.View())return;
+  if(Tap(Cmd.Map)){ResetChart();IsOpen=true;return;}
+  for(int i=0;i<Centers.Length;i++){
+   int flag=1<<i;
+   if((seen&flag)!=0||!Available(i)||(player.transform.position-Centers[i]).sqrMagnitude>=144)continue;
+   seen|=flag;
+   Campaign163.SetInt("Colares.Locations1213",seen);
+   if(Campaign163.Active<0)PlayerPrefs.Save();
+  }
+ }
+ internal void RestoreVisits(){seen=Campaign163.GetInt("Colares.Locations1213");}
+ internal void ResetVisits(){seen=0;}
+ void OnGUI(){
+  if(IsOpen&&Time.timeScale>0)DrawMap();
  }
  internal static string District(Vector3 p){
   return Lex.Key(Campaign163.Region(p));

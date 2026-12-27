@@ -228,7 +228,6 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   return lines[stage];
  }
  void OnGUI(){
-  FieldHud();
   if(!Active||InPassage||stage<0||Busy()||Vigil&&elapsed<3.57f)return;
   var style=RetroPrompt143.Style(Controls159.TextPt(Mathf.Clamp(Screen.height/42,15,22)),new Color(.97f,.9f,.75f));
   style.alignment=TextAnchor.MiddleCenter;

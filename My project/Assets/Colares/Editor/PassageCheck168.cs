@@ -189,6 +189,7 @@ namespace Colares.EditorTools {
    if(Arg("-finish18")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"frames18.txt":"film18.txt");
    if(Arg("-rc2")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"atlasRC2.txt":Arg("-regional14")?"regionsRC2.txt":field13?"fieldRC2.txt":"storyRC2.txt");
    if(Arg("-vila16"))marker=Path.Combine(folder,"vila16.txt");
+   if(Arg("-flow21"))marker=Path.Combine(folder,Arg("-fala21")?"fala21.txt":Arg("-atlas18")?"idiomas21.txt":Arg("-anterior21")?"anterior21.txt":Arg("-alternativa21")?"outra21.txt":"rota21.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -269,6 +270,19 @@ namespace Colares.EditorTools {
      Frame("jornal");yield return 6;yield return K.Escape;yield return 6;
     }
     Debug.Log("RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final");
+    yield break;
+   }
+   if(again&&Arg("-flow21")){
+    typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+    menu.SendMessage("Load");yield return 30;eye=InteractionFocus120.View();
+    int expected=Arg("-anterior21")?16:9;
+    Assert(!film.Playing&&visitor.enabled&&motor.enabled&&inv.Total==expected&&Campaign163.Slot(0).completed&&
+     Read<int>(film,"next")==9&&(StoryEvents1211.Recorded&127)==127,"Restaurar final e campo");
+    Assert(Campaign163.Photos().Any(f=>f.EndsWith("-river.png")),"Foto do cais após reabertura");
+    Debug.Log($"RC21 reabertura acervo={inv.Total} notas={StoryEvents1211.Recorded} fotos={Campaign163.Photos().Count()} fim={Campaign163.Slot(0).completed}");
+    Frame("retomada");yield return 5;
+    yield return K.Tab;yield return 12;Assert(Notebook107.IsOpen,"Caderno opcional após os créditos");
+    Frame("jornal");yield return 6;yield return K.Escape;yield return 6;
     yield break;
    }
    if(again&&Arg("-vila16")){
@@ -533,6 +547,10 @@ namespace Colares.EditorTools {
    }
    if(Arg("-first178")){
     var landing=Landing178();while(landing.MoveNext())yield return landing.Current;
+    yield break;
+   }
+   if(Arg("-flow21")){
+    var flow=Flow21(menu,Film);while(flow.MoveNext())yield return flow.Current;
     yield break;
    }
    if(Arg("-walk168")){

@@ -3,7 +3,8 @@ using static Colares.Controls159;
 namespace Colares {
 public sealed class RadioInteraction29:MonoBehaviour {
  RadioBroadcast29 nearby;
-  internal bool CanTune=>nearby&&nearby.Powered;
+ internal bool CanTune=>nearby&&nearby.Powered;
+ bool Investigating=>nearby&&StoryEvents1211.RadioLead;
  internal bool Aim(Camera cam){
   nearby=null;
   if(radios==null)return false;
@@ -20,11 +21,17 @@ public sealed class RadioInteraction29:MonoBehaviour {
  }
  void Update(){
   if(InteractionFocus120.Target()!=this||!nearby)return;
-  if(Tap(Cmd.Use)){nearby.Toggle();Arrival159.Done(Lesson.Use);}
+  if(Tap(Cmd.Use)){
+   if(Investigating){
+    if(!nearby.Powered)nearby.Toggle();
+    nearby.Next();StoryEvents1211.Tuned(nearby);
+   }else nearby.Toggle();
+   Arrival159.Done(Lesson.Use);
+  }
   else if(Tap(Cmd.Tune)&&nearby.Powered){nearby.Next();StoryEvents1211.Tuned(nearby);}
  }
  RadioBroadcast29[] radios;
  void Start(){radios=FindObjectsByType<RadioBroadcast29>(FindObjectsSortMode.None);}
- void OnGUI(){if(InteractionFocus120.Target()==this&&nearby)RetroPrompt143.Draw(Label(Cmd.Use),nearby.Powered?Lex.Key("RadioInteraction.0")+Label(Cmd.Tune)+Lex.Key("RadioInteraction.1"):Lex.Key("RadioInteraction.2"));}
+ void OnGUI(){if(InteractionFocus120.Target()==this&&nearby)RetroPrompt143.Draw(Label(Cmd.Use),Investigating?Lex.Key("Flow.tune"):nearby.Powered?Lex.Key("RadioInteraction.0")+Label(Cmd.Tune)+Lex.Key("RadioInteraction.1"):Lex.Key("RadioInteraction.2"));}
 }
 }

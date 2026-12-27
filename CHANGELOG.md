@@ -1,5 +1,9 @@
 # Changelog
 
+## RC2.1 — Gameplay Simplification & Narrative Flow
+
+Objetivo no canto superior esquerdo, dicas contextuais mais curtas e menos avisos. Batidas, assobio, sino e passos entram no relato pela ação no mundo. E também resolve a sintonia da investigação. A ficha do posto dá contexto à foto do rio. A entrevista mostra o texto inteiro, abre perguntas conforme as fontes e retira perguntas encerradas. Continuam disponíveis o álbum, as hipóteses, os controles opcionais e as cenas de transição. Onze novas chaves e dezenove revisadas nas dez tabelas.
+
 ## RC2 — Paranormal Edition
 
 Nova direção de som e câmera para o rio, a capela e o igarapé. O compromisso de Miguel com o sigilo volta ao texto final. Seis falas revistas nos dez idiomas, correção de sombra persistente, verificação de checkpoints com menos desserializações e candidata Windows x64 em Direct3D 11. [Galeria](My%20project/QA/RC2.html).

@@ -81,16 +81,19 @@ public sealed class Cinematic15 : MonoBehaviour {
  // A on a controller also opens doors. Reserve left on the D-pad for the diary.
  internal static Cmd ReviewButton=>Pad?Cmd.Previous:Cmd.Confirm;
  bool WalkOn=>next is 2 or 4 or 6 && CampaignDirector174.ByField(next,investigation);
+ bool watchScene;
+ float settleLength;
+ string Deduction=>CampaignDirector174.ByField(next,investigation)?Lex.Key("Pace.note"+next):CampaignDirector174.Note(next);
  internal string ReviewHint{
   get{
-   string deduction=CampaignDirector174.ByField(next,investigation)?Lex.Key("Pace.note"+next):CampaignDirector174.Note(next);
-   string choice=WalkOn?"    "+Label(Cmd.Next)+"  "+Lex.Key("Pace.scene"):"";
-   return deduction+"\n"+Label(ReviewButton)+"   "+Lex.Key("Thread.write")+" · "+chapterNames[next]+choice;
+   string text=Deduction;
+   if(View176.Active.holdLine&&settle<=0)return text+"\n"+Label(ReviewButton)+"  "+Lex.Key("Thread.write");
+   if(WalkOn&&(settle<=0||!watchScene))return text+"\n"+Label(Cmd.Next)+"  "+Lex.Key("Pace.scene");
+   return text;
   }
  }
- float ClosingIris=>next>0&&next<thresholds.Length?
-    Mathf.SmoothStep(0,1,Mathf.InverseLerp(CampaignDirector174.PauseBefore(next)-.64f,
-       CampaignDirector174.PauseBefore(next),settle)):0;
+ float ClosingIris=>settle>0&&settleLength>0&&(!WalkOn||watchScene)?
+    Mathf.SmoothStep(0,1,Mathf.InverseLerp(settleLength-.55f,settleLength,settle)):0;
  internal bool AtFirstRoom=>next==1&&!Menu16.FreeExploration&&investigation&&gameplay&&
     CampaignDirector174.ReadyToWrite(1,investigation)&&CampaignDirector174.InLodging(gameplay.transform.position,investigation);
  internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);nextTrip=0;}
@@ -762,21 +765,29 @@ public sealed class Cinematic15 : MonoBehaviour {
    if(!ReviewReady){settle=0;return;}
    if(StoryEvents1211.InField||AnomalyDirector.Active||FoundationPlayer.Reaching||
       VillageDialogue10.ClosedFrame==Time.frameCount||PhotoArchive45.UsingCamera){settle=0;return;}
+   // The observations themselves advance the report. Never consume the
+   // action that just dismissed a line, picked up a page or closed the finder.
+   if(Investigation11.LastCollectionFrame==Time.frameCount||ClosedFrame==Time.frameCount||
+      PhotoArchive45.ClosedFrame==Time.frameCount)return;
+   bool confirm=Tap(ReviewButton);
+   bool requestScene=WalkOn&&Tap(Cmd.Next);
    if(settle<=0){
-    bool walk=WalkOn&&Tap(ReviewButton);
-    if((!Tap(ReviewButton)&&!(WalkOn&&Tap(Cmd.Next)))||Investigation11.LastCollectionFrame==Time.frameCount||ClosedFrame==Time.frameCount)return;
-    if(walk){
-     CampaignDirector174.Sign(next,investigation);
-     Phenomena12.Rest(CampaignDirector174.Recovery(next*2));
-     next++;ClosedFrame=Time.frameCount;Campaign163.Request();
-     AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.21f);
-     return;
-    }
-    AmbientSound130.Play(Cue.Paper,AmbientSound130.Bus.Interface,default,.25f);
+    watchScene=false;
+    if(View176.Active.holdLine&&!confirm&&!requestScene)return;
+    settleLength=Mathf.Max(CampaignDirector174.PauseBefore(next),
+      SecondsFor(Lex.Show(Deduction),Lex.Asian,View176.Active.readingSpeed));
     Phenomena12.Rest(8);
    }
+   if(requestScene)watchScene=true;
+   if(confirm||requestScene)settleLength=Mathf.Min(settleLength,settle+.72f);
    settle+=Mathf.Min(.1f,Time.deltaTime);
-   if(settle<CampaignDirector174.PauseBefore(next))return;
+   if(settle<settleLength)return;
+   if(WalkOn&&!watchScene){
+    CampaignDirector174.Sign(next,investigation);
+    Phenomena12.Rest(CampaignDirector174.Recovery(next*2));
+    next++;settle=0;ClosedFrame=Time.frameCount;Campaign163.Request();
+    return;
+   }
   }
   if(next>0)CampaignDirector174.Sign(next,investigation);
   settle=0;Begin(next++);

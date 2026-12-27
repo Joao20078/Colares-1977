@@ -2473,11 +2473,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 614
-    m_Localized: Keep what you heard separate from what you saw for yourself.
+    m_Localized: "If you write about it, say I saw the yard light up. You can\u2019t even see the river from my window."
     m_Metadata:
       m_Items: []
   - m_Id: 615
-    m_Localized: Come closer. Listen to what happens when I turn the dial.
+    m_Localized: I changed the battery, Mr Almeida. If that was all, I'd be home by now.
     m_Metadata:
       m_Items: []
   - m_Id: 616
@@ -2657,7 +2657,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 660
-    m_Localized: Stay by the front window a moment. Even the cicadas fall silent before the light comes.
+    m_Localized: "I ran to the window, coffee in hand. Didn\u2019t know I\u2019d spilled it till I stepped in it."
     m_Metadata:
       m_Items: []
   - m_Id: 661
@@ -3825,31 +3825,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 952
-    m_Localized: Listen for knocks in the room.
+    m_Localized: The knocking is coming from inside the room.
     m_Metadata:
       m_Items: []
   - m_Id: 953
-    m_Localized: Find Seu Bento on the pier.
+    m_Localized: Talk to Seu Bento by the ropes on the west pier.
     m_Metadata:
       m_Items: []
   - m_Id: 954
-    m_Localized: Turn on a radio, change stations and listen.
+    m_Localized: Listen to the radio in the house beside the map workshop.
     m_Metadata:
       m_Items: []
   - m_Id: 955
-    m_Localized: Photograph the river from the end of the pier.
+    m_Localized: From the end of the west pier, photograph the light over the river.
     m_Metadata:
       m_Items: []
   - m_Id: 956
-    m_Localized: Compare two prints in Photos.
+    m_Localized: Check the date on the record at the northern clinic.
     m_Metadata:
       m_Items: []
   - m_Id: 957
-    m_Localized: Answer the echo outside the chapel.
+    m_Localized: Which side of the chapel is the sound coming from?
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: Take the path behind the chapel.
+    m_Localized: Follow the trail north behind the chapel.
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3877,7 +3877,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 965
-    m_Localized: I answered the bell. The first sound came from behind me.
+    m_Localized: The bell rang behind me. The rope on the tower never moved.
     m_Metadata:
       m_Items: []
   - m_Id: 966
@@ -3897,7 +3897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 970
-    m_Localized: Watch the river
+    m_Localized: Photograph the river light
     m_Metadata:
       m_Items: []
   - m_Id: 971
@@ -3941,7 +3941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: I stopped first, lad. The pier kept walking.
+    m_Localized: I always stop here to coil the rope, Mr Almeida. Today I stopped and heard two more steps.
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -4321,7 +4321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1076
-    m_Localized: "They\u2019ll dock my pay for the repair. Change stations and check the log. Does the whistle follow the dial?"
+    m_Localized: My boss wants me to pay for repairs. I wrote the frequency down at home. If the whistle follows us across stations, is the set to blame?
     m_Metadata:
       m_Items: []
   - m_Id: 1077
@@ -4329,7 +4329,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1078
-    m_Localized: They say I shut the chapel out of fear. Check the book and pluck the wire. Could you hear the bell at the door?
+    m_Localized: They say I locked the chapel out of fear. I left the book inside. When you go through the door, tell me where the chime comes from.
     m_Metadata:
       m_Items: []
   - m_Id: 1079
@@ -4337,7 +4337,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1080
-    m_Localized: My brother avoids the trail since he heard someone following him. Check the trail mark and stop when the light retreats.
+    m_Localized: My brother won't go behind the chapel anymore. He marked the trail on the map. If you go there, tell me if you hear footsteps too.
     m_Metadata:
       m_Items: []
   - m_Id: 1081
@@ -4345,7 +4345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1082
-    m_Localized: A family wants the time taken off their record. Photograph the light from the west pier. Compare it with the old print before quoting a time.
+    m_Localized: The family asked me to take the time off the chart. If the light returns, take a picture from the west pier. The old photo has a date on the back.
     m_Metadata:
       m_Items: []
   - m_Id: 1083
@@ -4525,7 +4525,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1127
-    m_Localized: In Photos, compare the flash at the pier with the old print.
+    m_Localized: Check the date on the chart at the northern clinic.
     m_Metadata:
       m_Items: []
   - m_Id: 1128
@@ -4733,7 +4733,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1179
-    m_Localized: Bento stopped at the edge. I counted two more steps on the boards.
+    m_Localized: Bento says he stopped by the ropes. Two more steps on the planks. Whose?
     m_Metadata:
       m_Items: []
   - m_Id: 1180
@@ -5278,6 +5278,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1315
     m_Localized: Wait for input
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1316
+    m_Localized: Listen to the radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1317
+    m_Localized: Read the note on the first fishing crate on the west pier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1318
+    m_Localized: Find the map in the workshop behind the second house on the left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1319
+    m_Localized: Find the photo on the dresser in the house facing the river.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1320
+    m_Localized: Check the register at the clinic west of the north district shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1321
+    m_Localized: Read the report by the radio outside the clinic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1322
+    m_Localized: Read the notebook on the side table in the chapel to the north.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1323
+    m_Localized: Read the note at the back of the chapel, near the altar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1324
+    m_Localized: Head back down the chapel road. The letter is in the front room of the second house on the left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1325
+    m_Localized: Cross the creek bridge on the east trail. The account is on the cabin table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1326
+    m_Localized: Other sources I can check
     m_Metadata:
       m_Items: []
   references:

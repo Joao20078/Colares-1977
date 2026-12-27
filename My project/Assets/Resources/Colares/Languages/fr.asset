@@ -2471,11 +2471,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 614
-    m_Localized: "Gardez ce que vous avez entendu s\xE9par\xE9ment de ce que vous avez vu pour vous-m\xEAme."
+    m_Localized: "Si vous l\u2019\xE9crivez, dites que j\u2019ai vu la cour s\u2019\xE9clairer. De ma fen\xEAtre, on ne voit m\xEAme pas le fleuve."
     m_Metadata:
       m_Items: []
   - m_Id: 615
-    m_Localized: "Approche. \xC9coute ce qui se passe quand je tourne le cadran."
+    m_Localized: "J\u2019ai chang\xE9 la pile, monsieur Miguel. Si c\u2019\xE9tait \xE7a, je serais d\xE9j\xE0 chez moi."
     m_Metadata:
       m_Items: []
   - m_Id: 616
@@ -2655,7 +2655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 660
-    m_Localized: "Restez pr\xE8s de la fen\xEAtre. M\xEAme les cigales se taisent avant que la lumi\xE8re ne vienne."
+    m_Localized: "J\u2019ai couru \xE0 la fen\xEAtre, mon caf\xE9 \xE0 la main. J\u2019ai compris que je l\u2019avais renvers\xE9 en marchant dedans."
     m_Metadata:
       m_Items: []
   - m_Id: 661
@@ -3823,31 +3823,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 952
-    m_Localized: "\xC9couter les coups dans la chambre."
+    m_Localized: Les coups viennent de la chambre.
     m_Metadata:
       m_Items: []
   - m_Id: 953
-    m_Localized: Trouver Seu Bento sur le quai.
+    m_Localized: "Parlez \xE0 Seu Bento pr\xE8s des cordages du quai ouest."
     m_Metadata:
       m_Items: []
   - m_Id: 954
-    m_Localized: "Allumer une radio, changer de station et \xE9couter."
+    m_Localized: "\xC9coutez la radio dans la maison pr\xE8s de l\u2019atelier o\xF9 se trouvait la carte."
     m_Metadata:
       m_Items: []
   - m_Id: 955
-    m_Localized: Photographier le fleuve au bout du quai.
+    m_Localized: "Du bout du ponton ouest, photographiez la lumi\xE8re sur le fleuve."
     m_Metadata:
       m_Items: []
   - m_Id: 956
-    m_Localized: "Comparer deux clich\xE9s dans Photos."
+    m_Localized: "V\xE9rifiez la date sur la fiche du dispensaire au nord."
     m_Metadata:
       m_Items: []
   - m_Id: 957
-    m_Localized: "R\xE9pondre \xE0 l\u2019\xE9cho devant la chapelle."
+    m_Localized: "De quel c\xF4t\xE9 de la chapelle vient le son ?"
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: "Suivre la piste derri\xE8re la chapelle."
+    m_Localized: "Suivez le sentier vers le nord derri\xE8re la chapelle."
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3875,7 +3875,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 965
-    m_Localized: "J\u2019ai r\xE9pondu \xE0 la cloche. Le premier son venait de derri\xE8re moi."
+    m_Localized: "La cloche a sonn\xE9 derri\xE8re moi. La corde du clocher n\u2019a pas boug\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 966
@@ -3895,7 +3895,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 970
-    m_Localized: Observer le fleuve
+    m_Localized: "Photographier la lumi\xE8re sur le fleuve"
     m_Metadata:
       m_Items: []
   - m_Id: 971
@@ -3939,7 +3939,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: "Je me suis arr\xEAt\xE9, moi. Le quai a continu\xE9 \xE0 marcher."
+    m_Localized: "Je m\u2019arr\xEAte toujours ici pour enrouler la corde, monsieur Miguel. Aujourd\u2019hui, j\u2019ai entendu encore deux pas apr\xE8s m\u2019\xEAtre arr\xEAt\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -4319,7 +4319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1076
-    m_Localized: "On me fera payer la r\xE9paration. Changez de station et v\xE9rifiez le relev\xE9. Le sifflement suit le bouton ?"
+    m_Localized: "Mon patron veut me faire payer la r\xE9paration. J\u2019ai not\xE9 la fr\xE9quence chez moi. Si le sifflement suit d\u2019une station \xE0 l\u2019autre, \xE7a vient du poste ?"
     m_Metadata:
       m_Items: []
   - m_Id: 1077
@@ -4327,7 +4327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1078
-    m_Localized: "On dit que j\u2019ai ferm\xE9 par peur. Lisez le registre et pincez le fil. Entendait-on la cloche de la porte ?"
+    m_Localized: "On dit que j\u2019ai ferm\xE9 la chapelle par peur. J\u2019ai laiss\xE9 le livre dedans. En passant la porte, dites-moi d\u2019o\xF9 vient le son de cloche."
     m_Metadata:
       m_Items: []
   - m_Id: 1079
@@ -4335,7 +4335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1080
-    m_Localized: "Mon fr\xE8re \xE9vite le sentier depuis qu\u2019il a entendu des pas derri\xE8re lui. Rep\xE9rez la marque et arr\xEAtez-vous quand la lumi\xE8re recule."
+    m_Localized: "Mon fr\xE8re ne passe plus derri\xE8re la chapelle. Il a trac\xE9 le sentier sur la carte. Si vous y allez, dites-moi si vous entendez des pas aussi."
     m_Metadata:
       m_Items: []
   - m_Id: 1081
@@ -4343,7 +4343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1082
-    m_Localized: "Une famille veut retirer l\u2019heure du dossier. Photographiez la lueur du ponton ouest. Comparez les clich\xE9s avant de citer une heure."
+    m_Localized: "La famille m\u2019a demand\xE9 d\u2019effacer l\u2019heure sur la fiche. Si la lumi\xE8re revient, prenez une photo du ponton ouest. L\u2019ancienne est dat\xE9e au dos."
     m_Metadata:
       m_Items: []
   - m_Id: 1083
@@ -4523,7 +4523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1127
-    m_Localized: "Dans Photos, comparez la lueur du ponton \xE0 l\u2019ancienne photo."
+    m_Localized: "V\xE9rifiez la date sur la fiche au dispensaire du nord."
     m_Metadata:
       m_Items: []
   - m_Id: 1128
@@ -4731,7 +4731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1179
-    m_Localized: "Bento s\u2019est arr\xEAt\xE9 au bord. J\u2019ai compt\xE9 encore deux pas sur les planches."
+    m_Localized: "Bento dit s\u2019\xEAtre arr\xEAt\xE9 pr\xE8s des cordages. Deux pas de plus sur les planches. Les pas de qui ?"
     m_Metadata:
       m_Items: []
   - m_Id: 1180
@@ -5276,6 +5276,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1315
     m_Localized: Attendre la validation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1316
+    m_Localized: "\xC9couter la radio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1317
+    m_Localized: "Lisez la note sur la premi\xE8re caisse de p\xEAche du quai ouest."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1318
+    m_Localized: "Cherchez la carte dans l\u2019atelier derri\xE8re la deuxi\xE8me maison \xE0 gauche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1319
+    m_Localized: Cherchez la photo sur la commode de la maison face au fleuve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1320
+    m_Localized: "Consultez la fiche au dispensaire \xE0 l\u2019ouest de la boutique du quartier nord."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1321
+    m_Localized: "Lisez le rapport pr\xE8s de la radio, devant le dispensaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1322
+    m_Localized: "Lisez le carnet sur la table de c\xF4t\xE9 dans la chapelle au nord."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1323
+    m_Localized: "Lisez le mot au fond de la chapelle, pr\xE8s de l\u2019autel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1324
+    m_Localized: "Redescendez la route de la chapelle. La lettre est dans le salon de la deuxi\xE8me maison \xE0 gauche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1325
+    m_Localized: "Traversez le pont du ruisseau sur le sentier est. Le r\xE9cit est sur la table de la cabane."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1326
+    m_Localized: "Autres sources \xE0 consulter si besoin"
     m_Metadata:
       m_Items: []
   references:

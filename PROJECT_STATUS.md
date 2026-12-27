@@ -1,5 +1,9 @@
 # Estado
 
+## RC2.1 — Gameplay Simplification & Narrative Flow
+
+RC2.1 em código, sem build. O fluxo indica uma ação por vez. As observações entram no caderno durante a exploração, inclusive quando o papel e o acontecimento chegam em ordem diferente. As rotas com fotografia e com fontes escritas chegaram ao epílogo em Play Mode assistido, com oito releituras de checkpoint em cada rota. O formato de save da RC2 foi preservado. Consulte [a revisão por capítulo](My%20project/QA/RC21.md), [as capturas](My%20project/QA/RC21.html) e [os registros de teste](My%20project/QA/RC21-testes.txt).
+
 ## RC2 — Paranormal Edition
 
 RC2 interna em `My project/Builds/Colares_1977_RC2_Paranormal_Edition/Colares1977.exe`, versão `1.0.0-rc.2`. Oito capítulos e epílogo concluídos em Play Mode assistido, incluindo as seis histórias opcionais. A versão Windows abriu no menu com áudio. Print Screen e campanha no player pendentes. [Relatório](My%20project/QA/RC2.md).

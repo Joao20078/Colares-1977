@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## RC2.1 — Gameplay Simplification & Narrative Flow
+
+Fazer um teste sem dar instruções ao participante. Observar se ele reconhece a primeira casa, chega a Bento, associa a oficina ao rádio e entende o que muda na ficha do posto. Anotar o primeiro momento de hesitação por capítulo e testar o retorno da capela até a casa da testemunha. Repetir com leitura pausada, controle e um save intermediário antigo.
+
 ## RC2 — Paranormal Edition
 
 Com o Windows desbloqueado, verificar Print Screen no menu, no cais e durante o visor em janela, tela sem bordas e exclusiva. Conferir recuperação de foco, áudio, backup, retomada e saída. Cronometrar uma campanha sem atalhos e medir o custo das portas, do cais e da lanterna no player. [Pontos de atenção](My%20project/QA/RC2.md).

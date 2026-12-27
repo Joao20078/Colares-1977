@@ -103,9 +103,9 @@ public sealed partial class Narrative121:MonoBehaviour {
  }
  Investigation11 main;
  Cinematic15 cinematic;
- int chapter=-1,count=-1;
- bool complete,note,pinned;
- float remaining,lifetime;
+ int chapter=-1;
+ bool complete;
+ float changedAt;
  Texture2D wash;
  Font headline;
  static readonly Color Gold=new(.99f,.716f,.332f),Ivory=new(1,.947f,.795f);
@@ -124,26 +124,15 @@ public sealed partial class Narrative121:MonoBehaviour {
   if(wash)Destroy(wash);
   if(headline)Destroy(headline);
  }
- bool ClearView()=>main&&Time.timeScale>0&&!(cinematic&&(cinematic.Playing||cinematic.WaitingForCut))&&!StoryEvents1211.Active&&
-  !VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!FoundationPlayer.Reaching&&!InteractionFocus120.Blocked()&&InteractionFocus120.View();
- internal void RestorePage(){chapter=count=-1;pinned=false;note=false;remaining=0;}
+ bool ClearView()=>main&&Time.timeScale>0&&!(cinematic&&cinematic.Playing)&&
+  !VillageDialogue10.Speaking&&!PhotoArchive45.UsingCamera&&!InteractionFocus120.Blocked()&&InteractionFocus120.View();
+ internal void RestorePage(){chapter=-1;complete=false;}
  void LateUpdate(){
-  // The same card is temporarily shown on arrival and pinned by the objective action.
-  // Time spent in a dialogue, letter, pause or cinematic never eats the reading time.
   if(!ClearView())return;
-  int total=main.Total,next=cinematic&&!Menu16.FreeExploration?Mathf.Clamp(cinematic.NextFilm-1,0,7):Chapter(total,0);
-  bool end=cinematic&&!Menu16.FreeExploration?cinematic.NextFilm>=9:main.Length>0&&total==main.Length;
-  if(next!=chapter||end!=complete||total!=count){
-   note=chapter==next&&count>=0&&total>count&&!end&&!main.LeavingRoom;
-   lifetime=end?10:note?6:total==0?8:6.3f;
-   remaining=Menu16.FreeExploration?0:lifetime;
-   complete=end;chapter=next;count=total;
-  }
-  if(pinned!=Objectives1201.Pinned){
-   pinned=Objectives1201.Pinned;
-   remaining=0;
-  }
-  if(!pinned&&(!StoryEvents1211.FieldReading||main.LeavingRoom)&&!StoryEvents1211.InField)remaining=Mathf.Max(0,remaining-Time.unscaledDeltaTime);
+  int next=main.StoryChapter-1;
+  bool end=cinematic&&!Menu16.FreeExploration?cinematic.NextFilm>=9:main.Length>0&&main.Total==main.Length;
+  if(next==chapter&&end==complete)return;
+  complete=end;chapter=next;changedAt=Time.unscaledTime;
  }
 
  // A low-resolution ink wash with frayed edges. One texture for every size and chapter.
@@ -172,107 +161,37 @@ public sealed partial class Narrative121:MonoBehaviour {
   return style;
  }
  void OnGUI(){
-  bool ready=cinematic&&cinematic.ReviewReady;
-  if(ready&&ClearView()&&!StoryEvents1211.InField&&Event.current.type==EventType.Repaint){
-   float width12=Mathf.Min(Screen.width*.53f,620*TextScale),x12=Screen.width*.034f,y12=Screen.height*.052f;
-   var pen=Type(TextPt(Mathf.Clamp(Screen.height/53,15,23)),Ivory);
-   pen.wordWrap=true;
-   var prompt=Lex.Content(cinematic.ReviewHint);
-   float height=pen.CalcHeight(prompt,width12-28)+18;
-   RetroPrompt143.Ink(new Rect(x12,y12,width12,height),new Color(.046f,.04f,.024f,.92f));
-   RetroPrompt143.Ink(new Rect(x12,y12,3,height),Gold);
-   GUI.Label(new Rect(x12+14,y12+8,width12-28,height-14),prompt,pen);
-   return;
-  }
-  if(!pinned&&!View176.Active.goals)return;
-  // Once the larger card fades, retain just the next action. It yields to
-  // local prompts, the lens, dialogue and the user's HUD preference.
-  if(!pinned&&!complete&&remaining<=0&&!Menu16.FreeExploration&&chapter>=0&&
-     Event.current.type==EventType.Repaint&&ClearView()&&!StoryEvents1211.InField){
-   var line=Type(TextPt(Mathf.Clamp(Screen.height/58,14,21)),Ivory);
-   line.wordWrap=true;
-   var content=Lex.Content(main.NextStep());
-   float limit=Mathf.Min(Screen.width*.46f,546*TextScale);
-   float span=Mathf.Min(limit,line.CalcSize(content).x+26);
-   float tall=line.CalcHeight(content,span-24)+14;
-   float x0=Screen.width*.034f,y0=Screen.height*.052f;
-   RetroPrompt143.Ink(new Rect(x0,y0,span,tall),new Color(.037f,.033f,.019f,.82f));
-   RetroPrompt143.Ink(new Rect(x0,y0,2,tall),Gold);
-   GUI.Label(new Rect(x0+12,y0+7,span-24,tall-12),content,line);
-   return;
-  }
-  if(Event.current.type!=EventType.Repaint||chapter<0||(!pinned&&(remaining<=0||StoryEvents1211.FieldReading&&!main.LeavingRoom||StoryEvents1211.InField))||!ClearView())return;
-  float fade=pinned?1:Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Min((lifetime-remaining)/.34f,remaining/.56f)));
-  float scale=Mathf.Clamp(Screen.height/960f,.83f,1.25f)*TextScale;
-  float left=Mathf.Round(Screen.width*.035f);
-  bool entry=note&&!pinned;
-  string cap=complete?Lex.Key("Cinematic.13"):entry?Lex.Key("Narrative.54"):Lex.Key("Narrative.55")+(chapter+1).ToString("00");
-  string title=complete?Lex.Key("Narrative.56"):entry?Lex.Key("Narrative.57")+count.ToString("00"):Chapters[chapter];
-  string body=complete?Lex.Key("Narrative.58"):main.NextStep();
-  // Keep the main investigation visible when consulting a pinned favour.
+  if(Event.current.type!=EventType.Repaint||chapter<0||!ClearView())return;
+  bool pinned=Objectives1201.Pinned;
+  bool manual=cinematic&&cinematic.ReviewReady&&View176.Active.holdLine;
+  if(!pinned&&!manual&&(!View176.Active.goals||Menu16.FreeExploration||complete&&Time.unscaledTime-changedAt>7))return;
+  // Only the explicit objective command expands the card. The main line
+  // never competes with a document counter or a second route.
+  float scale=Mathf.Clamp(Screen.height/960f,.81f,1.25f)*TextScale;
+  float left=Mathf.Round(Screen.width*.034f),top=Mathf.Round(Screen.height*.052f);
+  var title=Type(Mathf.Max(13,Mathf.RoundToInt((pinned?22:15)*scale)),Gold,pinned?headline:null);
+  var copy=Type(Mathf.Max(15,Mathf.RoundToInt(18*scale)),Ivory);
+  title.wordWrap=copy.wordWrap=true;
+  var name=Lex.Content(complete?Lex.Key("Narrative.56"):Chapters[chapter]);
+  var body=Lex.Content(complete?Lex.Key("Narrative.58"):main.NextStep());
+  float limit=Mathf.Min(Screen.width*(pinned?.65f:.5f),(pinned?606:492)*scale);
+  float width=pinned?limit:Mathf.Min(limit,Mathf.Max(title.CalcSize(name).x,copy.CalcSize(body).x)+6);
+  float heading=title.CalcHeight(name,width)+4,lines=copy.CalcHeight(body,width)+4;
   int who=pinned&&!complete?CampaignDirector174.Following:-1;
-  string request=who<0?null:CampaignDirector174.Clue(who,main);
-  if(who>=0&&!CampaignDirector174.Ready(who,main))
-   request=Objectives1201.ResidentName(who)+"  ·  "+request;
-  string key=Label(complete?Cmd.Book:Cmd.Goal);
-  string action=complete?Lex.Key("Narrative.59"):pinned?Lex.Key("Narrative.61"):Lex.Key("Narrative.62");
-  if(complete&&pinned){key=Label(Cmd.Goal);action=Lex.Key("Narrative.61");}
-  var small=Type(Mathf.Max(13,Mathf.RoundToInt(15*scale)),Gold);
-  var display=Type(Mathf.RoundToInt((entry?26:34)*scale),Ivory,headline);
-  var copy=Type(Mathf.RoundToInt(18*scale),new(.916f,.897f,.791f));
-  float max=Mathf.Min(Screen.width-left*2,444*scale);
-  float width=Mathf.Min(max,Mathf.Max(315*scale,Mathf.Max(display.CalcSize(Lex.Content(title)).x,copy.CalcSize(Lex.Content(body)).x)+6));
-  copy.wordWrap=true;display.wordWrap=true;
-  bool expanded=pinned||complete;
-  float header=small.lineHeight+3,th=expanded?display.CalcHeight(Lex.Content(title),width)+5:0;
-  float bh=copy.CalcHeight(Lex.Content(body),width)+4;
-  float badge=header+5,kw=Mathf.Max(38*scale,small.CalcSize(Lex.Content(key)).x+16);
-  float info=pinned&&!complete?header+5:0;
-  var pencil=who<0?null:Type(copy.fontSize,new Color(.98f,.80f,.53f));
-  if(pencil!=null)pencil.wordWrap=true;
-  float extra=who<0?0:pencil.CalcHeight(Lex.Content(request),width)+10*scale;
-  float h=header+th+bh+extra+info+badge+18*scale;
-  float y=Mathf.Round(Screen.height*.055f+(Reduced?0:6*(1-fade)));
+  var extra=who<0?null:Lex.Content(Objectives1201.ResidentName(who)+"   ·   "+CampaignDirector174.Clue(who,main));
+  float more=extra==null?0:copy.CalcHeight(extra,width)+12;
+  float height=heading+lines+more+18;
   var old=GUI.color;
-  GUI.color=new Color(.068f,.052f,.032f,fade);
-  GUI.DrawTexture(new Rect(0,y-h*.19f,(left+width)*1.18f,h*1.31f),Wash());
+  GUI.color=Contrast?Color.black:new Color(.042f,.039f,.024f,.96f);
+  GUI.DrawTexture(new Rect(0,top-4,(left+width+18)*1.33f,height+8),Wash());
   GUI.color=Color.white;
-  void Mark(float x,float top,float w,float height,Color color){
-   color.a*=fade;
-   RetroPrompt143.Ink(new Rect(Mathf.Round(x),Mathf.Round(top),Mathf.Ceil(w),Mathf.Ceil(height)),color);
+  RetroPrompt143.Ink(new Rect(left-11,top+9,2,height-19),Gold);
+  GUI.Label(new Rect(left,top+8,width,heading),name,title);
+  GUI.Label(new Rect(left,top+8+heading,width,lines),body,copy);
+  if(extra!=null){
+   copy.normal.textColor=Gold;
+   GUI.Label(new Rect(left,top+16+heading+lines,width,more),extra,copy);
   }
-  void Text(float x,float top,float w,float height,string value,GUIStyle style){
-   GUI.color=new Color(1,1,1,fade);
-   Lex.Label(new Rect(Mathf.Round(x),Mathf.Round(top),w,height),value,style);
-   GUI.color=Color.white;
-  }
-  // Chapter marks resemble the short graduation lines on Miguel's radio dial.
-  if(!expanded)cap=Chapters[chapter];
-  Text(left,y,width,header,cap,small);
-  float start=left+small.CalcSize(Lex.Content(cap)).x+15;
-  for(int i=0;expanded&&i<8;i++){
-   bool reached=i<=chapter;
-   float mark=i==chapter?header*.67f:header*.33f;
-   Mark(start+i*7*scale,y+(header-mark)*.5f,2*scale,mark,reached?Gold:new Color(.76f,.78f,.67f,.45f));
-  }
-  y+=header+3*scale;
-  if(expanded){Text(left,y,width,th,title,display);y+=th+3*scale;}
-  Text(left,y,width,bh,body,copy);y+=bh;
-  if(who>=0){
-   Text(left,y+4*scale,width,extra-6*scale,request,pencil);
-   y+=extra;
-  }
-  if(info>0){
-   Text(left,y,width,info,count+Lex.Key("Narrative.63")+main.Length+Lex.Key("Narrative.64")+Objectives1201.Interviews+Lex.Key("Narrative.65"),small);
-   y+=info;
-  }
-  y+=10*scale;
-  Mark(left,y,kw,badge,Gold);
-  small.alignment=TextAnchor.MiddleCenter;
-  small.normal.textColor=small.hover.textColor=new Color(.048f,.077f,.056f);
-  Text(left,y,kw,badge,key,small);
-  small.alignment=TextAnchor.MiddleLeft;small.normal.textColor=small.hover.textColor=Ivory;
-  Text(left+kw+10,y,width-kw-10,badge,action,small);
   GUI.color=old;
  }
 }

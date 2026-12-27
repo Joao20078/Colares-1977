@@ -86,31 +86,19 @@ namespace Colares {
    // A reminder from the afternoon must not postpone the first useful night prompt.
    // Respect contextual actions and restart an interrupted reminder when control returns.
    if((sky&&!sky.Night)||Cinematic15.ClosedFrame==Time.frameCount)offeredAtNight=false;
-   bool dark=!target&&Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit;
+   if(target||PhotoArchive45.UsingCamera||StoryEvents1211.InField||film&&film.ReviewReady)return;
+   bool dark=Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit;
    if(dark&&!offeredAtNight){offeredAtNight=true;since=next=0;remindAt[(int)Lesson.Light]=0;}
    if(Time.time<next)return;
    if(dark){Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));return;}
-   // The key in the lower-left prompt already names the action and target.
-   if(target){
-    if(target is VillageResident10&&Needs(Lesson.Talk))Show(Lesson.Talk,Lex.Key("Arrival.0")+Label(Cmd.Up)+" "+Label(Cmd.Down)+Lex.Key("Arrival.1"));
-    else if(target is InteractiveProp17 prop&&prop.kind==InteractiveProp17.Kind.Crank&&prop.crankSound==AmbientSound130.Cue.Carretilha&&!TideCase160.Recorded&&Needs(Lesson.Record))
-     Show(Lesson.Record,Label(Cmd.Use)+Lex.Key("Arrival.2"));
-    else if(target is RadioInteraction29&&Needs(Lesson.Use))
-     Show(Lesson.Use,Label(Cmd.Use)+Lex.Key("Arrival.3")+Label(Cmd.Tune)+Lex.Key("Arrival.4"));
-    else if((target is Investigation11||target is OptionalArchive68||target is FieldArchive134||target is ForestSecrets1174||target is AbandonedInvestigation1192)&&Needs(Lesson.Record))
-     Show(Lesson.Record,Lex.Key("Arrival.5"));
-    else if((target is HouseDoor91||target is RadioInteraction29||target is Television106||target is InteractiveProp17||target is Cinematic15)&&Needs(Lesson.Use))Show(Lesson.Use,Lex.Key("Arrival.6"));
-   }
-   if(hint!=null||target||PhotoArchive45.UsingCamera)return;
-   if(Needs(Lesson.Book)&&TideCase160.Started)Show(Lesson.Book,Label(Cmd.Book)+Lex.Key("Arrival.7")+Label(Cmd.Next)+" "+Label(Cmd.Next)+Lex.Key("Arrival.8"));
-   else if(Needs(Lesson.Walk)&&Time.time>=remindAt[(int)Lesson.Walk])Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
-   else if(Needs(Lesson.Look)&&Time.time>=remindAt[(int)Lesson.Look])Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
+   bool arriving=practice||story.Total==0&&story.StoryChapter==1;
+   if(practice&&Needs(Lesson.Book)&&story.Total>0)Show(Lesson.Book,FieldKeys());
+   else if(arriving&&Needs(Lesson.Walk)&&Time.time>=remindAt[(int)Lesson.Walk])Show(Lesson.Walk,Pad?Lex.Key("Menu.padWalk"):Lex.Key("Arrival.9")+Label(Cmd.Forward)+" "+Label(Cmd.Left)+" "+Label(Cmd.Back)+" "+Label(Cmd.Right)+".");
+   else if(arriving&&Needs(Lesson.Look)&&Time.time>=remindAt[(int)Lesson.Look])Show(Lesson.Look,Lex.Key(Pad?"Menu.padLook":"Arrival.10"));
    else if(Needs(Lesson.Talk)&&story.Total==0&&!Menu16.FreeExploration&&reporter&&
            (reporter.transform.position-new Vector3(0,0,-72)).sqrMagnitude<85&&NearNets()){
     Show(Lesson.Talk,Lex.Key("Arrival.fisher"));
    }
-   else if(Needs(Lesson.Book)&&(!Needs(Lesson.Record)||story.Total>0||Campaign163.GetInt("Colares.Interviews1201",0)!=0))
-    Show(Lesson.Book,FieldKeys());
    else if(Needs(Lesson.Photo)&&!story.LeavingRoom&&(practice||photos&&photos.CanTeach||Phenomena12.Disturbance>.1f))
     Show(Lesson.Photo,Label(Cmd.Camera)+Lex.Key("Arrival.13")+Label(Cmd.Shutter)+Lex.Key("Arrival.14"));
   }
@@ -132,7 +120,7 @@ namespace Colares {
    hint=text;
   }
   void OnGUI(){
-   if(StoryEvents1211.FieldReading||hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
+   if(StoryEvents1211.InField||hint==null||Time.timeScale<=0||!Hints||!Needs(current))return;
    var style=RetroPrompt143.Style(TextPt(Mathf.Clamp(Screen.height/46,14,21)),new Color(.99f,.91f,.73f));
    style.alignment=TextAnchor.MiddleLeft;style.wordWrap=true;
    float w=Mathf.Min(Screen.width*.56f,style.CalcSize(Lex.Content(hint)).x+33);

@@ -379,7 +379,7 @@ public sealed partial class Notebook107:MonoBehaviour {
     if(field)field.Leads(entries,small);
    for(int i=0;i<AnomalyDirector.Catalog.Length;i++)
     if(AnomalyDirector.Recorded(i,entries,second))Lex.Line("— "+AnomalyDirector.Catalog[i].note,ink);
-   if(entries==0&&second==0&&seen==0)Lex.Line(Lex.Key("Notebook.29"),ink);
+   if(entries==0&&second==0&&seen==0&&StoryEvents1211.Recorded==0)Lex.Line(Lex.Key("Notebook.29"),ink);
    for(int i=0;i<Phenomena12.Notes.Length;i++)
     if((seen&(1<<i))!=0)Lex.Line(Phenomena12.Notes[i],ink);
    if((seen&32)!=0)Lex.Line(Lex.Key("Notebook.30"),ink);
@@ -389,16 +389,16 @@ public sealed partial class Notebook107:MonoBehaviour {
    if((seen&64)!=0)Lex.Line(Lex.Key("Notebook.32"),ink);
    else if(investigation.Has(1)||(Campaign163.GetInt("Colares.Interviews1201",0)&1)!=0)
     Lex.Line(Lex.Key("Notebook.33")+Label(Cmd.Use)+"]",ink);
-   Lex.Line(Lex.Key("Investigation.10")+investigation.NextStep(),ink);
+   if(!Narrative121.Filed)Lex.Line(investigation.NextStep(),ink);
    GUILayout.Space(14);
-   Lex.Line(Lex.Key("Notebook.35"),ink);
+   Lex.Line(Lex.Key("Flow.cross"),ink);
    for(int pair=0;pair<Investigation11.CrossChecks.Length;pair++){
     int a=investigation.PairMember(pair,0),b=investigation.PairMember(pair,1);
     if(!investigation.Has(a)&&!investigation.Has(b))continue;
     if(investigation.Has(a)&&investigation.Has(b)){
      Lex.Line(investigation.Title(a)+"  /  "+investigation.Title(b),ink);
      Lex.Line(Investigation11.CrossChecks[pair],ink);
-    }else Lex.Line(Lex.Key("Notebook.36")+investigation.Place(investigation.Has(a)?b:a),ink);
+    }else Lex.Line(investigation.Place(investigation.Has(a)?b:a),small);
     GUILayout.Space(10);
    }
   }else if(tab==2){
@@ -424,13 +424,7 @@ public sealed partial class Notebook107:MonoBehaviour {
     OptionalArchive68.Marginalia(id,small,ink);
    }
    GUILayout.Space(14);
-   if(TideCase160.Started)Lex.Line(Lex.Key("Notebook.37")+Label(Cmd.Next)+" "+Label(Cmd.Next),small);
-   int missing=investigation.Destination();
-   for(int pair=0;pair<Narrative121.Tasks.Length&&missing>=0;pair++){
-    if(CampaignDirector174.RouteItem(pair*2)!=missing&&CampaignDirector174.RouteItem(pair*2+1)!=missing)continue;
-    Lex.Line(Narrative121.Questions[pair],ink);break;
-   }
-   Lex.Line(Lex.Key("Notebook.38")+investigation.NextStep(),small);
+   if(!Narrative121.Filed)Lex.Line(investigation.NextStep(),small);
    if(investigation.Total==0)Lex.Line(Lex.Key("Dir.motive"),ink);
   }else if(tab==3){
    int interviews=Campaign163.GetInt("Colares.Interviews1201",0);

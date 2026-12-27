@@ -1,5 +1,9 @@
 # Roadmap
 
+## RC2.1 — Gameplay Simplification & Narrative Flow
+
+A experiência de campo e a alternativa documental estão preparadas para uma rodada de usabilidade. Confrontar os resultados do Play Mode com partidas sem assistência antes da próxima build de Windows. As pendências técnicas da RC2 continuam registradas abaixo.
+
 ## RC2 — Paranormal Edition
 
 A RC2 está disponível para testes internos. Antes de decidir sobre distribuição, repetir captura externa, concluir um percurso no player, confirmar desempenho contínuo, revisar idiomas e direitos dos recursos. [Acompanhar a validação](My%20project/QA/RC2.md).

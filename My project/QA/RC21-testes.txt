@@ -1,0 +1,270 @@
+COLARES — 1977   /   RC2.1
+Trechos selecionados dos registros do Unity Editor, por execução. Os PNG ficam no perfil isolado e as cópias JPEG em Screenshots/RC21.
+Os ensaios de chegada e reabertura precedem os últimos ajustes de texto e interface.
+
+Release185-rc21cais.log    20 capturas no perfil de QA
+RC162 tabela pt-BR = 1325
+RC162 tabela en = 1325
+RC162 tabela es = 1325
+RC162 tabela fr = 1325
+RC162 tabela de = 1325
+RC162 tabela it = 1325
+RC162 tabela ru = 1325
+RC162 tabela zh-Hans = 1325
+RC162 tabela ja = 1325
+RC162 tabela ko = 1325
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC159 OK Mesma textura PSX em 01-primeiro-passo
+RC159 OK Mesma textura PSX em 26-retomada
+RC159 OK Mesma textura PSX em 27-mapa-no-porto
+RC159 OK Caminhar desde a chegada
+RC159 OK Mesma textura PSX em 02-caminho
+RC159 OK Caminhar do cais à venda sem reposicionar
+RC159 OK Abrir caderno
+RC159 OK Mesma textura PSX em 03-caderno
+RC159 OK Mesma textura PSX em 04-mapa
+RC159 OK Abrir visor
+RC159 OK Mesma textura PSX em 05-visor
+RC159 OK Mesma textura PSX em 06-antes
+RC159 OK Conversar com E
+RC159 OK Mesma textura PSX em 07-conversa
+RC159 OK Sair da conversa
+RC159 OK Mesma textura PSX em 08-depois
+RC159 OK Entrevista sem troca de faixa nem aparição
+RC159 OK Foco mantido depois de Esc
+RC159 OK Conversa no modo 1
+RC159 OK Voltar ao modo 1
+RC159 OK Conversa no modo 2
+RC159 OK Voltar ao modo 2
+RC159 OK Conversa no modo 0
+RC159 OK Voltar ao modo 0
+RC159 OK Mesma textura PSX em 28-pouso
+RC159 OK Mesma textura PSX em 29-porta
+RC159 OK Foco na porta do quarto
+RC159 OK Quatro fontes prontas antes da maçaneta
+RC159 OK Abrir a porta do quarto
+RC159 OK Mesma textura PSX em 30-carta
+RC159 OK Duas variações de louça
+RC159 OK Louça junto à carta
+RC159 OK Foco no bilhete da cômoda
+RC159 OK Coleta e próximo endereço sem teleporte
+RC159 OK Mesma textura PSX em 31-descoberta
+RC159 OK Mesma textura PSX em 32-pista
+RC159 saída 0
+RC159 captura 01-primeiro-passo 1920x1080
+RC159 captura 28-pouso 1920x1080
+RC159 captura 29-porta 1920x1080
+RC159 captura 30-carta 1920x1080
+RC159 captura 31-descoberta 1920x1080
+RC159 captura 32-pista 1920x1080
+
+Release185-rc21retorno.log    2 capturas no perfil de QA
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 saída 0
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+
+Release185-rc21anterior.log    2 capturas no perfil de QA
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC21 reabertura acervo=16 notas=255 fotos=2 fim=True
+RC159 saída 0
+RC159 captura jornal 1920x1080
+
+Release185-rc21principal.log    87 capturas no perfil de QA
+RC162 tabela pt-BR = 1326
+RC162 tabela en = 1326
+RC162 tabela es = 1326
+RC162 tabela fr = 1326
+RC162 tabela de = 1326
+RC162 tabela it = 1326
+RC162 tabela ru = 1326
+RC162 tabela zh-Hans = 1326
+RC162 tabela ja = 1326
+RC162 tabela ko = 1326
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC12 pausa e avanço OK
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Leia o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-59.86, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-61.78, 0.39, -32.00)
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=Procure o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 rádio RC29 Radio interaction (Colares.RadioInteraction29)
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor. →  Ver cena
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a ficha no posto de atendimento, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=Leia o caderno na mesa lateral da capela, ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 trilha a pé (0.01, 0.08, 208.60)
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=Na trilha leste, atravesse a ponte do igarapé. O relato está na mesa da cabana.
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00191
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+RC159 saída 0
+RC159 captura rumo-1 1920x1080
+RC159 captura papel-6 1920x1080
+RC159 captura bento 1920x1080
+RC159 captura perguntas 1920x1080
+RC159 captura entrevista 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura depois 1920x1080
+RC159 captura radio 1920x1080
+RC159 captura nota-3 1920x1080
+RC159 captura cais 1920x1080
+RC159 captura foco 1920x1080
+RC159 captura pista-5 1920x1080
+RC159 captura papel-10 1920x1080
+RC159 captura nota-6 1920x1080
+RC159 captura papel-3 1920x1080
+RC159 captura trilha 1920x1080
+RC159 captura nota-7 1920x1080
+RC159 captura pista-8 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura fim 1920x1080
+RC159 captura objetivo-de 1920x1080
+RC159 captura objetivo-ru 1920x1080
+RC159 captura objetivo-ja 1920x1080
+RC159 captura questao-fr 1920x1080
+RC159 captura questao-zh-Hans 1920x1080
+RC159 captura questao-ko 1920x1080
+
+Release185-rc21alternativa.log    72 capturas no perfil de QA
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC21 cap=1 desvio cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC12 pausa e avanço OK
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=2 disco=2 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Leia o relato na primeira caixa de pesca do cais oeste.
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-55.02, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-53.10, 0.39, -32.00)
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 2 papéis=3 disco=3 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=Procure o mapa na oficina atrás da segunda casa à esquerda.
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 rádio RC29 Radio interaction (Colares.RadioInteraction29)
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=4 disco=4 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=A venda fica de frente pro nascente. No verso da foto, a lápis, está escrito “poente”.
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 4 papéis=5 disco=5 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=7 cruzamentos=3
+RC21 cap=5 entrada cursor=5 achados=7 tarefa=-1 pista=Confira a ficha no posto de atendimento, a oeste da venda do norte.
+RC21 cap=5 leitura cursor=5 achados=7 tarefa=-1 pista=Leia o relatório na mesa do rádio, do lado de fora do posto.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=7 disco=7 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=7 cruzamentos=3
+RC21 cap=6 entrada cursor=6 achados=7 tarefa=-1 pista=Leia o caderno na mesa lateral da capela, ao norte.
+RC21 cap=6 leitura cursor=6 achados=7 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=39 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=8 disco=8 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=39 cruzamentos=7
+RC21 cap=7 entrada cursor=7 achados=39 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 cap=7 leitura cursor=7 achados=39 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 trilha a pé (0.01, 0.08, 208.60)
+RC21 cap=7 observação cursor=7 achados=103 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=9 disco=9 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=103 cruzamentos=7
+RC21 cap=8 entrada cursor=8 achados=103 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 cap=8 leitura cursor=8 achados=103 tarefa=-1 pista=Na trilha leste, atravesse a ponte do igarapé. O relato está na mesa da cabana.
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00348
+RC21 passagem 8 papéis=11 disco=11 filme=9 pendente=False
+RC21 releitura 8 cursor=9 notas=103 cruzamentos=7
+RC159 saída 0
+RC159 captura papel-9 1920x1080
+RC159 captura resposta 1920x1080
+RC159 captura plano-03 1920x1080
+RC159 captura pista-5 1920x1080
+RC159 captura papel-15 1920x1080
+RC159 captura fim 1920x1080
+
+Release185-rc21fala.log    44 capturas no perfil de QA
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC12 pausa e avanço OK
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Leia o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-59.15, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-61.07, 0.39, -32.00)
+RC21 assuntos de Bento=8 pergunta posterior, saída e retorno OK
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC159 saída 0
+RC159 captura entrevista 1920x1080
+RC159 captura depois 1920x1080
+RC159 captura relato 1920x1080
+RC159 captura seguimento 1920x1080
+RC159 captura outros 1920x1080
+RC159 captura questao-fr 1920x1080
+RC159 captura questao-zh-Hans 1920x1080
+RC159 captura questao-ko 1920x1080

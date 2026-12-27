@@ -48,7 +48,8 @@ namespace Colares.EditorTools {
    if(Arg("-desk15"))path="QA/Screenshots/Desk15/"+(Arg("-reload168")?"Retorno/":Arg("-variety13")?"Campo/":"Acervo/");
    if(Arg("-lang15"))path="QA/Screenshots/Desk15/Idiomas/";
    if(Arg("-regional14"))path="QA/Screenshots/Regional14/";
-   if(Arg("-rc2"))path="QA/Screenshots/RC2/"+(Arg("-door179")?"Acesso":Arg("-ui176")?"Opcoes":Arg("-atlas18")?"Idiomas":Arg("-backup168")?"Reserva":Arg("-reload168")?"Retorno":Arg("-regional14")?"Sinais":Arg("-vila16")?"Vila":Arg("-variety13")?"Campo":"Historia")+"/";
+   if(Arg("-flow21"))path="QA/Screenshots/RC21/"+(Arg("-fala21")?"Conversa":Arg("-door179")?"Cais":Arg("-ui176")?"Interface":Arg("-atlas18")?"Idiomas":Arg("-anterior21")?"Anterior":Arg("-backup168")?"Reserva":Arg("-reload168")?"Volta":Arg("-alternativa21")?"Alternativa":"Rota")+"/";
+   else if(Arg("-rc2"))path="QA/Screenshots/RC2/"+(Arg("-door179")?"Acesso":Arg("-ui176")?"Opcoes":Arg("-atlas18")?"Idiomas":Arg("-backup168")?"Reserva":Arg("-reload168")?"Retorno":Arg("-regional14")?"Sinais":Arg("-vila16")?"Vila":Arg("-variety13")?"Campo":"Historia")+"/";
    else if(Arg("-finish18"))path="QA/Screenshots/RC18/"+(Arg("-door179")?(Arg("-prior18")?"Antes":"Depois"):Arg("-ui176")?"Opcoes":Arg("-backup168")?"Reserva":Arg("-legacy18")?"Anterior":Arg("-reload168")?"Retorno":Arg("-atlas18")?"Legendas":"Campanha")+"/";
    else if(Arg("-print17"))path="QA/Screenshots/RC17/"+(Arg("-backup168")?(Arg("-renew17")?"Retomada":Arg("-skip17")?"Pulo":Arg("-old17")?"SemAcordo":"Revisao"):Arg("-old17")?"Anterior":Arg("-variety13")?"Reserva":"Comunidade")+(Arg("-reload168")?"Salvo/":"/");
    if(Arg("-vila16"))path="QA/Screenshots/Vila16/"+(Arg("-passo16")?(Arg("-limpo16")?"Acesso":"Folhas"):Arg("-antes16")?"Antes":Arg("-alt16")?"Outras":Arg("-reload168")?"Retorno":"Depois")+"/";

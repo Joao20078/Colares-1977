@@ -75,58 +75,37 @@ namespace Colares
             }
         }
         internal bool LeavingRoom=>cinema&&cinema.AtFirstRoom;
-        public string Lead()
-        {
-            if(LeavingRoom)return Lex.Key("Dir.depart");
-            if(cinema&&cinema.ReviewReady)return cinema.ReviewHint;
-            int id=Destination();
-            return id<0?Lex.Key("Investigation.9"):Place(id);
-        }
+        public string Lead()=>NextStep();
         public string NextStep()
         {
-            int id=Destination();
-            if(LeavingRoom||id<0||cinema&&cinema.ReviewReady)return Lead();
-            if(Total==0)return CampaignDirector174.Action(0,id,Lead());
-            if(cinema&&!Menu16.FreeExploration&&cinema.NextFilm is >=1 and <=8){
-                int chapter=cinema.NextFilm,anchor=CampaignDirector174.Anchor(chapter);
-                // An absent negative is not a reason to send Miguel back across the island.
-                if(chapter==5&&Has(anchor)&&!StoryEvents1211.Found(3))
-                    return Title(15)+"  /  "+Place(15);
-                if(Has(anchor))return CampaignDirector174.FieldHint(chapter)+"\n"+
-                    Lex.Key("Pace.or")+"  "+Place(CampaignDirector174.Supplement(chapter));
-                if(chapter==5||chapter==6)return Title(anchor)+"  /  "+Place(anchor);
+            if(!cinema||Menu16.FreeExploration){
+                int suggested=Suggestion();
+                return suggested<0?Lex.Key("Investigation.9"):Title(suggested)+"  /  "+Place(suggested);
             }
-            string place=Place(id);
-            // Keep the exact room and surface in every language, even when the
-            // route changes after collecting an item out of order.
-            // Several consecutive stops share a building. The first landmark alone
-            // used to send Miguel outside his own house in search of another address.
-            if(id==7||id==8||id==3||id==11||id==12||id==14)
-                return Title(id)+"  /  "+place;
-            return CampaignDirector174.Action(Total,id,Title(id))+"  /  "+place;
+            if(cinema.NextFilm>=9)return Lex.Key("Narrative.58");
+            if(LeavingRoom)return Lex.Key("Dir.depart");
+            if(cinema.ReviewReady)return cinema.ReviewHint;
+            int chapter=StoryChapter;
+            int id=CampaignDirector174.LeadPaper(chapter,this);
+            return id>=0?CampaignDirector174.Direction(id):CampaignDirector174.FieldHint(chapter);
         }
-        // Use the same branch for the notebook map and the on-foot objective.
-        // No map pin for a decision, a conversation without a fixed address or the album.
         internal bool ChartLead(out Vector3 world,out string label){
             world=default;label=null;
-            if(cinema&&!Menu16.FreeExploration&&(LeavingRoom||cinema.ReviewReady||cinema.NextFilm>=9))return false;
-            int id=Destination();
-            if(cinema&&!Menu16.FreeExploration&&cinema.NextFilm is >=1 and <=8){
-                int c=cinema.NextFilm;
-                id=CampaignDirector174.Anchor(c);
-                if(Has(id)){
-                    if(c==5&&!StoryEvents1211.Found(3))id=15;
-                    else{
-                        if(c==5||c==8)return false;
-                        world=c switch{
-                            1=>Item(7).position,2=>new(-56,0,-32),3=>new(-11,0,-45),
-                            4=>new(-64,0,-32),6=>new(0,0,174),_=>new(0,0,196)
-                        };
-                        label=CampaignDirector174.FieldHint(c);
-                        return true;
-                    }
+            int id;
+            if(cinema&&!Menu16.FreeExploration){
+                if(LeavingRoom||cinema.ReviewReady||cinema.NextFilm>=9)return false;
+                int chapter=StoryChapter;
+                id=CampaignDirector174.LeadPaper(chapter,this);
+                if(id<0){
+                    if(chapter==5)return false;
+                    world=chapter switch{
+                        1=>Item(7).position,2=>new(-55,0,-32),3=>new(-10.87f,0,-45.02f),
+                        4=>new(-64,0,-32),6=>new(0,0,174),_=>new(0,0,196)
+                    };
+                    label=CampaignDirector174.FieldHint(chapter);
+                    return true;
                 }
-            }
+            }else id=Suggestion();
             if(id<0||!Item(id))return false;
             world=Item(id).position;label=Title(id);return true;
         }
@@ -178,6 +157,7 @@ namespace Colares
                 else expansion.progress++;
             }
             focus = -1;
+            Notebook107.Observe(this);
         }
 
         public void SaveDocuments(string prefix = "Colares.")
@@ -195,6 +175,7 @@ namespace Colares
             if(Campaign163.Active>=0)Campaign163.SetInt(LastPage,id+1);
             Campaign163.Request();
             found |= 1 << id;
+            Notebook107.Observe(this);
             if (id < evidence.Length) collected++;
             else expansion.progress++;
             Item(id).gameObject.SetActive(false);
@@ -220,7 +201,6 @@ namespace Colares
             Vector3 position = Item(focus).position;
             if (!Register(focus)) return;
             Arrival159.Done(Lesson.Record);
-            Objectives1201.DismissNotice();
             LastCollectionFrame = Time.frameCount;
             SaveDocuments();
             if (player) player.SaveCheckpoint();

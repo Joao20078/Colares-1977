@@ -2473,11 +2473,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 614
-    m_Localized: Tieni cio' che hai sentito separati da quello che hai visto per te stesso.
+    m_Localized: Se ne scrive, dica che ho visto illuminarsi il cortile. Dalla mia finestra il fiume nemmeno si vede.
     m_Metadata:
       m_Items: []
   - m_Id: 615
-    m_Localized: Avvicinati. Ascolta cosa succede quando cambio il quadrante.
+    m_Localized: "Ho cambiato la pila, signor Miguel. Se fosse solo quello, sarei gi\xE0 a casa."
     m_Metadata:
       m_Items: []
   - m_Id: 616
@@ -2657,7 +2657,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 660
-    m_Localized: Rimani vicino alla finestra un momento. Anche le cicale cadono in silenzio prima che arrivi la luce.
+    m_Localized: "Sono corsa alla finestra col caff\xE8 in mano. Mi sono accorta di averlo versato solo quando ci ho messo il piede."
     m_Metadata:
       m_Items: []
   - m_Id: 661
@@ -3825,31 +3825,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 952
-    m_Localized: Ascoltare i colpi nella stanza.
+    m_Localized: I colpi vengono da dentro la stanza.
     m_Metadata:
       m_Items: []
   - m_Id: 953
-    m_Localized: Cercare Seu Bento sul molo.
+    m_Localized: Parla con Seu Bento vicino alle corde sul molo ovest.
     m_Metadata:
       m_Items: []
   - m_Id: 954
-    m_Localized: Accendere la radio, cambiare stazione e ascoltare.
+    m_Localized: Ascolta la radio nella casa accanto al laboratorio della mappa.
     m_Metadata:
       m_Items: []
   - m_Id: 955
-    m_Localized: Fotografare il fiume dalla punta del molo.
+    m_Localized: Dal fondo del pontile ovest, fotografa la luce sul fiume.
     m_Metadata:
       m_Items: []
   - m_Id: 956
-    m_Localized: Confrontare due scatti in Foto.
+    m_Localized: "Controlla la data sulla scheda all\u2019ambulatorio a nord."
     m_Metadata:
       m_Items: []
   - m_Id: 957
-    m_Localized: "Rispondere all\u2019eco davanti alla cappella."
+    m_Localized: Da quale lato della cappella viene il suono?
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: Seguire il sentiero dietro la cappella.
+    m_Localized: Segui il sentiero a nord dietro la cappella.
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3877,7 +3877,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 965
-    m_Localized: Ho risposto alla campana. Il primo suono veniva da dietro.
+    m_Localized: La campana ha suonato alle mie spalle. La corda del campanile era immobile.
     m_Metadata:
       m_Items: []
   - m_Id: 966
@@ -3897,7 +3897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 970
-    m_Localized: Osserva il fiume
+    m_Localized: Fotografa la luce sul fiume
     m_Metadata:
       m_Items: []
   - m_Id: 971
@@ -3941,7 +3941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: Mi sono fermato io, ragazzo. Il molo ha continuato.
+    m_Localized: Mi fermo sempre qui ad avvolgere la corda, signor Miguel. Oggi mi sono fermato e ho sentito altri due passi.
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -4321,7 +4321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1076
-    m_Localized: Mi scalano la riparazione dalla paga. Cambi stazione e legga il registro. Il fischio segue la manopola?
+    m_Localized: "Il padrone vuole farmi pagare la riparazione. Ho segnato la frequenza a casa. Se il fischio resta cambiando stazione, \xE8 colpa della radio?"
     m_Metadata:
       m_Items: []
   - m_Id: 1077
@@ -4329,7 +4329,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1078
-    m_Localized: Dicono che ho chiuso per paura. Legga il libro e pizzichi il filo. Si sentiva la campana dalla porta?
+    m_Localized: Dicono che ho chiuso la cappella per paura. Ho lasciato il libro dentro. Quando entra, mi dica da dove viene il rintocco.
     m_Metadata:
       m_Items: []
   - m_Id: 1079
@@ -4337,7 +4337,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1080
-    m_Localized: Mio fratello evita il sentiero da quando ha sentito dei passi. Controlli il segno e si fermi quando la luce arretra.
+    m_Localized: "Mio fratello non passa pi\xF9 dietro la cappella. Ha segnato il sentiero sulla mappa. Se passa di l\xEC, mi dica se sente dei passi anche lei."
     m_Metadata:
       m_Items: []
   - m_Id: 1081
@@ -4345,7 +4345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1082
-    m_Localized: "Una famiglia vuole togliere l\u2019ora dalla scheda. Fotografi la luce dal molo ovest e confronti la vecchia foto prima di citare l\u2019ora."
+    m_Localized: "La famiglia mi ha chiesto di togliere l\u2019ora dalla scheda. Se la luce ritorna, scatti una foto dal pontile ovest. Quella vecchia ha la data sul retro."
     m_Metadata:
       m_Items: []
   - m_Id: 1083
@@ -4525,7 +4525,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1127
-    m_Localized: In Foto confronta il lampo sul molo con la vecchia foto.
+    m_Localized: "Controlla la data sulla scheda all\u2019ambulatorio a nord."
     m_Metadata:
       m_Items: []
   - m_Id: 1128
@@ -4733,7 +4733,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1179
-    m_Localized: "Bento si \xE8 fermato sul bordo. Ho contato altri due passi sulle assi."
+    m_Localized: Bento dice di essersi fermato alle corde. Altri due passi sulle assi. Di chi?
     m_Metadata:
       m_Items: []
   - m_Id: 1180
@@ -5278,6 +5278,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1315
     m_Localized: Attendi per avanzare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1316
+    m_Localized: Ascolta la radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1317
+    m_Localized: Leggi il foglio sulla prima cassa da pesca del molo ovest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1318
+    m_Localized: Cerca la mappa nel laboratorio dietro la seconda casa a sinistra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1319
+    m_Localized: "Cerca la foto sul com\xF2 nella casa di fronte al fiume."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1320
+    m_Localized: Controlla la scheda al presidio sanitario a ovest della bottega del quartiere nord.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1321
+    m_Localized: "Leggi il rapporto accanto alla radio fuori dall\u2019ambulatorio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1322
+    m_Localized: Leggi il quaderno sul tavolino laterale della cappella a nord.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1323
+    m_Localized: "Leggi il biglietto in fondo alla cappella, vicino all\u2019altare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1324
+    m_Localized: "Torna per la strada della cappella. La lettera \xE8 in sala nella seconda casa a sinistra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1325
+    m_Localized: "Sul sentiero est supera il ponte sul torrente. Il resoconto \xE8 sul tavolo della capanna."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1326
+    m_Localized: Altre fonti che posso consultare
     m_Metadata:
       m_Items: []
   references:

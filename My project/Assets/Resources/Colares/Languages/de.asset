@@ -2471,11 +2471,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 614
-    m_Localized: "Halten Sie das, was Sie geh\xF6rt haben, getrennt von dem, was Sie selbst gesehen haben."
+    m_Localized: "Wenn Sie dar\xFCber schreiben, sagen Sie, ich h\xE4tte den Hof hell werden sehen. Den Fluss sieht man von meinem Fenster aus gar nicht."
     m_Metadata:
       m_Items: []
   - m_Id: 615
-    m_Localized: "Kommen Sie n\xE4her. H\xF6ren Sie, was passiert, wenn ich das Zifferblatt drehe."
+    m_Localized: "Ich hab die Batterie gewechselt, Herr Almeida. W\xE4r\u2019s nur das, w\xE4r ich schon zu Hause."
     m_Metadata:
       m_Items: []
   - m_Id: 616
@@ -2655,7 +2655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 660
-    m_Localized: Bleiben Sie einen Moment am vorderen Fenster. Sogar die Zikaden verstummen, bevor das Licht kommt.
+    m_Localized: "Ich bin mit dem Kaffee zum Fenster gelaufen. Dass ich ihn versch\xFCttet hatte, merkte ich erst, als ich reintrat."
     m_Metadata:
       m_Items: []
   - m_Id: 661
@@ -3823,31 +3823,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 952
-    m_Localized: Im Zimmer auf das Klopfen achten.
+    m_Localized: Das Klopfen kommt aus dem Zimmer.
     m_Metadata:
       m_Items: []
   - m_Id: 953
-    m_Localized: Seu Bento am Steg suchen.
+    m_Localized: Sprich mit Seu Bento bei den Seilen am Weststeg.
     m_Metadata:
       m_Items: []
   - m_Id: 954
-    m_Localized: "Radio einschalten, Sender wechseln und zuh\xF6ren."
+    m_Localized: "H\xF6r im Haus neben der Werkstatt mit der Karte Radio."
     m_Metadata:
       m_Items: []
   - m_Id: 955
-    m_Localized: Am Ende des Stegs den Fluss fotografieren.
+    m_Localized: "Fotografiere vom Ende des Weststegs aus das Licht \xFCber dem Fluss."
     m_Metadata:
       m_Items: []
   - m_Id: 956
-    m_Localized: "Zwei Abz\xFCge unter Fotos vergleichen."
+    m_Localized: "Pr\xFCfe das Datum der Karteikarte in der n\xF6rdlichen Krankenstation."
     m_Metadata:
       m_Items: []
   - m_Id: 957
-    m_Localized: Vor der Kapelle das Echo erwidern.
+    m_Localized: Von welcher Seite der Kapelle kommt der Klang?
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: Dem Pfad hinter der Kapelle folgen.
+    m_Localized: Folge dem Pfad hinter der Kapelle nach Norden.
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3875,7 +3875,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 965
-    m_Localized: Ich antwortete der Glocke. Der erste Ton kam von hinten.
+    m_Localized: "Die Glocke l\xE4utete hinter mir. Das Seil am Turm blieb still."
     m_Metadata:
       m_Items: []
   - m_Id: 966
@@ -3895,7 +3895,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 970
-    m_Localized: Fluss beobachten
+    m_Localized: Licht auf dem Fluss fotografieren
     m_Metadata:
       m_Items: []
   - m_Id: 971
@@ -3939,7 +3939,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: Ich blieb stehen, Junge. Der Steg lief weiter.
+    m_Localized: "Ich bleibe hier immer stehen, um das Seil aufzuschie\xDFen, Herr Almeida. Heute h\xF6rte ich danach noch zwei Schritte."
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -4319,7 +4319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1076
-    m_Localized: "Die Reparatur geht von meinem Lohn ab. Wechseln Sie den Sender und pr\xFCfen Sie das Protokoll. Wandert der Pfeifton mit?"
+    m_Localized: "Mein Chef will mir die Reparatur berechnen. Die Frequenz hab ich zu Hause notiert. Wenn es auf mehreren Sendern pfeift, liegt es am Ger\xE4t?"
     m_Metadata:
       m_Items: []
   - m_Id: 1077
@@ -4327,7 +4327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1078
-    m_Localized: "Ich h\xE4tte die Kapelle aus Angst geschlossen, hei\xDFt es. Lesen Sie im Buch und zupfen Sie am Draht. H\xF6rt man die Glocke an der T\xFCr?"
+    m_Localized: "Es hei\xDFt, ich h\xE4tte die Kapelle aus Angst geschlossen. Das Buch liegt drinnen. Sagen Sie mir, woher beim Eintreten der Glockenton kommt."
     m_Metadata:
       m_Items: []
   - m_Id: 1079
@@ -4335,7 +4335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1080
-    m_Localized: "Seit mein Bruder Schritte hinter sich h\xF6rte, meidet er den Pfad. Pr\xFCfen Sie die Markierung und halten Sie an, wenn das Licht zur\xFCckweicht."
+    m_Localized: "Mein Bruder geht nicht mehr hinter die Kapelle. Er hat den Pfad auf der Karte markiert. Falls Sie dort langgehen, h\xF6ren Sie auch Schritte?"
     m_Metadata:
       m_Items: []
   - m_Id: 1081
@@ -4343,7 +4343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1082
-    m_Localized: Eine Familie will die Uhrzeit streichen lassen. Fotografieren Sie das Licht am Weststeg. Vergleichen Sie die Bilder, bevor Sie eine Uhrzeit nennen.
+    m_Localized: Die Familie bat mich, die Uhrzeit auf der Karte zu streichen. Falls das Licht wiederkommt, machen Sie ein Foto vom Weststeg aus. Auf dem alten steht hinten das Datum.
     m_Metadata:
       m_Items: []
   - m_Id: 1083
@@ -4523,7 +4523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1127
-    m_Localized: Unter Fotos den Lichtschein am Steg mit dem alten Bild vergleichen.
+    m_Localized: "Pr\xFCfe das Datum auf der Karte in der Krankenstation im Norden."
     m_Metadata:
       m_Items: []
   - m_Id: 1128
@@ -4731,7 +4731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1179
-    m_Localized: "Bento blieb am Rand stehen. Auf den Planken z\xE4hlte ich noch zwei Schritte."
+    m_Localized: Bento sagt, er sei bei den Seilen stehen geblieben. Noch zwei Schritte auf den Planken. Von wem?
     m_Metadata:
       m_Items: []
   - m_Id: 1180
@@ -5276,6 +5276,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1315
     m_Localized: Auf Eingabe warten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1316
+    m_Localized: "Radio h\xF6ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1317
+    m_Localized: Lies den Zettel auf der ersten Fischkiste am Weststeg.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1318
+    m_Localized: Such die Karte in der Werkstatt hinter dem zweiten Haus links.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1319
+    m_Localized: Such das Foto auf der Kommode im Haus mit Blick auf den Fluss.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1320
+    m_Localized: Sieh im Behandlungsraum westlich des Ladens im Nordviertel in der Kartei nach.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1321
+    m_Localized: Lies den Bericht beim Radio vor der Krankenstation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1322
+    m_Localized: Lies das Heft auf dem Beistelltisch in der Kapelle im Norden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1323
+    m_Localized: Lies den Zettel hinten in der Kapelle beim Altar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1324
+    m_Localized: "Geh die Stra\xDFe von der Kapelle zur\xFCck. Der Brief liegt im Wohnzimmer des zweiten Hauses links."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1325
+    m_Localized: "\xDCberquere die Bachbr\xFCcke auf dem Ostpfad. Der Bericht liegt in der H\xFCtte auf dem Tisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1326
+    m_Localized: "Weitere m\xF6gliche Quellen"
     m_Metadata:
       m_Items: []
   references:

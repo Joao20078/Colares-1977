@@ -7,6 +7,190 @@ using UnityEngine.InputSystem.LowLevel;
 using K=UnityEngine.InputSystem.Key;
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
+  // Start an ordinary campaign. Only the approaches between regions are
+  // shortened. Focus, input, exposure, the story and disk I/O run in Play Mode.
+  static IEnumerator Flow21(Menu16 menu,System.Func<int,IEnumerator> reel){
+   var motor=visitor.GetComponent<CharacterController>();
+   var story=Object.FindAnyObjectByType<StoryEvents1211>();
+   int[] leads={0,6,4,5,8,10,3,14};
+   bool other=Arg("-alternativa21");
+   int mask=0;
+   void Face(Vector3 p,Vector3 look){
+    Position(p,look);motor.enabled=true;Physics.SyncTransforms();
+   }
+   int Cursor()=>Read<int>(film,"next");
+   void Note(int chapter,string step){
+    string hint=Lex.Show(inv.NextStep());
+    Debug.Log($"RC21 cap={chapter} {step} cursor={Cursor()} achados={StoryEvents1211.Recorded} tarefa={Read<int>(story,"task")} pista={hint.Replace('\n',' ')}");
+    Assert(!Notebook107.IsOpen&&!string.IsNullOrWhiteSpace(hint),"Objetivo sem abrir o caderno "+chapter);
+   }
+   IEnumerator Paper(int item){
+    var paper=inv.Item(item);
+    for(int angle=0;angle<48&&!inv.Has(item);angle++){
+     var at=paper.position+Quaternion.Euler(0,30*angle,0)*Vector3.forward*(angle<12?1.12f:angle<24?1.64f:angle<36?.78f:2.14f);
+     motor.enabled=false;
+     if(!Physics.Raycast(at+Vector3.up*.2f,Vector3.down,out var hit,3.3f,~0,QueryTriggerInteraction.Ignore))continue;
+     if(hit.point.y>paper.position.y-.035f||hit.normal.y<.75f)continue;
+     if(Physics.CheckCapsule(hit.point+Vector3.up*.32f,hit.point+Vector3.up*1.41f,.29f,~0,QueryTriggerInteraction.Ignore))continue;
+     Face(hit.point,paper.position);yield return 6;
+     if(InteractionFocus120.Target()!=inv||inv.Aim(eye)!=item)continue;
+     Frame("papel-"+item);yield return 4;
+     if(inv.Aim(eye)==item){yield return K.E;yield return 4;}
+    }
+    motor.enabled=true;
+    Assert(inv.Has(item),"Coletar por E "+item);
+    mask|=1<<item;
+   }
+   yield return 30;
+   if(other){
+    // The old paper route can take the place of a live exposure.
+    // Visit the northern store first, before any objective leads there.
+    var early=Paper(9);while(early.MoveNext())yield return early.Current;
+    yield return 16;Note(1,"desvio");
+    Assert(Cursor()==1&&!film.Playing&&Lex.Show(inv.NextStep())==Lex.T("Route.step0"),"Carta antecipada sem pular capítulo");
+   }
+   for(int c=1;c<=8;c++){
+    Assert(Cursor()==c&&!film.Playing,"Entrada "+c);
+    Note(c,"entrada");Frame("rumo-"+c);yield return 5;
+    if(!other){
+     for(int lang=0;lang<Lex.Codes.Length;lang++){
+      Lex.Select(lang);yield return 2;
+      var hint=Lex.Show(inv.NextStep());
+      Assert(Lex.Language==lang&&!string.IsNullOrWhiteSpace(hint)&&!hint.Contains("Flow.")&&!hint.Contains("Route.step"),"Tradução "+Lex.Codes[lang]);
+      if(c==1){Frame("objetivo-"+Lex.Codes[lang]);yield return 4;}
+     }
+     Lex.Select(0);yield return 3;
+     Debug.Log($"RC21 objetivo {c} presente em {Lex.Codes.Length} idiomas");
+    }
+    var read=Paper(leads[c-1]);while(read.MoveNext())yield return read.Current;
+    yield return 23;Note(c,"leitura");Frame("pista-"+c);yield return 4;
+    if(c==1){
+     Assert(Cursor()==1&&!film.Playing&&(StoryEvents1211.Recorded&1)==1,"Batidas dentro do quarto");
+     Face(new(-6.3f,.25f,-56),new(-50,.4f,-32));yield return 6;
+    }else if(c==2){
+     var bento=Object.FindObjectsByType<VillageResident10>().Single(r=>r.residentName=="Seu Bento");
+     var at=bento.transform.position;
+     float dir=at.x< -59?1:-1;
+     Face(at+new Vector3(-2.25f*dir,.12f,.21f),at+Vector3.up*1.36f);yield return other?3:35;
+     var there=bento.transform.position;
+     Face(there-new Vector3(dir*1.92f,-.08f,0),there+Vector3.up*1.4f);yield return 5;
+     Debug.Log($"RC21 Bento {there} alvo={InteractionFocus120.Target()} posição={visitor.transform.position}");
+     Assert(InteractionFocus120.Target()==bento,"Bento ao alcance");
+     var speech=Written177(bento);while(speech.MoveNext())yield return speech.Current;
+     Frame("bento");yield return 5;yield return K.E;yield return 5;Frame("perguntas");yield return 5;
+     Assert((Campaign163.GetInt("Colares.Tape15.1")>0)==!other,"Distinguir relato e som do cais");
+     if(other)yield return K.DownArrow;
+     if(VillageDialogue10.Speaking){yield return K.E;yield return 6;Frame("resposta");yield return 5;}
+     Assert(VillageDialogue10.Speaking==bento,"Manter resposta até avançar");
+     {
+      Assert(Campaign163.GetInt("Colares.Hull174")== (other?2:1),"Guardar escolha de Bento");
+      yield return K.E;yield return 6;
+      var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+      Assert(Read<bool>(talk,"choosing")&&Read<int>(talk,"deskIndex")==0,"Pergunta nova no topo");
+      Frame("entrevista");yield return 5;
+      if(!other){
+       for(int lang=1;lang<Lex.Codes.Length;lang++){
+        Lex.Select(lang);yield return 4;
+        Assert(Lex.Language==lang&&VillageDialogue10.Speaking==bento&&Read<bool>(talk,"choosing"),"Manter entrevista localizada");
+        Frame("questao-"+Lex.Codes[lang]);yield return 4;
+       }
+       Lex.Select(0);yield return 2;
+      }
+      yield return K.E;yield return 4;Frame("testemunho");yield return 5;
+      yield return K.E;yield return 5;
+      Assert(Campaign163.GetInt("Colares.Follow15")==1&&Read<int>(talk,"deskIndex")==-1,"Pergunta respondida sai da lista");
+      Frame("depois");yield return 4;
+      if(Arg("-fala21")){
+       Assert(Read<int>(talk,"questionIndex")==0&&Read<int>(talk,"followupIndex")==-1,"Aprofundar só após o relato");
+       yield return K.E;yield return 5;Frame("relato");yield return 4;
+       for(int i=0;i<5&&!Read<bool>(talk,"choosing");i++){yield return K.E;yield return 5;}
+       Assert(Read<bool>(talk,"choosing")&&Read<int>(talk,"questionIndex")==-1&&Read<int>(talk,"followupIndex")>=0,"Resposta libera a próxima pergunta");
+       Frame("seguimento");yield return 5;
+       int count=Read<string[]>(talk,"topics").Length;
+       yield return K.UpArrow;yield return 4;
+       Assert(Read<int>(talk,"choice")==count-1,"Acesso ao fim da lista");
+       Frame("outros");yield return 5;
+       yield return K.DownArrow;yield return 4;
+       Assert(Read<int>(talk,"choice")==0,"Voltar ao primeiro assunto");
+       Debug.Log($"RC21 assuntos de Bento={count} pergunta posterior, saída e retorno OK");
+      }
+      yield return K.Escape;
+     }
+     yield return 6;
+     Assert(!VillageDialogue10.Speaking&&Campaign163.GetInt("Colares.FieldWitness173")==1,"Reconhecer conversa no cais");
+    }else if(c==3){
+     Face(new(-10.87f,.84f,-46.35f),new(-10.87f,1.78f,-45.02f));yield return 6;
+     Debug.Log("RC21 rádio "+InteractionFocus120.Target());
+     Assert(InteractionFocus120.Target() is RadioInteraction29,"Rádio ao lado da oficina");
+     Frame("radio");yield return 4;yield return K.E;yield return 28;
+    }else if(c==4&&other){
+     Assert(!Campaign163.Photos().Any()&&inv.Has(9),"Sem flash ou fotografia forçada");
+    }else if(c==4){
+     Face(new(-64,.69f,-32),new(-80,2.7f,-24));yield return 10;Frame("cais");yield return 4;
+     yield return K.P;yield return 10;Note(c,"visor");
+     Assert(PhotoArchive45.UsingCamera&&Read<bool>(story,"shotReady"),"Enquadrar o rio sem segurar");
+     Frame("foco");yield return 5;
+     InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 25;
+     Assert(Campaign163.Photos().Count(f=>f.EndsWith("-river.png"))==1,"Imagem única no disco");
+     if(PhotoArchive45.UsingCamera)yield return K.P;
+     yield return 8;
+    }else if(c==5&&other){
+     Assert(Lex.Show(inv.NextStep())==Lex.T("Flow.report"),"Relatório se ainda não há foto");
+     var backup=Paper(15);while(backup.MoveNext())yield return backup.Current;
+     yield return 14;
+    }else if(c==5){
+     Assert(Campaign163.GetInt("Colares.RiverPrint179")==2,"Cruzar a ficha sem abrir o álbum");
+    }else if(c==6){
+     yield return 20;Frame("sino");yield return 4;
+    }else if(c==7){
+     Face(new(.18f,.1f,196.4f),new(0,1.53f,209));yield return 9;Frame("trilha");yield return 5;
+     KeyPress(K.W);
+     for(int i=0;i<202&&(StoryEvents1211.Recorded&64)==0;i++)yield return 1;
+     KeyPress();yield return 6;
+     Debug.Log($"RC21 trilha a pé {visitor.transform.position}");
+    }else{
+     var last=Paper(13);while(last.MoveNext())yield return last.Current;
+     yield return 16;
+    }
+    bool paperRoute=other&&(c is 4 or 5);
+    if(c<=7&&!paperRoute){
+     int bit=1<<(c-1);
+     for(int i=0;i<110&&(StoryEvents1211.Recorded&bit)==0;i++)yield return 1;
+     Note(c,"observação");
+     Assert((StoryEvents1211.Recorded&bit)!=0,"Observação sem T "+c);
+    }
+    Frame("nota-"+c);yield return 4;
+    if(other&&c==2){
+     // Optional scene remains playable even when an observation is sufficient.
+     yield return K.RightArrow;yield return 3;
+    }
+    for(int i=0;i<580&&!film.Playing&&Cursor()==c;i++)yield return 1;
+    Assert(Cursor()==c+1,"Passagem sem confirmar "+c);
+    if(c==6||!other&&(c is 2 or 4))Assert(!film.Playing,"Continuar jogando "+c);
+    else{var step=reel(c);while(step.MoveNext())yield return step.Current;}
+    yield return 21;
+    for(int n=0;n<420&&Campaign163.Pending;n++)yield return 2;
+    var slot=Campaign163.Slot(0);
+    Debug.Log($"RC21 passagem {c} papéis={inv.Total} disco={slot?.evidence.Length} filme={slot?.nextFilm} pendente={Campaign163.Pending}");
+    Assert(!Campaign163.Pending&&slot!=null&&Campaign163.EvidenceMask(slot)==mask&&slot.nextFilm==c+1&&slot.completed==(c==8),"Checkpoint "+c);
+    int observed=StoryEvents1211.Recorded;
+    Campaign163.Scan();
+    typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+    menu.SendMessage("Load");yield return 21;eye=InteractionFocus120.View();
+    Assert(Campaign163.Active==0&&!Campaign163.Recovered(0)&&Campaign163.Slot(0).utc==slot.utc&&
+     visitor.enabled&&motor.enabled&&!film.Playing&&Cursor()==c+1&&inv.Total==slot.evidence.Length&&
+     StoryEvents1211.Recorded==observed&&leads.Take(c).All(inv.Has)&&
+     (c<2||Campaign163.GetInt("Colares.Follow15")==1&&Campaign163.GetInt("Colares.Hull174")== (other?2:1)),"Recuperar "+c);
+    Debug.Log($"RC21 releitura {c} cursor={Cursor()} notas={observed} cruzamentos={Campaign163.GetInt("Colares.Cross15")}");
+    if(Arg("-fala21")&&c==2){
+     Assert((Campaign163.GetInt("Topics.0")&1)!=0,"Memória do assunto inicial");
+     yield break;
+    }
+   }
+   Assert(Campaign163.GetInt("Colares.Cross15")==7,"Três linhas de entrevista sem consultar hipóteses");
+   Frame("fim");yield return 5;
+  }
   static IEnumerator Written177(VillageResident10 actor){
    KeyPress(K.E);yield return 1;KeyPress();
    var check=QuietInterview177(30);while(check.MoveNext())yield return check.Current;

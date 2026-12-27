@@ -50,14 +50,26 @@ namespace Colares
             if(ByField(chapter,book))Campaign163.SetInt(FieldRoute,Written|(1<<(chapter-1)));
         }
         internal static string Note(int chapter)=>Lex.Key((Signed(chapter)?"Pace.note":"Thread.")+chapter);
+        // A single lead for the HUD, journal and paper map. Optional papers
+        // remain collectible out of order. A paper never stands in for a witness.
+        internal static string Direction(int id)=>Lex.Key(id switch{
+            0=>"Route.step0",6=>"Flow.pier",4=>"Flow.map",5=>"Flow.print",
+            8=>"Flow.clinic",10=>"Flow.chapel",3=>"Flow.path",14=>"Flow.letter",
+            15=>"Flow.report",13=>"Flow.last",_=>"Investigation.9"
+        });
+        internal static int LeadPaper(int chapter,Investigation11 book){
+            int anchor=Anchor(chapter);
+            if(!book.Has(anchor))return anchor;
+            if(chapter==5&&!StoryEvents1211.Found(3)||chapter==8)return Supplement(chapter);
+            return -1;
+        }
         internal static string FieldHint(int chapter){
-            if(chapter==2&&StoryEvents1211.Found(1))return Controls159.Label(Cmd.Use)+"   "+Lex.Key("Pace.hear");
-            if(chapter==3)return Controls159.Label(Cmd.Use)+" / "+Controls159.Label(Cmd.Tune)+"   "+Lex.Key("Pace.radio");
-            string input=chapter switch{
-                4=>Controls159.Label(Cmd.Camera),5=>Controls159.Label(Cmd.Book),
-                8=>Controls159.Label(Cmd.Use),_=>Controls159.Label(Cmd.Tune)
-            };
-            return input+"   "+Lex.Key(chapter==8?"Pace.trust":"Trail.where"+(chapter-1));
+            if(chapter==4&&StoryEvents1211.RiverPlate&&PhotoArchive45.Guides)
+                return Controls159.Label(Cmd.Camera)+"   "+Lex.Key("Trail.do3");
+            return Lex.Key(chapter switch{
+                1=>"Trail.where0",2=>"Trail.where1",3=>"Trail.where2",4=>"Trail.where3",
+                5=>"Pace.note5",6=>"Trail.where5",7=>"Trail.where6",_=>"Flow.last"
+            });
         }
         internal static int Destination(Investigation11 book)
         {

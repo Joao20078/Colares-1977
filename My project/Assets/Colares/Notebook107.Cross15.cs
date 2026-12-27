@@ -10,6 +10,13 @@ public sealed partial class Notebook107 {
  static readonly int[] papers={6,4,10}, witnesses={0,2,3}, scenes={1,2,5};
  int Case=>tab==1&&entry>=FirstCross?entry-FirstCross:-1;
  static bool Mark(string key,int n)=>(Campaign163.GetInt(key)&(1<<n))!=0;
+ // Primary observations unlock a conversation even if Miguel never opens this page.
+ // Manual comparisons can still use an interview or an alternate print.
+ internal static void Observe(Investigation11 book){
+  if(!book||Campaign163.Active<0||Menu16.FreeExploration)return;
+  for(int n=0;n<papers.Length;n++)
+   if(book.Has(papers[n])&&StoryEvents1211.Found(scenes[n])&&!Mark(Findings,n))MarkOnce(Findings,n);
+ }
  static void MarkOnce(string key,int n)=>Campaign163.SetInt(key,Campaign163.GetInt(key)|(1<<n));
  static int ForWitness(int id)=>System.Array.IndexOf(witnesses,id);
  internal static int NewQuestion(int id){

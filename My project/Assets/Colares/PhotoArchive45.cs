@@ -75,7 +75,7 @@ public sealed class PhotoArchive45 : MonoBehaviour {
    float score=Mathf.Abs(point.x-.5f)*view.aspect+Mathf.Abs(point.y-.5f);
    if(score>=best)continue;
    best=score;subject=i;focus=point;detailDepth=distance;
-   bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.16f&&Mathf.Abs(point.y-.5f)<=.14f;
+   bool centered=point.z>0&&Mathf.Abs(point.x-.5f)*view.aspect<=.21f&&Mathf.Abs(point.y-.5f)<=.18f;
    framing=distance>6.4f?Exposure.Far:distance<1.35f?Exposure.Near:!centered?Exposure.Adjust:Exposure.Ready;
   }
  }
@@ -557,7 +557,11 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   string hint=Label(Cmd.Shutter)+Lex.Key("PhotoArchive.11")+Label(Cmd.Camera)+Lex.Key("PhotoArchive.12");
   float width=Mathf.Min(half*1.7f,style.CalcSize(Lex.Content(hint)).x+28);
   float height=style.CalcHeight(Lex.Content(hint),width-16)+12;
-  if(Guides&&subject>=0){
+  if(Guides&&StoryEvents1211.RiverPlate){
+   hint=StoryEvents1211.Framed?Label(Cmd.Shutter)+"   "+Lex.T("Photo.ready"):Lex.Show(StoryEvents1211.RiverHint??Lex.Key("Photo.frame"));
+   width=Mathf.Min(w*.7f,style.CalcSize(Lex.Content(hint)).x+32);
+   height=style.CalcHeight(Lex.Content(hint),width-16)+12;
+  }else if(Guides&&subject>=0){
    hint=Lex.T("Photo.task");width=Mathf.Min(w*.61f,style.CalcSize(Lex.Content(hint)).x+36);
    height=style.CalcHeight(Lex.Content(hint),width-15)+12;
   }
