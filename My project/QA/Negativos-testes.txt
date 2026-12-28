@@ -1,0 +1,869 @@
+COLARES — 1977   /   Fotografia investigativa
+Trechos dos logs do Editor. Cada sessão usou o projeto isolado ControlsQA159. Identificadores pessoais e caminhos de perfil omitidos.
+A sequência inclui as tentativas com falhas. A medição em ms vai da fila do clique à constatação de fim do trabalho, em frames do ensaio. Valores de início e pico em bytes alocados pela Unity, por amostragem.
+O relógio simulado do teste de campanha é fixado em 30 passos por segundo. Não é uma medida de FPS.
+
+antes
+===========================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG chapa=controle0 ms=157,1 início=1201085963 pico=1201085963 arquivos=1
+NEG chapa=controle1 ms=76,1 início=1201120127 pico=1201120127 arquivos=2
+NEG chapa=controle2 ms=78,2 início=1201273170 pico=1201273170 arquivos=3
+NEG chapa=controle3 ms=75,5 início=1201283458 pico=1201283458 arquivos=4
+NEG chapa=controle4 ms=76,6 início=1201381978 pico=1201381978 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG chapa=campo0 ms=139,1 início=1201495286 pico=1201514912 arquivos=6
+NEG tema=1 alvo=(150.00, 1.21, 17.81) origem=(150.00, 1.64, 21.62) pronto=True
+RC159 captura tema-1 1920x1080
+NEG chapa=campo1 ms=100,2 início=1201750476 pico=1201838470 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG chapa=campo2 ms=164,5 início=1202043620 pico=1202117585 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG chapa=campo3 ms=147,2 início=1202324336 pico=1202351116 arquivos=9
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG fim do ensaio
+RC159 saída 0
+9 cliques de referência   mediana 100.2 ms   mínimo 75.5 ms   máximo 164.5 ms   maior subida amostrada 87994 bytes   pico amostrado 1202351116 bytes
+
+estudo
+===========================================
+RC162 tabela pt-BR = 1381
+RC162 tabela en = 1381
+RC162 tabela es = 1381
+RC162 tabela fr = 1381
+RC162 tabela de = 1381
+RC162 tabela it = 1381
+RC162 tabela ru = 1381
+RC162 tabela zh-Hans = 1381
+RC162 tabela ja = 1381
+RC162 tabela ko = 1381
+RC167 equipamento e vegetação, triângulos 13387
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+Film surface
+NEG chapa=controle0 ms=739,8 início=1203225984 pico=1203243171 arquivos=0
+InvalidDataException: Fim da gravação controle0
+RC159 saída 1
+
+amostra
+===========================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+NEG chapa=controle0 ms=159,7 início=1198959171 pico=1198959171 arquivos=1
+NEG chapa=controle1 ms=165,0 início=1197708201 pico=1197792698 arquivos=2
+NEG chapa=controle2 ms=234,5 início=1197721381 pico=1197798181 arquivos=3
+NEG chapa=controle3 ms=152,6 início=1197764112 pico=1197786868 arquivos=4
+NEG chapa=controle4 ms=251,7 início=1197846047 pico=1197926710 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG chapa=campo0 ms=177,6 início=1198130419 pico=1198143963 arquivos=6
+NEG tema=1 alvo=(150.08, 1.19, 17.58) origem=(150.09, 1.64, 21.38) pronto=True
+RC159 captura tema-1 1920x1080
+NEG chapa=campo1 ms=124,7 início=1198332196 pico=1198498605 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG chapa=campo2 ms=2049,6 início=1198527224 pico=1198837672 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG chapa=campo3 ms=169,1 início=1198280482 pico=1198423224 arquivos=9
+NEG 9 cópias, 2 reparos, tamanho=519x346 PNG=197397
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG lupa=3 marca=18557FF índice=0
+RC159 captura marca-3 1920x1080
+NEG lupa=2 marca=1859800 índice=1
+RC159 captura marca-2 1920x1080
+NEG lupa=1 marca=1858847 índice=2
+RC159 captura marca-1 1920x1080
+NEG lupa=0 marca=18597FB índice=3
+RC159 captura marca-0 1920x1080
+RC159 captura proas 1920x1080
+RC159 captura avulsa 1920x1080
+NEG checkpoint 9 fotografias e 4 marcas restauradas
+NEG fim do ensaio
+RC159 saída 0
+9 cliques de referência   mediana 169.1 ms   mínimo 124.7 ms   máximo 2049.6 ms   maior subida amostrada 310448 bytes   pico amostrado 1198959171 bytes
+
+ensaio
+===========================================
+RC162 tabela pt-BR = 1387
+RC162 tabela en = 1387
+RC162 tabela es = 1387
+RC162 tabela fr = 1387
+RC162 tabela de = 1387
+RC162 tabela it = 1387
+RC162 tabela ru = 1387
+RC162 tabela zh-Hans = 1387
+RC162 tabela ja = 1387
+RC162 tabela ko = 1387
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+NEG chapa=controle0 ms=140,3 início=1204072911 pico=1204152978 arquivos=1
+NEG obturador tocando=True amostra=10225 flash=True luz=8,96
+NEG chapa=controle1 ms=290,9 início=1204247340 pico=1204335013 arquivos=2
+NEG chapa=controle2 ms=275,7 início=1203264528 pico=1206359896 arquivos=3
+NEG chapa=controle3 ms=207,2 início=1203370405 pico=1203405868 arquivos=4
+NEG chapa=controle4 ms=146,7 início=1203468179 pico=1203486320 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG chapa=campo0 ms=319,5 início=1203617199 pico=1203717619 arquivos=6
+NEG tema=1 alvo=(150.05, 1.19, 17.52) origem=(150.05, 1.64, 21.32) pronto=True
+RC159 captura tema-1 1920x1080
+NEG chapa=campo1 ms=242,2 início=1203860112 pico=1204064597 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG chapa=campo2 ms=1319,4 início=1204137215 pico=1204223301 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG chapa=campo3 ms=1115,4 início=1204522610 pico=1204867895 arquivos=9
+NEG 9 cópias, 2 reparos, tamanho=519x346 PNG=196324
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG lupa=3 marca=18557FF índice=0
+RC159 captura marca-3 1920x1080
+NEG lupa=2 marca=1859800 índice=1
+RC159 captura marca-2 1920x1080
+NEG lupa=1 marca=185F861 índice=2
+RC159 captura marca-1 1920x1080
+NEG lupa=0 marca=18597FB índice=3
+RC159 captura marca-0 1920x1080
+RC159 captura proas 1920x1080
+RC159 captura avulsa 1920x1080
+NEG checkpoint 9 fotografias e 4 marcas restauradas
+NEG retrato Seu Bento alvo=(-55.02, 0.32, -32.00) origem=(-55.01, 1.74, -28.39) tema=4
+RC159 captura retrato-0 1920x1080
+NEG chapa=retrato0 ms=205,4 início=1218967126 pico=1219056592 arquivos=10
+NEG retrato Raimundo alvo=(5.98, -0.03, -65.81) origem=(9.10, 2.40, -64.01) tema=5
+RC159 captura retrato-1 1920x1080
+NEG chapa=retrato1 ms=624,7 início=1219199777 pico=1219539500 arquivos=11
+RC159 captura relogio 1920x1080
+RC159 captura relogio-par 1920x1080
+RC159 captura nativo 1920x1080
+NEG chapa=nativo ms=2038,8 início=1217556442 pico=1218308203 arquivos=12
+NEG original sem filtros, auxílio e flash desligados 1152x768, total=12
+NEG fim do ensaio
+RC159 saída 0
+9 cliques de referência   mediana 275.7 ms   mínimo 140.3 ms   máximo 1319.4 ms   maior subida amostrada 3095368 bytes   pico amostrado 1206359896 bytes
+
+cais
+===========================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura objetivo-pt-BR 1920x1080
+RC159 captura objetivo-en 1920x1080
+RC159 captura objetivo-es 1920x1080
+RC159 captura objetivo-fr 1920x1080
+RC159 captura objetivo-de 1920x1080
+RC159 captura objetivo-it 1920x1080
+RC159 captura objetivo-ru 1920x1080
+RC159 captura objetivo-zh-Hans 1920x1080
+RC159 captura objetivo-ja 1920x1080
+RC159 captura objetivo-ko 1920x1080
+RC159 captura papel-0 1920x1080
+RC159 captura pista-1 1920x1080
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC159 captura nota-1 1920x1080
+RC159 captura pausa-legenda 1920x1080
+RC159 captura 02 1920x1080
+RC159 captura plano-02 1920x1080
+RC159 captura plano-real-4 1920x1080
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC159 captura rumo-2 1920x1080
+RC159 captura papel-6 1920x1080
+RC159 captura pista-2 1920x1080
+RC159 captura bento 1920x1080
+RC159 captura perguntas 1920x1080
+RC159 captura resposta 1920x1080
+RC159 captura entrevista 1920x1080
+RC159 captura questao-en 1920x1080
+RC159 captura questao-es 1920x1080
+RC159 captura questao-fr 1920x1080
+RC159 captura questao-de 1920x1080
+RC159 captura questao-it 1920x1080
+RC159 captura questao-ru 1920x1080
+RC159 captura questao-zh-Hans 1920x1080
+RC159 captura questao-ja 1920x1080
+RC159 captura questao-ko 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura depois 1920x1080
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC159 captura nota-2 1920x1080
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC159 captura celina 1920x1080
+RC159 captura rumo-3 1920x1080
+RC159 captura papel-4 1920x1080
+RC159 captura pista-3 1920x1080
+RC159 captura radio 1920x1080
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC159 captura nota-3 1920x1080
+RC159 captura 04 1920x1080
+RC159 captura silencio-4 1920x1080
+RC159 captura plano-04 1920x1080
+RC159 captura resposta-no-plano-4 1920x1080
+RC159 captura plano-real-11 1920x1080
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC159 captura rumo-4 1920x1080
+RC159 captura papel-5 1920x1080
+RC159 captura pista-4 1920x1080
+RC159 captura cais 1920x1080
+RC159 captura foco 1920x1080
+RC21 negativo cliques=1 esperas=1 emCurso=False arquivos=1 gravado=1
+NOITE conclusão 4 No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+RC159 captura nota-4 1920x1080
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+RC159 captura rumo-5 1920x1080
+RC159 captura papel-8 1920x1080
+RC159 captura pista-5 1920x1080
+NOITE conclusão 5 As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC159 captura nota-5 1920x1080
+RC159 captura 06 1920x1080
+RC159 captura plano-06 1920x1080
+RC159 captura silencio-6 1920x1080
+RC159 captura resposta-no-plano-6 1920x1080
+RC159 captura plano-real-17 1920x1080
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+RC159 captura rumo-6 1920x1080
+RC159 captura papel-10 1920x1080
+RC159 captura pista-6 1920x1080
+RC159 captura sino 1920x1080
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC159 captura nota-6 1920x1080
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+RC159 captura rumo-7 1920x1080
+RC159 captura papel-3 1920x1080
+RC159 captura pista-7 1920x1080
+RC159 captura trilha 1920x1080
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC159 captura nota-7 1920x1080
+RC159 captura 08 1920x1080
+RC159 captura plano-real-21 1920x1080
+RC159 captura plano-08 1920x1080
+RC159 captura plano-real-23 1920x1080
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+RC159 captura rumo-8 1920x1080
+RC159 captura papel-14 1920x1080
+RC159 captura pista-8 1920x1080
+RC159 captura papel-13 1920x1080
+NOITE conclusão 8 Na cabana, a madeira bateu na mão de alguém. No barco, o que foi que me fez responder?
+RC159 captura nota-8 1920x1080
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura plano-epilogo 1920x1080
+RC159 captura casco 1920x1080
+RC159 captura terceiro 1920x1080
+RC159 captura plano-real-26 1920x1080
+RC159 captura ficcao 1920x1080
+RC159 captura creditos 1920x1080
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+NOITE edição=7 texto=Na minha foto, uma canoa escura corta a luz. O remo está de pé. Do cais, não vi ninguém remar. eco=Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+RC159 captura fim 1920x1080
+RC159 saída 0
+
+serie
+===========================================
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+NEG sessão -reload168
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+NOITE nova sessão edição=7 Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+InvalidDataException: Ler o rio após reiniciar
+RC159 saída 1
+
+revisao
+===========================================
+Houve três asserções do Input System ao alternar sessões no teste. Os resultados abaixo incluem as três ocorrências. A rodada reinicio investiga a configuração temporária.
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+NEG sessão -reload168
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+NOITE nova sessão edição=7 Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+NEG caderno retomado aba=0 destino=6 álbum=True PNG=True
+RC159 captura arquivo 1920x1080
+RC159 captura arquivo-par 1920x1080
+NEG reabertura do Editor, PNG do cais e cópia de arquivo legíveis
+NEG fim -reload168
+Assertion failed
+UnityEngine.InputSystem.InputManager:ApplySettings () (at ./Library/PackageCache/com.unity.inputsystem@2436e68c60c4/InputSystem/Runtime/InputManager.cs:2997)
+NEG sessão -negativo
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+NEG tempos ms envio=1,965 leitura=21,822 PNG=12,945 disco=261,593
+NEG chapa=controle0 ms=355,1 início=1190854352 pico=1190914390 arquivos=1
+NEG obturador tocando=True amostra=959 flash=True luz=9,39
+NEG tempos ms envio=0,081 leitura=34,425 PNG=11,401 disco=47,145
+NEG chapa=controle1 ms=129,3 início=1190931134 pico=1191011822 arquivos=2
+NEG tempos ms envio=0,092 leitura=36,132 PNG=14,119 disco=45,072
+NEG chapa=controle2 ms=160,4 início=1191017865 pico=1191100302 arquivos=3
+NEG tempos ms envio=0,086 leitura=24,796 PNG=13,834 disco=138,631
+NEG chapa=controle3 ms=231,7 início=1191125494 pico=1191263787 arquivos=4
+NEG tempos ms envio=0,088 leitura=41,499 PNG=12,202 disco=80,332
+NEG chapa=controle4 ms=176,9 início=1189567435 pico=1189585530 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG tempos ms envio=0,143 leitura=31,212 PNG=12,564 disco=129,766
+NEG chapa=campo0 ms=209,6 início=1189534176 pico=1189858976 arquivos=6
+NEG tema=1 alvo=(150.04, 1.19, 17.63) origem=(150.04, 1.64, 21.43) pronto=True
+RC159 captura tema-1 1920x1080
+NEG tempos ms envio=0,097 leitura=25,600 PNG=13,084 disco=106,207
+NEG chapa=campo1 ms=173,8 início=1189737202 pico=1189953833 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG tempos ms envio=0,162 leitura=48,794 PNG=16,334 disco=157,159
+NEG chapa=campo2 ms=284,0 início=1189963484 pico=1190095288 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG tempos ms envio=0,089 leitura=27,487 PNG=13,399 disco=186,465
+NEG chapa=campo3 ms=270,5 início=1190315020 pico=1190432928 arquivos=9
+NEG 9 cópias, 2 reparos, tamanho=519x346 PNG=202081
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG lupa=3 marca=18557FF índice=0
+RC159 captura marca-3 1920x1080
+NEG lupa=2 marca=1859800 índice=1
+RC159 captura marca-2 1920x1080
+NEG lupa=1 marca=185B825 índice=2
+RC159 captura marca-1 1920x1080
+NEG lupa=0 marca=18597FB índice=3
+RC159 captura marca-0 1920x1080
+RC159 captura proas 1920x1080
+RC159 captura idioma-4 1920x1080
+RC159 captura idioma-8 1920x1080
+NEG 15 textos consultados em 10 idiomas
+RC159 captura avulsa 1920x1080
+NEG checkpoint 9 fotografias e 4 marcas restauradas
+NEG retrato Seu Bento alvo=(-59.79, 0.32, -32.00) origem=(-61.60, 1.96, -32.00) tema=4
+RC159 captura retrato-0 1920x1080
+NEG tempos ms envio=0,197 leitura=30,600 PNG=13,242 disco=272,203
+NEG chapa=retrato0 ms=374,2 início=1203925141 pico=1204009211 arquivos=10
+NEG retrato Raimundo alvo=(3.94, -0.03, -63.87) origem=(4.40, 1.60, -65.77) tema=5
+RC159 captura retrato-1 1920x1080
+NEG tempos ms envio=0,100 leitura=34,691 PNG=14,087 disco=67,846
+NEG chapa=retrato1 ms=152,4 início=1199895763 pico=1199981498 arquivos=11
+RC159 captura relogio 1920x1080
+RC159 captura relogio-par 1920x1080
+RC159 captura nativo 1920x1080
+NEG tempos ms envio=0,931 leitura=37,590 PNG=57,395 disco=266,422
+NEG chapa=nativo ms=396,9 início=1201904689 pico=1202737682 arquivos=12
+NEG original sem filtros, auxílio e flash desligados 1152x768, total=12
+NEG fim do ensaio
+NEG fim -negativo
+Assertion failed
+UnityEngine.InputSystem.InputManager:ApplySettings () (at ./Library/PackageCache/com.unity.inputsystem@2436e68c60c4/InputSystem/Runtime/InputManager.cs:2997)
+NEG sessão -alternativa21
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1218x671
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura papel-9 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura papel-0 1920x1080
+RC159 captura pista-1 1218x671
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC159 captura nota-1 1920x1080
+RC159 captura pausa-legenda 1920x1080
+RC159 captura 02 1920x1080
+RC159 captura plano-02 1920x1080
+RC159 captura plano-real-4 1920x1080
+RC21 passagem 1 papéis=2 disco=2 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC159 captura rumo-2 1920x1080
+RC159 captura papel-6 1920x1080
+RC159 captura pista-2 1920x1080
+RC159 captura bento 1920x1080
+RC159 captura perguntas 1920x1080
+RC159 captura resposta 1920x1080
+RC159 captura entrevista 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura depois 1920x1080
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC159 captura nota-2 1920x1080
+RC159 captura 03 1920x1080
+RC159 captura plano-03 1920x1080
+RC159 captura plano-real-8 1920x1080
+RC21 passagem 2 papéis=3 disco=3 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC159 captura celina 1920x1080
+RC159 captura rumo-3 1920x1080
+RC159 captura papel-4 1920x1080
+RC159 captura pista-3 1920x1080
+RC159 captura radio 1920x1080
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC159 captura nota-3 1920x1080
+RC159 captura 04 1920x1080
+RC159 captura silencio-4 1920x1080
+RC159 captura plano-04 1920x1080
+RC159 captura resposta-no-plano-4 1920x1080
+RC159 captura plano-real-11 1920x1080
+RC21 passagem 3 papéis=4 disco=4 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC159 captura rumo-4 1920x1080
+RC159 captura papel-5 1920x1080
+RC159 captura pista-4 1920x1080
+NOITE conclusão 4 Na carta, uma janela acesa na água. Virei a foto. Quem escreveu “poente” no verso?
+RC159 captura nota-4 1920x1080
+RC159 captura 05 1920x1080
+RC159 captura plano-real-12 1920x1080
+RC159 captura plano-05 1920x1080
+RC159 captura plano-real-13 1920x1080
+RC159 captura plano-real-14 1920x1080
+RC21 passagem 4 papéis=5 disco=5 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=7 cruzamentos=3
+RC159 captura rumo-5 1920x1080
+RC159 captura papel-8 1920x1080
+RC159 captura pista-5 1920x1080
+RC159 captura papel-15 1920x1080
+NOITE conclusão 5 Na ficha antiga, a mesma letra. A data é da consulta. A família já ouvia passos fazia meses.
+RC159 captura nota-5 1920x1080
+RC159 captura 06 1920x1080
+RC159 captura plano-06 1920x1080
+RC159 captura silencio-6 1920x1080
+RC159 captura resposta-no-plano-6 1920x1080
+RC159 captura plano-real-17 1920x1080
+RC21 passagem 5 papéis=7 disco=7 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=7 cruzamentos=3
+RC159 captura rumo-6 1920x1080
+RC159 captura papel-10 1920x1080
+RC159 captura pista-6 1920x1080
+RC159 captura sino 1920x1080
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC159 captura nota-6 1920x1080
+RC21 passagem 6 papéis=8 disco=8 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=39 cruzamentos=7
+RC159 captura rumo-7 1920x1080
+RC159 captura papel-3 1920x1080
+RC159 captura pista-7 1920x1080
+RC159 captura trilha 1920x1080
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC159 captura nota-7 1920x1080
+RC159 captura 08 1920x1080
+RC159 captura plano-real-21 1920x1080
+RC159 captura plano-08 1920x1080
+RC159 captura plano-real-23 1920x1080
+RC21 passagem 7 papéis=9 disco=9 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=103 cruzamentos=7
+RC159 captura rumo-8 1920x1080
+RC159 captura papel-14 1920x1080
+RC159 captura pista-8 1920x1080
+RC159 captura papel-13 1920x1080
+NOITE conclusão 8 Mantive a mão quieta no barco. Na cabana, a madeira procurou a mão de outra pessoa.
+RC159 captura nota-8 1920x1080
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura plano-epilogo 1920x1080
+RC159 captura casco 1920x1080
+RC159 captura terceiro 1920x1080
+RC159 captura plano-real-26 1920x1080
+RC159 captura ficcao 1920x1080
+RC159 captura creditos 1920x1080
+RC21 passagem 8 papéis=11 disco=11 filme=9 pendente=False
+NOITE edição=3 texto=A hora na ficha é a da chegada ao posto. Ela não dá a hora do clarão. eco=Tirei os pés do fundo da canoa. Senti a terceira batida nos calcanhares.
+RC21 releitura 8 cursor=9 notas=103 cruzamentos=7
+RC159 captura fim 1920x1080
+NEG fim -alternativa21
+Assertion failed
+UnityEngine.InputSystem.InputManager:ApplySettings () (at ./Library/PackageCache/com.unity.inputsystem@2436e68c60c4/InputSystem/Runtime/InputManager.cs:2997)
+NEG sessão -cais35
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura objetivo-pt-BR 1920x1080
+RC159 captura objetivo-en 1920x1080
+RC159 captura objetivo-es 1920x1080
+RC159 captura objetivo-fr 1920x1080
+RC159 captura objetivo-de 1920x1080
+RC159 captura objetivo-it 1920x1080
+RC159 captura objetivo-ru 1920x1080
+RC159 captura objetivo-zh-Hans 1920x1080
+RC159 captura objetivo-ja 1920x1080
+RC159 captura objetivo-ko 1920x1080
+RC159 captura papel-0 1920x1080
+RC159 captura pista-1 1920x1080
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC159 captura nota-1 1920x1080
+RC159 captura pausa-legenda 1920x1080
+RC159 captura 02 1920x1080
+RC159 captura plano-02 1920x1080
+RC159 captura plano-real-4 1920x1080
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+RC159 captura rumo-2 1920x1080
+RC159 captura papel-6 1920x1080
+RC159 captura pista-2 1920x1080
+RC159 captura bento 1920x1080
+RC159 captura perguntas 1920x1080
+RC159 captura resposta 1920x1080
+RC159 captura entrevista 1920x1080
+RC159 captura questao-en 1920x1080
+RC159 captura questao-es 1920x1080
+RC159 captura questao-fr 1920x1080
+RC159 captura questao-de 1920x1080
+RC159 captura questao-it 1920x1080
+RC159 captura questao-ru 1920x1080
+RC159 captura questao-zh-Hans 1920x1080
+RC159 captura questao-ja 1920x1080
+RC159 captura questao-ko 1920x1080
+RC159 captura testemunho 1920x1080
+RC159 captura depois 1920x1080
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC159 captura nota-2 1920x1080
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC159 captura celina 1920x1080
+RC159 captura rumo-3 1920x1080
+RC159 captura papel-4 1920x1080
+RC159 captura pista-3 1920x1080
+RC159 captura radio 1920x1080
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC159 captura nota-3 1920x1080
+RC159 captura 04 1920x1080
+RC159 captura silencio-4 1920x1080
+RC159 captura plano-04 1920x1080
+RC159 captura resposta-no-plano-4 1920x1080
+RC159 captura plano-real-11 1920x1080
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC159 captura rumo-4 1920x1080
+RC159 captura papel-5 1920x1080
+RC159 captura pista-4 1920x1080
+RC159 captura cais 1920x1080
+RC159 captura foco 1920x1080
+NEG tempos ms envio=1,454 leitura=13,883 PNG=13,430 disco=103,999
+RC21 negativo cliques=1 esperas=4 emCurso=False arquivos=1 gravado=1
+NOITE conclusão 4 No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+RC159 captura nota-4 1920x1080
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+RC159 captura rumo-5 1920x1080
+RC159 captura papel-8 1920x1080
+RC159 captura pista-5 1920x1080
+NOITE conclusão 5 As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC159 captura nota-5 1920x1080
+RC159 captura 06 1920x1080
+RC159 captura plano-06 1920x1080
+RC159 captura silencio-6 1920x1080
+RC159 captura resposta-no-plano-6 1920x1080
+RC159 captura plano-real-17 1920x1080
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+RC159 captura rumo-6 1920x1080
+RC159 captura papel-10 1920x1080
+RC159 captura pista-6 1920x1080
+RC159 captura sino 1920x1080
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC159 captura nota-6 1920x1080
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+RC159 captura rumo-7 1920x1080
+RC159 captura papel-3 1920x1080
+RC159 captura pista-7 1920x1080
+RC159 captura trilha 1920x1080
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC159 captura nota-7 1920x1080
+RC159 captura 08 1920x1080
+RC159 captura plano-real-21 1920x1080
+RC159 captura plano-08 1920x1080
+RC159 captura plano-real-23 1920x1080
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+RC159 captura rumo-8 1920x1080
+RC159 captura papel-14 1920x1080
+RC159 captura pista-8 1920x1080
+RC159 captura papel-13 1920x1080
+NOITE conclusão 8 Na cabana, a madeira bateu na mão de alguém. No barco, o que foi que me fez responder?
+RC159 captura nota-8 1920x1080
+RC159 captura epilogo 1920x1080
+RC159 captura manchete 1920x1080
+RC159 captura plano-epilogo 1920x1080
+RC159 captura casco 1920x1080
+RC159 captura terceiro 1920x1080
+RC159 captura plano-real-26 1920x1080
+RC159 captura ficcao 1920x1080
+RC159 captura creditos 1920x1080
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+NOITE edição=7 texto=Na minha foto, uma canoa escura corta a luz. O remo está de pé. Do cais, não vi ninguém remar. eco=Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+RC159 captura fim 1920x1080
+RC159 saída 0
+9 cliques de referência   mediana 209.6 ms   mínimo 129.3 ms   máximo 355.1 ms   maior subida amostrada 324800 bytes   pico amostrado 1191263787 bytes
+
+reinicio
+===========================================
+O teste tentou guardar uma referência ao objeto antes de trocá-lo. O Input System destruiu a instância temporária. A verificação falhou na primeira saída.
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+NEG sessão -reload168
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+NOITE nova sessão edição=7 Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+NEG caderno retomado aba=0 destino=6 álbum=True PNG=True
+RC159 captura arquivo 1920x1080
+RC159 captura arquivo-par 1920x1080
+NEG reabertura do Editor, PNG do cais e cópia de arquivo legíveis
+NEG fim -reload168
+Assertion failed
+UnityEngine.InputSystem.InputManager:ApplySettings () (at ./Library/PackageCache/com.unity.inputsystem@2436e68c60c4/InputSystem/Runtime/InputManager.cs:2997)
+NEG sessão -negativo
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+NEG tempos ms envio=212,859 leitura=23,728 PNG=12,741 disco=281,707
+NEG chapa=controle0 ms=705,2 início=1193837788 pico=1193951634 arquivos=1
+NEG obturador tocando=True amostra=2273 flash=True luz=0,83
+NEG tempos ms envio=0,083 leitura=32,698 PNG=94,858 disco=125,338
+NEG chapa=controle1 ms=375,3 início=1193976482 pico=1194118544 arquivos=2
+NEG tempos ms envio=0,083 leitura=94,327 PNG=122,465 disco=36,020
+NEG chapa=controle2 ms=314,0 início=1194024163 pico=1194305541 arquivos=3
+NEG tempos ms envio=0,084 leitura=23,292 PNG=12,814 disco=182,402
+NEG chapa=controle3 ms=281,7 início=1194194786 pico=1194275622 arquivos=4
+NEG tempos ms envio=0,082 leitura=31,866 PNG=11,641 disco=115,050
+NEG chapa=controle4 ms=200,9 início=1192621273 pico=1192713184 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG tempos ms envio=0,083 leitura=43,304 PNG=12,167 disco=36,024
+NEG chapa=campo0 ms=121,3 início=1192825935 pico=1193832910 arquivos=6
+NEG tema=1 alvo=(150.03, 1.19, 17.63) origem=(150.03, 1.64, 21.43) pronto=True
+RC159 captura tema-1 1920x1080
+NEG tempos ms envio=0,087 leitura=28,532 PNG=12,452 disco=135,477
+NEG chapa=campo1 ms=216,6 início=1192978770 pico=1193187147 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG tempos ms envio=0,083 leitura=126,564 PNG=12,262 disco=37,999
+NEG chapa=campo2 ms=221,4 início=1193220936 pico=1193336183 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG tempos ms envio=0,085 leitura=25,617 PNG=12,460 disco=171,759
+NEG chapa=campo3 ms=250,9 início=1193548479 pico=1193703659 arquivos=9
+NEG 9 cópias, 2 reparos, tamanho=519x346 PNG=201448
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG lupa=3 marca=18557FF índice=0
+RC159 captura marca-3 1920x1080
+NEG lupa=2 marca=1859800 índice=1
+RC159 captura marca-2 1920x1080
+NEG lupa=1 marca=185B827 índice=2
+RC159 captura marca-1 1920x1080
+NEG lupa=0 marca=18597FB índice=3
+RC159 captura marca-0 1920x1080
+RC159 captura proas 1920x1080
+RC159 captura idioma-4 1920x1080
+RC159 captura idioma-8 1920x1080
+NEG 15 textos consultados em 10 idiomas
+RC159 captura avulsa 1920x1080
+NEG checkpoint 9 fotografias e 4 marcas restauradas
+NEG retrato Seu Bento alvo=(-59.14, 0.32, -32.00) origem=(-57.45, 1.96, -31.03) tema=4
+RC159 captura retrato-0 1920x1080
+NEG tempos ms envio=0,208 leitura=22,018 PNG=11,834 disco=283,639
+NEG chapa=retrato0 ms=358,8 início=1207230616 pico=1207658247 arquivos=10
+NEG retrato Raimundo alvo=(3.94, -0.03, -63.87) origem=(4.25, 1.60, -65.80) tema=5
+RC159 captura retrato-1 1920x1080
+NEG tempos ms envio=0,101 leitura=40,052 PNG=15,581 disco=245,267
+NEG chapa=retrato1 ms=349,0 início=1203465558 pico=1203578860 arquivos=11
+RC159 captura relogio 1920x1080
+RC159 captura relogio-par 1920x1080
+RC159 captura nativo 1920x1080
+NEG tempos ms envio=71,550 leitura=37,779 PNG=56,422 disco=258,165
+NEG chapa=nativo ms=478,7 início=1205443957 pico=1206233864 arquivos=12
+NEG original sem filtros, auxílio e flash desligados 1152x768, total=12
+NEG fim do ensaio
+RC159 saída 0
+9 cliques de referência   mediana 250.9 ms   mínimo 121.3 ms   máximo 705.2 ms   maior subida amostrada 1006975 bytes   pico amostrado 1194305541 bytes
+
+roteiro
+===========================================
+Mantida a instância do Input System e restauradas apenas as propriedades de entrada. Nenhuma asserção ao repetir a saída e a reentrada.
+RC11 Windows Direct3D11,Direct3D12
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+NEG sessão -reload168
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+NOITE nova sessão edição=7 Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+NEG caderno retomado aba=0 destino=6 álbum=True PNG=True
+RC159 captura arquivo 1920x1080
+RC159 captura arquivo-par 1920x1080
+NEG reabertura do Editor, PNG do cais e cópia de arquivo legíveis
+NEG fim -reload168
+NEG sessão -negativo
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura menu 1920x1080
+RC159 captura 01 1920x1080
+RC159 captura plano-real-0 1920x1080
+RC159 captura plano-01 1920x1080
+RC159 captura plano-real-2 1920x1080
+RC159 captura passagem 1920x1080
+RC159 captura chegada 1920x1080
+RC159 captura rumo-1 1920x1080
+RC159 captura controle 1920x1080
+NEG GPU assíncrona=True dispositivo=NVIDIA GeForce RTX 3050 tecla externa isolada
+NEG tempos ms envio=1,466 leitura=21,919 PNG=12,750 disco=113,087
+NEG chapa=controle0 ms=232,5 início=1193827339 pico=1193917426 arquivos=1
+NEG obturador tocando=True amostra=940 flash=True luz=9,89
+NEG tempos ms envio=0,087 leitura=34,669 PNG=11,477 disco=113,527
+NEG chapa=controle1 ms=201,1 início=1191940062 pico=1192023348 arquivos=2
+NEG tempos ms envio=0,082 leitura=30,102 PNG=12,589 disco=74,853
+NEG chapa=controle2 ms=164,4 início=1192031809 pico=1192113318 arquivos=3
+NEG tempos ms envio=0,085 leitura=33,116 PNG=11,171 disco=58,574
+NEG chapa=controle3 ms=152,7 início=1192144125 pico=1192220510 arquivos=4
+NEG tempos ms envio=0,083 leitura=33,174 PNG=11,175 disco=62,983
+NEG chapa=controle4 ms=134,7 início=1191998215 pico=1192079974 arquivos=5
+NEG tema=0 alvo=(-48.23, 2.06, -24.40) origem=(-48.24, 2.45, -20.60) pronto=True
+RC159 captura tema-0 1920x1080
+NEG tempos ms envio=0,082 leitura=25,181 PNG=12,194 disco=202,469
+NEG chapa=campo0 ms=283,5 início=1192272861 pico=1192309041 arquivos=6
+NEG tema=1 alvo=(150.03, 1.19, 17.56) origem=(150.03, 1.64, 21.36) pronto=True
+RC159 captura tema-1 1920x1080
+NEG tempos ms envio=0,089 leitura=23,007 PNG=12,280 disco=111,349
+NEG chapa=campo1 ms=167,9 início=1192515913 pico=1192662598 arquivos=7
+NEG tema=2 alvo=(3.08, 1.24, 145.39) origem=(3.08, 1.68, 149.19) pronto=True
+RC159 captura tema-2 1920x1080
+NEG tempos ms envio=0,081 leitura=29,425 PNG=12,157 disco=76,520
+NEG chapa=campo2 ms=167,6 início=1192621721 pico=1192737273 arquivos=8
+NEG tema=3 alvo=(-3.13, 0.83, 174.41) origem=(0.67, 1.74, 174.41) pronto=True
+RC159 captura tema-3 1920x1080
+NEG tempos ms envio=0,089 leitura=26,305 PNG=12,532 disco=98,209
+NEG chapa=campo3 ms=162,6 início=1192959896 pico=1193053620 arquivos=9
+NEG 9 cópias, 2 reparos, tamanho=519x346 PNG=200179
+RC159 captura caderno 1920x1080
+RC159 captura lupa 1920x1080
+RC159 captura par 1920x1080
+NEG lupa=3 marca=18557FF índice=0
+RC159 captura marca-3 1920x1080
+NEG lupa=2 marca=1859800 índice=1
+RC159 captura marca-2 1920x1080
+NEG lupa=1 marca=185E845 índice=2
+RC159 captura marca-1 1920x1080
+NEG lupa=0 marca=18597FB índice=3
+RC159 captura marca-0 1920x1080
+RC159 captura proas 1920x1080
+RC159 captura idioma-4 1920x1080
+RC159 captura idioma-8 1920x1080
+NEG 15 textos consultados em 10 idiomas
+RC159 captura avulsa 1920x1080
+NEG checkpoint 9 fotografias e 4 marcas restauradas
+NEG retrato Seu Bento alvo=(-59.15, 0.32, -32.00) origem=(-57.46, 1.96, -31.03) tema=4
+RC159 captura retrato-0 1920x1080
+NEG tempos ms envio=0,178 leitura=25,514 PNG=11,994 disco=219,662
+NEG chapa=retrato0 ms=286,8 início=1201609770 pico=1201828346 arquivos=10
+NEG retrato Raimundo alvo=(3.94, -0.03, -63.88) origem=(4.78, 1.68, -65.64) tema=5
+RC159 captura retrato-1 1920x1080
+NEG tempos ms envio=0,081 leitura=31,808 PNG=14,125 disco=164,907
+NEG chapa=retrato1 ms=268,8 início=1202248954 pico=1202350068 arquivos=11
+RC159 captura relogio 1920x1080
+RC159 captura relogio-par 1920x1080
+RC159 captura nativo 1920x1080
+NEG tempos ms envio=0,668 leitura=35,471 PNG=57,735 disco=81,590
+NEG chapa=nativo ms=214,8 início=1204357538 pico=1205146492 arquivos=12
+NEG original sem filtros, auxílio e flash desligados 1152x768, total=12
+NEG fim do ensaio
+RC159 saída 0
+9 cliques de referência   mediana 167.6 ms   mínimo 134.7 ms   máximo 283.5 ms   maior subida amostrada 146685 bytes   pico amostrado 1193917426 bytes

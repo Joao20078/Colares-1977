@@ -4,7 +4,7 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class AmbientSound130 : MonoBehaviour {
  public enum Bus { Master, Musica, Ambiente, Natureza, Efeitos, Fenomenos, Interface }
- public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel, Breath, Knuckle }
+ public enum Cue { Confirm, Paper, Switch, Frog, Bird, Bark, Engine, Pot, Chatter, Splash, Creak, Grass, Step, Pause, Signal, Wake, Wire, Bell, Wood, Leaves, Wick, Static, Cricket, Drip, Paddle, Tuning, CanopyReply, Undertow, AnsweringSteps, Filament, Shutters, Assobio, Resposta, Brejo, Palha, Costado, Corrente, Copa, Fio, Veneziana, Carretilha, Costura, Moinho, Ralador, Batel, Breath, Knuckle, Obturador }
  static AmbientSound130 current;
  static AudioMixer mixer;
  static readonly AudioMixerGroup[] groups=new AudioMixerGroup[7];
@@ -92,7 +92,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
  static AudioClip Synthesize(Cue cue){
   const int rate=22050;
   float[] lengths={.18f,.42f,.14f,1.6f,1.4f,1.25f,5,1.1f,3.4f,1.5f,1.35f,.38f,.29f,.32f,3.4f,2.4f,4.8f,5.3f,.58f,2.6f,1.8f,2.5f,3.9f,1.28f,2.15f,3.22f,2.46f,5.9f,2.7f,6.4f,3.7f};
-  var data=new float[Mathf.RoundToInt(rate*(cue==Cue.Breath?.79f:cue==Cue.Knuckle?.76f:lengths[(int)cue]))];
+  var data=new float[Mathf.RoundToInt(rate*(cue==Cue.Breath?.79f:cue==Cue.Knuckle?.76f:cue==Cue.Obturador?.59f:lengths[(int)cue]))];
   var rng=new System.Random(1977+(int)cue);
   float a=0,b=0;
   for(int i=0;i<data.Length;i++){
@@ -136,6 +136,19 @@ public sealed class AmbientSound130 : MonoBehaviour {
      // Two bands of filtered air. No voiced oscillator or dialogue trigger.
      float intake=Mathf.Exp(-12*(u-.31f)*(u-.31f));
      v=((a-b)*2.8f+(n-a)*.28f)*intake;break;
+    }
+    // Two curtains, mirror return, then the thumb lever winding past its ratchet.
+    case Cue.Obturador:{
+     float Stroke(float start,float hz,float damping){
+      float d=t-start;
+      return d<0?0:Mathf.Exp(-d*damping)*(.54f*Ring(hz)+.21f*Ring(hz*2.37f)+1.28f*(n-a)+a);
+     }
+     float wind=Mathf.Clamp01((t-.19f)/.21f);
+     float phase=wind*(13-3*wind);
+     float tooth=Mathf.Exp(-12*(phase-Mathf.Floor(phase)))*Mathf.Sin(wind*Mathf.PI);
+     v=Stroke(.004f,760,143)+.73f*Stroke(.023f,514,82)+Stroke(.093f,349,59)+
+       .34f*Stroke(.137f,207,82)+.67f*tooth*(n+Ring(1420))+.48f*Stroke(.441f,582,76);
+     break;
     }
     case Cue.Knuckle:{
      // A dull double knock on one face of a plank. The second is farther away.
@@ -199,7 +212,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
      break;
     }
    }
-   float env=cue==Cue.Knuckle||cue==Cue.Wood||cue==Cue.Bell||cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause||cue==Cue.Drip||cue==Cue.Paddle?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
+   float env=cue==Cue.Obturador||cue==Cue.Knuckle||cue==Cue.Wood||cue==Cue.Bell||cue==Cue.Confirm||cue==Cue.Switch||cue==Cue.Step||cue==Cue.Pause||cue==Cue.Drip||cue==Cue.Paddle?Mathf.Clamp01(t*600)*Mathf.Clamp01((1-u)*15):Mathf.Sin(u*Mathf.PI);
    data[i]=Mathf.Clamp(v*.34f*env,-.82f,.82f);
   }
   var sound=AudioClip.Create(cue.ToString(),data.Length,1,rate,false);

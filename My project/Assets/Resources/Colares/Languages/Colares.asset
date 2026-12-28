@@ -5503,6 +5503,66 @@ MonoBehaviour:
     m_Key: Night.unsure
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Key: Neg.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Key: Neg.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Key: Neg.clue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Key: Neg.study
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Key: Neg.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Key: Neg.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Key: Neg.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Key: Neg.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Key: Neg.pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Key: Photo.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Key: Photo.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Key: Neg.bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Key: Neg.radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Key: Neg.clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Key: Neg.original
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

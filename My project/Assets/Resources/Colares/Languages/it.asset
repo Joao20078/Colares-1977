@@ -5508,6 +5508,66 @@ MonoBehaviour:
     m_Localized: Nella capanna una mano aperta. Nel mio taccuino due colpi e uno spazio bianco.
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: "La visuale \xE8 cambiata. Inquadra e riprova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Foto personale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: "Foto d\u2019indagine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: "Un segno sull\u2019emulsione. Lo esaminer\xF2 con la lente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: "Uno scafo capovolto. Se \xE8 un riflesso, dov\u2019\xE8 la canoa?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: "Una spalla dietro il nastro. Al rumore del bamb\xF9 ho guardato. Nessuno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "Una mano accanto al piatto. Di chi? Il banco di Joana era gi\xE0 chiuso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: "Una prua tra i fiori. La tacca sul bordo mi ricorda un\u2019altra foto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: "La stessa tacca sulla prua. La canoa che mancava al riflesso all\u2019essiccatoio \xE8 qui, alla cappella."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: Ritratto di Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: Ritratto di Raimundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento mi spiega come sa di essere in orario. \xABPrima di ormeggiare guardo l\u2019officina. Da Raimundo la luce \xE8 gi\xE0 accesa.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "Ho chiesto a Raimundo se apre sempre alla stessa ora. \xABNon guardo neanche l\u2019orologio, Miguel. Sento Bento ormeggiare la canoa e accendo la luce.\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: Bento aspetta la luce. Raimundo aspetta la corda sul palo. Chi arriva per primo, allora?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Originale
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

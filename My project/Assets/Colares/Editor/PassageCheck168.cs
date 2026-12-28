@@ -195,6 +195,7 @@ namespace Colares.EditorTools {
    if(Arg("-dynamic"))marker=Path.Combine(folder,Arg("-pulse14")?"pulsoDH.txt":Arg("-regional14")?"sinaisDH.txt":Arg("-comfortDH")?"confortoDH.txt":Arg("-alternativa21")?"desvioDH.txt":"historiaDH.txt");
    if(Arg("-noite"))marker=Path.Combine(folder,Arg("-alternativa21")?"desvioNoite.txt":"historiaNoite.txt");
    if(Arg("-depoimentos"))marker=Path.Combine(folder,"relatosNoite.txt");
+   if(Arg("-filme35"))marker=Path.Combine(folder,Arg("-negativo")?"estudo35.txt":Arg("-alternativa21")?"papel35.txt":"canoa35.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -297,6 +298,24 @@ namespace Colares.EditorTools {
     Frame("retomada");yield return 5;
     yield return K.Tab;yield return 12;Assert(Notebook107.IsOpen,"Caderno opcional após os créditos");
     Frame("jornal");yield return 6;yield return K.Escape;yield return 6;
+    if(Arg("-filme35")){
+     var album=Object.FindAnyObjectByType<PhotoArchive45>();
+     var roll=Campaign163.Photos().ToArray();
+     Assert(roll.Count(f=>f.EndsWith("-river.png"))==1,"Um negativo do rio");
+     // A filed edition opens on Relato. An unfinished case opens on Documentos.
+     var book=Object.FindAnyObjectByType<Notebook107>();
+     yield return K.Tab;yield return 5;
+     Assert(Notebook107.IsOpen,"Reabrir caderno");
+     int initial=Read<int>(book,"tab");
+     for(int n=0;n<7&&Read<int>(book,"tab")!=6;n++)yield return K.LeftArrow;
+     yield return 12;
+     Debug.Log($"NEG caderno retomado aba={initial} destino={Read<int>(book,"tab")} álbum={album.AlbumOpen} PNG={Read<Texture2D>(album,"preview")!=null}");
+     Assert(album.AlbumOpen&&Read<Texture2D>(album,"preview"),"Ler o rio após reiniciar");
+     Frame("arquivo");yield return 6;yield return K.P;yield return 9;
+     Assert(Read<bool>(album,"comparing"),"Rio e arquivo");
+     Frame("arquivo-par");yield return 6;yield return K.Escape;yield return 8;
+     Debug.Log("NEG reabertura do Editor, PNG do cais e cópia de arquivo legíveis");
+    }
     yield break;
    }
    if(again&&Arg("-vila16")){

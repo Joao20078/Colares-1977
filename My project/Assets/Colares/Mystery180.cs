@@ -112,7 +112,7 @@ namespace Colares {
     if(Current==48&&(spark!=instance.sparks[2]||instance.elapsed<Catalog[48].seconds*.42f))continue;
     var at=spark.transform.position;
     var v=lens.WorldToViewportPoint(at);
-    if(v.z>0&&Mathf.Abs(v.x-.5f)*lens.aspect<.49f&&Mathf.Abs(v.y-.5f)<.32f&&instance.ClearSight(at))
+    if(PhotoArchive45.InFrame(v,.47f)&&instance.ClearSight(at))
      return Current;
    }
    return -1;

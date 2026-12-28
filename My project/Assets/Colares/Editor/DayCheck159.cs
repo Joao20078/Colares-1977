@@ -11,7 +11,22 @@ namespace Colares.EditorTools {
  public static partial class DayCheck159 {
   const string Key="Colares.DayCheck159";
   const BindingFlags Hidden=BindingFlags.NonPublic|BindingFlags.Instance;
-  static bool Arg(string a)=>Array.IndexOf(Environment.GetCommandLineArgs(),a)>=0;
+  // Optional photographic regression suite in the disposable controls project.
+  // Start a new Play Mode domain for each branch, without importing the project again.
+  static readonly string[] Arguments=Environment.GetCommandLineArgs();
+  static readonly string[] FilmRuns={"-reload168","-negativo","-alternativa21","-cais35"};
+  static bool RollSuite=>Array.IndexOf(Arguments,"-serie35")>=0&&Application.productName=="ControlsQA159";
+  static int RollIndex=>SessionState.GetInt(Key+".roll",0);
+  static bool Arg(string a)=>Array.IndexOf(Arguments,a)>=0||
+   (Array.IndexOf(FilmRuns,a)>=0&&RollSuite&&a==FilmRuns[RollIndex]);
+  static void ResumeRoll(PlayModeStateChange state){
+   if(state!=PlayModeStateChange.EnteredEditMode||!SessionState.GetBool(Key+".next",false))return;
+   SessionState.EraseBool(Key+".next");
+   EditorApplication.delayCall+=()=>{
+    SessionState.SetBool(Key,true);
+    EditorApplication.EnterPlaymode();
+   };
+  }
   static bool baseline=>Arg("-base159");
   static string Folder=>Arg("-immersion")?FilmFolder:Arg("-plans")?"QA/Screenshots/Moradias/"+(Arg("-oldPlans")?"Before/":"After/"):Arg("-rooms")?"QA/Screenshots/Interiores/"+(Arg("-oldRooms")?"Before/":"After/"):Arg("-nightfall")?"QA/Screenshots/Nightfall/"+(Arg("-priorNight")?"Before/":"After/"):Arg("-chores")?"QA/Screenshots/Oficios/"+(Arg("-prior1591")?"Before/":"After/"):"QA/Screenshots/LivingVillage/"+(baseline?"Before/":"After/");
   static void Assert(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
@@ -85,8 +100,13 @@ namespace Colares.EditorTools {
   static Transform homes;
   static Cinematic15 film;
   [InitializeOnLoadMethod] static void Launch(){
+   if(RollSuite){
+    EditorApplication.playModeStateChanged-=ResumeRoll;
+    EditorApplication.playModeStateChanged+=ResumeRoll;
+   }
    if((!Application.isBatchMode&&!ControlsSession)||!SessionState.GetBool(Key,false))return;
    start=EditorApplication.timeSinceStartup;
+   if(RollSuite)Debug.Log("NEG sessão "+FilmRuns[RollIndex]);
    EditorApplication.update+=Tick;
   }
   static void Setup(){
@@ -510,7 +530,15 @@ namespace Colares.EditorTools {
    Time.captureDeltaTime=0;Time.timeScale=1;
    EditorApplication.update-=Tick;
    SessionState.EraseBool(Key);
+   RestoreWalkInput();
    try{restoreGameView?.Invoke();}catch(Exception e){Debug.LogWarning(e.Message);}
+   if(result==0&&RollSuite&&RollIndex+1<(Arg("-reentrada35")?2:FilmRuns.Length)){
+    Debug.Log("NEG fim "+FilmRuns[RollIndex]);
+    SessionState.SetInt(Key+".roll",RollIndex+1);
+    SessionState.SetBool(Key+".next",true);
+    EditorApplication.ExitPlaymode();
+    return;
+   }
    Debug.Log("RC159 saída "+result);
    EditorApplication.Exit(result);
   }

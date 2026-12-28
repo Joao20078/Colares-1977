@@ -1,5 +1,9 @@
 # Changelog
 
+## O que ficou no filme · Fotografia investigativa
+
+O modelo recebeu flash de cabo, refletor, objetiva e nova articulação do disparador. O visor permite compor a foto fora do centro e destaca o clarão sobre o rio. O álbum distingue fotos livres de provas, mostra a imagem original ao lado da ampliação, permite arrastar e comparar. Cada novo PNG tem uma cópia de recuperação. O formato do save permanece compatível. Foram acrescentadas 15 chaves em dez idiomas.
+
 ## A segunda via · Colares — 1977
 
 O prazo do jornal, o recorte de Belém e a segunda via conduzem os oito capítulos. As entrevistas distinguem o gesto de Miguel do que os outros ouviram. A matéria pode refletir a foto, o rádio ou a capela. O epílogo responde à conversa com Celina. Foram revistos dez documentos, a orientação no alto da tela, a leitura de legendas e o tempo após a coleta. São 60 entradas novas ou revistas nos dez idiomas. [Detalhes e testes](My%20project/QA/Narrativa.md).

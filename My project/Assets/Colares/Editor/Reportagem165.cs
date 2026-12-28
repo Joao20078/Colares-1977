@@ -172,11 +172,63 @@ namespace Colares.EditorTools {
     m.Box(steel,new(side*.018f,.102f,.007f),new(.01f,.003f,.035f));
     m.Rod(brass,new(side*.094f,.034f,-.04f),new(side*.094f,.034f,-.044f),.0033f,-1,8);
    }
+   // Small late-seventies cable flash on the left accessory bracket.
+   // The offset keeps the ocular, rewind crank and frame line unobstructed.
+   var flash=new Vector3(-.146f,.059f,.012f);
+   Color enamel=C158("#523D2F"),nickel=C158("#96917C"),ivory=C158("#FFF0CB");
+   m.Box(steel,new(-.107f,-.065f,.008f),new(.114f,.006f,.039f));
+   m.Rod(black,new(-.146f,-.064f,.012f),flash-y*.021f,.014f,-1,10);
+   m.Rod(nickel,flash-y*.034f,flash-y*.021f,.016f,-1,12);
+   m.Box(enamel,flash,new(.078f,.052f,.041f));
+   m.Box(black,flash+z*.02f,new(.081f,.056f,.008f));
+   m.Box(inlay,flash+z*.025f,new(.071f,.045f,.004f));
+   for(int i=-4;i<5;i++)m.Box(i%2==0?ivory:steel,flash+z*.028f+y*(i*.0047f),new(.067f,.0017f,.002f));
+   m.Box(nickel,flash-z*.021f,new(.064f,.037f,.002f));
+   m.Box(black,flash-z*.023f,new(.061f,.034f,.002f));
+   for(int i=0;i<9;i++){
+    m.Box(i==5?C158("#CF592A"):inlay,flash+new Vector3(-.024f+i*.004f,.006f,-.0248f),
+     new(.0019f,i%2==0?.012f:.006f,.001f));
+   }
+   m.Box(brass,flash+new Vector3(-.008f,-.007f,-.025f),new(.033f,.003f,.002f));
+   m.Rod(steel,flash+new Vector3(.02f,0,-.024f),flash+new Vector3(.02f,0,-.028f),.008f,-1,10);
+   m.Rod(C158("#CA5124"),flash+new Vector3(.02f,0,-.028f),flash+new Vector3(.02f,0,-.031f),.005f,-1,8);
+   // PC sync cord in a shallow arc across the front of the left shoulder.
+   Vector3 Cord(float t)=>Vector3.Lerp(flash+new Vector3(.036f,.013f,.014f),new(-.039f,.063f,.037f),t)
+     +new Vector3(0,.026f,.024f)*Mathf.Sin(Mathf.PI*t);
+   for(int i=0;i<9;i++)m.Rod(black,Cord(i/9f),Cord((i+1)/9f),.002f,-1,5);
+   // Serrated focusing helicoid, front hood and recessed coated glass.
+   m.Rod(black,z*.065f,z*.09f,.047f,-1,24);
+   for(int i=0;i<32;i++){
+    var rot=Quaternion.Euler(0,0,i*11.25f);
+    m.Box(i==0?brass:leather,rot*x*.0475f+z*.078f,new(.003f,.0034f,.019f),rot);
+   }
+   m.Rod(steel,z*.091f,z*.094f,.045f,-1,24);
+   m.Rod(black,z*.105f,z*.108f,.043f,-1,24);
+   m.Rod(C158("#1B3B40"),z*.108f,z*.109f,.034f,-1,20);
+   for(int i=0;i<20;i++){
+    Vector3 Ray(int k)=>Quaternion.Euler(0,0,k*18)*x;
+    var a=Ray(i);var b=Ray(i+1);
+    m.Quad(leather,a*.041f+z*.105f,b*.041f+z*.105f,b*.051f+z*.14f,a*.051f+z*.14f);
+    m.Quad(black,b*.038f+z*.106f,a*.038f+z*.106f,a*.048f+z*.14f,b*.048f+z*.14f);
+    m.Quad(nickel,a*.051f+z*.14f,b*.051f+z*.14f,b*.048f+z*.14f,a*.048f+z*.14f);
+   }
+   // Thumb creases and a half-moon nail bed. The hands keep a continuous silhouette.
+   foreach(int side in new[]{-1,1}){
+    var thumb=new Vector3(.086f*side,.015f,-.068f);
+    var roll=Quaternion.Euler(0,0,-side*31);
+    m.Ball(C158("#E7B086"),thumb+roll*new Vector3(.005f*side,.002f,-.002f),new(.007f,.011f,.003f),7,3,roll);
+    for(int i=0;i<2;i++){
+     var joint=thumb+roll*new Vector3(side*(.015f+.004f*i),-.004f,-.002f);
+     m.Rod(shadow,joint-roll*y*.006f,joint+roll*y*.004f,.0009f,-1,4);
+    }
+   }
    Save("Reportagem165",m);
    m=new CastMesh();
    Form(skin,.96f,(Vector3.zero,.016f),(new(-.004f,.027f,.009f),.014f),
     (new(-.015f,.043f,.014f),.013f),(new(-.033f,.047f,.012f),.012f),(new(-.04f,.043f,.01f),.008f));
    m.Ball(nail,new(-.031f,.057f,.012f),new(.015f,.004f,.013f),7,3);
+   m.Ball(C158("#E9AC80"),new(-.036f,.058f,.012f),new(.006f,.003f,.011f),6,3);
+   m.Rod(shade,new(-.014f,.053f,.006f),new(-.014f,.053f,.021f),.001f,-1,5);
    Save("Disparador",m);
    m=new CastMesh();m.Rod(brass,Vector3.zero,y*.004f,.007f);
    m.Box(steel,new(.012f,0,-.021f),new(.012f,.004f,.049f),Quaternion.Euler(0,-29,0));

@@ -5506,6 +5506,66 @@ MonoBehaviour:
     m_Localized: "En la caba\xF1a, una mano abierta. En mi cuaderno, dos golpes y un espacio en blanco."
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: "Cambi\xF3 el visor. Vuelve a encuadrar e int\xE9ntalo de nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Foto suelta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: "Foto de investigaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: "Hay una marca en la emulsi\xF3n. Voy a mirarla con la lupa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: "Un casco al rev\xE9s. Si es un reflejo, \xBFd\xF3nde est\xE1 la canoa?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: "Un hombro detr\xE1s de la cinta. Mir\xE9 al sonar el bamb\xFA. No vi a nadie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "Una mano junto al platillo. \xBFDe qui\xE9n? El puesto de Joana ya estaba cerrado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: Una proa entre las flores. La muesca me recuerda otra foto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: "La misma muesca en la proa. La canoa que faltaba en el reflejo del secadero est\xE1 aqu\xED, en la capilla."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: Retrato de Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: Retrato de Raimundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento me cuenta c\xF3mo sabe si llega a tiempo. \xABAntes de amarrar la canoa, miro al taller. Raimundo ya tiene la luz encendida\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "Le pregunt\xE9 a Raimundo si siempre abr\xEDa a la misma hora. \xABNi miro el reloj, Miguel. Oigo a Bento amarrar la canoa y enciendo la luz\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: "Bento espera la luz. Raimundo espera la cuerda en el poste. Entonces, \xBFqui\xE9n llega primero?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

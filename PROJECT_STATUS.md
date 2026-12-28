@@ -1,5 +1,9 @@
 # Estado
 
+## O que ficou no filme · Fotografia investigativa
+
+A câmera de Miguel usa o recorte real do visor, luz de curta duração e gravação assíncrona. A lupa revela quatro marcas no caderno. As fotos opcionais de Bento e Raimundo formam um segundo par de relatos. Duas rotas da campanha chegaram ao epílogo no Editor isolado. [Relatório](My%20project/QA/Negativos.md) e [galeria](My%20project/QA/Negativos.html). Sem build.
+
 ## A segunda via · Colares — 1977
 
 A campanha noturna agora cruza as versões do casco, os sete minutos de Raimundo, a fotografia e a confidencialidade da matéria. O JSON continua na versão 2. [Relatório da revisão narrativa](My%20project/QA/Narrativa.md) · [Galeria do Editor](My%20project/QA/Narrativa.html). Sem nova build.

@@ -199,13 +199,17 @@ namespace Colares {
      if(counterNeedle)counterNeedle.localRotation=Quaternion.Euler(0,0,-10*loaded);
      if(rewindCrank)rewindCrank.localRotation=Quaternion.Euler(0,112*loaded-28,0);
      if(advanceLever)advanceLever.localRotation=Quaternion.Euler(0,-71*wind,0);
-     if(shutterFinger)shutterFinger.localRotation=Quaternion.Euler(13*Mathf.Sin(Mathf.PI*Mathf.Clamp01(shot/.24f)),0,0);
+     if(shutterFinger){
+      float squeeze=Mathf.SmoothStep(0,1,shot/.054f)-Mathf.SmoothStep(0,1,(shot-.108f)/.135f);
+      shutterFinger.localRotation=Quaternion.Euler(8*squeeze,-5*wind,7*squeeze-4*wind);
+      shutterFinger.localPosition=new(.133f,.03f-.0025f*squeeze+.002f*wind,.012f-.004f*wind);
+     }
      float cradle=calm*Mathf.Sin(Mathf.PI*low);
      float frameClearance=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.78f,1,photoEquip));
      cameraVisual.localPosition=new Vector3(.008f-.035f*low-sway.x*.25f+.044f*cradle,
-      -.158f-.089f*frameClearance-.39f*low-sway.y*.3f+bob*.14f-.016f*wind*calm,.462f-.04f*low-shutterKick-.054f*cradle);
-     cameraVisual.localRotation=Quaternion.Euler(8-shutterKick*116+18*low+6*cradle,-2+sway.x*23+8*cradle,-1-15*low-4*wind*calm);
-     Fit(cameraVisual,Vector3.forward*.076f,.155f,ref cameraRoom,dt);
+      -.158f-.093f*frameClearance-.39f*low-sway.y*.3f+bob*.14f-.012f*wind*calm,.462f-.04f*low-shutterKick-.054f*cradle-.014f*wind*calm);
+     cameraVisual.localRotation=Quaternion.Euler(8-shutterKick*116+18*low+6*cradle,-2+sway.x*23+8*cradle+3*wind*calm,-1-15*low-4*wind*calm);
+     Fit(cameraVisual,new Vector3(-.015f,.012f,.05f),.186f,ref cameraRoom,dt);
     }
    }
   }

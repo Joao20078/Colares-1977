@@ -57,6 +57,8 @@ namespace Colares.EditorTools {
    if(Arg("-vila16"))path="QA/Screenshots/Vila16/"+(Arg("-passo16")?(Arg("-limpo16")?"Acesso":"Folhas"):Arg("-antes16")?"Antes":Arg("-alt16")?"Outras":Arg("-reload168")?"Retorno":"Depois")+"/";
    if(Arg("-noite"))path="QA/Screenshots/Narrativa/"+(Arg("-alternativa21")?"Desvio":Arg("-reload168")?"Volta":"Historia")+"/";
    if(Arg("-depoimentos"))path="QA/Screenshots/Narrativa/Relatos/";
+   if(Arg("-filme35"))path="QA/Screenshots/Negativos/"+(Arg("-antes35")?"Antes":Arg("-negativo")?"Estudo":Arg("-alternativa21")?"Papel":Arg("-reload168")?"Retorno":"Cais")+"/";
+   if(Arg("-reentrada35"))path="QA/Screenshots/Negativos/Reentrada/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");
@@ -114,13 +116,25 @@ namespace Colares.EditorTools {
    }
    return false;
   }
+  static InputSettings settingsBeforeWalk;
+  static InputSettings.BackgroundBehavior previousBackground;
+  static InputSettings.EditorInputBehaviorInPlayMode previousRouting;
+  static void RestoreWalkInput(){
+   if(!settingsBeforeWalk)return;
+   settingsBeforeWalk.backgroundBehavior=previousBackground;
+   settingsBeforeWalk.editorInputBehaviorInPlayMode=previousRouting;
+   settingsBeforeWalk=null;
+  }
   static IEnumerator Walkthrough(){
    Application.runInBackground=true;
    var menu=Object.FindAnyObjectByType<Menu16>();
-   var settings=Object.Instantiate(InputSystem.settings);
+   // Replacing the package's temporary settings destroys the instance the
+   // editor restores between rounds. Override only the two routing options.
+   var settings=settingsBeforeWalk=InputSystem.settings;
+   previousBackground=settings.backgroundBehavior;
+   previousRouting=settings.editorInputBehaviorInPlayMode;
    settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
    settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-   InputSystem.settings=settings;
    keyboard=InputSystem.AddDevice<Keyboard>();keyboard.MakeCurrent();
    mouse=InputSystem.AddDevice<Mouse>();mouse.MakeCurrent();
    PlayerPrefs.DeleteKey("Colares.Progress");

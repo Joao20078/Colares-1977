@@ -5508,6 +5508,66 @@ MonoBehaviour:
     m_Localized: "Na cabana, uma m\xE3o aberta. No meu caderno, duas batidas e um espa\xE7o em branco."
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: O visor mudou. Enquadre e tente de novo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Foto avulsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: "Fotografia de investiga\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: "Tem uma marca na emuls\xE3o. Vou conferir com a lupa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: "Um casco de cabe\xE7a pra baixo. Se \xE9 reflexo, cad\xEA a canoa?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: "Um ombro atr\xE1s da fita. Quando a taquara bateu, olhei pra l\xE1. N\xE3o vi ningu\xE9m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "Uma m\xE3o junto ao prato. De quem? A essa hora a banca de Joana j\xE1 estava fechada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: A proa no meio das flores. A lasca na borda me lembra outra foto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: "A mesma lasca na proa. O que falta no reflexo da salga est\xE1 aqui, na capela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: Retrato de Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: Retrato de Raimundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento me conta como sabe que chegou na hora. \u201CAntes de amarrar a canoa, olho pra oficina. A luz do Raimundo j\xE1 t\xE1 acesa.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "Perguntei a Raimundo se ele abria sempre \xE0 mesma hora. \u201CEu nem olho o rel\xF3gio, Miguel. Escuto o Bento amarrar a canoa e acendo a luz.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: "Bento espera a luz. Raimundo espera a corda no poste. Ent\xE3o, quem chega primeiro?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

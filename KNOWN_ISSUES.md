@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## O que ficou no filme · Fotografia investigativa
+
+Houve um erro antigo de apresentação da imagem no Direct3D 12 com código 887a0001. Falta demonstrar se está relacionado à captura do Windows. A confirmação das fotos depende do disco. A cópia adicional exige espaço e só recupera arquivos ainda referenciados pelo save. [Medições e limites](My%20project/QA/Negativos.md).
+
 ## A segunda via · Colares — 1977
 
 Os ensaios usam aproximação automatizada e tempo de captura controlado. Não medem a duração de uma partida humana nem o desempenho em 1080p. Restam revisão linguística e combinações editoriais fora das rotas testadas. A primeira tentativa de validar a fotografia não encontrou o registro no prazo fixo do teste. O ensaio passou a aguardar a gravação assíncrona. [Limites e evidências](My%20project/QA/Narrativa.md).

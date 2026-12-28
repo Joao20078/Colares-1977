@@ -64,7 +64,8 @@ public sealed class RetroDisplay36 : MonoBehaviour {
  var cam=film&&film.Playing?film.Lens:InteractionFocus120.View();
  if(!cam||!cam.isActiveAndEnabled)cam=Camera.main;
  if((Time.timeScale<=0&&!Menu16.Desk)||(menu&&menu.EndingRoll)||
-    (!retro&&Mathf.Approximately(renderFactor,1)&&Mathf.Approximately(View176.Active.brightness,1))||!material){
+    // Keep the lens on a clean, HUD-free source for the whole time it is raised.
+    (!retro&&!PhotoArchive45.UsingCamera&&Mathf.Approximately(renderFactor,1)&&Mathf.Approximately(View176.Active.brightness,1))||!material){
   ReleaseCamera();NormalMode(cam);return;
  }
  RestoreNormal();

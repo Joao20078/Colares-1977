@@ -5506,6 +5506,66 @@ MonoBehaviour:
     m_Localized: Dans la cabane, une main ouverte. Dans mon carnet, deux coups et un blanc.
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: "La vue a chang\xE9. Recadrez et r\xE9essayez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Photo personnelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: "Photo d\u2019enqu\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: "Une trace sur l\u2019\xE9mulsion. \xC0 examiner \xE0 la loupe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: "Une coque \xE0 l\u2019envers. Si c\u2019est un reflet, o\xF9 est la pirogue ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: "Une \xE9paule derri\xE8re le ruban. Au claquement du bambou, j\u2019ai regard\xE9. Personne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "Une main pr\xE8s du plateau. \xC0 qui ? Le stand de Joana \xE9tait d\xE9j\xE0 ferm\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: Une proue dans les fleurs. Cette encoche me rappelle une autre photo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: "M\xEAme encoche \xE0 la proue. La pirogue absente du reflet au s\xE9choir est ici, \xE0 la chapelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: Portrait de Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: Portrait de Raimundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento m\u2019explique comment il sait qu\u2019il est \xE0 l\u2019heure. \xAB Avant d\u2019amarrer, je regarde l\u2019atelier. Raimundo a d\xE9j\xE0 allum\xE9. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "J\u2019ai demand\xE9 \xE0 Raimundo s\u2019il ouvrait \xE0 heure fixe. \xAB Je ne regarde m\xEAme pas l\u2019heure, Miguel. J\u2019entends Bento amarrer sa pirogue et j\u2019allume. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: "Bento attend la lumi\xE8re. Raimundo attend le bruit de la corde sur le poteau. Qui arrive le premier ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

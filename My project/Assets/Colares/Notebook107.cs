@@ -284,7 +284,10 @@ public sealed partial class Notebook107:MonoBehaviour {
  }
  bool reveal;
  void Rotate(){angle=Mathf.Repeat(angle+90,360);pan=Vector2.zero;}
- void Zoom(){zoom=zoom>=1.99f?1:zoom+.5f;if(zoom==1)pan=Vector2.zero;}
+ void Zoom(){
+  zoom=zoom>=1.99f?1:zoom+.5f;if(zoom==1)pan=Vector2.zero;
+  if(tab==Photos&&photos)photos.Examine(zoom);
+ }
  void Inspect(Rect box,Texture2D art){
   if(!art)return;
   var pad=new Rect(box.x,box.y,box.width,box.height-37);
@@ -346,7 +349,18 @@ public sealed partial class Notebook107:MonoBehaviour {
   GUILayout.BeginVertical(GUILayout.Width(r.width-10));
   float h=r.height;
   if(tab==Photos){
-   if(photos)photos.DrawAlbum(ink,h-82-(TextPt(16)-16)*6,zoom);
+   if(photos){
+    photos.DrawAlbum(ink,heading,small,r.width-10,h);
+    if(photos.HasPrint){
+     GUILayout.BeginHorizontal();
+     bool magnify=Stamp(Label(Cmd.Use)+"  "+Lex.Key("Desk.zoom")+"   ×"+zoom.ToString("0.0"));
+     if(photos.CanCompare)GUILayout.Space(9);
+     bool compare=photos.CanCompare&&Stamp(Label(Cmd.Camera)+"  "+Lex.Key("Trail.compare"));
+     GUILayout.EndHorizontal();
+     if(magnify){Zoom();GUIUtility.ExitGUI();}
+     if(compare){photos.Compare();GUIUtility.ExitGUI();}
+    }
+   }
   }else if(tab==Field){
    Lex.Line(Lex.Key("Notebook.24"),heading);
    if((Campaign163.GetInt("colares.fieldarchive134",0)|Campaign163.GetInt("Colares.Forest1174",0)|Campaign163.GetInt("Colares.Abandoned1192",0))==0)
@@ -549,7 +563,7 @@ public sealed partial class Notebook107:MonoBehaviour {
     Exhibits(new(area.x,area.y+list+12,area.width,area.height-list-12),small);
    }else Index(area);
   }
-  else if(tab==Photos&&photos&&photos.TwoPrints)photos.LeftPrint(area,heading,small,zoom);
+  else if(tab==Photos&&photos&&photos.HasPrint)photos.LeftPrint(area,heading,small,zoom);
   else if(tab==Field&&loose.Count>0){
    int id=loose[fieldIndex];
    if(TabButton(new(area.x,area.y,33,34),"<")){fieldIndex=(fieldIndex+loose.Count-1)%loose.Count;Turn();}

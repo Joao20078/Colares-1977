@@ -140,12 +140,14 @@ namespace Colares {
   public static void Request(){if(Active>=0)dirty=true;}
   public static void AddPhoto(string file){
    if(Active<0)return;
-   photos.Add(Path.GetFileName(file));Request();
+   string name=Path.GetFileName(file);
+   if(!SafeName(name)||photos.Contains(name))return;
+   photos.Add(name);Request();
   }
   public static IEnumerable<string> Photos(){
    if(!Directory.Exists(Album))return Array.Empty<string>();
    if(Active<0)return LegacyPhotos();
-   return photos.Select(n=>Path.Combine(Album,n)).Where(File.Exists);
+   return photos.Select(n=>Path.Combine(Album,n)).Where(p=>File.Exists(p)||File.Exists(p+".bak"));
   }
   static string[] LegacyPhotos()=>Directory.GetFiles(Album,"*.png").Where(p=>!Path.GetFileName(p).StartsWith("c-",StringComparison.Ordinal)).ToArray();
   public static string PhotoName=>Active>=0?"c-"+campaign+"-"+DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fffffff"):DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");

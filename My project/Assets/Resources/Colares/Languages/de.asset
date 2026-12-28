@@ -5506,6 +5506,66 @@ MonoBehaviour:
     m_Localized: "In der H\xFCtte eine offene Hand. In meinem Heft zwei Schl\xE4ge und eine L\xFCcke."
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: "Ansicht ge\xE4ndert. Neu ausrichten und erneut versuchen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Private Aufnahme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: Ermittlungsfoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: Eine Spur in der Emulsion. Ich sehe sie mir unter der Lupe an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: Ein umgedrehter Rumpf. Wenn das eine Spiegelung ist, wo ist das Kanu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: Eine Schulter hinter dem Band. Als der Bambus klapperte, sah ich hin. Niemand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "Eine Hand an der Waagschale. Wessen Hand? Joanas Stand war l\xE4ngst zu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: Ein Bug zwischen den Blumen. Die Kerbe erinnert mich an ein anderes Foto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: Dieselbe Kerbe am Bug. Das Boot, das beim Trockengestell fehlte, ist hier in der Kapelle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: "Portr\xE4t von Seu Bento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: "Portr\xE4t von Raimundo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento erkl\xE4rt mir, wie er wei\xDF, dass er p\xFCnktlich ist. \u201EBevor ich anlege, schaue ich zur Werkstatt. Bei Raimundo brennt schon Licht.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "Ich fragte Raimundo, ob er immer zur selben Zeit aufmacht. \u201EIch schaue gar nicht auf die Uhr, Miguel. Ich h\xF6re, wie Bento das Boot festmacht, und schalte das Licht ein.\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: Bento wartet aufs Licht. Raimundo wartet aufs Seil am Pfosten. Wer kommt dann zuerst?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## O que ficou no filme · Fotografia investigativa
+
+Repetir o teste de captura externa no Player Windows quando houver autorização para uma build. Registrar API, modo de tela, perda de foco, tempo de frame e uso de memória com a câmera aberta e guardada. Verificar Print Screen e a ferramenta de recorte separadamente. [Evidências do Editor](My%20project/QA/Negativos-testes.txt).
+
 ## A segunda via · Colares — 1977
 
 Partir da [revisão narrativa](My%20project/QA/Narrativa.md). Validar no percurso contínuo as dicas na saída do quarto e no retorno pelo ramal. Revisar a voz de cada personagem nos dez idiomas e experimentar autorização e sigilo com diferentes fontes. Conservar os perfis de teste anteriores.

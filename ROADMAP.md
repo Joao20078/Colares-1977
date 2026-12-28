@@ -1,5 +1,9 @@
 # Roadmap
 
+## O que ficou no filme · Fotografia investigativa
+
+Acompanhar uma pessoa jogando sem indicar as duas combinações opcionais do álbum. Verificar se a lupa, a pista do cais e a saída pelo documento ficam claras. Medir sessões prolongadas, discos lentos e o modo sem leitura assíncrona da GPU. Preservar o caráter opcional dos retratos.
+
 ## A segunda via · Colares — 1977
 
 Acompanhar um leitor novo sem atalhos de QA. Observar como ele interpreta a batida na canoa, a primeira entrevista, a bifurcação entre foto e carta e o prazo da matéria. Preservar o caminho sem fotografia. [Percursos no Editor](My%20project/QA/Narrativa.md).

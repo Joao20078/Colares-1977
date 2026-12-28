@@ -7,6 +7,197 @@ using UnityEngine.InputSystem.LowLevel;
 using K=UnityEngine.InputSystem.Key;
 namespace Colares.EditorTools {
  public static partial class DayCheck159 {
+  static IEnumerator StudyRoll(Menu16 menu){
+   var camera=Object.FindAnyObjectByType<PhotoArchive45>();
+   var motor=visitor.GetComponent<CharacterController>();
+   const System.Reflection.BindingFlags fields=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+   var sites=(Transform[])typeof(PhotoArchive45).GetField("sites",fields).GetValue(null);
+   var anchors=(Vector3[])typeof(PhotoArchive45).GetField("anchors",fields).GetValue(null);
+   long Used()=>UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+   IEnumerator Click(string label){
+    double now=Time.realtimeSinceStartupAsDouble;
+    int before=Campaign163.Photos().Count();
+    long heap=Used(),peak=heap;
+    InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
+    if(label=="controle1"&&!Arg("-antes35")){
+     var sound=Object.FindAnyObjectByType<AmbientSound130>();
+     var source=Read<AudioSource[]>(sound,"voices").FirstOrDefault(a=>a&&a.clip&&a.clip.name=="Obturador");
+     var bulb=Read<Light>(camera,"bulb");
+     Debug.Log($"NEG obturador tocando={source&&source.isPlaying} amostra={source?.timeSamples} flash={bulb&&bulb.enabled} luz={bulb?.intensity:F2}");
+    }
+    InputSystem.QueueStateEvent(mouse,new MouseState());yield return 1;
+    while(camera.Capturing&&Time.realtimeSinceStartupAsDouble-now<15){
+     peak=System.Math.Max(peak,Used());yield return 1;
+    }
+    Debug.Log($"NEG chapa={label} ms={(Time.realtimeSinceStartupAsDouble-now)*1000:F1} início={heap} pico={System.Math.Max(peak,Used())} arquivos={Campaign163.Photos().Count()}");
+    Assert(!camera.Capturing&&Campaign163.Photos().Count()==before+1,"Fim da gravação "+label);
+   }
+   yield return K.P;yield return 14;
+   Assert(PhotoArchive45.UsingCamera,"Abrir a câmera");
+   Frame("controle");yield return 6;
+   if(!Arg("-antes35")){
+    var inFrame=typeof(PhotoArchive45).GetMethod("InFrame",fields);
+    bool Fits(float x,float y,float z)=>(bool)inFrame.Invoke(null,new object[]{new Vector3(x,y,z),.417f});
+    Assert(Fits(.71f,.74f,8)&&!Fits(.85f,.5f,8)&&!Fits(.5f,.5f,-1),"Janela do negativo");
+    int prior=Campaign163.Photos().Count();
+    yield return K.PrintScreen;yield return 6;
+    Assert(PhotoArchive45.UsingCamera&&Campaign163.Photos().Count()==prior,"PrintScreen não dispara o obturador");
+    Debug.Log($"NEG GPU assíncrona={SystemInfo.supportsAsyncGPUReadback} dispositivo={SystemInfo.graphicsDeviceName} tecla externa isolada");
+   }
+   for(int n=0;n<5;n++){
+    var shot=Click("controle"+n);while(shot.MoveNext())yield return shot.Current;
+    yield return 18;
+   }
+   for(int i=0;i<4;i++){
+    Assert(sites[i],"Sítio "+i);
+    var point=sites[i].TransformPoint(anchors[i]);
+    bool found=false;
+    for(int a=0;a<60&&!found;a++){
+     Vector3 offset=Quaternion.Euler(0,30*a,0)*Vector3.forward;
+     Vector3 from=point+offset*(a<12?3.8f:a<24?2.6f:a<36?5.15f:a<48?1.65f:7.3f);
+     motor.enabled=false;
+     if(!Physics.Raycast(from+Vector3.up*1.2f,Vector3.down,out var ground,5f,~0,QueryTriggerInteraction.Ignore)||ground.normal.y<.72f)continue;
+     if(Physics.CheckCapsule(ground.point+Vector3.up*.32f,ground.point+Vector3.up*1.41f,.29f,~0,QueryTriggerInteraction.Ignore))continue;
+     Position(ground.point,point);motor.enabled=true;Physics.SyncTransforms();yield return 7;
+     if(!PhotoArchive45.UsingCamera){yield return K.P;yield return 8;}
+     found=Read<int>(camera,"subject")==i&&Read<object>(camera,"framing").ToString()=="Ready";
+    }
+    motor.enabled=true;
+    Debug.Log($"NEG tema={i} alvo={point} origem={eye.transform.position} pronto={found}");
+    if(!found&&Arg("-antes35"))continue;
+    Assert(found,"Enquadrar tema "+i);
+    Frame("tema-"+i);yield return 6;
+    var shot=Click("campo"+i);while(shot.MoveNext())yield return shot.Current;
+    yield return 16;
+    Assert(Campaign163.Photos().Count(f=>f.EndsWith("-field"+i+".png"))==1,"Negativo único "+i);
+   }
+   if(!Arg("-antes35")){
+    Assert(Campaign163.Photos().Count()==9,"Contagem do rolo");
+    var roll=Campaign163.Photos().ToArray();
+    foreach(var f in roll)Assert(System.IO.File.ReadAllBytes(f).SequenceEqual(System.IO.File.ReadAllBytes(f+".bak")),"Cópia íntegra");
+    // Damaged and missing primaries only in disposable, unregistered test copies.
+    var load=typeof(PhotoArchive45).GetMethod("Decode",fields);
+    string sample=System.IO.Path.Combine("QA/SessionSaves","controle-"+System.Guid.NewGuid().ToString("N")+".png");
+    byte[] png=System.IO.File.ReadAllBytes(roll[0]);
+    System.IO.File.WriteAllBytes(sample+".bak",png);
+    Texture2D Restore()=>(Texture2D)load.Invoke(null,new object[]{sample});
+    var repaired=Restore();
+    Assert(repaired&&System.IO.File.ReadAllBytes(sample).SequenceEqual(png),"Arquivo ausente restaurado");
+    Object.Destroy(repaired);
+    byte[] invalid=(byte[])png.Clone();invalid[png.Length/2]^=16;
+    System.IO.File.WriteAllBytes(sample,invalid);
+    repaired=Restore();
+    Assert(repaired&&System.IO.File.ReadAllBytes(sample).SequenceEqual(png),"CRC danificado restaurado");
+    Debug.Log($"NEG 9 cópias, 2 reparos, tamanho={repaired.width}x{repaired.height} PNG={png.Length}");
+    Object.Destroy(repaired);
+    System.IO.File.WriteAllBytes(sample,new byte[]{137,80,78});
+    System.IO.File.WriteAllBytes(sample+".bak",invalid);
+    Assert(!Restore(),"Recusar truncado e cópia corrompida");
+    System.IO.File.Delete(sample);System.IO.File.Delete(sample+".bak");
+   }
+   if(PhotoArchive45.UsingCamera)yield return K.P;
+   yield return 9;
+   yield return K.Tab;yield return K.LeftArrow;yield return K.LeftArrow;yield return K.LeftArrow;yield return 18;
+   Assert(camera.AlbumOpen&&Read<Texture2D>(camera,"preview"),"Abrir rolo");
+   Frame("caderno");yield return 6;
+   yield return K.E;yield return 16;Frame("lupa");yield return 6;
+   yield return K.P;yield return 12;Frame("par");yield return 6;
+   if(!Arg("-antes35")){
+    Assert(Read<bool>(camera,"comparing"),"Comparação");
+    yield return K.P;yield return 4;
+    foreach(int plate in new[]{3,2,1,0}){
+     if(plate!=3){yield return K.DownArrow;yield return 9;yield return K.E;}
+     yield return 32;
+     var f=Campaign163.Photos().Single(s=>s.EndsWith("-field"+plate+".png"));
+     int marker=Campaign163.GetInt("Colares.Detail35."+System.IO.Path.GetFileName(f));
+     Debug.Log($"NEG lupa={plate} marca={marker:X} índice={Read<int>(camera,"selected")}");
+     Assert((marker&(1<<24))!=0,"Conferir detalhe "+plate);
+     Frame("marca-"+plate);yield return 6;
+    }
+    yield return K.P;yield return 5;
+    for(int step=0;step<8&&Read<int>(camera,"partner")!=0;step++){yield return K.T;yield return 3;}
+    Assert(Read<int>(camera,"partner")==0&&Read<bool>(camera,"comparing"),"Segunda proa");
+    Frame("proas");yield return 6;
+    yield return K.P;yield return 5;
+    for(int lang=0;lang<Lex.Codes.Length;lang++){
+     Lex.Select(lang);yield return 4;
+     foreach(string id in new[]{"Photo.4","Photo.5","Neg.clue","Neg.free","Neg.bento","Neg.radio","Neg.clock","Neg.retry","Neg.original","Neg.0","Neg.1","Neg.2","Neg.3","Neg.study","Neg.pair"})
+      Assert(!string.IsNullOrWhiteSpace(Lex.T(id))&&Lex.T(id)!=id,"Localização "+Lex.Codes[lang]+" "+id);
+     if(lang==4||lang==8){Frame("idioma-"+lang);yield return 6;}
+    }
+    Lex.Select(0);yield return 4;
+    Debug.Log("NEG 15 textos consultados em 10 idiomas");
+    yield return K.DownArrow;yield return 12;Frame("avulsa");yield return 5;
+   }
+   yield return K.Escape;yield return 10;
+   if(!Arg("-antes35")){
+    for(int i=0;i<360&&Campaign163.Pending;i++)yield return 2;
+    Assert(!Campaign163.Pending&&Campaign163.Slot(0).photos.Length==9,"Álbum no checkpoint");
+    Campaign163.Scan();
+    typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+    menu.SendMessage("Load");yield return 24;
+    var saved=Campaign163.Photos().ToArray();
+    Assert(saved.Length==9&&saved.Count(f=>(Campaign163.GetInt("Colares.Detail35."+System.IO.Path.GetFileName(f))&(1<<24))!=0)==4,"Retomar marcas");
+    Debug.Log("NEG checkpoint 9 fotografias e 4 marcas restauradas");
+    var residents=Object.FindObjectsByType<VillageResident10>();
+    foreach(int index in new[]{0,1}){
+     var actor=residents.Single(r=>r.residentName==(index==0?"Seu Bento":"Raimundo"));
+     if(!PhotoArchive45.UsingCamera){yield return K.P;yield return 12;}
+     for(int a=0;a<36;a++){
+      var at=actor.transform.position;
+      var ray=Quaternion.Euler(0,30*a,0)*actor.transform.forward;
+      var from=at+ray*(a<12?1.95f:a<24?2.45f:3.6f);
+      motor.enabled=false;
+      if(!Physics.Raycast(from+Vector3.up*1.1f,Vector3.down,out var ground,4,~0,QueryTriggerInteraction.Ignore)||ground.normal.y<.72f)continue;
+      if(Physics.CheckCapsule(ground.point+Vector3.up*.32f,ground.point+Vector3.up*1.41f,.29f,~0,QueryTriggerInteraction.Ignore))continue;
+      Position(ground.point,at+Vector3.up*1.31f);motor.enabled=true;Physics.SyncTransforms();yield return 6;
+      if(Read<int>(camera,"subject")==index+4)break;
+     }
+     motor.enabled=true;
+     Debug.Log($"NEG retrato {actor.residentName} alvo={actor.transform.position} origem={eye.transform.position} tema={Read<int>(camera,"subject")}");
+     Assert(Read<int>(camera,"subject")==index+4,"Rosto visível");
+     yield return 16;
+     if(Read<int>(camera,"subject")!=index+4){
+      Position(visitor.transform.position,actor.transform.position+Vector3.up*1.35f);
+      motor.enabled=true;yield return 6;
+     }
+     Frame("retrato-"+index);yield return 4;
+     var portrait=Click("retrato"+index);while(portrait.MoveNext())yield return portrait.Current;
+     yield return 20;
+     Assert(Campaign163.Photos().Count(f=>f.EndsWith("-portrait"+index+".png"))==1,"Retrato único");
+     Assert(Read<int>(camera,"subject")!=index+4,"Sem indicação repetida");
+    }
+    yield return K.P;yield return 10;yield return K.Tab;
+    yield return K.LeftArrow;yield return K.LeftArrow;yield return K.LeftArrow;yield return 12;
+    Frame("relogio");yield return 6;
+    yield return K.P;yield return 12;
+    Assert(Read<bool>(camera,"comparing")&&Read<int>(camera,"partner")==1,"O relógio da vila");
+    Frame("relogio-par");yield return 6;yield return K.Escape;yield return 10;
+    var display=Object.FindAnyObjectByType<RetroDisplay36>();
+    display.SetFilter(2);
+    int help=PlayerPrefs.GetInt("Colares.PhotoHelp",1);
+    PlayerPrefs.SetInt("Colares.PhotoHelp",0);
+    var reduced=typeof(AmbientSound130).GetProperty("ReduceFlashes");
+    bool previous=AmbientSound130.ReduceFlashes;
+    try{
+     reduced.SetValue(null,true);
+     yield return K.P;yield return 18;
+     Frame("nativo");yield return 5;
+     var free=Click("nativo");while(free.MoveNext())yield return free.Current;
+     Assert(!PhotoArchive45.Guides&&(!Read<Light>(camera,"bulb")||!Read<Light>(camera,"bulb").enabled),"Sem flash nem guias");
+     var file=Campaign163.Photos().Last();
+     var texture=(Texture2D)typeof(PhotoArchive45).GetMethod("Decode",fields).Invoke(null,new object[]{file});
+     Assert(texture&&texture.width<=1152&&texture.height<=768,"Recorte nativo limitado");
+     Debug.Log($"NEG original sem filtros, auxílio e flash desligados {texture.width}x{texture.height}, total={Campaign163.Photos().Count()}");
+     Object.Destroy(texture);
+    }finally{
+     reduced.SetValue(null,previous);PlayerPrefs.SetInt("Colares.PhotoHelp",help);
+     display.SetFilter(PlayerPrefs.GetInt("Colares.Filter",0));
+    }
+    yield return K.P;yield return 9;
+   }
+   Debug.Log("NEG fim do ensaio");
+  }
   // Start an ordinary campaign. Only the approaches between regions are
   // shortened. Focus, input, exposure, the story and disk I/O run in Play Mode.
   static IEnumerator Flow21(Menu16 menu,System.Func<int,IEnumerator> reel){
@@ -87,6 +278,10 @@ namespace Colares.EditorTools {
      Assert(sky.Night&&Shader.GetGlobalFloat("_ColaresDay")==0&&Shader.GetGlobalVector("_ColaresNight").x==1,"Céu noturno após retomar "+c);
     }
     Note(c,"entrada");Frame("rumo-"+c);yield return 5;
+    if(c==1&&Arg("-negativo")){
+     var roll=StudyRoll(menu);while(roll.MoveNext())yield return roll.Current;
+     yield break;
+    }
     if(!other){
      for(int lang=0;lang<Lex.Codes.Length;lang++){
       Lex.Select(lang);yield return 2;

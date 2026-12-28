@@ -161,7 +161,7 @@ public sealed partial class StoryEvents1211 {
  // No input polling here. A sound belongs to a place, not to the reticle.
  void Seek(int count,Vector3 p){
   if(cinematic&&cinematic.ReviewReady)return;
-  if(count>=6&&!Found(3)&&p.x< -61&&p.x> -69&&Mathf.Abs(p.z+32)<2.85f&&lights&&
+  if(count>=6&&!Found(3)&&p.x< -59&&p.x> -70&&Mathf.Abs(p.z+32)<3.6f&&lights&&
      (Time.time>=nextPlate||PhotoArchive45.UsingCamera&&Time.time>=nextPlate-3)){
    BeginField(3,p);return;
   }
@@ -218,7 +218,7 @@ public sealed partial class StoryEvents1211 {
   // Give the player priority over a pending echo when tuning a radio.
   // A completed field action already supplies the beat for this location.
   if(!camera&&InteractionFocus120.Target() is RadioInteraction29 receiverInView&&receiverInView.CanTune)return false;
-  if(!camera||p.x< -61)Seek(count,p);
+  if(!camera||p.x< -59)Seek(count,p);
   if(task<0&&prompt==null&&!camera&&Time.time>=checkAt&&Time.time>=restAt&&Time.time>=Phenomena12.RestUntil)
    ConsiderBeat(count,p);
   return InField;
@@ -265,7 +265,7 @@ public sealed partial class StoryEvents1211 {
     break;
    }
    case 3:{
-    if(p.x> -60.3f||Mathf.Abs(p.z+32)>3.1f){StopField();break;}
+    if(p.x> -58.5f||Mathf.Abs(p.z+32)>3.95f){StopField();break;}
     float a=clock*.58f;
     signalAt=new(-80+1.6f*Mathf.Sin(a),2.85f+1.7f*Mathf.Cos(a),-27+4.4f*Mathf.Sin(a*.68f));
     if(!echo){echo=true;Chime(Cue.Undertow,new(-67,0,-31),.53f,.89f);}
@@ -276,7 +276,7 @@ public sealed partial class StoryEvents1211 {
     lights.Countercurrent(wake,intensity);
     if(clock>=3.6f&&clock-Time.deltaTime<3.6f)Chime(Cue.Costado,wake,.35f,.73f);
     var line=signalAt-lens.transform.position;
-    bool centred=Centered(signalAt,.225f);
+    bool centred=PhotoArchive45.InFrame(lens.WorldToViewportPoint(signalAt));
     bool visible=centred&&ClearPlate(line);
     shotReady=intensity>.47f&&visible;
     if(PhotoArchive45.Guides&&PhotoArchive45.UsingCamera)prompt=Lex.Key(shotReady?"Photo.ready":intensity<=.47f?"Dir.wait":

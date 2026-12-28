@@ -5508,6 +5508,66 @@ MonoBehaviour:
     m_Localized: An open hand in the hut. In my notebook, two knocks and a blank space.
     m_Metadata:
       m_Items: []
+  - m_Id: 1373
+    m_Localized: View changed. Reframe and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1374
+    m_Localized: Personal snapshot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1375
+    m_Localized: Investigation photograph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1376
+    m_Localized: "A mark in the emulsion. I\u2019ll check it under the loupe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1377
+    m_Localized: "An upside-down hull. If it\u2019s a reflection, where\u2019s the canoe?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1378
+    m_Localized: A shoulder behind the ribbon. I looked when the bamboo clacked. I saw no one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379
+    m_Localized: "A hand by the pan. Whose? Joana\u2019s stall was closed by then."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1380
+    m_Localized: A bow among the flowers. That nick in the rim reminds me of another photo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1381
+    m_Localized: The same nick in the bow. The boat missing from the reflection at the rack is here, at the chapel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1382
+    m_Localized: Portrait of Seu Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1383
+    m_Localized: Portrait of Raimundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1384
+    m_Localized: "Bento tells me how he knows he\u2019s on time. \u201CBefore I tie up, I look at the workshop. Raimundo\u2019s light is already on.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1385
+    m_Localized: "I asked Raimundo if he always opened at the same time. \u201CI don\u2019t check the clock, Miguel. I hear Bento tie up and switch the light on.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1386
+    m_Localized: Bento waits for the light. Raimundo waits for the rope on the post. So who gets there first?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1387
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
