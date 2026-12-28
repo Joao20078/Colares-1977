@@ -22,6 +22,14 @@ public sealed partial class StoryEvents1211 {
   if(size>0)field.Shade(at,time,size);
   else if(field.outline)field.outline.enabled=false;
  }
+ // Project the same mesh along the floorboards, not a second standing figure.
+ internal static void SillShadow(Vector3 at,Vector3 intoRoom,float sweep,float length){
+  Veil(at,0,length>0?1:0);
+  if(!field||InField||!field.outline||length<=0)return;
+  var t=field.outline.transform;
+  t.rotation=Quaternion.LookRotation(Vector3.up,Quaternion.AngleAxis(sweep,Vector3.up)*intoRoom);
+  t.localScale=new Vector3(1.26f,length,.026f);
+ }
  void Shade(Vector3 at,float time,float size){
   if(!outline){
    if(!PrepareFlock())return;
@@ -92,7 +100,7 @@ public sealed partial class StoryEvents1211 {
   int which=!dark&&count>=1&&Mathf.Abs(p.x)<6&&p.z>19&&p.z<85?0:
    dark&&count>=6&&Mathf.Abs(p.x)<10&&p.z>96&&p.z<168?1:
    count>=10&&p.x>72&&p.x<222&&Mathf.Abs(p.z)<14?2:-1;
-  if(which<0)return;
+  if(which<0||!AnomalyDirector.DistrictAllowed(which,lens))return;
   int seen=Campaign163.GetInt(Encounters);
   if((seen&(1<<which))!=0)return;
   forward=Vector3.ProjectOnPlane(lens.transform.forward,Vector3.up).normalized;
@@ -100,13 +108,14 @@ public sealed partial class StoryEvents1211 {
   if(which!=1&&!PrepareFlock())return;
   if(which==1)FindShutter(p);
   side=Vector3.Cross(Vector3.up,forward);
+  AnomalyDirector.DistrictBegan(which);
   encounter=which;startAt=p;clock=0;
   signalAt=p+forward*13-side*5+Vector3.up*2;
   // Save the district only after its distinctive beat, never on entry.
   Chime(which==0?Cue.Bark:which==1?Cue.Switch:Cue.Copa,signalAt,.49f,.83f);
  }
  void AmbientBeat(Vector3 p){
-  float prev=clock;clock+=Time.deltaTime;
+  float prev=clock;clock+=Time.deltaTime*(encounter==2&&AnomalyDirector.Surprises==1?.72f:1);
   float t=clock;
   float reveal=encounter==0?2.04f:encounter==1?3.19f:2.65f;
   if(prev<reveal&&t>=reveal&&GroundDistance(startAt,p)<=25)

@@ -1,5 +1,9 @@
 # Changelog
 
+## Dynamic Horror Director · Colares — 1977
+
+Entraram a presença no adro, o vulto que muda de distância na trilha, a sombra na soleira, a presença na água e a segunda luz na mata. O ritmo leva em conta o progresso, o lugar, o clima, o movimento e o que Miguel acabou de presenciar. Notas antigas mantêm os identificadores. O menu oferece intensidade original, reduzida e sem sustos súbitos nos dez idiomas. [Resultados no Editor](My%20project/QA/HorrorDirector.md).
+
 ## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
 
 - Chegada de canoa à noite, progressão de horário por capítulo, luz lunar sob nuvens, reflexos mais frios, fogos domésticos e neblina entre as árvores.

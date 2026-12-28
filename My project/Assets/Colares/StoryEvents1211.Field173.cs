@@ -199,7 +199,11 @@ public sealed partial class StoryEvents1211 {
    return false;
   }
   var p=player.transform.position;
-  if(encounter>=0){AmbientBeat(p);return true;}
+  if(encounter>=0){
+   if(camera||FoundationPlayer.Reaching||Controls159.Tap(Cmd.Camera)||
+      encounter==2&&AnomalyDirector.Surprises==0){StopField();return false;}
+   AmbientBeat(p);return true;
+  }
   // The print comes from a completed exposure. Miguel compares it with
   // the original once the clinic record gives him a date, in either order.
   if(!Found(4)&&Found(3)&&main.Has(5)&&main.Has(8)&&main.StoryChapter>=5){

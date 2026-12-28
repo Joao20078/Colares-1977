@@ -211,6 +211,7 @@ public sealed class AmbientSound130 : MonoBehaviour {
   if(s&&(s.clip==current.library[(int)first]||s.clip==current.library[(int)second]))s.Stop();
  }
  public static void Play(Cue cue,Bus bus,Vector3 position=default,float gain=.48f,bool spatial=false,float pitch=1){
+  if(bus==Bus.Fenomenos)gain*=AnomalyDirector.Accent;
   if(!current||!current.isActiveAndEnabled)return;
   bool crank=cue is Cue.Carretilha or Cue.Costura or Cue.Moinho or Cue.Ralador;
   // Keep the delayed reply in sync with the second reflection, even during heavy rain.

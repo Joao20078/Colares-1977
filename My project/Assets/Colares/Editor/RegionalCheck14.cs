@@ -13,7 +13,7 @@ namespace Colares.EditorTools {
   // playback, then leave the scheduler untouched in a separate editor session.
   static IEnumerator Regional14(Menu16 menu,bool again){
    Assert(ControlsSession&&Campaign163.Root.Contains("SlotTests"),"Perfil da ilha");
-   const int all=1023<<14;
+   const int all=32767<<14;
    anomalies=Object.FindAnyObjectByType<AnomalyDirector>();
    weather=Object.FindAnyObjectByType<AtmosphericWeather26>();
    var clock=typeof(AtmosphericWeather26).GetMethod("RestoreClock",Hidden);
@@ -33,11 +33,20 @@ namespace Colares.EditorTools {
     Assert((Page()&all)==all&&Campaign163.Photos().Count(p=>p.EndsWith("-signal48.png"))==1&&Campaign163.GetInt("Colares.Retrato14")>0,"Anotações depois de encerrar o Editor");
     var lamp=Read<Light>(anomalies,"spill");
     Assert(!lamp.enabled&&AnomalyDirector.Noise==0,"Sem resíduo do diretor");
+    if(Arg("-dynamic")){
+     int remaining=Campaign163.GetInt("Colares.Pulso.60");
+     float blocked=Read<float>(anomalies,"shockAfter")-Time.time;
+     Debug.Log($"DH reabertura máscara={Page():X} último={Campaign163.GetInt("Colares.UltimoSinal180")-1} intervalo60={remaining} sustos={blocked:F1}");
+     Assert(remaining>0&&blocked>0,"Cadência retomada por slot");
+     for(int n=46;n<=60;n++)
+      Assert(!(bool)Director.GetMethod("Available",Hidden).Invoke(anomalies,new object[]{n}),"Não retomar "+n);
+    }
     Time.captureDeltaTime=.15f;
     yield return K.Tab;yield return 7;
     var diary=Object.FindAnyObjectByType<Notebook107>();
     diary.SendMessage("Section",6);yield return 12;Frame("retorno-foto");yield return 4;
     yield return K.Escape;yield return 8;
+    if(Arg("-dynamic"))yield break;
     var destinations=new[]{3,4,7,1};
     PointNight(destinations[0]);yield return 8;
     int active=0,finished=0;
@@ -82,13 +91,21 @@ namespace Colares.EditorTools {
      var loc=stops14[station];
      stops[8]=("amostra",loc.point,loc.toward);
      PointNight(8);
-     clock.Invoke(weather,new object[]{station==0?.27f:.42f});
-     for(int i=0;i<960&&!AnomalyDirector.Active;i++)yield return 1;
+     clock.Invoke(weather,new object[]{station==0&&!Arg("-dynamic")?.27f:.42f});
+     var previousBand=AnomalyDirector.Intensity;
+     for(int i=0;i<1100&&!AnomalyDirector.Active;i++){
+      if(AnomalyDirector.Intensity!=previousBand){
+       previousBand=AnomalyDirector.Intensity;
+       Debug.Log(FormattableString.Invariant($"DH pulso local={station} tempo={Time.time-first:F2} nível={previousBand} tensão={AnomalyDirector.Pressure:F3}"));
+      }
+      yield return 1;
+     }
      if(!AnomalyDirector.Active){Debug.Log("RC14 trecho tranquilo "+station);continue;}
      int signal=AnomalyDirector.Current;
      float start=Time.time;
      Debug.Log(FormattableString.Invariant($"RC14 sorteio local={station} sinal={signal} início={start-first:F2} intervalo={start-ended:F2}"));
      Assert(start-ended>10,"Pausa entre aparições");
+     Debug.Log(FormattableString.Invariant($"DH livre local={station} tempo={start-first:F2} nível={AnomalyDirector.Intensity} tensão={AnomalyDirector.Pressure:F3} sinal={signal}"));
      offers++;
      if(signal>=46){
       int bit=1<<(signal-46);
@@ -119,7 +136,7 @@ namespace Colares.EditorTools {
    var street=GameObject.Find("RC18 World Expansion").transform;
    var radios=Object.FindObjectsByType<RadioBroadcast29>();
    var opening=street.Find("Residencia norte 2");
-   var cards=new[]{6,5,4,2,5,3,3,4,3,3};
+   var cards=new[]{6,5,4,2,5,3,3,4,3,3,5,5,4,5,6};
    void Pose(Vector3 p,Vector3 look){
     stops[8]=("visita",p,look);PointNight(8);
    }
@@ -146,14 +163,29 @@ namespace Colares.EditorTools {
    Debug.Log("RC14 interrupção antes do sino sem anotação");
    anomalies.ResetSession(false);yield return 15;
    int successes=0;HouseDoor91 moved=null;Quaternion opened=default;
-   foreach(int n in new[]{46,47,48,49,50,51,52,53,54,55}){
-    clock.Invoke(weather,new object[]{n==49?.25f:.5f});
-    if(n==46)Pose(new(0,1.65f,164),new(0,1.84f,176.5f));
+   foreach(int n in new[]{46,47,48,49,50,51,52,53,54,55,56,57,58,59,60}){
+    clock.Invoke(weather,new object[]{n==49&&!Arg("-dynamic")?.25f:.5f});
+    if(n is 46 or 56)Pose(new(0,1.65f,164),new(0,1.84f,176.5f));
     if(n==47)Pose(new(32,1.7f,0),new(48,1.6f,0));
     if(n==48)Pose(new(-64,2.1f,-32),new(-86,1.35f,-32));
     if(n==49)Pose(new(-60.7f,2.04f,-31.36f),new(-66,.51f,-32));
     if(n==50)Pose(opening.TransformPoint(1.65f,1.65f,-12.1f),opening.TransformPoint(1.65f,1.75f,-4));
-    if(n==53)Pose(house.TransformPoint(.14f,2.35f,.87f),house.TransformPoint(.04f,2.11f,-2.46f));
+    if(n==57)Pose(new(44,1.73f,.21f),new(52,1.59f,0));
+    if(n==58){
+     var door=house.GetComponentInChildren<HouseDoor91>();
+     typeof(HouseDoor91).GetMethod("RestoreDoor",Hidden).Invoke(door,new object[]{0});
+    }
+    if(n==59)Pose(new(-58.4f,2.04f,-32),new(-66,1.67f,-32));
+    if(n==60){
+     var beacon=Read<Light>(anomalies,"clearingLight");
+     Assert(beacon,"Luz da clareira na cena");
+     var start=new Vector3(243,2.1f,37.42f);
+     Assert(Physics.Raycast(start,Vector3.down,out var floor,3,~0,QueryTriggerInteraction.Ignore),"Piso da clareira");
+     var at=floor.point+Vector3.up*1.65f;
+     Pose(at,beacon.transform.position-Vector3.up*.75f);
+     Debug.Log($"DH clareira piso={floor.point} base={floor.collider.name} luz={beacon.transform.position}");
+    }
+    if(n is 53 or 58)Pose(house.TransformPoint(.14f,2.35f,.87f),house.TransformPoint(.04f,2.11f,-2.46f));
     if(n==55){
      var empty=homes.Find("Casa 6");
      Pose(empty.TransformPoint(1.64f,1.72f,-10.4f),empty.TransformPoint(2.1f,2.25f,-3));
@@ -187,6 +219,13 @@ namespace Colares.EditorTools {
     }
     yield return 18;
     Director.GetField("eye",Hidden).SetValue(anomalies,eye);
+    // Isolate eligibility and staging from pacing. The independent pulse
+    // pass above leaves pressure, timers and the scheduler untouched.
+    Director.GetMethod("SetPressure",Hidden).Invoke(anomalies,new object[]{1f});
+    Director.GetField("motifAfter",Hidden).SetValue(anomalies,0f);
+    // The cabin light is not sudden. Let the last pier cooldown elapse
+    // naturally through this final visit, checkpoint and Editor restart.
+    if(n!=60)Director.GetField("shockAfter",Hidden).SetValue(anomalies,0f);
     int selected=0;
     var entry=AnomalyDirector.Catalog[n];
     var sample=UnityEngine.Random.state;
@@ -205,7 +244,7 @@ namespace Colares.EditorTools {
     StartAt(n);
     float quiet=0,noise=0,peak=0,output=0,airLevel=0,tap=0,minWick=1,maxLeaf=0;
     var leaf=n==55?homes.Find("Casa 6").Cast<Transform>().First(t=>t.name=="Veneziana de cedro"&&t.localPosition.x>0):house.Find("Veneziana de cedro");var rest=leaf?leaf.localRotation:Quaternion.identity;
-    bool shot=false,second=false,stored=false;
+    bool shot=false,second=false,stored=false;float maxBeacon=0;
     for(int i=0;i<410&&AnomalyDirector.Current==n;i++){
      float u=Read<float>(anomalies,"elapsed")/entry.seconds;
      if(i%2==0){
@@ -225,7 +264,11 @@ namespace Colares.EditorTools {
       }
       quiet=Mathf.Max(quiet,AnomalyDirector.Hush);noise=Mathf.Max(noise,AnomalyDirector.Noise);
      }
-     if(!shot&&u>(n==51?.61f:n==47?.395f:n is 53 or 54?.442f:.49f)){shot=true;Frame("sinal-"+n);}
+     if(n==60){
+      var beacon=Read<Light>(anomalies,"clearingLight");
+      if(beacon&&beacon.enabled)maxBeacon=Mathf.Max(maxBeacon,beacon.intensity);
+     }
+     if(!shot&&u>(n==51?.61f:n==47?.395f:n is 53 or 54?.442f:n==58?.532f:n==60?.634f:.49f)){shot=true;Frame("sinal-"+n);}
      if(!second&&u>(n==50?.61f:.72f)){second=true;Frame("depois-"+n);}
      if(n==48&&!stored&&u>.51f){
       stored=true;
@@ -247,6 +290,19 @@ namespace Colares.EditorTools {
      }
      Debug.Log($"RC14 portas deslocadas={changed} inclinação={Mathf.DeltaAngle(0,frame.localEulerAngles.x):F1}");
     }
+    if(n==58){
+     var leaf58=house.GetComponentInChildren<HouseDoor91>();
+     int i=Array.IndexOf(doors,leaf58);
+     float rotation=Quaternion.Angle(old[i],leaf58.transform.localRotation);
+     Debug.Log($"DH porta do corredor Δ={rotation:F2}");
+     if(rotation>12){moved=leaf58;opened=leaf58.transform.localRotation;}
+     Assert(rotation>12,"Abertura no corredor");
+    }
+    if(n==60){
+     var beacon=Read<Light>(anomalies,"clearingLight");
+     Debug.Log($"DH luz da clareira pico={maxBeacon:F2} ligada={beacon&&beacon.enabled}");
+     Assert(maxBeacon>.1f&&!beacon.enabled,"Luz ancorada desligada após efeito");
+    }
     bool recorded=AnomalyDirector.Recorded(n,0,Page());
     if(recorded){
      Assert(Pick(n,16,dark)!=n,"Não repetir "+n);
@@ -263,10 +319,14 @@ namespace Colares.EditorTools {
    for(int i=0;i<360&&Campaign163.Pending;i++)yield return 1;
    int photos=Campaign163.Photos().Count(p=>p.EndsWith("-signal48.png"));
    Debug.Log($"RC14 controles completos={successes} página={Page():X} fotos={photos} pendente={Campaign163.Pending}");
-   Assert(successes==cards.Length&&photos==1&&!Campaign163.Pending&&(Page()&all)==all,"Dez sinais regionais");
+   Assert(successes==cards.Length&&photos==1&&!Campaign163.Pending&&(Page()&all)==all,"Quinze sinais regionais");
    Campaign163.Scan();
    typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);menu.SendMessage("Load");yield return 25;
    Assert(!Campaign163.Recovered(0)&&(Page()&all)==all,"Ler página");
+   if(Arg("-dynamic")){
+    Debug.Log($"DH reserva após a clareira={Campaign163.GetInt("Colares.Pulso.shock")}s");
+    Assert(Campaign163.GetInt("Colares.Pulso.shock")>0,"A clareira mantém a pausa do trapiche");
+   }
    Debug.Log($"RC14 disco página={Page():X} foto={Campaign163.Photos().Count()} ângulo={Mathf.DeltaAngle(0,frame.localEulerAngles.x):F1}");
    Assert(Mathf.Abs(Mathf.DeltaAngle(-26,frame.localEulerAngles.x))<.5f,"Inclinação persistente");
    if(moved){

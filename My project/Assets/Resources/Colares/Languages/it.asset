@@ -5368,6 +5368,42 @@ MonoBehaviour:
     m_Localized: Hanno bussato alla casa chiusa. Alla finestra una luce e qualcuno che guardava la strada.
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: "Intensit\xE0 degli spaventi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: Niente spaventi improvvisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: Ridotta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: Originale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: "Si \xE8 spenta una lampada, poi l\u2019altra. L\u2019ombra veniva dalla cappella. I passi da dietro di me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: "Una sagoma fra due alberi. Poi a pochi passi da me. Non l\u2019ho vista muoversi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: "La porta si \xE8 aperta dall\u2019interno. Poi un\u2019ombra ha attraversato la stanza. Ero solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: "In fondo al pontile sembrava che qualcuno uscisse dall\u2019acqua. Ho sentito il tuffo alle mie spalle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: "La luce sulle cime si \xE8 spenta. Se n\u2019\xE8 accesa un\u2019altra pi\xF9 in basso. La radio della capanna ha fatto uno scatto."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

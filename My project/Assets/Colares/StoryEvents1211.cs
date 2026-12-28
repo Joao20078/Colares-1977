@@ -185,7 +185,7 @@ public sealed partial class StoryEvents1211:MonoBehaviour {
   if(Answer(count)||Time.time<Phenomena12.RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active)return;
   // A delayed answer belongs to its own place, even on an abbreviated
   // route. Never let a queued dock sound occupy the chapel or the north path.
-  if(cinematic&&cinematic.ReviewReady||FieldReading||FoundationPlayer.Reaching)return;
+  if(!AnomalyDirector.AmbientAllowed(InteractionFocus120.View()))return;
   var point=player.transform.position;
   for(int i=0;i<thresholds.Length;i++){
    if(count<thresholds[i]||(mask&(1<<i))!=0)continue;

@@ -5366,6 +5366,42 @@ MonoBehaviour:
     m_Localized: "Es klopfte am verschlossenen Haus. Im Fenster war Licht. Jemand beobachtete die Stra\xDFe."
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: "Schreckintensit\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: Keine Schreckmomente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: Reduziert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: Eine Lampe erlosch, dann die andere. Der Schatten kam von der Kapelle. Die Schritte von hinten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: "Eine Gestalt zwischen zwei B\xE4umen. Dann nur noch wenige Schritte entfernt. Ich sah sie nie gehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: "Die T\xFCr ging von innen auf. Erst dann glitt ein Schatten durchs Zimmer. Ich war allein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: Am Stegende schien jemand aus dem Wasser zu steigen. Das Platschen kam von hinten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: "Das Licht in den Wipfeln erlosch. Weiter unten ging ein anderes an. Das Radio in der H\xFCtte knackte."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

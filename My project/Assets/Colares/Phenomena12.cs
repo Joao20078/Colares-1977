@@ -68,14 +68,14 @@ public sealed class Phenomena12 : MonoBehaviour {
  if(progress<thresholds[stage]||Time.time<RestUntil||CinematicAtmosphere133.Visible||AnomalyDirector.Active||(!Menu16.FreeExploration&&(progress>=16||investigation.LeavingRoom)))return;
  if(weather&&weather.Daylight>.65f)return;
  if(delay<0)delay=Random.Range(Mathf.Lerp(12,5,progress/16f),Mathf.Lerp(24,12,progress/16f));
- if((cinematic&&cinematic.Playing)||Cinematic15.ClosedFrame==Time.frameCount||StoryEvents1211.Active||StoryEvents1211.InField||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!cam)return;
+ if((cinematic&&cinematic.Playing)||Cinematic15.ClosedFrame==Time.frameCount||StoryEvents1211.Active||StoryEvents1211.InField||InteractionFocus120.Blocked()||VillageDialogue10.Speaking||OptionalArchive68.IsOpen)return;var cam=InteractionFocus120.View();if(!AnomalyDirector.SkyAllowed(cam,false))return;
  delay-=Time.deltaTime;if(delay>0)return;
  BeginSignal(cam);
  }
- if((cinematic&&cinematic.Playing)||VillageDialogue10.Speaking||Locations1213.IsOpen||Inventory1202.IsOpen||Notebook107.IsOpen||OptionalArchive68.IsOpen){Restore();running=false;delay=8;return;}
+ if(!AnomalyDirector.SkyAllowed(InteractionFocus120.View(),true)){Restore();running=false;delay=8;AnomalyDirector.SkyEnded();return;}
  elapsed+=Time.deltaTime;float f=Mathf.Clamp01(elapsed/durations[stage]);float envelope=Mathf.Sin(f*Mathf.PI);
  float travel=stage==1||stage==3?8:18;
- float drift=Mathf.PerlinNoise(seed,elapsed*.24f)*2-1;float lift=Mathf.PerlinNoise(seed+17,elapsed*.38f)*2-1;float pulse=.78f+.22f*Mathf.PerlinNoise(seed+42,elapsed*.8f);SignalStrength=envelope*pulse;Interference=SignalStrength;Color hue=stage==0?new Color(.72f,.94f,1f):stage==2?new Color(.85f,1f,.76f):stage==4?new Color(.85f,.94f,1f):new Color(.42f,1f,.58f);
+ float drift=Mathf.PerlinNoise(seed,elapsed*.24f)*2-1;float lift=Mathf.PerlinNoise(seed+17,elapsed*.38f)*2-1;float pulse=.78f+.22f*Mathf.PerlinNoise(seed+42,elapsed*.8f);SignalStrength=envelope*pulse*AnomalyDirector.Accent;Interference=SignalStrength;Color hue=stage==0?new Color(.72f,.94f,1f):stage==2?new Color(.85f,1f,.76f):stage==4?new Color(.85f,.94f,1f):new Color(.42f,1f,.58f);
  apparition.position=origin+new Vector3(Mathf.Sin(f*Mathf.PI)*travel+drift*3*envelope,Mathf.Sin(f*Mathf.PI*2)*2+lift*1.8f*envelope,f*(stage==4?-18:12));
  if(stage==1)apparition.position=origin+new Vector3(drift*5,Mathf.Sin(f*6.28f)*1.5f,f*9);if(stage==2)apparition.position=origin+new Vector3(Mathf.Sin(f*3.14f)*14,-5*envelope,f*12);if(stage==4)apparition.position=origin+new Vector3(drift*2,4*envelope,-18*f);Shader.SetGlobalVector("_ColaresGlimmer",new Vector4(apparition.position.x,apparition.position.y,apparition.position.z,SignalStrength*(AmbientSound130.ReduceFlashes?.4f:1)));if(reflection){reflection.transform.position=new Vector3(apparition.position.x,.1f,apparition.position.z);reflection.color=hue;reflection.intensity=(stage==0||stage==2)?SignalStrength*3:0;}
  apparition.localScale=baseScale*(.45f+envelope*.8f)*Mathf.Lerp(.85f,1.15f,pulse);
@@ -85,7 +85,7 @@ public sealed class Phenomena12 : MonoBehaviour {
  if(f>=1){
   seen|=1<<stage;
   Campaign163.SetInt(SeenKey,seen);PlayerPrefs.Save();
-  Restore();stage++;running=false;delay=-1;Rest(24);
+  Restore();stage++;running=false;delay=-1;Rest(24);AnomalyDirector.SkyEnded();
  }
  }
  void OnGUI(){if(!running||Time.timeScale<=0||Time.time>thoughtUntil||VillageDialogue10.Speaking)return;var style=new GUIStyle(Lex.Style(GUI.skin.label)){alignment=TextAnchor.MiddleCenter,wordWrap=true,fontSize=Mathf.Clamp(Screen.height/42,14,24)};style.normal.textColor=new Color(.9f,.87f,.76f);Lex.Label(new Rect(20,Screen.height*.76f,Screen.width-40,60),thoughts[stage],style);}

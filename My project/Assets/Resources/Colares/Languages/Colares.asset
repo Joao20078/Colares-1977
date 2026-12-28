@@ -5363,6 +5363,42 @@ MonoBehaviour:
     m_Key: AnomalyDirector.55
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Key: Menu.surprise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Key: Menu.surprise0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Key: Menu.surprise1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Key: Menu.surprise2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Key: AnomalyDirector.56
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Key: AnomalyDirector.57
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Key: AnomalyDirector.58
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Key: AnomalyDirector.59
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Key: AnomalyDirector.60
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

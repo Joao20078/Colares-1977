@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Dynamic Horror Director · Colares — 1977
+
+A distribuição dos encontros em percursos humanos completos e o conforto de pessoas fotossensíveis ainda precisam de avaliação. A medição anterior abaixo da meta de 60 FPS continua em aberto. As amostras de Play Mode com tempo acelerado não medem desempenho. [Cobertura, falhas de ensaio e limites](My%20project/QA/HorrorDirector.md).
+
 ## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
 
 O Editor a 1080p ficou abaixo de 60 FPS nas três vistas medidas. As amostras da chuva tiveram os maiores picos. A camada de vozes ambientais distantes não foi integrada. A frequência percebida dos sustos em uma partida humana, a circulação completa dos moradores e a revisão linguística nativa continuam pendentes. [Método e limitações](My%20project/QA/ClosedBeta.md).

@@ -5366,6 +5366,42 @@ MonoBehaviour:
     m_Localized: "On a frapp\xE9 \xE0 la porte de la maison ferm\xE9e. \xC0 la fen\xEAtre, une lumi\xE8re et quelqu\u2019un qui regardait la rue."
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: "Intensit\xE9 des frayeurs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: Sans sursaut soudain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: "R\xE9duite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: "D\u2019origine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: "Une lampe s\u2019est \xE9teinte, puis l\u2019autre. L\u2019ombre venait de la chapelle. Les pas, de derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: "Une silhouette entre deux arbres. Puis \xE0 quelques pas de moi. Je ne l\u2019ai pas vue bouger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: "La porte s\u2019est ouverte de l\u2019int\xE9rieur. Une ombre a ensuite travers\xE9 la pi\xE8ce. J\u2019\xE9tais seul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: "Au bout du ponton, on aurait dit que quelqu\u2019un sortait de l\u2019eau. Le plongeon, je l\u2019ai entendu derri\xE8re moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: "La lumi\xE8re s\u2019est \xE9teinte dans les cimes. Une autre s\u2019est allum\xE9e plus bas. Un d\xE9clic dans la radio de la cabane."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -69,6 +69,13 @@ namespace Colares.EditorTools {
      Lex.Select(0);yield return 3;
      Debug.Log($"RC21 objetivo {c} presente em {Lex.Codes.Length} idiomas");
     }
+    if(c==2&&monitorHorror){
+     yield return K.Tab;yield return 10;
+     Assert(Notebook107.IsOpen&&!AnomalyDirector.Active,"Prioridade do caderno");
+     Frame("caderno");yield return 4;
+     yield return K.Escape;yield return 7;
+     Assert(!Notebook107.IsOpen,"Retomar a investigação");
+    }
     var read=Paper(leads[c-1]);while(read.MoveNext())yield return read.Current;
     yield return 23;Note(c,"leitura");Frame("pista-"+c);yield return 4;
     if(c==1){

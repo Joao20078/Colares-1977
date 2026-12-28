@@ -5368,6 +5368,42 @@ MonoBehaviour:
     m_Localized: "Bateram na porta da casa fechada. Na janela havia uma luz e algu\xE9m olhando pra rua."
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: Intensidade dos sustos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: "Sem sustos s\xFAbitos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: Reduzida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: "Apagou um lampi\xE3o, depois o outro. A sombra veio da capela. Os passos, de tr\xE1s de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: "O vulto estava entre duas \xE1rvores. Depois, a poucos passos. N\xE3o vi quando saiu de l\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: A porta abriu por dentro. A sombra cruzou a sala depois. Eu estava sozinho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: "Na ponta do trapiche, parecia que algu\xE9m subia da \xE1gua. S\xF3 ouvi o mergulho atr\xE1s de mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: "A luz apagou no alto da mata. Outra acendeu mais baixa. Do r\xE1dio da cabana veio um estalo."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

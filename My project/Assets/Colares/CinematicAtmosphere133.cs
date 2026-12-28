@@ -3,13 +3,13 @@ namespace Colares {
 [DisallowMultipleComponent]
 public sealed class CinematicAtmosphere133 : MonoBehaviour {
  public static bool Visible {get;private set;}
- Light glow; MeshRenderer orb; Material orbMaterial; Investigation11 investigation; StoryExpansion19 expansion; Transform player; Phenomena12 phenomena; float nextEvent,started; int stage; bool active; Vector3 anchor;
+ Light glow; MeshRenderer orb; Material orbMaterial; Investigation11 investigation; Transform player; Phenomena12 phenomena; float nextEvent,started; int stage; bool active; Vector3 anchor;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
  static void Boot(){if(FindFirstObjectByType<FoundationPlayer>()&&!FindFirstObjectByType<CinematicAtmosphere133>())new GameObject("RC133 Cinematic Atmosphere").AddComponent<CinematicAtmosphere133>();}
  void Start(){
  var village=GameObject.Find("Village homes");
  if(village)foreach(Transform house in village.transform)if(house.Find("Window glass"))homes.Add(house);
- var p=FindFirstObjectByType<FoundationPlayer>();if(p)player=p.transform;phenomena=FindFirstObjectByType<Phenomena12>();var g=new GameObject("Distant atmospheric glow");g.transform.SetParent(transform);glow=g.AddComponent<Light>();glow.type=LightType.Point;glow.color=new Color(.48f,.68f,.75f);glow.range=19;glow.shadows=LightShadows.None;glow.intensity=0;investigation=FindFirstObjectByType<Investigation11>();expansion=FindFirstObjectByType<StoryExpansion19>();var shader=Resources.Load<Shader>("ColaresHalo");if(shader){var o=GameObject.CreatePrimitive(PrimitiveType.Quad);o.name="Distant fictional light";o.transform.SetParent(g.transform,false);o.transform.localScale=Vector3.one*.42f;o.GetComponent<Collider>().enabled=false;Destroy(o.GetComponent<Collider>());orb=o.GetComponent<MeshRenderer>();orbMaterial=new Material(shader);orbMaterial.SetColor("_BaseColor",new Color(.55f,.8f,.85f));orb.sharedMaterial=orbMaterial;orb.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;orb.enabled=false;}nextEvent=Time.time+55;}
+ var p=FindFirstObjectByType<FoundationPlayer>();if(p)player=p.transform;phenomena=FindFirstObjectByType<Phenomena12>();var g=new GameObject("Distant atmospheric glow");g.transform.SetParent(transform);glow=g.AddComponent<Light>();glow.type=LightType.Point;glow.color=new Color(.48f,.68f,.75f);glow.range=19;glow.shadows=LightShadows.None;glow.intensity=0;investigation=FindFirstObjectByType<Investigation11>();var shader=Resources.Load<Shader>("ColaresHalo");if(shader){var o=GameObject.CreatePrimitive(PrimitiveType.Quad);o.name="Distant fictional light";o.transform.SetParent(g.transform,false);o.transform.localScale=Vector3.one*.42f;o.GetComponent<Collider>().enabled=false;Destroy(o.GetComponent<Collider>());orb=o.GetComponent<MeshRenderer>();orbMaterial=new Material(shader);orbMaterial.SetColor("_BaseColor",new Color(.55f,.8f,.85f));orb.sharedMaterial=orbMaterial;orb.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;orb.enabled=false;}nextEvent=Time.time+55;}
  public static float Strength {get;private set;}
  public static Vector3 Position {get;private set;}
  Vector3 across;
@@ -35,17 +35,18 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
  readonly System.Collections.Generic.List<Transform> homes=new();
  internal void ResetForLoad(){
   EndReel();RiverPass(1);
-  if(glow)Finish();
+  if(glow)Finish(false);
   window=false;nextEvent=Time.time+55;nextWindow=Time.time+6;
  }
- void Finish(){
+ void Finish(bool reserve=true){
+  if(active&&reserve)AnomalyDirector.SkyEnded();
   Strength=0;active=false;Visible=false;glow.intensity=0;if(orb)orb.enabled=false;
   nextEvent=Time.time+Random.Range(78,125);nextWindow=Time.time+(window?125:35);
  }
  void Animate(float t){
    float u=Mathf.Clamp01(t/(window?8:stage==0?10:15));
    float envelope=Mathf.Sin(u*Mathf.PI);
-   Strength=Mathf.Max(0,envelope)*(window?1:.74f);
+   Strength=Mathf.Max(0,envelope)*(window?1:.74f)*AnomalyDirector.Accent;
    Position=anchor+across*(Mathf.SmoothStep(-1,1,u))+Vector3.up*(window?.19f:1.05f)*Mathf.Sin(u*6.28f);
    glow.transform.position=Position;
    glow.intensity=Strength*(AmbientSound130.ReduceFlashes?.75f:window?4:3.2f);
@@ -124,8 +125,8 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
  }
  void Update(){
   if(crossing||inReel)return;
-  if(!player||!glow||Time.timeScale==0)return;
-  if(!InteractionFocus120.View()||InteractionFocus120.Blocked(active)||AnomalyDirector.Active||(phenomena&&phenomena.SignalActive)||StoryEvents1211.Active||StoryEvents1211.InField||VillageDialogue10.Speaking){
+  if(!player||!glow||Time.timeScale==0||!active&&Time.time<nextWindow)return;
+  if((phenomena&&phenomena.SignalActive)||!AnomalyDirector.SkyAllowed(InteractionFocus120.View(),active,true)){
    if(active)Finish();
    return;
   }
@@ -133,9 +134,8 @@ public sealed class CinematicAtmosphere133 : MonoBehaviour {
    Animate(Time.time-started);
    return;
   }
-  if(Time.time<Phenomena12.RestUntil||Time.time<nextWindow)return;
   nextWindow=Time.time+.65f;
-  int progress=(investigation?investigation.collected:0)+(expansion?expansion.progress:0);
+  int progress=investigation?investigation.Pace:0;
   bool eligible=Menu16.FreeExploration||progress>=3&&progress<16&&(!investigation||!investigation.LeavingRoom);
   if(!eligible)return;
   window=(Menu16.FreeExploration||(Campaign163.GetInt(Phenomena12.SeenKey,0)&32)==0)&&WindowView(InteractionFocus120.View());

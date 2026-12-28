@@ -48,7 +48,8 @@ namespace Colares.EditorTools {
    if(Arg("-desk15"))path="QA/Screenshots/Desk15/"+(Arg("-reload168")?"Retorno/":Arg("-variety13")?"Campo/":"Acervo/");
    if(Arg("-lang15"))path="QA/Screenshots/Desk15/Idiomas/";
    if(Arg("-regional14"))path="QA/Screenshots/Regional14/";
-   if(Arg("-closed"))path="QA/Screenshots/ClosedBeta/"+(Arg("-baselineCB")?"Antes":Arg("-viewsCB")?"Depois":Arg("-ghostCB")?"Sinais":Arg("-reload168")?"Volta":Arg("-alternativa21")?"Desvio":"Historia")+"/";
+   if(Arg("-dynamic"))path="QA/Screenshots/HorrorDirector/"+(Arg("-pulse14")?"Pulso":Arg("-regional14")?(Arg("-reload168")?"Reinicio":"Sinais"):Arg("-comfortDH")?"Opcoes":Arg("-alternativa21")?"Desvio":Arg("-reload168")?"Volta":"Historia")+"/";
+   else if(Arg("-closed"))path="QA/Screenshots/ClosedBeta/"+(Arg("-baselineCB")?"Antes":Arg("-viewsCB")?"Depois":Arg("-ghostCB")?"Sinais":Arg("-reload168")?"Volta":Arg("-alternativa21")?"Desvio":"Historia")+"/";
    else if(Arg("-flow21"))path="QA/Screenshots/RC21/"+(Arg("-fala21")?"Conversa":Arg("-door179")?"Cais":Arg("-ui176")?"Interface":Arg("-atlas18")?"Idiomas":Arg("-anterior21")?"Anterior":Arg("-backup168")?"Reserva":Arg("-reload168")?"Volta":Arg("-alternativa21")?"Alternativa":"Rota")+"/";
    else if(Arg("-rc2"))path="QA/Screenshots/RC2/"+(Arg("-door179")?"Acesso":Arg("-ui176")?"Opcoes":Arg("-atlas18")?"Idiomas":Arg("-backup168")?"Reserva":Arg("-reload168")?"Retorno":Arg("-regional14")?"Sinais":Arg("-vila16")?"Vila":Arg("-variety13")?"Campo":"Historia")+"/";
    else if(Arg("-finish18"))path="QA/Screenshots/RC18/"+(Arg("-door179")?(Arg("-prior18")?"Antes":"Depois"):Arg("-ui176")?"Opcoes":Arg("-backup168")?"Reserva":Arg("-legacy18")?"Anterior":Arg("-reload168")?"Retorno":Arg("-atlas18")?"Legendas":"Campanha")+"/";
@@ -75,12 +76,13 @@ namespace Colares.EditorTools {
   static int wait,release,fails;
   static Mouse mouse;
   static void RunKeys(){
+   if(monitorHorror)WatchHorror();
    if(wait>0){
     if(--release==0)KeyPress();
     wait--;return;
    }
    route??=Arg("-tide")?TideWalk():Walkthrough();
-   if(!route.MoveNext()){End(fails>0?1:0);return;}
+   if(!route.MoveNext()){if(monitorHorror)ReportHorror();End(fails>0?1:0);return;}
    if(route.Current is K key){
     KeyPress(key);release=2;wait=4;
    }else wait=(int)route.Current;

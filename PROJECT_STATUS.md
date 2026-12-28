@@ -1,5 +1,9 @@
 # Estado
 
+## Dynamic Horror Director · Colares — 1977
+
+O diretor de terror agora coordena o ritmo de encontros, luzes e ruídos durante a noite. Há cinco faixas de tensão, cinco novos acontecimentos regionais, recuperação por slot e uma opção de intensidade independente da redução de clarões. O conteúdo entra pelo componente já presente na cena. Sem build. [Relatório e escopo dos testes](My%20project/QA/HorrorDirector.md) · [Galeria](My%20project/QA/HorrorDirector.html).
+
 ## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
 
 A campanha agora atravessa uma única noite em Colares, das 20h10 às 04h15. A travessia do barqueiro motiva a espera de Miguel. Abertura, objetivos, diálogos, clima, moradores, sons e epílogo acompanham o capítulo salvo. O ciclo solar continua disponível em exploração livre.

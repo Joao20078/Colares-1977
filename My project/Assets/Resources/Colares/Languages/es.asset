@@ -5366,6 +5366,42 @@ MonoBehaviour:
     m_Localized: "Llamaron a la puerta de la casa cerrada. Hab\xEDa luz en la ventana y alguien miraba la calle."
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: Intensidad de los sustos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: Sin sustos bruscos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: Reducida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: "Se apag\xF3 un farol, luego el otro. La sombra ven\xEDa de la capilla. Los pasos, de detr\xE1s de m\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: "Hab\xEDa una figura entre dos \xE1rboles. Luego, a pocos pasos. No la vi moverse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: "La puerta se abri\xF3 desde dentro. Despu\xE9s una sombra cruz\xF3 la sala. Estaba solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: "Al final del muelle parec\xEDa que alguien sal\xEDa del agua. El chapoteo se oy\xF3 detr\xE1s de m\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: "La luz de las copas se apag\xF3. Se encendi\xF3 otra m\xE1s abajo. Cruji\xF3 la radio de la caba\xF1a."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

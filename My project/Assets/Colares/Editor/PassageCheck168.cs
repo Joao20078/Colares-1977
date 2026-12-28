@@ -162,6 +162,7 @@ namespace Colares.EditorTools {
   }
   static IEnumerator Report168(Menu16 menu){
    Assert(ControlsSession,"Perfil isolado");
+   monitorHorror=Arg("-watchDH");
    bool baseline=Arg("-prior168"),detour=Arg("-detour168");
    int[] order={7,0,1,6,2,4,9,5,8,15,10,11,12,3,13,14};
    int headline=detour?0:1;
@@ -191,6 +192,7 @@ namespace Colares.EditorTools {
    if(Arg("-vila16"))marker=Path.Combine(folder,"vila16.txt");
    if(Arg("-flow21"))marker=Path.Combine(folder,Arg("-fala21")?"fala21.txt":Arg("-atlas18")?"idiomas21.txt":Arg("-anterior21")?"anterior21.txt":Arg("-alternativa21")?"outra21.txt":"rota21.txt");
    if(Arg("-closed"))marker=Path.Combine(folder,Arg("-baselineCB")?"antesCB.txt":Arg("-viewsCB")?"depoisCB.txt":Arg("-ghostCB")?"sinaisCB.txt":Arg("-alternativa21")?"desvioCB.txt":"historiaCB.txt");
+   if(Arg("-dynamic"))marker=Path.Combine(folder,Arg("-pulse14")?"pulsoDH.txt":Arg("-regional14")?"sinaisDH.txt":Arg("-comfortDH")?"confortoDH.txt":Arg("-alternativa21")?"desvioDH.txt":"historiaDH.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -399,6 +401,10 @@ namespace Colares.EditorTools {
    }
    if(!baseline&&!Arg("-first178")&&!Arg("-survey168")&&!Arg("-walk168"))File.WriteAllText(marker,id);
    Frame("menu");yield return 4;
+   if(Arg("-comfortDH")){
+    var options=HorrorMenu(menu);while(options.MoveNext())yield return options.Current;
+    yield break;
+   }
    yield return K.Enter;yield return K.Enter;
    for(int i=0;i<110&&!film.Playing;i++)yield return 1;
    Assert(film.Playing&&film.ActiveSequence==0,"Prólogo");

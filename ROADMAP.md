@@ -1,5 +1,9 @@
 # Roadmap
 
+## Dynamic Horror Director · Colares — 1977
+
+O Dynamic Horror Director compartilha a cadência com as luzes de céu e janela, o ambiente e os encontros distritais. Próxima verificação em partida humana contínua, com atenção à compreensão das pistas e ao conforto. [Validação atual](My%20project/QA/HorrorDirector.md).
+
 ## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
 
 Campanha noturna e ensaios automatizados concluídos nesta etapa. Antes do teste externo, medir a vila em sessões prolongadas, acompanhar partidas sem roteiro e revisar legibilidade, mixagem e tradução no contexto. [Evidências](My%20project/QA/ClosedBeta.md).

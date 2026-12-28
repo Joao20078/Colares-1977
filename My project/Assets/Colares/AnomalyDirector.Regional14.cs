@@ -56,7 +56,8 @@ namespace Colares {
   // Story time is the chapter cursor. Finding a later document early never
   // moves the pier into the morning or the chapel into Miguel's first visit.
   static bool InChapter(int n,int c)=>n switch{
-   46=>c==6,47=>c>=5,48=>c>=4,49=>c==2,50=>c>=5,51=>c>=3,52=>c==3,53=>c>=4,54=>c>=3,55=>c>=3,_=>false
+   46=>c==6,47=>c>=5,48=>c>=4,49=>c==2,50=>c>=5,51=>c>=3,52=>c==3,53=>c>=4,54=>c>=3,55=>c>=3,
+   56=>c>=5,57=>c>=5,58=>c>=4,59=>c>=5,60=>c>=6,_=>false
   };
   Vector3 Window(Transform home)=>home.TransformPoint(1.66f,1.71f,-4.16f);
   Transform FacingWindow(Vector3 p){
@@ -116,9 +117,9 @@ namespace Colares {
    return null;
   }
   HouseDoor91 threshold;
-  HouseDoor91 EmptyPassage(Vector3 p){
+  HouseDoor91 EmptyPassage(Vector3 p,bool needsClosed=false){
    foreach(var door in doors){
-    if(!door||!door.isActiveAndEnabled)continue;
+    if(!door||!door.isActiveAndEnabled||needsClosed&&door.SavedState!=0)continue;
     var sill=door.Threshold;
     float depth=Vector3.Dot(p-sill,door.IntoRoom);
     if(depth<2.16f||depth>6f||(p-sill).sqrMagnitude>43)continue;
@@ -129,10 +130,30 @@ namespace Colares {
    }
    return null;
   }
+  // Keep the face clear of the fishermen on the deck. Choose water outside
+  // either railing, checking both physics and the resident's projected body.
+  bool PierGap(out Vector3 water){
+   for(int i=0;i<4;i++){
+    float offset=(i<2?2.5f:3.7f)*(i%2==0?1:-1);
+    water=new Vector3(-67.2f,-.07f,-32+offset);
+    var head=water+Vector3.up*1.55f;
+    if(!InSight(head))continue;
+    Vector3 mark=eye.WorldToViewportPoint(head);
+    bool hidden=false;
+    foreach(var person in VillageResident10.ActiveResidents){
+     if(!person)continue;
+     var other=eye.WorldToViewportPoint(person.transform.position+Vector3.up*1.3f);
+     if(other.z<=0||other.z>mark.z)continue;
+     if(Mathf.Abs(mark.x-other.x)*other.z<.36f){hidden=true;break;}
+    }
+    if(!hidden)return true;
+   }
+   water=default;return false;
+  }
   bool RegionalSite(int n,float dark){
    if(!eye||!weather||dark<(n==49?.38f:.78f))return false;
    if(!Menu16.FreeExploration&&!InChapter(n,evidence.StoryChapter))return false;
-   if((n is 51 or 52 or 53)!=weather.indoors)return false;
+   if((n is 51 or 52 or 53 or 58)!=weather.indoors)return false;
    var p=eye.transform.position;var look=eye.transform.forward;
    return n switch{
     46=>Mathf.Abs(p.x)<7&&p.z>148&&p.z<169&&look.z>.62f&&InSight(new(0,1.65f,176)),
@@ -145,27 +166,41 @@ namespace Colares {
     51=>returning&&SeePrint(p),
     52=>NearestDial(p),
     53=>EmptyPassage(p),55=>ClosedFront(p),
+    56=>Mathf.Abs(p.x)<5.5f&&p.z>151&&p.z<167&&look.z>.77f&&InSight(new(0,1.64f,175)),
+    57=>p.x>30&&p.x<136&&Mathf.Abs(p.z)<2.1f&&Mathf.Abs(look.x)>.86f&&
+        InSight(p+Vector3.right*(Mathf.Sign(look.x)*9)),
+    58=>EmptyPassage(p,true),
+    59=>p.x< -51&&p.x> -61.7f&&Mathf.Abs(p.z+32)<1.42f&&look.x<-.82f&&PierGap(out _),
+    60=>clearingLight&&(p-new Vector3(238,1,35)).sqrMagnitude<14*14&&InSight(clearingLight.transform.position),
     54=>(p.x>25&&p.x<155&&Mathf.Abs(p.z)<3.1f&&Mathf.Abs(look.x)>.79f)||
         (p.z>192&&p.z<212&&Mathf.Abs(p.x)<4.5f&&look.z>.81f),
     _=>false
    };
   }
   int Address(Area area,int progress,float dark){
-   for(int n=Catalog.Length-1;n>=Regional;n--){
+   int candidate=-1,matches=0;
+   for(int n=Regional;n<Catalog.Length;n++){
     var e=Catalog[n];
-    if(e.place==area&&progress>=e.threshold&&!Known(n)&&Time.time-last[n]>=180&&RegionalSite(n,dark))return n;
+    if(e.place!=area||progress<e.threshold||!CanOffer(n)||!RegionalSite(n,dark))continue;
+    if(Random.Range(0,++matches)==0)candidate=n;
    }
-   return -1;
+   return candidate;
   }
   bool StayHere(Camera cam){
    if(cam!=eye||!cam)return false;
-   float range=id switch{51 or 52 or 53=>5,49=>11,50=>14,_=>26};
+   float range=id switch{51 or 52 or 53 or 58=>5,49 or 60=>11,50=>14,59=>9,_=>26};
    if((cam.transform.position-from).sqrMagnitude>range*range)return false;
    return id switch{
+    58=>threshold&&threshold.isActiveAndEnabled&&(doorMoved||threshold.SavedState==0),
+    59=>cam.transform.position.x> -64&&Mathf.Abs(cam.transform.position.z+32)<2.25f,
+    60=>clearingLight,
     50=>opening,55=>opening&&threshold&&threshold.SavedState==0,51=>portrait,52=>dial&&dial.Powered,53=>threshold&&threshold.isActiveAndEnabled,_=>true
    };
   }
+  bool doorMoved;
+  Vector3 shadowFoot;
   void PreparePlace(){
+   doorMoved=false;
    handedness=Random.value<.5f?-1:1;
    witnessed=turned=false;
    undertone=0;
@@ -173,6 +208,28 @@ namespace Colares {
    timing=new Vector3(Random.Range(.09f,.16f),Random.Range(.39f,.46f),Random.Range(.69f,.78f))*duration;
    center=from;
    switch(id){
+    case 56:
+     center=new Vector3(0,.33f,175.8f);timing=new(2.7f,7.27f,11.38f);break;
+    case 57:
+     center=new Vector3(from.x+9.4f*Mathf.Sign(forward.x),from.y-1.59f,0);
+     if(Physics.Raycast(center+Vector3.up*1.6f,Vector3.down,out var floor,4,~0,QueryTriggerInteraction.Ignore))
+      center.y=floor.point.y;
+     timing=new(1.42f,6.14f,8.88f);break;
+    case 58:
+     threshold=EmptyPassage(from,true);
+     if(threshold){
+      center=threshold.Threshold+threshold.IntoRoom*.87f;
+      shadowFoot=center-threshold.IntoRoom*.46f;
+      if(Physics.Raycast(shadowFoot+Vector3.up*.68f,Vector3.down,out var boards,1.62f,~0,QueryTriggerInteraction.Ignore))
+       shadowFoot.y=boards.point.y+.019f;
+     }
+     timing=new(1.12f,3.41f,6.92f);break;
+    case 59:
+     if(!PierGap(out center)){EndEncounter(true);return;}
+     timing=new(1.3f,5.34f,8.4f);break;
+    case 60:
+     if(clearingLight)center=clearingLight.transform.position;
+     timing=new(1.82f,6.8f,11.9f);break;
     case 46:center=new(0,.33f,176.6f);break;
     case 55:
      opening=ClosedFront(from);
@@ -205,7 +262,8 @@ namespace Colares {
   void ReleasePlace(){
    if(id==51&&portrait&&!turned)portrait.localRotation=frameAtRest;
    threshold=null;
-   if(id is 46 or 47 or 48 or 50 or 53 or 54 or 55)StoryEvents1211.Veil(default,0,0);
+   if(id==60&&clearingLight){clearingLight.intensity=0;clearingLight.enabled=false;}
+   if(id is 46 or 47 or 48 or 50 or 53 or 54 or 55 or 56 or 57 or 58 or 59)StoryEvents1211.Veil(default,0,0);
    opening=null;dial=null;witnessed=false;undertone=0;
   }
   void ScorePlace(float old){
@@ -214,6 +272,30 @@ namespace Colares {
     var p=focus;
     var cue=Catalog[id].sound;
     switch(id){
+     case 56:
+      p=i==2?from-forward*2.6f:center+Vector3.right*handedness*(i==0?-3:3);
+      cue=i==0?Cue.Wick:i==1?Cue.Bell:Cue.AnsweringSteps;break;
+     case 57:
+      p=i==2?eye.transform.position-forward*4:center+right*handedness*(i==0?-3:2);
+      cue=i==0?Cue.Palha:i==1?Cue.Leaves:Cue.Grass;break;
+     case 58:
+      if(!threshold)continue;
+      p=threshold.Threshold+Vector3.up*1.05f;
+      cue=i==0?Cue.Knuckle:i==1?Cue.Creak:Cue.Shutters;
+      if(i==1){
+       // Check the whole arc at the actual instant of movement. Respect a
+       // resident, a carried object or a player crossing the door.
+       if(!InSight(center+Vector3.up*1.25f)||(eye.transform.position-p).sqrMagnitude<5||
+         !threshold.Drift()){EndEncounter(true);return;}
+       doorMoved=witnessed=observed=true;SaveSighting();
+      }
+      break;
+     case 59:
+      p=i==2?from-forward*2+Vector3.down:Vector3.Lerp(from,center,i==0?.32f:.86f)-Vector3.up*.43f;
+      cue=i==0?Cue.Drip:i==1?Cue.Costado:Cue.Splash;break;
+     case 60:
+      p=i==1?from-forward*4:center+right*(i==0?-3:3);
+      cue=i==1?Cue.Wire:Cue.Copa;break;
      case 46:
       p=i==1?from-forward*3:center+Vector3.up*3;
       if(i==2)cue=Cue.Wick;
@@ -269,7 +351,7 @@ namespace Colares {
   void DrawPlace(float u,Color cold,Color amber){
    float release=1-Phase(u,.74f,.97f);
    float tide=Phase(u,.08f,.36f)*release;
-   float soften=AmbientSound130.ReduceFlashes?.34f:1;
+   float soften=Accent*(AmbientSound130.ReduceFlashes?.34f:1);
    hush=Phase(u,.06f,.19f)*release*.85f;
    undertone=tide*.36f;noise=0;
    var side=right*handedness;var up=Vector3.up;
@@ -277,6 +359,82 @@ namespace Colares {
    float power=0;
    Color light=cold;
    switch(id){
+    case 56:{ // Two pools of amber go out in succession. A shadow comes down the aisle.
+     float approaching=Phase(u,.24f,.68f);
+     var feet=Vector3.Lerp(center,from+forward*4.6f,approaching);feet.y=.33f;
+     bool show=u>.295f&&u<.651f&&(feet-eye.transform.position).sqrMagnitude>12;
+     StoryEvents1211.Veil(feet,elapsed*.29f,show?1.08f:0);
+     point=feet+up*1.58f+forward*1.7f;
+     float pool=Phase(u,.17f,.36f)*(1-Phase(u,.61f,.8f));
+     light=Color.Lerp(amber,cold,Phase(u,.54f,.8f));
+     Flare(0,point,2.83f,pool*.57f,light);
+     float left=1-Phase(u,.15f,.245f),other=1-Phase(u,.36f,.46f);
+     Flare(1,center+up*1.5f+side*2.1f,.39f,left*tide,amber);
+     Flare(2,center+up*1.5f-side*2.1f,.39f,other*tide,amber);
+     power=pool*4.5f;hush=Phase(u,.08f,.17f)*release;
+     Shader.SetGlobalVector("_ColaresShadow",new Vector4(feet.x,0,feet.z,pool*soften));
+     if(show&&u>.45f&&InSight(feet+up*1.35f))witnessed=true;
+     break;
+    }
+    case 57:{ // The watcher skips the intervening stretch of trail.
+     bool near=u>.46f;
+     float dissolve=Phase(u,.31f,.39f);
+     var feet=center+side*(near?-.87f:1.57f)-forward*(near?3.3f:0);
+     bool show=(u>.156f&&u<.334f||near&&u<.562f)&&(eye.transform.position-feet).sqrMagnitude>11;
+     StoryEvents1211.Veil(feet,elapsed*.19f,show?1.09f:0);
+     float edge=near?Phase(u,.441f,.492f)*(1-Phase(u,.56f,.72f)):(1-dissolve)*tide;
+     point=feet+up*1.33f+forward*1.28f;
+     Flare(0,point,3.1f,edge*.57f,cold);
+     Shader.SetGlobalVector("_ColaresShadow",new Vector4(feet.x,0,feet.z,edge*soften));
+     power=4.72f*edge;hush=Phase(u,.11f,.25f)*release;
+     if(show&&near&&InSight(feet+up*1.35f))witnessed=true;
+     break;
+    }
+    case 58:{ // The door opens for nobody. Its shadow crosses the room late.
+     if(!threshold)break;
+     var inward=threshold.IntoRoom;
+     float cross=Phase(u,.476f,.652f);
+     float spread=Phase(u,.411f,.497f)*(1-Phase(u,.608f,.692f));
+     float length=Mathf.Min(1.72f,Vector3.Dot(eye.transform.position-shadowFoot,inward)*.48f);
+     StoryEvents1211.SillShadow(shadowFoot,inward,(.5f-cross)*handedness*67,doorMoved?spread*length:0);
+     point=center+up*1.49f+inward*.3f;
+     float wash=Phase(u,.315f,.45f)*(1-Phase(u,.621f,.84f));
+     light=Color.Lerp(amber,cold,Phase(u,.57f,.69f));
+     Flare(0,center-inward*1.2f+up*.54f,.95f,wash*.34f,light);
+     power=wash*4.25f;hush=Phase(u,.15f,.39f)*release;
+     break;
+    }
+    case 59:{ // The wake reaches the dock before a dripping outline rises from below.
+     float rise=Phase(u,.342f,.435f)*(1-Phase(u,.527f,.638f));
+     float wave=Phase(u,.12f,.47f);
+     var feet=center-up*(1.79f*(1-rise));
+     bool show=rise>.02f;
+     StoryEvents1211.Veil(feet,elapsed*.67f,show?1.08f:0);
+     point=center-Vector3.right*1.74f+up*1.35f;
+     var ring=new Vector3(-73+4.1f*wave,-.17f,center.z);
+     Shader.SetGlobalVector(Wake,new Vector4(ring.x,ring.z,6*wave+1,tide*soften));
+     light=new Color(.43f,.82f,.74f);
+     Flare(0,point,3.51f,tide*.64f,light);
+     Column(ring,3.6f,1.24f,1.1f,tide*.45f*Accent);
+     power=tide*4.93f;hush=Phase(u,.064f,.26f)*release;
+     if(rise>.83f&&InSight(feet+up*1.55f))witnessed=true;
+     break;
+    }
+    case 60:{ // The lost cabin beacon and its reflection never shine together.
+     float drift=Phase(u,.32f,.59f);
+     float first=Phase(u,.08f,.25f)*(1-Phase(u,.36f,.45f));
+     if(clearingLight){
+      clearingLight.enabled=first>.01f;
+      clearingLight.intensity=first*2.5f*soften;
+     }
+     point=center-up*1.6f+side*(drift*3.8f);
+     float echo=Phase(u,.463f,.6f)*release;
+     Flare(0,center,.83f,first*.75f,cold);
+     Flare(1,point,1.65f,echo*.83f,amber);
+     light=amber;power=echo*4;hush=Phase(u,.21f,.43f)*release;
+     if(echo>.52f&&InSight(point))witnessed=true;
+     break;
+    }
     case 46:{ // The bell sounds behind the listener. Something is taking its place in the porch.
      float pass=Phase(u,.24f,.67f);
      var feet=center+Vector3.right*handedness*(1.82f-3.64f*pass);
@@ -428,7 +586,7 @@ namespace Colares {
    // A checkpoint during the release tail already contains this encounter.
    if(witnessed&&!Known(id)){observed=true;SaveSighting();}
    focus=point;
-   spill.transform.position=point;spill.color=light;spill.range=id is 51 or 52 or 53?3.5f:8;
+   spill.transform.position=point;spill.color=light;spill.range=id is 51 or 52 or 53 or 58?3.5f:8;
    spill.intensity=power*soften;spill.enabled=spill.intensity>.01f;
   }
  }

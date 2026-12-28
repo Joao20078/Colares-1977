@@ -61,14 +61,14 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
   int heard=actor.RecentSignal;
   if(heard<0&&actor.Remembered>=46)heard=actor.Remembered;
   return (heard,id) switch{
-   (46,3)=>Lex.Key("Afraid.bell"),
-   (48 or 49,0)=>Lex.Key("Afraid.rope"),
-   (48 or 49,_)=>Lex.Key("Afraid.oar"),
+   (46 or 56,3)=>Lex.Key("Afraid.bell"),
+   (48 or 49 or 59,0)=>Lex.Key("Afraid.rope"),
+   (48 or 49 or 59,_)=>Lex.Key("Afraid.oar"),
    (50 or 51 or 53 or 55,1)=>Lex.Key("Afraid.coffee"),
    (50 or 51 or 53 or 55,2)=>Lex.Key("Afraid.unseen"),
-   (50 or 51 or 53 or 55,_)=>Lex.Key("Afraid.key"),
+   (50 or 51 or 53 or 55 or 58,_)=>Lex.Key("Afraid.key"),
    (52,_)=>Lex.Key("Afraid.dial"),
-   (47 or 54,_)=>Lex.Key("Afraid.leaf"),
+   (47 or 54 or 57 or 60,_)=>Lex.Key("Afraid.leaf"),
    (40,_)=>Lex.Key("Vigia.knock"),
    (41,_)=>Lex.Key("Vigia.foot"),
    (42,_)=>Lex.Key("Vigia.wall"),

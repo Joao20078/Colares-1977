@@ -1,0 +1,290 @@
+COLARES — 1977   |   DYNAMIC HORROR DIRECTOR
+Extratos literais dos registros. Ensaios automatizados em Play Mode. Perfil de QA isolado.
+
+Director-turno.log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 distância de detalhe por residência: 109 grupos, 5515 peças
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+CB chegada noturna, mãos livres
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=1 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-61.37, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-63.29, 0.39, -32.00)
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=2 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Raimundo, Antonio]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=3 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,097 sol=0 moradores=8 recolhidos=[Raimundo, Antonio]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+CB prioridade da fotografia sem marcar o sinal opcional
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor. →  Ver cena
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=4 registros=15
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Raimundo, Antonio]
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=5 registros=31
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Raimundo, Antonio]
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=O zelador desenhou o que viu. Procure o caderno na mesa lateral da capela ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=6 registros=63
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Raimundo, Antonio]
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=7 registros=127
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Raimundo, Antonio, Dona Celina]
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=O que se ouve da cabana? Cruze a ponte do igarapé a leste e leia o relato na mesa.
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00779
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=9 registros=127
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+CB epílogo de madrugada, sol=0
+DH amostras filme=3676 fala=246 leitura=21 coleta=18 câmera=51 pós-fala=299 conflitos=0
+RC159 saída 0
+
+Director-locais.log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 distância de detalhe por residência: 109 grupos, 5515 peças
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC14 referências interiores=RC17 Interactions (Colares.Interaction17) norte=Residencia norte 2 (UnityEngine.Transform) rádios=13 casa=Casa 1 (UnityEngine.Transform)
+RC14 condições de capítulo 120/120
+RC14 primeira visita=1 dentro=True quadro=Porta-retrato de cedro (UnityEngine.Transform) endereço=(11.35, 2.44, -65.05)
+RC14 interrupção antes do sino sem anotação
+RC14 local=46 candidatos=38/96 escuro=1,00 interior=False ponto=(0.00, 1.74, 164.00) casa=-1 retorno=False
+RC14 sinal=46 duração=15.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.092125 saída=0.088796 retrato=0
+CB sinal 46 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=47 candidatos=3/96 escuro=1,00 interior=False ponto=(32.00, 1.83, 0.00) casa=-1 retorno=False
+RC14 sinal=47 duração=17.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.027641 saída=0.041200 retrato=0
+CB sinal 47 ar=0.02467 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=48 candidatos=96/96 escuro=1,00 interior=False ponto=(-64.00, 2.04, -32.00) casa=-1 retorno=False
+RC14 visor=48 ativo=True
+RC14 sinal=48 duração=18.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.029301 saída=0.089843 retrato=0
+CB sinal 48 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=49 candidatos=5/96 escuro=1,00 interior=False ponto=(-60.70, 2.04, -31.36) casa=-1 retorno=False
+RC14 sinal=49 duração=13.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.056899 saída=0.107272 retrato=0
+CB sinal 49 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=50 candidatos=96/96 escuro=1,00 interior=False ponto=(-5.90, 1.70, 145.65) casa=-1 retorno=False
+RC14 sinal=50 duração=16.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.052842 saída=0.076027 retrato=0
+CB sinal 50 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 visita quadro=(14.12, 2.35, -61.88) piso=(13.00, 0.77, -65.00) olho=(13.92, 2.49, -64.05) visível=True
+RC14 local=51 candidatos=96/96 escuro=1,00 interior=True ponto=(13.92, 2.49, -64.05) casa=1 retorno=True
+RC14 portas deslocadas=1 inclinação=-26,0
+RC14 sinal=51 duração=14.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.086642 saída=0.066828 retrato=2
+CB sinal 51 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=52 candidatos=96/96 escuro=1,00 interior=True ponto=(13.14, 2.49, -65.46) casa=1 retorno=True
+RC14 sinal=52 duração=12.0 anotado=True silêncio=0.85 interferência=0.54 efeito=0.076212 saída=0.185466 retrato=2
+CB sinal 52 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=53 candidatos=96/96 escuro=1,00 interior=True ponto=(13.87, 2.48, -65.14) casa=1 retorno=True
+RC14 sinal=53 duração=9.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.071767 saída=0.305728 retrato=2
+CB sinal 53 ar=0.02467 batida=0.07177 pavio=0.00 janela=150.9
+RC14 local=54 candidatos=41/96 escuro=1,00 interior=False ponto=(41.01, 2.03, -0.12) casa=-1 retorno=False
+RC14 sinal=54 duração=10.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.033583 saída=0.070194 retrato=2
+CB sinal 54 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=55 candidatos=96/96 escuro=1,00 interior=False ponto=(-2.60, 1.80, -9.36) casa=-1 retorno=False
+RC14 sinal=55 duração=11.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.061976 saída=0.057303 retrato=2
+CB sinal 55 ar=0.00000 batida=0.02429 pavio=1.00 janela=119.2
+RC14 local=56 candidatos=96/96 escuro=1,00 interior=False ponto=(0.00, 1.74, 164.00) casa=-1 retorno=False
+RC14 sinal=56 duração=16.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.058554 saída=0.048490 retrato=2
+CB sinal 56 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=57 candidatos=96/96 escuro=1,00 interior=False ponto=(44.00, 1.86, 0.21) casa=-1 retorno=False
+RC14 sinal=57 duração=13.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.051429 saída=0.038184 retrato=2
+CB sinal 57 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=58 candidatos=96/96 escuro=1,00 interior=True ponto=(13.87, 2.48, -65.14) casa=1 retorno=True
+DH porta do corredor Δ=90,00
+RC14 sinal=58 duração=11.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.027276 saída=0.233160 retrato=2
+CB sinal 58 ar=0.00000 batida=0.01219 pavio=1.00 janela=0.0
+RC14 local=59 candidatos=96/96 escuro=1,00 interior=False ponto=(-58.40, 2.04, -32.00) casa=-1 retorno=False
+RC14 sinal=59 duração=14.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.055599 saída=0.073749 retrato=2
+CB sinal 59 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+DH clareira piso=(243.00, -0.05, 37.42) base=Eastern sculpted terrain luz=(247.00, 3.00, 44.00)
+RC14 local=60 candidatos=96/96 escuro=1,00 interior=False ponto=(243.00, 1.68, 37.42) casa=-1 retorno=False
+DH luz da clareira pico=2,50 ligada=False
+RC14 sinal=60 duração=15.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.075133 saída=0.053389 retrato=2
+CB sinal 60 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 controles completos=15 página=1FFFC000 fotos=1 pendente=False
+DH reserva após a clareira=102s
+RC14 disco página=1FFFC000 foto=1 ângulo=-26,0
+RC14 porta preservada pelo checkpoint
+RC159 saída 0
+
+Director-reabrir.log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 distância de detalhe por residência: 109 grupos, 5515 peças
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC14 reabertura página=1FFFC000 retrato=2 foto=1
+DH reabertura máscara=1FFFC000 último=60 intervalo60=225 sustos=101,1
+RC159 captura retorno-foto 1920x1080
+RC159 saída 0
+
+Director-pulso.log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 distância de detalhe por residência: 109 grupos, 5515 peças
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+DH pulso local=0 tempo=10.50 nível=Unease tensão=0.173
+DH pulso local=0 tempo=18.60 nível=Suspense tensão=0.372
+DH pulso local=0 tempo=27.90 nível=Danger tensão=0.600
+DH pulso local=0 tempo=42.60 nível=Calm tensão=0.097
+DH pulso local=0 tempo=68.70 nível=Unease tensão=0.173
+RC14 sorteio local=0 sinal=49 início=70.80 intervalo=70.80
+DH livre local=0 tempo=70.80 nível=Unease tensão=0.221 sinal=49
+RC159 captura livre-0 1920x1080
+RC14 fim local=0 duração=12.90 página=20000
+DH pulso local=1 tempo=106.50 nível=Unease tensão=0.173
+DH pulso local=1 tempo=114.60 nível=Suspense tensão=0.372
+DH pulso local=1 tempo=123.90 nível=Danger tensão=0.600
+DH pulso local=1 tempo=139.20 nível=Calm tensão=0.085
+DH pulso local=1 tempo=165.30 nível=Unease tensão=0.177
+DH pulso local=1 tempo=173.40 nível=Suspense tensão=0.376
+DH pulso local=1 tempo=180.60 nível=Unease tensão=0.323
+DH pulso local=1 tempo=183.00 nível=Calm tensão=0.119
+DH pulso local=1 tempo=195.00 nível=Unease tensão=0.173
+DH pulso local=1 tempo=203.10 nível=Suspense tensão=0.372
+DH pulso local=1 tempo=225.60 nível=Unease tensão=0.329
+DH pulso local=1 tempo=228.00 nível=Calm tensão=0.125
+DH pulso local=1 tempo=240.60 nível=Unease tensão=0.173
+DH pulso local=1 tempo=250.80 nível=Calm tensão=0.097
+DH pulso local=1 tempo=276.90 nível=Unease tensão=0.173
+DH pulso local=1 tempo=285.00 nível=Suspense tensão=0.372
+RC14 sorteio local=1 sinal=54 início=293.40 intervalo=209.70
+DH livre local=1 tempo=293.40 nível=Suspense tensão=0.574 sinal=54
+RC159 captura livre-1 1920x1080
+RC14 fim local=1 duração=9.90 página=420000
+DH pulso local=2 tempo=332.40 nível=Unease tensão=0.173
+DH pulso local=2 tempo=340.50 nível=Suspense tensão=0.372
+DH pulso local=2 tempo=345.30 nível=Unease tensão=0.342
+DH pulso local=2 tempo=347.70 nível=Calm tensão=0.138
+DH pulso local=2 tempo=360.30 nível=Unease tensão=0.177
+DH pulso local=2 tempo=371.10 nível=Calm tensão=0.097
+DH pulso local=2 tempo=397.20 nível=Unease tensão=0.173
+DH pulso local=2 tempo=405.30 nível=Suspense tensão=0.372
+DH pulso local=2 tempo=465.60 nível=Calm tensão=0.085
+DH pulso local=2 tempo=491.70 nível=Unease tensão=0.177
+DH pulso local=2 tempo=499.80 nível=Suspense tensão=0.376
+DH pulso local=2 tempo=507.30 nível=Unease tensão=0.330
+DH pulso local=2 tempo=509.70 nível=Calm tensão=0.126
+DH pulso local=2 tempo=521.40 nível=Unease tensão=0.173
+DH pulso local=2 tempo=529.50 nível=Suspense tensão=0.372
+RC14 sorteio local=2 sinal=46 início=531.00 intervalo=227.70
+DH livre local=2 tempo=531.00 nível=Suspense tensão=0.409 sinal=46
+RC159 captura livre-2 1920x1080
+RC14 fim local=2 duração=15.30 página=424000
+DH pulso local=3 tempo=573.90 nível=Unease tensão=0.177
+DH pulso local=3 tempo=582.00 nível=Suspense tensão=0.376
+DH pulso local=3 tempo=598.80 nível=Calm tensão=0.097
+DH pulso local=3 tempo=624.90 nível=Unease tensão=0.173
+DH pulso local=3 tempo=633.00 nível=Suspense tensão=0.372
+DH pulso local=3 tempo=639.90 nível=Unease tensão=0.322
+DH pulso local=3 tempo=642.00 nível=Calm tensão=0.143
+DH pulso local=3 tempo=654.90 nível=Unease tensão=0.177
+DH pulso local=3 tempo=663.00 nível=Suspense tensão=0.376
+DH pulso local=3 tempo=693.60 nível=Calm tensão=0.085
+DH pulso local=3 tempo=719.70 nível=Unease tensão=0.177
+DH pulso local=3 tempo=727.80 nível=Suspense tensão=0.376
+DH pulso local=3 tempo=734.70 nível=Unease tensão=0.344
+DH pulso local=3 tempo=737.10 nível=Calm tensão=0.140
+DH pulso local=3 tempo=749.40 nível=Unease tensão=0.173
+DH pulso local=3 tempo=757.50 nível=Suspense tensão=0.372
+DH pulso local=3 tempo=766.80 nível=Danger tensão=0.600
+RC14 sorteio local=3 sinal=48 início=774.90 intervalo=228.60
+DH livre local=3 tempo=774.90 nível=Danger tensão=0.672 sinal=48
+RC159 captura livre-3 1920x1080
+RC14 fim local=3 duração=18.30 página=434000
+DH pulso local=4 tempo=817.80 nível=Unease tensão=0.177
+DH pulso local=4 tempo=825.90 nível=Suspense tensão=0.376
+DH pulso local=4 tempo=835.20 nível=Danger tensão=0.604
+DH pulso local=4 tempo=849.00 nível=Calm tensão=0.085
+DH pulso local=4 tempo=875.10 nível=Unease tensão=0.177
+DH pulso local=4 tempo=883.20 nível=Suspense tensão=0.376
+RC14 sorteio local=4 sinal=13 início=935.70 intervalo=142.50
+DH livre local=4 tempo=935.70 nível=Suspense tensão=0.387 sinal=13
+RC159 captura livre-4 1920x1080
+RC14 fim local=4 duração=9.00 página=434000
+RC14 espontâneos=5 regionais=10D janela=944.70 parede=68.79
+RC159 saída 0
+
+Director-conforto.log
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC172 distância de detalhe por residência: 109 grupos, 5515 peças
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC159 captura reduzida 1920x1080
+RC159 captura acesso-pt-BR 1920x1080
+RC159 captura acesso-en 1920x1080
+RC159 captura acesso-es 1920x1080
+RC159 captura acesso-fr 1920x1080
+RC159 captura acesso-de 1920x1080
+RC159 captura acesso-it 1920x1080
+RC159 captura acesso-ru 1920x1080
+RC159 captura acesso-zh-Hans 1920x1080
+RC159 captura acesso-ja 1920x1080
+RC159 captura acesso-ko 1920x1080
+RC159 captura restaurada 1920x1080
+DH conforto línguas=10 excluídos=12 ritmo=0,72 padrão, cancelar, aplicar e reler OK
+DH faixa entrada=0,06 nível=Calm
+DH faixa entrada=0,22 nível=Unease
+DH faixa entrada=0,48 nível=Suspense
+DH faixa entrada=0,71 nível=Danger
+DH faixa entrada=0,93 nível=Climax
+RC159 saída 0
+
+Encerramento do Editor na rodada de campanha
+Worker process still running after shutdown timeout - Worker ID: 0, Name: AssetImportWorkerHW0
+Waited for 1 workers to exit gracefully, force killed 1 workers
+
+Tentativas anteriores que exigiram correção no roteiro de ensaio
+
+Director-sinais.log
+RC14 local=60 candidatos=0/96 escuro=1,00 interior=False ponto=(-58.40, 2.00, -32.00) casa=-1 retorno=False
+RC14 indisponível 60
+RC14 controles completos=14 página=FFFC000 fotos=1 pendente=False
+InvalidDataException: Quinze sinais regionais
+RC159 saída 1
+
+Director-retorno.log
+DH reabertura máscara=1FFFC000 último=60 intervalo60=225 sustos=-0,9
+InvalidDataException: Cadência retomada por slot
+RC159 saída 1

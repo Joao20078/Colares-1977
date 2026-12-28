@@ -5,9 +5,9 @@ public class ForestSecrets1174:MonoBehaviour {
  public Transform[] clues; public Light distantLight;
  readonly string[] titles={Lex.Key("ForestSecrets.0"),Lex.Key("ForestSecrets.1"),Lex.Key("ForestSecrets.2")};
  readonly string[] notes={Lex.Key("ForestSecrets.3"),Lex.Key("ForestSecrets.4"),Lex.Key("ForestSecrets.5")};
- int mask;float encounter;bool triggered;
+ int mask;
  void Start()=>Restore();
- internal void Restore(){encounter=0;triggered=false;mask=Campaign163.GetInt("Colares.Forest1174",0);for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive((mask&(1<<i))==0);if(distantLight)distantLight.enabled=false;}
+ internal void Restore(){mask=Campaign163.GetInt("Colares.Forest1174",0);for(int i=0;i<clues.Length;i++)if(clues[i])clues[i].gameObject.SetActive((mask&(1<<i))==0);if(distantLight)distantLight.enabled=false;}
  internal int Nearby(){
   float best=float.PositiveInfinity;
   return Nearby(ref best);
@@ -22,7 +22,8 @@ public class ForestSecrets1174:MonoBehaviour {
    clues[i].gameObject.SetActive(false);
    Notebook107.ReadField(titles[i]);
   }
- if(!triggered&&Vector3.Distance(cam.transform.position,new Vector3(238,1,35))<12){triggered=true;encounter=12;}if(distantLight){encounter=Mathf.Max(0,encounter-Time.deltaTime);distantLight.enabled=encounter>0;distantLight.intensity=2.5f*Mathf.Sin(Mathf.PI*encounter/12)*(.8f+.2f*Mathf.Sin(Time.time*2));}}
+ // The director now schedules and restores the clearing light (signal 60).
+ }
  void OnGUI(){
   if(InteractionFocus120.Target()==this&&!Notebook107.IsOpen)RetroPrompt143.Draw(Label(Cmd.Use),Lex.Key("AbandonedInvestigation.6"));
  }

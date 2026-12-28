@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Dynamic Horror Director · Colares — 1977
+
+Partir do [Dynamic Horror Director](My%20project/QA/HorrorDirector.md). Observar jogadores entrando nas casas e chegando ao cais por ângulos diferentes, em uma partida sem condução, com os três valores de intensidade. Comparar a duração das pausas após o diálogo com Bento e depois da fotografia do rio. Medir o custo no pior trecho de chuva antes de decidir se é preciso ajustar a densidade dos efeitos.
+
 ## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
 
 Priorizar a rua da venda e a chuva no Profiler com CPU, GPU e custos por passe. Repetir as três posições registradas em [Closed Beta](My%20project/QA/ClosedBeta.md). Fazer uma partida humana sem saltos de deslocamento, com monitor escuro e claro, avaliando intervalos de silêncio, percepção das pistas e navegação sem lanterna. Verificar o áudio ambiente distante pendente antes do teste externo.

@@ -5368,6 +5368,42 @@ MonoBehaviour:
     m_Localized: A knock at the shuttered house. There was a light at the window and someone watching the street.
     m_Metadata:
       m_Items: []
+  - m_Id: 1338
+    m_Localized: Scare intensity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1339
+    m_Localized: No sudden scares
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1340
+    m_Localized: Reduced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1341
+    m_Localized: Original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1342
+    m_Localized: One lamp went out, then the other. The shadow came from the chapel. The steps came from behind me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1343
+    m_Localized: A figure stood between two trees. Then just a few steps away. I never saw it move.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1344
+    m_Localized: The door opened from inside. Only then did a shadow cross the room. I was alone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1345
+    m_Localized: At the end of the pier someone seemed to rise from the water. The splash was behind me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1346
+    m_Localized: The light high in the trees went out. A lower one came on. A click from the cabin radio.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

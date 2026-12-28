@@ -22,7 +22,7 @@ namespace Colares {
    deferred=false;stride=stillTime=0;trail=reporter?reporter.transform.position:default;
   }
   static int Family(int n)=>n switch{
-   48 or 49=>0,47=>1,50 or 51=>2,52=>3,
+   48 or 49 or 59=>0,47 or 54 or 57=>1,50 or 51 or 53 or 55 or 58=>2,52 or 60=>3,46 or 56=>4,
    0 or 1 or 4 or 5 or 26 or 28 or 32 or 33 or 40 or 44=>0,
    6 or 8 or 9 or 10 or 24 or 29 or 35 or 41=>1,
    12 or 14 or 19 or 23 or 30 or 31 or 36 or 38 or 42 or 43=>2,
@@ -54,13 +54,14 @@ namespace Colares {
    // A missed regional cue can be offered again after a full quiet interval.
    bool missed=ended>=Regional&&!Understood;
    previous=missed?-1:ended;
-   if(missed)last[ended]=Time.time-120;
+   if(missed)last[ended]=Time.time-RecoveryFor(ended)+Retry(ended);
+   Aftermath(ended,Understood);
    placeAfter=Time.time+Random.Range(56f,88f);
    Cancel();
    float relief=ended>=MysteryStart?Random.Range(28f,45f):Random.Range(17f,29f);
    Phenomena12.Rest(interrupted?18:relief);
    wait=interrupted?Random.Range(26f,43f):Random.Range(40f,77f)+Mathf.Min(19,Catalog[ended].seconds)-tension*15;
-   tension*=.39f;deferred=false;stride=0;
+   deferred=false;stride=0;
   }
   void TrackWalk(Vector3 position){
    var delta=position-trail;delta.y=0;
@@ -158,7 +159,8 @@ namespace Colares {
       p=from+(k==1?forward:-forward)*1.7f+side*(1-k);
       sound=k==0?Cue.Wick:k==1?Cue.Shutters:Cue.Creak;
       if(k==2&&Campaign163.Active>=0&&!Menu16.FreeExploration&&Campaign163.GetInt("Colares.Drift12")==0){
-       foreach(var door in UnityEngine.Object.FindObjectsByType<HouseDoor91>()){
+       foreach(var door in doors){
+        if(!door)continue;
         Vector3 offset=door.transform.position-from;
         if(offset.sqrMagnitude<9||offset.sqrMagnitude>39||Vector3.Dot(offset,forward)>-.4f)continue;
         if(!door.Drift())continue;

@@ -163,6 +163,7 @@ namespace Colares {
    return -1;
   }
   static Record Snapshot(int slot,int mask,int lead){
+   AnomalyDirector.CaptureRhythm(flags);
    var found=Expand(Evidence,mask);
    int count=found.Length;
    return new Record{

@@ -6,10 +6,10 @@ namespace Colares {
  public sealed partial class Menu16 {
   readonly float[] mix=new float[7];
   bool toggleRun,contrast,soft,flash,hints,reduced,editing,splash=true;
-  int quality,lesson,priorLanguage,editedBack;
+  int quality,lesson,priorLanguage,editedBack,surprises;
   float size,elapsed,padSpeed;
   bool invertPad;
-  int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>12,_=>10};
+  int Rows=>tab switch{0=>16,1=>8,2=>6,3=>6,4=>13,_=>10};
   void Go(int target,int row=0){
    eraseFocus=false;recap=-1;page=target;selection=row;transition=1;confirmation=0;drag=-1;
   }
@@ -27,6 +27,7 @@ namespace Colares {
    for(int i=0;i<mix.Length;i++)mix[i]=AmbientSound130.Gain(i,reset);
    size=reset?1:TextScale;free=!reset&&FreeExploration;
    toggleRun=!reset&&ToggleRun;contrast=!reset&&Contrast;
+   surprises=reset?2:AnomalyDirector.Surprises;
    soft=!reset&&AmbientSound130.Gentle;flash=!reset&&AmbientSound130.ReduceFlashes;
    hints=reset||Arrival159.Hints;reduced=!reset&&Reduced;lesson=0;
   }
@@ -43,6 +44,7 @@ namespace Colares {
    draft.Apply(gameplay);
    GamepadOptions(padSpeed,invertPad);Controls159.Commit(true);
    Accessibility(size,reduced);Comfort(toggleRun,contrast);
+   AnomalyDirector.SetSurprises(surprises);
    AmbientSound130.Configure(mix,soft,flash);
    if(lesson==1)Arrival159.Skip();if(lesson==2)Arrival159.Restart();
    Arrival159.EnableHints(hints);
@@ -96,6 +98,7 @@ namespace Colares {
      if(row==9)draft.readingSpeed=Slide(draft.readingSpeed,.5f,1.5f,.1f);
      if(row==10)draft.captionScale=Slide(draft.captionScale,.8f,1.6f,.1f);
      if(row==11)draft.holdLine=!draft.holdLine;
+     if(row==12)surprises=(surprises+delta+3)%3;
      break;
     case 5:Lex.Select(row);break;
    }

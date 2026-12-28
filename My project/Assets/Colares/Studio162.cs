@@ -366,7 +366,8 @@ namespace Colares {
     case 4:
      Range(0,M("size"),size,1,1.4f);Toggle(1,"reduce",reduced);
      Toggle(2,"sound",soft);Toggle(3,"flash",flash);Toggle(4,"toggleRun",toggleRun);Toggle(5,"contrast",contrast);Toggle(6,"captions",draft.subtitles);Range(7,M("matte"),draft.subtitleBg);Toggle(8,"goals",draft.goals);Range(9,M("reading"),draft.readingSpeed,.5f,1.5f,true,"×");
-     Range(10,M("captionScale"),draft.captionScale,.8f,1.6f);Toggle(11,"holdLine",draft.holdLine);break;
+     Range(10,M("captionScale"),draft.captionScale,.8f,1.6f);Toggle(11,"holdLine",draft.holdLine);
+     Option(12,"surprise",M("surprise"+surprises));break;
     case 5:Languages(x,top,w,(h-230)/5,false);break;
    }
    float bottom=y+h-52;w=width-2*x;
