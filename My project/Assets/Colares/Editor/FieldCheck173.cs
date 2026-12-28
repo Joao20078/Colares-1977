@@ -13,7 +13,7 @@ namespace Colares.EditorTools {
    var motor=visitor.GetComponent<CharacterController>();
    var story=Object.FindAnyObjectByType<StoryEvents1211>();
    int[] leads={0,6,4,5,8,10,3,14};
-   bool other=Arg("-alternativa21");
+   bool other=Arg("-alternativa21"),visits=Arg("-depoimentos");
    int mask=0;
    void Face(Vector3 p,Vector3 look){
     Position(p,look);motor.enabled=true;Physics.SyncTransforms();
@@ -49,8 +49,36 @@ namespace Colares.EditorTools {
     yield return 16;Note(1,"desvio");
     Assert(Cursor()==1&&!film.Playing&&Lex.Show(inv.NextStep())==Lex.T("Route.step0"),"Carta antecipada sem pular capítulo");
    }
+   if(Arg("-noite")){
+    Lex.Select(0);var originals=Enumerable.Range(0,16).Select(j=>Lex.Show(inv.Text(j))).ToArray();
+    for(int lang=0;lang<Lex.Codes.Length;lang++){
+     Lex.Select(lang);
+     for(int j=0;j<16;j++){
+      var value=Lex.Show(inv.Text(j));
+      Assert(!string.IsNullOrWhiteSpace(value)&&!value.StartsWith("Night.")&&
+        (lang==0||value!=originals[j]),"Documento localizado "+j);
+     }
+    }
+    Lex.Select(0);
+    Debug.Log("NOITE 16 documentos presentes nos dez idiomas");
+   }
    for(int c=1;c<=8;c++){
     Assert(Cursor()==c&&!film.Playing,"Entrada "+c);
+    if(visits){
+     // Same investigation, all optional films. No follow-up on the
+     // crossing with Celina on this run, so the original ending must play.
+     int[] residents=c switch{
+      3=>new[]{0,1},4=>new[]{2,6},5=>new[]{5},7=>new[]{3,4,7},_=>System.Array.Empty<int>()
+     };
+     foreach(int person in residents){
+      var interview=NightVisit(person);
+      while(interview.MoveNext())yield return interview.Current;
+     }
+     if(c==4)Assert(Lex.Show(EditionText("Preview",false))==Lex.T("Night.clocks"),"As duas horas no rascunho");
+    }
+    if(!visits&&c==3&&Arg("-noite")){
+     var interview=ShoreInterview();while(interview.MoveNext())yield return interview.Current;
+    }
     if(Arg("-vigiliaCB")){
      var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();
      var locals=Object.FindObjectsByType<VillageResident10>();
@@ -155,8 +183,16 @@ namespace Colares.EditorTools {
      Assert(PhotoArchive45.UsingCamera&&Read<bool>(story,"shotReady"),"Enquadrar o rio sem segurar");
      Frame("foco");yield return 5;
      InputSystem.QueueStateEvent(mouse,new MouseState().WithButton(MouseButton.Left));yield return 2;
-     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 25;
-     Assert(Campaign163.Photos().Count(f=>f.EndsWith("-river.png"))==1,"Imagem única no disco");
+     InputSystem.QueueStateEvent(mouse,new MouseState());yield return 3;
+     // A cold encoder or virus scanner may take longer than 25 simulated
+     // frames. Wait for the async writer, without ever firing a second shot.
+     var camera=Object.FindAnyObjectByType<PhotoArchive45>();
+     double startPhoto=Time.realtimeSinceStartupAsDouble;
+     int polls=0;
+     while(camera.Capturing&&Time.realtimeSinceStartupAsDouble-startPhoto<15){polls++;yield return 1;}
+     int saved=Campaign163.Photos().Count(f=>f.EndsWith("-river.png"));
+     Debug.Log($"RC21 negativo cliques=1 esperas={polls} emCurso={camera.Capturing} arquivos={saved} gravado={Campaign163.GetInt("Colares.Afterimage12")}");
+     Assert(!camera.Capturing&&saved==1&&Campaign163.GetInt("Colares.Afterimage12")==1,"Imagem única no disco");
      if(PhotoArchive45.UsingCamera)yield return K.P;
      yield return 8;
     }else if(c==5&&other){
@@ -184,14 +220,21 @@ namespace Colares.EditorTools {
      Note(c,"observação");
      Assert((StoryEvents1211.Recorded&bit)!=0,"Observação sem T "+c);
     }
+    if(Arg("-noite")){
+     Debug.Log($"NOITE conclusão {c} {Lex.Show(inv.NextStep()).Replace('\n',' ')}");
+     if(c==8){
+      Assert(Lex.Show(inv.NextStep()).Contains(Lex.T(other?"Night.still":"Thread.8")),"Memória do casco na cabana");
+      Assert(Lex.Show(EditionText("Preview",false))==Lex.T(other?"Print17.records":"Night.negative"),"Separar relato e foto");
+     }
+    }
     Frame("nota-"+c);yield return 4;
-    if(other&&c==2){
+    if(other&&c==2||visits&&(c is 2 or 4 or 6)){
      // Optional scene remains playable even when an observation is sufficient.
      yield return K.RightArrow;yield return 3;
     }
     for(int i=0;i<580&&!film.Playing&&Cursor()==c;i++)yield return 1;
     Assert(Cursor()==c+1,"Passagem sem confirmar "+c);
-    if(c==6||!other&&(c is 2 or 4))Assert(!film.Playing,"Continuar jogando "+c);
+    if(!visits&&(c==6||!other&&(c is 2 or 4)))Assert(!film.Playing,"Continuar jogando "+c);
     else{var step=reel(c);while(step.MoveNext())yield return step.Current;}
     yield return 21;
     for(int n=0;n<420&&Campaign163.Pending;n++)yield return 2;
@@ -206,7 +249,15 @@ namespace Colares.EditorTools {
     Assert(Campaign163.Active==0&&!Campaign163.Recovered(0)&&Campaign163.Slot(0).utc==slot.utc&&
      visitor.enabled&&motor.enabled&&!film.Playing&&Cursor()==c+1&&inv.Total==slot.evidence.Length&&
      StoryEvents1211.Recorded==observed&&leads.Take(c).All(inv.Has)&&
-     (c<2||Campaign163.GetInt("Colares.Follow15")==1&&Campaign163.GetInt("Colares.Hull174")== (other?2:1)),"Recuperar "+c);
+     (c<2||Campaign163.GetInt("Colares.Follow15")==(!visits||c<4?1:c<7?3:7)&&Campaign163.GetInt("Colares.Hull174")== (other?2:1)),"Recuperar "+c);
+    if(Arg("-noite")&&c>=3){
+     Assert(EditionValue<bool>("Corroborated")==!visits,"Celina após retomar "+c);
+     if(c==8){
+      string account=Lex.Show(EditionText("Account"));
+      Assert(account==Lex.T(other?"Print17.records":"Night.negative"),"Artigo após retomar");
+      Debug.Log($"NOITE edição={Campaign163.GetInt("Colares.NightEdition")} texto={account} eco={Lex.Show(EditionValue<string>("CrossingLine"))}");
+     }
+    }
     Debug.Log($"RC21 releitura {c} cursor={Cursor()} notas={observed} cruzamentos={Campaign163.GetInt("Colares.Cross15")}");
     if(Arg("-fala21")&&c==2){
      Assert((Campaign163.GetInt("Topics.0")&1)!=0,"Memória do assunto inicial");
@@ -219,6 +270,78 @@ namespace Colares.EditorTools {
     Debug.Log("CB epílogo de madrugada, sol=0");
    }
    Frame("fim");yield return 5;
+  }
+  static T EditionValue<T>(string property)=>(T)typeof(Narrative121).GetProperty(property,BindingFlags17()).GetValue(null);
+  static string EditionText(string method,params object[] args)=>(string)typeof(Narrative121).GetMethod(method,BindingFlags17()).Invoke(null,args);
+  static IEnumerator StartInterview(VillageResident10 actor,VillageDialogue10 talk){
+    for(int turn=0;turn<8;turn++){
+     var at=actor.transform.position;
+     Position(at+Quaternion.Euler(0,45*turn,0)*Vector3.right*1.85f+Vector3.up*.08f,at+Vector3.up*1.37f);
+     visitor.GetComponent<CharacterController>().enabled=true;Physics.SyncTransforms();yield return 6;
+     if(InteractionFocus120.Target()==actor)break;
+    }
+    Assert(InteractionFocus120.Target()==actor,"Alcançar "+actor.residentName);
+    var open=Written177(actor);while(open.MoveNext())yield return open.Current;
+    for(int j=0;j<4&&!Read<bool>(talk,"choosing");j++){yield return K.E;yield return 5;}
+    Assert(Read<bool>(talk,"choosing"),"Perguntas "+actor.residentName);
+  }
+  // Ask a resident using the same dynamically sorted topics as the player.
+  static IEnumerator NightVisit(int id){
+   var actor=Object.FindObjectsByType<VillageResident10>().Single(a=>Objectives1201.ResidentIndex(a.residentName)==id);
+   var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+   var start=StartInterview(actor,talk);while(start.MoveNext())yield return start.Current;
+   IEnumerator Ask(string field){
+    int index=Read<int>(talk,field);
+    Assert(index>=0,"Pergunta "+field+" disponível para "+actor.residentName);
+    for(int j=0;j<20&&Read<int>(talk,"choice")!=index;j++){yield return K.DownArrow;yield return 4;}
+    Assert(Read<int>(talk,"choice")==index,"Selecionar "+field);
+    yield return K.E;yield return 6;
+    Assert(!Read<bool>(talk,"choosing")&&VillageDialogue10.Speaking==actor,"Resposta "+field);
+    Frame("fonte-"+id+"-"+field);yield return 4;
+    int pages=0;
+    while(!Read<bool>(talk,"choosing")&&pages<4){
+     if(field=="questionIndex"&&pages==0)
+      Assert((Campaign163.GetInt("Topics."+id)&1)==0,"Não concluir um relato no começo");
+     pages++;
+     yield return K.E;yield return 5;
+    }
+    Assert(VillageDialogue10.Speaking==actor&&Read<bool>(talk,"choosing"),"Voltar às perguntas");
+    if(field=="questionIndex")Assert(pages==2&&Read<int>(talk,"questionIndex")==-1,"Duas partes sem repetir o relato");
+    Debug.Log($"NOITE entrevista={actor.residentName} assunto={field} páginas={pages}");
+   }
+   if(id is 2 or 3){
+    var cross=Ask("deskIndex");while(cross.MoveNext())yield return cross.Current;
+    Assert(Read<int>(talk,"deskIndex")==-1,"Cruzamento respondido");
+   }
+   foreach(string key in new[]{"questionIndex","followupIndex","contextIndex"}){
+    var reply=Ask(key);while(reply.MoveNext())yield return reply.Current;
+   }
+   Assert((Campaign163.GetInt("Topics."+id)&7)==7,"Lembrar os três assuntos");
+   yield return K.Escape;yield return 9;
+   Assert(!VillageDialogue10.Speaking,"Terminar "+actor.residentName);
+  }
+  // Approach twice. Leaving before advancing the reply must allow the
+  // follow-up again. The second visit commits it through ordinary input.
+  static IEnumerator ShoreInterview(){
+   var actor=Object.FindObjectsByType<VillageResident10>().Single(a=>a.residentName=="Dona Celina");
+   var talk=Object.FindAnyObjectByType<VillageDialogue10>();
+   for(int visit=0;visit<2;visit++){
+    var start=StartInterview(actor,talk);while(start.MoveNext())yield return start.Current;
+    int bank=Read<int>(talk,"bankIndex");
+    Assert(bank>=0&&Read<bool>(talk,"choosing"),"Voltar à entrevista");
+    for(int j=0;j<16&&Read<int>(talk,"choice")!=bank;j++){yield return K.DownArrow;yield return 4;}
+    Assert(Read<int>(talk,"choice")==bank,"Escolher pergunta do casco");
+    yield return K.E;yield return 7;
+    Assert(!EditionValue<bool>("Corroborated")&&Read<bool>(talk,"pendingBank"),"Não assinar na abertura");
+    if(visit>0){
+     Frame("celina");yield return 6;
+     yield return K.E;yield return 5;
+     Assert(Read<int>(talk,"bankIndex")==-1,"Resposta sem repetição");
+    }
+    yield return K.Escape;yield return 8;
+    Assert(!VillageDialogue10.Speaking&&EditionValue<bool>("Corroborated")==(visit>0),"Encerrar a entrevista");
+   }
+   Debug.Log($"NOITE Celina cancelada e retomada {Lex.Show(EditionValue<string>("CrossingNote"))}");
   }
   static IEnumerator Written177(VillageResident10 actor){
    KeyPress(K.E);yield return 1;KeyPress();

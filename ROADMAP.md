@@ -1,5 +1,9 @@
 # Roadmap
 
+## A segunda via · Colares — 1977
+
+Acompanhar um leitor novo sem atalhos de QA. Observar como ele interpreta a batida na canoa, a primeira entrevista, a bifurcação entre foto e carta e o prazo da matéria. Preservar o caminho sem fotografia. [Percursos no Editor](My%20project/QA/Narrativa.md).
+
 ## Dynamic Horror Director · Colares — 1977
 
 O Dynamic Horror Director compartilha a cadência com as luzes de céu e janela, o ambiente e os encontros distritais. Próxima verificação em partida humana contínua, com atenção à compreensão das pistas e ao conforto. [Validação atual](My%20project/QA/HorrorDirector.md).

@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Bis dahin muss ich die Familien anh\xF6ren. Als ich zuletzt Diskretion versprach, stand ihr Name auf der Titelseite."
+    m_Localized: Beim letzten Mal versprach ich zu schweigen. Ihr Name stand auf der Titelseite. Den Ausschnitt trage ich noch bei mir.
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Bento zeigte landeinw\xE4rts. Ich radierte meinen Pfeil zum Fluss weg."
+    m_Localized: "\u201EBevor Sie meinen Enkel da reinziehen, sehen Sie sich das von hier an.\u201C Bento drehte mein Heft auf den Kopf."
     m_Metadata:
       m_Items: []
   - m_Id: 85
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: Fast Mitternacht. Ich steckte die Kamera weg. Die Spiegelung kam weiter auf mich zu.
+    m_Localized: Fast Mitternacht. Ich wollte das Ufer und die Spiegelung auf einem Bild.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\u201EVersuchen Sie es zu l\xF6sen, Miguel. So band Oma unsere H\xE4ngematte fest.\u201C"
+    m_Localized: "\u201EOma band die H\xE4ngematte mit zwei Knoten fest. Die gleichen mache ich an der Glocke.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: "\u201ETreten Sie in meine Fu\xDFspuren. Wenn Sie drei Schritte h\xF6ren, bleiben Sie stehen.\u201C"
+    m_Localized: "\u201EHier tr\xE4gt mein Bruder das Mehl entlang. Seinen Schritt erkenne ich mit geschlossenen Augen.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -403,11 +403,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97
-    m_Localized: "Das Foto schaukelte. Hinten stand mit Bleistift \u201EWer hat geantwortet?\u201C"
+    m_Localized: "Das Bild schwang. Ant\xF4nio wurde leise. \u201EEr ist zu Hause. Ich habe die T\xFCr selbst zugemacht.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 98
-    m_Localized: "\u201CSie k\xF6nnen dar\xFCber schreiben. Lassen Sie meinen Namen einfach aus.\u201D"
+    m_Localized: "\u201EBei der Geschichte erkennen sie den Weg. Nennen Sie meinen Namen, bin ich die Arbeit los.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 99
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Ich bin Miguel Almeida von der Zeitung in Bel\xE9m. Bei meiner Ankunft in Colares war es Nacht. Der F\xE4hrmann kommt erst um vier zur\xFCck."
+    m_Localized: "Ich bin Miguel Almeida, Reporter aus Bel\xE9m. Die Gezeiten halten mich bis vier in Colares fest. Die Redaktion will einen Namen."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -2391,11 +2391,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 594
-    m_Localized: Wer war bei dir?
+    m_Localized: "Joana, waren es vielleicht die M\xFCnzen in der Lade?"
     m_Metadata:
       m_Items: []
   - m_Id: 595
-    m_Localized: "Niemand. Sp\xE4ter h\xF6rte ich Bento Sie befanden sich immer noch am Flussufer. Er erz\xE4hlte mir von einem Licht. Einen Sound hat er nie erw\xE4hnt."
+    m_Localized: Die Waage war schon verstaut. Als es wieder klingelte, sah ich in der Geldlade nach.
     m_Metadata:
       m_Items: []
   - m_Id: 596
@@ -2419,7 +2419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 601
-    m_Localized: Es ist Eisen im Verschluss an meiner Tasche. Die Nadel setzte sich, als ich die Tasche weg bewegte.
+    m_Localized: Die Eisenschnalle weg, die Nadel stand still. Ein Strich weniger auf der Karte. Gut, dass ich Bleistift nehme.
     m_Metadata:
       m_Items: []
   - m_Id: 602
@@ -2563,7 +2563,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 637
-    m_Localized: Die Uhrzeit, als es klopfte. Erst dann fragte ich, was passiert war.
+    m_Localized: "Eine Mutter holte die Sandale ihrer Tochter ab. Aus Gewohnheit notierte ich die Uhrzeit. Z\xE4hlen Sie das als weiteren Fall?"
     m_Metadata:
       m_Items: []
   - m_Id: 638
@@ -2603,7 +2603,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 647
-    m_Localized: "Einige Nachbarn \xE4nderten ihre Geschichten, nachdem sie miteinander gesprochen hatten. Fragen Sie, was jeder zuvor gesehen hat."
+    m_Localized: "Der Vorhang geh\xF6rt meiner Tochter. Schreiben Sie ruhig vom Licht im Haus. Lassen Sie den Vorhang weg."
     m_Metadata:
       m_Items: []
   - m_Id: 648
@@ -2611,23 +2611,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 649
-    m_Localized: Wenn es eine Aufzeichnung von Interferenzen gibt, vergleichen Sie sie mit den regnerischen Tagen. Mein Radio war alt.
+    m_Localized: "Wer zahlt die Reparatur, wenn ich es so zur\xFCckgebe? Es spinnt nur, wenn ich aus dem Zimmer gehe."
     m_Metadata:
       m_Items: []
   - m_Id: 650
-    m_Localized: "Die Sendung kehrte zur\xFCck, ohne dass ich das Zifferblatt ber\xFChrt hatte."
+    m_Localized: "Mit dem Fett ging auch die F\xFCnf ab. Sage ich jetzt zw\xF6lf, lese ich blo\xDF von der Karte ab."
     m_Metadata:
       m_Items: []
   - m_Id: 651
-    m_Localized: "Die Kapellenaufzeichnungen k\xF6nnen nicht alles erkl\xE4ren. Sie k\xF6nnten helfen, das Datum festzulegen."
+    m_Localized: "Dreimal hab ich heute die Kapelle gefegt. Jedes Mal, wenn ich aufschlie\xDFe, liegt Sand unter derselben Bank."
     m_Metadata:
       m_Items: []
   - m_Id: 652
-    m_Localized: "Ich erinnere mich an Regen auf dem Dach. Es ist schwer, sich \xFCber den Rest sicher zu sein."
+    m_Localized: "Bei Regen \xF6ffne ich die Kapelle. Manche warten lieber drinnen, als allein heimzugehen."
     m_Metadata:
       m_Items: []
   - m_Id: 653
-    m_Localized: "Weiter entlang des Weges verbergen die B\xE4ume fast den ganzen Himmel. Ich konnte dem Leuchten nicht folgen."
+    m_Localized: "Drucken Sie die Abk\xFCrzung, warten sie morgen an der Br\xFCcke auf meinen Bruder. Schreiben Sie einfach \u201Eam Weg\u201C."
     m_Metadata:
       m_Items: []
   - m_Id: 654
@@ -3495,7 +3495,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870
-    m_Localized: "Kurz nach Mitternacht wurden die H\xE4user dunkel. Durch einen Spalt im Laden hielt eine Familie noch nach den Kanus Ausschau."
+    m_Localized: "In Colares l\xE4sst man noch ein Licht am Fenster f\xFCr die Kanus brennen. Heute Nacht war man sich uneins, woher das Licht kam."
     m_Metadata:
       m_Items: []
   - m_Id: 871
@@ -3847,7 +3847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: Folge dem Pfad hinter der Kapelle nach Norden.
+    m_Localized: "Kehren die Schritte um? Nimm den Pfad n\xF6rdlich der Kapelle."
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3939,7 +3939,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: "Ich bleibe hier immer stehen, um das Seil aufzuschie\xDFen, Herr Almeida. Heute h\xF6rte ich danach noch zwei Schritte."
+    m_Localized: "Mein Enkel erkennt meinen Schritt von Weitem. Hier an den Tauen blieb ich stehen. Er schw\xF6rt, er h\xF6rte noch zwei Schritte."
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -3955,7 +3955,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 985
-    m_Localized: "Ich war tags\xFCber dort. Auch ich h\xF6rte jemanden zur\xFCckgehen."
+    m_Localized: "Mein Bruder macht kleine Schritte mit dem Mehlsack. Ich h\xF6rte ihn hinter mir. Dabei war ich selbst los, den Sack zu holen."
     m_Metadata:
       m_Items: []
   - m_Id: 986
@@ -4107,11 +4107,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1023
-    m_Localized: Vor der Krankenstation, in der Kurve, leuchtete der Wald von unten auf.
+    m_Localized: Nach Ladenschluss sahen die Nachbarn noch Licht im Fenster.
     m_Metadata:
       m_Items: []
   - m_Id: 1024
-    m_Localized: Dieselben Initialen. Das Datum ist der Behandlungstag.
+    m_Localized: Wann ging das Licht aus? In der Station musste jemand auf die Uhr gesehen haben.
     m_Metadata:
       m_Items: []
   - m_Id: 1025
@@ -4619,7 +4619,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1151
-    m_Localized: "Der Laden zeigt nach Osten. Auf der R\xFCckseite des Fotos steht mit Bleistift \u201EWesten\u201C."
+    m_Localized: "Im Brief leuchtet ein Fenster im Wasser. Ich drehte das Bild um. Wer schrieb \u201EWesten\u201C auf die R\xFCckseite?"
     m_Metadata:
       m_Items: []
   - m_Id: 1152
@@ -4635,7 +4635,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1155
-    m_Localized: "Das letzte Blatt tr\xE4gt weder Uhrzeit noch Unterschrift. Ich verschweige den Namen und trenne Gesehenes von Erz\xE4hltem."
+    m_Localized: "In der H\xFCtte klopfte das Holz an eine Hand. Warum wollte ich im Boot antworten?"
     m_Metadata:
       m_Items: []
   - m_Id: 1156
@@ -4699,7 +4699,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1171
-    m_Localized: "Mit Bleistift am Flussknick \xB7 \u201E18:12. Die Musik verstummte.\u201C"
+    m_Localized: "An der Biegung, mit Bleistift \xB7 \u201E21:12 Uhr. Die Musik verstummt.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 1172
@@ -4739,7 +4739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181
-    m_Localized: Auf dem entwickelten Film war zwischen Licht und Steg ein Paddel, das ich im Sucher nicht sah.
+    m_Localized: Nur Licht im Sucher. Ein Ruder auf dem Bild. Ich vergleiche es mit dem anderen Foto.
     m_Metadata:
       m_Items: []
   - m_Id: 1182
@@ -4851,7 +4851,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1209
-    m_Localized: "F\xFCnf nach sechs abends. Ich schrieb es auf die Hand. Auf dem Papier stand schon zw\xF6lf."
+    m_Localized: "F\xFCnf nach neun. Hier auf die Hand geschrieben. Auf der Karte hatte schon jemand zw\xF6lf eingetragen."
     m_Metadata:
       m_Items: []
   - m_Id: 1210
@@ -5203,7 +5203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1297
-    m_Localized: Ich suchte eine Unterschrift. Hinten fand ich nur meine.
+    m_Localized: "Der Stift hat das Papier noch nicht ber\xFChrt. Auf der R\xFCckseite lese ich schon meinen Namen."
     m_Metadata:
       m_Items: []
   - m_Id: 1298
@@ -5303,19 +5303,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1322
-    m_Localized: "Der K\xFCster hat es gezeichnet. Sein Heft liegt auf dem Seitentisch in der Kapelle im Norden."
+    m_Localized: Ein Kanu im Inneren? Sieh im Heft auf dem Seitentisch in der Kapelle im Norden nach.
     m_Metadata:
       m_Items: []
   - m_Id: 1323
-    m_Localized: Lies den Zettel hinten in der Kapelle beim Altar.
+    m_Localized: "Wer blieb \xFCber Nacht? Lies den Zettel am Altar der Kapelle."
     m_Metadata:
       m_Items: []
   - m_Id: 1324
-    m_Localized: "Geh die Stra\xDFe von der Kapelle zur\xFCck. Der Brief liegt im Wohnzimmer des zweiten Hauses links."
+    m_Localized: "Wer nimmt die Br\xFCcke? Von der Kapelle zur\xFCck, zweites Haus links. Brief im Wohnzimmer."
     m_Metadata:
       m_Items: []
   - m_Id: 1325
-    m_Localized: "Was h\xF6rt man in der H\xFCtte? \xDCberquere die Bachbr\xFCcke im Osten und lies den Bericht auf dem Tisch."
+    m_Localized: "Was klopfte in der H\xFCtte? \xDCberquere die Br\xFCcke im Osten. Lies den Bericht auf dem Tisch."
     m_Metadata:
       m_Items: []
   - m_Id: 1326
@@ -5400,6 +5400,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1346
     m_Localized: "Das Licht in den Wipfeln erlosch. Weiter unten ging ein anderes an. Das Radio in der H\xFCtte knackte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1347
+    m_Localized: "Miguel, Kaffee ist in der Kanne. Das letzte Kanu ist weg. Willst du Bento noch anh\xF6ren, such ihn vor dem Gezeitenwechsel bei den Tauen am Steg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1348
+    m_Localized: Die Wanduhr ging wieder nach. Raimundo schrieb die Zeit auf die Hand. Als er das Fett abwusch, sollte ich lesen, was noch zu erkennen war.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1349
+    m_Localized: "Wer hier \xFCbernachtet hat, kann der Zeitung eine Nachricht hinterlassen. Faltet den Namen nach innen. Luzia bringt den Familien am Weg die Nachrichten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350
+    m_Localized: "\u201EAm anderen Ufer\u201C, sagte der Mann am Steg. Die Frau zupfte an meinem \xC4rmel. \u201EDrehen Sie dem Fluss den R\xFCcken zu. Es war hinter den H\xE4usern.\u201C Beide h\xF6rten den Motor ausgehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1351
+    m_Localized: "Bel\xE9m will vor der R\xFCckkehr des Boots eine Schlagzeile. Im Knick des Ausschnitts steht noch der Name, den ich verschweigen wollte. Diesmal lasse ich eine Kopie hier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352
+    m_Localized: "Ich l\xF6schte das Licht im Laden und schloss ab. Mein Nachbar schwor, das Fenster leuchte noch. Von dort aus sieht er es nur im Wasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353
+    m_Localized: "Von der Bank an der T\xFCr verdeckt das Ladendach den Fluss. Der K\xFCster zeichnete zwei B\xE4nke und dazwischen einen Bug. Darunter schrieb er \u201Ehier\u201C."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354
+    m_Localized: "Das Ohr an der Wand. Zwei Schl\xE4ge. Ich hob die Hand zum Antworten. Das Holz klopfte gegen meine offene Hand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1355
+    m_Localized: "Miguel, jede Woche trage ich Mehl \xFCber die Br\xFCcke. In der H\xFCtte steht, was ich gesp\xFCrt habe. Wenn Sie meinen Namen drucken, wer geht dann noch mit mir r\xFCber?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1356
+    m_Localized: "Entwurf. Fast schrieb ich \u201Edas ganze Dorf\u201C. Manche Familien in der Liste h\xF6rten nur etwas. Andere suchten Angeh\xF6rige, die noch nicht vom Fluss zur\xFCck waren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1357
+    m_Localized: "F\xFCr das Liedende wurden 21:05 und 21:12 Uhr notiert. Die Uhren stellte man nach genau diesem Radio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358
+    m_Localized: Auf meinem Foto durchquert ein dunkles Kanu das Licht. Das Ruder steht hoch. Vom Steg aus sah ich niemanden rudern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1359
+    m_Localized: "Das Kapellenheft zeigt ein Kanu zwischen zwei B\xE4nken. Einer Aussage zufolge h\xF6rte man dort einen Kiel schrammen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1360
+    m_Localized: "Bento sah meine H\xE4nde am Koffer. Celina sah mich klopfen. Sie h\xF6rte es, bevor ich die Hand bewegte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1361
+    m_Localized: "Bento sp\xFCrte den Schlag unter dem Fu\xDF. Celina sah seinen Fu\xDF in der Luft, als es klopfte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362
+    m_Localized: "Diesmal kam die Antwort zuerst. Dann die beiden Schl\xE4ge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363
+    m_Localized: "Ich hob die F\xFC\xDFe vom Boden des Kanus. Den dritten Schlag sp\xFCrte ich in den Fersen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1364
+    m_Localized: Wenn Celina das gesehen hat, glaube ich ihr. Aber den Koffer vergesse ich nicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1365
+    m_Localized: "Celina hat recht. Ich war schon beim n\xE4chsten Schritt. Die Fu\xDFsohle kribbelt immer noch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1366
+    m_Localized: "Im Sucher sah ich das Licht und die Pf\xE4hle. Sonst nichts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1367
+    m_Localized: Wenn das andere Foto von heute Nacht ist, kennt in der Station vielleicht jemand die Uhrzeit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1368
+    m_Localized: "Ich zeichnete den Laden auf dem Kopf. Erst dann sa\xDF das Fenster auf der richtigen Seite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1369
+    m_Localized: "Im Knick verschwindet der R\xFCckweg. Die Kohle klebt noch an meinen Fingern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370
+    m_Localized: "Die Glocke liegt weit zur\xFCck. Hier schwingt das Foto in ihrem Takt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371
+    m_Localized: "Im Boot hielt ich die Hand still. In der H\xFCtte suchte das Holz die Hand eines anderen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1372
+    m_Localized: "In der H\xFCtte eine offene Hand. In meinem Heft zwei Schl\xE4ge und eine L\xFCcke."
     m_Metadata:
       m_Items: []
   references:

@@ -42,6 +42,9 @@ public sealed partial class Narrative121:MonoBehaviour {
  internal static void FileCopy(int opening,bool community=false){
   if(Filed||Campaign163.Active<0)return;
   if(!Menu16.FreeExploration){
+   // Freeze what Miguel could substantiate at press time, even if he
+   // later talks to more people or completes the album after the credits.
+   Campaign163.SetInt(NightEdition,Observations());
    Campaign163.SetInt(Article,Passage(community));
    if(VillageDialogue10.AnyHelp||Campaign163.GetInt("Colares.Replies179")!=0)Campaign163.SetInt("Colares.Help17",1);
   }
@@ -50,7 +53,8 @@ public sealed partial class Narrative121:MonoBehaviour {
  }
  internal static string Heading(int opening)=>Lex.Key("Press.head"+opening);
  internal static string Lead(int opening)=>NewCopy&&opening==1?Word("radio"):Lex.Key("Press.lead"+opening);
- internal static string CrossingLine=>CampaignDirector174.Reply==0?Lex.Key("Press.knock"):CampaignDirector174.Line("end");
+ internal static string CrossingLine=>CampaignDirector174.Reply==0?Lex.Key("Press.knock"):
+  Corroborated?Lex.Key("Night.wake"+CampaignDirector174.Reply):CampaignDirector174.Line("end");
  internal static string Account(){
   if(NewCopy)return Paragraph(Published);
   int id=Campaign163.GetInt("Colares.LastProof164")-1;

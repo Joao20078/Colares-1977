@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## A segunda via · Colares — 1977
+
+Os ensaios usam aproximação automatizada e tempo de captura controlado. Não medem a duração de uma partida humana nem o desempenho em 1080p. Restam revisão linguística e combinações editoriais fora das rotas testadas. A primeira tentativa de validar a fotografia não encontrou o registro no prazo fixo do teste. O ensaio passou a aguardar a gravação assíncrona. [Limites e evidências](My%20project/QA/Narrativa.md).
+
 ## Dynamic Horror Director · Colares — 1977
 
 A distribuição dos encontros em percursos humanos completos e o conforto de pessoas fotossensíveis ainda precisam de avaliação. A medição anterior abaixo da meta de 60 FPS continua em aberto. As amostras de Play Mode com tempo acelerado não medem desempenho. [Cobertura, falhas de ensaio e limites](My%20project/QA/HorrorDirector.md).

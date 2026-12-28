@@ -496,7 +496,10 @@ public sealed class PhotoArchive45 : MonoBehaviour {
   style.wordWrap=true;style.alignment=TextAnchor.MiddleLeft;
   float width=Mathf.Min(Screen.width*.69f,style.CalcSize(Lex.Content(message)).x+25);
   float height=style.CalcHeight(Lex.Content(message),width-16)+10;
-  var box=new Rect(18,Screen.height*.947f-height,width,height);
+  // When the finder drops, the canoe and other contextual commands
+  // reclaim the bottom row. Keep the receipt above it until it fades.
+  float bottom=Screen.height*(aiming?.947f:.832f);
+  var box=new Rect(aiming?18:Screen.width*.035f,bottom-height,width,height);
   RetroPrompt143.Ink(box,new Color(.023f,.034f,.026f,.91f));
   Lex.Label(new Rect(box.x+8,box.y,width-16,height),message,style);
  }

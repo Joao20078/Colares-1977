@@ -55,6 +55,8 @@ namespace Colares.EditorTools {
    else if(Arg("-finish18"))path="QA/Screenshots/RC18/"+(Arg("-door179")?(Arg("-prior18")?"Antes":"Depois"):Arg("-ui176")?"Opcoes":Arg("-backup168")?"Reserva":Arg("-legacy18")?"Anterior":Arg("-reload168")?"Retorno":Arg("-atlas18")?"Legendas":"Campanha")+"/";
    else if(Arg("-print17"))path="QA/Screenshots/RC17/"+(Arg("-backup168")?(Arg("-renew17")?"Retomada":Arg("-skip17")?"Pulo":Arg("-old17")?"SemAcordo":"Revisao"):Arg("-old17")?"Anterior":Arg("-variety13")?"Reserva":"Comunidade")+(Arg("-reload168")?"Salvo/":"/");
    if(Arg("-vila16"))path="QA/Screenshots/Vila16/"+(Arg("-passo16")?(Arg("-limpo16")?"Acesso":"Folhas"):Arg("-antes16")?"Antes":Arg("-alt16")?"Outras":Arg("-reload168")?"Retorno":"Depois")+"/";
+   if(Arg("-noite"))path="QA/Screenshots/Narrativa/"+(Arg("-alternativa21")?"Desvio":Arg("-reload168")?"Volta":"Historia")+"/";
+   if(Arg("-depoimentos"))path="QA/Screenshots/Narrativa/Relatos/";
    Directory.CreateDirectory(path);
    Debug.Log($"RC159 captura {id} {Screen.width}x{Screen.height}");
    ScreenCapture.CaptureScreenshot(path+id+".png");

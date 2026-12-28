@@ -49,7 +49,13 @@ namespace Colares
         internal static void Sign(int chapter,Investigation11 book){
             if(ByField(chapter,book))Campaign163.SetInt(FieldRoute,Written|(1<<(chapter-1)));
         }
-        internal static string Note(int chapter)=>Lex.Key((Signed(chapter)?"Pace.note":"Thread.")+chapter);
+        internal static string Note(int chapter){
+            if(Signed(chapter))return Lex.Key("Pace.note"+chapter);
+            // A written account can settle the chapter even if the player
+            // declined to answer Bento. Never invent a gesture on that route.
+            if(chapter==8&&Reply!=1)return Lex.Key(Reply==2?"Night.still":"Night.unsure");
+            return Lex.Key("Thread."+chapter);
+        }
         // A single lead for the HUD, journal and paper map. Optional papers
         // remain collectible out of order. A paper never stands in for a witness.
         internal static string Direction(int id)=>Lex.Key(id switch{

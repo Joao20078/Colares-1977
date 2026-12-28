@@ -72,7 +72,14 @@ public sealed class Cinematic15 : MonoBehaviour {
 
  }
  internal int NextFilm=>next;
- float settle;
+ float settle,breathingRoom;
+ int reviewLanguage;
+ // Let the player put the page down before starting a new shot. A page
+ // found while reviewing another lead must never inherit its outgoing iris.
+ internal void PickedUpPage(){
+  settle=0;
+  breathingRoom=Time.time+1.65f;
+ }
  // The chapter number changes on projection. Collecting a page alone does not
  // announce the next chapter or the epilogue. Keep the room's exit hint available.
  internal bool WaitingForCut=>!playing&&settle>0;
@@ -96,8 +103,8 @@ public sealed class Cinematic15 : MonoBehaviour {
     Mathf.SmoothStep(0,1,Mathf.InverseLerp(settleLength-.55f,settleLength,settle)):0;
  internal bool AtFirstRoom=>next==1&&!Menu16.FreeExploration&&investigation&&gameplay&&
     CampaignDirector174.ReadyToWrite(1,investigation)&&CampaignDirector174.InLodging(gameplay.transform.position,investigation);
- internal void RestoreFilms(int cursor){Finish();settle=0;next=Mathf.Clamp(cursor,0,thresholds.Length);nextTrip=0;}
- public void ResetStory(){Finish();settle=0;next=0;}
+ internal void RestoreFilms(int cursor){Finish();settle=0;breathingRoom=Time.time+.95f;next=Mathf.Clamp(cursor,0,thresholds.Length);nextTrip=0;}
+ public void ResetStory(){Finish();settle=breathingRoom=0;next=0;}
  bool readingPaused;
  int language=-1;
  float readingTime,windowStart=-1,windowRate=1;
@@ -125,8 +132,10 @@ public sealed class Cinematic15 : MonoBehaviour {
   if(beat==23&&StoryEvents1211.Found(7))subtitle=Lex.Key("Trail.result7");
   int memory=CampaignDirector174.Reply;
   if(beat==8&&memory!=0)subtitle=CampaignDirector174.Line("dial");
-  if(beat==13)subtitle=Lex.Key("West.sheet");
-  if(beat==21&&memory!=0)subtitle=CampaignDirector174.Line("note");
+  if(beat==12&&Narrative121.RiverImage)subtitle=Lex.Key("Night.frame");
+  if(beat==13)subtitle=Lex.Key(Narrative121.RiverImage?"Night.print":"West.sheet");
+  if(beat==21&&memory!=0)subtitle=Narrative121.CrossingNote;
+  if(beat==20&&StoryEvents1211.Found(5)&&StoryEvents1211.Found(6))subtitle=Lex.Key("Night.trail");
   if(beat==14)subtitle=Narrative121.Word("carbon");
   if(beat==22&&Campaign163.GetInt("Colares.OffRecord12")!=0)subtitle=Narrative121.Word("promiseNote");
   if(beat==23&&(VillageDialogue10.AnyHelp||Campaign163.GetInt("Colares.Replies179")!=0)&&!StoryEvents1211.Found(7))subtitle=Narrative121.Word("community");
@@ -137,12 +146,23 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  static float SecondsFor(string text,bool asian,float speed){
   if(string.IsNullOrEmpty(text))return 0;
-  float units=0;
+  float units=0,pauses=0;
+  bool punctuation=false;
   foreach(char c in text){
-   if(char.IsLowSurrogate(c)||char.IsControl(c))continue;
-   units+=char.IsPunctuation(c)?2:char.IsWhiteSpace(c)?.45f:1;
+   if(char.IsLowSurrogate(c))continue;
+   if(c=='\n'){pauses+=.28f;continue;}
+   if(char.IsWhiteSpace(c)||char.IsControl(c)){units+=.4f;continue;}
+   // Count a cluster ("?!", "...") as a single pause. Apostrophes and
+   // quotation marks inside the translated line are not sentence breaks.
+   float stop=c switch{
+    '.' or '…' or '?' or '!' or '。' or '？' or '！'=>.29f,
+    ',' or '、' or '，' or '—' or ':' or ';'=>.13f,_=>0
+   };
+   if(!punctuation)pauses+=stop;
+   punctuation=stop>0;
+   units+=char.IsPunctuation(c)?.35f:1;
   }
-  return Mathf.Max(1.85f,.85f+units/((asian?7.4f:15.2f)*Mathf.Clamp(speed,.5f,1.5f)));
+  return Mathf.Max(2.1f,.78f+(pauses+units/(asian?7.4f:15.2f))/Mathf.Clamp(speed,.5f,1.5f));
  }
  void ReadingWindow(out float start,out float end){
   if(prologue){start=0;end=IntroSeconds;return;}
@@ -701,13 +721,19 @@ public sealed class Cinematic15 : MonoBehaviour {
     localTime=t;
     if(id==25){
      var lens=cinematic.transform;
-     if(phase<1&&t>.315f){phase=1;SoundAtHull(lens,false);}
-     if(phase<2&&t>.361f){phase=2;SoundAtHull(lens,false);}
+     // Celina heard the answer before Miguel moved. On that route,
+     // let it arrive from the departing boat BEFORE the two shore knocks.
+     bool reversed=memory==1&&Narrative121.Corroborated;
+     if(phase<1&&t>(reversed?.29f:.315f)){phase=1;SoundAtHull(lens,reversed);}
+     if(phase<2&&t>(reversed?.47f:.361f)){phase=2;SoundAtHull(lens,false);}
      if(phase<3&&t>AnswerAt(memory)){
       phase=3;
-      if(memory==1){
+      if(reversed)SoundAtHull(lens,false);
+      else if(memory==1){
        var answer=lens.position+lens.forward*5+Vector3.down;
        AmbientSound130.Play(Cue.Wood,AmbientSound130.Bus.Fenomenos,answer,.6f,true,.73f);
+      }else if(memory==2&&Narrative121.Corroborated){
+       AmbientSound130.Play(Cue.Wood,AmbientSound130.Bus.Fenomenos,lens.position+Vector3.down*1.2f,.46f,true,.69f);
       }else SoundAtHull(lens,true);
      }
      float wake=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.36f,.53f,t))*
@@ -735,7 +761,7 @@ public sealed class Cinematic15 : MonoBehaviour {
  }
  // The unanswered crossing has a longer silence. The subtitle must not
  // reveal the reply before Miguel hears it.
- static float AnswerAt(int memory)=>memory==2?.735f:.612f;
+ static float AnswerAt(int memory)=>memory==2?.735f:memory==1&&Narrative121.Corroborated?.545f:.612f;
  const float DeskAt=4.4f,ReturnAt=15.8f,PressCut=.535f,LastCut=.766f;
  bool ReadingBack=>sequence==8&&beat==24&&elapsed>=ReturnAt;
  bool readerShot;
@@ -772,15 +798,23 @@ public sealed class Cinematic15 : MonoBehaviour {
       PhotoArchive45.ClosedFrame==Time.frameCount)return;
    bool confirm=Tap(ReviewButton);
    bool requestScene=WalkOn&&Tap(Cmd.Next);
+   if(settle>0&&reviewLanguage!=Lex.Language)settle=0;
    if(settle<=0){
     watchScene=false;
     if(View176.Active.holdLine&&!confirm&&!requestScene)return;
+    reviewLanguage=Lex.Language;
+    // Reserve a full reading window plus the outgoing iris. Do not drop
+    // a manual request for a scene made during the pickup animation.
     settleLength=Mathf.Max(CampaignDirector174.PauseBefore(next),
-      SecondsFor(Lex.Show(Deduction),Lex.Asian,View176.Active.readingSpeed));
+      SecondsFor(Lex.Show(Deduction),Lex.Asian,View176.Active.readingSpeed))+.66f;
     Phenomena12.Rest(8);
    }
    if(requestScene)watchScene=true;
    if(confirm||requestScene)settleLength=Mathf.Min(settleLength,settle+.72f);
+   if(Time.time<breathingRoom){
+    // Review requests are latched even at the end of a pickup.
+    settle=Mathf.Max(settle,.001f);return;
+   }
    settle+=Mathf.Min(.1f,Time.deltaTime);
    if(settle<settleLength)return;
    if(WalkOn&&!watchScene){

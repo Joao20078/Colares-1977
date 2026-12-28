@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Ho tempo fino ad allora per ascoltare le famiglie. L\u2019ultima volta che promisi riservatezza, il suo nome fin\xEC in prima pagina."
+    m_Localized: "L'ultima volta promisi il silenzio. Il suo nome fin\xEC in prima pagina. Porto ancora il ritaglio con me."
     m_Metadata:
       m_Items: []
   - m_Id: 80
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 84
-    m_Localized: "Bento indic\xF2 l\u2019entroterra. Cancellai la freccia verso il fiume."
+    m_Localized: "\xABPrima di tirarci dentro mio nipote, guardi cosa ha visto da qui.\xBB Bento mi capovolse il taccuino."
     m_Metadata:
       m_Items: []
   - m_Id: 85
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: Quasi mezzanotte. Ho riposto la macchina fotografica. Il riflesso continuava ad avvicinarsi.
+    m_Localized: Quasi mezzanotte. Volevo la riva e il riflesso nella stessa foto.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -387,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 93
-    m_Localized: "\xABProvi a scioglierlo, Miguel. La nonna legava cos\xEC la nostra amaca.\xBB"
+    m_Localized: "\xABNonna faceva due nodi per fissare l'amaca. Faccio gli stessi alla campana.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 94
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 95
-    m_Localized: "\xABMetta i piedi dove li metto io. Se sente tre passi, si fermi.\xBB"
+    m_Localized: "\xABMio fratello porta la farina di qui. Riconoscerei il suo passo a occhi chiusi.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 96
@@ -403,11 +403,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 97
-    m_Localized: "La foto oscillava. Sul retro, a matita, qualcuno aveva scritto \xABChi ha risposto?\xBB"
+    m_Localized: "La foto oscill\xF2. Ant\xF4nio abbass\xF2 la voce. \xAB\xC8 a casa. Ho chiuso io la porta.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 98
-    m_Localized: "\u201CPuoi scriverci. Lasciate il mio nome.\u201D"
+    m_Localized: "\xABSe racconta il fatto riconosceranno il sentiero. Se dice a chi \xE8 successo perdo il lavoro.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 99
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sono Miguel Almeida, del giornale di Bel\xE9m. Sono arrivato a Colares di notte. Il barcaiolo torna solo alle quattro."
+    m_Localized: "Sono Miguel Almeida, cronista a Bel\xE9m. La marea mi trattiene a Colares fino alle quattro. Il giornale vuole un nome."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -2393,11 +2393,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 594
-    m_Localized: Chi era con te?
+    m_Localized: Joana, potevano essere gli spiccioli nel cassetto?
     m_Metadata:
       m_Items: []
   - m_Id: 595
-    m_Localized: "Nessuno. Pi\xF9 tardi ho sentito Bento era ancora sulla riva del fiume. Mi ha detto di una luce. Non ha mai parlato di un suono."
+    m_Localized: Avevo riposto la bilancia per chiudere. Quando ho risentito il tintinnio ho guardato nel cassetto degli spiccioli.
     m_Metadata:
       m_Items: []
   - m_Id: 596
@@ -2421,7 +2421,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 601
-    m_Localized: C'e' del ferro nel fermaglio sulla mia borsa. L'ago si e' sistemato quando ho spostato la borsa.
+    m_Localized: "Ho allontanato il fermaglio di ferro e l'ago si \xE8 fermato. Un segno in meno sulla carta. Meno male che uso la matita."
     m_Metadata:
       m_Items: []
   - m_Id: 602
@@ -2565,7 +2565,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 637
-    m_Localized: "L\u2019ora in cui hanno bussato. Solo dopo ho chiesto cos\u2019era successo."
+    m_Localized: "Una madre \xE8 venuta a prendere il sandalo della figlia. Ho segnato l'ora per abitudine. Lo conterebbe come un altro caso?"
     m_Metadata:
       m_Items: []
   - m_Id: 638
@@ -2605,7 +2605,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 647
-    m_Localized: Alcuni vicini hanno cambiato le loro storie dopo aver parlato tra di loro. Chiedete quello che ognuno ha visto prima.
+    m_Localized: "La tenda \xE8 di mia figlia. Scriva pure che la casa si illumin\xF2. Della tenda non dica nulla."
     m_Metadata:
       m_Items: []
   - m_Id: 648
@@ -2613,23 +2613,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 649
-    m_Localized: "Se c'\xE8 un record di interferenze confrontarlo con i giorni piovosi. La mia radio era vecchia."
+    m_Localized: "Chi mi paga la riparazione se lo restituisco cos\xEC? Fa i capricci solo quando esco dalla stanza."
     m_Metadata:
       m_Items: []
   - m_Id: 650
-    m_Localized: "La trasmissione \xE8 tornata senza che toccassi il quadrante."
+    m_Localized: "Col grasso \xE8 venuto via il cinque. Se dico dodici \xE8 perch\xE9 sto leggendo la carta."
     m_Metadata:
       m_Items: []
   - m_Id: 651
-    m_Localized: I registri della cappella non possono spiegare tutto. Potrebbero aiutare a stabilire la data.
+    m_Localized: "Oggi ho spazzato la cappella tre volte. Ogni volta che apro c'\xE8 sabbia sotto la stessa panca."
     m_Metadata:
       m_Items: []
   - m_Id: 652
-    m_Localized: Ricordo la pioggia sul tetto. E 'difficile essere sicuri del resto.
+    m_Localized: "Quando piove apro la cappella. C'\xE8 chi preferisce aspettare dentro piuttosto che tornare a casa da solo."
     m_Metadata:
       m_Items: []
   - m_Id: 653
-    m_Localized: "Pi\xF9 lontano lungo il sentiero gli alberi si nascondono quasi tutto il cielo. Non potevo seguire il bagliore."
+    m_Localized: Se scrive della scorciatoia, domani aspetteranno mio fratello sul ponte. Dica solo che era sul sentiero.
     m_Metadata:
       m_Items: []
   - m_Id: 654
@@ -3497,7 +3497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870
-    m_Localized: Poco dopo mezzanotte le case si fecero buie. Da uno spiraglio una famiglia aspettava ancora le canoe.
+    m_Localized: "A Colares c'\xE8 ancora chi lascia una luce alla finestra per guidare le canoe. Stanotte nessuno si \xE8 trovato d'accordo sulla sua origine."
     m_Metadata:
       m_Items: []
   - m_Id: 871
@@ -3849,7 +3849,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 958
-    m_Localized: Segui il sentiero a nord dietro la cappella.
+    m_Localized: I passi tornano? Percorri il sentiero a nord della cappella.
     m_Metadata:
       m_Items: []
   - m_Id: 959
@@ -3941,7 +3941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 981
-    m_Localized: Mi fermo sempre qui ad avvolgere la corda, signor Miguel. Oggi mi sono fermato e ho sentito altri due passi.
+    m_Localized: Mio nipote riconosce il mio passo da lontano. Mi sono fermato qui alle cime. Giura di aver sentito altri due passi.
     m_Metadata:
       m_Items: []
   - m_Id: 982
@@ -3957,7 +3957,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 985
-    m_Localized: "Ci sono passato di giorno. Anch\u2019io ho sentito qualcuno tornare."
+    m_Localized: Mio fratello fa passi corti quando porta la farina. L'ho sentito dietro di me. Il sacco ero andato a prenderlo io.
     m_Metadata:
       m_Items: []
   - m_Id: 986
@@ -4109,11 +4109,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1023
-    m_Localized: "Alla curva prima dell\u2019ambulatorio, la foresta si \xE8 illuminata dal basso."
+    m_Localized: I vicini vedevano ancora la finestra illuminata dopo la chiusura della bottega.
     m_Metadata:
       m_Items: []
   - m_Id: 1024
-    m_Localized: "Le stesse iniziali. La data \xE8 quella della visita."
+    m_Localized: "Quando si \xE8 spenta la luce? All'ambulatorio qualcuno avr\xE0 guardato l'ora."
     m_Metadata:
       m_Items: []
   - m_Id: 1025
@@ -4621,7 +4621,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1151
-    m_Localized: "La bottega guarda a est. Sul retro della foto, a matita, c\u2019\xE8 scritto \xABovest\xBB."
+    m_Localized: "Nella lettera, una finestra accesa sull'acqua. Ho girato la foto. Chi ha scritto \xABponente\xBB sul retro?"
     m_Metadata:
       m_Items: []
   - m_Id: 1152
@@ -4637,7 +4637,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1155
-    m_Localized: "N\xE9 ora n\xE9 firma sull\u2019ultimo foglio. Tacer\xF2 il nome e distinguer\xF2 ci\xF2 che ho visto da ci\xF2 che mi hanno raccontato."
+    m_Localized: Nella capanna il legno ha battuto su una mano. In barca, cosa mi ha fatto venire voglia di rispondere?
     m_Metadata:
       m_Items: []
   - m_Id: 1156
@@ -4701,7 +4701,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1171
-    m_Localized: "A matita sull\u2019ansa \xB7 \xAB18:12. La musica \xE8 cessata\xBB."
+    m_Localized: "Alla curva, a matita \xB7 \xAB21:12. La musica si ferma\xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 1172
@@ -4741,7 +4741,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181
-    m_Localized: "Ho sviluppato il rullino. Tra la luce e il molo \xE8 apparso un remo che non avevo visto nel mirino."
+    m_Localized: "Solo luce nel mirino. Una pagaia nella foto. La confronter\xF2 con l'altra."
     m_Metadata:
       m_Items: []
   - m_Id: 1182
@@ -4853,7 +4853,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1209
-    m_Localized: "Le sei e cinque di sera. L\u2019ho segnato sulla mano. Sul foglio qualcuno aveva gi\xE0 scritto dodici."
+    m_Localized: "Le nove e cinque. L'ho scritto sulla mano. Quando ho aperto la carta, qualcuno ci aveva gi\xE0 messo dodici."
     m_Metadata:
       m_Items: []
   - m_Id: 1210
@@ -5205,7 +5205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1297
-    m_Localized: Cercavo una firma. Sul retro trovai solo la mia.
+    m_Localized: "La matita non ha ancora toccato il foglio. Sul retro leggo gi\xE0 il mio nome."
     m_Metadata:
       m_Items: []
   - m_Id: 1298
@@ -5305,19 +5305,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1322
-    m_Localized: "Il custode ha disegnato ci\xF2 che ha visto. Cerca il quaderno sul tavolino nella cappella a nord."
+    m_Localized: Una canoa dentro? Guarda il quaderno sul tavolino laterale della cappella a nord.
     m_Metadata:
       m_Items: []
   - m_Id: 1323
-    m_Localized: "Leggi il biglietto in fondo alla cappella, vicino all\u2019altare."
+    m_Localized: Chi ha passato qui la notte? Leggi il biglietto accanto all'altare della cappella.
     m_Metadata:
       m_Items: []
   - m_Id: 1324
-    m_Localized: "Torna per la strada della cappella. La lettera \xE8 in sala nella seconda casa a sinistra."
+    m_Localized: Chi usa il ponte? Torna dalla cappella. Lettera in sala, seconda casa a sinistra.
     m_Metadata:
       m_Items: []
   - m_Id: 1325
-    m_Localized: Cosa si sente dalla capanna? Attraversa il ponte sul torrente a est e leggi il racconto sul tavolo.
+    m_Localized: Cosa ha bussato nella capanna? Attraversa il ponte a est e leggi il racconto sul tavolo.
     m_Metadata:
       m_Items: []
   - m_Id: 1326
@@ -5402,6 +5402,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1346
     m_Localized: "La luce sulle cime si \xE8 spenta. Se n\u2019\xE8 accesa un\u2019altra pi\xF9 in basso. La radio della capanna ha fatto uno scatto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1347
+    m_Localized: "Miguel, ho lasciato il caff\xE8. L'ultima canoa \xE8 partita. Se vuoi ancora sentire Bento, cercalo vicino alle cime sul molo prima che cambi la marea."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1348
+    m_Localized: "L'orologio a muro era di nuovo indietro. Raimundo si \xE8 scritto l'ora sulla mano. Lavando via il grasso mi ha chiesto di leggere quel che restava."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1349
+    m_Localized: "Chi ha passato qui la notte pu\xF2 lasciare un messaggio per il giornale. Piegate il foglio col nome all'interno. Luzia porta i messaggi alle famiglie sul sentiero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350
+    m_Localized: "\xABSull'altra riva\xBB, disse l'uomo sul molo. La donna mi tir\xF2 la manica. \xABDia le spalle al fiume. Era dietro le case.\xBB Entrambi sentirono spegnersi il motore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1351
+    m_Localized: "Bel\xE9m vuole un titolo prima che torni la barca. Nella piega del ritaglio si legge ancora il nome che promisi di tacere. Stavolta lascio una copia qui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352
+    m_Localized: Ho spento la luce della bottega e chiuso la porta. Il vicino giura che la finestra era ancora illuminata. Dal suo posto si vede solo nell'acqua.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353
+    m_Localized: "Dalla panca alla porta, il tetto della bottega copre il fiume. Il custode ha disegnato due panche e una prua fra loro. Sotto ha scritto \xABqui\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354
+    m_Localized: "L'orecchio sulla parete. Due colpi. Alzai la mano per rispondere. Il legno batt\xE9 sul palmo aperto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1355
+    m_Localized: "Miguel, ogni settimana porto la farina sul ponte. Nella capanna le ho scritto cosa ho sentito. Se pubblica il mio nome, chi lo attraverser\xE0 con me?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1356
+    m_Localized: "Bozza. Stavo per scrivere \xABtutto il paese\xBB. Alcune famiglie sul registro hanno solo sentito. Altre cercavano chi non era rientrato dal fiume."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1357
+    m_Localized: Per la fine della canzone risultano le 21:05 e le 21:12. Gli orologi si regolavano con quella stessa radio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358
+    m_Localized: "Nella mia foto una canoa scura taglia la luce. Il remo \xE8 ritto. Dal molo non ho visto nessuno remare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1359
+    m_Localized: "Sul quaderno della cappella c'\xE8 una canoa fra due panche. Secondo una testimonianza il disegno indica dove si sent\xEC strisciare la chiglia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1360
+    m_Localized: "Bento vide le mie mani sulla valigia. Celina mi vide bussare. Sent\xEC il colpo prima che muovessi la mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1361
+    m_Localized: "Bento sent\xEC il colpo sotto il piede. Celina vide il piede sollevato quando il legno risuon\xF2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362
+    m_Localized: "Stavolta la risposta \xE8 arrivata prima. Poi i due colpi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363
+    m_Localized: Sollevai i piedi dal fondo della canoa. Sentii il terzo colpo nei talloni.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1364
+    m_Localized: Se Celina l'ha visto, le credo. Ma non mi chieda di dimenticare la valigia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1365
+    m_Localized: Celina ha ragione. Stavo facendo un altro passo. Sento ancora il formicolio sotto il piede.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1366
+    m_Localized: Nel mirino vedevo la luce e i pali. Nient'altro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1367
+    m_Localized: "Se l'altra foto \xE8 di stanotte, forse all'ambulatorio sanno l'ora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1368
+    m_Localized: "Ho disegnato la bottega capovolta. Solo cos\xEC la finestra era dalla parte giusta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1369
+    m_Localized: La via del ritorno sparisce nella piega. Ho ancora carbone sulle dita.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370
+    m_Localized: "La campana \xE8 lontana. Qui la fotografia oscilla al suo ritmo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371
+    m_Localized: "Sulla barca tenni ferma la mano. Nella capanna il legno cerc\xF2 un'altra mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1372
+    m_Localized: Nella capanna una mano aperta. Nel mio taccuino due colpi e uno spazio bianco.
     m_Metadata:
       m_Items: []
   references:

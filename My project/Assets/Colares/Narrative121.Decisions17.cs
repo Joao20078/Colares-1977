@@ -47,8 +47,30 @@ public sealed partial class Narrative121 {
  }
  internal static string LastLine=>!NewCopy?Lex.Key("Via.name"):
   Word(Published>=FirstQuote?"signed":Published==Quiet||Campaign163.GetInt(Terms)!=0?"promise":"alone");
+ // Edition zero belongs to previously filed reports. Bit 0 distinguishes
+ // a new edition with no corroborations from a legacy copy.
+ const string NightEdition="Colares.NightEdition";
+ const int Shore=2,Plate=4,Dial=8,Keel=16;
+ internal static bool RiverImage=>StoryEvents1211.Found(3)&&Campaign163.GetInt("Colares.Afterimage12")!=0;
+ static int Observations(){
+  int follow=Campaign163.GetInt("Colares.Follow15");
+  return 1|(CampaignDirector174.Reply!=0&&Campaign163.GetInt("Colares.Bank174")!=0?Shore:0)
+   |(RiverImage&&Campaign163.GetInt("Colares.RiverPrint179")==2?Plate:0)
+   |((follow&2)!=0?Dial:0)|((follow&4)!=0?Keel:0);
+ }
+ static int Sources=>Filed?Campaign163.GetInt(NightEdition):Observations();
+ internal static bool Corroborated=>(Sources&Shore)!=0;
+ internal static string CrossingNote=>Corroborated?Lex.Key("Night.shore"+CampaignDirector174.Reply):CampaignDirector174.Line("note");
+ static string EvidenceParagraph(){
+  int sources=Sources;
+  // Only report what is visible on the print, not the family or the source.
+  if((sources&Plate)!=0)return Lex.Key("Night.negative");
+  if((sources&Dial)!=0)return Lex.Key("Night.clocks");
+  if((sources&Keel)!=0)return Lex.Key("Night.nave");
+  return null;
+ }
  static int Passage(bool community){
-  if(!community)return (Campaign163.GetInt("Colares.FieldRoute13")&8)!=0?Field:Paper;
+  if(!community)return RiverImage||(Campaign163.GetInt("Colares.FieldRoute13")&8)!=0?Field:Paper;
   return SelectAccount(Campaign163.GetInt(Terms),Reader17);
  }
  static int SelectAccount(int terms,int reader){
@@ -57,7 +79,7 @@ public sealed partial class Narrative121 {
   return Quiet;
  }
  static string Paragraph(int passage)=>passage switch{
-  Paper=>Word("records"),Field=>Word("field"),
+  Paper=>EvidenceParagraph()??Word("records"),Field=>EvidenceParagraph()??Word("field"),
   >=FirstQuote and <10=>Word("public"+(passage-FirstQuote)),_=>Word("street")
  };
  internal static string Preview(bool community)=>Paragraph(Passage(community));
@@ -70,6 +92,10 @@ public sealed partial class Narrative121 {
  }
  internal static string Reflection17(int index){
   if(index==0)return Word("motive");
+  if(index==1&&Corroborated)return CrossingNote;
+  if(index==3&&!StoryEvents1211.Found(3))return Lex.Key("Night.shop");
+  if(index==5&&(Campaign163.GetInt("Colares.Follow15")&4)!=0)return Lex.Key("Desk15.end2");
+  if(index==6&&!StoryEvents1211.Found(6))return Lex.Key("Night.ink");
   if(index==2&&(Campaign163.GetInt("Colares.Follow15")&2)!=0)return Word("tuning");
   if(index==4)return Word("dates");
   if(index==6&&Campaign163.GetInt(Terms)!=0)return Word("promiseNote");

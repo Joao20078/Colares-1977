@@ -1,5 +1,9 @@
 # Estado
 
+## A segunda via · Colares — 1977
+
+A campanha noturna agora cruza as versões do casco, os sete minutos de Raimundo, a fotografia e a confidencialidade da matéria. O JSON continua na versão 2. [Relatório da revisão narrativa](My%20project/QA/Narrativa.md) · [Galeria do Editor](My%20project/QA/Narrativa.html). Sem nova build.
+
 ## Dynamic Horror Director · Colares — 1977
 
 O diretor de terror agora coordena o ritmo de encontros, luzes e ruídos durante a noite. Há cinco faixas de tensão, cinco novos acontecimentos regionais, recuperação por slot e uma opção de intensidade independente da redução de clarões. O conteúdo entra pelo componente já presente na cena. Sem build. [Relatório e escopo dos testes](My%20project/QA/HorrorDirector.md) · [Galeria](My%20project/QA/HorrorDirector.html).

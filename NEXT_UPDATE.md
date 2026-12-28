@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## A segunda via · Colares — 1977
+
+Partir da [revisão narrativa](My%20project/QA/Narrativa.md). Validar no percurso contínuo as dicas na saída do quarto e no retorno pelo ramal. Revisar a voz de cada personagem nos dez idiomas e experimentar autorização e sigilo com diferentes fontes. Conservar os perfis de teste anteriores.
+
 ## Dynamic Horror Director · Colares — 1977
 
 Partir do [Dynamic Horror Director](My%20project/QA/HorrorDirector.md). Observar jogadores entrando nas casas e chegando ao cais por ângulos diferentes, em uma partida sem condução, com os três valores de intensidade. Comparar a duração das pausas após o diálogo com Bento e depois da fotografia do rio. Medir o custo no pior trecho de chuva antes de decidir se é preciso ajustar a densidade dos efeitos.

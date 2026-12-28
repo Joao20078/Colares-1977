@@ -1,5 +1,9 @@
 # Changelog
 
+## A segunda via · Colares — 1977
+
+O prazo do jornal, o recorte de Belém e a segunda via conduzem os oito capítulos. As entrevistas distinguem o gesto de Miguel do que os outros ouviram. A matéria pode refletir a foto, o rádio ou a capela. O epílogo responde à conversa com Celina. Foram revistos dez documentos, a orientação no alto da tela, a leitura de legendas e o tempo após a coleta. São 60 entradas novas ou revistas nos dez idiomas. [Detalhes e testes](My%20project/QA/Narrativa.md).
+
 ## Dynamic Horror Director · Colares — 1977
 
 Entraram a presença no adro, o vulto que muda de distância na trilha, a sombra na soleira, a presença na água e a segunda luz na mata. O ritmo leva em conta o progresso, o lugar, o clima, o movimento e o que Miguel acabou de presenciar. Notas antigas mantêm os identificadores. O menu oferece intensidade original, reduzida e sem sustos súbitos nos dez idiomas. [Resultados no Editor](My%20project/QA/HorrorDirector.md).

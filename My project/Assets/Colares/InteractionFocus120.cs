@@ -75,7 +75,7 @@ public static class InteractionFocus120 {
   if(changed||!expansion)expansion=Object.FindAnyObjectByType<StoryExpansion19>();
   if(changed||!album)album=Object.FindAnyObjectByType<PhotoArchive45>();
  }
- return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||album.Aiming&&!allowViewfinder));}
+ return (journal&&journal.JournalOpen)||(expansion&&expansion.JournalOpen)||(album&&(album.AlbumOpen||(album.Aiming||album.Capturing)&&!allowViewfinder));}
  public static Component Target(){if(VillageDialogue10.ClosedFrame==Time.frameCount||Cinematic15.ClosedFrame==Time.frameCount)return null;if(frame==Time.frameCount)return target;frame=Time.frameCount;target=null;var c=View();if(!c||Blocked()||VillageDialogue10.Speaking)return null;if(hands&&hands.isActiveAndEnabled&&hands.Carrying)return target=hands;
  float rank=float.PositiveInfinity;
  var optional=OptionalArchive68.Current;

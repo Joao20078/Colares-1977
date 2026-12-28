@@ -165,7 +165,7 @@ namespace Colares.EditorTools {
    monitorHorror=Arg("-watchDH");
    bool baseline=Arg("-prior168"),detour=Arg("-detour168");
    int[] order={7,0,1,6,2,4,9,5,8,15,10,11,12,3,13,14};
-   int headline=detour?0:1;
+   int headline=detour||Arg("-noite")&&Arg("-alternativa21")?0:1;
    var folder=Path.GetFullPath("QA/SlotTests");
    Directory.CreateDirectory(folder);
    string marker=Path.Combine(folder,Arg("-horror173")?(Arg("-before173")?"before173.txt":detour?"detour173.txt":"story173.txt"):detour?"detour168.txt":"passage168.txt");
@@ -193,6 +193,8 @@ namespace Colares.EditorTools {
    if(Arg("-flow21"))marker=Path.Combine(folder,Arg("-fala21")?"fala21.txt":Arg("-atlas18")?"idiomas21.txt":Arg("-anterior21")?"anterior21.txt":Arg("-alternativa21")?"outra21.txt":"rota21.txt");
    if(Arg("-closed"))marker=Path.Combine(folder,Arg("-baselineCB")?"antesCB.txt":Arg("-viewsCB")?"depoisCB.txt":Arg("-ghostCB")?"sinaisCB.txt":Arg("-alternativa21")?"desvioCB.txt":"historiaCB.txt");
    if(Arg("-dynamic"))marker=Path.Combine(folder,Arg("-pulse14")?"pulsoDH.txt":Arg("-regional14")?"sinaisDH.txt":Arg("-comfortDH")?"confortoDH.txt":Arg("-alternativa21")?"desvioDH.txt":"historiaDH.txt");
+   if(Arg("-noite"))marker=Path.Combine(folder,Arg("-alternativa21")?"desvioNoite.txt":"historiaNoite.txt");
+   if(Arg("-depoimentos"))marker=Path.Combine(folder,"relatosNoite.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -282,6 +284,11 @@ namespace Colares.EditorTools {
     Assert(!film.Playing&&visitor.enabled&&motor.enabled&&inv.Total==expected&&Campaign163.Slot(0).completed&&
      Read<int>(film,"next")==9&&(StoryEvents1211.Recorded&127)==127,"Restaurar final e campo");
     Assert(Campaign163.Photos().Any(f=>f.EndsWith("-river.png")),"Foto do cais após reabertura");
+    if(Arg("-noite")){
+     Assert(EditionValue<bool>("Corroborated")&&Lex.Show(EditionValue<string>("CrossingLine"))==Lex.T("Night.wake1")&&
+       Lex.Show(EditionText("Account"))==Lex.T("Night.negative"),"Mesma edição depois de reiniciar");
+     Debug.Log($"NOITE nova sessão edição={Campaign163.GetInt("Colares.NightEdition")} {Lex.Show(EditionValue<string>("CrossingLine"))}");
+    }
     Debug.Log($"RC21 reabertura acervo={inv.Total} notas={StoryEvents1211.Recorded} fotos={Campaign163.Photos().Count()} fim={Campaign163.Slot(0).completed}");
     if(Arg("-vigiliaCB")){
      var bounce=GameObject.Find("Luz refletida na soleira")?.GetComponent<Light>();
@@ -426,9 +433,25 @@ namespace Colares.EditorTools {
     bool departure=false,returnShot=false,carbon=false,card=false,proof=false;
     bool story181=Arg("-story181");
     bool gapShot=false,answerShot=false;
+    int sampled=-1;bool sampledCard=false;
     int seen=0;bool paused12=false;
     for(int a=0;a<24000&&film.Playing;a++){
      float t=Read<float>(film,"elapsed");
+     if(Arg("-noite")){
+      int take=Read<int>(film,"beat");
+      float local=Read<float>(film,"localTime");
+      if(take>=0&&take!=sampled&&local>(take==25?.81f:.45f)&&!Read<bool>(film,"prologue")){
+       sampled=take;
+       var caption=(string)typeof(Cinematic15).GetMethod("Caption",Hidden).Invoke(film,null);
+       Debug.Log($"NOITE plano={take} leitura={Read<float>(film,"readingTime"):F2} legenda={Lex.Show(caption)}");
+       if(take is 0 or 2 or 4 or 8 or 11 or 12 or 13 or 14 or 17 or 20 or 21 or 23 or 26)Frame("plano-real-"+take);
+       if(take==25){
+        Assert(Read<int>(film,"phase")==3&&Lex.Show(caption)==Lex.T((Arg("-depoimentos")?"Hull.end":"Night.wake")+Campaign163.GetInt("Colares.Hull174")),"Ouvir antes da legenda de retorno");
+        Frame("terceiro");
+       }
+      }
+      if(!sampledCard&&take==26&&local>.75f){sampledCard=true;Frame("ficcao");}
+     }
      if(story181){
       int beatIndex=Read<int>(film,"beat");
       if(beatIndex>=0)seen|=1<<(beatIndex%3);
@@ -572,6 +595,28 @@ namespace Colares.EditorTools {
    }
    if(Arg("-flow21")){
     var flow=Flow21(menu,Film);while(flow.MoveNext())yield return flow.Current;
+    if(Arg("-acervoNoite")){
+     // Exercise a real pre-revision QA file without ever opening its
+     // directory for play or redirecting writes into the earlier session.
+     Assert(ControlsSession&&Application.productName=="ControlsQA159","Campanha isolada");
+     string previousSession=Guid.ParseExact(File.ReadAllText(Path.Combine(folder,"historiaDH.txt")).Trim(),"N").ToString("N");
+     string fixture=Path.Combine(folder,previousSession,"campaign-1.json");
+     var bytes=File.ReadAllBytes(fixture);
+     Campaign163.Close();
+     Campaign163.TestRoot=Path.Combine(folder,Guid.NewGuid().ToString("N"));
+     Directory.CreateDirectory(Campaign163.Root);
+     File.Copy(fixture,Campaign163.FileFor(0));
+     Campaign163.Scan();
+     Assert(Campaign163.Slot(0)!=null&&Campaign163.Slot(0).completed,"Arquivo anterior válido");
+     typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
+     menu.SendMessage("Load");yield return 30;
+     Assert(!film.Playing&&Read<int>(film,"next")==9&&inv.Total==9&&visitor.enabled&&motor.enabled&&
+       Campaign163.GetInt("Colares.NightEdition")==0&&Campaign163.Photos().Count()==1&&
+       Lex.Show(EditionText("Account"))==Lex.T("Print17.field")&&
+       Lex.Show(EditionValue<string>("CrossingLine"))==Lex.T("Hull.end1"),"Conservar ramo anterior");
+     Assert(File.ReadAllBytes(fixture).SequenceEqual(bytes),"Original intocado");
+     Debug.Log($"NOITE arquivo anterior versão={Campaign163.Slot(0).version} papéis={inv.Total} foto=1 filme=9 edição=0 texto={Lex.Show(EditionText("Account"))}");
+    }
     yield break;
    }
    if(Arg("-walk168")){

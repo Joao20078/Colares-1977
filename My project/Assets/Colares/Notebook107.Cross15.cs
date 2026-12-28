@@ -166,10 +166,10 @@ public sealed partial class Notebook107 {
    }
    for(int i=0;i<60;i++)Hand(i*6,27,i%5==0?6:2,i%5==0?2:1,soot);
    int minute=side==0?12:5;
-   Hand(180+minute*.5f,0,17,3,soot);Hand(minute*6,0,25,2,umber);
+   Hand(270+minute*.5f,0,17,3,soot);Hand(minute*6,0,25,2,umber);
    GUI.matrix=saved;
    Lex.Label(new(cx-r.width*.24f,r.y+69,r.width*.48f,r.height-69),
-    (side==0?investigation.Title(4)+"   18:12":"Raimundo   18:05"),Pen(small.fontSize,soot,TextAnchor.MiddleCenter,true));
+    (side==0?investigation.Title(4)+"   21:12":"Raimundo   21:05"),Pen(small.fontSize,soot,TextAnchor.MiddleCenter,true));
   }
  }
  void Sources(int n,GUIStyle ink,GUIStyle heading,GUIStyle small){
@@ -188,6 +188,8 @@ public sealed partial class Notebook107 {
    Source(tabsText[Photos],n==0?Lex.Key("Thread.trace"):PhotoArchive45.Caption(3));
    if(photos&&Stamp(Label(Cmd.Camera)+"   "+tabsText[Photos])){GoPrint(n);GUIUtility.ExitGUI();}
   }
+  if(n==0&&CampaignDirector174.Reply!=0&&Campaign163.GetInt("Colares.Bank174")!=0)
+   Source(tabsText[3]+"    /    "+Objectives1201.ResidentName(1),CampaignDirector174.Line("celina"));
   if(n==0&&StoryEvents1211.Found(7))Source(tabsText[Field]+"   /   "+Lex.Key("Locations.3"),Lex.Key("Trail.result7"));
   if(Interview(n))Source(tabsText[3]+"    /    "+Who(n),Lex.Key(StoryEvents1211.Heard(id)?"Trail.voice"+id:"Via.voice"+id));
   GUILayout.Space(12);

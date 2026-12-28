@@ -245,7 +245,7 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
   if(offered&&!ready)favourIndex=Add(CampaignDirector174.Topic(residentId,book));
   marginIndex=interviewed&&!Objectives1201.Annotated(residentId)&&
    notes[residentId].Available(book,Campaign163.GetInt(AnomalyDirector.Key,0))?Add(notes[residentId].prompt):-1;
-  bankIndex=Speaking.residentName=="Dona Celina"&&CampaignDirector174.Reply!=0&&
+  bankIndex=!Narrative121.Filed&&Speaking.residentName=="Dona Celina"&&CampaignDirector174.Reply!=0&&
    Campaign163.GetInt("Colares.Bank174")==0?Add(Lex.Key("Hull.follow")):-1;
   string tide=TideCase160.Question(residentId);
   tideIndex=tide!=null&&!TideCase160.Heard(residentId)?Add(tide):-1;
@@ -256,7 +256,8 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
    !Narrative121.Corrected(residentId)?Add(Lex.Key("Copy.ask")):-1;
   // A changed opinion is worth asking about again. The greeting already
   // gives the time-of-day reply, so it no longer needs a separate menu item.
-  contextIndex=known&&residentId<6&&(visitedTopics&3)==3?Add(Lex.Key("Life16.listen"+residentId)):-1;
+  contextIndex=known&&(visitedTopics&3)==3?
+   Add(Lex.Key(residentId<6?"Life16.listen"+residentId:"VillageDialogue.110")):-1;
   tradeIndex=residentId>=0&&residentId<trade.Length?Add(trade[residentId].ask):-1;
   Add(Lex.Key("VillageDialogue.108"));
   topics=prompts.ToArray();
@@ -307,7 +308,7 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
   }
   if(index==bankIndex){
    reactionAt=Time.time;
-   if(!Narrative121.Filed)Campaign163.SetInt("Colares.Bank174",1);
+   pendingBank=!Narrative121.Filed;
    lines=new[]{CampaignDirector174.Line("celina")};page=0;return;
   }
   lines=secondTopic?new[]{recordMargin?Objectives1201.Margins[residentId].answer:index==followupIndex?followupAnswer:contextAnswer}:mainLines;
@@ -329,18 +330,19 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
  }
  bool choosing;
  int returnMessage;
+ bool pendingBank;
  int choice,bankIndex=-1,favourIndex=-1;
  int privateIndex=-1;
  bool recordFavour,recordPrivate;
  public static int ClosedFrame {get;private set;}=-1;
- void Close(){pendingTerms=0;discussing=false;offerPair=resolvePair=-1;suggesting=false;if(Speaking){ClosedFrame=Time.frameCount;Phenomena12.Rest(16);}Speaking=null;lines=null;choosing=showing=trying=askingHull=false;
+ void Close(){pendingBank=false;pendingTerms=0;discussing=false;offerPair=resolvePair=-1;suggesting=false;if(Speaking){ClosedFrame=Time.frameCount;Phenomena12.Rest(16);}Speaking=null;lines=null;choosing=showing=trying=askingHull=false;
   if(instance==this)instance=null;}
  void OnDisable(){Close();}
  string question=Lex.Key("VillageDialogue.109"),followup,followupAnswer;
  bool secondTopic; string contextAnswer; bool returningVisit; int visitedTopics;
  void Open(VillageResident10 n){
   Phenomena12.Rest(16);
- instance=this;pendingTerms=0;discussing=false;returnMessage=0;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
+ instance=this;pendingBank=false;pendingTerms=0;discussing=false;returnMessage=0;reactionAt=-1;intonationAt=-10;askedHull=askingHull=false;
  heard=null;showing=trying=recordTide=recordProof=recordFavour=recordPrivate=false;
  suggesting=false;offerPair=resolvePair=-1;pendingDesk=-1;callbackId=-1; confidence=false;pendingTopic=0;page=0;choosing=false;choice=0;secondTopic=false;recordMargin=false;
  residentId=Objectives1201.ResidentIndex(n.residentName);
@@ -384,7 +386,7 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
  switch(n.residentName){
  case "Seu Bento":contextAnswer=progress>=8?Lex.Key("VillageDialogue.178"):Lex.Key("VillageDialogue.179");break;
  case "Dona Celina":contextAnswer=progress>=8?Lex.Key("VillageDialogue.180"):Lex.Key("VillageDialogue.181");break;
- case "Raimundo":contextAnswer=progress>=8?Lex.Key("VillageDialogue.182"):Lex.Key("VillageDialogue.183");break;
+ case "Raimundo":contextAnswer=(Campaign163.GetInt("Colares.Follow15")&2)==0?Lex.Key("VillageDialogue.182"):Lex.Key("VillageDialogue.183");break;
  case "Luzia":contextAnswer=progress>=8?Lex.Key("VillageDialogue.184"):Lex.Key("VillageDialogue.185");break;
  case "Antonio":case "Antônio":contextAnswer=progress>=8?Lex.Key("VillageDialogue.186"):Lex.Key("VillageDialogue.187");break;
  case "Francisca":contextAnswer=progress>=8?Lex.Key("VillageDialogue.188"):Lex.Key("VillageDialogue.189");break;
@@ -427,7 +429,8 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
  }
  if(CampaignDirector174.Reply!=0){
   // Preserve first-time testimony and the special post-publication greeting.
-  if(n.residentName=="Seu Bento")contextAnswer+="  "+CampaignDirector174.Line("bento");
+  if(n.residentName=="Seu Bento"&&Narrative121.Corroborated)
+   contextAnswer=Lex.Key("Night.bento"+CampaignDirector174.Reply);
  }
  // Directions are offered once, only while Raimundo and Miguel are still at the landing.
  if(n.residentName=="Raimundo"&&!returningVisit&&(visitedTopics&2)==0&&inv&&inv.Total==0&&!Menu16.FreeExploration&&
@@ -443,8 +446,10 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
   intro=Lex.Key("Via.back"+residentId);
  if(Narrative121.Filed&&!AnomalyDirector.Active&&n.Unease<.22f&&Narrative121.AfterPress(residentId) is string reaction)
   intro=reaction;
- // Joana and Nilo reserve their last observation for the context question.
- mainLines=progress>=4&&later!=contextAnswer?new[]{intro,n.testimony??"",detail,later}:new[]{intro,n.testimony??"",detail};lines=mainLines;Speaking=n;
+ // Keep the detail with the testimony. Save later observations for
+ // a separate question, including Joana and Nilo's last remarks.
+ mainLines=string.IsNullOrEmpty(n.testimony)?new[]{intro,detail}:new[]{intro,n.testimony,detail};
+ lines=mainLines;Speaking=n;
  }
 
  void Update(){
@@ -494,7 +499,7 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
    Campaign163.SetInt("Topics."+residentId,visitedTopics&7);
    pendingTopic=0;
   }
-  if(!secondTopic&&page==1&&Speaking){
+  if(!secondTopic&&page==lines.Length-1&&Speaking){
    Objectives1201.Record(Speaking.residentName);
    Campaign163.SetInt("Colares.Dialogue1212."+Speaking.residentName,1);
    if(Campaign163.Active<0)PlayerPrefs.Save();
@@ -512,6 +517,10 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
    recordFavour=false;
   }
   if(Speaking&&page==lines.Length-1){
+   if(pendingBank){
+    if(!Narrative121.Filed)Campaign163.SetInt("Colares.Bank174",1);
+    pendingBank=false;
+   }
    if(pendingTerms!=0){Narrative121.Agree(residentId,pendingTerms);pendingTerms=0;}
    FinishPlan();
   }

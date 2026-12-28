@@ -1,0 +1,470 @@
+Colares — 1977 · A segunda via
+Trechos dos registros do Unity Editor, preservados na ordem de cada sessão. Identificadores de máquina e perfil foram omitidos.
+Os números após leitura representam o orçamento calculado da legenda, em segundos. O roteiro automatiza deslocamentos e altera o relógio de captura.
+
+Tentativas interrompidas
+principal
+Assets\Colares\Editor\FieldCheck173.cs(204,45): error CS0122: 'CampaignDirector174' is inaccessible due to its protection level
+Assets\Colares\Editor\FieldCheck173.cs(207,36): error CS0117: 'Narrative121' does not contain a definition for 'Preview'
+Assets\Colares\Editor\FieldCheck173.cs(234,26): error CS0117: 'Narrative121' does not contain a definition for 'Corroborated'
+rio
+InvalidDataException: Imagem única no disco
+RC159 saída 1
+
+canoa
+================================
+RC162 tabela pt-BR = 1372
+RC162 tabela en = 1372
+RC162 tabela es = 1372
+RC162 tabela fr = 1372
+RC162 tabela de = 1372
+RC162 tabela it = 1372
+RC162 tabela ru = 1372
+RC162 tabela zh-Hans = 1372
+RC162 tabela ja = 1372
+RC162 tabela ko = 1372
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+NOITE plano=0 leitura=7,10 legenda=Da última vez, prometi guardar segredo. O nome dela saiu na capa. Até hoje carrego o recorte.
+NOITE plano=1 leitura=6,32 legenda=Dois toques no casco. O barqueiro ergueu as mãos. O remo estava no fundo da canoa.
+NOITE plano=2 leitura=6,94 legenda=“Siga os lampiões depois da venda. Primeira casa à esquerda. Deixaram um bilhete na cômoda.”
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+NOITE 16 documentos presentes nos dez idiomas
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE plano=4 leitura=4,28 legenda=“O senhor quer saber a cor. Eu lembro é do silêncio.”
+NOITE plano=5 leitura=7,30 legenda=“Antes de botar meu neto nisso, veja o que ele viu daqui.” Bento virou meu caderno de cabeça pra baixo.
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=1 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=2 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC177 abertura escrita Dona Celina
+RC177 abertura escrita Dona Celina
+NOITE Celina cancelada e retomada Bento viu minhas mãos na mala. Celina me viu bater. Mas diz que ouviu antes de eu mexer a mão.
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Joana Sales, Antonio, Raimundo]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE plano=9 leitura=3,13 legenda=O clarão apareceu primeiro na água.
+NOITE plano=10 leitura=0,00 legenda=
+RC2 escuta capítulo 4 intensidade=1 fase=0,4634392
+RC2 resposta capítulo 4 sinais=1 fase=0,834178
+NOITE plano=11 leitura=5,49 legenda=Quase meia-noite. Eu queria guardar na mesma chapa a margem e o reflexo.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=3 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,097 sol=0 moradores=8 recolhidos=[Joana Sales, Nilo Pires, Antonio, Raimundo]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+CB prioridade da fotografia sem marcar o sinal opcional
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 negativo cliques=1 esperas=1 emCurso=False arquivos=1 gravado=1
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+NOITE conclusão 4 No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=4 registros=15
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Joana Sales, Nilo Pires, Antonio, Raimundo]
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+NOITE conclusão 5 As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+NOITE plano=15 leitura=5,73 legenda=“Minha avó fazia dois nós pra segurar a rede. Eu faço os mesmos dois no sino.”
+RC2 escuta capítulo 6 intensidade=1 fase=0,4413054
+NOITE plano=16 leitura=0,00 legenda=
+RC2 resposta capítulo 6 sinais=1 fase=0,82376
+NOITE plano=17 leitura=5,27 legenda=A corda já estava parada. As batidas agora vinham de trás da capela.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=5 registros=31
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Joana Sales, Nilo Pires, Antonio, Raimundo]
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=Como se ouve uma canoa lá dentro? Veja o caderno na mesa lateral da capela ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=6 registros=63
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Joana Sales, Nilo Pires, Antonio, Raimundo]
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Quem passou a noite na capela? Confira o bilhete junto ao altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Os passos voltam? Atravesse o ramal ao norte da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE plano=21 leitura=6,96 legenda=Bento viu minhas mãos na mala. Celina me viu bater. Mas diz que ouviu antes de eu mexer a mão.
+NOITE plano=22 leitura=4,84 legenda=Virei a folha. Até a força que eu fazia no lápis dava pra ver.
+NOITE plano=23 leitura=5,64 legenda=Onde eu tinha escrito “a vila viu”, risquei “a vila”. Cada um viu uma coisa.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=7 registros=127
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Joana Sales, Nilo Pires, Antonio, Raimundo, Dona Celina]
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Quem usa a ponte? Volte da capela pela estrada. Carta na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=O que bateu na cabana? Cruze a ponte a leste e leia o relato na mesa.
+NOITE conclusão 8 Na cabana, a madeira bateu na mão de alguém. No barco, o que foi que me fez responder?
+NOITE plano=24 leitura=20,84 legenda=
+RC174 partida resposta=1 fase=3
+NOITE plano=25 leitura=5,05 legenda=Desta vez a resposta veio primeiro. Só depois, os dois toques.
+NOITE plano=26 leitura=5,58 legenda=
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00478
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=9 registros=127
+NOITE edição=7 texto=Na minha foto, uma canoa escura corta a luz. O remo está de pé. Do cais, não vi ninguém remar. eco=Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+CB epílogo de madrugada, sol=0
+DH amostras filme=2947 fala=476 leitura=21 coleta=18 câmera=31 pós-fala=570 conflitos=0
+RC159 saída 0
+
+papel
+================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+NOITE plano=0 leitura=7,10 legenda=Da última vez, prometi guardar segredo. O nome dela saiu na capa. Até hoje carrego o recorte.
+NOITE plano=1 leitura=6,32 legenda=Dois toques no casco. O barqueiro ergueu as mãos. O remo estava no fundo da canoa.
+NOITE plano=2 leitura=6,94 legenda=“Siga os lampiões depois da venda. Primeira casa à esquerda. Deixaram um bilhete na cômoda.”
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+RC21 cap=1 desvio cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+NOITE 16 documentos presentes nos dez idiomas
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE plano=4 leitura=4,28 legenda=“O senhor quer saber a cor. Eu lembro é do silêncio.”
+NOITE plano=5 leitura=7,30 legenda=“Antes de botar meu neto nisso, veja o que ele viu daqui.” Bento virou meu caderno de cabeça pra baixo.
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=2 disco=2 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=2 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[Raimundo]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+NOITE plano=6 leitura=4,70 legenda=“Escute a letra, seu Miguel. Bem onde ele perde o fôlego.”
+NOITE plano=7 leitura=4,34 legenda=A mesma sílaba. O ponteiro já estava na outra ponta.
+NOITE plano=8 leitura=4,27 legenda=Duas pancadas no rádio. A terceira, atrás de mim.
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 2 papéis=3 disco=3 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=3 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC177 abertura escrita Dona Celina
+RC177 abertura escrita Dona Celina
+NOITE Celina cancelada e retomada Bento sentiu a batida no pé. Celina viu o pé dele no ar quando a madeira bateu.
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE plano=9 leitura=3,13 legenda=O clarão apareceu primeiro na água.
+NOITE plano=10 leitura=0,00 legenda=
+RC2 escuta capítulo 4 intensidade=1 fase=0,4634392
+RC2 resposta capítulo 4 sinais=1 fase=0,834178
+NOITE plano=11 leitura=5,49 legenda=Quase meia-noite. Eu queria guardar na mesma chapa a margem e o reflexo.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=4 disco=4 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=4 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,089 sol=0 moradores=8 recolhidos=[Nilo Pires, Antonio, Raimundo]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na carta, uma janela acesa na água. Virei a foto. Quem escreveu “poente” no verso?
+NOITE conclusão 4 Na carta, uma janela acesa na água. Virei a foto. Quem escreveu “poente” no verso?
+NOITE plano=12 leitura=4,94 legenda=A vizinhança ainda via a janela acesa depois que fecharam a venda.
+NOITE plano=13 leitura=5,59 legenda=Quando foi que a luz sumiu? No posto, alguém devia ter olhado o relógio.
+NOITE plano=14 leitura=4,36 legenda=Em Belém, risquei o nome. Esqueci a folha de baixo.
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 4 papéis=5 disco=5 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=5 registros=7
+RC21 releitura 4 cursor=5 notas=7 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Nilo Pires, Antonio, Raimundo]
+RC21 cap=5 entrada cursor=5 achados=7 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 cap=5 leitura cursor=5 achados=7 tarefa=-1 pista=Leia o relatório na mesa do rádio, do lado de fora do posto.
+NOITE conclusão 5 Na ficha antiga, a mesma letra. A data é da consulta. A família já ouvia passos fazia meses.
+NOITE plano=15 leitura=5,73 legenda=“Minha avó fazia dois nós pra segurar a rede. Eu faço os mesmos dois no sino.”
+RC2 escuta capítulo 6 intensidade=1 fase=0,4413054
+NOITE plano=16 leitura=0,00 legenda=
+RC2 resposta capítulo 6 sinais=1 fase=0,82376
+NOITE plano=17 leitura=5,27 legenda=A corda já estava parada. As batidas agora vinham de trás da capela.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=7 disco=7 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=7 registros=7
+RC21 releitura 5 cursor=6 notas=7 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Nilo Pires, Antonio, Raimundo]
+RC21 cap=6 entrada cursor=6 achados=7 tarefa=-1 pista=Como se ouve uma canoa lá dentro? Veja o caderno na mesa lateral da capela ao norte.
+RC21 cap=6 leitura cursor=6 achados=7 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=39 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=8 disco=8 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=8 registros=39
+RC21 releitura 6 cursor=7 notas=39 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Nilo Pires, Antonio, Raimundo]
+RC21 cap=7 entrada cursor=7 achados=39 tarefa=-1 pista=Quem passou a noite na capela? Confira o bilhete junto ao altar.
+RC21 cap=7 leitura cursor=7 achados=39 tarefa=-1 pista=Os passos voltam? Atravesse o ramal ao norte da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=103 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE plano=21 leitura=5,84 legenda=Bento sentiu a batida no pé. Celina viu o pé dele no ar quando a madeira bateu.
+NOITE plano=22 leitura=4,84 legenda=Virei a folha. Até a força que eu fazia no lápis dava pra ver.
+NOITE plano=23 leitura=5,64 legenda=Onde eu tinha escrito “a vila viu”, risquei “a vila”. Cada um viu uma coisa.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=9 disco=9 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=9 registros=103
+RC21 releitura 7 cursor=8 notas=103 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Nilo Pires, Antonio, Raimundo]
+RC21 cap=8 entrada cursor=8 achados=103 tarefa=-1 pista=Quem usa a ponte? Volte da capela pela estrada. Carta na sala da segunda casa à esquerda.
+RC21 cap=8 leitura cursor=8 achados=103 tarefa=-1 pista=O que bateu na cabana? Cruze a ponte a leste e leia o relato na mesa.
+NOITE conclusão 8 Mantive a mão quieta no barco. Na cabana, a madeira procurou a mão de outra pessoa.
+NOITE plano=24 leitura=19,79 legenda=
+RC174 partida resposta=2 fase=3
+NOITE plano=25 leitura=5,54 legenda=Tirei os pés do fundo da canoa. Senti a terceira batida nos calcanhares.
+NOITE plano=26 leitura=5,58 legenda=
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,00936
+RC21 passagem 8 papéis=11 disco=11 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=11 registros=103
+NOITE edição=3 texto=A hora na ficha é a da chegada ao posto. Ela não dá a hora do clarão. eco=Tirei os pés do fundo da canoa. Senti a terceira batida nos calcanhares.
+RC21 releitura 8 cursor=9 notas=103 cruzamentos=7
+CB epílogo de madrugada, sol=0
+RC159 saída 0
+
+volta
+================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+NOITE nova sessão edição=7 Desta vez a resposta veio primeiro. Só depois, os dois toques.
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 saída 0
+
+moradores
+================================
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC168 documento 0 (-11.79, 1.77, -67.65) Carta de chegada
+RC168 documento 1 (-46.75, 0.92, -13.30) Anotacao do pescador
+RC168 documento 2 (13.05, 1.59, -67.04) Registro do radio
+RC168 documento 3 (-0.57, 1.21, 187.20) Bilhete da capela
+RC168 documento 4 (-18.60, 0.80, -47.41) Mapa da floresta
+RC168 documento 5 (-11.39, 1.77, -13.65) Fotografia do horizonte
+RC168 documento 6 (-50.00, 0.66, -32.65) Relato do cais
+RC168 documento 7 (-13.33, 1.59, -63.04) Ultima anotacao
+RC168 documento 8 (-11.31, 0.94, 116.00) Registro do posto - distrito norte
+RC168 documento 9 (13.32, 0.94, 116.00) Carta do comercio local
+RC168 documento 10 (0.68, 0.94, 184.00) Caderno da capela
+RC168 documento 11 (-19.00, 0.94, 133.31) Bilhete na residencia norte
+RC168 documento 12 (19.00, 0.94, 167.32) Mapa da trilha leste
+RC168 documento 13 (240.26, 0.92, 36.20) Registro de observacao na floresta
+RC168 documento 14 (19.00, 0.94, 142.68) Carta de uma testemunha
+RC168 documento 15 (-6.49, 0.92, 114.00) Relatorio final no posto
+NOITE plano=0 leitura=7,10 legenda=Da última vez, prometi guardar segredo. O nome dela saiu na capa. Até hoje carrego o recorte.
+NOITE plano=1 leitura=6,32 legenda=Dois toques no casco. O barqueiro ergueu as mãos. O remo estava no fundo da canoa.
+NOITE plano=2 leitura=6,94 legenda=“Siga os lampiões depois da venda. Primeira casa à esquerda. Deixaram um bilhete na cômoda.”
+RC168 filme 0 ativo=False jogador=True motor=True créditos=0
+NOITE 16 documentos presentes nos dez idiomas
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE conclusão 1 O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+NOITE plano=4 leitura=4,28 legenda=“O senhor quer saber a cor. Eu lembro é do silêncio.”
+NOITE plano=5 leitura=7,30 legenda=“Antes de botar meu neto nisso, veja o que ele viu daqui.” Bento virou meu caderno de cabeça pra baixo.
+RC168 filme 1 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=1 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+NOITE conclusão 2 Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+NOITE plano=6 leitura=4,70 legenda=“Escute a letra, seu Miguel. Bem onde ele perde o fôlego.”
+NOITE plano=7 leitura=4,34 legenda=A mesma sílaba. O ponteiro já estava na outra ponta.
+NOITE plano=8 leitura=3,92 legenda=Duas pancadas. O rádio devolveu a que eu dei.
+RC168 filme 2 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=2 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+RC177 abertura escrita Seu Bento
+NOITE entrevista=Seu Bento assunto=questionIndex páginas=2
+NOITE entrevista=Seu Bento assunto=followupIndex páginas=1
+NOITE entrevista=Seu Bento assunto=contextIndex páginas=1
+RC177 abertura escrita Dona Celina
+NOITE entrevista=Dona Celina assunto=questionIndex páginas=2
+NOITE entrevista=Dona Celina assunto=followupIndex páginas=1
+NOITE entrevista=Dona Celina assunto=contextIndex páginas=1
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Antonio]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE conclusão 3 Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+NOITE plano=9 leitura=3,13 legenda=O clarão apareceu primeiro na água.
+NOITE plano=10 leitura=0,00 legenda=
+RC2 escuta capítulo 4 intensidade=1 fase=0,4634392
+RC2 resposta capítulo 4 sinais=1 fase=0,834178
+NOITE plano=11 leitura=5,49 legenda=Quase meia-noite. Eu queria guardar na mesma chapa a margem e o reflexo.
+RC168 filme 3 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=3 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+RC177 abertura escrita Raimundo
+NOITE entrevista=Raimundo assunto=deskIndex páginas=1
+NOITE entrevista=Raimundo assunto=questionIndex páginas=2
+NOITE entrevista=Raimundo assunto=followupIndex páginas=1
+NOITE entrevista=Raimundo assunto=contextIndex páginas=1
+RC177 abertura escrita Joana Sales
+NOITE entrevista=Joana Sales assunto=questionIndex páginas=2
+NOITE entrevista=Joana Sales assunto=followupIndex páginas=1
+NOITE entrevista=Joana Sales assunto=contextIndex páginas=1
+CB capítulo 4 lunar=0,097 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Joana Sales, Antonio]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+CB prioridade da fotografia sem marcar o sinal opcional
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 negativo cliques=1 esperas=0 emCurso=False arquivos=1 gravado=1
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+NOITE conclusão 4 No visor, só a luz. Na foto apareceu um remo. Vou conferir com a outra imagem. →  Ver cena
+NOITE plano=12 leitura=3,91 legenda=No visor eu via a luz e as estacas. Mais nada.
+NOITE plano=13 leitura=5,01 legenda=Se a foto antiga for desta noite, alguém no posto vai saber a hora.
+NOITE plano=14 leitura=4,36 legenda=Em Belém, risquei o nome. Esqueci a folha de baixo.
+RC168 filme 4 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=4 registros=15
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+RC177 abertura escrita Francisca
+NOITE entrevista=Francisca assunto=questionIndex páginas=2
+NOITE entrevista=Francisca assunto=followupIndex páginas=1
+NOITE entrevista=Francisca assunto=contextIndex páginas=1
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Joana Sales, Antonio]
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+NOITE conclusão 5 As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+NOITE plano=15 leitura=5,73 legenda=“Minha avó fazia dois nós pra segurar a rede. Eu faço os mesmos dois no sino.”
+RC2 escuta capítulo 6 intensidade=1 fase=0,4413054
+NOITE plano=16 leitura=0,00 legenda=
+RC2 resposta capítulo 6 sinais=1 fase=0,82376
+NOITE plano=17 leitura=5,27 legenda=A corda já estava parada. As batidas agora vinham de trás da capela.
+RC168 filme 5 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=5 registros=31
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Joana Sales, Antonio]
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=Como se ouve uma canoa lá dentro? Veja o caderno na mesa lateral da capela ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+NOITE conclusão 6 De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+NOITE plano=18 leitura=5,96 legenda=“Meu irmão leva farinha por aqui. Conheço o passo dele, até de olhos fechados.”
+NOITE plano=19 leitura=5,77 legenda=Paramos os dois. Um passo na outra margem. Depois, um bem atrás de mim.
+RC2 escuta capítulo 7 intensidade=1 fase=0,456156
+RC2 resposta capítulo 7 sinais=2 fase=0,8421217
+NOITE plano=20 leitura=6,42 legenda=A foto balançou. Antônio baixou a voz. “Ele tá em casa. Eu mesmo fechei a porta.”
+RC168 filme 6 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=6 registros=63
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+RC177 abertura escrita Luzia
+NOITE entrevista=Luzia assunto=deskIndex páginas=1
+NOITE entrevista=Luzia assunto=questionIndex páginas=2
+NOITE entrevista=Luzia assunto=followupIndex páginas=1
+NOITE entrevista=Luzia assunto=contextIndex páginas=1
+RC177 abertura escrita Antonio
+NOITE entrevista=Antonio assunto=questionIndex páginas=2
+NOITE entrevista=Antonio assunto=followupIndex páginas=1
+NOITE entrevista=Antonio assunto=contextIndex páginas=1
+RC177 abertura escrita Nilo Pires
+NOITE entrevista=Nilo Pires assunto=questionIndex páginas=2
+NOITE entrevista=Nilo Pires assunto=followupIndex páginas=1
+NOITE entrevista=Nilo Pires assunto=contextIndex páginas=1
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Joana Sales, Antonio]
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Quem passou a noite na capela? Confira o bilhete junto ao altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Os passos voltam? Atravesse o ramal ao norte da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE conclusão 7 A luz recuou pelo ramal. Os passos voltaram para a capela.
+NOITE plano=21 leitura=4,95 legenda=Eu me lembro de bater. Bento se lembra das minhas mãos na mala.
+NOITE plano=22 leitura=4,84 legenda=Virei a folha. Até a força que eu fazia no lápis dava pra ver.
+NOITE plano=23 leitura=5,64 legenda=Onde eu tinha escrito “a vila viu”, risquei “a vila”. Cada um viu uma coisa.
+RC168 filme 7 ativo=False jogador=True motor=True créditos=0
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=7 registros=127
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Raimundo, Nilo Pires, Joana Sales, Antonio]
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Quem usa a ponte? Volte da capela pela estrada. Carta na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=O que bateu na cabana? Cruze a ponte a leste e leia o relato na mesa.
+NOITE conclusão 8 Na cabana, a madeira bateu na mão de alguém. No barco, o que foi que me fez responder?
+NOITE plano=24 leitura=20,84 legenda=
+RC174 partida resposta=1 fase=3
+NOITE plano=25 leitura=4,97 legenda=Na volta, ouvi a minha batida ficar para trás. No meio do rio.
+NOITE plano=26 leitura=5,58 legenda=
+RC168 filme 8 ativo=False jogador=True motor=True créditos=34,0148
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=9 registros=127
+NOITE edição=29 texto=Na minha foto, uma canoa escura corta a luz. O remo está de pé. Do cais, não vi ninguém remar. eco=Na volta, ouvi a minha batida ficar para trás. No meio do rio.
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+CB epílogo de madrugada, sol=0
+NOITE arquivo anterior versão=2 papéis=9 foto=1 filme=9 edição=0 texto=Do trapiche vi a luz na água. Não pude medir a distância até ela.
+DH amostras filme=3747 fala=1936 leitura=21 coleta=18 câmera=29 pós-fala=1324 conflitos=0
+RC159 saída 0

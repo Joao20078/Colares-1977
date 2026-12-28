@@ -5399,6 +5399,110 @@ MonoBehaviour:
     m_Key: AnomalyDirector.60
     m_Metadata:
       m_Items: []
+  - m_Id: 1347
+    m_Key: Night.paper0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1348
+    m_Key: Night.paper2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1349
+    m_Key: Night.paper3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1350
+    m_Key: Night.paper6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1351
+    m_Key: Night.paper7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352
+    m_Key: Night.paper9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353
+    m_Key: Night.paper10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354
+    m_Key: Night.paper13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1355
+    m_Key: Night.paper14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1356
+    m_Key: Night.paper15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1357
+    m_Key: Night.clocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1358
+    m_Key: Night.negative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1359
+    m_Key: Night.nave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1360
+    m_Key: Night.shore1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1361
+    m_Key: Night.shore2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1362
+    m_Key: Night.wake1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1363
+    m_Key: Night.wake2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1364
+    m_Key: Night.bento1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1365
+    m_Key: Night.bento2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1366
+    m_Key: Night.frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1367
+    m_Key: Night.print
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1368
+    m_Key: Night.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1369
+    m_Key: Night.ink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370
+    m_Key: Night.trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1371
+    m_Key: Night.still
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1372
+    m_Key: Night.unsure
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -22,7 +22,12 @@ namespace Colares
         public bool Has(int id) => id >= 0 && id < Length && (found & (1 << id)) != 0;
         public Transform Item(int id) => id < evidence.Length ? evidence[id] : expansion.clues[id-evidence.Length];
         public string Title(int id) => Lex.Scene(id < evidence.Length ? titles[id] : expansion.titles[id-evidence.Length]);
-        public string Text(int id) => id < evidence.Length ? descriptions[id] : expansion.notes[id-evidence.Length];
+        // Keep scene originals intact. The same deferred key supplies the
+        // notebook, the Portuguese facsimile, inventory and comparison desk.
+        public string Text(int id) => id switch {
+            0 or 2 or 3 or 6 or 7 or 9 or 10 or 13 or 14 or 15 => Lex.Key("Night.paper" + id),
+            _ => id < evidence.Length ? descriptions[id] : expansion.notes[id-evidence.Length]
+        };
         public string Place(int id)
         {
             if(id==6)return Lex.T("Route.bento");
@@ -202,6 +207,7 @@ namespace Colares
             if (!Register(focus)) return;
             Arrival159.Done(Lesson.Record);
             LastCollectionFrame = Time.frameCount;
+            if (cinema) cinema.PickedUpPage();
             SaveDocuments();
             if (player) player.SaveCheckpoint();
             PlayerPrefs.Save();
