@@ -54,9 +54,15 @@ namespace Colares {
    }
    for(int i=0;i<6;i++)Fireflies(-47+Range(-4,4),-54+7*i);
    foreach(var light in entries){
-    if(light.name=="Warm lantern"||light.name=="Lampião do largo")Patch(light.transform.position,1.85f,1.85f,2);
+    if(light.intensity>0&&(light.name=="Warm lantern"||light.name=="Lampião do largo"))Patch(light.transform.position,1.85f,1.85f,2);
    }
    // A single movable light shaft. Its position and life are owned by AnomalyDirector.
+   // Small banks of vapour between the buttresses, never a wall across the path.
+   for(int j=0;j<17;j++){
+    float side=j%2==0?1:-1;
+    Patch(new(side*Range(6,31),Range(.51f,1.65f),194+j*4.62f),Range(9,18),Range(2.1f,4.42f),0);
+    Patch(new(34+j*8.7f,Range(.38f,1.42f),side*Range(4,16)),Range(9,17),Range(2.5f,4.5f),0);
+   }
    Patch(Vector3.zero,1,1,3);
    // Six depth-tested cross sections scatter light from the lens through humid air.
    for(int i=0;i<6;i++)Patch(Vector3.zero,(i+.5f)/6,1,4);

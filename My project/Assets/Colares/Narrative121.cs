@@ -172,7 +172,8 @@ public sealed partial class Narrative121:MonoBehaviour {
   var title=Type(Mathf.Max(13,Mathf.RoundToInt((pinned?22:15)*scale)),Gold,pinned?headline:null);
   var copy=Type(Mathf.Max(15,Mathf.RoundToInt(18*scale)),Ivory);
   title.wordWrap=copy.wordWrap=true;
-  var name=Lex.Content(complete?Lex.Key("Narrative.56"):Chapters[chapter]);
+  var subject=complete?Lex.Key("Narrative.56"):Chapters[chapter];
+  var name=Lex.Content(Menu16.FreeExploration?subject:AtmosphericWeather26.Hour(complete?8:chapter)+"   /   "+subject);
   var body=Lex.Content(complete?Lex.Key("Narrative.58"):main.NextStep());
   float limit=Mathf.Min(Screen.width*(pinned?.65f:.5f),(pinned?606:492)*scale);
   float width=pinned?limit:Mathf.Min(limit,Mathf.Max(title.CalcSize(name).x,copy.CalcSize(body).x)+6);

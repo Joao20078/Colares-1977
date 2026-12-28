@@ -51,7 +51,15 @@ public sealed partial class StoryEvents1211 {
    o.AddComponent<MeshFilter>().sharedMesh=outlineMesh;
   }
   outline.enabled=true;
-  outline.transform.SetPositionAndRotation(at,Quaternion.Euler(0,21*Mathf.Sin(time*1.61f),2.8f*Mathf.Sin(time*2)));
+  // Present the broad fold across a lit doorway instead of the thin edge.
+  var camera=InteractionFocus120.View();
+  var angle=21*Mathf.Sin(time*1.61f);
+  if(camera){
+   var toEye=camera.transform.position-at;
+   angle+=Mathf.Atan2(toEye.x,toEye.z)*Mathf.Rad2Deg;
+  }
+  var fleeing=AnomalyDirector.Current==54;
+  outline.transform.SetPositionAndRotation(at,Quaternion.Euler(fleeing?12:0,angle,2.8f*Mathf.Sin(time*2)+(fleeing?8:0)));
   outline.transform.localScale=Vector3.one*size;
  }
  void FindShutter(Vector3 p){

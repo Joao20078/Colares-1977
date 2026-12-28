@@ -1,5 +1,11 @@
 # Estado
 
+## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
+
+A campanha agora atravessa uma única noite em Colares, das 20h10 às 04h15. A travessia do barqueiro motiva a espera de Miguel. Abertura, objetivos, diálogos, clima, moradores, sons e epílogo acompanham o capítulo salvo. O ciclo solar continua disponível em exploração livre.
+
+O Editor validou os oito capítulos, os checkpoints e os dez sinais regionais em ensaios separados. O perfil de desempenho da vila segue abaixo da meta de 60 FPS. Sem build. Ver [relatório](My%20project/QA/ClosedBeta.md) e [comparações do Play Mode](My%20project/QA/ClosedBeta.html).
+
 ## RC2.1 — Gameplay Simplification & Narrative Flow
 
 RC2.1 em código, sem build. O fluxo indica uma ação por vez. As observações entram no caderno durante a exploração, inclusive quando o papel e o acontecimento chegam em ordem diferente. As rotas com fotografia e com fontes escritas chegaram ao epílogo em Play Mode assistido, com oito releituras de checkpoint em cada rota. O formato de save da RC2 foi preservado. Consulte [a revisão por capítulo](My%20project/QA/RC21.md), [as capturas](My%20project/QA/RC21.html) e [os registros de teste](My%20project/QA/RC21-testes.txt).

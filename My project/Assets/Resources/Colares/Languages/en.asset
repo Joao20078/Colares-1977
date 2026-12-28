@@ -331,15 +331,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: I once promised to keep a name out of print. The next day it was on the front page.
+    m_Localized: "I\u2019ve got until then to hear the families out. Last time I promised secrecy, her name made the front page."
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: Two taps on the hull. The boatman motioned for me to listen.
+    m_Localized: Two knocks on the hull. The boatman raised his hands. The paddle lay in the bottom of the canoe.
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "He pointed to the first house on the left. \u201CThere\u2019s a note on the dresser.\u201D"
+    m_Localized: "\u201CFollow the lamps past the shop. First house on the left. There\u2019s a note on the dresser.\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: The sky was dark again. On the water the reflection kept coming toward me.
+    m_Localized: Almost midnight. I put the camera away. The reflection kept coming towards me.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "I left them a copy. On the way back to Bel\xE9m I read mine again."
+    m_Localized: The boat came back just after four. I left my copy in the village. Two more knocks on the water.
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "I'm Miguel Almeida. The paper in Bel\xE9m wants a headline. I came to Colares to hear from those who lay awake all night."
+    m_Localized: "I\u2019m Miguel Almeida, with the paper in Bel\xE9m. I reached Colares after dark. The boatman won\u2019t be back until four."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: A fish turned on the drying line and caught the sun. For a moment I could have sworn the light came from the river.
+    m_Localized: At the salting rack a fish turned and caught the lamplight. For a moment I thought it came from the river.
     m_Metadata:
       m_Items: []
   - m_Id: 166
@@ -2525,7 +2525,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 627
-    m_Localized: If you take the trail cross the bridge before dark.
+    m_Localized: If you're going into the woods, keep to the middle of the bridge. The board at the edge gives way.
     m_Metadata:
       m_Items: []
   - m_Id: 628
@@ -3489,7 +3489,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 868
-    m_Localized: Before dark, the village closes its shutters
+    m_Localized: One lit window in the small hours in Colares
     m_Metadata:
       m_Items: []
   - m_Id: 869
@@ -3497,7 +3497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870
-    m_Localized: In Colares the sun is still on the roofs when the first shutters close. Through the cracks, families watch the canoes return.
+    m_Localized: Just after midnight the houses went dark. Through a gap in the shutters one family still watched for the canoes.
     m_Metadata:
       m_Items: []
   - m_Id: 871
@@ -3533,7 +3533,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 879
-    m_Localized: The flash over the river was brief. The next morning, the imprint of a fishing net was still visible on one palm.
+    m_Localized: The fisherman says the light on the river was brief. When he opened his hand, the net had left a pattern on his palm.
     m_Metadata:
       m_Items: []
   - m_Id: 880
@@ -3597,27 +3597,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 895
-    m_Localized: Since that night I tie the canoe with two knots. One keeps me up.
+    m_Localized: "I tied the canoe off twice. You think I\u2019m going back to check again, Mr. Miguel?"
     m_Metadata:
       m_Items: []
   - m_Id: 896
-    m_Localized: I still make coffee for two. Nobody wanted to be alone that night.
+    m_Localized: "I made coffee for two. If you\u2019re in no hurry, pull up a chair."
     m_Metadata:
       m_Items: []
   - m_Id: 897
-    m_Localized: I marked the dial, Miguel. Never picked up that sound again.
+    m_Localized: I marked the spot on the dial in pencil, Mr. Miguel. If it comes back, leave the knob alone.
     m_Metadata:
       m_Items: []
   - m_Id: 898
-    m_Localized: I kept the chapel key in my pocket till dawn. In case anyone knocked.
+    m_Localized: The chapel key stays right here in my pocket. Someone might knock again.
     m_Metadata:
       m_Items: []
   - m_Id: 899
-    m_Localized: Next day I walked the trail again. Found only my own boot prints.
+    m_Localized: Look at the mud on the trail. Two different strides, but only my boot prints.
     m_Metadata:
       m_Items: []
   - m_Id: 900
-    m_Localized: Listen, Miguel. If you write about that night, leave my name out.
+    m_Localized: Listen, Miguel. If you write about this, leave my name out.
     m_Metadata:
       m_Items: []
   - m_Id: 901
@@ -3625,7 +3625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 902
-    m_Localized: "The string still points that way. Today I\u2019d have sworn it was the other way."
+    m_Localized: "The string points that way. I\u2019d have sworn it was the other way."
     m_Metadata:
       m_Items: []
   - m_Id: 903
@@ -4129,7 +4129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1028
-    m_Localized: I stopped at the bend by the clinic. One step went on without me.
+    m_Localized: At the clinic bend I heard a step out of time with mine.
     m_Metadata:
       m_Items: []
   - m_Id: 1029
@@ -4477,11 +4477,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1115
-    m_Localized: As the boat turned, a window opened. Then another.
+    m_Localized: The boat came back at 4:15. A window opened. Then another.
     m_Metadata:
       m_Items: []
   - m_Id: 1116
-    m_Localized: That same syllable on the boat radio. There were no batteries in it.
+    m_Localized: 4:15. The boat was back. The same syllable on a radio with no batteries.
     m_Metadata:
       m_Items: []
   - m_Id: 1117
@@ -5285,11 +5285,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1317
-    m_Localized: Read the note on the first fishing crate on the west pier.
+    m_Localized: Who saw the light? Check the first fishing crate on the west pier.
     m_Metadata:
       m_Items: []
   - m_Id: 1318
-    m_Localized: Find the map in the workshop behind the second house on the left.
+    m_Localized: Where did the signal come from? Check the map in the workshop behind the second house on the left.
     m_Metadata:
       m_Items: []
   - m_Id: 1319
@@ -5297,7 +5297,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1320
-    m_Localized: Check the register at the clinic west of the north district shop.
+    m_Localized: Check the visit date at the clinic west of the northern shop.
     m_Metadata:
       m_Items: []
   - m_Id: 1321
@@ -5305,7 +5305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1322
-    m_Localized: Read the notebook on the side table in the chapel to the north.
+    m_Localized: The caretaker drew what he saw. Find his notebook on the side table in the northern chapel.
     m_Metadata:
       m_Items: []
   - m_Id: 1323
@@ -5317,11 +5317,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1325
-    m_Localized: Cross the creek bridge on the east trail. The account is on the cabin table.
+    m_Localized: What carries to the hut? Cross the creek bridge to the east and read the account on the table.
     m_Metadata:
       m_Items: []
   - m_Id: 1326
     m_Localized: Other sources I can check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327
+    m_Localized: A knock at the door. As the lamp went out, someone crossed on my side.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1328
+    m_Localized: The brush stirred on one side. A figure crossed the path without treading on the leaves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1329
+    m_Localized: I put the bell rope away, Miguel. If anyone asks, it was the rain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1330
+    m_Localized: The canoe never tugged the rope. Whoever went by left no wake.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1331
+    m_Localized: I heard an oar scrape the pier. Bento says the water was still.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332
+    m_Localized: Raimundo came for coffee. At the knock he put his cup down and slipped out the back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1333
+    m_Localized: "I was out in the street by the time they knocked. Didn\u2019t even finish my coffee."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1334
+    m_Localized: I left the key with Celina. Ask her who went in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1335
+    m_Localized: The set hissed when the lights went out. Yes, it takes batteries. They were out of it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1336
+    m_Localized: When the woods go quiet like that, I stop. This time the footsteps went on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1337
+    m_Localized: A knock at the shuttered house. There was a light at the window and someone watching the street.
     m_Metadata:
       m_Items: []
   references:

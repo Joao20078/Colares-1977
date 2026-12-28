@@ -13,7 +13,7 @@ namespace Colares.EditorTools {
   // playback, then leave the scheduler untouched in a separate editor session.
   static IEnumerator Regional14(Menu16 menu,bool again){
    Assert(ControlsSession&&Campaign163.Root.Contains("SlotTests"),"Perfil da ilha");
-   const int all=127<<14;
+   const int all=1023<<14;
    anomalies=Object.FindAnyObjectByType<AnomalyDirector>();
    weather=Object.FindAnyObjectByType<AtmosphericWeather26>();
    var clock=typeof(AtmosphericWeather26).GetMethod("RestoreClock",Hidden);
@@ -119,20 +119,20 @@ namespace Colares.EditorTools {
    var street=GameObject.Find("RC18 World Expansion").transform;
    var radios=Object.FindObjectsByType<RadioBroadcast29>();
    var opening=street.Find("Residencia norte 2");
-   var cards=new[]{6,5,4,2,5,3,3};
+   var cards=new[]{6,5,4,2,5,3,3,4,3,3};
    void Pose(Vector3 p,Vector3 look){
     stops[8]=("visita",p,look);PointNight(8);
    }
    Debug.Log($"RC14 referências interiores={houses} norte={opening} rádios={radios.Length} casa={house}");
    Assert(eye&&house&&houses&&opening,"Lugares");
-   for(int j=0;j<7;j++){
+   for(int j=0;j<cards.Length;j++){
     int id=j+46;
     for(int k=1;k<=8;k++){
      bool granted=(bool)chapter.Invoke(null,new object[]{id,k});
      Assert(granted==(id is 46 or 49 or 52?k==cards[j]:k>=cards[j]),"Capítulo "+id+"/"+k);
     }
    }
-   Debug.Log("RC14 condições de capítulo 56/56");
+   Debug.Log($"RC14 condições de capítulo {cards.Length*8}/{cards.Length*8}");
    Pose(house.TransformPoint(.05f,2.31f,-1.65f),house.TransformPoint(1.5f,1.81f,.98f));
    yield return 18;
    var frame=Read<Transform>(anomalies,"portrait");
@@ -146,13 +146,19 @@ namespace Colares.EditorTools {
    Debug.Log("RC14 interrupção antes do sino sem anotação");
    anomalies.ResetSession(false);yield return 15;
    int successes=0;HouseDoor91 moved=null;Quaternion opened=default;
-   foreach(int n in new[]{46,47,48,49,50,51,52}){
+   foreach(int n in new[]{46,47,48,49,50,51,52,53,54,55}){
     clock.Invoke(weather,new object[]{n==49?.25f:.5f});
     if(n==46)Pose(new(0,1.65f,164),new(0,1.84f,176.5f));
     if(n==47)Pose(new(32,1.7f,0),new(48,1.6f,0));
     if(n==48)Pose(new(-64,2.1f,-32),new(-86,1.35f,-32));
     if(n==49)Pose(new(-60.7f,2.04f,-31.36f),new(-66,.51f,-32));
     if(n==50)Pose(opening.TransformPoint(1.65f,1.65f,-12.1f),opening.TransformPoint(1.65f,1.75f,-4));
+    if(n==53)Pose(house.TransformPoint(.14f,2.35f,.87f),house.TransformPoint(.04f,2.11f,-2.46f));
+    if(n==55){
+     var empty=homes.Find("Casa 6");
+     Pose(empty.TransformPoint(1.64f,1.72f,-10.4f),empty.TransformPoint(2.1f,2.25f,-3));
+    }
+    if(n==54)Pose(new(41,1.70f,-.12f),new(53,1.56f,0));
     if(n==51){
      var room=house.Find("RC06 Interior");
      var lens=frame.TransformPoint(.15f,0,0);
@@ -197,7 +203,8 @@ namespace Colares.EditorTools {
     var doors=Object.FindObjectsByType<HouseDoor91>();
     var old=doors.Select(d=>d.transform.localRotation).ToArray();
     StartAt(n);
-    float quiet=0,noise=0,peak=0,output=0;
+    float quiet=0,noise=0,peak=0,output=0,airLevel=0,tap=0,minWick=1,maxLeaf=0;
+    var leaf=n==55?homes.Find("Casa 6").Cast<Transform>().First(t=>t.name=="Veneziana de cedro"&&t.localPosition.x>0):house.Find("Veneziana de cedro");var rest=leaf?leaf.localRotation:Quaternion.identity;
     bool shot=false,second=false,stored=false;
     for(int i=0;i<410&&AnomalyDirector.Current==n;i++){
      float u=Read<float>(anomalies,"elapsed")/entry.seconds;
@@ -205,9 +212,20 @@ namespace Colares.EditorTools {
       foreach(var voice in pool)if(voice.isPlaying&&voice.outputAudioMixerGroup&&voice.outputAudioMixerGroup.name=="Fenomenos")
        peak=Mathf.Max(peak,Maximum(voice));
       output=Mathf.Max(output,Maximum());
+      if(Arg("-closed")){
+       foreach(var v in pool)if(v&&v.isPlaying&&v.clip){
+        if(v.clip.name=="Breath")airLevel=Mathf.Max(airLevel,Maximum(v));
+        if(v.clip.name=="Knuckle")tap=Mathf.Max(tap,Maximum(v));
+        Assert(v.clip.name!="Chatter","Sem vozes artificiais");
+       }
+       if(n is 53 or 55){
+        minWick=Mathf.Min(minWick,AnomalyDirector.Lamp(Read<Vector3>(anomalies,"center")));
+        if(leaf)maxLeaf=Mathf.Max(maxLeaf,Quaternion.Angle(rest,leaf.localRotation));
+       }
+      }
       quiet=Mathf.Max(quiet,AnomalyDirector.Hush);noise=Mathf.Max(noise,AnomalyDirector.Noise);
      }
-     if(!shot&&u>(n==51?.61f:n==47?.395f:.49f)){shot=true;Frame("sinal-"+n);}
+     if(!shot&&u>(n==51?.61f:n==47?.395f:n is 53 or 54?.442f:.49f)){shot=true;Frame("sinal-"+n);}
      if(!second&&u>(n==50?.61f:.72f)){second=true;Frame("depois-"+n);}
      if(n==48&&!stored&&u>.51f){
       stored=true;
@@ -230,7 +248,12 @@ namespace Colares.EditorTools {
      Debug.Log($"RC14 portas deslocadas={changed} inclinação={Mathf.DeltaAngle(0,frame.localEulerAngles.x):F1}");
     }
     bool recorded=AnomalyDirector.Recorded(n,0,Page());
+    if(recorded){
+     Assert(Pick(n,16,dark)!=n,"Não repetir "+n);
+     Assert(AnomalyDirector.Lamp(eye.transform.position)>.99f,"Restaurar lamparina "+n);
+    }
     Debug.Log(FormattableString.Invariant($"RC14 sinal={n} duração={entry.seconds:F1} anotado={recorded} silêncio={quiet:F2} interferência={noise:F2} efeito={peak:F6} saída={output:F6} retrato={Campaign163.GetInt("Colares.Retrato14")}"));
+    if(Arg("-closed"))Debug.Log(FormattableString.Invariant($"CB sinal {n} ar={airLevel:F5} batida={tap:F5} pavio={minWick:F2} janela={maxLeaf:F1}"));
     if(recorded&&shot&&peak>0&&output>0&&output<1)successes++;
     Assert(!Read<Light>(anomalies,"spill").enabled&&Shader.GetGlobalVector("_ColaresShadow")==Vector4.zero&&
       Shader.GetGlobalVector("_ColaresWake")==Vector4.zero&&AnomalyDirector.Noise==0,"Limpeza "+n);
@@ -240,7 +263,7 @@ namespace Colares.EditorTools {
    for(int i=0;i<360&&Campaign163.Pending;i++)yield return 1;
    int photos=Campaign163.Photos().Count(p=>p.EndsWith("-signal48.png"));
    Debug.Log($"RC14 controles completos={successes} página={Page():X} fotos={photos} pendente={Campaign163.Pending}");
-   Assert(successes==7&&photos==1&&!Campaign163.Pending&&(Page()&all)==all,"Sete sinais regionais");
+   Assert(successes==cards.Length&&photos==1&&!Campaign163.Pending&&(Page()&all)==all,"Dez sinais regionais");
    Campaign163.Scan();
    typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);menu.SendMessage("Load");yield return 25;
    Assert(!Campaign163.Recovered(0)&&(Page()&all)==all,"Ler página");

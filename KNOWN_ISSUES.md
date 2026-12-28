@@ -1,5 +1,9 @@
 # Problemas conhecidos
 
+## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
+
+O Editor a 1080p ficou abaixo de 60 FPS nas três vistas medidas. As amostras da chuva tiveram os maiores picos. A camada de vozes ambientais distantes não foi integrada. A frequência percebida dos sustos em uma partida humana, a circulação completa dos moradores e a revisão linguística nativa continuam pendentes. [Método e limitações](My%20project/QA/ClosedBeta.md).
+
 ## RC2.1 — Gameplay Simplification & Narrative Flow
 
 A rota automatizada usa posições de aproximação entre regiões e relógio de simulação. Ainda faltam uma sessão contínua sem assistência com jogadores novos, revisão linguística por falantes nativos, todas as combinações de ajudas e escolhas, controle físico e uma verificação auditiva espacial com fones. A sessão não gerou executável nem retestou o Print Screen do Windows. Os avisos de APIs obsoletas permanecem.

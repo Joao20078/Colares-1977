@@ -45,7 +45,7 @@ namespace Colares {
    Transform net;
    Quaternion hung;
    Material flood;
-   public void Dispose(){if(clinicShade)UnityEngine.Object.Destroy(clinicShade.gameObject);if(jetty)UnityEngine.Object.Destroy(jetty.gameObject);if(flood)UnityEngine.Object.Destroy(flood);}
+   public void Dispose(){if(boards)UnityEngine.Object.Destroy(boards);if(windowFill)UnityEngine.Object.Destroy(windowFill.gameObject);if(clinicShade)UnityEngine.Object.Destroy(clinicShade.gameObject);if(jetty)UnityEngine.Object.Destroy(jetty.gameObject);if(flood)UnityEngine.Object.Destroy(flood);}
    Transform ribbon;
    float nextTap,replyTap;
    void Clappers(float gust,Camera eye){
@@ -195,6 +195,106 @@ namespace Colares {
     }else if(puddle&&puddle.TryGetComponent<Renderer>(out var sheen)){
      Make("Chuva",region,Vector3.zero,0,sheen.sharedMaterial);
     }
+   }
+   // One reusable mesh. Its origin is the hinge, the inner edges meet over
+   // the existing 1.15 m panes. No rigidbodies in the path to the front door.
+   Mesh boards;
+   static Mesh Joinery(){
+    var v=new List<Vector3>();var t=new List<int>();var paint=new List<Color>();
+    void Piece(Vector3 at,Vector3 size,float pitch,Color wood){
+     var rotation=Quaternion.Euler(pitch,0,0);
+     Vector3 Point(int i)=>at+rotation*Vector3.Scale(new Vector3((i&1)-.5f,((i>>1)&1)-.5f,((i>>2)&1)-.5f),size);
+     void Face(int a,int b,int c,int d,float light){
+      int s=v.Count;
+      v.Add(Point(a));v.Add(Point(b));v.Add(Point(c));v.Add(Point(d));
+      Color ink=wood*light;ink.a=1;
+      for(int i=0;i<4;i++)paint.Add(ink);
+      t.Add(s);t.Add(s+1);t.Add(s+2);t.Add(s);t.Add(s+2);t.Add(s+3);
+     }
+     Face(0,2,3,1,1);Face(4,5,7,6,.88f);Face(0,4,6,2,.73f);
+     Face(1,3,7,5,.8f);Face(0,1,5,4,.65f);Face(2,6,7,3,1.18f);
+    }
+    var rim=new Color(.216f,.115f,.067f);
+    foreach(float x in new[]{.032f,.54f})Piece(new(x,0,0),new(.062f,1.184f,.056f),0,rim);
+    foreach(float y in new[]{-.55f,0,.55f})Piece(new(.286f,y,0),new(.45f,.078f,.058f),0,rim);
+    for(int i=0;i<12;i++){
+     float y=i<6?-.467f+i*.078f:.077f+(i-6)*.078f;
+     Piece(new(.286f,y,0),new(.45f,.088f,.024f),-27,new Color(.266f,.149f,.082f)*(1-.049f*(i%4)));
+    }
+    foreach(float y in new[]{-.466f,.466f})Piece(new(.088f,y,-.035f),new(.17f,.036f,.019f),0,new(.067f,.053f,.038f));
+    var m=new Mesh{name="Veneziana de cedro"};
+    m.SetVertices(v);m.SetTriangles(t,0);m.SetColors(paint);m.RecalculateNormals();m.RecalculateBounds();m.UploadMeshData(true);return m;
+   }
+   sealed class Leaf {
+    internal Transform pivot,house;
+    internal float phase,sign,angle;
+    internal bool visible,abandoned;
+   }
+   readonly List<Leaf> windows=new();
+   Light windowFill;
+   Transform clearing;
+   internal static bool ShutHouse(Transform house)=>house.name is "Casa 6" or "Casa 12";
+   void MoveLeaves(float day,Camera eye){
+    if(!eye)return;
+    var viewer=eye.transform.position;
+    float shortest=36;
+    Transform nearest=null;
+    foreach(var leaf in windows){
+     var pivot=leaf.pivot;
+     if(!pivot)continue;
+     float distance=(pivot.position-viewer).sqrMagnitude;
+     bool visible=distance<38*38;
+     if(visible!=leaf.visible){pivot.gameObject.SetActive(visible);leaf.visible=visible;}
+     if(!visible)continue;
+     if(distance<shortest){shortest=distance;nearest=leaf.house;}
+     float shut=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.29f+.185f*leaf.phase,.40f+.185f*leaf.phase,day));
+     if(leaf.abandoned)shut=1;
+     else if(!Menu16.FreeExploration){
+      // A few kitchens stay open through the last shift. The two closed,
+      // unlit fronts keep the road passable and the objects inside reachable.
+      shut=Mathf.SmoothStep(.07f,1,Mathf.InverseLerp(.145f-.018f*leaf.phase,.111f,day));
+     }
+     foreach(var villager in VillageResident10.ActiveResidents)
+      if(villager&&villager.ClosingAt(leaf.house)){shut=1;break;}
+     float knock=AnomalyDirector.Draught(pivot.position);
+     float opening=Mathf.Max(1-shut,knock);
+     float next=Mathf.MoveTowards(leaf.angle,opening,knock>0?.42f:.094f);
+     if(leaf.angle==next)continue;
+     leaf.angle=next;
+     pivot.localRotation=Quaternion.Euler(0,leaf.sign*(144+12*leaf.phase)*Mathf.SmoothStep(0,1,next),0);
+    }
+    // Spill through the entrance. Only one local, shadowless bounce light even at night.
+    if(!windowFill)return;
+    bool inside=false;
+    if(nearest){
+     var local=nearest.InverseTransformPoint(viewer);
+     inside=Mathf.Abs(local.x)<3.38f&&local.z> -3.3f&&local.z<3.31f;
+    }
+    // The pad near the back wall of the abandoned cabin gets no entrance
+    // light. Reuse the same bounce within its walls, without relighting a wick.
+    bool desk=false;
+    float spill=0;
+    if(clearing&&(viewer-clearing.position).sqrMagnitude<49){
+     var room=clearing.parent.InverseTransformPoint(viewer);
+     desk=Mathf.Abs(room.x)<3&&room.z> -2.52f&&room.z<2.5f&&room.y<3.45f;
+     spill=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-2.52f,-1.32f,room.z));
+    }
+    if(desk){
+     var source=clearing.position+new Vector3(-.47f,1.51f,-.39f);
+     windowFill.transform.position=source;
+     windowFill.range=3.68f;
+     windowFill.color=new(.637f,.786f,.861f);
+     float bounce=spill*(1.13f+1.76f*Power(day,.63f,source));
+     windowFill.intensity=Mathf.MoveTowards(windowFill.intensity,bounce,.53f);
+    }else if(inside){
+     windowFill.range=5.28f;
+     var source=nearest.TransformPoint(0,2.55f,-1.46f);
+     windowFill.transform.position=source;
+     float warm=Power(day,WindowSeed(nearest.position),source);
+     windowFill.color=Color.Lerp(new(.818f,.844f,.792f),new(1,.626f,.324f),1-day);
+     windowFill.intensity=Mathf.MoveTowards(windowFill.intensity,1.42f*warm+.81f*day,.16f);
+    }else windowFill.intensity=Mathf.MoveTowards(windowFill.intensity,0,.24f);
+    windowFill.enabled=windowFill.intensity>.01f;
    }
    readonly List<Transform> palms=new();
    readonly List<Quaternion> leaning=new();
@@ -459,12 +559,31 @@ namespace Colares {
     if(textiles.TryGetValue("Cais",out var roof16))
      jetty=Place(null,"Abrigo das linhas",roof16,new Vector3(-54.875f,.32f,-32),set.paint).transform;
     var extras=new Transform[3];
+    boards=Joinery();
+    var cabin=GameObject.Find("Abandoned cabin");
+    if(cabin)clearing=cabin.transform.Find("Old table");
+    windowFill=new GameObject("Luz refletida na soleira").AddComponent<Light>();
+    windowFill.type=LightType.Point;windowFill.range=5.28f;windowFill.intensity=0;windowFill.enabled=false;
+    windowFill.shadows=LightShadows.None;
     foreach(Transform home in street){
      Transform room=home.Find("RC06 Interior");
      if(!room||!home.name.StartsWith("Casa ")||!int.TryParse(home.name.Substring(5),out int id))continue;
      int kind=id==2||id==6||id==12?0:id==3||id%3==1?1:2;
      int side=home.Find("RC82 Period props/1970s bicycle")||id==2?-1:id%2==0?1:-1;
      Tailor169.Porch(home,id,side);
+     bool vacant=ShutHouse(home);
+     foreach(Transform pane in home){
+      if(pane.name!="Window glass")continue;
+      for(int sign=-1;sign<=1;sign+=2){
+       var hinge=pane.localPosition-new Vector3(.575f*sign,0,.226f);
+       var pivot=Place(home,"Veneziana de cedro",boards,hinge,set.paint);
+       pivot.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+       pivot.transform.localScale=new Vector3(sign,1,1);
+       float phase=Mathf.Repeat(id*.618f+sign*.043f+(hinge.x>0?.21f:0),1);
+       pivot.transform.localRotation=Quaternion.Euler(0,sign*(144+12*phase),0);
+       windows.Add(new Leaf{house=home,pivot=pivot.transform,phase=phase,sign=sign,angle=1,visible=true,abandoned=vacant});
+      }
+     }
      int style=id==1?2:id==3?0:id==9?1:-1;
      if(style>=0&&textiles.TryGetValue(style==0?"Varandas16":"Pano"+style,out var cloth)){
       Place(home,"Toldo de lona",cloth,Vector3.zero,set.paint);
@@ -483,10 +602,13 @@ namespace Colares {
       var block=home.Find("Lantern glass");
       if(block&&block.TryGetComponent<Renderer>(out var obsolete))obsolete.enabled=false;
      }
+     if(vacant&&socket&&socket.TryGetComponent<Light>(out var wick))wick.intensity=0;
      Place(home,"Lampião de querosene",set.frame,chain,set.paint);
+     if(!vacant){
      var fire=Place(home,"Pavio",set.glass,chain,set.glow);
      fire.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
      fires.Add(fire);seeds.Add(WindowSeed(home.position));
+     }
      if(append&&id>=1&&id<=3){
       var table=room.Find("Dining table");
       // The fishing family's table faces the door. Keep the note on
@@ -516,7 +638,7 @@ namespace Colares {
    }
    public void Tick(float day,float wind,Camera eye){
     if(Time.time<next)return;
-    next=Time.time+.065f;
+    next=Time.time+.065f;MoveLeaves(day,eye);
     for(int i=0;i<fires.Count;i++){
      var r=fires[i];if(!r)continue;
      float k=Power(day,seeds[i],r.transform.position);

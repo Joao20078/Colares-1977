@@ -331,15 +331,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Einmal versprach ich ihr, ihren Namen zu verschweigen. Am n\xE4chsten Tag stand er auf der Titelseite."
+    m_Localized: "Bis dahin muss ich die Familien anh\xF6ren. Als ich zuletzt Diskretion versprach, stand ihr Name auf der Titelseite."
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: "Zwei Schl\xE4ge gegen den Rumpf. Der Bootsf\xFChrer gab mir ein Zeichen zu lauschen."
+    m_Localized: "Zwei Schl\xE4ge am Rumpf. Der F\xE4hrmann hob die H\xE4nde. Das Paddel lag unten im Kanu."
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "Er zeigte aufs erste Haus links. \u201EAuf der Kommode liegt ein Zettel.\u201C"
+    m_Localized: "\u201EFolgen Sie den Lampen hinter dem Laden. Erstes Haus links. Auf der Kommode liegt ein Zettel.\u201C"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "Der Himmel war wieder dunkel. Auf dem Wasser kam der Widerschein n\xE4her."
+    m_Localized: Fast Mitternacht. Ich steckte die Kamera weg. Die Spiegelung kam weiter auf mich zu.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Eine Kopie blieb bei ihnen. Auf dem R\xFCckweg nach Bel\xE9m las ich meine noch mal."
+    m_Localized: "Kurz nach vier kam das Boot zur\xFCck. Meine Kopie blieb im Dorf. Wieder zwei Schl\xE4ge auf dem Wasser."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Ich bin Miguel Almeida. Die Zeitung in Bel\xE9m will eine Schlagzeile. In Colares will ich denen zuh\xF6ren, die die ganze Nacht wach lagen."
+    m_Localized: "Ich bin Miguel Almeida von der Zeitung in Bel\xE9m. Bei meiner Ankunft in Colares war es Nacht. Der F\xE4hrmann kommt erst um vier zur\xFCck."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: "Ein Fisch drehte sich an der Leine und warf das Sonnenlicht zur\xFCck. Kurz h\xE4tte ich geschworen, das Licht k\xE4me vom Fluss."
+    m_Localized: "Ein Fisch am Trockengestell drehte sich im Lampenlicht. Kurz dachte ich, es k\xE4me vom Fluss."
     m_Metadata:
       m_Items: []
   - m_Id: 166
@@ -2523,7 +2523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 627
-    m_Localized: "Wenn Sie den Weg \xFCber die Br\xFCcke vor der Dunkelheit nehmen."
+    m_Localized: "Wenn Sie in den Wald gehen, bleiben Sie in der Mitte der Br\xFCcke. Das Brett am Rand gibt nach."
     m_Metadata:
       m_Items: []
   - m_Id: 628
@@ -3487,7 +3487,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 868
-    m_Localized: "Vor der D\xE4mmerung schlie\xDFt das Dorf die Fenster"
+    m_Localized: Ein erleuchtetes Fenster in der Nacht von Colares
     m_Metadata:
       m_Items: []
   - m_Id: 869
@@ -3495,7 +3495,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870
-    m_Localized: "In Colares liegt noch Sonne auf den D\xE4chern, wenn die ersten Fensterl\xE4den zufallen. Durch die Ritzen sehen die Familien den Kanus bei der R\xFCckkehr zu."
+    m_Localized: "Kurz nach Mitternacht wurden die H\xE4user dunkel. Durch einen Spalt im Laden hielt eine Familie noch nach den Kanus Ausschau."
     m_Metadata:
       m_Items: []
   - m_Id: 871
@@ -3531,7 +3531,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 879
-    m_Localized: "Der Lichtschein am Fluss war kurz. Am n\xE4chsten Morgen sah man noch den Abdruck des Netzes auf einer Handfl\xE4che."
+    m_Localized: "Laut dem Fischer leuchtete es nur kurz auf dem Fluss. Als er die Hand \xF6ffnete, sah er den Abdruck des Netzes in der Handfl\xE4che."
     m_Metadata:
       m_Items: []
   - m_Id: 880
@@ -3595,27 +3595,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 895
-    m_Localized: "Seit der Nacht vert\xE4ue ich das Kanu mit zwei Knoten. Bei nur einem liege ich wach."
+    m_Localized: Das Kanu hab ich mit zwei Knoten festgemacht. Glauben Sie, ich geh noch mal nachsehen, Miguel?
     m_Metadata:
       m_Items: []
   - m_Id: 896
-    m_Localized: "Ich koche immer noch Kaffee f\xFCr zwei. In der Nacht wollte niemand allein sein."
+    m_Localized: "Ich hab Kaffee f\xFCr zwei gemacht. Wenn Sie es nicht eilig haben, setzen Sie sich doch."
     m_Metadata:
       m_Items: []
   - m_Id: 897
-    m_Localized: Ich habe die Stelle am Radio markiert, Miguel. Den Ton bekam ich nie wieder rein.
+    m_Localized: Die Stelle auf der Skala hab ich mit Bleistift markiert, Miguel. Wenn es wiederkommt, lassen Sie den Knopf in Ruhe.
     m_Metadata:
       m_Items: []
   - m_Id: 898
-    m_Localized: "Bis zum Morgen behielt ich den Kapellenschl\xFCssel. Falls jemand klopfte."
+    m_Localized: "Der Kapellenschl\xFCssel bleibt in meiner Tasche. Falls noch mal jemand klopft."
     m_Metadata:
       m_Items: []
   - m_Id: 899
-    m_Localized: Tags darauf ging ich den Pfad noch mal ab. Nur meine eigenen Stiefelspuren.
+    m_Localized: "Sehen Sie den Schlamm auf dem Weg? Zwei verschiedene Schrittl\xE4ngen, aber nur meine Stiefelabdr\xFCcke."
     m_Metadata:
       m_Items: []
   - m_Id: 900
-    m_Localized: "Miguel, wenn Sie \xFCber die Nacht schreiben, lassen Sie meinen Namen weg."
+    m_Localized: "H\xF6ren Sie zu, Miguel. Wenn Sie dar\xFCber schreiben, lassen Sie meinen Namen raus."
     m_Metadata:
       m_Items: []
   - m_Id: 901
@@ -3623,7 +3623,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 902
-    m_Localized: "Die Schnur zeigt noch dorthin. Heute h\xE4tte ich aufs Gegenteil geschworen."
+    m_Localized: "Die Schnur zeigt da r\xFCber. Ich h\xE4tte geschworen, es war die andere Richtung."
     m_Metadata:
       m_Items: []
   - m_Id: 903
@@ -4127,7 +4127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1028
-    m_Localized: An der Kurve zur Krankenstation blieb ich stehen. Ein Schritt ging ohne mich weiter.
+    m_Localized: "An der Kurve beim Sanit\xE4tsposten klang ein Schritt aus dem Takt."
     m_Metadata:
       m_Items: []
   - m_Id: 1029
@@ -4475,11 +4475,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1115
-    m_Localized: Als das Boot abdrehte, ging ein Fenster auf. Dann noch eins.
+    m_Localized: "Um Viertel nach vier kam das Boot zur\xFCck. Ein Fenster ging auf. Dann noch eins."
     m_Metadata:
       m_Items: []
   - m_Id: 1116
-    m_Localized: Dieselbe Silbe im Bootsradio. Es waren keine Batterien drin.
+    m_Localized: "Viertel nach vier. Das Boot war zur\xFCck. Aus dem Radio ohne Batterien kam dieselbe Silbe."
     m_Metadata:
       m_Items: []
   - m_Id: 1117
@@ -5283,11 +5283,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1317
-    m_Localized: Lies den Zettel auf der ersten Fischkiste am Weststeg.
+    m_Localized: Wer sah das Licht? Lies den Bericht in der ersten Fischkiste am Weststeg.
     m_Metadata:
       m_Items: []
   - m_Id: 1318
-    m_Localized: Such die Karte in der Werkstatt hinter dem zweiten Haus links.
+    m_Localized: Woher kam das Signal? Sieh auf der Karte in der Werkstatt hinter dem zweiten Haus links nach.
     m_Metadata:
       m_Items: []
   - m_Id: 1319
@@ -5295,7 +5295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1320
-    m_Localized: Sieh im Behandlungsraum westlich des Ladens im Nordviertel in der Kartei nach.
+    m_Localized: "Pr\xFCfe das Behandlungsdatum im Sanit\xE4tsposten westlich des Ladens im Norden."
     m_Metadata:
       m_Items: []
   - m_Id: 1321
@@ -5303,7 +5303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1322
-    m_Localized: Lies das Heft auf dem Beistelltisch in der Kapelle im Norden.
+    m_Localized: "Der K\xFCster hat es gezeichnet. Sein Heft liegt auf dem Seitentisch in der Kapelle im Norden."
     m_Metadata:
       m_Items: []
   - m_Id: 1323
@@ -5315,11 +5315,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1325
-    m_Localized: "\xDCberquere die Bachbr\xFCcke auf dem Ostpfad. Der Bericht liegt in der H\xFCtte auf dem Tisch."
+    m_Localized: "Was h\xF6rt man in der H\xFCtte? \xDCberquere die Bachbr\xFCcke im Osten und lies den Bericht auf dem Tisch."
     m_Metadata:
       m_Items: []
   - m_Id: 1326
     m_Localized: "Weitere m\xF6gliche Quellen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327
+    m_Localized: Es klopfte. Als die Lampe erlosch, ging drinnen jemand vorbei.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1328
+    m_Localized: "Im Geb\xFCsch raschelte es. Eine Gestalt querte den Weg, ohne aufs Laub zu treten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1329
+    m_Localized: "Ich hab das Glockenseil weggelegt, Miguel. Wenn wer fragt, lag\u2019s am Regen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1330
+    m_Localized: "Die Leine am Kanu blieb locker. Falls da wer vorbeikam, gab\u2019s keine Wellen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1331
+    m_Localized: "Ich h\xF6rte ein Ruder am Steg schrammen. Bento sagt, das Wasser war still."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332
+    m_Localized: Raimundo kam auf einen Kaffee. Als es klopfte, stellte er die Tasse ab und ging hinten raus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1333
+    m_Localized: "Als es klopfte, war ich schon drau\xDFen. Mein Kaffee blieb stehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1334
+    m_Localized: "Der Schl\xFCssel ist bei Celina. Fragen Sie sie, wer drin war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1335
+    m_Localized: "Beim Stromausfall rauschte das Radio. Ja, es l\xE4uft mit Batterien. Die waren aber drau\xDFen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1336
+    m_Localized: Wenn der Wald so still wird, bleibe ich stehen. Diesmal gingen die Schritte weiter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1337
+    m_Localized: "Es klopfte am verschlossenen Haus. Im Fenster war Licht. Jemand beobachtete die Stra\xDFe."
     m_Metadata:
       m_Items: []
   references:

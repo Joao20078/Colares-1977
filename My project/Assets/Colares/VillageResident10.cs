@@ -131,6 +131,9 @@ public sealed class VillageResident10 : MonoBehaviour {
  public int Remembered=>memoryKey==null?-1:Campaign163.GetInt(memoryKey)-1;
  internal void ResetAttention(){
   memoryKey="Colares.Vigia165."+Objectives1201.ResidentIndex(residentName);
+  latchKey="Colares.Portada."+Objectives1201.ResidentIndex(residentName);
+  latched=!Menu16.FreeExploration&&Campaign163.Active>=0&&Campaign163.GetInt(latchKey)!=0;
+  sawDay=false;fastening=0;
   heardAtNight=-1;wasSignal=OnAlert=false;takeNotice=holdBreath=stillUntil=unease=0;
   SharedWork=Campaign163.GetInt("Colares.Oficio165."+Objectives1201.ResidentIndex(residentName))>0;
  }
@@ -176,6 +179,39 @@ public sealed class VillageResident10 : MonoBehaviour {
   OnAlert=alert;
  }
  Transform porch;
+ HouseDoor91 doorAtHome;
+ string latchKey;
+ bool latched,sawDay;
+ float fastening;
+ internal float LatchGesture=>Mathf.Sin(Mathf.PI*fastening);
+ internal bool ClosingAt(Transform home)=>home==porch&&latched;
+ void DuskChore(Camera lens,bool busy){
+  if(!doorAtHome||!weather||!lens)return;
+  if(!weather.Evening){sawDay=true;latched=false;fastening=0;return;}
+  if(fastening>0){
+   fastening=Mathf.Max(0,fastening-Time.deltaTime*.61f);
+   if(busy){fastening=0;return;}
+   var facing=doorAtHome.Threshold-transform.position;facing.y=0;
+   if(facing.sqrMagnitude>.05f)
+    transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(facing),Time.deltaTime*155);
+  }
+  if(latched||busy||Campaign163.Active<0)return;
+  if(Menu16.FreeExploration){
+   if(!sawDay||weather.Daylight>.55f-.034f*(personality%3))return;
+  }else if(Evidence<(personality==1?1:personality==2?2:3))return;
+  var p=transform.position;
+  var distance=p-doorAtHome.Threshold;distance.y=0;
+  if(distance.sqrMagnitude>16.25f||Vector3.Dot(distance,doorAtHome.IntoRoom)>0)return;
+  var eye=lens.transform.position;
+  var local=porch.InverseTransformPoint(eye);
+  // Never close a player in a room, retry a blocked door or undo an intentional reopening.
+  if(Mathf.Abs(local.x)<3.6f&&local.z> -5.4f&&local.z<3.5f)return;
+  latched=true;fastening=1;wait=Mathf.Max(wait,2.1f);
+  if(!Menu16.FreeExploration)Campaign163.MarkAtNextCheckpoint(latchKey);
+  doorAtHome.PullTo(eye);
+  AmbientSound130.Play(AmbientSound130.Cue.Veneziana,AmbientSound130.Bus.Ambiente,
+   doorAtHome.Threshold+Vector3.up*1.58f,.115f,true,.88f+.042f*(personality%4));
+ }
  // Keep the doorstep clear. These three residents live along the east side of the street.
  void LocatePorch(){
   if(personality>=6&&residence){porch=residence;return;}
@@ -240,9 +276,9 @@ public sealed class VillageResident10 : MonoBehaviour {
  internal static readonly System.Collections.Generic.List<VillageResident10> ActiveResidents = new System.Collections.Generic.List<VillageResident10>();
  void OnEnable(){ActiveResidents.Add(this);}
  void OnDisable(){LeaveConversation();ActiveResidents.Remove(this);}
- void Start(){dossier=FindAnyObjectByType<Investigation11>();ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();socialCooldown=Random.Range(12f,30f);phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
- // Let the first visit read like a workday, including the wait before the first route.
- if(personality>0&&(!weather||weather.Daylight>=.26f)){
+ void Start(){dossier=FindAnyObjectByType<Investigation11>();ResetAttention();animated=GetComponent<ResidentAnimation14>()!=null;origin=transform.position;lastPosition=origin;neighbors=FindObjectsByType<VillageResident10>();switch(residentName){case "Seu Bento":personality=0;break;case "Dona Celina":personality=1;break;case "Raimundo":personality=2;break;case "Luzia":personality=3;break;case "Antonio":case "Antônio":personality=4;break;case "Joana Sales":personality=6;break;case "Nilo Pires":personality=7;break;default:personality=5;break;}LocatePorch();if(porch)doorAtHome=porch.GetComponentInChildren<HouseDoor91>();socialCooldown=Random.Range(12f,30f);phenomena=FindAnyObjectByType<Phenomena12>();weather=FindAnyObjectByType<AtmosphericWeather26>();wait=Random.Range(1f,8f);
+ // The last shift is still bringing in nets while the launch ties up.
+ if(personality>0&&(!weather||!weather.Night||!Menu16.FreeExploration&&Evidence<2)){
   activity=Jobs[personality];wait=Random.Range(4f,8f);
  }
  if(personality==5){activity="Sentada";wait=14;}
@@ -290,7 +326,9 @@ public sealed class VillageResident10 : MonoBehaviour {
   Listen();
   bool signal=OnAlert;
   bool leading=StoryEvents1211.Guiding(this);
-  bool night=AfterDark;
+  // A night arrival must not send every witness home before Miguel steps off the boat.
+  // Only free exploration uses the solar cycle to end a work shift.
+  bool night=AfterDark&&(Menu16.FreeExploration||Evidence>=(personality==0?4:personality==2?2:personality==1?1:3));
   bool rain=Raining;
   bool evening=weather&&weather.Evening;
   if(wasNight!=night||wasEvening!=evening||wasRain!=rain){
@@ -299,6 +337,7 @@ public sealed class VillageResident10 : MonoBehaviour {
    activity=night?"Recolhendo as coisas":evening?"Arrumando a varanda":"Começando o dia";
   }
   socialCooldown=Mathf.Max(0,socialCooldown-Time.deltaTime);
+  DuskChore(cam,near||noticing||signal||StoryEvents1211.Active||leading||InCompany||AnomalyDirector.Active);
   // Passers-by can overhear a pair. Talking directly always takes precedence.
   if(InCompany)noticing=false;
   // Only people who could hear the document react. Distant pairs
@@ -361,7 +400,7 @@ public sealed class VillageResident10 : MonoBehaviour {
   if(night&&returning&&hasReachedDoor)RoutineState="Olhando a rua";
   if(!returning&&!rain&&!hasRoutineTarget)ChooseRoutine(night);
   Vector3 target=rain?RainStop():returning?origin:routineTarget;
-  if(!rain&&night&&returning&&hasReachedDoor&&personality<6)
+  if(!rain&&night&&returning&&porch&&personality<6&&(!latched||hasReachedDoor))
    target=porch.TransformPoint(personality==2?-.94f:.94f,0,-6.85f);
   Vector3 delta=target-transform.position;delta.y=0;
   if(delta.magnitude<(personality==5?.055f:.15f)){

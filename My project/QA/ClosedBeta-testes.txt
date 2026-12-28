@@ -1,0 +1,389 @@
+Colares — 1977 / Closed Beta · Trechos do Console do Unity Editor
+Somente mensagens de teste e diagnóstico selecionadas. Os IDs das vistas comparativas são os da RC2.1.
+O contador de condições da rodada mata ainda exibia 72/72 por uma constante antiga. O laço percorreu dez sinais e oito capítulos. A mensagem agora é calculada pelo tamanho da tabela.
+
+==== origem ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2648
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+CB vista manha olho=(-0.40, 1.78, -78.50) luz=1,00 abrigo=False chuva=15 névoa=168,7
+CB amostra manha n=160 fps=18.97 mediana=52.45 p95=63.94 pico=88.12 acima50=99 GC0=0 alocadaMiB=1150
+CB vista tarde olho=(-0.40, 1.78, -78.50) luz=0,80 abrigo=False chuva=42 névoa=164,4
+CB vista poente olho=(-0.40, 1.78, -78.50) luz=0,53 abrigo=False chuva=105 névoa=152,1
+CB vista noite olho=(-0.40, 1.78, -78.50) luz=0,03 abrigo=False chuva=105 névoa=106,3
+CB vista chuva olho=(-3.00, 1.79, -58.00) luz=0,75 abrigo=False chuva=514 névoa=115,3
+RC18 som chuva ouvinte=0.06959 fontes=13 Grilos da rua=0.0031 River ambience=0.0233 Rain ambience=0.0372 Voz ambiental 1=0.0083 Música 1=0.0661 Forest ambience=0.0195 River=0.0111 Wind=0.0210 Night insects=0.0001 Voz ambiental 0=0.0077 Música 2=0.0029 Forest=0.0003 Rain texture=0.0081
+CB amostra chuva n=160 fps=22.83 mediana=41.60 p95=50.78 pico=183.72 acima50=12 GC0=0 alocadaMiB=1155
+CB vista quarto olho=(-11.79, 2.49, -66.53) luz=0,04 abrigo=True chuva=0 névoa=100,7
+RC18 som quarto ouvinte=0.03774 fontes=12 Grilos da rua=0.0011 River ambience=0.0000 Rain ambience=0.0151 Música 1=0.0205 Forest ambience=0.0030 River=0.0016 Wind=0.0086 Música 2=0.0135 Canopy calls=0.0001 Forest=0.0005 Creek ambience=0.0005 Rain texture=0.0039
+CB vista capela olho=(-0.25, 1.74, 158.00) luz=0,53 abrigo=False chuva=252 névoa=137,1
+CB vista ramal olho=(0.18, 1.74, 196.40) luz=0,05 abrigo=False chuva=252 névoa=61,3
+RC18 som ramal ouvinte=0.07235 fontes=11 Grilos da rua=0.0012 River ambience=0.0322 Rain ambience=0.0177 Música 1=0.0647 Forest ambience=0.0354 Wind=0.0114 Voz ambiental 2=0.0001 Música 2=0.0245 Forest=0.0004 Creek ambience=0.0001 Rain texture=0.0033
+CB amostra ramal n=160 fps=55.91 mediana=17.07 p95=22.73 pico=25.19 acima50=0 GC0=0 alocadaMiB=1163
+CB vista mata olho=(66.00, 1.76, 0.00) luz=0,86 abrigo=False chuva=136 névoa=122,4
+RC18 som mata ouvinte=0.05602 fontes=8 Grilos da rua=0.0076 Rain ambience=0.0086 Forest ambience=0.0186 Wind=0.0124 Voz ambiental 3=0.0552 Forest=0.0085 Creek ambience=0.0005 Rain texture=0.0035
+CB vista igarape olho=(183.00, 1.68, 6.00) luz=0,05 abrigo=False chuva=294 névoa=67,2
+CB vista cais olho=(-63.20, 2.04, -32.00) luz=0,07 abrigo=False chuva=147 névoa=83,2
+RC18 som cais ouvinte=0.03659 fontes=11 River ambience=0.0220 Rain ambience=0.0092 Forest ambience=0.0149 River=0.0300 Wind=0.0103 Fishing canoe 2=0.0313 Night insects=0.0003 Fishing canoe 0=0.0235 Forest=0.0001 Creek ambience=0.0001 Rain texture=0.0038
+RC159 saída 0
+
+==== madrugada ====
+InvalidDataException: Lanterna sob as copas
+RC159 saída 1
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+
+==== facho ====
+Assets\Colares\Editor\FinishCheck18.cs(39,63): error CS0122: 'View176' is inaccessible due to its protection level
+
+==== mata ====
+RC162 tabela pt-BR = 1337
+RC162 tabela en = 1337
+RC162 tabela es = 1337
+RC162 tabela fr = 1337
+RC162 tabela de = 1337
+RC162 tabela it = 1337
+RC162 tabela ru = 1337
+RC162 tabela zh-Hans = 1337
+RC162 tabela ja = 1337
+RC162 tabela ko = 1337
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+CB chegada noturna, mãos livres
+CB vista manha olho=(-0.40, 1.78, -78.50) luz=0,15 abrigo=False chuva=15 névoa=110,9
+CB amostra manha n=160 fps=21.82 mediana=44.52 p95=57.89 pico=79.17 acima50=38 GC0=0 alocadaMiB=1144
+CB vista tarde olho=(-0.40, 1.78, -78.50) luz=0,14 abrigo=False chuva=42 névoa=110,9
+CB vista poente olho=(-0.40, 1.78, -78.50) luz=0,11 abrigo=False chuva=105 névoa=106,2
+CB vista noite olho=(-0.40, 1.78, -78.50) luz=0,05 abrigo=False chuva=105 névoa=106,2
+CB vista chuva olho=(-3.00, 1.80, -58.00) luz=0,13 abrigo=False chuva=515 névoa=75,8
+RC18 som chuva ouvinte=0.05887 fontes=12 Ambiente espacial 2=0.0527 River ambience=0.0313 Forest=0.0002 Wind=0.0210 River=0.0098 Forest ambience=0.0150 Rain texture=0.0076 Grilos da rua=0.0084 Ambiente espacial 0=0.0078 Ambiente espacial 1=0.0002 Rain ambience=0.0331 Creek ambience=0.0001
+CB amostra chuva n=160 fps=20.15 mediana=43.83 p95=80.31 pico=168.45 acima50=47 GC0=0 alocadaMiB=1148
+CB vista quarto olho=(-11.79, 2.49, -66.53) luz=0,13 abrigo=True chuva=0 névoa=93,9
+RC18 som quarto ouvinte=0.02161 fontes=11 River ambience=0.0000 Forest=0.0003 Night insects=0.0008 Wind=0.0124 River=0.0016 Forest ambience=0.0064 Rain texture=0.0033 Grilos da rua=0.0132 Ambiente espacial 1=0.0017 Rain ambience=0.0139 Creek ambience=0.0005
+CB vista capela olho=(-0.25, 1.74, 158.00) luz=0,08 abrigo=False chuva=252 névoa=95,3
+CB vista ramal olho=(0.18, 1.74, 196.40) luz=0,06 abrigo=False chuva=252 névoa=52,7
+RC18 som ramal ouvinte=0.04203 fontes=10 River ambience=0.0180 Forest=0.0004 Night insects=0.0166 Wind=0.0163 Forest ambience=0.0167 Rain texture=0.0037 Grilos da rua=0.0176 Ambiente espacial 1=0.0002 Rain ambience=0.0174 Creek ambience=0.0001
+CB amostra ramal n=160 fps=51.52 mediana=18.77 p95=24.40 pico=44.00 acima50=0 GC0=1 alocadaMiB=1148
+CB vista mata olho=(66.00, 1.76, 0.00) luz=0,06 abrigo=False chuva=137 névoa=50,3
+RC18 som mata ouvinte=0.04105 fontes=11 Forest=0.0012 Night insects=0.0003 Wind=0.0117 Forest ambience=0.0153 Rain texture=0.0035 Grilos da rua=0.0256 Ambiente espacial 0=0.0025 Ambiente espacial 1=0.0211 Canopy calls=0.0012 Rain ambience=0.0082 Creek ambience=0.0007
+CB interruptor F luz=True sombra=Soft alcance=45
+CB facho alcance=45 potência=78,00 cone=45,0 sombras=Soft
+CB vista igarape olho=(183.00, 1.68, 6.00) luz=0,05 abrigo=False chuva=294 névoa=47,0
+CB vista cais olho=(-63.20, 2.04, -32.00) luz=0,11 abrigo=False chuva=147 névoa=82,1
+RC18 som cais ouvinte=0.02748 fontes=11 Ambiente espacial 2=0.0013 River ambience=0.0210 Forest=0.0001 Wind=0.0072 River=0.0145 Forest ambience=0.0160 Rain texture=0.0034 Fishing canoe 0=0.0003 Fishing canoe 2=0.0005 Rain ambience=0.0101 Creek ambience=0.0001
+CB vista varanda olho=(2.40, 1.79, -65.26) luz=0,15 abrigo=False chuva=5 névoa=113,6
+CB vista recolher olho=(2.40, 1.79, -65.26) luz=0,05 abrigo=False chuva=53 névoa=110,1
+CB casa folhas=4 rotação=148,8 Raimundo=(2.43, 0.08, -60.86) batente=(9.97, 0.77, -64.28) morador=False abriu=True testeManual=True estado=0,00
+RC14 referências interiores=RC17 Interactions (Colares.Interaction17) norte=Residencia norte 2 (UnityEngine.Transform) rádios=13 casa=Casa 1 (UnityEngine.Transform)
+RC14 condições de capítulo 72/72
+RC14 primeira visita=1 dentro=True quadro=Porta-retrato de cedro (UnityEngine.Transform) endereço=(11.35, 2.44, -65.05)
+RC14 interrupção antes do sino sem anotação
+RC14 local=46 candidatos=96/96 escuro=1,00 interior=False ponto=(0.00, 1.74, 164.00) casa=-1 retorno=False
+RC14 sinal=46 duração=15.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.096815 saída=0.083069 retrato=0
+CB sinal 46 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=47 candidatos=49/96 escuro=1,00 interior=False ponto=(32.00, 1.83, 0.00) casa=-1 retorno=False
+RC14 sinal=47 duração=17.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.015301 saída=0.032795 retrato=0
+CB sinal 47 ar=0.02467 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=48 candidatos=96/96 escuro=1,00 interior=False ponto=(-64.00, 2.04, -32.00) casa=-1 retorno=False
+RC14 visor=48 ativo=True
+RC14 sinal=48 duração=18.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.013009 saída=0.050472 retrato=0
+CB sinal 48 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=49 candidatos=96/96 escuro=0,57 interior=False ponto=(-60.70, 2.04, -31.36) casa=-1 retorno=False
+RC14 sinal=49 duração=13.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.057929 saída=0.085548 retrato=0
+CB sinal 49 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=50 candidatos=96/96 escuro=1,00 interior=False ponto=(-5.90, 1.70, 145.65) casa=-1 retorno=False
+RC14 sinal=50 duração=16.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.046596 saída=0.045840 retrato=0
+CB sinal 50 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 visita quadro=(14.12, 2.35, -61.88) piso=(13.00, 0.77, -65.00) olho=(13.92, 2.49, -64.05) visível=True
+RC14 local=51 candidatos=96/96 escuro=1,00 interior=True ponto=(13.92, 2.49, -64.05) casa=1 retorno=True
+RC14 portas deslocadas=1 inclinação=-26,0
+RC14 sinal=51 duração=14.0 anotado=True silêncio=0.85 interferência=0.00 efeito=0.053492 saída=0.041329 retrato=2
+CB sinal 51 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=52 candidatos=96/96 escuro=1,00 interior=True ponto=(13.14, 2.49, -65.46) casa=1 retorno=True
+RC14 sinal=52 duração=12.0 anotado=True silêncio=0.85 interferência=0.54 efeito=0.094629 saída=0.239667 retrato=2
+CB sinal 52 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=53 candidatos=96/96 escuro=1,00 interior=True ponto=(13.87, 2.48, -65.14) casa=1 retorno=True
+RC14 sinal=53 duração=9.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.075357 saída=0.330114 retrato=2
+CB sinal 53 ar=0.02350 batida=0.07412 pavio=0.00 janela=150.9
+RC14 local=54 candidatos=96/96 escuro=1,00 interior=False ponto=(41.01, 2.03, -0.12) casa=-1 retorno=False
+RC14 sinal=54 duração=10.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.033118 saída=0.030538 retrato=2
+CB sinal 54 ar=0.00000 batida=0.00000 pavio=1.00 janela=0.0
+RC14 local=55 candidatos=96/96 escuro=1,00 interior=False ponto=(-2.60, 1.80, -9.36) casa=-1 retorno=False
+RC14 sinal=55 duração=11.0 anotado=True silêncio=1.00 interferência=0.00 efeito=0.067076 saída=0.077474 retrato=2
+CB sinal 55 ar=0.00000 batida=0.06708 pavio=1.00 janela=119.2
+RC14 controles completos=10 página=FFC000 fotos=1 pendente=False
+RC14 disco página=FFC000 foto=1 ângulo=-26,0
+RC14 porta preservada pelo checkpoint
+RC159 saída 0
+
+==== retorno ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+CB chegada noturna, mãos livres
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-60.98, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-62.90, 0.39, -32.00)
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 rádio RC29 Radio interaction (Colares.RadioInteraction29)
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,097 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+CB prioridade da fotografia sem marcar o sinal opcional
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor. →  Ver cena
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Antonio, Raimundo, Nilo Pires]
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Antonio, Raimundo, Nilo Pires]
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=O zelador desenhou o que viu. Procure o caderno na mesa lateral da capela ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Antonio, Raimundo, Nilo Pires]
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC18 som plano-7 ouvinte=0.04827 fontes=13 Rain texture=0.0027 Creek ambience=0.0000 Grilos da rua=0.0013 Música 1=0.0412 Wind=0.0093 Forest ambience=0.0146 Atmospheric tone=0.0001 Ambiente espacial 1=0.0027 Rain ambience=0.0115 River=0.0048 Forest=0.0003 Ambiente espacial 0=0.0523 Roof rain=0.0436
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Antonio, Raimundo, Dona Celina, Nilo Pires]
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=O que se ouve da cabana? Cruze a ponte do igarapé a leste e leia o relato na mesa.
+RC174 partida resposta=1 fase=3
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+CB epílogo de madrugada, sol=0
+RC159 saída 0
+
+==== desvio ====
+RC21 passagem 5 papéis=7 disco=7 filme=6 pendente=False
+InvalidDataException: Recuperar 5
+RC159 saída 1
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+Comparação local do diário, principal menos backup (JSON de teste)
+[{'key': 'Colares.Portada.1', 'value': 1}]
+UTC do principal 2026-12-28T03:14:34.3907805Z e do backup 2026-12-28T03:14:33.8681858Z
+
+==== semfoto ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+CB chegada noturna, mãos livres
+RC21 cap=1 desvio cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC21 passagem 1 papéis=2 disco=2 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=2 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-55.02, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-53.10, 0.39, -32.00)
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=3 disco=3 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=3 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 rádio RC29 Radio interaction (Colares.RadioInteraction29)
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC21 passagem 3 papéis=4 disco=4 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=4 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,089 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=A venda fica de frente pro nascente. No verso da foto, a lápis, está escrito “poente”.
+RC21 passagem 4 papéis=5 disco=5 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=5 registros=7
+RC21 releitura 4 cursor=5 notas=7 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires]
+RC21 cap=5 entrada cursor=5 achados=7 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 cap=5 leitura cursor=5 achados=7 tarefa=-1 pista=Leia o relatório na mesa do rádio, do lado de fora do posto.
+RC21 passagem 5 papéis=7 disco=7 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=7 registros=7
+RC21 releitura 5 cursor=6 notas=7 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires]
+RC21 cap=6 entrada cursor=6 achados=7 tarefa=-1 pista=O zelador desenhou o que viu. Procure o caderno na mesa lateral da capela ao norte.
+RC21 cap=6 leitura cursor=6 achados=7 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=39 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=8 disco=8 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=8 registros=39
+RC21 releitura 6 cursor=7 notas=39 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires]
+RC21 cap=7 entrada cursor=7 achados=39 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 cap=7 leitura cursor=7 achados=39 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=103 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC18 som plano-7 ouvinte=0.04807 fontes=13 Rain texture=0.0029 Rain ambience=0.0086 Música 1=0.0395 Ambiente espacial 1=0.0010 Atmospheric tone=0.0001 Wind=0.0079 River=0.0056 Forest ambience=0.0069 Grilos da rua=0.0009 Forest=0.0006 Night insects=0.0022 Ambiente espacial 4=0.0448 Roof rain=0.0287
+RC21 passagem 7 papéis=9 disco=9 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=9 registros=103
+RC21 releitura 7 cursor=8 notas=103 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Raimundo, Antonio, Nilo Pires]
+RC21 cap=8 entrada cursor=8 achados=103 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 cap=8 leitura cursor=8 achados=103 tarefa=-1 pista=O que se ouve da cabana? Cruze a ponte do igarapé a leste e leia o relato na mesa.
+RC174 partida resposta=2 fase=3
+RC21 passagem 8 papéis=11 disco=11 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=11 registros=103
+RC21 releitura 8 cursor=9 notas=103 cruzamentos=7
+CB epílogo de madrugada, sol=0
+RC159 saída 0
+
+==== jornada ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC168 entrega (0.00, 0.37, -96.61) fov=67 mãos livres
+CB chegada noturna, mãos livres
+CB capítulo 1 lunar=0,146 sol=0 moradores=8 recolhidos=[]
+RC21 cap=1 entrada cursor=1 achados=0 tarefa=-1 pista=Passe a venda e entre na primeira casa à esquerda. Procure o bilhete na cômoda.
+RC21 objetivo 1 presente em 10 idiomas
+RC21 cap=1 leitura cursor=1 achados=1 tarefa=-1 pista=Saia do quarto e siga até o cais oeste.
+RC21 cap=1 observação cursor=1 achados=1 tarefa=-1 pista=O bilhete estava seco. Dois toques, como no casco, vieram de dentro da casa.
+RC21 passagem 1 papéis=1 disco=1 filme=2 pendente=False
+CB recuperação 1 mesmoArquivo=True ativo=0 filme=2 papéis=1 registros=1
+RC21 releitura 1 cursor=2 notas=1 cruzamentos=0
+CB capítulo 2 lunar=0,130 sol=0 moradores=8 recolhidos=[Raimundo]
+RC21 cap=2 entrada cursor=2 achados=1 tarefa=-1 pista=Quem viu a luz? Confira o relato na primeira caixa de pesca do cais oeste.
+RC21 objetivo 2 presente em 10 idiomas
+RC21 cap=2 leitura cursor=2 achados=1 tarefa=-1 pista=Converse com Seu Bento junto às cordas no cais oeste.
+RC21 Bento (-62.07, 0.32, -32.00) alvo=Seu Bento (Colares.VillageResident10) posição=(-63.99, 0.39, -32.00)
+RC177 abertura escrita Seu Bento
+RC21 cap=2 observação cursor=2 achados=3 tarefa=-1 pista=Bento diz que parou junto às cordas. Mais dois passos na madeira. De quem? →  Ver cena
+RC21 passagem 2 papéis=2 disco=2 filme=3 pendente=False
+CB recuperação 2 mesmoArquivo=True ativo=0 filme=3 papéis=2 registros=3
+RC21 releitura 2 cursor=3 notas=3 cruzamentos=1
+CB capítulo 3 lunar=0,114 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=3 entrada cursor=3 achados=3 tarefa=-1 pista=De onde veio o sinal? Veja o mapa na oficina atrás da segunda casa à esquerda.
+RC21 objetivo 3 presente em 10 idiomas
+RC21 cap=3 leitura cursor=3 achados=3 tarefa=-1 pista=Ouça o rádio na casa ao lado da oficina do mapa.
+RC21 rádio RC29 Radio interaction (Colares.RadioInteraction29)
+RC21 cap=3 observação cursor=3 achados=7 tarefa=-1 pista=Mudei de estação. O assobio ficou. No mapa, marquei onde eu estava.
+RC21 passagem 3 papéis=3 disco=3 filme=4 pendente=False
+CB recuperação 3 mesmoArquivo=True ativo=0 filme=4 papéis=3 registros=7
+RC21 releitura 3 cursor=4 notas=7 cruzamentos=3
+CB capítulo 4 lunar=0,097 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=4 entrada cursor=4 achados=7 tarefa=-1 pista=Na casa de frente para o rio, procure a foto na cômoda.
+RC21 objetivo 4 presente em 10 idiomas
+RC21 cap=4 leitura cursor=4 achados=7 tarefa=-1 pista=Na ponta do cais oeste, fotografe a luz sobre o rio.
+CB prioridade da fotografia sem marcar o sinal opcional
+RC21 cap=4 visor cursor=4 achados=7 tarefa=3 pista=P   Fotografar a luz no rio
+RC21 cap=4 observação cursor=4 achados=15 tarefa=-1 pista=Revelei o filme. Entre o clarão e o cais surgiu um remo que não vi no visor. →  Ver cena
+RC21 passagem 4 papéis=4 disco=4 filme=5 pendente=False
+CB recuperação 4 mesmoArquivo=True ativo=0 filme=5 papéis=4 registros=15
+RC21 releitura 4 cursor=5 notas=15 cruzamentos=3
+CB capítulo 5 lunar=0,081 sol=0 moradores=8 recolhidos=[Antonio, Raimundo]
+RC21 cap=5 entrada cursor=5 achados=15 tarefa=-1 pista=Confira a data da consulta na ficha do posto, a oeste da venda do norte.
+RC21 objetivo 5 presente em 10 idiomas
+RC21 cap=5 leitura cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 cap=5 observação cursor=5 achados=31 tarefa=-1 pista=As fotos não batem. A ficha do posto me fez voltar à data da consulta.
+RC21 passagem 5 papéis=5 disco=5 filme=6 pendente=False
+CB recuperação 5 mesmoArquivo=True ativo=0 filme=6 papéis=5 registros=31
+RC21 releitura 5 cursor=6 notas=31 cruzamentos=3
+CB capítulo 6 lunar=0,065 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires, Raimundo]
+RC21 cap=6 entrada cursor=6 achados=31 tarefa=-1 pista=O zelador desenhou o que viu. Procure o caderno na mesa lateral da capela ao norte.
+RC21 objetivo 6 presente em 10 idiomas
+RC21 cap=6 leitura cursor=6 achados=31 tarefa=5 pista=De que lado da capela vem o som?
+RC21 cap=6 observação cursor=6 achados=63 tarefa=-1 pista=De frente para a torre, ouvi o primeiro toque atrás de mim. →  Ver cena
+RC21 passagem 6 papéis=6 disco=6 filme=7 pendente=False
+CB recuperação 6 mesmoArquivo=True ativo=0 filme=7 papéis=6 registros=63
+RC21 releitura 6 cursor=7 notas=63 cruzamentos=7
+CB capítulo 7 lunar=0,049 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires, Raimundo]
+RC21 cap=7 entrada cursor=7 achados=63 tarefa=-1 pista=Leia o bilhete no fundo da capela, perto do altar.
+RC21 objetivo 7 presente em 10 idiomas
+RC21 cap=7 leitura cursor=7 achados=63 tarefa=-1 pista=Siga a trilha ao norte, atrás da capela.
+RC21 trilha a pé (0.03, 0.08, 206.80)
+RC21 cap=7 observação cursor=7 achados=127 tarefa=-1 pista=A luz recuou pelo ramal. Os passos voltaram para a capela.
+RC18 som plano-7 ouvinte=0.02691 fontes=14 Rain ambience=0.0114 Wind=0.0098 Night insects=0.0004 Grilos da rua=0.0096 River=0.0072 Forest ambience=0.0069 Atmospheric tone=0.0001 Forest=0.0002 Creek ambience=0.0000 Canopy calls=0.0000 Ambiente espacial 1=0.0110 Rain texture=0.0033 Música 1=0.0369 Roof rain=0.0105
+RC21 passagem 7 papéis=7 disco=7 filme=8 pendente=False
+CB recuperação 7 mesmoArquivo=True ativo=0 filme=8 papéis=7 registros=127
+RC21 releitura 7 cursor=8 notas=127 cruzamentos=7
+CB capítulo 8 lunar=0,032 sol=0 moradores=8 recolhidos=[Antonio, Nilo Pires, Raimundo]
+RC21 cap=8 entrada cursor=8 achados=127 tarefa=-1 pista=Volte pela estrada da capela. A carta está na sala da segunda casa à esquerda.
+RC21 objetivo 8 presente em 10 idiomas
+RC21 cap=8 leitura cursor=8 achados=127 tarefa=-1 pista=O que se ouve da cabana? Cruze a ponte do igarapé a leste e leia o relato na mesa.
+RC174 partida resposta=1 fase=3
+RC21 passagem 8 papéis=9 disco=9 filme=9 pendente=False
+CB recuperação 8 mesmoArquivo=True ativo=0 filme=9 papéis=9 registros=127
+RC21 releitura 8 cursor=9 notas=127 cruzamentos=7
+CB epílogo de madrugada, sol=0
+RC159 saída 0
+
+==== volta ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+RC159 saída 0
+
+==== clareira ====
+RC149 audit: 32781 transforms, 0 missing scripts, 0 invalid materials, 1 players, 24 hinged doors
+RC150 visada de pé 24/24
+RC169 acessos=13 conjuntos realocados=23
+RC172 vegetação deslocada mais de 20 cm junto às trilhas: 351
+RC171 copas=728 troncos sólidos=419 sub-bosque=2990
+RC168 Editor 6000.6.11f1 1920x1080 NVIDIA GeForce RTX 3050 CPU AMD Ryzen 5 4600G with Radeon Graphics RAM 16252MB VSync 0 limite=-1
+RC21 reabertura acervo=9 notas=127 fotos=1 fim=True
+CB mesa ao retomar olho=(240.26, 1.85, 35.08) luz=True intensidade=2,83 posição=(239.33, 2.36, 35.81) sol=0
+RC159 captura retomada 1920x1080
+RC159 captura jornal 1920x1080
+RC159 saída 0

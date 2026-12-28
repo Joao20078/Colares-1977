@@ -1,5 +1,12 @@
 # Changelog
 
+## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
+
+- Chegada de canoa à noite, progressão de horário por capítulo, luz lunar sob nuvens, reflexos mais frios, fogos domésticos e neblina entre as árvores.
+- Venezianas de cedro, duas fachadas apagadas, recolhimento dos moradores com memória, feixe adaptativo e mais sub-bosque sem novos troncos sólidos.
+- Travessias de vultos, batidas numa casa fechada, alterações na luz e no som, imagem fugaz registrada no caderno. Interações da missão têm prioridade sobre os sustos.
+- Horários, respostas e relatos ajustados nos dez idiomas. O formato de save foi mantido. [Notas e testes](My%20project/QA/ClosedBeta.md).
+
 ## RC2.1 — Gameplay Simplification & Narrative Flow
 
 Objetivo no canto superior esquerdo, dicas contextuais mais curtas e menos avisos. Batidas, assobio, sino e passos entram no relato pela ação no mundo. E também resolve a sintonia da investigação. A ficha do posto dá contexto à foto do rio. A entrevista mostra o texto inteiro, abre perguntas conforme as fontes e retira perguntas encerradas. Continuam disponíveis o álbum, as hipóteses, os controles opcionais e as cenas de transição. Onze novas chaves e dezenove revisadas nas dez tabelas.

@@ -331,15 +331,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 79
-    m_Localized: "Una volta le promisi l\u2019anonimato. Il giorno dopo il suo nome era in prima pagina."
+    m_Localized: "Ho tempo fino ad allora per ascoltare le famiglie. L\u2019ultima volta che promisi riservatezza, il suo nome fin\xEC in prima pagina."
     m_Metadata:
       m_Items: []
   - m_Id: 80
-    m_Localized: Due colpi sullo scafo. Il barcaiolo mi fece cenno di ascoltare.
+    m_Localized: "Due colpi sullo scafo. Il barcaiolo alz\xF2 le mani. La pagaia era sul fondo della canoa."
     m_Metadata:
       m_Items: []
   - m_Id: 81
-    m_Localized: "Indic\xF2 la prima casa a sinistra. \xABC\u2019\xE8 un biglietto sul com\xF2.\xBB"
+    m_Localized: "\xABSegua le lampade oltre la bottega. Prima casa a sinistra. C\u2019\xE8 un biglietto sul com\xF2.\xBB"
     m_Metadata:
       m_Items: []
   - m_Id: 82
@@ -371,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 89
-    m_Localized: "Il cielo era di nuovo buio. Sull\u2019acqua il riflesso mi veniva incontro."
+    m_Localized: Quasi mezzanotte. Ho riposto la macchina fotografica. Il riflesso continuava ad avvicinarsi.
     m_Metadata:
       m_Items: []
   - m_Id: 90
@@ -423,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 102
-    m_Localized: "Lasciai loro una copia. Tornando a Bel\xE9m rilessi la mia."
+    m_Localized: "La barca torn\xF2 poco dopo le quattro. Lasciai la mia copia in paese. Altri due colpi sull\u2019acqua."
     m_Metadata:
       m_Items: []
   - m_Id: 103
@@ -431,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 104
-    m_Localized: "Sono Miguel Almeida. Il giornale di Bel\xE9m vuole un titolo. Sono venuto a Colares per ascoltare chi ha passato la notte in bianco."
+    m_Localized: "Sono Miguel Almeida, del giornale di Bel\xE9m. Sono arrivato a Colares di notte. Il barcaiolo torna solo alle quattro."
     m_Metadata:
       m_Items: []
   - m_Id: 105
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165
-    m_Localized: Un pesce appeso a seccare ha riflesso il sole girandosi. Per un istante avrei giurato che la luce venisse dal fiume.
+    m_Localized: Un pesce sul filo ha riflesso la luce della lampada. Per un attimo ho creduto che venisse dal fiume.
     m_Metadata:
       m_Items: []
   - m_Id: 166
@@ -2525,7 +2525,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 627
-    m_Localized: Se si prende il sentiero attraversare il ponte prima del buio.
+    m_Localized: "Se va nella foresta, passi al centro del ponte. L\u2019asse sul bordo cede."
     m_Metadata:
       m_Items: []
   - m_Id: 628
@@ -3489,7 +3489,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 868
-    m_Localized: Prima del buio il paese chiude le imposte
+    m_Localized: Una finestra accesa nella notte di Colares
     m_Metadata:
       m_Items: []
   - m_Id: 869
@@ -3497,7 +3497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870
-    m_Localized: A Colares il sole batte ancora sui tetti quando si chiudono le prime imposte. Dalle fessure le famiglie guardano tornare le canoe.
+    m_Localized: Poco dopo mezzanotte le case si fecero buie. Da uno spiraglio una famiglia aspettava ancora le canoe.
     m_Metadata:
       m_Items: []
   - m_Id: 871
@@ -3533,7 +3533,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 879
-    m_Localized: "Il bagliore sul fiume dur\xF2 poco. L\u2019indomani sul palmo di una mano si vedeva ancora l\u2019impronta della rete."
+    m_Localized: "Secondo il pescatore il bagliore sul fiume \xE8 durato poco. Quando ha aperto la mano, sul palmo c\u2019era il segno della rete."
     m_Metadata:
       m_Items: []
   - m_Id: 880
@@ -3597,27 +3597,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 895
-    m_Localized: Da quella notte lego la canoa con due nodi. Con uno solo non dormo.
+    m_Localized: "Ho legato la canoa con due nodi. Crede che torni l\xE0 a controllare un\u2019altra volta, signor Miguel?"
     m_Metadata:
       m_Items: []
   - m_Id: 896
-    m_Localized: "Faccio ancora il caff\xE8 per due. Quella notte nessuno voleva stare solo."
+    m_Localized: "Ho fatto il caff\xE8 per due. Se non ha fretta, si prenda una sedia."
     m_Metadata:
       m_Items: []
   - m_Id: 897
-    m_Localized: "Ho segnato la manopola, Miguel. Non ho pi\xF9 captato quel suono."
+    m_Localized: Ho segnato la frequenza a matita, signor Miguel. Se torna, non tocchi la manopola.
     m_Metadata:
       m_Items: []
   - m_Id: 898
-    m_Localized: "Ho tenuto la chiave della cappella fino all\u2019alba. Se qualcuno avesse bussato\u2026"
+    m_Localized: La chiave della cappella la tengo qui in tasca. Non si sa mai che bussino ancora.
     m_Metadata:
       m_Items: []
   - m_Id: 899
-    m_Localized: Il giorno dopo ho rifatto il sentiero. Solo le impronte dei miei stivali.
+    m_Localized: Guardi il fango sul sentiero. Due passi diversi, ma ci sono solo le impronte dei miei stivali.
     m_Metadata:
       m_Items: []
   - m_Id: 900
-    m_Localized: Senta, Miguel. Se scrive di quella notte, non faccia il mio nome.
+    m_Localized: Mi ascolti, Miguel. Se scrive di questo, lasci fuori il mio nome.
     m_Metadata:
       m_Items: []
   - m_Id: 901
@@ -3625,7 +3625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 902
-    m_Localized: "Lo spago punta ancora l\xEC. Oggi avrei giurato che fosse dall\u2019altra parte."
+    m_Localized: "Lo spago punta di l\xE0. Avrei giurato che fosse dall\u2019altra parte."
     m_Metadata:
       m_Items: []
   - m_Id: 903
@@ -4129,7 +4129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1028
-    m_Localized: "Mi sono fermato alla curva dell\u2019ambulatorio. Un passo \xE8 proseguito senza di me."
+    m_Localized: "Alla curva dell\u2019ambulatorio ho sentito un passo fuori tempo."
     m_Metadata:
       m_Items: []
   - m_Id: 1029
@@ -4477,11 +4477,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1115
-    m_Localized: "Quando la barca vir\xF2 si apr\xEC una finestra. Poi un\u2019altra."
+    m_Localized: "La barca \xE8 tornata alle quattro e un quarto. Si \xE8 aperta una finestra. Poi un\u2019altra."
     m_Metadata:
       m_Items: []
   - m_Id: 1116
-    m_Localized: La stessa sillaba alla radio della barca. Era senza pile.
+    m_Localized: Le quattro e un quarto. La barca era tornata. Dalla radio senza pile, la stessa sillaba.
     m_Metadata:
       m_Items: []
   - m_Id: 1117
@@ -5285,11 +5285,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1317
-    m_Localized: Leggi il foglio sulla prima cassa da pesca del molo ovest.
+    m_Localized: Chi ha visto la luce? Leggi la nota nella prima cassa da pesca del molo ovest.
     m_Metadata:
       m_Items: []
   - m_Id: 1318
-    m_Localized: Cerca la mappa nel laboratorio dietro la seconda casa a sinistra.
+    m_Localized: Da dove viene il segnale? Cerca la mappa nel laboratorio dietro la seconda casa a sinistra.
     m_Metadata:
       m_Items: []
   - m_Id: 1319
@@ -5297,7 +5297,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1320
-    m_Localized: Controlla la scheda al presidio sanitario a ovest della bottega del quartiere nord.
+    m_Localized: "Verifica la data della visita all\u2019ambulatorio a ovest del negozio a nord."
     m_Metadata:
       m_Items: []
   - m_Id: 1321
@@ -5305,7 +5305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1322
-    m_Localized: Leggi il quaderno sul tavolino laterale della cappella a nord.
+    m_Localized: "Il custode ha disegnato ci\xF2 che ha visto. Cerca il quaderno sul tavolino nella cappella a nord."
     m_Metadata:
       m_Items: []
   - m_Id: 1323
@@ -5317,11 +5317,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1325
-    m_Localized: "Sul sentiero est supera il ponte sul torrente. Il resoconto \xE8 sul tavolo della capanna."
+    m_Localized: Cosa si sente dalla capanna? Attraversa il ponte sul torrente a est e leggi il racconto sul tavolo.
     m_Metadata:
       m_Items: []
   - m_Id: 1326
     m_Localized: Altre fonti che posso consultare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1327
+    m_Localized: "Hanno bussato. Quando la lampada si \xE8 spenta, qualcuno \xE8 passato all\u2019interno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1328
+    m_Localized: I cespugli si sono mossi. Una figura ha attraversato il sentiero senza calpestare le foglie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1329
+    m_Localized: "Ho messo via la corda della campana, Miguel. Se chiedono, \xE8 per la pioggia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1330
+    m_Localized: "La canoa non ha tirato la cima. Chi \xE8 passato non ha fatto onde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1331
+    m_Localized: "Ho sentito un remo raschiare il pontile. Bento dice che l\u2019acqua era ferma."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332
+    m_Localized: "Raimundo \xE8 venuto per un caff\xE8. Quando hanno bussato ha posato la tazza ed \xE8 uscito dal retro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1333
+    m_Localized: "Quando hanno bussato ero gi\xE0 in strada. Non ho neanche finito il caff\xE8."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1334
+    m_Localized: "Ho lasciato la chiave a Celina. Chieda a lei chi \xE8 entrato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1335
+    m_Localized: "La radio ha frusciato quando \xE8 mancata la luce. S\xEC, va a pile. Ma le avevano tolte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1336
+    m_Localized: "Quando il bosco tace cos\xEC, mi fermo. Stavolta i passi sono continuati."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1337
+    m_Localized: Hanno bussato alla casa chiusa. Alla finestra una luce e qualcuno che guardava la strada.
     m_Metadata:
       m_Items: []
   references:

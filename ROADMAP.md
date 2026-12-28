@@ -1,5 +1,9 @@
 # Roadmap
 
+## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
+
+Campanha noturna e ensaios automatizados concluídos nesta etapa. Antes do teste externo, medir a vila em sessões prolongadas, acompanhar partidas sem roteiro e revisar legibilidade, mixagem e tradução no contexto. [Evidências](My%20project/QA/ClosedBeta.md).
+
 ## RC2.1 — Gameplay Simplification & Narrative Flow
 
 A experiência de campo e a alternativa documental estão preparadas para uma rodada de usabilidade. Confrontar os resultados do Play Mode com partidas sem assistência antes da próxima build de Windows. As pendências técnicas da RC2 continuam registradas abaixo.

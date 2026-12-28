@@ -51,6 +51,13 @@ namespace Colares.EditorTools {
    }
    for(int c=1;c<=8;c++){
     Assert(Cursor()==c&&!film.Playing,"Entrada "+c);
+    if(Arg("-vigiliaCB")){
+     var sky=Object.FindAnyObjectByType<AtmosphericWeather26>();
+     var locals=Object.FindObjectsByType<VillageResident10>();
+     string closed=string.Join(", ",locals.Where(n=>Read<bool>(n,"latched")).Select(n=>n.residentName));
+     Debug.Log($"CB capítulo {c} lunar={sky.Daylight:F3} sol={Shader.GetGlobalFloat("_ColaresDay")} moradores={locals.Length} recolhidos=[{closed}]");
+     Assert(sky.Night&&Shader.GetGlobalFloat("_ColaresDay")==0&&Shader.GetGlobalVector("_ColaresNight").x==1,"Céu noturno após retomar "+c);
+    }
     Note(c,"entrada");Frame("rumo-"+c);yield return 5;
     if(!other){
      for(int lang=0;lang<Lex.Codes.Length;lang++){
@@ -126,7 +133,17 @@ namespace Colares.EditorTools {
     }else if(c==4&&other){
      Assert(!Campaign163.Photos().Any()&&inv.Has(9),"Sem flash ou fotografia forçada");
     }else if(c==4){
-     Face(new(-64,.69f,-32),new(-80,2.7f,-24));yield return 10;Frame("cais");yield return 4;
+     Face(new(-64,.69f,-32),new(-80,2.7f,-24));
+     if(Arg("-vigiliaCB")){
+      var director=Object.FindAnyObjectByType<AnomalyDirector>();
+      Director.GetMethod("Begin",Hidden).Invoke(director,new object[]{48,eye});
+     }
+     yield return 10;
+     if(Arg("-vigiliaCB")){
+      Assert(!AnomalyDirector.Active&&!AnomalyDirector.Recorded(48,0,Campaign163.GetInt(AnomalyDirector.SecondPage)),"Prioridade da foto sobre o reflexo opcional");
+      Debug.Log("CB prioridade da fotografia sem marcar o sinal opcional");
+     }
+     Frame("cais");yield return 4;
      yield return K.P;yield return 10;Note(c,"visor");
      Assert(PhotoArchive45.UsingCamera&&Read<bool>(story,"shotReady"),"Enquadrar o rio sem segurar");
      Frame("foco");yield return 5;
@@ -178,6 +195,7 @@ namespace Colares.EditorTools {
     Campaign163.Scan();
     typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
     menu.SendMessage("Load");yield return 21;eye=InteractionFocus120.View();
+    Debug.Log($"CB recuperação {c} mesmoArquivo={Campaign163.Slot(0)?.utc==slot.utc} ativo={Campaign163.Active} filme={Cursor()} papéis={inv.Total} registros={StoryEvents1211.Recorded}");
     Assert(Campaign163.Active==0&&!Campaign163.Recovered(0)&&Campaign163.Slot(0).utc==slot.utc&&
      visitor.enabled&&motor.enabled&&!film.Playing&&Cursor()==c+1&&inv.Total==slot.evidence.Length&&
      StoryEvents1211.Recorded==observed&&leads.Take(c).All(inv.Has)&&
@@ -189,6 +207,10 @@ namespace Colares.EditorTools {
     }
    }
    Assert(Campaign163.GetInt("Colares.Cross15")==7,"Três linhas de entrevista sem consultar hipóteses");
+   if(Arg("-vigiliaCB")){
+    Assert(Shader.GetGlobalFloat("_ColaresDay")==0&&Shader.GetGlobalVector("_ColaresNight").x==1,"Fim sem sol");
+    Debug.Log("CB epílogo de madrugada, sol=0");
+   }
    Frame("fim");yield return 5;
   }
   static IEnumerator Written177(VillageResident10 actor){

@@ -9,7 +9,7 @@ namespace Colares
         static readonly int[] route = { 0,7, 6,1, 4,2, 5,9, 15,8, 11,10, 3,12, 14,13 };
         // Dramatic targets, not a measurement of the player. The last entry
         // belongs to the return trip, after the sixteenth document.
-        static readonly float[] arc = { .11f, .23f, .40f, .61f, .46f, .72f, .86f, 1f, .23f };
+        static readonly float[] arc = { .045f, .14f, .245f, .405f, .49f, .63f, .78f, .91f, .105f };
         static readonly float[] secondCut = { .67f,.72f,.61f,.62f,.66f,.72f,.61f,.69f };
         static readonly float[] firstCut = { .30f,.27f,.29f,.24f,.33f,.25f,.23f,.32f };
 
@@ -214,7 +214,7 @@ namespace Colares
         // Time for the reader to look up. Only the end of this interval fades out.
         static readonly float[] hold={0,2.15f,3.2f,2.85f,3.8f,3.5f,2.8f,3.45f,4.25f};
         internal static float PauseBefore(int sequence)=>hold[Mathf.Clamp(sequence,0,8)];
-        internal static float Recovery(int count) => Mathf.Lerp(31, 10, Pressure(count));
+        internal static float Recovery(int count) => Mathf.Lerp(34, 16, Pressure(count));
         internal static float ResponseDelay(int count) => Mathf.Lerp(4.2f, 1.65f, Pressure(count));
         internal static float RestInScore(int count) => Mathf.Lerp(36, 16, Pressure(count));
 

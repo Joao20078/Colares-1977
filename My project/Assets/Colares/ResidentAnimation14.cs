@@ -78,6 +78,15 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
    look=new Vector2(Mathf.Clamp(gaze.x*3,-1,1)*.0023f,
     Mathf.Clamp(gaze.y*2-read,-1,1)*.0018f);
   }
+  if(resident&&resident.OnAlert&&VillageDialogue10.Speaking!=resident){
+   var search=head.InverseTransformDirection((resident.AlertPoint-head.position).normalized);
+   look=new Vector2(Mathf.Clamp(search.x*3,-1,1)*.0027f,Mathf.Clamp(search.y*2,-1,1)*.0019f);
+  }
+  if(resident&&resident.Unease>.17f&&!resident.OnAlert){
+   float worry=resident.Unease*(.65f+.35f*Mathf.Sin(idlePhase*2.6f+localId));
+   brows.localRotation*=Quaternion.Euler(0,0,worry*dominant*3.4f);
+   lowerLip.localPosition+=new Vector3(0,.0017f*worry,.001f*worry);
+  }
   // Eyes lead the inclined head, then release before the next sentence.
   readingNotes=Mathf.Lerp(readingNotes,notes,1-Mathf.Exp(-dt*(notes>readingNotes?8:5)));
   eyeOffset=Vector2.Lerp(eyeOffset,look,1-Mathf.Exp(-dt*16));
@@ -475,6 +484,11 @@ public sealed class ResidentAnimation14 : MonoBehaviour {
   if(torso)torso.localRotation*=Quaternion.Euler(beat*3,beat*dominant*4,0);
   if(leftElbow)leftElbow.localRotation*=Quaternion.Euler(-beat*17,-beat*7,beat*4);
   if(rightElbow)rightElbow.localRotation*=Quaternion.Euler(-beat*12,beat*6,-beat*4);
+ }
+ if(resident&&!talking&&resident.LatchGesture>0){
+  float reach=resident.LatchGesture;
+  if(resident.rightArm)resident.rightArm.localRotation*=Quaternion.Euler(-58*reach,0,-11*reach);
+  if(rightElbow)rightElbow.localRotation*=Quaternion.Euler(-28*reach,17*reach,0);
  }
  if(memory>0){
   float sideOfRiver=localId==0?-1:1;

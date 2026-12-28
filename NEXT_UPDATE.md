@@ -1,5 +1,9 @@
 # Próxima atualização
 
+## Closed Beta — Horror & Atmosphere Overhaul · Uma noite em Colares
+
+Priorizar a rua da venda e a chuva no Profiler com CPU, GPU e custos por passe. Repetir as três posições registradas em [Closed Beta](My%20project/QA/ClosedBeta.md). Fazer uma partida humana sem saltos de deslocamento, com monitor escuro e claro, avaliando intervalos de silêncio, percepção das pistas e navegação sem lanterna. Verificar o áudio ambiente distante pendente antes do teste externo.
+
 ## RC2.1 — Gameplay Simplification & Narrative Flow
 
 Fazer um teste sem dar instruções ao participante. Observar se ele reconhece a primeira casa, chega a Bento, associa a oficina ao rádio e entende o que muda na ficha do posto. Anotar o primeiro momento de hesitação por capítulo e testar o retorno da capela até a casa da testemunha. Repetir com leitura pausada, controle e um save intermediário antigo.

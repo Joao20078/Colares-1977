@@ -128,6 +128,11 @@ namespace Colares {
    if(Active<0){PlayerPrefs.SetInt(key,value);return;}
    if(!flags.TryGetValue(key,out int before)||before!=value){flags[key]=value;Request();}
   }
+  // Autonomous household work belongs in the next world snapshot. It must
+  // never rotate the recovery file or move the player's spawn on its own.
+  internal static void MarkAtNextCheckpoint(string key){
+   if(Active>=0)flags[key]=1;
+  }
   public static void DeleteKey(string key){
    if(Active<0)PlayerPrefs.DeleteKey(key);
    else if(flags.Remove(key))Request();

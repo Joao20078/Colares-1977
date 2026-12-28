@@ -487,14 +487,15 @@ public sealed class Cinematic15 : MonoBehaviour {
    FaceWitness(u);
   }else switch(id){
    case 0:{
-    Frame(new(-86,.97f,-38),new(-72,1.37f,-35),new(-66,.37f,-32),new(-60,1.66f,-32),53,-6,.72f);
+    // Below the gunwale at first. Lift from the reflected lamp to the pier.
+    Frame(new(-84,.52f,-38),new(-71,1.32f,-34.7f),new(-68,.11f,-32),new(-59.5f,1.94f,-31.7f),49,-3,.46f);
     if(phase==0&&t>.54f){phase=1;SoundAtHull(cinematic.transform,false);}
     if(phase==1&&t>.69f){phase=2;SoundAtHull(cinematic.transform,false);}
     break;
    }
    case 1:
     if(VillageSet159.AtLanding(gameplay.transform.position))
-     Frame(new(-5.62f,.61f,-96.94f),new(-4.24f,1.02f,-94.01f),new(-2.6f,.32f,-93.64f),new(-1.27f,1.13f,-88.16f),56,1,.25f);
+     Frame(new(-5.12f,.79f,-96.36f),new(-3.93f,1.12f,-93.86f),new(-2.6f,.47f,-93.22f),new(-2.87f,1.9f,-82.38f),53,1,.19f);
     else Frame(new(-63.9f,1.22f,-32),new(-59.87f,1.86f,-32),new(-54.5f,1.4f,-31),new(-53,2.05f,-25.2f),58,2,.34f);break;
    case 2:{
    // From the room to the street. The last frame shares Miguel's real lens and pose.
@@ -1010,7 +1011,7 @@ public sealed class Cinematic15 : MonoBehaviour {
    logo.font=masthead;logo.wordWrap=false;
    logo.alignment=TextAnchor.MiddleLeft;
    Lex.Label(new Rect(.08f*w,.472f*h,.87f*w,.16f*h),"Colares",logo);
-   Lex.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),Lex.Key("Cinematic.47"),detail);
+   Lex.Label(new Rect(.083f*w,.436f*h,.7f*w,.056f*h),Lex.Key("Cinematic.47")+"     /     "+AtmosphericWeather26.Hour(0),detail);
    Ink(.082f*w,.64f*h,.232f*w,2,brass);
    var notice=RetroPrompt143.Style(TextPt(Mathf.Clamp(Mathf.RoundToInt(h/43),15,28)),paper);
  notice.alignment=TextAnchor.MiddleLeft;notice.wordWrap=true;
@@ -1069,7 +1070,7 @@ public sealed class Cinematic15 : MonoBehaviour {
   float labelWidth=Mathf.Min(.745f*w,heading.CalcSize(Lex.Content(title)).x);
   float cardWidth=Mathf.Clamp(labelWidth+2*x,.35f*w,.86f*w);
   Ink(0,y-.018f*h,cardWidth,.215f*h,new Color(.009f,.019f,.016f,.83f));
-  Lex.Label(new Rect(x,y,w*.7f,.062f*h),(sequence<8?(sequence+1).ToString("00")+"    /    ":"")+Lex.Key("Cinematic.48"),detail);
+  Lex.Label(new Rect(x,y,w*.7f,.062f*h),AtmosphericWeather26.Hour(sequence)+"    /    "+Lex.Key("Cinematic.48"),detail);
   Ink(x,y+h*.068f,w*.22f*reveal,2,brass);
   Lex.Label(new Rect(x,y+.073f*h,w*.745f,h*.117f),title,heading);
  }

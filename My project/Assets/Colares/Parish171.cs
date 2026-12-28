@@ -395,6 +395,18 @@ namespace Colares {
      }
     }
     Edges(district,area.Find("Picada de terra").GetComponent<MeshCollider>());
+    // Uneven islands of young palms, bracken and low leaves away from the clearings.
+    // Use existing instanced batches. Do not change the seed of trunks or colliders.
+    for(int i=0;i<164;i++){
+     float x=Dice()*95-47.5f,z=198+Dice()*74;
+     if(Trail(x,z)<3.9f||Yard(x,z)<2.9f||Clearing(x,z))continue;
+     float radius=1.32f+Dice()*1.37f;
+     Clump(2,x,z,.84f+.43f*Dice());
+     for(int j=0;j<6;j++){
+      float t=j*2.4f+Dice()*.5f,r=radius*(.34f+Dice()*.66f);
+      Clump(j%3==0?3:j%2,x+r*Mathf.Cos(t),z+r*Mathf.Sin(t),1.44f-r*.20f);
+     }
+    }
     int count=0,low=0;
     foreach(var batch in woodland)count+=batch.rows.Count;
     foreach(var batch in understory)low+=batch.rows.Count;

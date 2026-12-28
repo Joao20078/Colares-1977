@@ -97,7 +97,7 @@ if(_ColaresNight.x>.001){
  float facets=smoothstep(.21,.91,sin(flow*6+t*.71+sin(b)+fine*.72)+.58*fine);
  float wash=smoothstep(.88,1,dot(reflection,_ColaresMoon.xyz));
  float glaze=lane*(.034+.43*facets*reach)*wash;
- col=lerp(col,col*float3(.53,.68,.86)+float3(.46,.77,.91)*glaze*_ColaresMoon.w,_ColaresNight.x);
+ col=lerp(col,col*float3(.43,.55,.66)+float3(.38,.564,.672)*glaze*_ColaresMoon.w,_ColaresNight.x);
 }
 // The igarapé runs N–S. Break the reflection of the trees and the bridge
 // into bands of open sky and shade. Both water meshes share these coordinates.

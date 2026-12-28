@@ -58,7 +58,17 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
  };
  static string LastSound(VillageResident10 actor,int id){
   // First impressions, not proof or an extra step in the investigation.
-  return (actor.RecentSignal,id) switch{
+  int heard=actor.RecentSignal;
+  if(heard<0&&actor.Remembered>=46)heard=actor.Remembered;
+  return (heard,id) switch{
+   (46,3)=>Lex.Key("Afraid.bell"),
+   (48 or 49,0)=>Lex.Key("Afraid.rope"),
+   (48 or 49,_)=>Lex.Key("Afraid.oar"),
+   (50 or 51 or 53 or 55,1)=>Lex.Key("Afraid.coffee"),
+   (50 or 51 or 53 or 55,2)=>Lex.Key("Afraid.unseen"),
+   (50 or 51 or 53 or 55,_)=>Lex.Key("Afraid.key"),
+   (52,_)=>Lex.Key("Afraid.dial"),
+   (47 or 54,_)=>Lex.Key("Afraid.leaf"),
    (40,_)=>Lex.Key("Vigia.knock"),
    (41,_)=>Lex.Key("Vigia.foot"),
    (42,_)=>Lex.Key("Vigia.wall"),
@@ -86,7 +96,7 @@ public sealed partial class VillageDialogue10 : MonoBehaviour {
   if(actor.Unease<=.22f){
    if(actor.Raining&&id<6)return Lex.Key("Life16.rain"+id);
   }
-  if(actor.Remembered>=AnomalyDirector.NightStart)return Lex.Key("Vigia."+id);
+  if(actor.Remembered>=AnomalyDirector.NightStart)return LastSound(actor,id)??Lex.Key("Vigia."+id);
   if(actor.Unease>.22f)return shaken[id];
   var archive=OptionalArchive68.Current;
   if(archive&&id==2&&archive.Has(8))return Lex.Key("VillageDialogue.46");

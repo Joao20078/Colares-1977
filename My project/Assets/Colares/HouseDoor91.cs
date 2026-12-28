@@ -17,6 +17,9 @@ public sealed class HouseDoor91:MonoBehaviour {
  Collider blocker;
  readonly Collider[] overlaps=new Collider[16];
 
+ // Use the frame, not the moving leaf, to locate the threshold.
+ internal Vector3 Threshold=>transform.position+transform.parent.TransformVector(rest*Vector3.right*.76f);
+ internal Vector3 IntoRoom=>transform.parent.TransformDirection(rest*Vector3.forward);
  internal int SavedState=>(open?1001:0)+Mathf.RoundToInt(amount*1000);
  internal void RestoreDoor(int code){
   swinging=false;open=code>=1001;amount=Mathf.Clamp01((code%1001)*.001f);velocity=0;blocker=null;
@@ -63,7 +66,19 @@ public sealed class HouseDoor91:MonoBehaviour {
  }
 
  // The same arc and collision checks as a manual opening. No forced teleport,
- // no change to an already open door or one in the player's path.
+ // no change to a closed door or one in the player's path.
+ internal bool PullTo(Vector3 observer){
+  if(!isActiveAndEnabled||!panel||!open||amount<.97f||swinging||
+     (observer-Threshold).sqrMagnitude<10f)return false;
+  // Walk the swept volume backwards first, then use the usual continuous
+  // checks in Update. A blocked leaf is always left under player control.
+  for(int i=1;i<=24;i++)if(Obstructed(amount*(1-i/24f)))return false;
+  // Only the autonomous shutter routine calls PullTo. Include the angle
+  // with the resident flag in the next checkpoint, not on a distant sound.
+  open=false;
+  AmbientSound130.Play(AmbientSound130.Cue.Creak,AmbientSound130.Bus.Ambiente,Threshold,.169f,true,.78f);
+  return true;
+ }
  internal bool Drift(){
   if(!isActiveAndEnabled||!panel||open||amount>.001f||ClearArc()<.92f)return false;
   open=true;Campaign163.Request();return true;

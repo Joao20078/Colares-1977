@@ -146,8 +146,18 @@ public sealed partial class StoryEvents1211 {
  }
  const string West="Colares.West174";
  internal static bool WestHeard=>Campaign163.GetInt(West)!=0;
- Vector3 lastStep;
- float stepAge;
+ // Scripted leads have priority even if the player reaches the spot in
+ // the middle of an optional encounter. Use a wider approach than Seek.
+ internal static bool ClearApproach(Investigation11 book,Vector3 p){
+  if(!book||Menu16.FreeExploration||Campaign163.Active<0)return false;
+  return book.StoryChapter switch{
+   3=>!Found(2)&&InteractionFocus120.Target() is RadioInteraction29,
+   4=>!Found(3)&&p.x< -59&&p.x> -70&&Mathf.Abs(p.z+32)<4.1f,
+   6=>!Found(5)&&Mathf.Abs(p.x)<6&&p.z>166&&p.z<190,
+   7=>!Found(6)&&p.z>189&&p.z<213&&Mathf.Abs(p.x)<7,
+   _=>false
+  };
+ }
  // No input polling here. A sound belongs to a place, not to the reticle.
  void Seek(int count,Vector3 p){
   if(cinematic&&cinematic.ReviewReady)return;
@@ -175,7 +185,7 @@ public sealed partial class StoryEvents1211 {
     player.HandLight.isActiveAndEnabled&&Vector3.Distance(lens.transform.position,cinematic.FieldPrint.position)<3.4f){
    BeginField(7,p);
   }else if(count>=8&&count<16&&p.x< -5&&p.x> -29&&Mathf.Abs(p.z-102)<3.2f&&!WestHeard&&lights){
-   BeginField(8,p);lastStep=p;stepAge=0;
+   BeginField(8,p);
    Chime(Cue.Leaves,p+Vector3.left*5+Vector3.up*2,.41f,.8f);
   }
  }
@@ -295,15 +305,14 @@ public sealed partial class StoryEvents1211 {
     else if(outline)outline.enabled=false;
     quiet=.85f;Glow(Mathf.SmoothStep(0,.87f,clock/1.2f),false);
     if(along>.39f&&!echo){echo=true;Chime(Cue.Grass,new(-3,1,207),.45f,.7f);}
-    if(along>=1&&clock>.55f){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
+    if(along>=.81f&&clock>.55f){Chime(Cue.AnsweringSteps,startAt,.49f,.76f);Record(6);}
     break;
    }
    case 8:{
-    // The extra footstep only lands once Miguel has stopped. Moving
-    // again breaks the silence and the light withdraws into the trees.
-    if(Mathf.Abs(p.z-102)>5||p.x> -3||p.x< -34||clock>21){StopField();break;}
-    if(GroundDistance(p,lastStep)>.055f){lastStep=p;stepAge=0;}
-    stepAge+=Time.deltaTime;
+    // The pace of the echo follows Miguel around the bend. A walker
+    // or runner hears the answer in passing, without a stop or a prompt.
+    if(Mathf.Abs(p.z-102)>5||p.x> -3||p.x< -34){StopField();break;}
+    float stepAge=Mathf.Max(clock,Mathf.Min(3.8f,GroundDistance(p,startAt)*.47f));
     float fade=Mathf.SmoothStep(0,1,(stepAge-.29f)/.95f);
     quiet=Mathf.MoveTowards(quiet,.94f*fade,Time.deltaTime*.94f);
     signalAt=new Vector3(Mathf.Max(-36,p.x-8.3f),1.16f+quiet*.47f,102.2f-quiet);

@@ -220,6 +220,15 @@ namespace Colares
             // A bell in an empty chapel and an answering footstep need room.
             if (!paused && !main && scene < 0 && !speaking && StoryEvents1211.Stillness > .66f)
                 target = Track.Silence;
+            // Between scenes the river carries the scene. Reading, walking
+            // and leaving an interview must not start a fresh music cue.
+            if (!main && !paused && scene < 0 && !Menu16.FreeExploration && total < 16)
+            {
+                bool reveal = light || StoryEvents1211.Passage is 1 or 3 or 7 ||
+                              AnomalyDirector.MysteryScore;
+                if (speaking || returnToLandscape > 0 || !reveal || AnomalyDirector.Hush > .54f)
+                    target = Track.Silence;
+            }
             if (target == Track.Ending && ended) target = Track.Silence;
             if (target != Track.Silence && clips[(int)target] && clips[(int)target].loadState == AudioDataLoadState.Failed)
             {
@@ -242,7 +251,9 @@ namespace Colares
         {
             // Leave a bed under written testimony. Ease back out of a quiet beat
             // without competing with rain or the short positional cues.
-            float attenuation = paused ? 0 : talking ? .78f : important ? .39f : 1;
+            float attenuation = paused ? 0 : talking ? .65f : important ? .39f : 1;
+            if (!Menu16.FreeExploration && film && film.Playing && film.ActiveSequence!=8)
+                attenuation *= .78f;
             if (!paused && (AnomalyDirector.Active || StoryEvents1211.InField))
                 attenuation *= Mathf.Lerp(1, .36f, Mathf.Max(AnomalyDirector.Noise, AnomalyDirector.Hush));
             if (!paused && !talking && !important && film && film.WaitingForCut) attenuation *= .27f;

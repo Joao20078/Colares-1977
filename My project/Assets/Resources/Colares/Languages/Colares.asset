@@ -5319,6 +5319,50 @@ MonoBehaviour:
     m_Key: Flow.cross
     m_Metadata:
       m_Items: []
+  - m_Id: 1327
+    m_Key: AnomalyDirector.53
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1328
+    m_Key: AnomalyDirector.54
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1329
+    m_Key: Afraid.bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1330
+    m_Key: Afraid.rope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1331
+    m_Key: Afraid.oar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332
+    m_Key: Afraid.coffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1333
+    m_Key: Afraid.unseen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1334
+    m_Key: Afraid.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1335
+    m_Key: Afraid.dial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1336
+    m_Key: Afraid.leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1337
+    m_Key: AnomalyDirector.55
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

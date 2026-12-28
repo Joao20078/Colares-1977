@@ -145,7 +145,12 @@ namespace Colares {
    bool lightOn=LampLit&&!lowered&&view.isActiveAndEnabled;
    if(torch&&torch.enabled!=lightOn){
     torch.enabled=lightOn;
-    if(lightOn){torch.intensity=.7f;torchProbeTime=0;}
+    if(lightOn){
+     // Performance59 budgets the other lights every half second. Avoid a
+     // shadowless frame on switching on, including the first frame of a load.
+     torch.shadows=View176.Active.shadows switch{0=>LightShadows.None,1=>LightShadows.Hard,_=>LightShadows.Soft};
+     torch.intensity=.7f;torchProbeTime=0;
+    }
    }
    if(occupied){CancelLampInput();runLatched=sprinting=false;turn=Vector2.zero;}
    float calm=Reduced?0:cameraMotion;

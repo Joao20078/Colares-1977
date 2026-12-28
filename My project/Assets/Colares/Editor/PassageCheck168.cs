@@ -190,6 +190,7 @@ namespace Colares.EditorTools {
    if(Arg("-rc2")&&!Arg("-legacy18"))marker=Path.Combine(folder,Arg("-atlas18")?"atlasRC2.txt":Arg("-regional14")?"regionsRC2.txt":field13?"fieldRC2.txt":"storyRC2.txt");
    if(Arg("-vila16"))marker=Path.Combine(folder,"vila16.txt");
    if(Arg("-flow21"))marker=Path.Combine(folder,Arg("-fala21")?"fala21.txt":Arg("-atlas18")?"idiomas21.txt":Arg("-anterior21")?"anterior21.txt":Arg("-alternativa21")?"outra21.txt":"rota21.txt");
+   if(Arg("-closed"))marker=Path.Combine(folder,Arg("-baselineCB")?"antesCB.txt":Arg("-viewsCB")?"depoisCB.txt":Arg("-ghostCB")?"sinaisCB.txt":Arg("-alternativa21")?"desvioCB.txt":"historiaCB.txt");
    bool again=Arg("-reload168");
    string id=again?Guid.ParseExact(File.ReadAllText(marker),"N").ToString("N"):Guid.NewGuid().ToString("N");
    Campaign163.TestRoot=Path.Combine(folder,id);
@@ -272,7 +273,7 @@ namespace Colares.EditorTools {
     Debug.Log("RC168 backup recuperado, E na última carta, Esc no epílogo, checkpoint final");
     yield break;
    }
-   if(again&&Arg("-flow21")){
+   if(again&&Arg("-flow21")&&!Arg("-regional14")){
     typeof(Menu16).GetField("chosen",Hidden).SetValue(menu,0);
     menu.SendMessage("Load");yield return 30;eye=InteractionFocus120.View();
     int expected=Arg("-anterior21")?16:9;
@@ -280,6 +281,10 @@ namespace Colares.EditorTools {
      Read<int>(film,"next")==9&&(StoryEvents1211.Recorded&127)==127,"Restaurar final e campo");
     Assert(Campaign163.Photos().Any(f=>f.EndsWith("-river.png")),"Foto do cais após reabertura");
     Debug.Log($"RC21 reabertura acervo={inv.Total} notas={StoryEvents1211.Recorded} fotos={Campaign163.Photos().Count()} fim={Campaign163.Slot(0).completed}");
+    if(Arg("-vigiliaCB")){
+     var bounce=GameObject.Find("Luz refletida na soleira")?.GetComponent<Light>();
+     Debug.Log($"CB mesa ao retomar olho={eye.transform.position} luz={bounce?.enabled} intensidade={bounce?.intensity:F2} posição={bounce?.transform.position} sol={Shader.GetGlobalFloat("_ColaresDay")}");
+    }
     Frame("retomada");yield return 5;
     yield return K.Tab;yield return 12;Assert(Notebook107.IsOpen,"Caderno opcional após os créditos");
     Frame("jornal");yield return 6;yield return K.Escape;yield return 6;
@@ -532,7 +537,17 @@ namespace Colares.EditorTools {
    eye=InteractionFocus120.View();torch=Read<Light>(visitor,"torch");
    Assert(!torch.enabled&&!Read<Transform>(visitor,"heldVisual").gameObject.activeSelf,"Chegada");
    Debug.Log($"RC168 entrega {visitor.transform.position} fov={eye.fieldOfView} mãos livres");
+   if(Arg("-vigiliaCB")){
+    Assert(Shader.GetGlobalFloat("_ColaresDay")==0&&Shader.GetGlobalVector("_ColaresNight").x==1,"Chegar à noite");
+    Debug.Log("CB chegada noturna, mãos livres");
+   }
    Frame("chegada");yield return 5;
+   if(Arg("-baselineCB")||Arg("-viewsCB")){
+    var view=DeltaViews();while(view.MoveNext())yield return view.Current;
+    if(!Arg("-ghostCB"))yield break;
+    Assert(ControlsSession&&Campaign163.Root.Contains("SlotTests"),"Perfil isolado de fotografia");
+    Object.FindAnyObjectByType<AnomalyDirector>().ResetSession(true);
+   }
    if(Arg("-vila16")){
     var neighbors=Neighbors16(menu,false);while(neighbors.MoveNext())yield return neighbors.Current;
     yield break;

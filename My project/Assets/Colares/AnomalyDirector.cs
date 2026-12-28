@@ -69,14 +69,17 @@ namespace Colares
             new(Area.Village,8,17,Cue.Wick,Lex.Key("AnomalyDirector.43")),
             new(Area.Bank,10,20,Cue.Paddle,Lex.Key("AnomalyDirector.44")),
             new(Area.Forest,12,22,Cue.CanopyReply,Lex.Key("AnomalyDirector.45")),
-            // 46–52: bits 14–20 on the existing second page.
+            // 46–55: bits 14–23 on the existing second page.
             new(Area.Village,10,15,Cue.Bell,Lex.Key("AnomalyDirector.46")),
             new(Area.Forest,8,17,Cue.Leaves,Lex.Key("AnomalyDirector.47")),
             new(Area.Bank,6,18,Cue.Undertow,Lex.Key("AnomalyDirector.48")),
             new(Area.Bank,2,13,Cue.Costado,Lex.Key("AnomalyDirector.49")),
             new(Area.Village,8,16,Cue.Veneziana,Lex.Key("AnomalyDirector.50")),
             new(Area.Home,4,14,Cue.Creak,Lex.Key("AnomalyDirector.51")),
-            new(Area.Home,4,12,Cue.Tuning,Lex.Key("AnomalyDirector.52"))
+            new(Area.Home,4,12,Cue.Tuning,Lex.Key("AnomalyDirector.52")),
+            new(Area.Home,6,9,Cue.Knuckle,Lex.Key("AnomalyDirector.53")),
+            new(Area.Forest,4,10,Cue.Leaves,Lex.Key("AnomalyDirector.54")),
+            new(Area.Village,4,11,Cue.Knuckle,Lex.Key("AnomalyDirector.55"))
         };
 
         public static bool Active=>instance&&instance.id>=0;
@@ -124,6 +127,9 @@ namespace Colares
                     return 1-gain*.97f*Mathf.Clamp01(1-Mathf.Abs(p.x-front)*.152f)*Mathf.Clamp01(a.hush*2)*
                      (1-Mathf.InverseLerp(8,30,Mathf.Abs(p.z-a.from.z)));
                 case 16:return 1-gain*a.noise*.73f*Mathf.Clamp01(1-distance/28);
+                case 53:
+                    // Only the wick in this room dies. Never alter the player's flashlight.
+                    return 1-gain*a.hush*(1-Mathf.InverseLerp(3.1f,6f,Vector3.Distance(p,a.center)));
                 case 42:
                     return 1-gain*.86f*a.hush*(1-Mathf.InverseLerp(3,9,distance));
                 case 43:
@@ -184,7 +190,7 @@ namespace Colares
             if(id>=Regional)ReleasePlace();
             if(tracing)tracing.enabled=false;
             if(id<6||id==26||id==28||id==32||id==33||id==40||id==44||id==48)Shader.SetGlobalVector("_ColaresGlimmer",Vector4.zero);
-            if(id==9||id==34||id==35||id==41||id==45||id==46||id==47)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
+            if(id==9||id==34||id==35||id==41||id==45||id==46||id==47||id==54)Shader.SetGlobalVector("_ColaresShadow",Vector4.zero);
             foreach(var r in sparks)if(r)r.enabled=false;
             if(spill)spill.enabled=false;
             id=-1;hush=noise=retreat=0;visibleNow=false;
@@ -221,6 +227,10 @@ namespace Colares
             for(int n=0;n<Catalog.Length;n++){
                 var e=Catalog[n];
                 if(e.place!=place||progress<e.threshold||n==previous||Time.time-last[n]<180)continue;
+                // Only ordinary misdirections and the pier's wet tracks
+                // in the second chapter. First encounters stay in the distance.
+                if(!Menu16.FreeExploration&&progress<4&&n!=49&&n>=NightStart)continue;
+                if(!Menu16.FreeExploration&&progress<6&&n is 42 or 43 or 44 or 45)continue;
                 if(Landmark(n)&&(!InReach(n)||(!Menu16.FreeExploration&&(seen&(1<<n))!=0)))continue;
                 if(n>=Regional){
                     if(Known(n)||!RegionalSite(n,dark))continue;
@@ -256,6 +266,9 @@ namespace Colares
             }
             return pick;
         }
+        internal static void YieldToStory(){
+            if(Active)instance.EndEncounter(true);
+        }
         int lastQuietFrame=-2;
         void Update(){
             if(!story||!evidence||Time.timeScale<=0)return;
@@ -267,6 +280,10 @@ namespace Colares
             if(quietFrame>=Time.frameCount-1&&quietFrame!=lastQuietFrame){
                 lastQuietFrame=quietFrame;
                 calmUntil=Mathf.Max(calmUntil,Time.time+Random.Range(13f,21f));
+            }
+            if(cam&&StoryEvents1211.ClearApproach(evidence,cam.transform.position)){
+                YieldToStory();
+                return;
             }
             if(id>=0&&(collecting||Controls159.Tap(Cmd.Tune))){
                 EndEncounter(true);return;

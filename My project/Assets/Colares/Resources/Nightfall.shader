@@ -10,6 +10,7 @@ Shader "Colares/Ar do estuario" {
    float4 _ColaresNight; // dark, rain, hush, indoors
    float4 _ColaresVigil;
    float4 _NightShaft;   // base in world space and intensity
+   float _ColaresDay;
    float4 _NightSpread;  // width, height, horizontal lean
    float4 _ColaresBeam, _BeamTarget;
    struct A {float3 anchor:POSITION;float2 corner:TEXCOORD0;float4 settings:TEXCOORD1;};
@@ -34,7 +35,8 @@ Shader "Colares/Ar do estuario" {
     }
     if(k<.5){
      p.xz+=float2(sin(t*.117+s),cos(t*.155+2*s))*1.5;
-     opacity*=.22+.17*_ColaresNight.y;
+     float band=1-smoothstep(.2,1,abs(_ColaresDay-.91)*2.9);
+     opacity=(.076+.075*band+.135*opacity+.18*_ColaresNight.y)*(1-.73*_ColaresNight.w);
     }else if(k<1.5){
      p+=float3(.83*sin(t*.73+s),.31*sin(t*1.28+3*s),.64*cos(t*.83+2*s));
      float pulse=saturate(.5+.5*sin(t*(1.28+frac(s)*1.9)+s));
@@ -81,7 +83,7 @@ Shader "Colares/Ar do estuario" {
      float v=noise(roll)*.7+noise(2.9*roll-_Time.y*.16)*.3;
      float edge=saturate(1-p.x*p.x)*(1-smoothstep(.12,1,abs(p.y+(v-.5)*.42)));
      float opacity=a*edge*smoothstep(.13,.83,v);
-     return half4(float3(.087,.16,.19)*opacity,opacity);
+     return half4(lerp(float3(.074,.128,.148),float3(.305,.361,.325),_ColaresDay)*opacity,opacity);
     }
     if(k<1.5){
      float glow=exp2(-d*188)+.095*exp2(-d*11);

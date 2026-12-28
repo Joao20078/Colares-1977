@@ -26,18 +26,24 @@ public sealed class AmazonAudio09 : MonoBehaviour {
  AudioClip Generate(string name,bool roof){
   const int rate=22050,length=rate*8;
   var samples=new float[length];var random=new System.Random(1977);
-  float smooth=0,drop=0,pitch=0,age=0;
+  float smooth=0,drop=0,pitch=0,age=0,rib=0,prior=0;
+  // A lightly damped 118 Hz mode of the wooden roof. Excite it only on impact.
+  float resonance=2*.995f*Mathf.Cos(2*Mathf.PI*118/rate);
   for(int i=0;i<length;i++){
    float t=i/(float)rate;
    float n=(float)random.NextDouble()*2-1;
    smooth=Mathf.Lerp(smooth,n,.15f);
    float envelope=Mathf.Clamp01(Mathf.Min(i,length-1-i)/1102f);
    if(roof){
-    if(random.NextDouble()<.0017){
+    float strike=0;
+    if(random.NextDouble()<.00169+.00074*Mathf.Sin(t*2.5f)){
      drop=.105f+(float)random.NextDouble()*.125f;
      pitch=1150+2600*(float)random.NextDouble();age=0;
+     strike=drop*.019f;
     }
-    samples[i]=envelope*(smooth*.19f+drop*(Mathf.Sin(age*pitch)+.21f*n+.36f*Mathf.Sin(age*pitch*2.71f)));
+    float next=resonance*rib-.990025f*prior+strike;
+    prior=rib;rib=next;
+    samples[i]=envelope*(.64f*rib+smooth*.153f+drop*(Mathf.Sin(age*pitch)+.21f*n+.36f*Mathf.Sin(age*pitch*2.71f)));
     drop*=.987f;age+=1f/rate;
    }else{
     float near=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*9+.9f*Mathf.Sin(3*t))),10);
@@ -212,12 +218,12 @@ public sealed class AmazonAudio09 : MonoBehaviour {
   bool byPier=pos.x< -44&&Mathf.Abs(pos.z+32)<6;
   bool byRadio=Mathf.Abs(pos.x-13)<5&&Mathf.Abs(pos.z+66)<5;
   bool byBell=pos.z>176&&pos.z<191&&Mathf.Abs(pos.x)<5;
-  float hush=StoryEvents1211.FieldQuiet;
+  float hush=Mathf.Max(StoryEvents1211.FieldQuiet,AnomalyDirector.Hush);
   roofRain.volume*=1-.42f*hush;
   weather.volume*=1-.27f*hush;
   water.volume*=1-.35f*hush;
   roofRain.pitch=Mathf.MoveTowards(roofRain.pitch,byBell?.62f:byPier?.72f:byRadio?1.32f:1,Time.deltaTime*.72f);
-  roofRain.panStereo=Mathf.Lerp(roofRain.panStereo,Mathf.Sin(pos.z*.73f)*shelter*.14f,Time.deltaTime*3);
+  roofRain.panStereo=Mathf.Lerp(roofRain.panStereo,(Mathf.Sin(pos.z*.73f)*.14f+.19f*Mathf.Sin(Time.time*1.1f)*wet)*shelter,Time.deltaTime*3);
   // Keep the sound beside the listener as Miguel follows the riverbank.
   var wp=player.position;
   float south=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-63,-82,wp.z))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(36,13,Mathf.Abs(wp.x)));

@@ -83,11 +83,13 @@ namespace Colares {
    if((film&&film.Playing)||StoryEvents1211.Active||InteractionFocus120.Blocked()||!InteractionFocus120.View())return;
    if(!Needs(current)&&since>0){next=Time.time+.25f;since=0;}
    var target=InteractionFocus120.Target();
-   // A reminder from the afternoon must not postpone the first useful night prompt.
+   // Give Miguel a moment to get off the landing before the torch lesson.
    // Respect contextual actions and restart an interrupted reminder when control returns.
    if((sky&&!sky.Night)||Cinematic15.ClosedFrame==Time.frameCount)offeredAtNight=false;
    if(target||PhotoArchive45.UsingCamera||StoryEvents1211.InField||film&&film.ReviewReady)return;
-   bool dark=Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit;
+   bool leftPier=reporter&&(reporter.transform.position.z> -87||story.Total>0);
+   bool dark=Needs(Lesson.Light)&&sky&&sky.Night&&reporter&&!reporter.LampLit&&
+    (practice||Menu16.FreeExploration||leftPier)&&Time.time>=remindAt[(int)Lesson.Light];
    if(dark&&!offeredAtNight){offeredAtNight=true;since=next=0;remindAt[(int)Lesson.Light]=0;}
    if(Time.time<next)return;
    if(dark){Show(Lesson.Light,Label(Cmd.Torch)+Lex.Key("Arrival.11"));return;}

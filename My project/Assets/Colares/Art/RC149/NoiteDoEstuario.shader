@@ -52,9 +52,9 @@ Shader "Colares/Noite do estuario"
                     float2 drift=float2(.012,-.004)*_Time.y;
                     float high=.62*Noise(sheet*1.77+drift)+.25*Noise(sheet*4.7+drift)+.13*Noise(sheet*13.2);
                     float banks=Noise(sheet*float2(1.4,3.2)-drift*.71)*.69+Noise(sheet*7.1-drift)*.31;
-                    float dark=smoothstep(.51,.77,banks+wet*.16);
-                    float gauze=smoothstep(.32,.78,high+wet*.14);
-                    float3 deep=lerp(float3(.029,.066,.078),float3(.003,.008,.025),smoothstep(0,.65,altitude));
+                    float dark=smoothstep(.39,.718,banks+wet*.171);
+                    float gauze=smoothstep(.27,.702,high+wet*.14);
+                    float3 deep=lerp(float3(.026,.047,.057),float3(.005,.009,.016),smoothstep(0,.65,altitude));
                     float2 starUV=dome*121;
                     float key=Hash(floor(starUV));
                     float star=step(.98,key)*(1-smoothstep(.05,.22,length(frac(starUV)-.5)));
@@ -83,13 +83,14 @@ Shader "Colares/Noite do estuario"
                     sky+=step(.985,Hash(floor(starsUV)))*(1-smoothstep(.035,.18,length(frac(starsUV)-.5)))*altitude*(1-clouds)*.28;
                     sky+=float3(.58,.68,.72)*(smoothstep(.99980,.99992,alignment)+.08*pow(alignment,85));
                 }
-                float dusk=saturate(1-abs(_ColaresDay-.52)*2.1);
-                float3 horizon=lerp(float3(.41,.55,.58),float3(.85,.34,.12),dusk);
-                float3 zenith=lerp(float3(.10,.24,.39),float3(.09,.06,.15),dusk);
+                float dusk=smoothstep(0,1,1-abs(_ColaresDay-.52)*3.57);
+                float noon=saturate(1-abs(_ColaresDay-.79)*4.76);
+                float3 horizon=lerp(lerp(float3(.59,.635,.57),float3(.44,.536,.56),noon),float3(.78,.385,.195),dusk);
+                float3 zenith=lerp(lerp(float3(.163,.247,.319),float3(.107,.179,.239),noon),float3(.133,.104,.152),dusk);
                 float3 daylight=lerp(horizon,zenith,sqrt(altitude));
                 // Fade the direct sun below the cloud bank before the moon resolves.
                 daylight+=float3(1,.71,.39)*(.96*smoothstep(.40,.56,_ColaresDay)*smoothstep(.9993,.9997,alignment)+.30*pow(alignment,44));
-                daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.18,.18),dusk),clouds*.68);
+                daylight=lerp(daylight,lerp(float3(.58,.67,.74),float3(.34,.212,.196),dusk),saturate(clouds*.72+_ColaresNight.y*.24));
                 float3 color=lerp(lerp(sky,float3(.018,.030,.041),clouds*.64*(1-_ColaresNight.x)),daylight,smoothstep(0,.88,_ColaresDay));
                 // Mangroves across the open channel. Quantize the tree line, not camera rotation.
                 if(ray.y<.086 && ray.x<-.18){

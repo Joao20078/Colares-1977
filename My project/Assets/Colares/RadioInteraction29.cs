@@ -22,6 +22,8 @@ public sealed class RadioInteraction29:MonoBehaviour {
  void Update(){
   if(InteractionFocus120.Target()!=this||!nearby)return;
   if(Tap(Cmd.Use)){
+   // Resolve the same input even if the dial is updated before the director.
+   if(AnomalyDirector.Active&&!Menu16.FreeExploration)AnomalyDirector.YieldToStory();
    if(Investigating){
     if(!nearby.Powered)nearby.Toggle();
     nearby.Next();StoryEvents1211.Tuned(nearby);
